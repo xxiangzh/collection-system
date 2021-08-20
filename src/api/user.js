@@ -1,0 +1,21 @@
+/*
+ * @Author: LenGxin
+ * @Date: 2021-07-20 18:06:03
+ * @Last Modified by: LenGxin
+ * @Last Modified time: 2021-07-20 18:11:21
+ * @Description: 用户信息
+ */
+import request from 'configs/fetch';
+import { service } from 'configs/baseUrl';
+
+const { base } = service;
+
+export default {
+  userInfo(params) {
+    return request({
+      url: `${base}/user/info`,
+      method: 'get',
+      params,
+    });
+  },
+};

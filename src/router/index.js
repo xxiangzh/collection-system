@@ -1,0 +1,31 @@
+import Vue from 'vue';
+import VueRouter from 'vue-router';
+
+import rule from './modules/rule';
+
+Vue.use(VueRouter);
+
+const defaultRoute = {
+  path: '/',
+  component: () => import('@/layouts/BasicLayout.vue'),
+  redirect: '/rule',
+  children: [...rule],
+};
+
+const routes = [
+  defaultRoute,
+  {
+    path: '*',
+    redirect: '/error-page/404',
+    meta: {
+      hidden: true,
+      title: 404,
+    },
+  },
+];
+
+const router = new VueRouter({
+  routes,
+});
+
+export default router;

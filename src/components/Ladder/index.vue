@@ -1,0 +1,233 @@
+<template>
+  <div class="ladder-main">
+    <div class="ladder-tip"><span>*</span>区间用量包含下限用量不包含上限用量</div>
+    <div class="ladder-content">
+      <el-form :model="form" ref="ladder" label-width="0px" class="ladder">
+        <div class="ladder-item" v-for="(item, index) in data" :key="index">
+          <!-- 起始 -->
+          <div class="ladder-item-num first" v-if="index === 0">0</div>
+          <!-- 表单 -->
+          <el-form-item v-else :prop="`data.${index}.start`" class="ladder-item-num" :rules="rules.start">
+            阶梯用量<el-input v-model="item.start" type="number"
+          /></el-form-item>
+          <el-form-item :prop="`data.${index}.price`" class="ladder-item-input" :rules="rules.price">
+            单价{{ index + 1 }}<el-input v-model="item.price" type="number" />
+          </el-form-item>
+          <!-- 按钮 -->
+          <div class="node node-minus" v-if="index !== 0 && data.length - 1 === index" @click="handleMinus(index)"
+            ><i class="el-icon-minus"></i
+          ></div>
+          <div class="node" v-else></div>
+          <div class="node node-plus" v-if="data.length - 1 === index" @click="handleAdd"><i class="el-icon-plus"></i></div>
+        </div>
+      </el-form>
+    </div>
+  </div>
+</template>
+<script>
+  export default {
+    data() {
+      return {
+        data: [
+          { start: 0, price: '' },
+          { start: 100, price: '' },
+          { start: 200, price: '' },
+        ],
+        rules: {
+          start: [
+            {
+              validator: (_, value, callback) => {
+                const index = _.field.split('.')[1] - 1;
+                if (!value) {
+                  callback('此处不能为空');
+                }
+                if (value / 1 <= this.data[index].start / 1) {
+                  callback('应大于上一个用量');
+                }
+                callback();
+              },
+            },
+          ],
+          price: [{ required: true, message: '此处不能为空', trigger: 'blur' }],
+        },
+      };
+    },
+    computed: {
+      form() {
+        return { data: this.data };
+      },
+    },
+    methods: {
+      async handleAdd() {
+        await this.$refs.ladder.validate();
+        this.data.push({ start: '', price: '' });
+      },
+      handleMinus(index) {
+        this.data.splice(index, 1);
+      },
+    },
+  };
+</script>
+
+<style lang="scss">
+  .ladder-main {
+    background: #f6f6f6;
+    border-radius: 2px;
+    padding: 10px;
+    .ladder-tip {
+      font-size: 12px;
+      color: #5d5f64;
+      margin-left: 20px;
+      span {
+        color: #ff0909;
+      }
+    }
+    .ladder-content {
+      display: flex;
+      overflow-x: auto;
+      padding: 27px 0;
+    }
+  }
+
+  .ladder {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    margin-top: 53px;
+    margin-left: 36px;
+    color: #1b355a;
+
+    &-item {
+      display: flex;
+      justify-content: center;
+      width: 170px;
+      height: 53px;
+      position: relative;
+      border-top: 5px solid #e4e7ee;
+      border-left: 1px solid #dddddd;
+      &-num {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        height: 36px;
+        padding: 6px;
+        position: absolute;
+        top: -59px;
+        left: -56px;
+        background: #ffffff;
+        box-shadow: 0px 1px 4px 0px rgba(188, 188, 188, 0.5);
+        &.first {
+          width: 34px;
+          left: -17px;
+          justify-content: center;
+        }
+        .el-input--small {
+          width: 46px;
+          margin-left: 6px;
+          .el-input__inner {
+            height: 24px;
+            padding: 0;
+            text-align: center;
+          }
+        }
+        .el-form-item__error {
+          color: #f55023;
+          font-size: 12px;
+          line-height: 1;
+          position: absolute;
+          top: 112%;
+          left: 63px;
+          width: max-content;
+          padding: 5px;
+          background: #ffeaea;
+          border: 1px solid #fbd7d7;
+        }
+        &:after {
+          display: block;
+          content: '';
+          width: 0px;
+          height: 0px;
+          border: 5px solid transparent;
+          border-top: 5px solid #fff;
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          margin-left: -5px;
+          filter: drop-shadow(1px 1px 1px rgba(188, 188, 188, 0.5));
+        }
+      }
+      &-input {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        height: 36px;
+        padding: 6px;
+        margin-top: 8px;
+        background: #ffffff;
+        box-shadow: 0px -1px 4px 0px rgba(188, 188, 188, 0.5);
+        .el-input--small {
+          width: 40px;
+          margin-left: 6px;
+          .el-input__inner {
+            height: 24px;
+            padding: 0;
+            text-align: center;
+          }
+        }
+        .el-form-item__error {
+          color: #f55023;
+          font-size: 12px;
+          line-height: 1;
+          position: absolute;
+          top: 112%;
+          left: 43px;
+          width: max-content;
+          padding: 5px;
+          background: #ffeaea;
+          border: 1px solid #fbd7d7;
+        }
+        &:after {
+          display: block;
+          content: '';
+          width: 0px;
+          height: 0px;
+          border: 5px solid transparent;
+          border-bottom: 5px solid #fff;
+          position: absolute;
+          top: -2px;
+          left: 50%;
+          margin-left: -5px;
+          filter: drop-shadow(2px 0px 2px rgba(188, 188, 188, 0.5));
+        }
+      }
+      .node {
+        position: absolute;
+        left: -6px;
+        top: -9px;
+        width: 12px;
+        height: 12px;
+        border-radius: 100px;
+        background: #2d73da;
+        text-align: center;
+        line-height: 12px;
+        color: #fff;
+        font-size: 8px;
+      }
+      .node-minus {
+        left: -9px;
+        top: -13px;
+        width: 18px;
+        height: 18px;
+        line-height: 17px;
+      }
+      .node-plus {
+        left: auto;
+        right: -9px;
+        top: -13px;
+        width: 18px;
+        height: 18px;
+        line-height: 17px;
+      }
+    }
+  }
+</style>

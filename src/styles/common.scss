@@ -1,0 +1,128 @@
+$ButtonMain: #def8f8;
+$ButtonText: #606266;
+
+#app {
+  .el-button {
+    &--primary {
+      &.is-plain {
+        border: none;
+        &:hover,
+        &:focus {
+          background: #cfedec;
+          color: $--color-primary;
+        }
+      }
+    }
+    // type is main
+    &--main {
+      border-color: $--color-primary;
+      background: #fff;
+      color: $--color-primary;
+      &:hover,
+      &:focus {
+        border-color: $--color-primary;
+        color: $--color-primary;
+        background: #fff;
+      }
+      &.is-disabled {
+        background: $ButtonMain;
+      }
+    }
+    &--small {
+      font-size: 14px;
+    }
+    /* el-button 添加type="delete" */
+    &--delete {
+      border: 0;
+      color: #666;
+      background: transparent;
+      padding: 0;
+      line-height: 18px;
+      min-width: 0;
+      &:hover,
+      &:focus {
+        color: #fa5555;
+        background: transparent;
+      }
+      &.is-disabled {
+        background: transparent;
+      }
+    }
+  }
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(239, 239, 239);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(199, 199, 199);
+}
+::-webkit-scrollbar-corner {
+  background: rgb(239, 239, 239);
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.search-form {
+  background-color: #fff;
+  padding: 15px 15px 0 15px;
+}
+
+.table-content {
+  background-color: #fff;
+  padding: 15px;
+  border-top: 1px solid #EEEEEE;
+}
+
+.elm-form {
+  .form-item--btns {
+    display: inline-block !important;
+  }
+  .el-date-editor--daterange.el-input__inner {
+    width: 240px;
+  }
+}
+
+.float-right {
+  float: right;
+  vertical-align: middle;
+}
+
+.sub-descript {
+  margin: 15px 0;
+  color: #606266;
+  background: #F3F6FB;
+  padding: 5px 7px;
+  border-radius: 2px;
+  > span {
+    color: $--color-primary;
+  }
+}
+
+// 过渡动画
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all 0.5s;
+}
+
+.fade-transform-enter {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}

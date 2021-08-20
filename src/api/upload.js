@@ -1,0 +1,51 @@
+/*
+ * @Author: liying
+ * @Date: 2021-07-09 11:38
+ * @Last Modified by: ChenJing
+ * @Last Modified time: 2021-07-21 15:13:43
+ * @Description: 上传下载文件接口
+ */
+import request from 'configs/fetch';
+import { service } from 'configs/baseUrl';
+
+const { base } = service;
+
+const uploadUrls = {
+  page: 'page/upload',
+};
+
+const exportUrls = {
+  page: 'page/export/excel',
+};
+
+const exportTemplateUrls = {
+  page: 'page/export/template',
+};
+
+export default {
+  upload(data, type) {
+    return request({
+      url: `${base}/${uploadUrls[type]}`,
+      method: 'post',
+      data,
+      dataType: 'formData',
+      responseType: 'blob',
+    });
+  },
+  export(data, type) {
+    return request({
+      url: `${base}/${exportUrls[type]}`,
+      method: 'post',
+      data,
+      responseType: 'blob',
+    });
+  },
+  exportTemplate(data, type) {
+    return request({
+      url: `${base}/${exportTemplateUrls[type]}`,
+      method: 'post',
+      data,
+      responseType: 'blob',
+    });
+  },
+};

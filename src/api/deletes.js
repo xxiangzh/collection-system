@@ -1,0 +1,25 @@
+/*
+ * @Author: LenGxin
+ * @Date: 2021-07-07 10:31:25
+ * @Last Modified by: LenGxin
+ * @Last Modified time: 2021-07-22 15:28:01
+ * @Description: 删除模块接口
+ */
+import request from 'configs/fetch';
+import { service } from 'configs/baseUrl';
+
+const { base } = service;
+
+const urls = {
+  page: 'page/delete',
+};
+
+export default {
+  delete(data, type) {
+    return request({
+      url: `${base}/${urls[type]}`,
+      method: 'post',
+      data,
+    });
+  },
+};

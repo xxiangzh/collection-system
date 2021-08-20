@@ -1,0 +1,101 @@
+/*
+ * @Author: liying
+ * @Date: 2021-07-09 11:38
+ * @Last Modified by: liying
+ * @Last Modified time: 2021-07-29
+ * @Description: 导入导出模块
+ */
+import uploadApi from '@/api/upload';
+import router from '@/router';
+import { Loading, Message } from 'element-ui';
+import { downloadFile } from '@/utils/util';
+import { UPLOAD_TEXT, EXPORT_TEXT } from '../Enums';
+
+const state = () => ({});
+
+const getters = {};
+
+const actions = {
+  /**
+   * 导入文件
+   * @file 文件
+   * @typeName 必传，表示是哪个类型的列表
+   */
+  async upload({ dispatch }, payload) {
+    const file = payload;
+    const typeName = router.currentRoute.meta?.typeName;
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const loadingInstance = Loading.service({
+      fullscreen: true,
+      text: UPLOAD_TEXT,
+    });
+
+    try {
+      const res = await uploadApi.upload(formData, typeName);
+      loadingInstance.close();
+      Message.success('导入成功');
+      downloadFile(res);
+
+      dispatch('common/defaultQuery', { root: true });
+      dispatch('table/getTableData', { typeName }, { root: true });
+    } catch (error) {
+      loadingInstance.close();
+    }
+  },
+
+  /**
+   * 导出文件
+   * @params 参数
+   * @typeName 必传，表示是哪个类型的列表
+   */
+  async exportFile({ rootState }) {
+    const { keywords, tableQuery } = rootState.common;
+    const typeName = router.currentRoute.meta?.typeName;
+    const loadingInstance = Loading.service({
+      fullscreen: true,
+      text: EXPORT_TEXT,
+    });
+
+    try {
+      const res = await uploadApi.export({ ...tableQuery, ...keywords }, typeName);
+      loadingInstance.close();
+      downloadFile(res);
+      Message.success('导出成功');
+    } catch (error) {
+      loadingInstance.close();
+    }
+  },
+
+  /**
+   * 导出文件模板
+   * @typeName 必传，表示是哪个类型的列表
+   */
+  async exportTemplate() {
+    const typeName = router.currentRoute.meta?.typeName;
+    const loadingInstance = Loading.service({
+      fullscreen: true,
+      text: EXPORT_TEXT,
+    });
+
+    try {
+      const res = await uploadApi.exportTemplate({}, typeName);
+      loadingInstance.close();
+      downloadFile(res);
+      Message.success('导出成功');
+    } catch (error) {
+      loadingInstance.close();
+    }
+  },
+};
+
+const mutations = {};
+
+export default {
+  namespaced: true,
+  state,
+  getters,
+  actions,
+  mutations,
+};
