@@ -7,7 +7,7 @@
     }"
   >
     <div class="sidebar-logo" v-show="!isCollapse">
-      <!-- <img :src="logo" /> -->
+      <img :src="logo" />
       <span>{{ defaultSettings.title }}</span>
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
@@ -78,12 +78,14 @@
       border-right: 0px;
       .el-submenu__title,
       .el-menu-item {
-        height: 40px;
-        line-height: 40px;
-        margin: 4px 0px 4px 0px;
-        border-left: 3px solid rgba(0, 0, 0, 0);
+        height: 48px;
+        line-height: 48px;
+        margin: 0px 15px;
+        padding: 0 30px;
+        min-width: auto;
         display: flex;
         align-items: center;
+        font-size: 15px;
       }
 
       .is-opened,
@@ -92,10 +94,12 @@
       .is-opened .el-menu-item {
         background: $menuOpenBg !important;
       }
-
+      .el-submenu__title {
+        font-size: 16px;
+        font-weight: bolder;
+      }
       .el-menu-item.is-active {
         background: $menuActiveBg !important;
-        border-right: 4px solid $menuActiveBorderColor;
       }
 
       .el-submenu__title:hover,
@@ -106,8 +110,8 @@
       }
 
       .svg-icon {
-        width: 16px;
-        height: 16px;
+        width: 24px !important;
+        height: 24px !important;
         margin-right: 5px;
       }
     }
@@ -119,14 +123,11 @@
       justify-content: center;
       border-bottom: 1px solid #eeeeee;
       img {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
+        max-width: 36px;
+        max-height: 36px;
         margin-right: 13px;
-        width: 159px;
-        height: 41px;
         cursor: pointer;
-        margin-right: 8px;
+        margin-right: 15px;
       }
       span {
         font-size: 18px;

@@ -1,11 +1,13 @@
 <template>
   <div>
-    <search-form />
+    <search-form @search="handleSearch" />
     <div class="table-content">
       <page-operation @action="handleTableClick('create')" />
-      <page-table />
+      <page-table @action="handleTableClick" ref="table" />
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+    <parent-dialog v-if="parentDialogShow" v-model="parentDialogShow" :update-row="parentRow"></parent-dialog>
+    <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
+    <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
   </div>
 </template>
 
@@ -14,23 +16,34 @@
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
-  import DialogForm from './component/DialogForm.vue';
+  import ParentDialog from './component/ParentDialog.vue';
+  import ChildDialog from './component/ChildDialog.vue';
+  import LinkDialog from './component/LinkDialog.vue';
+  import { deleteChildRow } from './service/interactors.js';
 
   export default {
     components: {
       pageTable,
       SearchForm,
-      DialogForm,
+      ParentDialog,
+      ChildDialog,
+      LinkDialog,
       pageOperation,
     },
     data() {
       return {
-        dialogShow: false,
-        uData: null,
+        parentDialogShow: false,
+        childDialogShow: false,
+        linkDialogShow: false,
+        parentRow: null,
+        childRow: null,
       };
     },
     methods: {
       ...mapActions('deletes', ['deleteData']),
+      handleSearch() {
+        this.$refs.table.toggleRowExpansion();
+      },
       /**
        * @create 新增
        * @edit 修改
@@ -39,15 +52,30 @@
       handleTableClick(action, row) {
         switch (action) {
           case 'create':
-            this.uData = null;
-            this.dialogShow = true;
+            this.parentRow = null;
+            this.parentDialogShow = true;
             break;
           case 'edit':
-            this.uData = { ...row, isEdit: true };
-            this.dialogShow = true;
+            this.parentRow = { ...row, isEdit: true };
+            this.parentDialogShow = true;
             break;
           case 'delete':
             this.deleteData({ id: row.id });
+            break;
+          case 'createChild':
+            this.childRow = { categoryId: row.id, categoryName: row.name, resolve: row.resolve };
+            this.childDialogShow = true;
+            break;
+          case 'childEdit':
+            this.childRow = { ...row, isEdit: true };
+            this.childDialogShow = true;
+            break;
+          case 'childDelete':
+            deleteChildRow(row);
+            break;
+          case 'link':
+            this.childRow = { ...row };
+            this.linkDialogShow = true;
             break;
           default:
             break;
@@ -56,3 +84,9 @@
     },
   };
 </script>
+
+<style>
+  .charge-textarea {
+    height: 20px;
+  }
+</style>

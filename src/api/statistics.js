@@ -12,11 +12,12 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  page: 'parkLot/getCount',
+  'charge-link': 'fee/product/relation/statistics',
 };
 
 export default {
   statistic(data, type) {
+    if (!urls[type]) return false;
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',

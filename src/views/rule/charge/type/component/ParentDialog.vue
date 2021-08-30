@@ -4,39 +4,35 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="500px"
+    width="450px"
     @close="handleClick('cancel')"
   >
     <elm-form
-      :ref-obj.sync="ref"
+      :ref-obj.sync="formData.ref"
       :data="form"
-      :field-list="fieldList"
-      :rules="rules"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
       :list-type-info="listTypeInfo"
+      :btnList="formData.btnList"
       @handleClick="handleClick"
-      label-width="150px"
+      label-width="140px"
     >
-    </elm-form>
-    <elm-form
-      :ref-obj.sync="ref2"
-      :data="form"
-      :field-list="fieldList2"
-      :rules="rules"
-      :list-type-info="listTypeInfo"
-      @handleClick="handleClick"
-      label-width="150px"
-    >
+      <template v-slot:form-isEnergy>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
     </elm-form>
   </el-dialog>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
-  import formMixin from '../constant/form.mixin.js';
+  import { OR } from '@/enums/commonEnum';
+  import { RULES, BTN_LIST, FIELD_LIST } from '../constant/parentFields.js';
 
   export default {
     name: 'DialogForm',
-    mixins: [formMixin],
     props: {
       updateRow: {
         type: Object,
@@ -45,42 +41,33 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '修改车位' : `新建车位`;
+        return this.updateRow?.isEdit ? '修改收费类别' : `新建收费类别`;
       },
     },
     data() {
       return {
         dialogVisible: true,
-        // 禁止重复提交
-        disableSubmit: false,
         listTypeInfo: {
-          proList: [],
-          parkList: [],
-          bType: [],
-          cType: [],
+          feesRulesList: [],
+          orList: OR,
         },
-        ref: null,
-        ref2: null,
         form: {
-          projectId: '',
-          spaceParkId: '',
-          no: '',
-          businessType: null,
-          type: null,
-          ownerName: '',
-          price: null,
-          carNo: '',
+          code: '',
+          isEnergy: false,
+          name: '',
+          type: '1',
         },
-        rules: {
-          projectId: [{ required: true, message: '请选择项目', trigger: 'change' }],
-          spaceParkId: [{ required: true, message: '请选择停车场', trigger: 'change' }],
-          no: [{ required: true, message: '请输入停车场车位号', trigger: 'blur' }],
+        formData: {
+          ref: null,
+          rules: RULES,
+          btnList: BTN_LIST,
+          fieldList: FIELD_LIST,
         },
       };
     },
     mounted() {
       if (this.updateRow?.isEdit) {
-        this.formData.data = {
+        this.form = {
           ...this.updateRow,
         };
       }
@@ -98,19 +85,21 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                if (this.disableSubmit) return;
-                this.disableSubmit = true;
-
                 // 修改
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({
-                    ...this.formData.data,
-                    id: this.updateRow.id,
+                    params: {
+                      ...this.form,
+                      id: this.updateRow.id,
+                    },
                   });
                 } else {
-                  await this.handleSave(this.formData.data);
+                  await this.handleSave({
+                    params: {
+                      ...this.form,
+                    },
+                  });
                 }
-                this.disableSubmit = false;
                 this.$emit('input', false);
               }
             });

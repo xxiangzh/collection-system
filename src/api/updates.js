@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  page: 'page/update',
+  'charge-type': 'fee/category/update',
 };
 
 export default {

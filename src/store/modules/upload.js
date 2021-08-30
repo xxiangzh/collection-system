@@ -22,8 +22,8 @@ const actions = {
    * @typeName 必传，表示是哪个类型的列表
    */
   async upload({ dispatch }, payload) {
-    const file = payload;
-    const typeName = router.currentRoute.meta?.typeName;
+    const { file } = payload;
+    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const formData = new FormData();
     formData.append('file', file);
 

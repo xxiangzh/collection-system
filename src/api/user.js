@@ -8,7 +8,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base } = service;
+const { base, portal } = service;
 
 export default {
   userInfo(params) {
@@ -16,6 +16,21 @@ export default {
       url: `${base}/user/info`,
       method: 'get',
       params,
+    });
+  },
+  menuData(data) {
+    return request({
+      url: `${portal}/portal/resource/treeByApp`,
+      method: 'post',
+      data,
+    });
+  },
+  // 获取按钮权限
+  buttonAuthByApp(data) {
+    return request({
+      url: `${portal}/portal/resource/buttonAuthByApp`,
+      method: 'post',
+      data,
     });
   },
 };

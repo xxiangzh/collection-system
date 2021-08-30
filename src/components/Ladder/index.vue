@@ -8,10 +8,10 @@
           <div class="ladder-item-num first" v-if="index === 0">0</div>
           <!-- 表单 -->
           <el-form-item v-else :prop="`data.${index}.start`" class="ladder-item-num" :rules="rules.start">
-            阶梯用量<el-input v-model="item.start" type="number"
+            阶梯用量<el-input-number v-model="item.start" :controls="false" :precision="2"
           /></el-form-item>
           <el-form-item :prop="`data.${index}.price`" class="ladder-item-input" :rules="rules.price">
-            单价{{ index + 1 }}<el-input v-model="item.price" type="number" />
+            单价{{ index + 1 }}<el-input-number v-model="item.price" :controls="false" :precision="2" @blur="handleBlur" />
           </el-form-item>
           <!-- 按钮 -->
           <div class="node node-minus" v-if="index !== 0 && data.length - 1 === index" @click="handleMinus(index)"
@@ -26,13 +26,15 @@
 </template>
 <script>
   export default {
+    props: {
+      value: {
+        type: Array,
+        default: () => [],
+      },
+    },
     data() {
       return {
-        data: [
-          { start: 0, price: '' },
-          { start: 100, price: '' },
-          { start: 200, price: '' },
-        ],
+        data: [{ start: 0, price: '' }],
         rules: {
           start: [
             {
@@ -57,6 +59,23 @@
         return { data: this.data };
       },
     },
+    watch: {
+      value: {
+        handler(val) {
+          if (val && val.length) {
+            this.data = val;
+          }
+        },
+        deep: true,
+        immediate: true,
+      },
+      data: {
+        handler(val) {
+          this.$emit('input', val);
+        },
+        deep: true,
+      },
+    },
     methods: {
       async handleAdd() {
         await this.$refs.ladder.validate();
@@ -64,6 +83,20 @@
       },
       handleMinus(index) {
         this.data.splice(index, 1);
+      },
+      handleBlur() {
+        this.prices = this.data.map((i) => i.price).join(',');
+        this.$emit('getPrices', this.prices);
+      },
+      async validate() {
+        return new Promise(async (resolve, reject) => {
+          try {
+            await this.$refs.ladder.validate();
+            resolve(true);
+          } catch (error) {
+            reject(error);
+          }
+        });
       },
     },
   };
@@ -105,6 +138,9 @@
       position: relative;
       border-top: 5px solid #e4e7ee;
       border-left: 1px solid #dddddd;
+      .el-input-number--small {
+        width: auto;
+      }
       &-num {
         display: flex;
         align-items: center;

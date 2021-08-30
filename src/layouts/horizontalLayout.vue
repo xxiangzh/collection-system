@@ -23,22 +23,6 @@
   import SidebarItem from './components/AppSide/SidebarItem.vue';
   import { AppMain } from './components';
 
-  function dealRouteData(menuData, path) {
-    let Obj = {};
-    if (!menuData.length || !path) return {};
-    function filter(menuData, path) {
-      menuData.forEach((v) => {
-        if (v.path === path) {
-          Obj = v;
-        } else {
-          v.children ? filter(v.children, path) : null;
-        }
-      });
-    }
-    filter(menuData, path);
-    return Obj;
-  }
-
   export default {
     components: {
       [Menu.name]: Menu,
@@ -47,7 +31,8 @@
     },
     computed: {
       routes() {
-        const routes = dealRouteData(this.$router.options.routes[0].children, this.$route.meta.parentPath).children || [];
+        const parentIndex = this.$route.matched.length - 2;
+        const routes = this.$route.matched[parentIndex].meta.tabsEnum || [];
         return routes;
       },
       activeMenu() {

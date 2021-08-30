@@ -2,9 +2,8 @@
   <div>
     <search-form />
     <div class="table-content">
-      <ladder />
-      <!-- <page-operation @action="handleTableClick('create')" />
-      <page-table /> -->
+      <page-operation @action="handleTable('create')" />
+      <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
   </div>
@@ -31,13 +30,14 @@
       };
     },
     methods: {
-      ...mapActions('deletes', ['deleteData']),
+      ...mapActions('isEnable', ['enableData']),
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
-      handleTableClick(action, row) {
+      handleTable(action, row) {
+        console.log(action, row);
         switch (action) {
           case 'create':
             this.uData = null;
@@ -48,7 +48,13 @@
             this.dialogShow = true;
             break;
           case 'delete':
-            this.deleteData({ id: row.id });
+            this.enableData({
+              params: { id: row.id },
+            });
+            break;
+          case 'detail':
+            this.uData = { ...row, detail: true };
+            this.dialogShow = true;
             break;
           default:
             break;

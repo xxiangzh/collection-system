@@ -15,8 +15,13 @@ import './styles/index.scss';
 
 // Register icon Sprite
 import 'vite-plugin-svg-icons/register';
+import globalEnums from './enums/globalEnum.js';
+
+// 全局路由拦截器
+import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
+Vue.prototype.GLOBAL = globalEnums;
 
 router.beforeEach((to, from, next) => {
   /* 重置搜索框参数 */

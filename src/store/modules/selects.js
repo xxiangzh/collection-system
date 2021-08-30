@@ -1,46 +1,56 @@
 /*
  * @Author: LenGxin
  * @Date: 2021-07-12 10:42:52
- * @Last Modified by: liying
- * @Last Modified time: 2021-07-29
+ * @Last Modified by: ChenJing
+ * @Last Modified time: 2021-08-06 10:05:04
  * @Description: 下拉选择列表模块
  */
 
 import sApi from '@/api/select';
 import { formatObj } from '@/utils/util';
+/**
+ * 使用下拉模块，需要在 enums 目录 selectEnum.js 设置相应的 state、commit
+ */
+import selectConfig from '@/enums/selectEnum.js';
 
-const state = () => ({
-  selectList: [], // 例子，可删
+const states = {};
+
+let commits = {};
+Object.values(selectConfig).forEach((i) => {
+  states[i.state] = {};
+  commits = {
+    ...commits,
+    [i.commit](state, payload) {
+      state[i.state] = payload;
+    },
+  };
 });
+
+const state = () => states;
 
 const getters = {};
 
-/**
- * { commit, dispatch, state, rootState, rootGetters } = store 获取不同modules的action和mutation交互
- * @dispatch A模块调用B模块的actions，视情况而定
- * @commit A模块调用更新B模块的mutations
- * @root 若调用其他模块这个一定要带上{ root: true }，告诉vuex是其他模块的
- * @typeName 必传，表示是哪个类型的列表
- * @params 传参
- * @text 自定义提示文本
- */
 const actions = {
-  async getSelectData({ commit }) {
-    try {
-      const { data } = await sApi.selectList({});
-      const formatData = formatObj(data);
-      commit('SET_SELECT_LIST', formatData);
-    } catch (error) {
-      console.log('岗位列表报错信息：', error);
-    }
+  async getSelectData({ commit }, payload) {
+    return new Promise(async (resolve, reject) => {
+      const { apiName, params = '', format = true, alias = { label: 'name', value: 'id' }, keepRest = false } = payload;
+      try {
+        const { data } = await sApi[apiName](params);
+        const formatData = format ? formatObj(data, alias, keepRest) : data;
+        if (selectConfig[apiName]) {
+          const commitType = selectConfig[apiName]?.commit;
+          commit(commitType, formatData);
+        }
+        resolve(formatData);
+      } catch (error) {
+        console.log(`${apiName}报错信息：`, error);
+        reject(error);
+      }
+    });
   },
 };
 
-const mutations = {
-  SET_SELECT_LIST(state, payload) {
-    state.selectList = payload;
-  },
-};
+const mutations = commits;
 
 export default {
   namespaced: true,

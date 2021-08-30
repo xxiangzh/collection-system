@@ -5,6 +5,7 @@
   "scripts": {
     "prepare": "husky install",
     "dev": "vite",
+    "dev:local": "vite --mode localhost",
     "dev:mock": "vite --mode mock",
     "build": "vite build",
     "build:dev": "vite build --mode development",

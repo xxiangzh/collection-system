@@ -14,6 +14,7 @@ let commits = {};
 Object.values(dictConfig).forEach((i) => {
   states[i.state] = {};
   commits = {
+    ...commits,
     [i.commit](state, payload) {
       state[i.state] = payload;
     },
@@ -35,7 +36,7 @@ const actions = {
   async getDictEnums({ commit }, dictCode) {
     try {
       const data = await getDictData(dictCode, dictConfig[dictCode].options);
-      const formatData = await formatObj(data, { label: 'text', value: 'id' });
+      const formatData = await formatObj(data, { label: 'text', value: 'code' });
       const commitType = dictConfig[dictCode]?.commit;
       commit(commitType, formatData);
     } catch (error) {

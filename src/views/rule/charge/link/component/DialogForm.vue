@@ -1,28 +1,27 @@
 <template>
-  <el-dialog
-    :title="dialogTitle"
-    lock-scroll
-    class="normal-dialog"
-    :visible.sync="dialogVisible"
-    width="500px"
-    @close="handleClick('cancel')"
-  >
-    <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      @handleClick="handleClick"
-      label-width="150px"
-    >
-    </elm-form>
+  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="1150px">
+    <div class="link-dialog">
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="form"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        label-width="140px"
+        class="form-col-4"
+        label-position="top"
+      />
+      <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" :showPagination="false" />
+      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
+    </div>
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import { mapActions } from 'vuex';
+  import ElmPopover from '@/components/Elm-popover/index.vue';
+  import { RULES, FIELD_LIST, TYPE_COLUMNS } from '../constant/fields.jsx';
+  import { feeProductDetail, relationAppend, feeRelationDetail, relationDelete } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -32,187 +31,155 @@
         default: () => {},
       },
     },
-    computed: {
-      dialogTitle() {
-        return this.updateRow?.isEdit ? '修改车位' : `新建车位`;
-      },
-    },
     data() {
       return {
         dialogVisible: true,
-        // 禁止重复提交
-        disableSubmit: false,
         listTypeInfo: {
-          proList: [],
-          parkList: [],
-          bType: [],
-          cType: [],
+          chargeObjectList: [],
+        },
+        form: {
+          chargeObjectId: '',
+          chargeObjectText: '',
+          chargeObjectType: '',
+          chargeObjectNameNo: '',
+          projectName: '',
+          projectId: '',
+          customerName: '',
         },
         formData: {
           ref: null,
-          data: {
-            projectId: '',
-            spaceParkId: '',
-            no: '',
-            businessType: null,
-            type: null,
-            ownerName: '',
-            price: null,
-            carNo: '',
-          },
-          rules: {
-            projectId: [{ required: true, message: '请选择项目', trigger: 'change' }],
-            spaceParkId: [{ required: true, message: '请选择停车场', trigger: 'change' }],
-            no: [{ required: true, message: '请输入停车场车位号', trigger: 'blur' }],
-          },
-          btnList: [
-            { label: '保存', type: 'primary', event: 'save' },
-            { label: '取 消', event: 'cancel' },
-          ],
-          fieldList: [
-            {
-              label: '项目名称',
-              value: 'projectId',
-              type: 'select',
-              list: 'proList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
-            {
-              label: '停车场名称',
-              value: 'spaceParkId',
-              type: 'select',
-              list: 'parkList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
-            {
-              label: '车位号',
-              value: 'no',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '产权类型',
-              value: 'businessType',
-              type: 'select',
-              list: 'bType',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
-            {
-              label: '产权人名称',
-              value: 'ownerName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '车位类型',
-              value: 'type',
-              type: 'select',
-              list: 'cType',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
-            {
-              label: '管理费单价',
-              value: 'price',
-              type: 'input',
-              el: {
-                clearable: true,
-                type: 'number',
-                min: 0,
-              },
-            },
-            {
-              label: '车牌号',
-              value: 'carNo',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              type: 'button',
-              className: 'form-item--btns',
-            },
-          ],
+          rules: RULES,
+          fieldList: FIELD_LIST,
         },
+        columns: [
+          {
+            label: '收费类别',
+            prop: 'id',
+            width: 180,
+            render: (h, { row }) => {
+              return row.editStatus ? (
+                <el-select
+                  v-model={row.productId}
+                  placeholder="请选择收费类别(必填)"
+                  size="mini"
+                  onChange={() => this.handleChange(row)}
+                >
+                  {(Object.values(this.feeList) || []).map((item) => {
+                    return <el-option key={item.value} label={item.label} value={item.value}></el-option>;
+                  })}
+                </el-select>
+              ) : (
+                <span>{row.name}</span>
+              );
+            },
+          },
+          ...TYPE_COLUMNS,
+          {
+            label: '操作',
+            width: 100,
+            prop: 'name',
+            fixed: 'right',
+            hidden: this.disabled,
+            render: (h, { $index, row }) => {
+              return (
+                <div>
+                  {row.editStatus ? (
+                    <div>
+                      <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
+                        保存
+                      </el-button>
+                      <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
+                        取消
+                      </el-button>
+                    </div>
+                  ) : (
+                    <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                  )}
+                </div>
+              );
+            },
+          },
+        ],
+        tableData: [],
+        rowForm: {
+          feeRuleId: '',
+          feeRuleName: '',
+          id: '',
+          isCollection: '',
+          isLadderPrice: '',
+          ladderPrice: '',
+          magnification: '',
+          name: '',
+          penaltyRatio: '',
+          price: '',
+          productId: '',
+          editStatus: true,
+        },
+        feeList: [],
       };
     },
-    mounted() {
-      if (this.updateRow?.isEdit) {
-        this.formData.data = {
-          ...this.updateRow,
-        };
+    computed: {
+      dialogTitle() {
+        return '收费类别关联';
+      },
+      disabled() {
+        return this.updateRow.detail;
+      },
+    },
+    async created() {
+      if (this.disabled) {
+        this.columns = this.columns.map((i) => !i.hidden);
       }
+      this.form = { ...this.form, ...this.updateRow };
+      this.feeList = await this.getSelectData({ apiName: 'feeList' });
+      this.feeRelationDetail();
     },
     methods: {
-      ...mapActions('saves', {
-        handleSave: 'saveData',
-      }),
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
-      // 处理表单点击事件
-      handleClick(evName) {
-        switch (evName) {
-          case 'save':
-            this.formData.ref.validate(async (valid) => {
-              if (valid) {
-                if (this.disableSubmit) return;
-                this.disableSubmit = true;
-
-                // 修改
-                if (this.updateRow?.isEdit) {
-                  await this.handleUpdate({
-                    ...this.formData.data,
-                    id: this.updateRow.id,
-                  });
-                } else {
-                  await this.handleSave(this.formData.data);
-                }
-                this.disableSubmit = false;
-                this.$emit('input', false);
-              }
-            });
-            break;
-          case 'cancel':
-            this.formData.ref.resetFields();
-            this.$emit('input', false);
-            break;
-          default:
-            break;
-        }
+      ...mapActions('selects', ['getSelectData']),
+      async feeRelationDetail() {
+        const data = await feeRelationDetail(this.updateRow);
+        this.tableData = data;
+      },
+      async handleChange(row) {
+        const detail = await feeProductDetail(row.productId);
+        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
+      },
+      addRow() {
+        if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
+        this.tableData.push({ ...this.rowForm });
+      },
+      async saveRow(row) {
+        if (!row.productId) return this.$message.error('请选择收费类别');
+        await relationAppend({
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectType: this.form.chargeObjectType,
+          productId: row.productId,
+          projectId: this.form.projectId,
+        });
+        row.editStatus = false;
+      },
+      cancelRow(row) {
+        this.tableData = this.tableData.filter((i) => i.productId !== row.productId);
+      },
+      async delRow(row) {
+        await relationDelete(row.id);
+        this.feeRelationDetail();
       },
     },
   };
 </script>
+
+<style>
+  .link-dialog {
+    padding: 0px 30px 10px 30px;
+  }
+  .table-row-add {
+    width: 100%;
+    padding: 8px 0;
+    background: rgba(45, 115, 218, 0.1);
+    color: #2d73da;
+    text-align: center;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+</style>

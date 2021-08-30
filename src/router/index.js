@@ -8,7 +8,7 @@ Vue.use(VueRouter);
 const defaultRoute = {
   path: '/',
   component: () => import('@/layouts/BasicLayout.vue'),
-  redirect: '/rule',
+  redirect: '/rule/charge/type',
   children: [...rule],
 };
 

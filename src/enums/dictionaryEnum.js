@@ -1,10 +1,10 @@
 /**
- *  CLTTP	客户端类型
+ *  SPTPE	空间类型
  */
 export default {
-  CLTTP: {
-    commit: 'SET_ENUMS',
-    state: 'enums',
+  SPTPE: {
+    commit: 'SET_SPACE_TYPE_ENUMS',
+    state: 'spaceTypeEnums',
     option: {},
   },
 };

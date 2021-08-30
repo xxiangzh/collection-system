@@ -26,7 +26,7 @@ const getters = {};
  */
 const actions = {
   async getTableData({ commit, rootState }, payload) {
-    const { typeName = router.currentRoute.meta?.typeName } = payload;
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const { keywords, tableQuery } = rootState.common;
     commit(`common/${SET_LOADING}`, true, { root: true });
     try {

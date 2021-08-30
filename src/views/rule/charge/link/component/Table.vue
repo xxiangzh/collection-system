@@ -1,8 +1,9 @@
 <template>
   <div class="table">
     <div class="sub-descript">
-      <svg-icon name="sun"></svg-icon>
-      数量 <span>{{ 1 }}</span> 个，其中<span> {{ 2 }}</span> 个
+      <svg-icon name="warning"></svg-icon>
+      关联房间 <span>{{ statistData.planHouseCount || 0 }}</span> 条，关联车位<span> {{ statistData.parkLotCount || 0 }}</span>
+      个，关联合同<span> {{ statistData.contractCount || 0 }}</span> 份
     </div>
     <elm-table
       border
@@ -11,6 +12,7 @@
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
     />
   </div>
@@ -50,11 +52,11 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    修改
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    查看
                   </el-button>
-                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
-                    删除
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    关联
                   </el-button>
                 </div>
               );
@@ -62,10 +64,6 @@
           },
         ],
       };
-    },
-    created() {
-      this.getTableData();
-      this.getStatisticData();
     },
     methods: {
       ...mapActions('table', ['getTableData']),

@@ -9,49 +9,55 @@
       :btnList="formData.btnList"
       @handleClick="handleClick"
       inline
-      label-width="100px"
+      label-width="auto"
     >
     </elm-form>
   </div>
 </template>
 
 <script>
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { mapActions } from 'vuex';
   import { useSearch } from '@/hooks/event/useSearch';
+  import { useProject, useProjectList } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
         listTypeInfo: {
-          cType: [],
-          bType: [],
+          feesCategoriesList: [],
         },
         formData: {
           ref: null,
           data: {
-            projectName: '',
-            parkName: '',
-            type: null,
-            businessType: null,
-            ownerName: '',
+            projectId: '',
+            categoryId: '',
           },
           rules: {},
-          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
           fieldList: [
             {
               label: '物业项目',
-              value: 'projectName',
-              type: 'input',
+              value: 'projectId',
+              type: 'select',
+              list: 'projectList',
+              event: 'setProjectId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
             },
             {
-              label: '收费类别',
-              value: 'type',
+              label: '收费类型',
+              value: 'categoryId',
               type: 'select',
-              list: 'cType',
+              list: 'feesCategoriesList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -69,12 +75,23 @@
       };
     },
     async created() {
-      this.listTypeInfo.bType = await useDictionary('CLTTP');
+      this.listTypeInfo.feesCategoriesList = await this.getSelectData({ apiName: 'feeCategoriesList' });
+      const { projectId, projectList } = await useProjectList();
+      this.formData.data.projectId = projectId;
+      this.listTypeInfo.projectList = projectList;
+      await useSearch(this.formData.data);
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       async handleClick(evName) {
         switch (evName) {
           case 'search':
+            useSearch(this.formData.data);
+            useProject(this.formData.data.projectId);
+            this.$emit('search');
+            break;
+          case 'reset':
+            await this.formData.ref.resetFields();
             useSearch(this.formData.data);
             break;
           default:

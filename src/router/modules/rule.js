@@ -1,17 +1,33 @@
+import tabsEnum from '@/enums/tabsEnum';
+
 export default [
   {
     path: '/rule',
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '计费平台',
-      icon: 'sun',
+      icon: 'menu-rule',
     },
     children: [
       {
-        path: '/rule/layout',
+        path: '/rule/charge/1',
         redirect: '/rule/charge',
         meta: {
-          title: '基本费收费项目',
+          title: '违约金方案',
+        },
+      },
+      {
+        path: '/rule/charge/2',
+        redirect: '/rule/charge',
+        meta: {
+          title: '基本收费项目',
+        },
+      },
+      {
+        path: '/rule/charge/layout',
+        redirect: '/rule/charge',
+        meta: {
+          title: '分摊方案',
         },
       },
       {
@@ -20,7 +36,8 @@ export default [
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           hidden: true,
-          activeMenu: '/rule/layout',
+          activeMenu: '/rule/charge/layout',
+          tabsEnum: tabsEnum.charge,
         },
         children: [
           {
@@ -29,8 +46,7 @@ export default [
             meta: {
               title: '收费类别',
               typeName: 'charge-type',
-              activeMenu: '/rule/layout',
-              parentPath: '/rule/charge',
+              activeMenu: '/rule/charge/layout',
             },
           },
           {
@@ -39,8 +55,7 @@ export default [
             meta: {
               title: '收费类关联',
               typeName: 'charge-link',
-              activeMenu: '/rule/layout',
-              parentPath: '/rule/charge',
+              activeMenu: '/rule/charge/layout',
             },
           },
         ],

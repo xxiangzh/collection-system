@@ -11,15 +11,15 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const uploadUrls = {
-  page: 'page/upload',
+  'charge-type': 'fee/product/upload',
 };
 
 const exportUrls = {
-  page: 'page/export/excel',
+  'charge-type': 'fee/product/export/excel',
 };
 
 const exportTemplateUrls = {
-  page: 'page/export/template',
+  'charge-type': 'fee/product/export/template',
 };
 
 export default {

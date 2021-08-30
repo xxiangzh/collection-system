@@ -26,7 +26,8 @@ const getters = {};
  */
 const actions = {
   updateData({ dispatch }, payload, text = UPDATE_TEXT) {
-    const { params = {}, typeName = router.currentRoute.meta?.typeName } = payload;
+    const { params = {} } = payload;
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
     return new Promise(async (resolve, reject) => {
       try {

@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   'charge-type': 'fee/category/page',
+  'charge-link': 'fee/product/relation/page',
 };
 
 export default {

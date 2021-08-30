@@ -4,11 +4,11 @@ const baseUrl = () => {
     case 'production':
       return '';
     case 'test':
-      return 'https://api-gateway.shenzhenpoly.com';
+      return 'https://gateway-test.itianding.com';
     case 'mock':
       return '';
     default:
-      return 'https://api-gateway.shenzhenpoly.com';
+      return 'http://192.168.18.108:8004';
   }
 };
 
@@ -16,13 +16,14 @@ const baseUrl = () => {
  * service 接口访问的二级域名前缀
  * @base 基础
  * @config 配置中心
- * @auth 认证
+ * @core 认证
  * @file 文件上传
  */
 export const service = {
   base: '/bop-charge',
-  config: '/bop-config',
-  auth: '/security-auth2',
+  portal: '/bop-portal',
+  core: '/bop-core',
+  config: '/bop-base',
   file: '/bop-file',
 };
 

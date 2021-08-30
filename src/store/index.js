@@ -11,6 +11,8 @@ import updates from './modules/updates';
 import upload from './modules/upload';
 import selects from './modules/selects';
 import dictionary from './modules/dictionary';
+import menu from './modules/menu';
+import project from './modules/project';
 
 Vue.use(Vuex);
 
@@ -30,6 +32,8 @@ export default new Vuex.Store({
     upload,
     selects,
     dictionary,
+    menu,
+    project,
   },
   strict: debug,
   plugins: debug ? [createLogger()] : [],

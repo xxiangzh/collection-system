@@ -1,8 +1,8 @@
 /*
  * @Author: LenGxin
  * @Date: 2021-07-19 14:58:06
- * @Last Modified by: liying
- * @Last Modified time: 2021-07-29
+ * @Last Modified by: ChenJing
+ * @Last Modified time: 2021-08-12 10:51:17
  * @Description: 删除模块
  */
 
@@ -10,6 +10,7 @@ import dApi from '@/api/deletes';
 import router from '@/router';
 import { Message, MessageBox } from 'element-ui';
 import { DELETE_TEXT } from '../Enums';
+import { SET_QUERY } from '../mutation-types/common';
 
 const state = () => ({});
 
@@ -24,10 +25,16 @@ const getters = {};
  * @text 自定义提示文本
  */
 const actions = {
-  async deleteData({ dispatch }, payload, deleteText = DELETE_TEXT) {
-    const { params = {}, typeName = router.currentRoute.meta?.typeName } = payload;
+  async deleteData({ dispatch, rootState, commit }, payload, deleteText = DELETE_TEXT) {
+    const { id } = payload;
     const text = payload?.text || deleteText;
-    return new Promise((resolve, reject) => {
+    const {
+      table: { total },
+      common: { tableQuery },
+    } = rootState;
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const refresh = payload?.refresh ?? true;
+    return new Promise(async (resolve, reject) => {
       try {
         MessageBox.confirm(`${text}`, '提示', {
           confirmButtonText: '确定',
@@ -37,9 +44,19 @@ const actions = {
           roundButton: true,
         })
           .then(async () => {
-            await dApi.delete({ ...params }, typeName);
+            await dApi.delete({ id }, typeName);
             Message.success('删除成功！');
             resolve(true);
+            /**
+             * 处理删除分页逻辑
+             */
+            if (total % tableQuery.pageSize && tableQuery.pageNo > 1) {
+              const PAGE_NO = tableQuery.pageNo - 1;
+              commit(`common/${SET_QUERY}`, { ...tableQuery, pageNo: PAGE_NO }, { root: true });
+            }
+            if (!refresh) {
+              return false;
+            }
             dispatch('table/getTableData', { typeName }, { root: true });
           })
           .catch((err) => {

@@ -1,0 +1,185 @@
+<template>
+  <el-dialog
+    :title="dialogTitle"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="860px"
+    @close="handleClick('cancel')"
+    top="20px"
+  >
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :list-type-info="listTypeInfo"
+      @handleClick="handleClick"
+      @handleEvent="handleEvent"
+      label-width="140px"
+      class="form-col-2"
+    >
+      <template v-slot:form-isInvoice>
+        <el-radio
+          v-for="(i, index) in listTypeInfo.orList"
+          :key="index"
+          v-model="form.isInvoice"
+          :label="i.value"
+          @change="(val) => invoiceToggleStatus(val)"
+          >{{ i.label }}</el-radio
+        >
+      </template>
+      <template v-slot:form-isCollection>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isCollection" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
+      <template v-slot:form-isLadderPrice>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isLadderPrice" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
+      <template v-slot:form-price>
+        <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
+      </template>
+    </elm-form>
+    <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
+      ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)"
+    /></div>
+    <span slot="footer" class="flex-center">
+      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="handleClick('save')">确 定</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
+  import { OR, UNITLIST, TAXRATE } from '@/enums/commonEnum';
+  import { RULES, FEERULES, FIELD_LIST } from '../constant/childFields.js';
+  import { saveChild } from '../service/interactors.js';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    computed: {
+      dialogTitle() {
+        return this.updateRow?.isEdit ? '修改子收费类别' : `新建子收费类别`;
+      },
+      isLadderShow() {
+        return this.formData.fieldList[12].show && this.form.isLadderPrice;
+      },
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        listTypeInfo: {
+          feesRulesList: [],
+          taxRateList: TAXRATE,
+          unitList: UNITLIST,
+          orList: OR,
+        },
+        form: {
+          categoryId: '',
+          code: '',
+          description: '',
+          feeRuleId: '',
+          isCollection: false,
+          isInvoice: false,
+          isLadderPrice: false,
+          ladderPrice: [],
+          ladderPriceNum: '',
+          name: '',
+          penaltyRuleId: 0,
+          price: null,
+          projectId: '',
+          projectName: '',
+          taxCode: '',
+          taxRate: '',
+          unit: '',
+        },
+        formData: {
+          ref: null,
+          rules: RULES,
+          fieldList: FIELD_LIST,
+        },
+      };
+    },
+    async created() {
+      const { projectId, projectName } = await useProject();
+      this.form.projectId = projectId;
+      this.form.projectName = projectName;
+      this.listTypeInfo.feesRulesList = await this.getSelectData({ apiName: 'feeRulesList' });
+    },
+    mounted() {
+      this.form = { ...this.form, ...this.updateRow };
+      this.invoiceToggleStatus(this.form.isInvoice);
+      this.feeToggleStatus(this.form.feeRuleId);
+    },
+    watch: {
+      isLadderShow: {
+        handler(val) {
+          this.ladderToggleStatus(val);
+        },
+        immediate: true,
+      },
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      /**
+       * @handleEvent 处理表单change事件
+       * @handleClick 处理表单点击事件
+       */
+      handleEvent(ev, value) {
+        if (ev === 'feeRule') {
+          this.feeToggleStatus(value);
+        }
+      },
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            await this.formData.ref.validate();
+            this.$refs.ladder ? await this.$refs.ladder.validate() : '';
+            await saveChild(this.form);
+            this.$emit('input', false);
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+
+      /**
+       * @feeToggleStatus 按走表计费方式切换状态
+       * @invoiceToggleStatus 是否开具发票切换状态
+       * @ladderToggleStatus 计费单价状态
+       * @val 值
+       */
+      feeToggleStatus(val) {
+        this.formData.fieldList[12].show = val === 4;
+      },
+      invoiceToggleStatus(val) {
+        const arr = ['taxCode', 'taxRate', 'unit', 'description'];
+        this.formData.fieldList.forEach((i) => {
+          if (arr.includes(i.value)) {
+            i.el.disabled = !val;
+            this.formData.rules = val ? { ...this.formData.rules, ...FEERULES } : { ...this.formData.rules };
+          }
+        });
+      },
+      ladderToggleStatus(val) {
+        this.formData.fieldList[13].show = !val;
+        this.formData.fieldList[14].show = val;
+      },
+    },
+  };
+</script>

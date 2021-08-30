@@ -1,5 +1,5 @@
 <template>
-  <div class="search-form">
+  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -7,103 +7,94 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
+      @handleEvent="handleEvent"
       @handleClick="handleClick"
       inline
-      label-width="100px"
-    >
-    </elm-form>
-  </div>
+      label-width="90px"
+    />
+  </search-layout>
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
+  import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
+  import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
     name: 'SearchForm',
+    components: {
+      SearchLayout,
+    },
     data() {
       return {
+        fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          cType: [],
-          bType: [],
+          companyList: [],
+          cityList: [],
+          projectManageList: [],
+          linkObjectList: [],
+          projectList: [],
         },
         formData: {
           ref: null,
           data: {
-            projectName: '',
-            parkName: '',
-            type: null,
-            businessType: null,
-            ownerName: '',
+            companyId: '',
+            cityCode: '',
+            masterOrganizationId: '',
+            chargeObjectNameNo: '',
+            chargeObjectType: '',
+            customerName: '',
+            projectId: '',
           },
           rules: {},
-          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
-          fieldList: [
-            {
-              label: '物业项目',
-              value: 'projectName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '车场名称',
-              value: 'parkName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '车位类型',
-              value: 'type',
-              type: 'select',
-              list: 'cType',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '业务分类',
-              value: 'businessType',
-              type: 'select',
-              list: 'bType',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '产权人名称',
-              value: 'ownerName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              type: 'button',
-              className: 'form-item--btns',
-            },
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
           ],
+          fieldList: [],
         },
       };
     },
-    async created() {
-      this.listTypeInfo.bType = await useDictionary('CLTTP');
+    created() {
+      this.getSelect();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async getSelect() {
+        const { projectId, projectList } = await useProjectList(this.formData.data);
+        this.listTypeInfo.projectList = projectList;
+        this.formData.data.projectId = projectId;
+        useSearch(this.formData.data);
+        this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
+        this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
+        this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
+        this.listTypeInfo.linkObjectList = await useDictionary('SPTPE');
+      },
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'companyList':
+          case 'cityList':
+          case 'projectManageList':
+            const { projectId, projectList } = await useProjectList(this.formData.data);
+            this.listTypeInfo.projectList = projectList;
+            this.formData.data.projectId = projectId;
+            break;
+          default:
+            break;
+        }
+      },
       async handleClick(evName) {
         switch (evName) {
           case 'search':
+            console.log(this.formData.data);
+            useSearch(this.formData.data);
+            useProject(this.formData.data.projectId);
+            break;
+          case 'reset':
+            await this.formData.ref.resetFields();
             useSearch(this.formData.data);
             break;
           default:

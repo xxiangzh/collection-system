@@ -1,0 +1,135 @@
+import Api from '@/api/user';
+import router from '@/router';
+import defaultSettings from 'configs/defaultSettings';
+import { getSystemId } from '@/utils/auth';
+
+function getMenuPath(tree) {
+  // 无需做权限path
+  const paths = defaultSettings.globalRouteAuth;
+  function recurs(data) {
+    data.forEach((i) => {
+      paths.push(i.path);
+      if (i.children) {
+        recurs(i.children);
+      }
+    });
+  }
+  recurs(tree || []);
+  return paths;
+}
+
+// 删除按钮node
+function deleteChildrenNode(menuData, type) {
+  for (const v of menuData) {
+    if (v.nodeType === type) {
+      v.children ? (v.children = undefined) : v.children;
+    } else {
+      v.children ? deleteChildrenNode(v.children, type) : null;
+    }
+  }
+  return menuData;
+}
+
+function entities(menuData) {
+  let data = {
+    title: defaultSettings.title,
+    logoUrl: defaultSettings.logoUrl,
+    children: [],
+  };
+  if (menuData && menuData.length) {
+    const { title, icon, children } = menuData[0];
+    data = {
+      title: title || defaultSettings.title,
+      logoUrl: icon || defaultSettings.logoUrl,
+      children: children || [],
+    };
+  }
+  return data;
+}
+
+const state = () => ({
+  buttonData: {},
+  menuData: router.options.routes[0].children,
+  menuPath: [],
+  systemInfo: {
+    title: defaultSettings.title,
+    logoUrl: defaultSettings.logoUrl,
+  },
+});
+
+const getters = {};
+
+// actions
+const actions = {
+  /**
+   * 获取菜单按钮权限
+   */
+  async getAuth({ dispatch }) {
+    await dispatch('getMenuData');
+    await dispatch('getBtnAuth');
+  },
+
+  /**
+   * 获取菜单权限
+   * @appId 应用id
+   */
+  async getMenuData({ commit }) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const { data } = await Api.menuData({ appId: getSystemId() });
+        const { title, logoUrl, children } = entities(data);
+        const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
+        const menuPath = getMenuPath(children); // 菜单权限
+
+        commit('SET_MENU_DATA', menuData);
+        commit('SET_MENU_PATH_DATA', menuPath);
+        // 系统详细信息
+        commit('SET_SYSTEM_INFO', {
+          title,
+          logoUrl,
+        });
+
+        resolve(true);
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  /**
+   * 获取按钮权限
+   * @appId 应用id
+   */
+  async getBtnAuth({ commit }) {
+    try {
+      const { data } = await Api.buttonAuthByApp({ appId: getSystemId() });
+      commit('SET_BUTTON_DATA', data);
+    } catch (error) {
+      console.log('按钮权限：', error);
+    }
+  },
+};
+
+// mutations
+const mutations = {
+  SET_BUTTON_DATA(state, payload) {
+    state.buttonData = payload;
+  },
+  SET_MENU_DATA(state, payload) {
+    state.menuData = payload;
+  },
+  SET_MENU_PATH_DATA(state, payload) {
+    state.menuPath = payload;
+  },
+  SET_SYSTEM_INFO(state, payload) {
+    state.systemInfo = payload;
+  },
+};
+
+export default {
+  namespaced: true,
+  state,
+  getters,
+  actions,
+  mutations,
+};

@@ -17,7 +17,8 @@ const getters = {};
 
 const actions = {
   async getStatisticData({ commit, rootState }, payload) {
-    const { params = {}, typeName = router.currentRoute.meta?.typeName } = payload;
+    const params = payload?.params || {};
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const { keywords } = rootState.common;
     try {
       const { data } = await sApi.statistic({ ...keywords, ...params }, typeName);

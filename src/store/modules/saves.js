@@ -26,12 +26,13 @@ const getters = {};
  */
 const actions = {
   async saveData({ dispatch }, payload, text = ADD_TEXT) {
-    const { params = {}, typeName = router.currentRoute.meta?.typeName } = payload;
+    const { params } = payload;
+    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
     try {
       await sApi.save({ ...params }, typeName);
       Message.success(TEXT);
-      dispatch('table/getTableData', { root: true });
+      dispatch('table/getTableData', { typeName }, { root: true });
     } catch (error) {
       console.log('新增报错信息：', error);
     }
