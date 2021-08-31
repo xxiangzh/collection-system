@@ -18,6 +18,7 @@
       @handleEvent="handleEvent"
       label-width="140px"
       class="form-col-2"
+      :disabled="disabled"
     >
       <template v-slot:form-isInvoice>
         <el-radio
@@ -44,9 +45,9 @@
       </template>
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
-      ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)"
+      ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
     /></div>
-    <span slot="footer" class="flex-center">
+    <span slot="footer" class="flex-center" v-if="!disabled">
       <el-button @click="dialogVisible = false">取 消</el-button>
       <el-button type="primary" @click="handleClick('save')">确 定</el-button>
     </span>
@@ -56,7 +57,8 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { OR, UNITLIST, TAXRATE } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { OR, TAXRATE } from '@/enums/commonEnum';
   import { RULES, FEERULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
 
@@ -70,10 +72,14 @@
     },
     computed: {
       dialogTitle() {
+        if (this.updateRow?.detail) return '查看子收费类别';
         return this.updateRow?.isEdit ? '修改子收费类别' : `新建子收费类别`;
       },
       isLadderShow() {
         return this.formData.fieldList[12].show && this.form.isLadderPrice;
+      },
+      disabled() {
+        return this.updateRow?.detail;
       },
     },
     data() {
@@ -82,7 +88,7 @@
         listTypeInfo: {
           feesRulesList: [],
           taxRateList: TAXRATE,
-          unitList: UNITLIST,
+          unitList: [],
           orList: OR,
         },
         form: {
@@ -116,6 +122,7 @@
       this.form.projectId = projectId;
       this.form.projectName = projectName;
       this.listTypeInfo.feesRulesList = await this.getSelectData({ apiName: 'feeRulesList' });
+      this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
       this.form = { ...this.form, ...this.updateRow };

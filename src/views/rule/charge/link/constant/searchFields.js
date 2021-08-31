@@ -17,17 +17,8 @@ export const FIELD_LIST = [
   {
     label: '城市',
     value: 'cityCode',
-    type: 'select',
-    list: 'cityList',
-    event: 'cityList',
+    type: 'slot',
     hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '项管中心',
@@ -52,9 +43,6 @@ export const FIELD_LIST = [
     defaultProps: {
       label: 'label',
       value: 'value',
-    },
-    el: {
-      clearable: true,
     },
   },
   {

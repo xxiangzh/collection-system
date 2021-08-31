@@ -59,6 +59,10 @@
             this.parentRow = { ...row, isEdit: true };
             this.parentDialogShow = true;
             break;
+          case 'detail':
+            this.parentRow = { ...row, detail: true, isEdit: true };
+            this.parentDialogShow = true;
+            break;
           case 'delete':
             this.deleteData({ id: row.id });
             break;
@@ -68,6 +72,10 @@
             break;
           case 'childEdit':
             this.childRow = { ...row, isEdit: true };
+            this.childDialogShow = true;
+            break;
+          case 'childDetail':
+            this.childRow = { ...row, detail: true, isEdit: true };
             this.childDialogShow = true;
             break;
           case 'childDelete':

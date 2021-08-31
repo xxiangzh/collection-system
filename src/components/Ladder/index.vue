@@ -1,8 +1,8 @@
 <template>
-  <div class="ladder-main">
+  <div class="ladder-main" :class="{ 'ladder-disabled': disabled }">
     <div class="ladder-tip"><span>*</span>区间用量包含下限用量不包含上限用量</div>
     <div class="ladder-content">
-      <el-form :model="form" ref="ladder" label-width="0px" class="ladder">
+      <el-form :model="form" ref="ladder" label-width="0px" class="ladder" :disabled="disabled">
         <div class="ladder-item" v-for="(item, index) in data" :key="index">
           <!-- 起始 -->
           <div class="ladder-item-num first" v-if="index === 0">0</div>
@@ -30,6 +30,10 @@
       value: {
         type: Array,
         default: () => [],
+      },
+      disabled: {
+        type: Boolean,
+        default: false,
       },
     },
     data() {
@@ -78,10 +82,12 @@
     },
     methods: {
       async handleAdd() {
+        if (this.disabled) return false;
         await this.$refs.ladder.validate();
         this.data.push({ start: '', price: '' });
       },
       handleMinus(index) {
+        if (this.disabled) return false;
         this.data.splice(index, 1);
       },
       handleBlur() {
@@ -129,6 +135,11 @@
     margin-top: 53px;
     margin-left: 36px;
     color: #1b355a;
+
+    &-disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
 
     &-item {
       display: flex;

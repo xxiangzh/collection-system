@@ -4,13 +4,17 @@
  * Date: 2018/12/15
  * Description: 文件描述
  */
+import store from '@/store';
+import router from '@/router';
+
 export default {
   install(Vue) {
-    Vue.directive('roleBtn', {
+    Vue.directive('permission', {
       inserted: (el, binding) => {
-        const roleArr = binding.value;
-        const userRole = JSON.parse(localStorage.getItem('info')).role;
-        if (roleArr && roleArr.indexOf(userRole) !== -1) {
+        const buttonData = store.state.menu?.buttonData;
+        const btnArr = buttonData[router.currentRoute.path] || [];
+        const btnCode = binding.value;
+        if (btnArr && btnArr.length && btnArr.includes(btnCode)) {
           return false;
         } else {
           el.parentNode.removeChild(el);

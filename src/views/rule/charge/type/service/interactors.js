@@ -1,5 +1,4 @@
 import { Message, MessageBox } from 'element-ui';
-import { useProject } from '@/hooks/event/useProject';
 import { formTranslators, childTableTranslators } from './translators';
 import Api from './api';
 
@@ -9,17 +8,16 @@ import Api from './api';
  * @categoryName 上级类型名称
  * @resolve 局部挂在父节点方法
  */
-export async function getChildTable({ categoryId, categoryName }, resolve) {
+export async function getChildTable({ categoryId, categoryName, projectId }, resolve) {
   const { data } = await Api.baseApi(
     {
       categoryId,
       pageNo: 1,
       pageSize: 1000,
-      projectId: useProject().projectId,
+      projectId,
     },
     'feeProductList'
   );
-  // return childTableTranslators(data, { categoryName, resolve });
   if (resolve) {
     resolve(childTableTranslators(data, { categoryName, resolve }));
   }
@@ -45,7 +43,6 @@ export async function saveChild(form) {
  * 关联对象list
  */
 export async function linkObjectList(params) {
-  console.log(params);
   const { data } = await Api.baseApi(params, 'linkObject');
   return data;
 }

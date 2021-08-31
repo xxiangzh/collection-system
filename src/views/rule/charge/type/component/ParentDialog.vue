@@ -16,6 +16,7 @@
       :btnList="formData.btnList"
       @handleClick="handleClick"
       label-width="140px"
+      :disabled="disabled"
     >
       <template v-slot:form-isEnergy>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
@@ -41,7 +42,11 @@
     },
     computed: {
       dialogTitle() {
+        if (this.updateRow?.detail) return '查看收费类别';
         return this.updateRow?.isEdit ? '修改收费类别' : `新建收费类别`;
+      },
+      disabled() {
+        return this.updateRow?.detail;
       },
     },
     data() {

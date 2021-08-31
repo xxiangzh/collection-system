@@ -91,8 +91,8 @@
       // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
       const chargeObjectList = await useDictionary('SPTPE');
       this.listTypeInfo.chargeObjectList = {
-        SPTPE01: chargeObjectList.SPTPE01,
-        SPTPE02: chargeObjectList.SPTPE02,
+        PLANHOUSE: chargeObjectList.PLANHOUSE,
+        EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
       };
       const { projectId, projectName } = await useProject();
       this.form = {
@@ -130,7 +130,7 @@
        */
       handleEvent(ev, value) {
         if (ev === 'chargeObject') {
-          this.columns = value === 'SPTPE01' ? [...ROOM_COLUMNS] : [...CAR_COLUMNS];
+          this.columns = value === 'PLANHOUSE' ? [...ROOM_COLUMNS] : [...CAR_COLUMNS];
           this.getTableList();
         }
       },

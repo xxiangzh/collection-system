@@ -27,6 +27,14 @@ export default {
       data,
     });
   },
+  // 省市区接口
+  regionList(data) {
+    return request({
+      url: `${config}/config/adminArea/listByParentCode`,
+      method: 'post',
+      data,
+    });
+  },
   // 收费一级类别
   feeCategoriesList(data) {
     return request({

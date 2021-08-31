@@ -36,7 +36,7 @@
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
+            // { label: '重置', type: 'default', event: 'reset' },
           ],
           fieldList: [
             {
@@ -48,9 +48,6 @@
               defaultProps: {
                 label: 'label',
                 value: 'value',
-              },
-              el: {
-                clearable: true,
               },
             },
             {
@@ -87,7 +84,7 @@
         switch (evName) {
           case 'search':
             useSearch(this.formData.data);
-            useProject(this.formData.data.projectId);
+            useProject('set', this.formData.data.projectId);
             this.$emit('search');
             break;
           case 'reset':

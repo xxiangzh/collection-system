@@ -1,7 +1,7 @@
 <template>
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
-      <svg-icon name="sun"></svg-icon>
+      <svg-icon name="warning"></svg-icon>
       收费类别 <span>{{ total }}</span> 个
     </div>
     <elm-table
@@ -27,6 +27,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { COLUMNS } from '../constant/columns';
   import { getChildTable } from '../service/interactors';
 
@@ -101,6 +102,7 @@
       getTableList() {
         this.getTableData();
       },
+      // TODO: 表格懒加载实现重载
       toggleRowExpansion() {
         // console.log(this.$refs.tablee.store.states)
         // this.$refs.table.store.states.treeData = {};
@@ -110,8 +112,7 @@
       },
       async load(row, treeNode, resolve) {
         row.resolve = resolve;
-        await getChildTable({ categoryId: row.id, categoryName: row.name }, resolve);
-        // resolve(childData);
+        await getChildTable({ categoryId: row.id, categoryName: row.name, projectId: useProject().projectId }, resolve);
       },
     },
   };

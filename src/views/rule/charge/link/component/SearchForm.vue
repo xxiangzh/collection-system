@@ -11,13 +11,18 @@
       @handleClick="handleClick"
       inline
       label-width="90px"
-    />
+    >
+      <template v-slot:form-cityCode>
+        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" />
+      </template>
+    </elm-form>
   </search-layout>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
+  import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -27,6 +32,7 @@
     name: 'SearchForm',
     components: {
       SearchLayout,
+      ElmCascader,
     },
     data() {
       return {
@@ -52,7 +58,7 @@
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
+            // { label: '重置', type: 'default', event: 'reset' },
           ],
           fieldList: [],
         },
@@ -72,6 +78,10 @@
         this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         this.listTypeInfo.linkObjectList = await useDictionary('SPTPE');
+      },
+      handleChange(val) {
+        this.formData.data.cityCode = val.cityCode;
+        this.handleEvent('cityList');
       },
       async handleEvent(ev) {
         switch (ev) {

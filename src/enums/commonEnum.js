@@ -35,16 +35,3 @@ export const TAXRATE = {
     value: 16,
   },
 };
-
-const UNITARR = ['户', '平方米', '立方米', '吨', '度', '升', '天', '天/平方米'];
-let UNITOBJ = {};
-UNITARR.forEach((i) => {
-  UNITOBJ = {
-    ...UNITOBJ,
-    [i]: {
-      label: i,
-      value: i,
-    },
-  };
-});
-export const UNITLIST = UNITOBJ;
