@@ -31,11 +31,11 @@ export const service = {
 export const unifiedURI = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return 'https://portal.shenzhenpoly.com/';
+      return 'http://portal-test.itianding.com/';
     case 'test':
-      return 'http://unified.shenzhenpoly.com/';
+      return 'http://portal-test.itianding.com/';
     default:
-      return 'http://unified.shenzhenpoly.com/';
+      return 'http://192.168.18.108:6006/';
   }
 };
 
