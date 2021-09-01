@@ -10,24 +10,10 @@ export default [
     },
     children: [
       {
-        path: '/rule/charge/1',
-        redirect: '/rule/charge',
-        meta: {
-          title: '违约金方案',
-        },
-      },
-      {
-        path: '/rule/charge/2',
-        redirect: '/rule/charge',
-        meta: {
-          title: '基本收费项目',
-        },
-      },
-      {
         path: '/rule/charge/layout',
         redirect: '/rule/charge',
         meta: {
-          title: '分摊方案',
+          title: '基本收费项目',
         },
       },
       {
@@ -35,7 +21,7 @@ export default [
         redirect: '/rule/charge/type',
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
-          hidden: true,
+          isHidden: true,
           activeMenu: '/rule/charge/layout',
           tabsEnum: tabsEnum.charge,
         },

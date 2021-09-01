@@ -1,10 +1,10 @@
 <template>
-  <div v-if="!item.meta || !item.meta.hidden">
+  <div v-if="!item.meta || !item.meta.isHidden">
     <template v-if="isLinkMenu">
       <sidebar-item-link v-if="nodeChild.meta" :to="nodeChild.path">
         <el-menu-item :index="nodeChild.path" class="menu-item">
           <template slot="title">
-            <svg-icon v-if="nodeChild.meta.icon" :name="nodeChild.meta.icon" />
+            <img v-if="nodeChild.meta.icon" :src="nodeChild.meta.icon" />
             <span v-if="nodeChild.meta.title">{{ nodeChild.meta.title }}</span>
           </template>
         </el-menu-item>
@@ -13,7 +13,7 @@
     <template v-else>
       <el-submenu :index="item.path" class="menu-submenu">
         <template slot="title">
-          <svg-icon v-if="item.meta && item.meta.icon" :name="item.meta.icon" />
+          <img v-if="item.meta && item.meta.icon" :src="item.meta.icon" />
           <img v-else-if="item.meta && item.meta.iconUrl" :src="item.meta.iconUrl" />
           <span v-if="item.meta && item.meta.title">{{ item.meta.title }}</span>
         </template>
@@ -27,7 +27,6 @@
 
 <script>
   import { Submenu, MenuItem } from 'element-ui';
-  import SvgIcon from '@/components/SvgIcon/index.vue';
   import SidebarItemLink from './SidebarItemLink.vue';
 
   export default {
@@ -36,7 +35,6 @@
       [Submenu.name]: Submenu,
       [MenuItem.name]: MenuItem,
       SidebarItemLink,
-      SvgIcon,
     },
     props: {
       item: {
@@ -52,7 +50,7 @@
       showingChildNumber() {
         if (this.item.children) {
           const showingChildren = this.item.children.filter((item) => {
-            if (item.meta && item.meta.hidden) {
+            if (item.meta && item.meta.isHidden) {
               return false;
             }
             return true;

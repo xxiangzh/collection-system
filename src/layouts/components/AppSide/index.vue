@@ -7,8 +7,8 @@
     }"
   >
     <div class="sidebar-logo" v-show="!isCollapse">
-      <img :src="logo" />
-      <span>{{ defaultSettings.title }}</span>
+      <img :src="systemInfo.logoUrl" />
+      <span>{{ systemInfo.title }}</span>
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
@@ -20,9 +20,10 @@
         :background-color="defaultSettings.menuBg"
         :text-color="defaultSettings.menuText"
         :active-text-color="defaultSettings.menuActiveText"
+        :unique-opened="true"
       >
         <sidebar-item
-          v-for="route in routes"
+          v-for="route in menuData"
           :key="route.path"
           :item="route"
           :base-path="route.path"
@@ -35,6 +36,7 @@
 </template>
 
 <script>
+  import { mapState } from 'vuex';
   import { Aside, Menu, Scrollbar } from 'element-ui';
   import defaultSettings from 'configs/defaultSettings';
   import SidebarItem from './SidebarItem.vue';
@@ -54,9 +56,10 @@
       },
     },
     computed: {
-      routes() {
-        return this.$router.options.routes[0].children;
-      },
+      ...mapState({
+        menuData: (state) => state.menu.menuData,
+        systemInfo: (state) => state.menu.systemInfo,
+      }),
       activeMenu() {
         const { meta, path } = this.$route;
         return meta.activeMenu ? meta.activeMenu : path;

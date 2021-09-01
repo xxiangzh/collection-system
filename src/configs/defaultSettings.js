@@ -5,6 +5,6 @@ const settings = {
   title: '田丁收费系统',
   logoUrl: new URL('../assets/logo.png', import.meta.url),
   globalRouteAuth: ['/', '/error-page/403', '/error-page/404', '/index'],
-  systemId: 2,
+  systemId: 8,
 };
 export default settings;
