@@ -112,7 +112,8 @@
         background: $menuActiveBg !important;
       }
 
-      .svg-icon {
+      .svg-icon,
+      img {
         width: 24px !important;
         height: 24px !important;
         margin-right: 5px;
