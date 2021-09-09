@@ -23,10 +23,10 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '违约金计算方案',
+    label: '违约金比例',
     width: 180,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.penaltyRuleName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.penaltyRatio ?? '-'}</span>,
   },
   {
     label: '计费单价',

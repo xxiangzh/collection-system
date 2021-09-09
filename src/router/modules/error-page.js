@@ -4,14 +4,14 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '异常页',
-      hidden: true,
+      isHidden: true,
     },
     children: [
       {
         path: '/error-page/:status',
         component: () => import('@/views/error-page/index.vue'),
         meta: {
-          hidden: true,
+          isHidden: true,
         },
         props: true,
       },

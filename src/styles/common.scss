@@ -113,6 +113,12 @@ $ButtonText: #606266;
       line-height: 14px;
     }
   }
+  .el-input-number.is-without-controls {
+    width: 240px;
+    .el-input__inner{
+      text-align: left;
+    }
+  }
 }
 
 .form-col-2 {

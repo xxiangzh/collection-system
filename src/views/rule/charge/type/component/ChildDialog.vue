@@ -102,7 +102,7 @@
           ladderPrice: [],
           ladderPriceNum: '',
           name: '',
-          penaltyRuleId: 0,
+          penaltyRatio: undefined,
           price: null,
           projectId: '',
           projectName: '',

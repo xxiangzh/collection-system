@@ -93,18 +93,17 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '违约金计算方案',
-    value: 'penaltyRuleId',
-    type: 'select',
-    list: 'productLineList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '违约金比例',
+    value: 'penaltyRatio',
+    type: 'inputNumber',
     required: true,
     el: {
+      placeholder: '请输入违约金比例',
+      precision: 2,
+      min: 0,
+      max: 1,
+      controls: false,
       clearable: true,
-      disabled: true,
     },
   },
   {
