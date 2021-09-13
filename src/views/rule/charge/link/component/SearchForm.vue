@@ -56,10 +56,7 @@
             projectId: '',
           },
           rules: {},
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            // { label: '重置', type: 'default', event: 'reset' },
-          ],
+          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: [],
         },
       };

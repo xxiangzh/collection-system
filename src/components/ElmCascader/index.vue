@@ -61,7 +61,7 @@
     },
     watch: {
       value: {
-        handle(val) {
+        handler(val) {
           this.cascaderVal = [...val];
           this.handleChange([...val]);
         },

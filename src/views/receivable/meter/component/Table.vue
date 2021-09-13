@@ -1,0 +1,81 @@
+<template>
+  <div class="table">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      已抄表读数 <span>{{ statistData.readCount || 0 }}</span> 条， 未抄表读数<span> {{ statistData.unReadCount || 0 }}</span>
+      条
+    </div>
+    <elm-table
+      border
+      @pageChange="getTableList"
+      :columns="columns"
+      :data="tableData"
+      :total="total"
+      :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
+      :highlight-current-row="false"
+    />
+  </div>
+</template>
+
+<script lang="jsx">
+  import { mapActions, mapState } from 'vuex';
+  import { SET_QUERY } from '@/store/mutation-types/common.js';
+  import { COLUMNS } from '../constant/columns';
+
+  export default {
+    name: 'PageTable',
+    computed: {
+      ...mapState({
+        total: (state) => state.table.total,
+        tableData: (state) => state.table.tableData,
+        statistData: (state) => state.statistics.statistData,
+      }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
+    },
+    data() {
+      return {
+        columns: [
+          ...COLUMNS,
+          {
+            label: '操作',
+            width: 150,
+            prop: 'name',
+            fixed: 'right',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    修改
+                  </el-button>
+                  <el-button
+                    type="delete"
+                    size="medium"
+                    disabled={row.isLock}
+                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
+                  >
+                    取消锁定
+                  </el-button>
+                </div>
+              );
+            },
+          },
+        ],
+      };
+    },
+    methods: {
+      ...mapActions('table', ['getTableData']),
+      ...mapActions('statistics', ['getStatisticData']),
+      getTableList() {
+        this.getTableData();
+      },
+    },
+  };
+</script>

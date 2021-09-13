@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   'charge-type': 'fee/category/update',
+  'receivable-meter': 'meter/reading/update',
 };
 
 export default {

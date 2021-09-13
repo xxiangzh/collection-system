@@ -1,0 +1,92 @@
+export const COLUMNS = [
+  {
+    label: '物业收费项目',
+    prop: 'projectName',
+    width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼栋单元',
+    prop: 'buildingName',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '房间号',
+    prop: 'roomNo',
+    width: 140,
+  },
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表类型',
+    prop: 'meterType',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '抄表时间',
+    prop: 'readingTime',
+    showOverflowTooltip: true,
+    width: 170,
+  },
+  {
+    label: '上期读数',
+    prop: 'priorPeriod',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '本期读数',
+    prop: 'currentPeriod',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '本期用量',
+    prop: 'periodQuantity',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '倍率',
+    prop: 'magnification',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '金额',
+    prop: 'receivableAmount',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '应收月份',
+    prop: 'receivableDate',
+    showOverflowTooltip: true,
+    width: 170,
+  },
+  {
+    label: '收费项目',
+    prop: 'productName',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '抄表人',
+    prop: 'readingBy',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
+    label: '锁定状态',
+    prop: 'isLock',
+    showOverflowTooltip: true,
+    width: 140,
+    render: (h, { row }) => <span>{row.isLock ? '已锁定' : '未锁定'}</span>,
+  },
+];

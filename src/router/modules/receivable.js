@@ -1,0 +1,43 @@
+export default [
+  {
+    path: '/receivable',
+    component: () => import('@/layouts/BlankLayout.vue'),
+    meta: {
+      title: '应收平台',
+    },
+    children: [
+      {
+        path: '/receivable/config',
+        component: () => import('@/views/receivable/config/index.vue'),
+        meta: {
+          title: '应收配置',
+          typeName: 'receivable-config',
+        },
+      },
+      {
+        path: '/receivable/detail',
+        component: () => import('@/views/receivable/detail/index.vue'),
+        meta: {
+          title: '应收明细',
+          typeName: 'receivable-detail',
+        },
+      },
+      {
+        path: '/receivable/adjust',
+        component: () => import('@/views/receivable/adjust/index.vue'),
+        meta: {
+          title: '应收调整',
+          typeName: 'receivable-adjust',
+        },
+      },
+      {
+        path: '/receivable/meter',
+        component: () => import('@/views/receivable/meter/index.vue'),
+        meta: {
+          title: '抄表读数',
+          typeName: 'receivable-meter',
+        },
+      },
+    ],
+  },
+];

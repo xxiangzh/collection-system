@@ -83,4 +83,12 @@ export default {
       data,
     });
   },
+  // 楼栋列表
+  buildingsList(data) {
+    return request({
+      url: `${core}/open/option/buildings`,
+      method: 'post',
+      data,
+    });
+  },
 };

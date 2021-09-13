@@ -12,14 +12,17 @@ const { base } = service;
 
 const uploadUrls = {
   'charge-type': 'fee/product/upload',
+  'receivable-meter': 'meter/reading/upload',
 };
 
 const exportUrls = {
   'charge-type': 'fee/product/export/excel',
+  'receivable-meter': 'meter/reading/export/excel',
 };
 
 const exportTemplateUrls = {
   'charge-type': 'fee/product/export/template',
+  'receivable-meter': 'meter/reading/export/template',
 };
 
 export default {

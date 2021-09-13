@@ -13,6 +13,10 @@ const { base } = service;
 const urls = {
   'charge-type': 'fee/category/page',
   'charge-link': 'fee/product/relation/page',
+  'receivable-detail': 'receivable/page',
+  'receivable-adjust': 'receivable/adjust/page',
+  'receivable-meter': 'meter/reading/page',
+  'receivable-config': 'receivable/config/page',
 };
 
 export default {

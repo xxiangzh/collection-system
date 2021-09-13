@@ -6,7 +6,6 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '计费平台',
-      icon: 'menu-rule',
     },
     children: [
       {
