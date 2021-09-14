@@ -35,3 +35,17 @@ export const TAXRATE = {
     value: 16,
   },
 };
+
+const DATE = {};
+for (let i = 1; i <= 28; i++) {
+  DATE[i] = {
+    label: `${i}日`,
+    value: i,
+  };
+}
+DATE.L = {
+  label: `最后一天`,
+  value: 'L',
+};
+
+export { DATE };

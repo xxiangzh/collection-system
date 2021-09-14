@@ -1,5 +1,12 @@
 <template>
-  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="1150px">
+  <el-dialog
+    :title="dialogTitle"
+    @close="handleClick('cancel')"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="1150px"
+  >
     <div class="link-dialog">
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -10,6 +17,7 @@
         label-width="140px"
         class="form-col-4"
         label-position="top"
+        @handleClick="handleClick"
       />
       <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" :showPagination="false" />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
@@ -131,7 +139,7 @@
         this.columns = this.columns.map((i) => !i.hidden);
       }
       this.form = { ...this.form, ...this.updateRow };
-      this.feeList = await this.getSelectData({ apiName: 'feeList' });
+      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
       this.feeRelationDetail();
     },
     methods: {
@@ -164,6 +172,17 @@
       async delRow(row) {
         await relationDelete(row.id);
         this.feeRelationDetail();
+      },
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
       },
     },
   };
