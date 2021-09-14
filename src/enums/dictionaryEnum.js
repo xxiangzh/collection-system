@@ -1,6 +1,7 @@
 /**
  *  SPTPE	空间类型
  *  CSTUT 用量单位
+ *  SETPRD 结算周期
  */
 export default {
   SPTPE: {
@@ -11,6 +12,11 @@ export default {
   CSTUT: {
     commit: 'SET_UNIT_ENUMS',
     state: 'unitEnums',
+    option: {},
+  },
+  SETPRD: {
+    commit: 'SET_PERIOD_ENUMS',
+    state: 'periodEnums',
     option: {},
   },
 };

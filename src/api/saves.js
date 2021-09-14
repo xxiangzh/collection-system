@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   'charge-type': 'fee/category/save',
+  'receivable-config': 'receivable/config/save',
 };
 
 export default {

@@ -7,7 +7,6 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
-      @handleEvent="handleEvent"
       @handleClick="handleClick"
       inline
       label-width="90px"
@@ -23,7 +22,6 @@
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import ElmCascader from '@/components/ElmCascader/index.vue';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '../constant/searchFields';
@@ -38,21 +36,11 @@
       return {
         fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          companyList: [],
-          cityList: [],
-          projectManageList: [],
-          linkObjectList: [],
           projectList: [],
         },
         formData: {
           ref: null,
           data: {
-            companyId: '',
-            cityCode: '',
-            masterOrganizationId: '',
-            chargeObjectNameNo: '',
-            chargeObjectType: '',
-            customerName: '',
             projectId: '',
           },
           rules: {},
@@ -74,34 +62,13 @@
         this.listTypeInfo.projectList = projectList;
         this.formData.data.projectId = projectId;
         useSearch(this.formData.data);
-        this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
-        this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.listTypeInfo.linkObjectList = await useDictionary('SPTPE');
-      },
-      handleChange(val) {
-        this.formData.data.cityCode = val.cityCode;
-        this.handleEvent('cityList');
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'companyList':
-          case 'cityList':
-          case 'projectManageList':
-            const { projectId, projectList } = await useProjectList(this.formData.data);
-            this.listTypeInfo.projectList = projectList;
-            this.formData.data.projectId = projectId;
-            break;
-          default:
-            break;
-        }
       },
       async handleClick(evName) {
         switch (evName) {
           case 'search':
             console.log(this.formData.data);
             useSearch(this.formData.data);
-            useProject(this.formData.data.projectId);
+            useProject('set', this.formData.data.projectId);
             break;
           case 'reset':
             await this.formData.ref.resetFields();

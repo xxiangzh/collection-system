@@ -51,7 +51,7 @@
               return (
                 <div>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    应收调整
+                    修改
                   </el-button>
                 </div>
               );

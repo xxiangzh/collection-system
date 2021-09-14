@@ -2,7 +2,7 @@
   <div class="table">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      已抄表读数 <span>{{ statistData.readCount || 0 }}</span> 条， 未抄表读数<span> {{ statistData.unReadCount || 0 }}</span>
+      已抄表读数 <span>{{ statistData.readCount }}</span> 条， 未抄表读数<span> {{ statistData.unReadCount }}</span>
       条
     </div>
     <elm-table
@@ -29,7 +29,10 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => state.statistics.statistData,
+        statistData: (state) => ({
+          readCount: state.statistics.statistData?.readCount || 0,
+          unReadCount: state.statistics.statistData?.unReadCount || 0,
+        }),
       }),
       params: {
         get() {

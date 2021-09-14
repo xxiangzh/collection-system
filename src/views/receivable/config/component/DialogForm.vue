@@ -1,5 +1,12 @@
 <template>
-  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="450px">
+  <el-dialog
+    @close="handleClick('cancel')"
+    :title="dialogTitle"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="450px"
+  >
     <div class="link-dialog">
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -10,7 +17,11 @@
         :list-type-info="listTypeInfo"
         label-width="120px"
         @handleClick="handleClick"
-      />
+      >
+        <template v-slot:form-generateTime>
+          <el-time-picker value-format="hh:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
+        </template>
+      </elm-form>
     </div>
   </el-dialog>
 </template>
@@ -18,6 +29,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { DATE } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -36,6 +49,7 @@
           periodList: [],
         },
         form: {
+          projectId: '',
           projectName: '',
           generateDate: '',
           generateTime: '',
@@ -55,21 +69,46 @@
         return this.updateRow?.isEdit ? '修改配置' : '新建配置';
       },
     },
-    // async created() {},
+    async created() {
+      if (this.updateRow?.isEdit) {
+        this.form = { ...this.updateRow };
+      } else {
+        this.form.projectId = useProject().projectId;
+        this.form.projectName = useProject().projectName;
+      }
+      console.log(this.form);
+      this.listTypeInfo.periodList = await useDictionary('SETPRD');
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await this.handleUpdate({
-                  params: {
-                    ...this.form,
-                    id: this.updateRow.id,
-                  },
-                });
+                if (this.updateRow?.isEdit) {
+                  await this.handleUpdate({
+                    params: {
+                      ...this.form,
+                      generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
+                      id: this.updateRow.id,
+                    },
+                  });
+                } else {
+                  await this.handleSave({
+                    params: {
+                      ...this.form,
+                      generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
+                    },
+                  });
+                }
                 this.$emit('input', false);
               }
             });

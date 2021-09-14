@@ -95,7 +95,7 @@
         switch (evName) {
           case 'search':
             useSearch(this.formData.data);
-            useProject(this.formData.data.projectId);
+            useProject('set', this.formData.data.projectId);
             break;
           case 'reset':
             await this.formData.ref.resetFields();

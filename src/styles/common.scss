@@ -119,6 +119,9 @@ $ButtonText: #606266;
       text-align: left;
     }
   }
+  .el-date-editor.el-input, .el-date-editor.el-input__inner {
+    width: 240px;
+  }
 }
 
 .form-col-2 {

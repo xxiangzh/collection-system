@@ -37,7 +37,6 @@
        * @delete 删除
        */
       handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
           case 'create':
             this.uData = null;
@@ -45,15 +44,6 @@
             break;
           case 'edit':
             this.uData = { ...row, isEdit: true };
-            this.dialogShow = true;
-            break;
-          case 'delete':
-            this.enableData({
-              params: { id: row.id },
-            });
-            break;
-          case 'detail':
-            this.uData = { ...row, detail: true };
             this.dialogShow = true;
             break;
           default:

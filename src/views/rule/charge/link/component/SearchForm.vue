@@ -98,7 +98,7 @@
           case 'search':
             console.log(this.formData.data);
             useSearch(this.formData.data);
-            useProject(this.formData.data.projectId);
+            useProject('set', this.formData.data.projectId);
             break;
           case 'reset':
             await this.formData.ref.resetFields();

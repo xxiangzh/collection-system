@@ -3,14 +3,14 @@ export const RULES = {};
 export const FIELD_LIST = [
   {
     label: '物业项目',
-    value: 'projectName	',
+    value: 'projectName',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '生成应收日',
+    label: '生成应收时间',
     value: 'generateDate',
     type: 'select',
     list: 'dateList',
@@ -18,11 +18,14 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
+    el: {
+      placeholder: '请选择日期',
+    },
   },
   {
-    label: '生成应收时间',
+    label: '',
     value: 'generateTime',
-    type: 'input',
+    type: 'slot',
   },
   {
     label: '账单日',
