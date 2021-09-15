@@ -1,8 +1,22 @@
-import { OR, TAXRATE } from '@/enums/commonEnum';
-
 export const RULES = {};
 
 export const FIELD_LIST = [
+  {
+    label: '应收调整单号',
+    value: 'no',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '应收单号',
+    value: 'receivableNo',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
   {
     label: '物业项目',
     value: 'projectName',
@@ -12,71 +26,84 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '关联对象',
-    value: 'chargeObjectText',
+    label: '楼栋单元号',
+    value: 'receivableObjectNameNo',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '关联对象号',
-    value: 'chargeObjectNameNo',
+    label: '子收费类别',
+    value: 'productName',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '收费客户',
-    value: 'customerName',
+    label: '应收月份',
+    value: 'receivableDate',
     type: 'input',
     el: {
       disabled: true,
     },
+  },
+  {
+    label: '客户名称',
+    value: 'ownerName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '业主名称',
+    value: 'ownerName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '原调整月份',
+    value: 'oldAdjustDate',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '调整月份',
+    value: 'adjustDate',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '原调整金额',
+    value: 'oldAmount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '调整金额',
+    value: 'amount',
+    type: 'inputNumber',
+    required: true,
+    el: {
+      precision: 2,
+      controls: false,
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
   },
 ];
 
-export const TYPE_COLUMNS = [
-  {
-    label: '是否托收',
-    prop: 'isCollection',
-    showOverflowTooltip: true,
-    render: (h, { row }) => {
-      const label = OR[row.isCollection]?.label ?? '';
-      return row.editStatus ? <el-input size="mini" v-model={label} disabled /> : <span>{label}</span>;
-    },
-  },
-  {
-    label: '违约金比例',
-    prop: 'penaltyRatio',
-    render: (h, { row }) => {
-      const label = TAXRATE[row.penaltyRatio]?.label ?? '';
-      return row.editStatus ? <el-input size="mini" v-model={label} disabled /> : <span>{label}</span>;
-    },
-  },
-  {
-    label: '计费方式',
-    prop: 'feeRuleName',
-    showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return row.editStatus ? <el-input size="mini" v-model={row.feeRuleName} disabled /> : <span>{row.feeRuleName}</span>;
-    },
-  },
-  {
-    label: '计费单价',
-    prop: 'price',
-    showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return row.editStatus ? <el-input size="mini" v-model={row.price} disabled /> : <span>{row.price}</span>;
-    },
-  },
-  {
-    label: '倍率',
-    prop: 'magnification',
-    showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return row.editStatus ? <el-input size="mini" v-model={row.magnification} disabled /> : <span>{row.magnification}</span>;
-    },
-  },
+export const BTN_LIST = [
+  { label: '保存', type: 'primary', event: 'save' },
+  { label: '取 消', event: 'cancel' },
 ];

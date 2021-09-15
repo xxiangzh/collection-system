@@ -2,7 +2,7 @@
   <div class="table">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      应收明细 <span>{{ total || 0 }}</span> 条，应收金额<span> {{ statistData.totalReceivableAmount || 0 }}</span>
+      应收明细 <span>{{ total || 0 }}</span> 条，应收金额<span> {{ statistData.totalReceivableAmount }}</span>
       元
     </div>
     <elm-table
@@ -29,7 +29,9 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => state.statistics.statistData,
+        statistData: (state) => ({
+          totalReceivableAmount: state.statistics.statistData?.totalReceivableAmount || 0,
+        }),
       }),
       params: {
         get() {

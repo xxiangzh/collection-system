@@ -3,7 +3,7 @@ export const RULES = {};
 export const FIELD_LIST = [
   {
     label: '物业项目',
-    value: 'projectName	',
+    value: 'projectName',
     type: 'input',
     el: {
       disabled: true,
@@ -19,7 +19,7 @@ export const FIELD_LIST = [
   },
   {
     label: '业主名称',
-    value: 'chargeObjectNameNo',
+    value: 'ownerName',
     type: 'input',
     el: {
       disabled: true,
@@ -27,7 +27,7 @@ export const FIELD_LIST = [
   },
   {
     label: '客户名称',
-    value: 'ownerName',
+    value: 'customerName',
     type: 'input',
     el: {
       disabled: true,
@@ -51,7 +51,7 @@ export const FIELD_LIST = [
   },
   {
     label: '应收金额',
-    value: 'amount',
+    value: 'oldAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -70,7 +70,6 @@ export const FIELD_LIST = [
     value: 'amount',
     type: 'inputNumber',
     el: {
-      disabled: true,
       precision: 2,
       controls: false,
     },
@@ -81,7 +80,6 @@ export const FIELD_LIST = [
     type: 'input',
     el: {
       type: 'textarea',
-      disabled: true,
       row: 5,
     },
   },

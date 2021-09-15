@@ -14,6 +14,7 @@ const urls = {
   'charge-type': 'fee/category/update',
   'receivable-meter': 'meter/reading/update',
   'receivable-config': 'receivable/config/update',
+  'receivable-adjust': 'receivable/adjust/red',
 };
 
 export default {

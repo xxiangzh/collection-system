@@ -15,6 +15,7 @@ const urls = {
   lock: 'meter/reading/lock/project',
   receivableDetail: 'meter/reading/generate/receivable/details',
   receivable: 'meter/reading/generate/receivable',
+  unlock: 'meter/reading/unlock',
 };
 
 export default {

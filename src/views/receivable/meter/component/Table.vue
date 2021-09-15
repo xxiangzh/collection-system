@@ -14,6 +14,9 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      ref="tableRef"
+      max-height="600"
+      class="myTable"
     />
   </div>
 </template>
@@ -61,7 +64,7 @@
                   <el-button
                     type="delete"
                     size="medium"
-                    disabled={row.isLock}
+                    disabled={!row.isLock}
                     on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
                   >
                     取消锁定

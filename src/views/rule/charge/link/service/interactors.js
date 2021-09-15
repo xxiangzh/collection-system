@@ -5,8 +5,8 @@ import Api from './api';
  * 子类型详情
  * @id 子类型id
  */
-export async function feeProductDetail(id) {
-  const { data } = await Api.baseApi({ id }, 'feeProductDetail');
+export async function feeProductDetail(params) {
+  const { data } = await Api.baseApi(params, 'feeProductDetail');
   return data;
 }
 

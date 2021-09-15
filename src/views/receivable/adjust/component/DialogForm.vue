@@ -1,27 +1,28 @@
 <template>
-  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="1150px">
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="form"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :list-type-info="listTypeInfo"
-        label-width="140px"
-        class="form-col-4"
-        label-position="top"
-      />
-      <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" :showPagination="false" />
-      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
-    </div>
+  <el-dialog
+    :title="dialogTitle"
+    @close="handleClick('cancel')"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="450px"
+  >
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      label-width="120px"
+      @handleClick="handleClick"
+    />
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import ElmPopover from '@/components/Elm-popover/index.vue';
-  import { RULES, FIELD_LIST, TYPE_COLUMNS } from '../constant/fields.jsx';
-  import { feeProductDetail, relationAppend, feeRelationDetail, relationDelete } from '../service/interactors.js';
+  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -34,152 +35,66 @@
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {
-          chargeObjectList: [],
-        },
+        listTypeInfo: {},
         form: {
-          chargeObjectId: '',
-          chargeObjectText: '',
-          chargeObjectType: '',
-          chargeObjectNameNo: '',
+          no: '',
+          receivableNo: '',
           projectName: '',
           projectId: '',
-          customerName: '',
+          receivableObjectNameNo: '',
+          productName: '',
+          receivableDate: '',
+          ownerName: '',
+          oldAdjustDate: '',
+          adjustDate: '',
+          oldAmount: '',
+          amount: undefined,
         },
         formData: {
           ref: null,
           rules: RULES,
+          btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
-        columns: [
-          {
-            label: '收费类别',
-            prop: 'id',
-            width: 180,
-            render: (h, { row }) => {
-              return row.editStatus ? (
-                <el-select
-                  v-model={row.productId}
-                  placeholder="请选择收费类别(必填)"
-                  size="mini"
-                  onChange={() => this.handleChange(row)}
-                >
-                  {(Object.values(this.feeList) || []).map((item) => {
-                    return <el-option key={item.value} label={item.label} value={item.value}></el-option>;
-                  })}
-                </el-select>
-              ) : (
-                <span>{row.name}</span>
-              );
-            },
-          },
-          ...TYPE_COLUMNS,
-          {
-            label: '操作',
-            width: 100,
-            prop: 'name',
-            fixed: 'right',
-            hidden: this.disabled,
-            render: (h, { $index, row }) => {
-              return (
-                <div>
-                  {row.editStatus ? (
-                    <div>
-                      <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
-                        保存
-                      </el-button>
-                      <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
-                        取消
-                      </el-button>
-                    </div>
-                  ) : (
-                    <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
-                  )}
-                </div>
-              );
-            },
-          },
-        ],
-        tableData: [],
-        rowForm: {
-          feeRuleId: '',
-          feeRuleName: '',
-          id: '',
-          isCollection: '',
-          isLadderPrice: '',
-          ladderPrice: '',
-          magnification: '',
-          name: '',
-          penaltyRatio: '',
-          price: '',
-          productId: '',
-          editStatus: true,
-        },
-        feeList: [],
       };
     },
     computed: {
       dialogTitle() {
-        return '收费类别关联';
-      },
-      disabled() {
-        return this.updateRow.detail;
+        return '红冲调整';
       },
     },
     async created() {
-      if (this.disabled) {
-        this.columns = this.columns.map((i) => !i.hidden);
-      }
       this.form = { ...this.form, ...this.updateRow };
-      this.feeList = await this.getSelectData({ apiName: 'feeList' });
-      this.feeRelationDetail();
     },
     methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       ...mapActions('selects', ['getSelectData']),
-      async feeRelationDetail() {
-        const data = await feeRelationDetail(this.updateRow);
-        this.tableData = data;
-      },
-      async handleChange(row) {
-        const detail = await feeProductDetail(row.productId);
-        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
-      },
-      addRow() {
-        if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
-        this.tableData.push({ ...this.rowForm });
-      },
-      async saveRow(row) {
-        if (!row.productId) return this.$message.error('请选择收费类别');
-        await relationAppend({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          productId: row.productId,
-          projectId: this.form.projectId,
-        });
-        row.editStatus = false;
-      },
-      cancelRow(row) {
-        this.tableData = this.tableData.filter((i) => i.productId !== row.productId);
-      },
-      async delRow(row) {
-        await relationDelete(row.id);
-        this.feeRelationDetail();
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                await this.handleUpdate({
+                  params: {
+                    ...this.form,
+                    id: this.updateRow.id,
+                  },
+                });
+                this.$emit('input', false);
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
       },
     },
   };
 </script>
-
-<style>
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-  }
-  .table-row-add {
-    width: 100%;
-    padding: 8px 0;
-    background: rgba(45, 115, 218, 0.1);
-    color: #2d73da;
-    text-align: center;
-    margin-top: 10px;
-    cursor: pointer;
-  }
-</style>

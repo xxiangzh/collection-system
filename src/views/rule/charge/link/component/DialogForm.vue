@@ -139,6 +139,7 @@
         this.columns = this.columns.map((i) => !i.hidden);
       }
       this.form = { ...this.form, ...this.updateRow };
+      console.log(this.form, 'this.form');
       this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
       this.feeRelationDetail();
     },
@@ -149,7 +150,12 @@
         this.tableData = data;
       },
       async handleChange(row) {
-        const detail = await feeProductDetail(row.productId);
+        const detail = await feeProductDetail({
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectType: this.form.chargeObjectType,
+          productId: row.productId,
+          projectId: this.form.projectId,
+        });
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       addRow() {

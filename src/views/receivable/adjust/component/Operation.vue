@@ -1,10 +1,10 @@
 <template>
   <div class="operate-button">
-    <!-- <el-button type="primary" v-permission="'save'" @click="handleAction('create')">新建</el-button> -->
+    <el-button @click="handleAction('batch-edit')">批量应收调整</el-button>
   </div>
 </template>
 
-<script>
+<script lang="jsx">
   export default {
     name: 'Operation',
     methods: {

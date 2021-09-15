@@ -143,3 +143,52 @@ export function downloadFile(res, fileName) {
     document.body.removeChild(link);
   }
 }
+
+/**
+ * 格式化时间
+ * @param time 标准时间或时间戳
+ * @param cFormat 转化格式
+ */
+export function formatTime(time, cFormat) {
+  let Ntime = time;
+  if (arguments.length === 0 || !Ntime) {
+    return null;
+  }
+  const format = cFormat || '{y}-{m}-{d} {h}:{i}:{s}';
+  let date;
+  if (typeof Ntime === 'object') {
+    date = Ntime;
+  } else {
+    if (typeof Ntime === 'string' && /^[0-9]+$/.test(Ntime)) {
+      Ntime = parseInt(Ntime, 10);
+    }
+    if (typeof Ntime === 'number' && Ntime.toString().length === 10) {
+      Ntime *= 1000;
+    }
+    // ios解析new Date('yyyy-mm-dd') 时间会报NAN, 解决方案办法-换成/
+    if (typeof Ntime === 'string' && Ntime.indexOf('-') > 0) {
+      Ntime = Ntime.replace(/-/g, '/');
+    }
+    date = new Date(Ntime);
+  }
+  const formatAll = {
+    y: date.getFullYear(),
+    m: date.getMonth() + 1,
+    d: date.getDate(),
+    h: date.getHours(),
+    i: date.getMinutes(),
+    s: date.getSeconds(),
+    a: date.getDay(),
+  };
+  const timeStr = format.replace(/{(y|m|d|h|i|s|a)+}/g, (result, key) => {
+    let value = formatAll[key];
+    if (key === 'a') {
+      return ['日', '一', '二', '三', '四', '五', '六'][value];
+    }
+    if (result.length > 0 && value < 10) {
+      value = `0${value}`;
+    }
+    return value || 0;
+  });
+  return timeStr;
+}

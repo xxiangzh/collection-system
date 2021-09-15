@@ -1,19 +1,23 @@
 export const COLUMNS = [
   {
     label: '物业收费项目',
+    // prop: 'name',
     prop: 'projectName',
     width: 140,
+    fixed: 'left',
     showOverflowTooltip: true,
   },
   {
     label: '楼栋单元',
     prop: 'buildingName',
     showOverflowTooltip: true,
+    fixed: 'left',
     width: 140,
   },
   {
     label: '房间号',
     prop: 'roomNo',
+    fixed: 'left',
     width: 140,
   },
   {

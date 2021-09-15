@@ -11,12 +11,12 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogTip from './component/DialogTip.vue';
+  import { unlock } from './service/interactors';
 
   export default {
     components: {
@@ -35,7 +35,6 @@
       };
     },
     methods: {
-      ...mapActions('isEnable', ['enableData']),
       /**
        * @create 新增
        * @edit 修改
@@ -57,9 +56,7 @@
             this.dialogShow = true;
             break;
           case 'delete':
-            this.enableData({
-              params: { id: row.id },
-            });
+            unlock(row.id);
             break;
           case 'detail':
             this.uData = { ...row, detail: true };

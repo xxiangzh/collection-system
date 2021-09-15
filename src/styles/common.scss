@@ -45,6 +45,12 @@ $ButtonText: #606266;
         background: transparent;
       }
       &.is-disabled {
+        color: #9DA1AA;
+        &:hover,
+        &:focus {
+          color: #9DA1AA;
+          background: transparent;
+        }
         background: transparent;
       }
     }

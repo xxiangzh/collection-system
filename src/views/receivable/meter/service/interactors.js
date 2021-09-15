@@ -1,5 +1,5 @@
 import store from '@/store';
-import { Message } from 'element-ui';
+import { Message, MessageBox } from 'element-ui';
 import Api from './api';
 
 export async function lockDetail(projectId) {
@@ -28,4 +28,23 @@ export async function receivable(projectId) {
   await store.dispatch(`table/getTableData`);
   await store.dispatch(`statistics/getStatisticData`);
   Message.success('应收生成成功');
+}
+
+export async function unlock(id) {
+  MessageBox.confirm(`请确认是否取消锁定`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    customClass: 'danger-msg',
+    center: true,
+    roundButton: true,
+  })
+    .then(async () => {
+      await Api.baseApi({ id }, 'unlock');
+      await store.dispatch(`table/getTableData`);
+      await store.dispatch(`statistics/getStatisticData`);
+      Message.success('取消锁定成功');
+    })
+    .catch((err) => {
+      console.log(err);
+    });
 }

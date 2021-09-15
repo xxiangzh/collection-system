@@ -37,7 +37,7 @@ export const COLUMNS = [
   {
     label: '计费单价',
     prop: 'price',
-    width: 120,
+    width: 150,
     showOverflowTooltip: true,
   },
   {

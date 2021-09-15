@@ -11,10 +11,10 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  feeProductDetail: 'fee/product/details',
-  feeRelationDetail: 'fee/product/relation/details',
-  relationAppend: 'fee/product/relation/mapper/append',
-  relationDelete: 'fee/product/relation/mapper/delete',
+  lockDetail: 'meter/reading/lock/details',
+  lock: 'meter/reading/lock/project',
+  receivableDetail: 'meter/reading/generate/receivable/details',
+  receivable: 'meter/reading/generate/receivable',
 };
 
 export default {
