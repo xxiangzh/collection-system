@@ -97,7 +97,7 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
         default:
           newObj[key] = {
             label: data[key],
-            value: Number(key),
+            value: key,
           };
           break;
       }

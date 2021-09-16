@@ -73,6 +73,7 @@
     },
     async created() {
       this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({ apiName: 'feeCategoriesTypeList' });
+      console.log(this.listTypeInfo.feeCategoriesTypeList);
     },
     mounted() {
       if (this.updateRow?.isEdit) {
