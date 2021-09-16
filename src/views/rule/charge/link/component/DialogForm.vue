@@ -19,7 +19,14 @@
         label-position="top"
         @handleClick="handleClick"
       />
-      <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" :showPagination="false" />
+      <elm-table
+        border
+        :columns="columns"
+        :data="tableData"
+        :highlight-current-row="false"
+        :showPagination="false"
+        v-loading="loading"
+      />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
     </div>
   </el-dialog>
@@ -87,7 +94,7 @@
             width: 100,
             prop: 'name',
             fixed: 'right',
-            hidden: this.disabled,
+            hidden: true,
             render: (h, { $index, row }) => {
               return (
                 <div>
@@ -124,6 +131,7 @@
           editStatus: true,
         },
         feeList: [],
+        loading: false,
       };
     },
     computed: {
@@ -136,18 +144,19 @@
     },
     async created() {
       if (this.disabled) {
-        this.columns = this.columns.map((i) => !i.hidden);
+        this.columns = this.columns.filter((i) => !i.hidden);
       }
       this.form = { ...this.form, ...this.updateRow };
-      console.log(this.form, 'this.form');
       this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
       this.feeRelationDetail();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async feeRelationDetail() {
+        this.loading = true;
         const data = await feeRelationDetail(this.updateRow);
         this.tableData = data;
+        this.loading = false;
       },
       async handleChange(row) {
         const detail = await feeProductDetail({
@@ -171,6 +180,7 @@
           projectId: this.form.projectId,
         });
         row.editStatus = false;
+        this.feeRelationDetail();
       },
       cancelRow(row) {
         this.tableData = this.tableData.filter((i) => i.productId !== row.productId);

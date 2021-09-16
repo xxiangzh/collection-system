@@ -40,9 +40,9 @@
           i.label
         }}</el-radio>
       </template>
-      <template v-slot:form-price>
+      <!-- <template v-slot:form-price>
         <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
-      </template>
+      </template> -->
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
@@ -103,7 +103,7 @@
           ladderPriceNum: '',
           name: '',
           penaltyRatio: undefined,
-          price: null,
+          price: undefined,
           projectId: '',
           projectName: '',
           taxCode: '',
@@ -175,7 +175,7 @@
         this.formData.fieldList[12].show = val === 4;
       },
       invoiceToggleStatus(val) {
-        const arr = ['taxCode', 'taxRate', 'unit', 'description'];
+        const arr = ['taxCode', 'taxRate', 'unit'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
             i.el.disabled = !val;

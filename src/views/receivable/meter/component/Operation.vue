@@ -3,7 +3,7 @@
     <el-upload
       action="#"
       class="el-button el-button--default el-button--small is-plain"
-      :http-request="({ file }) => upload(file)"
+      :http-request="({ file }) => upload({ file })"
       :show-file-list="false"
     >
       导入

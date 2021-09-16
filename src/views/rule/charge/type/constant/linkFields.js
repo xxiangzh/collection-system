@@ -85,12 +85,12 @@ export const CAR_COLUMNS = [
   },
   {
     label: '车位名称',
-    prop: 'chargeObjectNo',
+    prop: 'chargeObjectName',
     width: 180,
   },
   {
     label: '车位号',
-    prop: 'code',
+    prop: 'chargeObjectNo',
     showOverflowTooltip: true,
     width: 180,
   },

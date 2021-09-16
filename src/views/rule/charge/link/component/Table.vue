@@ -2,8 +2,8 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      关联房间 <span>{{ statistData.planHouseCount || 0 }}</span> 条，关联车位<span> {{ statistData.parkLotCount || 0 }}</span>
-      个，关联合同<span> {{ statistData.contractCount || 0 }}</span> 份
+      关联房间 <span>{{ statistData.planHouseCount }}</span> 条，关联车位<span> {{ statistData.parkLotCount }}</span>
+      个，关联合同<span> {{ statistData.contractCount }}</span> 份
     </div>
     <elm-table
       border
@@ -29,7 +29,11 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => state.statistics.statistData,
+        statistData: (state) => ({
+          planHouseCount: state.statistics.statistData?.planHouseCount || 0,
+          parkLotCount: state.statistics.statistData?.parkLotCount || 0,
+          contractCount: state.statistics.statistData?.contractCount || 0,
+        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {

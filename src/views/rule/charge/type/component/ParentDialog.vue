@@ -55,12 +55,13 @@
         listTypeInfo: {
           feesRulesList: [],
           orList: OR,
+          feesCategoriesList: [],
         },
         form: {
           code: '',
           isEnergy: false,
           name: '',
-          type: '1',
+          type: '',
         },
         formData: {
           ref: null,
@@ -70,6 +71,9 @@
         },
       };
     },
+    // async created() {
+    //   this.listTypeInfo.feesCategoriesList = await this.getSelectData({ apiName: 'feeCategoriesList' });
+    // },
     mounted() {
       if (this.updateRow?.isEdit) {
         this.form = {
@@ -78,6 +82,7 @@
       }
     },
     methods: {
+      // ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),

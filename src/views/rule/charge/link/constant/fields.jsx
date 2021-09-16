@@ -50,10 +50,10 @@ export const TYPE_COLUMNS = [
   {
     label: '违约金比例',
     prop: 'penaltyRatio',
-    render: (h, { row }) => {
-      const label = TAXRATE[row.penaltyRatio]?.label ?? '';
-      return row.editStatus ? <el-input size="mini" v-model={label} disabled /> : <span>{label}</span>;
-    },
+    // render: (h, { row }) => {
+    //   const label = TAXRATE[row.penaltyRatio]?.label ?? '';
+    //   return row.editStatus ? <el-input size="mini" v-model={label} disabled /> : <span>{label}</span>;
+    // },
   },
   {
     label: '计费方式',

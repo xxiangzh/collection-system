@@ -38,7 +38,7 @@
     },
     data() {
       return {
-        data: [{ start: 0, price: '' }],
+        data: [{ start: 0, price: undefined }],
         rules: {
           start: [
             {
@@ -47,6 +47,9 @@
                 if (!value) {
                   callback('此处不能为空');
                 }
+                if (value <= 0) {
+                  callback('所填单价必填大于0');
+                }
                 if (value / 1 <= this.data[index].start / 1) {
                   callback('应大于上一个用量');
                 }
@@ -54,7 +57,17 @@
               },
             },
           ],
-          price: [{ required: true, message: '此处不能为空', trigger: 'blur' }],
+          price: [
+            { required: true, message: '此处不能为空', trigger: 'blur' },
+            {
+              validator: (_, value, callback) => {
+                if (value <= 0) {
+                  callback('所填单价必填大于0');
+                }
+                callback();
+              },
+            },
+          ],
         },
       };
     },

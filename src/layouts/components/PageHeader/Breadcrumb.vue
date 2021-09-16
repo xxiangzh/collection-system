@@ -5,7 +5,7 @@
         <span v-if="item.redirect === 'noredirect' || index === breadcrumbs.length - 1" class="no-redirect">{{
           item.meta.title
         }}</span>
-        <a v-else @click.prevent="handleLink(item)">{{ item.meta.title }}</a>
+        <span v-else class="breadcrumb-parent">{{ item.meta.title }}</span>
       </el-breadcrumb-item>
     </transition-group>
   </el-breadcrumb>
@@ -71,7 +71,7 @@
 </script>
 <style lang="scss" scoped>
   .el-breadcrumb__inner,
-  .el-breadcrumb__inner a {
+  .el-breadcrumb__inner .breadcrumb-parent {
     font-weight: 400 !important;
     color: #999 !important;
     font-size: 12px;

@@ -1,5 +1,12 @@
+const price = (rule, value, callback) => {
+  if (value <= 0) {
+    return callback(new Error('计费单价必须大于0'));
+  }
+  callback();
+};
+
 export const RULES = {
-  price: [{ type: 'number', message: '计费单价只能是数字', trigger: 'blur' }],
+  price: [{ validator: price, trigger: 'blur' }],
 };
 
 export const FEERULES = {
@@ -115,7 +122,6 @@ export const FIELD_LIST = [
       type: 'textarea',
       rows: 4,
       clearable: true,
-      disabled: true,
     },
   },
   {
@@ -158,12 +164,15 @@ export const FIELD_LIST = [
   {
     label: '计费单价',
     value: 'price',
-    type: 'slot',
+    type: 'inputNumber',
     className: 'form-col-start-1',
     required: true,
     show: true,
     el: {
       clearable: true,
+      precision: 2,
+      controls: false,
+      placeholder: '请输入调整金额',
     },
   },
   {
