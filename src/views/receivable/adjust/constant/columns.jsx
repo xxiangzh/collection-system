@@ -1,3 +1,5 @@
+import { formatTime } from '@/utils/util.js';
+
 export const COLUMNS = [
   {
     label: '物业收费项目',
@@ -10,11 +12,13 @@ export const COLUMNS = [
     prop: 'receivableDate',
     showOverflowTooltip: true,
     width: 140,
+    render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
   },
   {
     label: '应收调整单号',
     prop: 'no',
-    width: 140,
+    width: 200,
+    showOverflowTooltip: true,
   },
   {
     label: '应收明细单号',
@@ -57,6 +61,7 @@ export const COLUMNS = [
     prop: 'adjustDate',
     showOverflowTooltip: true,
     width: 140,
+    render: (h, { row }) => <span>{formatTime(row.adjustDate, '{y}-{m}')}</span>,
   },
   {
     label: '调整类型',

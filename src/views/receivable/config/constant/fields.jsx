@@ -14,6 +14,7 @@ export const FIELD_LIST = [
     value: 'generateDate',
     type: 'select',
     list: 'dateList',
+    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -24,6 +25,7 @@ export const FIELD_LIST = [
   },
   {
     label: '',
+    required: true,
     value: 'generateTime',
     type: 'slot',
   },
@@ -32,6 +34,7 @@ export const FIELD_LIST = [
     value: 'billDate',
     type: 'select',
     list: 'dateList',
+    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -42,6 +45,7 @@ export const FIELD_LIST = [
     value: 'period',
     type: 'select',
     list: 'periodList',
+    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',

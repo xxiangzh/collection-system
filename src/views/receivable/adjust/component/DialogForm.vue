@@ -6,6 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
     width="450px"
+    top="30px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -22,6 +23,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { formatTime } from '@/utils/util.js';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -64,7 +66,15 @@
       },
     },
     async created() {
-      this.form = { ...this.form, ...this.updateRow };
+      console.log(this.updateRow, 'this.updateRowthis.updateRow');
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        oldAmount: this.updateRow.amount,
+        amount: undefined,
+        oldAdjustDate: formatTime(this.updateRow.adjustDate, '{y}-{m}'),
+        adjustDate: '',
+      };
     },
     methods: {
       ...mapActions('updates', {
@@ -80,7 +90,7 @@
                 await this.handleUpdate({
                   params: {
                     ...this.form,
-                    id: this.updateRow.id,
+                    receivableId: this.updateRow.id,
                   },
                 });
                 this.$emit('input', false);

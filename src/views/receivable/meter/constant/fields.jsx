@@ -57,6 +57,7 @@ export const FIELD_LIST = [
     el: {
       precision: 2,
       controls: false,
+      placeholder: '请输入本期读数',
     },
   },
   {

@@ -76,8 +76,12 @@ export const FIELD_LIST = [
   {
     label: '调整月份',
     value: 'adjustDate',
-    type: 'input',
+    type: 'date',
     required: true,
+    el: {
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+    },
   },
   {
     label: '原调整金额',
@@ -95,6 +99,7 @@ export const FIELD_LIST = [
     el: {
       precision: 2,
       controls: false,
+      placeholder: '请输入调整金额',
     },
   },
   {

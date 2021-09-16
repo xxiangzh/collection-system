@@ -15,7 +15,7 @@ const urls = {
   'receivable-meter': 'meter/reading/update',
   'receivable-config': 'receivable/config/update',
   'receivable-adjust': 'receivable/adjust/red',
-  'receivable-detail': 'receivable/adjust/save',
+  'receivable-detail': 'receivable/adjust/one',
 };
 
 export default {
