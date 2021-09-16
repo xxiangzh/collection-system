@@ -1,5 +1,5 @@
 <template>
-  <div class="table">
+  <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       应收调整数量 <span>{{ total }}</span> 条， 应收调整金额<span> {{ statistData.totalAdjustAmount }}</span>
@@ -32,6 +32,7 @@
         statistData: (state) => ({
           totalAdjustAmount: state.statistics.statistData?.totalAdjustAmount || 0,
         }),
+        isLoading: (state) => state.common.isLoading,
       }),
       params: {
         get() {

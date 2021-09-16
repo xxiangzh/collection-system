@@ -1,5 +1,5 @@
 <template>
-  <div class="table">
+  <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       应收明细 <span>{{ total || 0 }}</span> 条，应收金额<span> {{ statistData.totalReceivableAmount }}</span>
@@ -32,6 +32,7 @@
         statistData: (state) => ({
           totalReceivableAmount: state.statistics.statistData?.totalReceivableAmount || 0,
         }),
+        isLoading: (state) => state.common.isLoading,
       }),
       params: {
         get() {

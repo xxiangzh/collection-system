@@ -1,5 +1,5 @@
 <template>
-  <div class="table">
+  <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       应收配置 <span>{{ total || 0 }}</span> 条
@@ -28,6 +28,7 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
+        isLoading: (state) => state.common.isLoading,
       }),
       params: {
         get() {

@@ -54,6 +54,6 @@ export const FIELD_LIST = [
 ];
 
 export const BTN_LIST = [
-  { label: '保存', type: 'primary', event: 'save' },
+  { label: '保 存', type: 'primary', event: 'save' },
   { label: '取 消', event: 'cancel' },
 ];

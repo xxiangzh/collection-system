@@ -40,7 +40,7 @@ const DATE = {};
 for (let i = 1; i <= 28; i++) {
   DATE[i] = {
     label: `${i}日`,
-    value: i,
+    value: `${i}`,
   };
 }
 DATE.L = {

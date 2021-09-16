@@ -13,8 +13,10 @@
         :data="form"
         :field-list="formData.fieldList"
         :rules="formData.rules"
+        :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="140px"
+        label-width="120px"
+        @handleClick="handleClick"
       />
     </div>
   </el-dialog>
@@ -23,7 +25,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { formatTime } from '@/utils/util.js';
-  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -52,6 +54,7 @@
         formData: {
           ref: null,
           rules: RULES,
+          btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
       };
@@ -68,7 +71,6 @@
         oldAmount: this.updateRow.amount,
         amount: undefined,
       };
-      console.log(this.form, 'this.form');
     },
     methods: {
       ...mapActions('updates', {

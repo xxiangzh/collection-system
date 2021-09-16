@@ -69,9 +69,11 @@ export const FIELD_LIST = [
     label: '调整金额',
     value: 'amount',
     type: 'inputNumber',
+    required: true,
     el: {
       precision: 2,
       controls: false,
+      placeholder: '请输入调整金额',
     },
   },
   {
@@ -83,4 +85,13 @@ export const FIELD_LIST = [
       row: 5,
     },
   },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
+export const BTN_LIST = [
+  { label: '保存', type: 'primary', event: 'save' },
+  { label: '取 消', event: 'cancel' },
 ];

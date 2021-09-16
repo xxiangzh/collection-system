@@ -1,5 +1,5 @@
 <template>
-  <div class="table">
+  <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       已抄表读数 <span>{{ statistData.readCount }}</span> 条， 未抄表读数<span> {{ statistData.unReadCount }}</span>
@@ -36,6 +36,7 @@
           readCount: state.statistics.statistData?.readCount || 0,
           unReadCount: state.statistics.statistData?.unReadCount || 0,
         }),
+        isLoading: (state) => state.common.isLoading,
       }),
       params: {
         get() {

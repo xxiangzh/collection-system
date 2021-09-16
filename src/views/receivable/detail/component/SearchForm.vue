@@ -23,9 +23,9 @@
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import ElmCascader from '@/components/ElmCascader/index.vue';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
@@ -41,25 +41,25 @@
           companyList: [],
           cityList: [],
           projectManageList: [],
-          linkObjectList: [],
           projectList: [],
+          buildingsList: [],
+          sourceList: [],
         },
         formData: {
           ref: null,
           data: {
+            projectId: '',
+            buildingId: '',
+            roomNo: '',
             companyId: '',
             cityCode: '',
             masterOrganizationId: '',
-            chargeObjectNameNo: '',
-            chargeObjectType: '',
             customerName: '',
-            projectId: '',
+            sourceType: '',
+            ownerName: '',
           },
           rules: {},
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            // { label: '重置', type: 'default', event: 'reset' },
-          ],
+          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: [],
         },
       };
@@ -77,7 +77,8 @@
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
         this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.listTypeInfo.linkObjectList = await useDictionary('SPTPE');
+        this.listTypeInfo.buildingsList = await this.getSelectData({ apiName: 'buildingsList' });
+        this.listTypeInfo.sourceList = await useDictionary('DUESRC');
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;
@@ -99,7 +100,6 @@
       async handleClick(evName) {
         switch (evName) {
           case 'search':
-            console.log(this.formData.data);
             useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);
             break;

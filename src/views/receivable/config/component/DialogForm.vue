@@ -71,7 +71,8 @@
     },
     async created() {
       if (this.updateRow?.isEdit) {
-        this.form = { ...this.updateRow };
+        const [generateDate, generateTime] = this.updateRow.generateTime ? this.updateRow.generateTime.split(' ') : ['', ''];
+        this.form = { ...this.updateRow, generateDate, generateTime };
       } else {
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;

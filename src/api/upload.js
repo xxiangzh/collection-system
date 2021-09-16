@@ -19,6 +19,7 @@ const exportUrls = {
   'charge-type': 'fee/product/export/excel',
   'receivable-meter': 'meter/reading/export/excel',
   'receivable-config': 'receivable/config/export/excel',
+  'receivable-detail': 'receivable/export/excel',
 };
 
 const exportTemplateUrls = {
