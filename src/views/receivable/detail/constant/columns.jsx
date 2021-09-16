@@ -66,7 +66,7 @@ export const COLUMNS = [
   },
   {
     label: '应收来源',
-    prop: 'source',
+    prop: 'sourceText',
     width: 120,
     showOverflowTooltip: true,
   },
