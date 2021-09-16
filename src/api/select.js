@@ -35,6 +35,14 @@ export default {
       data,
     });
   },
+  // 收费一级类别类型下拉框
+  feeCategoriesTypeList(data) {
+    return request({
+      url: `${base}/open/option/category/type`,
+      method: 'post',
+      data,
+    });
+  },
   // 收费一级类别
   feeCategoriesList(data) {
     return request({

@@ -1,20 +1,6 @@
 export const RULES = {};
 
 export const FIELD_LIST = [
-  // {
-  //   label: '收费类型',
-  //   value: 'type',
-  //   type: 'select',
-  //   list: 'feesCategoriesList',
-  //   defaultProps: {
-  //     label: 'label',
-  //     value: 'value',
-  //   },
-  //   required: true,
-  //   el: {
-  //     clearable: true,
-  //   },
-  // },
   {
     label: '收费类别名称',
     value: 'name',
@@ -28,6 +14,20 @@ export const FIELD_LIST = [
     label: '收费类别编码',
     value: 'code',
     type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收费类型',
+    value: 'type',
+    type: 'select',
+    list: 'feeCategoriesTypeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     required: true,
     el: {
       clearable: true,
