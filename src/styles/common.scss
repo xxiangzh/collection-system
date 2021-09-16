@@ -128,6 +128,21 @@ $ButtonText: #606266;
   .el-date-editor.el-input, .el-date-editor.el-input__inner {
     width: 240px;
   }
+
+  &.el-form--inline {
+    display: flex;
+    align-items: center;
+    .form-item--btns {
+      margin-bottom: 0px !important;
+    }
+  }
+
+}
+
+.el-input-number.is-without-controls {
+  .el-input__inner{
+    text-align: left;
+  }
 }
 
 .form-col-2 {
@@ -146,6 +161,18 @@ $ButtonText: #606266;
 .form-col-4 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.form-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  .el-form-item {
+    flex: 1;
+  }
+  .form-item--btns {
+    flex-basis: auto !important;
+  }
 }
 
 .flex-center {

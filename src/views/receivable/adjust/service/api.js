@@ -11,10 +11,9 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  lockDetail: 'meter/reading/lock/details',
-  lock: 'meter/reading/lock/project',
-  receivableDetail: 'meter/reading/generate/receivable/details',
-  receivable: 'meter/reading/generate/receivable',
+  batchTableList: 'receivable/adjust/batch/calculate',
+  batchSave: 'receivable/adjust/batch',
+  batchTotal: 'receivable/adjust/batch/calculate/total',
 };
 
 export default {

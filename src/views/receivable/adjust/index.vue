@@ -6,7 +6,7 @@
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-tip v-if="dialogTipShow" v-model="dialogTipShow" :type="type"></dialog-tip>
+    <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :type="type"></dialog-batch>
   </div>
 </template>
 
@@ -16,21 +16,21 @@
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogTip from './component/DialogTip.vue';
+  import DialogBatch from './component/DialogBatch.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
       DialogForm,
-      DialogTip,
+      DialogBatch,
       pageOperation,
     },
     data() {
       return {
         dialogShow: false,
         uData: null,
-        dialogTipShow: false,
+        dialogBatchShow: false,
         type: '',
       };
     },
@@ -55,6 +55,9 @@
           case 'edit':
             this.uData = { ...row, isEdit: true };
             this.dialogShow = true;
+            break;
+          case 'batch-edit':
+            this.dialogBatchShow = true;
             break;
           case 'delete':
             this.enableData({
