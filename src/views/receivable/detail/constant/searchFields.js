@@ -40,6 +40,7 @@ export const FIELD_LIST = [
     value: 'projectId',
     type: 'select',
     list: 'projectList',
+    event: 'projectId',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -66,6 +67,7 @@ export const FIELD_LIST = [
     },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {

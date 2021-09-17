@@ -77,8 +77,14 @@
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
         this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.listTypeInfo.buildingsList = await this.getSelectData({ apiName: 'buildingsList' });
+        this.getBuildingsList();
         this.listTypeInfo.sourceList = await useDictionary('DUESRC');
+      },
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.formData.data.projectId },
+        });
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;
@@ -92,6 +98,9 @@
             const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeInfo.projectList = projectList;
             this.formData.data.projectId = projectId;
+            break;
+          case 'projectId':
+            this.getBuildingsList();
             break;
           default:
             break;

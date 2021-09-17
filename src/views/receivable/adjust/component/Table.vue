@@ -55,7 +55,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.adjustType === 'BONUSHEDGE'}
+                    on-click={() => this.$emit('action', 'edit', row)}
+                  >
                     红冲
                   </el-button>
                 </div>

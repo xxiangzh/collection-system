@@ -41,6 +41,17 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '缴费日',
+    value: 'payDate',
+    type: 'select',
+    list: 'dateList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+  },
+  {
     label: '结算周期',
     value: 'period',
     type: 'select',

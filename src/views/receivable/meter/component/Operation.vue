@@ -8,7 +8,7 @@
     >
       导入
     </el-upload>
-    <el-button @click="() => exportFile()">导出</el-button>
+    <!-- <el-button @click="() => exportFile()">导出</el-button> -->
     <el-button @click="handleAction('lock')">锁定</el-button>
     <el-button @click="handleAction('receivable')">生成应收 </el-button>
     <el-button @click="() => exportTemplate()">下载模板</el-button>

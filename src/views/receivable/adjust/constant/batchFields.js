@@ -5,6 +5,7 @@ export const FIELD_LIST = [
     label: '物业项目',
     value: 'projectName',
     type: 'input',
+    event: 'projectId',
     el: {
       clearable: true,
       disabled: true,

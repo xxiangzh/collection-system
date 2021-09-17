@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button @click="() => exportFile()">导出</el-button>
+    <!-- <el-button @click="() => exportFile()">导出</el-button> -->
   </div>
 </template>
 

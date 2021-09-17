@@ -55,6 +55,7 @@
           generateTime: '',
           billDate: '',
           period: '',
+          payDate: '',
         },
         formData: {
           ref: null,

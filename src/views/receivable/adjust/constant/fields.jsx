@@ -77,10 +77,10 @@ export const FIELD_LIST = [
     label: '调整月份',
     value: 'adjustDate',
     type: 'date',
-    required: true,
     el: {
       type: 'month',
       valueFormat: 'yyyy-MM',
+      disabled: true,
     },
   },
   {
@@ -95,11 +95,11 @@ export const FIELD_LIST = [
     label: '调整金额',
     value: 'amount',
     type: 'inputNumber',
-    required: true,
     el: {
       precision: 2,
       controls: false,
       placeholder: '请输入调整金额',
+      disabled: true,
     },
   },
   {
@@ -109,6 +109,6 @@ export const FIELD_LIST = [
 ];
 
 export const BTN_LIST = [
-  { label: '保存', type: 'primary', event: 'save' },
+  { label: '提 交', type: 'primary', event: 'save' },
   { label: '取 消', event: 'cancel' },
 ];

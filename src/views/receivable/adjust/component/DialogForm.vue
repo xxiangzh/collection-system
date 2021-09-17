@@ -66,14 +66,13 @@
       },
     },
     async created() {
-      console.log(this.updateRow, 'this.updateRowthis.updateRow');
       this.form = {
         ...this.form,
         ...this.updateRow,
         oldAmount: this.updateRow.amount,
-        amount: undefined,
+        amount: -this.updateRow.amount,
         oldAdjustDate: formatTime(this.updateRow.adjustDate, '{y}-{m}'),
-        adjustDate: '',
+        adjustDate: formatTime(new Date(), '{y}-{m}'),
       };
     },
     methods: {

@@ -16,6 +16,7 @@
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
         @handleClick="getTableList"
+        @handleEvent="handleEvent"
         label-width="140px"
         inline
         label-position="top"
@@ -117,14 +118,12 @@
     },
     async created() {
       const { projectId, projectName } = await useProject();
-      console.log(projectId);
       this.form = {
         ...this.form,
         projectId,
         projectName,
       };
-      console.log(this.form);
-      this.listTypeInfo.buildingsList = await this.getSelectData({ apiName: 'buildingsList' });
+      this.getBuildingsList();
       this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: projectId } });
       this.getTableList();
     },
@@ -136,6 +135,12 @@
         this.tableData = data.records;
         this.amount = await batchTotal(this.form);
       },
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.formData.data.projectId },
+        });
+      },
       handleCount(ev) {
         if (ev === 'ratio') {
           this.form.amount = undefined;
@@ -143,6 +148,15 @@
           this.form.ratio = undefined;
         }
         this.getTableList();
+      },
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'projectId':
+            this.getBuildingsList();
+            break;
+          default:
+            break;
+        }
       },
       async handleClick(evName) {
         switch (evName) {
