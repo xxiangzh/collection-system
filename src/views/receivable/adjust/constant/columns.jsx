@@ -16,13 +16,13 @@ export const COLUMNS = [
   },
   {
     label: '应收调整单号',
-    prop: 'no',
+    prop: 'receivableNo',
     width: 200,
     showOverflowTooltip: true,
   },
   {
     label: '应收明细单号',
-    prop: 'receivableNo',
+    prop: 'no',
     width: 140,
     showOverflowTooltip: true,
   },

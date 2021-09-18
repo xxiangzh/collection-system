@@ -89,7 +89,6 @@
                 await this.handleUpdate({
                   params: {
                     ...this.form,
-                    receivableId: this.updateRow.id,
                   },
                 });
                 this.$emit('input', false);

@@ -28,7 +28,7 @@ export const COLUMNS = [
   },
   {
     label: '仪表类型',
-    prop: 'meterType',
+    prop: 'meterTypeText',
     showOverflowTooltip: true,
     width: 140,
   },

@@ -1,4 +1,4 @@
-import { OR, TAXRATE } from '@/enums/commonEnum';
+import { OR } from '@/enums/commonEnum';
 
 export const RULES = {};
 

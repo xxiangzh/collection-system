@@ -1,3 +1,5 @@
+import { DATE } from '@/enums/commonEnum';
+
 export const COLUMNS = [
   {
     label: '物业收费项目',
@@ -8,10 +10,19 @@ export const COLUMNS = [
     label: '生成应收时间',
     prop: 'generateTime',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      const [generateDate, generateTime] = row.generateTime ? row.generateTime.split(' ') : ['', ''];
+      return (
+        <span>
+          {DATE[generateDate]?.label} {generateTime}
+        </span>
+      );
+    },
   },
   {
     label: '账单日',
     prop: 'billDate',
+    render: (h, { row }) => <span>{DATE[row.billDate]?.label}</span>,
   },
   {
     label: '结算周期',
