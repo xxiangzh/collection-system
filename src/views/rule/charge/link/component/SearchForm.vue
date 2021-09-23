@@ -13,7 +13,7 @@
       label-width="90px"
     >
       <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" />
+        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>
@@ -70,11 +70,16 @@
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfo.projectList = projectList;
         this.formData.data.projectId = projectId;
-        useSearch(this.formData.data);
+        await useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
         this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.listTypeInfo.linkObjectList = await useDictionary('SPTPE');
+        // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
+        const chargeObjectList = await useDictionary('SPTPE');
+        this.listTypeInfo.linkObjectList = {
+          PLANHOUSE: chargeObjectList.PLANHOUSE,
+          EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
+        };
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;
@@ -96,7 +101,6 @@
       async handleClick(evName) {
         switch (evName) {
           case 'search':
-            console.log(this.formData.data);
             useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);
             break;

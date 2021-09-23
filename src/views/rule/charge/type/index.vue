@@ -1,11 +1,16 @@
 <template>
   <div>
-    <search-form @search="handleSearch" />
+    <search-form @search="handleSearch" ref="searchForm" />
     <div class="table-content">
       <page-operation @action="handleTableClick('create')" />
       <page-table @action="handleTableClick" ref="table" />
     </div>
-    <parent-dialog v-if="parentDialogShow" v-model="parentDialogShow" :update-row="parentRow"></parent-dialog>
+    <parent-dialog
+      v-if="parentDialogShow"
+      v-model="parentDialogShow"
+      :update-row="parentRow"
+      @save="updateFeesCategoriesList"
+    ></parent-dialog>
     <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
     <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
   </div>
@@ -67,7 +72,7 @@
             this.deleteData({ id: row.id });
             break;
           case 'createChild':
-            this.childRow = { categoryId: row.id, categoryName: row.name, resolve: row.resolve };
+            this.childRow = { categoryId: row.id, categoryName: row.name, isEnergy: row.isEnergy, resolve: row.resolve };
             this.childDialogShow = true;
             break;
           case 'childEdit':
@@ -80,6 +85,7 @@
             break;
           case 'childDelete':
             deleteChildRow(row);
+            this.updateFeesCategoriesList();
             break;
           case 'link':
             this.childRow = { ...row };
@@ -88,6 +94,11 @@
           default:
             break;
         }
+      },
+
+      // 保存后，更新筛选项收费类型
+      updateFeesCategoriesList() {
+        this.$refs.searchForm.getFeesCategoriesList();
       },
     },
   };

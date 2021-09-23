@@ -51,7 +51,7 @@
               },
             },
             {
-              label: '收费类型',
+              label: '收费类别',
               value: 'categoryId',
               type: 'select',
               list: 'feesCategoriesList',
@@ -72,7 +72,7 @@
       };
     },
     async created() {
-      this.listTypeInfo.feesCategoriesList = await this.getSelectData({ apiName: 'feeCategoriesList' });
+      this.getFeesCategoriesList();
       const { projectId, projectList } = await useProjectList();
       this.formData.data.projectId = projectId;
       this.listTypeInfo.projectList = projectList;
@@ -80,6 +80,9 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async getFeesCategoriesList() {
+        this.listTypeInfo.feesCategoriesList = await this.getSelectData({ apiName: 'feeCategoriesList' });
+      },
       async handleClick(evName) {
         switch (evName) {
           case 'search':

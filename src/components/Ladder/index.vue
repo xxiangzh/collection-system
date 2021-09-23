@@ -102,6 +102,7 @@
       handleMinus(index) {
         if (this.disabled) return false;
         this.data.splice(index, 1);
+        this.handleBlur();
       },
       handleBlur() {
         this.prices = this.data.map((i) => i.price).join(',');

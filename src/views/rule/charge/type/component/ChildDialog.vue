@@ -61,6 +61,7 @@
   import { OR, TAXRATE } from '@/enums/commonEnum';
   import { RULES, FEERULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
+  import { feesRulesListTranslators } from '../service/translators.js';
 
   export default {
     name: 'DialogForm',
@@ -121,11 +122,14 @@
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
       this.form.projectName = projectName;
-      this.listTypeInfo.feesRulesList = await this.getSelectData({ apiName: 'feeRulesList' });
+      this.form = { ...this.form, ...this.updateRow };
+      this.listTypeInfo.feesRulesList = feesRulesListTranslators(
+        await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
+        this.form.isEnergy
+      );
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
-      this.form = { ...this.form, ...this.updateRow };
       this.invoiceToggleStatus(this.form.isInvoice);
       this.feeToggleStatus(this.form.feeRuleId);
     },
@@ -172,6 +176,13 @@
        * @val 值
        */
       feeToggleStatus(val) {
+        // 走表和按面积才显示计费单价
+        if ([1, 4].includes(val)) {
+          this.formData.fieldList[13].show = true;
+        } else {
+          this.formData.fieldList[13].show = false;
+        }
+        // 走表才显示阶梯计价
         this.formData.fieldList[12].show = val === 4;
       },
       invoiceToggleStatus(val) {

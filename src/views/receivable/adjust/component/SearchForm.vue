@@ -13,7 +13,7 @@
       label-width="90px"
     >
       <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" />
+        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>

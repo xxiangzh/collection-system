@@ -31,13 +31,13 @@ const actions = {
       try {
         const { data } = await sApi.projectList(params || {});
         const formatData = formatObj(data, alias, keepRest);
-        resolve(true);
         commit('SET_PROJECT_LIST', formatData);
         if (!state.projectId || !formatData[state.projectId]) {
           const ids = Object.values(formatData);
           commit('SET_PROJECT_ID', ids.length ? ids[0].value : '');
           commit('SET_PROJECT_NAME', ids.length ? ids[0].label : '');
         }
+        resolve(true);
       } catch (error) {
         reject(error);
         console.log(`项目报错信息：`, error);
