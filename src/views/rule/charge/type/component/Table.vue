@@ -19,6 +19,7 @@
       lazy
       ref="table"
       v-if="!isLoading"
+      @expand-change="handleExpandChange"
     />
     <div style="height: 400px" v-if="isLoading"></div>
   </div>
@@ -103,12 +104,19 @@
         this.getTableData();
       },
       // TODO: 表格懒加载实现重载
-      toggleRowExpansion() {
+      toggleRowExpansion(row) {
         // console.log(this.$refs.tablee.store.states)
         // this.$refs.table.store.states.treeData = {};
-        // for (const i of this.tableData) {
-        //   this.$refs.table.toggleRowExpansion(i, false);
-        // }
+        for (const i of this.tableData) {
+          if (i.id !== row.id) {
+            this.$refs.table.toggleRowExpansion(i, false);
+          }
+        }
+      },
+      handleExpandChange(row, expanded) {
+        if (expanded) {
+          this.toggleRowExpansion(row);
+        }
       },
       async load(row, treeNode, resolve) {
         row.resolve = resolve;
