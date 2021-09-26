@@ -72,7 +72,7 @@ export default {
     return request({
       url: `${core}/org/company/list`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
   // 城市
@@ -80,15 +80,18 @@ export default {
     return request({
       url: `${core}/open/option/companies`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
   // 项管中心
   projectManageList(data) {
     return request({
-      url: `${core}/org/position/list`,
+      url: `${core}/org/department/list`,
       method: 'post',
-      data,
+      data: {
+        isPmCenter: true,
+        ...data,
+      },
     });
   },
   // 楼栋列表
@@ -96,7 +99,7 @@ export default {
     return request({
       url: `${core}/spc/building/list`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
 };
