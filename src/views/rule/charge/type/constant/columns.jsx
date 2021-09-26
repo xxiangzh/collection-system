@@ -5,6 +5,7 @@ export const COLUMNS = [
     label: '收费类别名称',
     prop: 'name',
     width: 180,
+    showOverflowTooltip: true,
   },
   {
     label: '收费类别编码',

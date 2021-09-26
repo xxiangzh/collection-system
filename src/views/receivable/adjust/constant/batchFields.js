@@ -59,7 +59,7 @@ export const COLUMNS = [
   },
   {
     label: '楼栋房间号',
-    prop: 'receivableObjectNameNo',
+    prop: 'buildFloorRoom',
     showOverflowTooltip: true,
   },
   {

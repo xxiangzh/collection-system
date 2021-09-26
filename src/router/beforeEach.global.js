@@ -24,6 +24,7 @@ router.beforeEach(async (to, from, next) => {
   if (isLocalhost) {
     setToken();
     setSystemId();
+    await store.dispatch(`user/getUserInfo`);
     if (isLocalMenu) return next();
   }
 
@@ -46,6 +47,7 @@ router.beforeEach(async (to, from, next) => {
     text: '拼命加载中',
   });
   await store.dispatch(`menu/getAuth`);
+  await store.dispatch(`user/getUserInfo`);
   router.inited = true;
   loadingInstance.close();
   if (!store.state.menu.menuPath.includes(to.path)) return next('/error-page/403');

@@ -137,6 +137,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (!this.form.chargeObjectIds.length) return this.$message.error('您未勾选关联对象详情信息，请先选择！  ');
             await this.formData.ref.validate();
             await saveLinkObject(this.form, this.updateRow);
             this.$emit('input', false);

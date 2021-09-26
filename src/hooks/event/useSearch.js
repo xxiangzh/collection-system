@@ -17,7 +17,7 @@ import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 export async function useSearch(keywords) {
   return new Promise(async (resolve, reject) => {
     try {
-      await store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
+      store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
       /* 重置表格分页参数 */
       store.dispatch(`common/defaultQuery`);
       await store.dispatch(`table/getTableData`);

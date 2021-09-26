@@ -22,7 +22,7 @@ export default {
   // 项目列表
   projectList(data) {
     return request({
-      url: `${core}/open/option/projects/ccc`,
+      url: `${core}/org/project/list`,
       method: 'post',
       data,
     });
@@ -38,7 +38,7 @@ export default {
   // 收费一级类别类型下拉框
   feeCategoriesTypeList(data) {
     return request({
-      url: `${base}/open/option/category/type`,
+      url: `${base}/fee/category/option/category/type`,
       method: 'post',
       data,
     });
@@ -46,7 +46,7 @@ export default {
   // 收费一级类别
   feeCategoriesList(data) {
     return request({
-      url: `${base}/open/option/fee/categories`,
+      url: `${base}/fee/category/option/fee/categories`,
       method: 'post',
       data,
     });
@@ -54,7 +54,7 @@ export default {
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/open/option/fee/products`,
+      url: `${base}/fee/product/option/fee/products`,
       method: 'post',
       data,
     });
@@ -62,7 +62,7 @@ export default {
   // 收费计算方式
   feeRulesList(data) {
     return request({
-      url: `${base}/open/option/fees-rules`,
+      url: `${base}/fee/rule/option/fees-rules`,
       method: 'post',
       data,
     });
@@ -70,9 +70,9 @@ export default {
   // 公司列表
   companyList(data) {
     return request({
-      url: `${core}/open/option/companies`,
+      url: `${core}/org/company/list`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
   // 城市
@@ -80,23 +80,26 @@ export default {
     return request({
       url: `${core}/open/option/companies`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
   // 项管中心
   projectManageList(data) {
     return request({
-      url: `${core}/open/option/pm-centers`,
+      url: `${core}/org/department/list`,
       method: 'post',
-      data,
+      data: {
+        isPmCenter: true,
+        ...data,
+      },
     });
   },
   // 楼栋列表
   buildingsList(data) {
     return request({
-      url: `${core}/open/option/buildings`,
+      url: `${core}/spc/building/list`,
       method: 'post',
-      data,
+      data: data || null,
     });
   },
   // 分摊值计入

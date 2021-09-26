@@ -132,9 +132,10 @@ $ButtonText: #606266;
   &.el-form--inline {
     display: flex;
     align-items: center;
-    .form-item--btns {
-      margin-bottom: 0px !important;
-    }
+  }
+
+  &.el-form--label-top .form-item--btns {
+    margin-bottom: 0px !important;
   }
 
 }

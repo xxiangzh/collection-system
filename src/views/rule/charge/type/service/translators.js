@@ -34,3 +34,20 @@ export function childTableTranslators(data, { categoryName, resolve }) {
     categoryName,
   }));
 }
+
+/**
+ * 清洗收费计算方式数据
+ * @data 收费计算方式数据
+ * 能耗类走表用量计算和按分摊方案计算
+ * 非能耗类显示其他
+ */
+export function feesRulesListTranslators(data, isEnergy) {
+  const Obj = {};
+  Object.keys(data).forEach((i) => {
+    if (data[i].isEnergy === isEnergy) {
+      Obj[i] = data[i];
+      Obj[i].label = `${data[i].label} = ${data[i].formula}`;
+    }
+  });
+  return Obj;
+}

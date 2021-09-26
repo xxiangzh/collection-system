@@ -13,7 +13,7 @@
       label-width="90px"
     >
       <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" />
+        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>
@@ -75,7 +75,7 @@
         this.formData.data.projectId = projectId;
         useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
+        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         this.getBuildingsList();
         this.listTypeInfo.sourceList = await useDictionary('DUESRC');

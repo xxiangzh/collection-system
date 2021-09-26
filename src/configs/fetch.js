@@ -80,7 +80,6 @@ server.interceptors.request.use(
     return config;
   },
   (error) => {
-    console.log(error, 'request error');
     return Promise.reject(error);
   }
 );
@@ -89,7 +88,7 @@ server.interceptors.request.use(
 server.interceptors.response.use(
   async (response) => {
     // 在请求结束后，移除本次请求
-    removePending(response);
+    removePending(response.config);
 
     switch (response.status) {
       case 200:
@@ -126,7 +125,9 @@ server.interceptors.response.use(
   },
   // 请求响应异常处理
   (error) => {
-    if (axios.isCancel(error)) return false;
+    if (axios.isCancel(error)) {
+      throw new Error('cancel');
+    }
     const { response, config, code, message } = error;
     if (response) {
       errorHandle(response.status, response.data.message);

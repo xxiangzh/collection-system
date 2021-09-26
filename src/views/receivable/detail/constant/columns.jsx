@@ -14,7 +14,7 @@ export const COLUMNS = [
   {
     label: '楼栋房间号',
     width: 120,
-    prop: 'receivableObjectNameNo',
+    prop: 'buildFloorRoom',
   },
   {
     label: '业主名称',

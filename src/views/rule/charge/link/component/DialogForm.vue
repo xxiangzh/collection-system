@@ -136,7 +136,7 @@
     },
     computed: {
       dialogTitle() {
-        return '收费类别关联';
+        return this.updateRow.detail ? '查看关联详情' : '关联详情';
       },
       disabled() {
         return this.updateRow.detail;

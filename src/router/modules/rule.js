@@ -38,7 +38,7 @@ export default [
             path: '/rule/charge/link',
             component: () => import('@/views/rule/charge/link/index.vue'),
             meta: {
-              title: '收费类关联',
+              title: '收费类别关联',
               typeName: 'charge-link',
               activeMenu: '/rule/charge/layout',
             },

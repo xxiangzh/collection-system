@@ -15,7 +15,7 @@ export const COLUMNS = [
   },
   {
     label: '关联对象号',
-    prop: 'chargeObjectNameNo',
+    prop: 'chargeObjectNo',
     showOverflowTooltip: true,
   },
   {

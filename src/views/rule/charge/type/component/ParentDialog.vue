@@ -72,8 +72,12 @@
       };
     },
     async created() {
+      if (this.updateRow?.detail) {
+        this.formData.btnList = [];
+      } else {
+        this.formData.btnList = BTN_LIST;
+      }
       this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({ apiName: 'feeCategoriesTypeList' });
-      console.log(this.listTypeInfo.feeCategoriesTypeList);
     },
     mounted() {
       if (this.updateRow?.isEdit) {
@@ -104,14 +108,17 @@
                       id: this.updateRow.id,
                     },
                   });
+                  this.$emit('save');
+                  this.$emit('input', false);
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.form,
                     },
                   });
+                  this.$emit('save');
+                  this.$emit('input', false);
                 }
-                this.$emit('input', false);
               }
             });
             break;

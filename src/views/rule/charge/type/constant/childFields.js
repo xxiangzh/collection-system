@@ -172,7 +172,7 @@ export const FIELD_LIST = [
       clearable: true,
       precision: 2,
       controls: false,
-      placeholder: '请输入调整金额',
+      placeholder: '请输入计费单价',
     },
   },
   {

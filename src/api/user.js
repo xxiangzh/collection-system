@@ -8,13 +8,13 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, portal } = service;
+const { portal } = service;
 
 export default {
   userInfo(params) {
     return request({
-      url: `${base}/user/info`,
-      method: 'get',
+      url: `${portal}/personal/profile/get`,
+      method: 'post',
       params,
     });
   },
@@ -29,6 +29,14 @@ export default {
   buttonAuthByApp(data) {
     return request({
       url: `${portal}/portal/resource/buttonAuthByApp`,
+      method: 'post',
+      data,
+    });
+  },
+  //  退出登录
+  logout(data) {
+    return request({
+      url: `${portal}/open/login/logout`,
       method: 'post',
       data,
     });
