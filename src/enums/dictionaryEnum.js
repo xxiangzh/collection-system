@@ -3,6 +3,8 @@
  *  CSTUT 用量单位
  *  SETPRD 结算周期
  *  DUESRC 应收来源
+ *  SHTYPE 分摊方式
+ *  SHBASE 分摊基数类型
  */
 export default {
   SPTPE: {
@@ -23,6 +25,16 @@ export default {
   DUESRC: {
     commit: 'SET_SOURCE_ENUMS',
     state: 'sourceEnums',
+    option: {},
+  },
+  SHTYPE: {
+    commit: 'SET_SHARE_WAY_ENUMS',
+    state: 'sharewayEnums',
+    option: {},
+  },
+  SHBASE: {
+    commit: 'SET_SHARE_TYPE_ENUMS',
+    state: 'sharetypeEnums',
     option: {},
   },
 };

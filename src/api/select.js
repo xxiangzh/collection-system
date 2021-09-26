@@ -99,4 +99,12 @@ export default {
       data,
     });
   },
+  // 分摊值计入
+  getProductList(data) {
+    return request({
+      url: `${base}/shareRule/getProductList`,
+      method: 'post',
+      data,
+    });
+  },
 };

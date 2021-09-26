@@ -13,6 +13,7 @@ const { base } = service;
 const urls = {
   'charge-type': 'fee/category/save',
   'receivable-config': 'receivable/config/save',
+  'share-way': '/shareRule/save',
 };
 
 export default {

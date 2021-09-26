@@ -45,6 +45,15 @@ export default [
           },
         ],
       },
+      {
+        path: '/rule/share',
+        // redirect: '/rule/share/index',
+        component: () => import('@/views/rule/share/index.vue'),
+        meta: {
+          title: '分摊方案',
+          typeName: 'share-way',
+        },
+      },
     ],
   },
 ];

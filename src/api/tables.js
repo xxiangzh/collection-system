@@ -17,6 +17,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter': 'meter/reading/page',
   'receivable-config': 'receivable/config/page',
+  'share-way': '/shareRule/page',
 };
 
 export default {

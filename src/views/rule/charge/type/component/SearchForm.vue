@@ -85,7 +85,7 @@
           case 'search':
             useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);
-            this.$emit('search');
+            // this.$emit('search');
             break;
           case 'reset':
             await this.formData.ref.resetFields();
