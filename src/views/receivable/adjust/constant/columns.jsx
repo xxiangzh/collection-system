@@ -28,7 +28,7 @@ export const COLUMNS = [
   },
   {
     label: '楼栋单元房间号',
-    prop: 'receivableObjectNameNo',
+    prop: 'buildFloorRoom',
     showOverflowTooltip: true,
     width: 140,
   },

@@ -75,7 +75,7 @@
         this.formData.data.projectId = projectId;
         useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
+        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         this.getBuildingsList();
         this.listTypeInfo.sourceList = await useDictionary('DUESRC');

@@ -38,7 +38,7 @@ export default {
   // 收费一级类别类型下拉框
   feeCategoriesTypeList(data) {
     return request({
-      url: `${base}/open/option/category/type`,
+      url: `${base}/fee/category/option/category/type`,
       method: 'post',
       data,
     });
@@ -46,7 +46,7 @@ export default {
   // 收费一级类别
   feeCategoriesList(data) {
     return request({
-      url: `${base}/open/option/fee/categories`,
+      url: `${base}/fee/category/option/fee/categories`,
       method: 'post',
       data,
     });
@@ -54,7 +54,7 @@ export default {
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/open/option/fee/products`,
+      url: `${base}/fee/product/option/fee/products`,
       method: 'post',
       data,
     });
@@ -62,7 +62,7 @@ export default {
   // 收费计算方式
   feeRulesList(data) {
     return request({
-      url: `${base}/open/option/fees-rules`,
+      url: `${base}/fee/rule/option/fees-rules`,
       method: 'post',
       data,
     });
