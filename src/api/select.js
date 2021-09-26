@@ -22,7 +22,7 @@ export default {
   // 项目列表
   projectList(data) {
     return request({
-      url: `${core}/open/option/projects/ccc`,
+      url: `${core}/org/project/list`,
       method: 'post',
       data,
     });
@@ -70,7 +70,7 @@ export default {
   // 公司列表
   companyList(data) {
     return request({
-      url: `${core}/open/option/companies`,
+      url: `${core}/org/company/list`,
       method: 'post',
       data,
     });
@@ -86,7 +86,7 @@ export default {
   // 项管中心
   projectManageList(data) {
     return request({
-      url: `${core}/open/option/pm-centers`,
+      url: `${core}/org/position/list`,
       method: 'post',
       data,
     });
@@ -94,7 +94,7 @@ export default {
   // 楼栋列表
   buildingsList(data) {
     return request({
-      url: `${core}/open/option/buildings`,
+      url: `${core}/spc/building/list`,
       method: 'post',
       data,
     });
