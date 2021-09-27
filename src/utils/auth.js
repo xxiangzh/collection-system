@@ -14,7 +14,7 @@ export function setToken(token) {
 }
 
 export function removeToken() {
-  return Cookies.remove(TokenKey);
+  Cookies.remove(TokenKey, { domain: '.itianding.com' });
 }
 
 export function getSystemId() {

@@ -29,9 +29,9 @@ router.beforeEach(async (to, from, next) => {
   }
 
   /* 设置token */
-  const token = to.query?.access_token;
+  // const token = to.query?.access_token;
   const systemId = to.query?.system_id;
-  if (token) setToken(token);
+  // if (token) setToken(token);
   if (systemId) setSystemId(systemId);
 
   /* 防止二次请求菜单 */
