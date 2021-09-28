@@ -66,7 +66,7 @@
         justify-content: space-between;
       }
       .page-header {
-        height: 30px !important;
+        height: auto !important;
         padding: 15px;
       }
       &-main {

@@ -32,6 +32,7 @@ export default [
               title: '收费类别',
               typeName: 'charge-type',
               activeMenu: '/rule/charge/layout',
+              isHiddenTitle: true,
             },
           },
           {
@@ -41,6 +42,7 @@ export default [
               title: '收费类别关联',
               typeName: 'charge-link',
               activeMenu: '/rule/charge/layout',
+              isHiddenTitle: true,
             },
           },
         ],
