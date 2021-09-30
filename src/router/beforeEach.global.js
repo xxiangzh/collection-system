@@ -9,11 +9,6 @@ const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
-  /* 路由发生变化修改页面title */
-  if (to.meta.title) {
-    document.title = to.meta.title;
-  }
-
   /* 重置参数 */
   clearPending();
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
