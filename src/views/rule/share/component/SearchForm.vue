@@ -64,10 +64,11 @@
       this.formData.data.projectId = projectId;
       this.listTypeInfo.projectList = projectList;
       // 分摊值计入
-      // this.listTypeInfo.shareValueList = await this.getSelectData({
-      //   apiName: 'getProductList',
-      //   params: { projectId },
-      // });
+      this.listTypeInfo.shareValueList = await this.getSelectData({
+        apiName: 'getProductList',
+        params: { projectId },
+      });
+      console.log(this.listTypeInfo.shareValueList, ' this.listTypeInfo.shareValueList');
       // 分摊方式
       this.listTypeInfo.shareWaylist = await useDictionary('SHTYPE');
       this.listTypeInfo.shareTypeList = await useDictionary('SHBASE');

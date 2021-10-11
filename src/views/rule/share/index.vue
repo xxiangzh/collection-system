@@ -2,8 +2,8 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @action="handleTableClick('share')" />
-      <page-table @action="handleTable" />
+      <page-operation @action="handleTableClick('create')" />
+      <page-table @action="handleTableClick" />
     </div>
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :update-row="dialogRow"></new-dialog>
     <share-dialog v-if="shareDialogShow" v-model="shareDialogShow" :update-row="shareRow"></share-dialog>
@@ -11,6 +11,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
@@ -38,7 +39,7 @@
     mounted() {},
 
     methods: {
-      handleTable() {},
+      ...mapActions('deletes', ['deleteData']),
       handleTableClick(action, row) {
         switch (action) {
           case 'create':

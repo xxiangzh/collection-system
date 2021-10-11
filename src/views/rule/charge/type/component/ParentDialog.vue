@@ -81,6 +81,7 @@
     },
     mounted() {
       if (this.updateRow?.isEdit) {
+        console.log(this.updateRow, 'this.updateRow');
         this.form = {
           ...this.updateRow,
         };

@@ -60,7 +60,7 @@
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     修改
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'share', row)}>
                     分摊对象
                   </el-button>
                   <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
