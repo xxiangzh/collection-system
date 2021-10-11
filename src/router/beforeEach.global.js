@@ -2,18 +2,13 @@ import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId } from '@/utils/auth';
-import { Loading } from 'element-ui';
+import { Loading, MessageBox } from 'element-ui';
 import { clearPending } from '@/utils/pending';
 
 const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
-  /* 路由发生变化修改页面title */
-  if (to.meta.title) {
-    document.title = to.meta.title;
-  }
-
   /* 重置参数 */
   clearPending();
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
@@ -28,11 +23,27 @@ router.beforeEach(async (to, from, next) => {
     if (isLocalMenu) return next();
   }
 
-  /* 设置token */
-  const token = to.query?.access_token;
   const systemId = to.query?.system_id;
-  if (token) setToken(token);
   if (systemId) setSystemId(systemId);
+
+  store.commit(`user/SET_ACCESS_TOKEN`);
+  store.watch(
+    (state) => {
+      return state.user.token;
+    },
+    () => {
+      MessageBox.confirm('信息已变更，点击确定刷新页面', '提示', {
+        confirmButtonText: '确定',
+        type: 'warning',
+      })
+        .then(() => {
+          window.location.reload();
+        })
+        .catch(() => {
+          window.location.reload();
+        });
+    }
+  );
 
   /* 防止二次请求菜单 */
   const { inited } = router;
@@ -51,5 +62,9 @@ router.beforeEach(async (to, from, next) => {
   router.inited = true;
   loadingInstance.close();
   if (!store.state.menu.menuPath.includes(to.path)) return next('/error-page/403');
-  next({ path: to.path, replace: true });
+  if (systemId) {
+    next({ path: to.path, replace: true });
+  } else {
+    next();
+  }
 });

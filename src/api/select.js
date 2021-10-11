@@ -78,7 +78,7 @@ export default {
   // 城市
   cityList(data) {
     return request({
-      url: `${core}/open/option/companies`,
+      url: `${core}/org/company/list`,
       method: 'post',
       data: data || null,
     });

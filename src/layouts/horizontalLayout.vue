@@ -47,3 +47,9 @@
     },
   };
 </script>
+
+<style>
+  .horizontal-layout-menu {
+    margin-top: -15px;
+  }
+</style>

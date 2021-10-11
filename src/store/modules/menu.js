@@ -122,6 +122,7 @@ const mutations = {
     state.menuPath = payload;
   },
   SET_SYSTEM_INFO(state, payload) {
+    document.title = payload.title;
     state.systemInfo = payload;
   },
 };

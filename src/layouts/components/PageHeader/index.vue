@@ -1,7 +1,7 @@
 <template>
   <el-header>
     <breadcrumb v-if="showBreadcrumb"></breadcrumb>
-    <!-- <h1 class="page-title">{{pageTitle}}</h1> -->
+    <h1 class="page-title" v-if="!isHiddenTitle">{{ pageTitle }}</h1>
   </el-header>
 </template>
 
@@ -19,26 +19,29 @@
       return {
         showBreadcrumb: true,
         pageTitle: '',
+        isHiddenTitle: false,
       };
     },
     watch: {
       $route: {
         handler(route) {
           this.pageTitle = route.meta.title;
+          this.isHiddenTitle = route.meta.isHiddenTitle;
         },
       },
     },
     created() {
       this.pageTitle = this.$route.meta.title;
+      this.isHiddenTitle = this.$route.meta.isHiddenTitle;
     },
   };
 </script>
 <style lang="scss" scoped>
   .page-title {
-    font-size: 20px;
+    font-size: 18px;
     font-family: PingFangSC-Medium, PingFang SC;
     font-weight: 600;
-    color: rgba(0, 0, 0, 0.85);
+    color: #1b355a;
     line-height: 28px;
     margin-top: 8px;
   }

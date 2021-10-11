@@ -35,8 +35,8 @@ const mutations = {
   [SET_USER_DATA](state, payload) {
     state.userData = { ...payload };
   },
-  [SET_ACCESS_TOKEN](state, payload) {
-    state.token = payload;
+  [SET_ACCESS_TOKEN](state) {
+    state.token = getToken();
   },
 };
 
