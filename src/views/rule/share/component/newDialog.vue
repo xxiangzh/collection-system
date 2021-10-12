@@ -57,10 +57,10 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          projectList: [], // 物业项目
-          shareValueList: [], // 分摊值计入
-          shareWaylist: [], // 分摊方式
-          shareTypeList: [], // 分摊基数类型
+          projectList: {}, // 物业项目
+          shareValueList: {}, // 分摊值计入
+          shareWaylist: {}, // 分摊方式
+          shareTypeList: {}, // 分摊基数类型
           fullMeterList: {}, // 全额仪表
           orList: OR_NUM,
         },
@@ -86,7 +86,6 @@
       };
     },
     watch: {
-      // TODO: 待优化
       'formData.data.way': {
         handler(val) {
           if (val === 'SHBASE01') {
@@ -98,9 +97,7 @@
       },
     },
     async created() {
-      // if (!this.updateRow?.detail) {
       this.init();
-      // }
     },
     async mounted() {
       if (this.updateRow?.isEdit) {
