@@ -31,6 +31,9 @@ import {
   Popover,
   Image,
   Progress,
+  Tabs,
+  TabPane,
+  Tree,
 } from 'element-ui';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -63,6 +66,9 @@ Vue.use(Empty);
 Vue.use(Popover);
 Vue.use(Image);
 Vue.use(Progress);
+Vue.use(Tabs);
+Vue.use(TabPane);
+Vue.use(Tree);
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;

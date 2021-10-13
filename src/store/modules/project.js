@@ -24,7 +24,7 @@ const actions = {
    *  CLTTP	客户端类型
    * @param {String} commit 提交的Mutation
    */
-  async getProjectList({ state, commit }, params) {
+  async getProjectList({ commit }, params) {
     const alias = { label: 'name', value: 'id' };
     const keepRest = false;
     return new Promise(async (resolve, reject) => {
@@ -32,7 +32,7 @@ const actions = {
         const { data } = await sApi.projectList(params || {});
         const formatData = formatObj(data, alias, keepRest);
         commit('SET_PROJECT_LIST', formatData);
-        if (!state.projectId || !formatData[state.projectId]) {
+        if (!sessionStorage.getItem('projectId') || !formatData[sessionStorage.getItem('projectId') / 1]) {
           const ids = Object.values(formatData);
           commit('SET_PROJECT_ID', ids.length ? ids[0].value : '');
           commit('SET_PROJECT_NAME', ids.length ? ids[0].label : '');
@@ -51,9 +51,11 @@ const mutations = {
     state.projectList = payload;
   },
   SET_PROJECT_ID(state, payload) {
+    sessionStorage.setItem('projectId', payload);
     state.projectId = payload;
   },
   SET_PROJECT_NAME(state, payload) {
+    sessionStorage.setItem('projectName', payload);
     state.projectName = payload;
   },
 };

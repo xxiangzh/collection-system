@@ -40,7 +40,7 @@ const demoList = (() => {
 
 export default [
   {
-    url: '/bop-core/company/page',
+    url: '/bop-core/org/company/page',
     timeout: 100,
     method: 'post',
     response: ({ query }) => {

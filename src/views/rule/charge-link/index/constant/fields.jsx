@@ -21,7 +21,7 @@ export const FIELD_LIST = [
   },
   {
     label: '关联对象号',
-    value: 'chargeObjectNameNo',
+    value: 'chargeObjectNo',
     type: 'input',
     el: {
       disabled: true,

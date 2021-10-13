@@ -1,0 +1,92 @@
+export const BUILDING_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '序号',
+    type: 'index',
+    width: 50,
+  },
+  {
+    label: '楼栋单元号',
+    prop: 'name',
+    showOverflowTooltip: true,
+  },
+];
+
+export const ROOT_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '序号',
+    type: 'index',
+    width: 50,
+  },
+  {
+    label: '楼栋单元号',
+    prop: 'buildingName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+];
+
+export const CARPORT_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '序号',
+    type: 'index',
+    width: 50,
+  },
+  {
+    label: '车位号',
+    prop: 'carNo',
+    showOverflowTooltip: true,
+  },
+];
+
+export const LINK_OBJECT_COLUMN = [
+  {
+    label: '收费类别',
+    prop: 'categoryName',
+    width: '100',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费子类',
+    prop: 'name',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '是否托收',
+    prop: 'isCollection',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金比例',
+    prop: 'penaltyRatio',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计费方式',
+    prop: 'feeRuleName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计费单价',
+    prop: 'priceString',
+    showOverflowTooltip: true,
+  },
+];
