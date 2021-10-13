@@ -20,6 +20,7 @@ const exportUrls = {
   'receivable-meter': 'meter/reading/export/excel',
   'receivable-config': 'receivable/config/export/excel',
   'receivable-detail': 'receivable/export/excel',
+  'share-way': 'shareRule/export/excel',
 };
 
 const exportTemplateUrls = {

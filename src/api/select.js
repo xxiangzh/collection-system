@@ -110,4 +110,37 @@ export default {
       data: data || null,
     });
   },
+  // 分摊值计入
+  getProductList(data) {
+    return request({
+      url: `${base}/shareRule/getProductList`,
+      method: 'post',
+      data,
+    });
+  },
+
+  // 全额仪表list
+  getFullMeterList(data) {
+    return request({
+      url: `${base}/shareRule/getMeterList`,
+      method: 'post',
+      data,
+    });
+  },
+  // 分摊对象房间号(空间)
+  getSpaceData(data) {
+    return request({
+      url: `${base}/shareRule/getSpaceData`,
+      method: 'post',
+      data,
+    });
+  },
+  // 分摊对象房间号（仪表）
+  getMeterByParam(data) {
+    return request({
+      url: `${base}/shareRule/getMeterByParam`,
+      method: 'post',
+      data,
+    });
+  },
 };

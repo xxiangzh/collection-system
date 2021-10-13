@@ -8,6 +8,16 @@ export const OR = {
     value: false,
   },
 };
+export const OR_NUM = {
+  1: {
+    label: '是',
+    value: 1,
+  },
+  0: {
+    label: '否',
+    value: 0,
+  },
+};
 
 export const TAXRATE = {
   0: {

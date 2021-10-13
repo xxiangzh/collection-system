@@ -40,6 +40,14 @@ export default [
           activeMenu: '/rule/charge-link',
         },
       },
+      {
+        path: '/rule/share',
+        component: () => import('@/views/rule/share/index.vue'),
+        meta: {
+          title: '分摊方案',
+          typeName: 'share-way',
+        },
+      },
     ],
   },
 ];
