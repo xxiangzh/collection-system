@@ -10,7 +10,7 @@ Vue.use(VueRouter);
 const defaultRoute = {
   path: '/',
   component: () => import('@/layouts/BasicLayout.vue'),
-  redirect: '/rule/charge/type',
+  redirect: '/rule/charge-type',
   children: [...rule, ...receivable, ...errorPage],
 };
 
