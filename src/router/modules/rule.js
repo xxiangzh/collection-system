@@ -1,55 +1,47 @@
-import tabsEnum from '@/enums/tabsEnum';
-
 export default [
   {
     path: '/rule',
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
-      title: '计费平台',
+      title: '收费配置',
     },
     children: [
       {
-        path: '/rule/charge/layout',
-        redirect: '/rule/charge',
+        path: '/rule/charge-type',
+        component: () => import('@/views/rule/charge-type/index.vue'),
         meta: {
-          title: '基本收费项目',
+          title: '收费类别配置',
+          typeName: 'charge-type',
         },
       },
       {
-        path: '/rule/charge',
-        redirect: '/rule/charge/type',
-        component: () => import('@/layouts/horizontalLayout.vue'),
+        path: '/rule/charge-link',
+        component: () => import('@/views/rule/charge-link/index/index.vue'),
         meta: {
-          isHidden: true,
-          activeMenu: '/rule/charge/layout',
-          tabsEnum: tabsEnum.charge,
+          title: '收费类别关联',
+          typeName: 'charge-link',
         },
-        children: [
-          {
-            path: '/rule/charge/type',
-            component: () => import('@/views/rule/charge/type/index.vue'),
-            meta: {
-              title: '收费类别',
-              typeName: 'charge-type',
-              activeMenu: '/rule/charge/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/rule/charge/link',
-            component: () => import('@/views/rule/charge/link/index.vue'),
-            meta: {
-              title: '收费类别关联',
-              typeName: 'charge-link',
-              activeMenu: '/rule/charge/layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
+      },
+      {
+        path: '/rule/charge-link/batch',
+        component: () => import('@/views/rule/charge-link/batch/index.vue'),
+        meta: {
+          title: '批量关联',
+          isHidden: true,
+          activeMenu: '/rule/charge-link',
+        },
+      },
+      {
+        path: '/rule/charge-link/batch/cancel',
+        component: () => import('@/views/rule/charge-link/batch/index.vue'),
+        meta: {
+          title: '批量取消关联',
+          isHidden: true,
+          activeMenu: '/rule/charge-link',
+        },
       },
       {
         path: '/rule/share',
-        // redirect: '/rule/share/index',
         component: () => import('@/views/rule/share/index.vue'),
         meta: {
           title: '分摊方案',

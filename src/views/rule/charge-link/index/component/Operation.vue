@@ -1,6 +1,7 @@
 <template>
   <div class="operate-button">
-    <!-- <el-button type="primary" v-permission="'save'" @click="handleAction('create')">新建</el-button> -->
+    <el-button type="primary" @click="handleAction('batch')">批量关联</el-button>
+    <el-button @click="handleAction('batch-cancel')">批量取消关联</el-button>
   </div>
 </template>
 
