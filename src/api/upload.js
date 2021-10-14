@@ -21,6 +21,7 @@ const exportUrls = {
   'receivable-config': 'receivable/config/export/excel',
   'receivable-detail': 'receivable/export/excel',
   'share-way': 'shareRule/export/excel',
+  'receivable-share-detail': 'share/export/excel',
 };
 
 const exportTemplateUrls = {

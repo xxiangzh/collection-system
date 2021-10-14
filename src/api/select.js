@@ -135,4 +135,12 @@ export default {
       data,
     });
   },
+  // 分摊方案
+  getShareRuleList(data) {
+    return request({
+      url: `${base}/shareRule/getShareRuleList`,
+      method: 'post',
+      data,
+    });
+  },
 };

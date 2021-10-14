@@ -38,6 +38,14 @@ export default [
           typeName: 'receivable-meter',
         },
       },
+      {
+        path: '/receivable/share-detail',
+        component: () => import('@/views/receivable/share-detail/index.vue'),
+        meta: {
+          title: '分摊明细',
+          typeName: 'receivable-share-detail',
+        },
+      },
     ],
   },
 ];
