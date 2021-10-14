@@ -20,6 +20,7 @@ const urls = {
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'share-way': 'shareRule/page',
+  'receivable-share-detail': 'share/page',
 };
 
 export default {
