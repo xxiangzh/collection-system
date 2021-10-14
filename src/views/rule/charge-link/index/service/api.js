@@ -12,9 +12,9 @@ const { base } = service;
 
 const urls = {
   feeProductDetail: 'fee/product/details',
-  feeRelationDetail: 'fee/product/relation/details',
-  relationAppend: 'fee/product/relation/mapper/append',
-  relationDelete: 'fee/product/relation/mapper/delete',
+  isRelationProductTable: 'fee/product/relation/details',
+  relationAppend: 'fee/product/relation/mapper',
+  relationDelete: 'fee/product/relation/mapper/cancel',
 };
 
 export default {

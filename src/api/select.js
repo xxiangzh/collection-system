@@ -83,14 +83,6 @@ export default {
       data: data || null,
     });
   },
-  // 城市
-  cityList(data) {
-    return request({
-      url: `${core}/org/company/list`,
-      method: 'post',
-      data: data || null,
-    });
-  },
   // 项管中心
   projectManageList(data) {
     return request({
