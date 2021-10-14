@@ -60,9 +60,9 @@ export default {
         projectList: [],
       },
       projectSearchData: {
-        companyId: '',
+        companyId: null,
         cityCodes: '',
-        masterOrgId: '',
+        masterOrgId: null,
         projectId: '',
       },
       alias: {
@@ -70,19 +70,19 @@ export default {
       },
     };
   },
-  async created() {
-    // 请求ProjectList数据
-    const { projectId, projectList } = await useProjectList(this.formData.data);
-    this.listTypeInfo.projectList = projectList;
-    this.formData.data.projectId = projectId;
-    await useSearch(this.formData.data);
-
-    // 公司项管中心数据
-    this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-    this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-  },
   methods: {
     ...mapActions('selects', ['getSelectData']),
+    async projectInit() {
+      // 请求ProjectList数据
+      const { projectId, projectList } = await useProjectList(this.formData.data);
+      this.listTypeInfo.projectList = projectList;
+      this.formData.data.projectId = projectId;
+      await useSearch(this.formData.data);
+
+      // 公司项管中心数据
+      this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
+      this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
+    },
     handleCityChange(val) {
       this.formData.data.cityCode = val.cityCode;
       this.handleSearchChange('cityList');

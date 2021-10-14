@@ -12,8 +12,8 @@
       inline
       label-width="90px"
     >
-      <template :slot="`form-${alias.cityCodes}`">
-        <elm-cascader :level="2" @change="handleCityChange" :style="{ width: '240px' }" placeholder="请选择城市" />
+      <template v-slot:form-cityCode>
+        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>
@@ -21,11 +21,10 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import projectSearch from '@/hooks/mixins/projectSearch';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { useProject } from '@/hooks/event/useProject';
+  import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '../constant/searchFields';
 
@@ -35,19 +34,26 @@
       SearchLayout,
       ElmCascader,
     },
-    mixins: [projectSearch],
     data() {
       return {
         fieldAllList: FIELD_LIST,
         listTypeInfo: {
+          companyList: [],
+          cityList: [],
+          projectManageList: [],
           linkObjectList: [],
+          projectList: [],
         },
         formData: {
           ref: null,
           data: {
+            companyId: '',
+            cityCode: '',
+            masterOrganizationId: '',
             chargeObjectNameNo: '',
             chargeObjectType: '',
             customerName: '',
+            projectId: '',
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -56,14 +62,17 @@
       };
     },
     created() {
-      this.fieldAllList = [...this.projectSearchFields, ...this.fieldAllList];
-      this.listTypeInfo = { ...this.projectSearchList, ...this.listTypeInfo };
-      this.formData.data = { ...this.formData.data, ...this.projectSearchData };
       this.getSelect();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getSelect() {
+        const { projectId, projectList } = await useProjectList(this.formData.data);
+        this.listTypeInfo.projectList = projectList;
+        this.formData.data.projectId = projectId;
+        await useSearch(this.formData.data);
+        this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
+        this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');
         this.listTypeInfo.linkObjectList = {
@@ -71,8 +80,22 @@
           EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
         };
       },
+      handleChange(val) {
+        this.formData.data.cityCode = val.cityCode;
+        this.handleEvent('cityList');
+      },
       async handleEvent(ev) {
-        this.handleSearchChange(ev);
+        switch (ev) {
+          case 'companyList':
+          case 'cityList':
+          case 'projectManageList':
+            const { projectId, projectList } = await useProjectList(this.formData.data);
+            this.listTypeInfo.projectList = projectList;
+            this.formData.data.projectId = projectId;
+            break;
+          default:
+            break;
+        }
       },
       async handleClick(evName) {
         switch (evName) {
