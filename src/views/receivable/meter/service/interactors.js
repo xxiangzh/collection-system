@@ -13,8 +13,7 @@ export async function receivableDetail(projectId) {
 }
 
 /**
- * 子类型详情
- * @id 子类型id
+ * 锁定
  */
 export async function lock(projectId) {
   await Api.baseApi({ id: projectId }, 'lock');

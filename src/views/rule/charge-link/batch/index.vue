@@ -1,0 +1,303 @@
+<template>
+  <div class="charge-link-batch">
+    <el-tabs v-model="active" class="tabs-normal">
+      <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house"></el-tab-pane>
+      <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport"></el-tab-pane>
+    </el-tabs>
+    <el-row type="flex" :gutter="45">
+      <el-col class="batch-left">
+        <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
+        <div class="flex-between pt-15 pb-15" v-else>
+          <div>请选择客户群：</div>
+          <el-tabs type="card" v-model="active2" class="tabs-card">
+            <el-tab-pane label="楼栋单元号" name="building"></el-tab-pane>
+            <el-tab-pane label="房间号" name="room"></el-tab-pane>
+          </el-tabs>
+        </div>
+        <div v-if="pageType === 'room'">
+          <search-form @search="handleSearch"></search-form>
+        </div>
+        <elm-table
+          border
+          :columns="columns"
+          :data="tableData"
+          :highlight-current-row="false"
+          :total="total"
+          :listQuery.sync="params"
+          :queryParams="GLOBAL.queryField"
+          @pageChange="getTableList"
+          row-key="id"
+          :background="false"
+          :pager-count="5"
+          :max-height="pageType === 'room' ? 290 : 490"
+          @selection-change="handleSelectionChange"
+          ref="multipleTable"
+          v-loading="loadingLeft"
+          @select-all="handleSelectAll"
+        />
+        <div class="flex-between batch-left-operate">
+          <div
+            >已选楼栋数: <span>{{ checkedKeysLength }}</span></div
+          >
+          <el-button type="text" @click="handleClear">清空</el-button>
+        </div>
+      </el-col>
+      <el-col :style="{ flex: 1 }">
+        <div class="flex-between pt-15 pb-15">
+          <div>{{ isCancel ? '请取消收费类别：' : '请选择收费类别：' }}</div>
+          <div class="batch-des" v-if="isCancel"><span>*</span>以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
+          <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费类别</el-button>
+        </div>
+        <elm-table
+          border
+          :columns="linkObjectColumn"
+          :data="linkObjectTableData"
+          :highlight-current-row="false"
+          :showPagination="false"
+          max-height="550"
+          class="mb-15"
+          v-loading="loadingRight"
+      /></el-col>
+    </el-row>
+    <div class="foot-operation">
+      <el-button type="primary" @click="handleClick('save')">保存</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </div>
+    <dialog-form
+      v-if="dialogShow"
+      v-model="dialogShow"
+      @getCheckedKeys="getCheckedKeys"
+      :checkedKeys="query.productIds"
+      :data="treeData"
+    ></dialog-form>
+  </div>
+</template>
+
+<script lang="jsx">
+  import { QUERY_DATA } from '@/store/Enums';
+  import DialogForm from './component/DialogForm.vue';
+  import SearchForm from './component/SearchForm.vue';
+  import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
+  import { getTableList, productDetailList, feeCategoriesProducts, relation, isRelationProductList } from './service/interactors';
+
+  export default {
+    components: {
+      DialogForm,
+      SearchForm,
+    },
+    data() {
+      return {
+        active: 'house',
+        active2: 'building',
+        // 左侧
+        tableData: [],
+        total: 0,
+        params: QUERY_DATA,
+        searchForm: {},
+        checkedKeysLength: 0,
+        loadingLeft: false,
+        // 右侧
+        linkObjectTableData: [],
+        linkObjectColumn: [
+          ...LINK_OBJECT_COLUMN,
+          {
+            label: '操作',
+            width: 80,
+            prop: 'name',
+            fixed: 'right',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    icon="el-icon-error"
+                    on-click={() => this.handleTable('delete', row)}
+                    style={{ color: '#EA525A', fontSize: '16px' }}
+                  ></el-button>
+                </div>
+              );
+            },
+          },
+        ],
+        loadingRight: false,
+        // 弹窗
+        dialogShow: false,
+        treeData: [],
+        // 总提交参数
+        query: {
+          buildingIds: [],
+          chargeObjects: [],
+          productIds: [],
+        },
+      };
+    },
+    computed: {
+      pageType() {
+        if (this.active === 'house' && this.active2 === 'room') {
+          return 'room';
+        } else if (this.active === 'house' && this.active2 === 'building') {
+          return 'building';
+        } else {
+          return 'carport';
+        }
+      },
+      columns() {
+        switch (this.pageType) {
+          case 'building':
+            return BUILDING_COLUMNS;
+          case 'room':
+            return ROOT_COLUMNS;
+          default:
+            return CARPORT_COLUMNS;
+        }
+      },
+      isCancel() {
+        return this.$route.path === '/rule/charge-link/batch/cancel';
+      },
+    },
+    watch: {
+      pageType() {
+        // 切换tabs重置一些参数
+        this.query.buildingIds = [];
+        this.query.chargeObjects = [];
+        this.query.productIds = [];
+        this.linkObjectTableData = [];
+        this.handleClear();
+        if (this.pageType !== 'room') this.getTableList();
+      },
+    },
+    async created() {
+      if (this.pageType !== 'room') this.getTableList();
+      this.treeData = await feeCategoriesProducts();
+    },
+    methods: {
+      // 查询条件
+      handleSearch(form) {
+        this.searchForm = form;
+        this.getTableList();
+      },
+      // 关联对象的数据楼栋/房屋/车位
+      async getTableList() {
+        this.loadingLeft = true;
+        const { total, records } = await getTableList(this.pageType, { ...this.searchForm, ...this.params });
+        this.total = total;
+        this.tableData = records;
+        this.loadingLeft = false;
+      },
+      // 获取收费类别数据
+      async getCheckedKeys(value) {
+        this.loadingRight = true;
+        this.query.productIds = value;
+        this.linkObjectTableData = await productDetailList(value);
+        this.dialogShow = false;
+        this.loadingRight = false;
+      },
+      // 选择关联对象数据
+      async handleSelectionChange(rows) {
+        this.checkedKeysLength = rows.length;
+        if (this.pageType === 'building') {
+          this.query.buildingIds = rows.map((i) => i.id);
+        } else {
+          this.query.chargeObjects = [...rows];
+        }
+        // 取消关联对象逻辑
+        if (!this.isCancel) return false;
+        this.loadingRight = true;
+        this.linkObjectTableData = await isRelationProductList(this.query);
+        this.query.productIds = this.linkObjectTableData.map((i) => i.productId);
+        this.loadingRight = false;
+      },
+      // 清空
+      handleClear() {
+        this.$refs.multipleTable.clearSelection();
+      },
+      // 全选
+      handleSelectAll(value) {
+        console.log(value, 'ddd');
+      },
+      /**
+       * 收费类别表格操作
+       * @create 新增
+       * @edit 修改
+       * @delete 删除
+       */
+      handleTable(action, row) {
+        console.log(action, row);
+        switch (action) {
+          case 'create':
+            this.dialogShow = true;
+            break;
+          case 'delete':
+            this.query.productIds = this.query.productIds.filter((i) => i !== row.productId);
+            this.getCheckedKeys(this.query.productIds);
+            break;
+          default:
+            break;
+        }
+      },
+      // 页面保存
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            await relation(this.isCancel, this.query);
+            this.$router.push({ path: '/rule/charge-link' });
+            break;
+          case 'cancel':
+            this.$router.push({ path: '/rule/charge-link' });
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style lang="scss">
+  .charge-link-batch {
+    background: #fff;
+    padding: 0 15px;
+    color: #1b355a;
+    .batch-left {
+      width: 500px;
+      .elm-pagination {
+        padding-top: 0px !important;
+        padding: 8px !important;
+        border: 1px solid #eee;
+        border-top: 0px;
+        overflow: hidden;
+        .el-pagination__sizes {
+          line-height: normal !important;
+        }
+        .el-pagination {
+          padding: 0px;
+        }
+        .el-pagination__jump {
+          display: none;
+        }
+        .el-pager li {
+          min-width: 18px;
+          line-height: 28px !important;
+        }
+        .el-pagination .el-select .el-input {
+          width: 83px;
+        }
+      }
+      &-operate {
+        padding: 8px 0;
+        color: #1b355a;
+        span {
+          color: #2d73da;
+        }
+      }
+    }
+    .batch-des {
+      font-size: 12px;
+      color: #5d5f64;
+      span {
+        color: #f55023;
+      }
+    }
+  }
+</style>

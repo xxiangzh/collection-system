@@ -76,6 +76,13 @@
       margin-bottom: 14px;
     }
   }
+
+  // number类型input
+  .el-input-number.is-without-controls {
+    .el-input__inner{
+      text-align: left;
+    }
+  }
 }
 
 /* ------------------------- 自定义扩展 --------------------------------- */
@@ -113,38 +120,8 @@
       margin: 0 15px;
       padding: 15px;
       border-top: 1px solid #eeeeee;
+      text-align:center;
     }
-  }
-}
-
-.normal-tabs {
-  .el-tabs__header {
-    background: #f6f7f8;
-    padding: 24px 80px 0px 80px;
-  }
-  .el-tab-pane {
-    padding: 30px 80px 60px 80px;
-  }
-  .el-tabs__nav-wrap::after {
-    height: 0px;
-  }
-  .el-tabs__item {
-    color: #606266;
-    font-size: 16px;
-    &.is-active {
-      color: #333333;
-      font-weight: bold;
-    }
-  }
-}
-
-.normal-form {
-  .el-date-editor.el-input,
-  .el-date-editor.el-input__inner {
-    width: 100%;
-  }
-  .el-input.is-disabled .el-input__inner {
-    color: #606266;
   }
 }
 
@@ -181,4 +158,54 @@
       }
     }
   }
+}
+
+// tabs 样式重置
+.tabs-normal {
+  .el-tabs__header {
+    margin: 0px;
+  }
+  .el-tabs__item {
+    color: #5d5f64;
+    padding: 0 10px;
+  }
+  .el-tabs__item.is-active {
+    font-weight: bolder;
+    color: #1b355a;
+  }
+  .el-tabs__item:hover {
+    color: #1b355a;
+  }
+}
+
+// tabs 样式重置card类型
+.tabs-card {
+  .el-tabs__header {
+    margin: 0px;
+  }
+  .el-tabs__nav {
+    background: #f3f6fb;
+  }
+  .el-tabs__item {
+    color: #5d5f64;
+    height: 36px;
+    line-height: 36px;
+    padding: 0px 15px;
+  }
+  .el-tabs__item.is-active {
+    background: #fff;
+    color: #1b355a;
+    font-weight: bolder;
+  }
+  .el-tabs__header .el-tabs__nav {
+    border-bottom: 1px solid #e4e7ed !important;
+  }
+}
+
+// 页面底部操作样式
+.foot-operation {
+  width: 100%;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+  text-align: center;
 }

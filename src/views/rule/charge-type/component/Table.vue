@@ -79,11 +79,7 @@
                     <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
                       新建子类别
                     </el-button>
-                  ) : (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
-                      关联对象
-                    </el-button>
-                  )}
+                  ) : null}
                   <el-button
                     type="delete"
                     size="medium"
@@ -92,6 +88,9 @@
                     删除
                   </el-button>
                 </div>
+                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
+                //   关联对象
+                // </el-button>
               );
             },
           },

@@ -26,6 +26,8 @@
         :highlight-current-row="false"
         :showPagination="false"
         v-loading="loading"
+        :max-height="500"
+        ref="table"
       />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
     </div>
@@ -56,7 +58,7 @@
           chargeObjectId: '',
           chargeObjectText: '',
           chargeObjectType: '',
-          chargeObjectNameNo: '',
+          chargeObjectNo: '',
           projectName: '',
           projectId: '',
           customerName: '',
@@ -167,10 +169,16 @@
         });
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
+      // 添加一行
       addRow() {
         if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
         this.tableData.push({ ...this.rowForm });
+        setTimeout(() => {
+          const tableref = this.$el.querySelector('.el-table__body-wrapper');
+          tableref.scrollTop = tableref.scrollHeight;
+        }, 100);
       },
+      // 每行保存
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费类别');
         await relationAppend({
@@ -182,9 +190,11 @@
         row.editStatus = false;
         this.feeRelationDetail();
       },
+      // 取消行
       cancelRow(row) {
         this.tableData = this.tableData.filter((i) => i.productId !== row.productId);
       },
+      // 删除行
       async delRow(row) {
         await relationDelete(row.id);
         this.feeRelationDetail();

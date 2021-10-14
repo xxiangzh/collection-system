@@ -59,6 +59,14 @@ export default {
       data,
     });
   },
+  // 收费一级类别子类别tree
+  feeCategoriesProducts(data) {
+    return request({
+      url: `${base}/fee/category/option/fee/categories-products`,
+      method: 'post',
+      data,
+    });
+  },
   // 收费计算方式
   feeRulesList(data) {
     return request({
