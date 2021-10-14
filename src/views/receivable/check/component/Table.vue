@@ -2,8 +2,7 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      应收明细 <span>{{ total || 0 }}</span> 条，应收金额<span> {{ statistData.totalReceivableAmount }}</span>
-      元
+      校验明细 <span>{{ total || 0 }}</span> 条
     </div>
     <elm-table
       border
@@ -29,9 +28,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          totalReceivableAmount: state.statistics.statistData?.totalReceivableAmount || 0,
-        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -45,29 +41,11 @@
     },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '操作',
-            width: 100,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    应收调整
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: [...COLUMNS],
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },

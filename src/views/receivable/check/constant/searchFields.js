@@ -47,54 +47,28 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '客户名称',
-    value: 'customerName',
+    label: '业务对象号',
+    value: 'receivableObjectNo',
     type: 'input',
     hidden: true,
     el: {
       clearable: true,
-      placeholder: '请输入客户名称或手机号',
     },
   },
   {
-    label: '楼栋单元',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '应收月份',
+    value: 'receivableDate',
+    type: 'date',
+    hidden: true,
     el: {
       clearable: true,
       filterable: true,
+      type: 'month',
     },
   },
   {
-    label: '房间号',
-    value: 'roomNo',
-    type: 'input',
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '应收来源',
-    value: 'sourceType',
-    type: 'select',
-    hidden: true,
-    list: 'sourceList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '业主名称',
-    value: 'ownerName',
+    label: '检验原因',
+    value: 'description',
     type: 'input',
     hidden: true,
     el: {
