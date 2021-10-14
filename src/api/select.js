@@ -24,7 +24,11 @@ export default {
     return request({
       url: `${core}/org/project/list`,
       method: 'post',
-      data,
+      data: {
+        cityCodes: data.cityCode,
+        masterOrgId: data.masterOrganizationId,
+        ...data,
+      },
     });
   },
   // 省市区接口
