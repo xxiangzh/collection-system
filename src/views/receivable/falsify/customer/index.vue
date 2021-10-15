@@ -1,0 +1,111 @@
+<template>
+  <div>
+    <search-form @search="handleSearch" ref="searchForm" />
+    <div class="table-content">
+      <page-operation @action="handleTableClick('create')" />
+      <page-table @action="handleTableClick" ref="table" />
+    </div>
+    <parent-dialog
+      v-if="parentDialogShow"
+      v-model="parentDialogShow"
+      :update-row="parentRow"
+      @save="updateFeesCategoriesList"
+    ></parent-dialog>
+    <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
+    <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
+  </div>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
+  import SearchForm from './component/SearchForm.vue';
+  import ParentDialog from './component/ParentDialog.vue';
+  import ChildDialog from './component/ChildDialog.vue';
+  import LinkDialog from './component/LinkDialog.vue';
+  import { deleteChildRow } from './service/interactors.js';
+
+  export default {
+    components: {
+      pageTable,
+      SearchForm,
+      ParentDialog,
+      ChildDialog,
+      LinkDialog,
+      pageOperation,
+    },
+    data() {
+      return {
+        parentDialogShow: false,
+        childDialogShow: false,
+        linkDialogShow: false,
+        parentRow: null,
+        childRow: null,
+      };
+    },
+    methods: {
+      ...mapActions('deletes', ['deleteData']),
+      handleSearch() {
+        this.$refs.table.toggleRowExpansion();
+      },
+      /**
+       * @create 新增
+       * @edit 修改
+       * @delete 删除
+       */
+      handleTableClick(action, row) {
+        switch (action) {
+          case 'create':
+            this.parentRow = null;
+            this.parentDialogShow = true;
+            break;
+          case 'edit':
+            this.parentRow = { ...row, isEdit: true };
+            this.parentDialogShow = true;
+            break;
+          case 'detail':
+            this.parentRow = { ...row, detail: true, isEdit: true };
+            this.parentDialogShow = true;
+            break;
+          case 'delete':
+            this.deleteData({ id: row.id });
+            break;
+          case 'createChild':
+            this.childRow = { categoryId: row.id, categoryName: row.name, isEnergy: row.isEnergy, resolve: row.resolve };
+            this.childDialogShow = true;
+            break;
+          case 'childEdit':
+            this.childRow = { ...row, isEdit: true };
+            this.childDialogShow = true;
+            break;
+          case 'childDetail':
+            this.childRow = { ...row, detail: true, isEdit: true };
+            this.childDialogShow = true;
+            break;
+          case 'childDelete':
+            deleteChildRow(row);
+            this.updateFeesCategoriesList();
+            break;
+          case 'link':
+            this.childRow = { ...row };
+            this.linkDialogShow = true;
+            break;
+          default:
+            break;
+        }
+      },
+
+      // 保存后，更新筛选项收费类型
+      updateFeesCategoriesList() {
+        this.$refs.searchForm.getFeesCategoriesList();
+      },
+    },
+  };
+</script>
+
+<style>
+  .charge-textarea {
+    height: 20px;
+  }
+</style>
