@@ -54,6 +54,14 @@ export default [
           typeName: 'receivable-share-detail',
         },
       },
+      {
+        path: '/receivable/payment-notice',
+        component: () => import('@/views/receivable/payment-notice/index.vue'),
+        meta: {
+          title: '缴费通知单',
+          typeName: 'receivable-payment-notice',
+        },
+      },
     ],
   },
 ];

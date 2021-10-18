@@ -1,0 +1,92 @@
+export const COLUMNS = [
+  {
+    label: '物业收费项目',
+    prop: 'projectName',
+    width: 120,
+    fixed: 'left',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼栋单元房间号',
+    width: 120,
+    prop: 'roomNo',
+  },
+  {
+    label: '客户名称',
+    prop: 'userName',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '缴费通知单号',
+    prop: 'paymentNoticeNo',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '账期',
+    prop: 'periodType',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '账单日',
+    prop: 'orderDate',
+    width: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收月份',
+    prop: 'receivableMonths',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '往期欠款',
+    prop: 'priorPeriodArrears',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '往期预收',
+    prop: 'priorPeriodReceipts',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期金额',
+    prop: 'curPeriodAmount',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期应缴',
+    prop: 'curPeriodPayableAmount',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金',
+    prop: 'penal',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '推送/打印次数',
+    prop: 'count',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应缴合计',
+    prop: 'totalPayable',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '生成方式',
+    prop: 'generationType',
+    width: 120,
+    showOverflowTooltip: true,
+  },
+];
