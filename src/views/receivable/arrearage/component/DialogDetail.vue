@@ -18,6 +18,14 @@
         label-width="120px"
         @handleClick="handleClick"
       />
+      <elm-table
+        border
+        :columns="columns"
+        :data="tableData"
+        :highlight-current-row="false"
+        :showPagination="false"
+        max-height="550"
+      />
     </div>
   </el-dialog>
 </template>
@@ -25,7 +33,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { formatTime } from '@/utils/util.js';
-  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { DETAIL_COLUMNS } from '../constant/columns';
 
   export default {
     name: 'DialogForm',
@@ -53,15 +61,17 @@
         },
         formData: {
           ref: null,
-          rules: RULES,
-          btnList: BTN_LIST,
-          fieldList: FIELD_LIST,
+          rules: [],
+          btnList: [],
+          fieldList: [],
         },
+        columns: [...DETAIL_COLUMNS],
+        tableData: [],
       };
     },
     computed: {
       dialogTitle() {
-        return '应收明细调整';
+        return '欠费明细';
       },
     },
     async created() {

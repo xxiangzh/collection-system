@@ -37,8 +37,9 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import ElmPopover from '@/components/Elm-popover/index.vue';
+  import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, TYPE_COLUMNS } from '../constant/fields.jsx';
-  import { feeProductDetail, relationAppend, feeRelationDetail, relationDelete } from '../service/interactors.js';
+  import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -72,7 +73,7 @@
           {
             label: '收费类别',
             prop: 'id',
-            width: 180,
+            width: 190,
             render: (h, { row }) => {
               return row.editStatus ? (
                 <el-select
@@ -148,25 +149,25 @@
       if (this.disabled) {
         this.columns = this.columns.filter((i) => !i.hidden);
       }
-      this.form = { ...this.form, ...this.updateRow };
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        projectId: useProject().projectId,
+        projectName: useProject().projectName,
+      };
       this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
-      this.feeRelationDetail();
+      this.isRelationProductTable();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async feeRelationDetail() {
+      async isRelationProductTable() {
         this.loading = true;
-        const data = await feeRelationDetail(this.updateRow);
+        const data = await isRelationProductTable(this.form);
         this.tableData = data;
         this.loading = false;
       },
       async handleChange(row) {
-        const detail = await feeProductDetail({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          productId: row.productId,
-          projectId: this.form.projectId,
-        });
+        const detail = await feeProductDetail({ ...this.form, productId: row.productId });
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       // 添加一行
@@ -182,13 +183,11 @@
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费类别');
         await relationAppend({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          productId: row.productId,
-          projectId: this.form.projectId,
+          chargeObjects: [this.form],
+          productIds: [row.productId],
         });
         row.editStatus = false;
-        this.feeRelationDetail();
+        this.isRelationProductTable();
       },
       // 取消行
       cancelRow(row) {
@@ -196,8 +195,11 @@
       },
       // 删除行
       async delRow(row) {
-        await relationDelete(row.id);
-        this.feeRelationDetail();
+        await relationDelete({
+          chargeObjects: [this.form],
+          productIds: [row.id],
+        });
+        this.isRelationProductTable();
       },
       // 处理表单点击事件
       handleClick(evName) {

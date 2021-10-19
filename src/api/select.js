@@ -24,7 +24,11 @@ export default {
     return request({
       url: `${core}/org/project/list`,
       method: 'post',
-      data,
+      data: {
+        cityCodes: data.cityCode,
+        masterOrgId: data.masterOrganizationId,
+        ...data,
+      },
     });
   },
   // 省市区接口
@@ -77,14 +81,6 @@ export default {
   },
   // 公司列表
   companyList(data) {
-    return request({
-      url: `${core}/org/company/list`,
-      method: 'post',
-      data: data || null,
-    });
-  },
-  // 城市
-  cityList(data) {
     return request({
       url: `${core}/org/company/list`,
       method: 'post',
