@@ -19,6 +19,7 @@
   import { mapActions } from 'vuex';
   import { useSearch } from '@/hooks/event/useSearch';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
+  import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
     name: 'SearchForm',
@@ -30,44 +31,18 @@
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            categoryId: '',
+            buildingId: undefined, // 楼栋单元
+            chargeObjectId: 0, // 收费类别
+            customerName: '',
+            projectId: null,
+            roomNo: '',
           },
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
             // { label: '重置', type: 'default', event: 'reset' },
           ],
-          fieldList: [
-            {
-              label: '物业项目',
-              value: 'projectId',
-              type: 'select',
-              list: 'projectList',
-              event: 'setProjectId',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-            },
-            {
-              label: '收费类别',
-              value: 'categoryId',
-              type: 'select',
-              list: 'feesCategoriesList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              type: 'button',
-              className: 'form-item--btns',
-            },
-          ],
+          fieldList: FIELD_LIST,
         },
       };
     },

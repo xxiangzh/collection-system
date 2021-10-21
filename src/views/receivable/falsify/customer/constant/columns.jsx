@@ -1,48 +1,59 @@
-import { OR } from '@/enums/commonEnum';
+import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
-    label: '收费类别名称',
-    prop: 'name',
-    width: 180,
+    label: '物业收费项目',
+    prop: 'projectName',
+    // fixed: 'left',
     showOverflowTooltip: true,
   },
   {
-    label: '收费类别编码',
-    prop: 'code',
-    showOverflowTooltip: true,
-    width: 180,
-  },
-  {
-    label: '是否能耗',
-    render: (h, { row }) => <span>{OR[row.isEnergy]?.label ?? '-'}</span>,
-  },
-  {
-    label: '计费计算方式',
-    width: 180,
-    render: (h, { row }) => <span>{row.feeRuleName ?? '-'}</span>,
+    label: '楼栋单元房间号',
+    prop: 'receivableObjectNameNo',
     showOverflowTooltip: true,
   },
   {
-    label: '违约金比例',
-    width: 180,
+    label: '客户名称',
+    prop: 'customerName',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.penaltyRatio ?? '-'}</span>,
   },
   {
-    label: '计费单价',
-    width: 100,
+    label: '应收月份',
+    prop: 'receivableDate',
+    render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.ladderPriceNum : row.price) ?? '-'}</span>,
   },
   {
-    label: '是否允许托收',
-    width: 180,
-    render: (h, { row }) => <span>{OR[row.isCollection]?.label ?? '-'}</span>,
+    label: '子收费类别',
+    prop: 'productName',
+    render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
+    showOverflowTooltip: true,
   },
   {
-    label: '是否开具发票',
-    minWidth: 200,
-    render: (h, { row }) => <span>{OR[row.isInvoice]?.label ?? '-'}</span>,
+    label: '违约基数',
+    prop: 'amount',
+    render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约天数',
+    prop: 'penalDayNumber',
+    render: (h, { row }) => <span>{row.penalDayNumber ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约时段',
+    prop: 'startPenalDate',
+    render: (h, { row }) => (
+      <span>
+        {row.startPenalDate ?? '-'}至{row.endPenalDate ?? '-'}
+      </span>
+    ),
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金额',
+    prop: 'penalMoney',
+    showOverflowTooltip: true,
   },
 ];

@@ -2,7 +2,8 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      收费类别 <span>{{ total }}</span> 个
+      违约金数量 <span>{{ statistData.planHouseCount }}</span> 条，金额<span> {{ statistData.parkLotCount }}</span>
+      元
     </div>
     <elm-table
       border
@@ -14,13 +15,13 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      :load="load"
-      lazy
+      :tree-props="{ children: 'receivablePenalVOS', hasChildren: 'hasChildren' }"
       ref="table"
       v-if="!isLoading"
       @expand-change="handleExpandChange"
     />
+    <!-- lazy -->
+    <!-- :load="load" -->
     <div style="height: 400px" v-if="isLoading"></div>
   </div>
 </template>
@@ -28,16 +29,19 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { useProject } from '@/hooks/event/useProject';
   import { COLUMNS } from '../constant/columns';
-  import { getChildTable } from '../service/interactors';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData.map((item) => ({ ...item, hasChildren: true })),
+        tableData: (state) => state.table.tableData,
+        statistData: (state) => ({
+          planHouseCount: state.statistics.statistData?.planHouseCount || 0,
+          parkLotCount: state.statistics.statistData?.parkLotCount || 0,
+          contractCount: state.statistics.statistData?.contractCount || 0,
+        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -51,55 +55,12 @@
     },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '操作',
-            width: 230,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'detail' : 'childDetail', row)}
-                  >
-                    查看
-                  </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
-                  >
-                    修改
-                  </el-button>
-                  {!row.categoryId ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
-                      新建子类别
-                    </el-button>
-                  ) : (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
-                      关联对象
-                    </el-button>
-                  )}
-                  <el-button
-                    type="delete"
-                    size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
-                  >
-                    删除
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: COLUMNS,
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },
@@ -118,10 +79,10 @@
           this.toggleRowExpansion(row);
         }
       },
-      async load(row, treeNode, resolve) {
-        row.resolve = resolve;
-        await getChildTable({ categoryId: row.id, categoryName: row.name, projectId: useProject().projectId }, resolve);
-      },
+      // async load(row, treeNode, resolve) {
+      //   row.resolve = resolve;
+      //   await getChildTable({ categoryId: row.id, categoryName: row.name, projectId: useProject().projectId }, resolve);
+      // },
     },
   };
 </script>

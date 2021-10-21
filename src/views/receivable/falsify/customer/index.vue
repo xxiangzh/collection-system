@@ -2,7 +2,6 @@
   <div>
     <search-form @search="handleSearch" ref="searchForm" />
     <div class="table-content">
-      <page-operation @action="handleTableClick('create')" />
       <page-table @action="handleTableClick" ref="table" />
     </div>
     <parent-dialog
@@ -19,7 +18,6 @@
 <script>
   import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
-  import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import ParentDialog from './component/ParentDialog.vue';
   import ChildDialog from './component/ChildDialog.vue';
@@ -33,7 +31,6 @@
       ParentDialog,
       ChildDialog,
       LinkDialog,
-      pageOperation,
     },
     data() {
       return {

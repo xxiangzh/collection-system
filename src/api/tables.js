@@ -19,8 +19,8 @@ const urls = {
   'receivable-config': 'receivable/config/page',
   'share-way': 'shareRule/page',
   'receivable-share-detail': 'share/page',
-  'falsify-detail': '/penal/page',
-  'falsify-customer': '/penal/customerPenalPage',
+  'falsify-detail': 'penal/page',
+  'falsify-customer': 'penal/customerPenalPage',
 };
 
 export default {
