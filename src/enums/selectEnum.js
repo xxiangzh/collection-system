@@ -8,9 +8,4 @@ export default {
     commit: 'SET_PROJECT_LIST',
     state: 'projectList',
   },
-  // buildingsList: {
-  //   apiName: 'buildingsList',
-  //   commit: 'SET_BUILDINGS_LIST',
-  //   state: 'buildingsList',
-  // },
 };

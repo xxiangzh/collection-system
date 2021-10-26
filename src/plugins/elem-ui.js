@@ -34,6 +34,9 @@ import {
   Tabs,
   TabPane,
   Tree,
+  Dropdown,
+  DropdownMenu,
+  DropdownItem,
 } from 'element-ui';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -69,6 +72,9 @@ Vue.use(Progress);
 Vue.use(Tabs);
 Vue.use(TabPane);
 Vue.use(Tree);
+Vue.use(Dropdown);
+Vue.use(DropdownMenu);
+Vue.use(DropdownItem);
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;

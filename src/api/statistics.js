@@ -16,6 +16,7 @@ const urls = {
   'receivable-detail': 'receivable/statistics',
   'receivable-adjust': 'receivable/adjust/statistics',
   'receivable-meter': 'meter/reading/statistics',
+  'receivable-arrearage': 'arrears/statistics',
 };
 
 export default {

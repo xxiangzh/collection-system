@@ -19,7 +19,7 @@
         @handleClick="handleClick"
       >
         <template v-slot:form-generateTime>
-          <el-time-picker value-format="hh:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
+          <el-time-picker value-format="HH:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
         </template>
       </elm-form>
     </div>

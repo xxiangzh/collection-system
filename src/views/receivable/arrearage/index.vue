@@ -2,35 +2,41 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @action="handleTable('create')" />
+      <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+    <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData"></dialog-detail>
+    <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print>
   </div>
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
+  import DialogDetail from './component/DialogDetail.vue';
+  import DialogPrint from './component/DialogPrint.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
       DialogForm,
+      DialogDetail,
+      DialogPrint,
       pageOperation,
     },
     data() {
       return {
         dialogShow: false,
+        dialogDetailShow: false,
+        dialogPrintShow: false,
         uData: null,
       };
     },
     methods: {
-      ...mapActions('isEnable', ['enableData']),
       /**
        * @create 新增
        * @edit 修改
@@ -39,22 +45,22 @@
       handleTable(action, row) {
         console.log(action, row);
         switch (action) {
-          case 'create':
-            this.uData = null;
-            this.dialogShow = true;
-            break;
-          case 'edit':
-            this.uData = { ...row, isEdit: true };
-            this.dialogShow = true;
-            break;
-          case 'delete':
-            this.enableData({
-              params: { id: row.id },
-            });
-            break;
           case 'detail':
-            this.uData = { ...row, detail: true };
+            this.uData = { ...row };
+            this.dialogDetailShow = true;
+            break;
+          case 'SMSPush':
+          case 'WXPush':
+          case 'SMSPushBatch':
+          case 'WXPushBatch':
+            this.uData = { ...row, pushType: action };
             this.dialogShow = true;
+            break;
+          case 'print':
+          case 'printBatch':
+            this.dialogPrintShow = true;
+            this.uData = { ...row, printType: action };
+            console.log('批量打印');
             break;
           default:
             break;

@@ -13,4 +13,18 @@ export default {
       },
     },
   ],
+  collection: [
+    {
+      path: '/charge/collecting/manage',
+      meta: {
+        title: '托收管理',
+      },
+    },
+    {
+      path: '/charge/collecting/config',
+      meta: {
+        title: '托收配置',
+      },
+    },
+  ],
 };

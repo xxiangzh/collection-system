@@ -1,5 +1,10 @@
 export const COLUMNS = [
   {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
     label: '物业收费项目',
     prop: 'projectName',
     showOverflowTooltip: true,
@@ -46,45 +51,3 @@ export const COLUMNS = [
   },
 ];
 
-export const DETAIL_COLUMNS = [
-  {
-    label: '',
-    prop: 'projectName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收月份',
-    prop: 'buildingName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收费类别',
-    prop: 'userName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '住宅物业费',
-    prop: 'priorPeriodArrears',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '本体维修金',
-    prop: 'preReceivables',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '排污费',
-    prop: 'curAmount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '水费',
-    prop: 'curPayableAmount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '总欠费金额',
-    prop: 'penalty',
-    showOverflowTooltip: true,
-  },
-];
