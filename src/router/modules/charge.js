@@ -18,7 +18,7 @@ export default [
       },
       {
         path: '/charge/collecting-layout',
-        component: () => import('@/views/charge/collecting/index.vue'),
+        component: () => import('@/layouts/BlankLayout.vue'),
         redirect: '/charge/collecting',
         meta: {
           title: '托收管理',

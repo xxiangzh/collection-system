@@ -78,7 +78,6 @@
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;
       }
-      console.log(this.form);
       this.listTypeInfo.periodList = await useDictionary('SETPRD');
     },
     methods: {
