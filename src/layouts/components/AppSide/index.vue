@@ -81,14 +81,14 @@
       border-right: 0px;
       .el-submenu__title,
       .el-menu-item {
-        height: 48px;
-        line-height: 48px;
+        height: 45px;
+        line-height: 45px;
         margin: 0px 15px;
         padding: 0 30px;
         min-width: auto;
         display: flex;
         align-items: center;
-        font-size: 15px;
+        font-size: 14px;
       }
 
       .is-opened,
@@ -98,7 +98,7 @@
         background: $menuOpenBg !important;
       }
       .el-submenu__title {
-        font-size: 16px;
+        font-size: 15px;
         font-weight: bolder;
       }
       .el-menu-item.is-active {

@@ -1,13 +1,10 @@
 <template>
   <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click" @command="handleCommand">
     <div class="avatar-wrapper">
-      <!-- <img
-        :src="avatar"
-        class="user-avatar"
-      /> -->
-      <slot>
+      <img :src="avatar" class="user-avatar" />
+      <!-- <slot>
         <i class="el-icon-user-solid" />
-      </slot>
+      </slot> -->
     </div>
     <el-dropdown-menu slot="dropdown">
       <el-dropdown-item v-for="(item, index) in operate" :key="index" :command="item">

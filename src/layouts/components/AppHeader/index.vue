@@ -6,7 +6,7 @@
     <div class="user-avatar-container">
       <span v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</span>
       <span v-if="userData.userName">欢迎您，{{ userData.userName }}</span>
-      <Avatar :avatar="userData.headImage" :operate="operate" @click="onClick"> </Avatar>
+      <Avatar :avatar="userData.imageUrl ? userData.imageUrl : avatarUrl" :operate="operate" @click="onClick"> </Avatar>
     </div>
   </el-header>
 </template>
@@ -17,6 +17,7 @@
   import SvgIcon from '@/components/SvgIcon/index.vue';
   import { SET_USER_DATA } from '@/store/mutation-types/user.js';
   import { unifiedURI } from 'configs/baseUrl';
+  import heardPng from '@/assets/head.png';
   import Avatar from './Avatar.vue';
 
   export default {
@@ -28,7 +29,7 @@
     data() {
       return {
         isActive: true,
-        avatar: '', // 头像
+        avatarUrl: heardPng, // 头像
         operate: ['退出登录', '返回上级'], // 头像下拉菜单
       };
     },

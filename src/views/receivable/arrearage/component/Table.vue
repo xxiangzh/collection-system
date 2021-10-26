@@ -1,8 +1,8 @@
 <template>
-  <div class="table" v-loading="isLoading">
+  <div class="table">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      欠费房间 <span>{{ total }}</span> 间， 欠费金额<span> {{ statistData.totalAdjustAmount }}</span>
+      欠费房间 <span>{{ total }}</span> 间， 欠费金额<span> {{ statistData.arrearsAmount }}</span>
       元
     </div>
     <elm-table
@@ -28,9 +28,9 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
+        // tableData: (state) => state.table.tableData,
         statistData: (state) => ({
-          totalReceivableAmount: state.statistics.statistData?.totalReceivableAmount || 0,
+          arrearsAmount: state.statistics.statistData?.arrearsAmount || 0,
         }),
         isLoading: (state) => state.common.isLoading,
       }),
@@ -45,32 +45,34 @@
     },
     data() {
       return {
+        tableData: [
+          {
+            projectName: '1',
+          },
+        ],
         columns: [
           ...COLUMNS,
           {
             label: '操作',
-            width: 100,
+            width: 210,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     欠费明细
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
                     打印
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    打印
-                  </el-button>
-                  <el-dropdown>
-                    <span class="el-dropdown-link">
+                  <el-dropdown on-command={this.handleCommand}>
+                    <el-button type="text" size="medium" class="el-dropdown-link ml-10">
                       电子推送<i class="el-icon-arrow-down el-icon--right"></i>
-                    </span>
+                    </el-button>
                     <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item>公众号推送</el-dropdown-item>
-                      <el-dropdown-item>短信推送</el-dropdown-item>
+                      <el-dropdown-item command={{ row, clickKey: 'WXPush' }}>公众号推送</el-dropdown-item>
+                      <el-dropdown-item command={{ row, clickKey: 'SMSPush' }}>短信推送</el-dropdown-item>
                     </el-dropdown-menu>
                   </el-dropdown>
                 </div>
@@ -85,6 +87,9 @@
       ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
+      },
+      handleCommand({ row, clickKey }) {
+        this.$emit('action', clickKey, row);
       },
     },
   };

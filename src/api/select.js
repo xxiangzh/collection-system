@@ -114,7 +114,6 @@ export default {
       data,
     });
   },
-
   // 全额仪表list
   getFullMeterList(data) {
     return request({
