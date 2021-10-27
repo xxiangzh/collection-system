@@ -2,8 +2,8 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @action="handleTable('create')" />
-      <page-table @action="handleTable" />
+      <page-operation />
+      <page-table />
     </div>
   </div>
 </template>

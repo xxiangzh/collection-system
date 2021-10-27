@@ -1,3 +1,5 @@
+import { OR } from '@/enums/commonEnum';
+
 export const BUILDING_COLUMNS = [
   {
     type: 'selection',
@@ -73,6 +75,7 @@ export const LINK_OBJECT_COLUMN = [
     label: '是否托收',
     prop: 'isCollection',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{OR[row.isCollection]?.label ?? '-'}</span>,
   },
   {
     label: '违约金比例',

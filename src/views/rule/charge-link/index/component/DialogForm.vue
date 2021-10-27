@@ -80,6 +80,7 @@
                   v-model={row.productId}
                   placeholder="请选择收费类别(必填)"
                   size="mini"
+                  filterable
                   onChange={() => this.handleChange(row)}
                 >
                   {(Object.values(this.feeList) || []).map((item) => {
@@ -216,7 +217,7 @@
   };
 </script>
 
-<style>
+<style scoped>
   .link-dialog {
     padding: 0px 30px 10px 30px;
   }
