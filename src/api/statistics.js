@@ -18,6 +18,7 @@ const urls = {
   'receivable-meter': 'meter/reading/statistics',
   'falsify-detail': 'penal/statistics',
   'falsify-customer': 'penal/customerStatistics',
+  'receivable-arrearage': 'arrears/statistics',
 };
 
 export default {

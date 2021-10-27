@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="455px"
   >
     <div class="link-dialog">
       <elm-form
@@ -15,17 +15,23 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="120px"
+        label-width="150px"
         @handleClick="handleClick"
-      />
+        @handleChange="handleChange"
+      >
+      </elm-form>
     </div>
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="handleClick('save')">提交</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { formatTime } from '@/utils/util.js';
-  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { OR } from '@/enums/commonEnum';
+  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -38,57 +44,74 @@
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          orList: OR,
+        },
         form: {
-          projectName: '',
+          sendTime: '',
           receivableObjectNameNo: '',
-          chargeObjectNameNo: '',
-          ownerName: '',
-          productName: '',
-          receivableDate: '',
-          amount: undefined,
-          oldAmount: '',
-          newData: formatTime(new Date(), '{y}-{m}'),
-          description: '',
+          pushType: '',
+          isIncludeZeroCustomer: '',
+          isIncludeCurPeriod: '',
+          pushScope: '',
+          pushScopeType: '',
+          pushTargetList: [],
         },
         formData: {
           ref: null,
           rules: RULES,
-          btnList: BTN_LIST,
+          btnList: [],
           fieldList: FIELD_LIST,
         },
       };
     },
     computed: {
       dialogTitle() {
-        return '应收明细调整';
+        return '修改';
       },
     },
     async created() {
       this.form = {
         ...this.form,
         ...this.updateRow,
-        oldAmount: this.updateRow.amount,
-        amount: undefined,
       };
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      ...mapActions('selects', ['getSelectData']),
+      handleChange(evName, value) {
+        console.log(value);
+        switch (evName) {
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await this.handleUpdate({
-                  params: {
-                    ...this.form,
-                    receivableId: this.updateRow.id,
-                  },
-                });
+                // 修改
+                if (this.updateRow?.isEdit) {
+                  await this.handleUpdate({
+                    params: {
+                      ...this.form,
+                      id: this.updateRow.id,
+                    },
+                  });
+                } else {
+                  await this.handleSave({
+                    params: {
+                      ...this.form,
+                    },
+                  });
+                }
                 this.$emit('input', false);
               }
             });

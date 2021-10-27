@@ -17,19 +17,19 @@ export default [
         },
       },
       {
-        path: '/receivable/check',
-        component: () => import('@/views/receivable/check/index.vue'),
-        meta: {
-          title: '应收明细',
-          typeName: 'receivable-check',
-        },
-      },
-      {
         path: '/receivable/detail',
         component: () => import('@/views/receivable/detail/index.vue'),
         meta: {
-          title: '应收校验',
+          title: '应收明细',
           typeName: 'receivable-detail',
+        },
+      },
+      {
+        path: '/receivable/check',
+        component: () => import('@/views/receivable/check/index.vue'),
+        meta: {
+          title: '应收校验',
+          typeName: 'receivable-check',
         },
       },
       {
@@ -86,6 +86,14 @@ export default [
             },
           },
         ],
+      },
+      {
+        path: '/receivable/arrearage',
+        component: () => import('@/views/receivable/arrearage/index.vue'),
+        meta: {
+          title: '实时欠费',
+          typeName: 'receivable-arrearage',
+        },
       },
       {
         path: '/receivable/share-detail',

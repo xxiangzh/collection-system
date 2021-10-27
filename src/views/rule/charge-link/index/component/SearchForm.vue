@@ -72,7 +72,6 @@
         this.formData.data.projectId = projectId;
         await useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');

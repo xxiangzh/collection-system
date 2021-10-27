@@ -31,11 +31,15 @@ export const service = {
 export const unifiedURI = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return 'http://portal-test.itianding.com/';
+      return 'http://portal.itianding.com/';
+    case 'uat':
+      return 'http://portal-uat.itianding.com/';
     case 'test':
       return 'http://portal-test.itianding.com/';
-    default:
+    case 'development':
       return 'http://192.168.18.108:6006/';
+    default:
+      return 'http://portal-test.itianding.com/';
   }
 };
 

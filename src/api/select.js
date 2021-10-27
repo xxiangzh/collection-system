@@ -24,7 +24,11 @@ export default {
     return request({
       url: `${core}/org/project/list`,
       method: 'post',
-      data,
+      data: {
+        cityCodes: data.cityCode,
+        masterOrgId: data.masterOrganizationId,
+        ...data,
+      },
     });
   },
   // 省市区接口
@@ -83,14 +87,6 @@ export default {
       data: data || null,
     });
   },
-  // 城市
-  cityList(data) {
-    return request({
-      url: `${core}/org/company/list`,
-      method: 'post',
-      data: data || null,
-    });
-  },
   // 项管中心
   projectManageList(data) {
     return request({
@@ -118,7 +114,6 @@ export default {
       data,
     });
   },
-
   // 全额仪表list
   getFullMeterList(data) {
     return request({
