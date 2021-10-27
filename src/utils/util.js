@@ -97,8 +97,9 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
         default:
           newObj[key] = {
             label: data[key],
-            value: Number.isNaN(key / 1) ? key : Number(key),
+            value: key,
           };
+          // Number.isNaN(key / 1) ? key: Number(key)
           break;
       }
     });

@@ -11,7 +11,7 @@ export const FIELD_LIST = [
   },
   {
     label: '楼栋单元号',
-    value: 'receivableObjectNameNo',
+    value: 'buildFloorRoom',
     type: 'input',
     el: {
       disabled: true,
