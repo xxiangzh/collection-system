@@ -1,8 +1,16 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-10-26 10:58:13
+ * @LastEditTime: 2021-10-26 16:35:04
+ * @LastEditors: your name
+ * @Description: In User Settings Edit
+ * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\customer\component\Table.vue
+-->
 <template>
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      违约金数量 <span>{{ statistData.planHouseCount }}</span> 条，金额<span> {{ statistData.parkLotCount }}</span>
+      违约金数量 <span>{{ statistData.penalSum }}</span> 条，金额<span> {{ statistData.penalAmount }}</span>
       元
     </div>
     <elm-table
@@ -38,9 +46,8 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         statistData: (state) => ({
-          planHouseCount: state.statistics.statistData?.planHouseCount || 0,
-          parkLotCount: state.statistics.statistData?.parkLotCount || 0,
-          contractCount: state.statistics.statistData?.contractCount || 0,
+          penalAmount: state.statistics.statistData?.penalAmount || 0,
+          penalSum: state.statistics.statistData?.penalSum || 0,
         }),
         isLoading: (state) => state.common.isLoading,
       }),

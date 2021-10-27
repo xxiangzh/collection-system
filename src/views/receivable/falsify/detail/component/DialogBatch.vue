@@ -16,11 +16,11 @@
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
         @handleClick="getTableList"
-        @handleEvent="handleEvent"
         label-width="140px"
         inline
         label-position="top"
       />
+      <!-- @handleEvent="handleEvent" -->
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         违约金金额<span> {{ amount }}</span>
@@ -42,7 +42,7 @@
         <div class="adjust-form-item">
           <div class="adjust-form-item__unit">
             <el-input-number
-              v-model="form.ratio"
+              v-model="form.deductionRatio"
               :controls="false"
               :precision="2"
               placeholder="请输入调整比例"
@@ -55,7 +55,12 @@
           <el-button type="primary" size="small" @click="handleCount('ratio')">批量比例</el-button>
         </div>
         <div class="adjust-form-item">
-          <el-input-number v-model="form.amount" :controls="false" :precision="2" placeholder="请输入调整金额"></el-input-number>
+          <el-input-number
+            v-model="form.deductionAmount"
+            :controls="false"
+            :precision="2"
+            placeholder="请输入调整金额"
+          ></el-input-number>
           <el-button type="primary" size="small" @click="handleCount('amount')">批量金额</el-button>
         </div>
       </div>
@@ -72,7 +77,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { QUERY_DATA } from '@/store/Enums';
   import { RULES, FIELD_LIST, COLUMNS } from '../constant/batchFields.js';
-  // import { batchTableList, batchSave, batchTotal } from '../service/interactors.js';
+  import { batchTableList, batchSave, batchTotal } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -84,15 +89,15 @@
     },
     computed: {
       dialogTitle() {
-        return '批量应收调整';
+        return '批量违约金减免';
       },
     },
     data() {
       return {
         dialogVisible: true,
         listTypeInfo: {
+          projectList: [],
           buildingsList: [],
-          feeList: [],
         },
         form: {
           productId: '',
@@ -100,8 +105,8 @@
           projectName: '',
           projectId: '',
           roomNo: '',
-          ratio: undefined,
-          amount: undefined,
+          deductionRatio: undefined,
+          deductionAmount: undefined,
         },
         formData: {
           ref: null,
@@ -123,45 +128,50 @@
         projectId,
         projectName,
       };
-      this.getBuildingsList();
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: projectId } });
+      // console.log(this.form, 'form');
+      // this.getBuildingsList();
       this.getTableList();
+    },
+    mounted() {
+      this.$EventBus.$on('falsifyDialog', (data) => {
+        this.listTypeInfo = { ...this.listTypeInfo, ...data };
+      });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      // async getTableList() {
-      //   const data = await batchTableList({ ...this.form, ...this.params });
-      //   this.total = data.total;
-      //   this.tableData = data.records;
-      //   this.amount = await batchTotal(this.form);
-      // },
-      async getBuildingsList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
-        });
+      async getTableList() {
+        const data = await batchTableList({ ...this.form, ...this.params });
+        this.total = data.total;
+        this.tableData = data.records;
+        this.amount = await batchTotal(this.form);
       },
+      // async getBuildingsList() {
+      //   this.listTypeInfo.buildingsList = await this.getSelectData({
+      //     apiName: 'buildingsList',
+      //     params: { projectId: this.form.projectId },
+      //   });
+      // },
       handleCount(ev) {
         if (ev === 'ratio') {
-          this.form.amount = undefined;
+          this.form.deductionAmount = undefined;
         } else {
-          this.form.ratio = undefined;
+          this.form.deductionRatio = undefined;
         }
         this.getTableList();
       },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'projectId':
-            this.getBuildingsList();
-            break;
-          default:
-            break;
-        }
-      },
+      // async handleEvent(ev) {
+      //   switch (ev) {
+      //     case 'projectId':
+      //       this.getBuildingsList();
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // },
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            // await batchSave(this.form);
+            await batchSave(this.form);
             this.getTableList();
             this.$emit('input', false);
             break;
@@ -173,6 +183,9 @@
             break;
         }
       },
+    },
+    destroy() {
+      this.$EventBus.$off('falsifyDialog');
     },
   };
 </script>

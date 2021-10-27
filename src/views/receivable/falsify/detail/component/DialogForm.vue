@@ -23,9 +23,8 @@
 </template>
 
 <script lang="jsx">
-  // import { mapActions } from 'vuex';
+  import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  // import { feeProductDetail, relationAppend, feeRelationDetail, relationDelete } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -41,93 +40,42 @@
         listTypeInfo: {
           // chargeObjectList: [],
         },
-        form: {
-          chargeObjectId: '',
-          chargeObjectText: '',
-          chargeObjectType: '',
-          chargeObjectNameNo: '',
-          projectName: '',
-          projectId: '',
-          customerName: '',
-        },
+        form: {},
         formData: {
           ref: null,
           rules: RULES,
           fieldList: FIELD_LIST,
           btnList: BTN_LIST,
         },
-        // rowForm: {
-        //   feeRuleId: '',
-        //   feeRuleName: '',
-        //   id: '',
-        //   isCollection: '',
-        //   isLadderPrice: '',
-        //   ladderPrice: '',
-        //   magnification: '',
-        //   name: '',
-        //   penaltyRatio: '',
-        //   price: '',
-        //   productId: '',
-        //   editStatus: true,
-        // },
-        // feeList: [],
-        // loading: false,
       };
     },
     computed: {},
     async created() {
-      // if (this.disabled) {
-      //   this.columns = this.columns.filter((i) => !i.hidden);
-      // }
       this.form = { ...this.form, ...this.updateRow };
-      // this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
-      // this.feeRelationDetail();
     },
     methods: {
-      // ...mapActions('selects', ['getSelectData']),
-      // async feeRelationDetail() {
-      //   this.loading = true;
-      //   const data = await feeRelationDetail(this.updateRow);
-      //   this.tableData = data;
-      //   this.loading = false;
-      // },
-      // async handleChange(row) {
-      //   const detail = await feeProductDetail({
-      //     chargeObjectId: this.form.chargeObjectId,
-      //     chargeObjectType: this.form.chargeObjectType,
-      //     productId: row.productId,
-      //     projectId: this.form.projectId,
-      //   });
-      //   this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
-      // },
-      // addRow() {
-      //   if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
-      //   this.tableData.push({ ...this.rowForm });
-      // },
-      // async saveRow(row) {
-      //   if (!row.productId) return this.$message.error('请选择收费类别');
-      //   await relationAppend({
-      //     chargeObjectId: this.form.chargeObjectId,
-      //     chargeObjectType: this.form.chargeObjectType,
-      //     productId: row.productId,
-      //     projectId: this.form.projectId,
-      //   });
-      //   row.editStatus = false;
-      //   this.feeRelationDetail();
-      // },
-      // cancelRow(row) {
-      //   this.tableData = this.tableData.filter((i) => i.productId !== row.productId);
-      // },
-      // async delRow(row) {
-      //   await relationDelete(row.id);
-      //   this.feeRelationDetail();
-      // },
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'cancel':
             this.formData.ref.resetFields();
             this.$emit('input', false);
+            break;
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                await this.handleUpdate({
+                  params: {
+                    deductionAmount: this.form.deductionAmount,
+                    ids: [this.form.id],
+                  },
+                });
+                this.$emit('input', false);
+              }
+            });
             break;
           default:
             break;

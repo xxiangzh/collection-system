@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-14 15:44:23
- * @LastEditTime: 2021-10-14 15:47:42
+ * @LastEditTime: 2021-10-27 10:24:05
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\constant\batchFields.js
@@ -13,9 +13,7 @@ export const FIELD_LIST = [
     label: '物业项目',
     value: 'projectName',
     type: 'input',
-    event: 'projectId',
     el: {
-      clearable: true,
       disabled: true,
     },
   },
@@ -59,11 +57,13 @@ export const COLUMNS = [
   },
   {
     label: '违约时段',
-    prop: 'customerName',
+    prop: 'penalDate',
+    showOverflowTooltip: true,
+    width: 200,
   },
   {
     label: '违约天数',
-    prop: 'receivableDate',
+    prop: 'penalDayNumber',
     showOverflowTooltip: true,
   },
   // {
@@ -73,12 +73,12 @@ export const COLUMNS = [
   // },
   {
     label: '违约金额',
-    prop: 'amount',
+    prop: 'penalMoney',
     showOverflowTooltip: true,
   },
   {
     label: '减免金额',
-    prop: 'adjustAmount',
+    prop: 'deductionAmount',
     showOverflowTooltip: true,
   },
 ];

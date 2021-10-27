@@ -49,9 +49,6 @@
         formData: {
           ref: null,
           data: {
-            // companyId: '', // 这三个值包含在projectId中
-            // cityCode: '',
-            // masterOrganizationId: '',
             buildingId: '',
             roomNo: '',
             receivableId: '',
@@ -65,6 +62,19 @@
           fieldList: [],
         },
       };
+    },
+    props: {
+      dialogBatchShow: {
+        type: Boolean,
+        default: false,
+      },
+    },
+    watch: {
+      dialogBatchShow(val) {
+        if (val) {
+          this.$EventBus.$emit('falsifyDialog', this.listTypeInfo);
+        }
+      },
     },
     created() {
       this.getSelect();

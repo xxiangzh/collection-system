@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <search-form :dialogBatchShow="dialogBatchShow" />
     <div class="table-content">
       <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
@@ -11,7 +11,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  // import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -34,11 +34,9 @@
       };
     },
     methods: {
-      ...mapActions('isEnable', ['enableData']),
       /**
-       * @create 新增
-       * @edit 修改
-       * @delete 删除
+       * @batch-reduction 批量减免
+       * @reduction 减免
        */
       handleTable(action, row) {
         console.log(action, row);
@@ -51,15 +49,6 @@
             // this.uData = { ...row, isEdit: true };
             this.dialogBatchShow = true;
             break;
-          // case 'delete':
-          //   this.enableData({
-          //     params: { id: row.id },
-          //   });
-          //   break;
-          // case 'detail':
-          //   this.uData = { ...row, detail: true };
-          //   this.dialogShow = true;
-          //   break;
           default:
             break;
         }

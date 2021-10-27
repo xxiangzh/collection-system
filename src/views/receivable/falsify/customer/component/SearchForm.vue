@@ -26,13 +26,14 @@
     data() {
       return {
         listTypeInfo: {
-          feesCategoriesList: [],
+          buildingsList: [],
+          feeList: [],
         },
         formData: {
           ref: null,
           data: {
             buildingId: undefined, // 楼栋单元
-            chargeObjectId: 0, // 收费类别
+            productId: 0, // 收费类别
             customerName: '',
             projectId: null,
             roomNo: '',
@@ -47,16 +48,23 @@
       };
     },
     async created() {
-      this.getFeesCategoriesList();
       const { projectId, projectList } = await useProjectList();
       this.formData.data.projectId = projectId;
       this.listTypeInfo.projectList = projectList;
       await useSearch(this.formData.data);
+      this.getSelectList();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async getFeesCategoriesList() {
-        this.listTypeInfo.feesCategoriesList = await this.getSelectData({ apiName: 'feeCategoriesList' });
+      async getSelectList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.formData.data.projectId },
+        });
+        this.listTypeInfo.feeList = await this.getSelectData({
+          apiName: 'feeList',
+          params: { id: this.formData.data.projectId },
+        });
       },
       async handleClick(evName) {
         switch (evName) {

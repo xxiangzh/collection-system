@@ -1,9 +1,19 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-10-26 10:58:13
+ * @LastEditTime: 2021-10-26 16:32:19
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
+-->
 <template>
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      违约金数量 <span>{{ statistData.planHouseCount }}</span> 条，金额<span> {{ statistData.parkLotCount }}</span>
-      元；违约减免数<span> {{ statistData.contractCount }}</span> 条，金额<span> {{ statistData.parkLotCount }}</span>
+      违约金数量 <span>{{ statistData.penalSum }}</span> 条，金额<span> {{ statistData.penalAmount }}</span> 元；违约减免数<span>
+        {{ statistData.reductionSum }}</span
+      >
+      条，金额<span> {{ statistData.reductionAmount }}</span>
       元
     </div>
     <elm-table
@@ -31,9 +41,10 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         statistData: (state) => ({
-          planHouseCount: state.statistics.statistData?.planHouseCount || 0,
-          parkLotCount: state.statistics.statistData?.parkLotCount || 0,
-          contractCount: state.statistics.statistData?.contractCount || 0,
+          penalAmount: state.statistics.statistData?.penalAmount || 0,
+          penalSum: state.statistics.statistData?.penalSum || 0,
+          reductionAmount: state.statistics.statistData?.reductionAmount || 0,
+          reductionSum: state.statistics.statistData?.reductionSum || 0,
         }),
         isLoading: (state) => state.common.isLoading,
       }),
@@ -70,7 +81,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },
