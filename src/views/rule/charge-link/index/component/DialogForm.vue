@@ -198,7 +198,7 @@
       async delRow(row) {
         await relationDelete({
           chargeObjects: [this.form],
-          productIds: [row.id],
+          productIds: [row.productId],
         });
         this.isRelationProductTable();
       },
