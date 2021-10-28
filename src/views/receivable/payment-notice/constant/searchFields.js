@@ -36,7 +36,7 @@ export const FIELD_LIST = [
   },
   {
     label: '账单客户',
-    value: 'userList',
+    value: 'customerName',
     type: 'input',
     hidden: true,
     el: {

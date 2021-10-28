@@ -48,7 +48,7 @@
             projectId: '',
             buildingId: '',
             roomNo: '',
-            userList: '',
+            customerName: '',
             // companyId: '',
             // cityCode: '',
             // masterOrganizationId: '',

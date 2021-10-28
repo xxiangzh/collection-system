@@ -1,3 +1,5 @@
+import { formatTime } from '@/utils/util.js';
+
 export const COLUMNS = [
   {
     label: '物业收费项目',
@@ -20,13 +22,13 @@ export const COLUMNS = [
   {
     label: '缴费通知单号',
     prop: 'paymentNoticeNo',
-    width: 120,
+    width: 270,
     showOverflowTooltip: true,
   },
   {
     label: '账期',
     prop: 'periodType',
-    width: 120,
+    width: 80,
     showOverflowTooltip: true,
   },
   {
@@ -34,6 +36,7 @@ export const COLUMNS = [
     prop: 'orderDate',
     width: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{formatTime(row.orderDate, '{y}-{m}-{d}')}</span>,
   },
   {
     label: '应收月份',
@@ -44,38 +47,53 @@ export const COLUMNS = [
   {
     label: '往期欠款',
     prop: 'priorPeriodArrears',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
     label: '往期预收',
     prop: 'priorPeriodReceipts',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
     label: '本期金额',
     prop: 'curPeriodAmount',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
     label: '本期应缴',
     prop: 'curPeriodPayableAmount',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
     label: '违约金',
     prop: 'penal',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
     label: '推送/打印次数',
     prop: 'count',
-    width: 120,
+    width: 90,
     showOverflowTooltip: true,
+  },
+  {
+    label: '生成时间',
+    prop: 'generationTime',
+    width: 160,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '缴费状态',
+    prop: 'payStatus',
+    width: 160,
+    showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <span>{row.payStatus ? (row.payStatus === 0 ? '未缴清' : row.payStatus === 1 ? '已缴清' : '部分缴清') : '-'}</span>
+    ),
   },
   {
     label: '应缴合计',
