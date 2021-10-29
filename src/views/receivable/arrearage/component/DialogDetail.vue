@@ -7,7 +7,7 @@
     :visible.sync="dialogVisible"
     width="1000px"
   >
-    <div class="link-dialog">
+    <div class="pb-10 pl-30 pr-30">
       <div :style="{ width: '760px' }">
         <elm-form
           :ref-obj.sync="formData.ref"
@@ -106,7 +106,7 @@
         // 当前位置的值
         const cellValue = row[column.property];
         // 需要合并的字段（进行合并行的prop）
-        const sortArr = ['monthTypeId', 'receivableMonth'];
+        const sortArr = ['monthType', 'receivableMonth'];
         if (cellValue && sortArr.includes(column.property)) {
           const prevRow = data[rowIndex - 1]; // 获取到上一条数据
           let nextRow = data[rowIndex + 1]; // 下一条数据

@@ -1,6 +1,7 @@
 // import store from '@/store';
 // import { Message, MessageBox } from 'element-ui';
 import { useProject } from '@/hooks/event/useProject';
+import * as dayjs from 'dayjs';
 import Api from './api';
 
 // 欠费明细
@@ -65,19 +66,17 @@ export async function arrearsDetailTable(params) {
     tableData = [
       ...tableData,
       {
-        monthType: i.receivableMonth === new Date() ? '本月' : '往月',
-        monthTypeId: i.receivableMonth === new Date() ? 1 : 0,
+        monthType: dayjs().isSame(i.receivableMonth, 'month') ? '本月' : '往月',
         type: '基本费',
         amount: i.totalAmount,
-        receivableMonth: i.receivableMonth,
+        receivableMonth: dayjs(i.receivableMonth).format('YYYY-MM'),
         ...amountObj,
       },
       {
-        monthType: i.receivableMonth === new Date() ? '本月' : '往月',
-        monthTypeId: i.receivableMonth === new Date() ? 1 : 0,
+        monthType: dayjs().isSame(i.receivableMonth, 'month') ? '本月' : '往月',
         type: '违约金',
         amount: i.totalPanel,
-        receivableMonth: i.receivableMonth,
+        receivableMonth: dayjs(i.receivableMonth).format('YYYY-MM'),
         [i.productId]: i.penal,
         ...penalObj,
       },

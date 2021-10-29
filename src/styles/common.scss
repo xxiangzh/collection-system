@@ -199,7 +199,7 @@ $dimensions:("p":"padding", "m":"margin");
 
 // 表格数量统计
 .sub-descript {
-  margin: 15px 0;
+  margin-bottom: 15px;
   color: #606266;
   background: #f3f6fb;
   padding: 5px 7px;
@@ -208,6 +208,21 @@ $dimensions:("p":"padding", "m":"margin");
     color: $--color-primary;
   }
 }
+
+// table 操作按钮
+.operate-button{
+  margin-bottom: 15px;
+}
+
+
+// 页面底部操作样式
+.foot-operation {
+  width: 100%;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
 
 // 过渡动画
 .fade-transform-leave-active,

@@ -2,19 +2,20 @@ export const COLUMNS = [
   {
     label: '物业收费项目',
     prop: 'projectName',
-    width: 120,
+    width: 180,
     showOverflowTooltip: true,
   },
   {
     label: '应收明细单号',
     prop: 'no',
-    width: 120,
+    width: 180,
     showOverflowTooltip: true,
   },
   {
     label: '楼栋房间号',
-    width: 120,
+    width: 180,
     prop: 'buildFloorRoom',
+    showOverflowTooltip: true,
   },
   {
     label: '业主名称',
