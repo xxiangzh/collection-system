@@ -11,6 +11,9 @@ module.exports = {
     parser: 'babel-eslint',
     ecmaVersion: 2020,
     sourceType: 'module',
+    ecmaFeatures: {
+      legacyDecorators: true,
+    },
   },
   rules: {
     'import/no-unresolved': 'off',

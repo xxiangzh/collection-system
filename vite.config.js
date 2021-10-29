@@ -80,5 +80,8 @@ export default ({ command, mode }) => {
         },
       },
     },
+    esbuild: {
+      target: 'esnext',
+    },
   };
 };

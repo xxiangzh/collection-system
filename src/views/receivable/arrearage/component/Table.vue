@@ -14,6 +14,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="id"
     />
   </div>
 </template>
@@ -28,7 +29,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData,
         statistData: (state) => ({
           arrearsAmount: state.statistics.statistData?.arrearsAmount || 0,
         }),
@@ -45,11 +46,6 @@
     },
     data() {
       return {
-        tableData: [
-          {
-            projectName: '1',
-          },
-        ],
         columns: [
           ...COLUMNS,
           {

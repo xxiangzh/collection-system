@@ -21,6 +21,7 @@ const urls = {
   'receivable-arrearage': 'arrears/page',
   'share-way': 'shareRule/page',
   'receivable-share-detail': 'share/page',
+  'receivable-payment-notice': 'payment/notice/page',
 };
 
 export default {

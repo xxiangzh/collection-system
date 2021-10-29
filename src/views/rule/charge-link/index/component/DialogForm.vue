@@ -7,7 +7,7 @@
     :visible.sync="dialogVisible"
     width="1150px"
   >
-    <div class="link-dialog">
+    <div class="pb-10 pl-30 pr-30">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -218,9 +218,6 @@
 </script>
 
 <style scoped>
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-  }
   .table-row-add {
     width: 100%;
     padding: 8px 0;
