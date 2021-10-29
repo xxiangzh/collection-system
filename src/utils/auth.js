@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2021-10-28 17:56:50
+ * @LastEditTime: 2021-10-29 09:26:52
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \project\PC\collection-system\src\utils\auth.js
+ */
 import Cookies from 'js-cookie';
 import defaultSettings from '@/configs/defaultSettings';
 
