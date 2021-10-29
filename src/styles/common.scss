@@ -7,7 +7,7 @@ $dimensions:("p":"padding", "m":"margin");
 @each $dim in $dimensions {
     //循环四个方向
     @each $dir in $directions {
-        @for $i from 1 through 5 {
+        @for $i from 1 through 10 {
             $size: $i*5;
             .#{nth($dim,1)}#{nth($dir,1)}-#{$size} {
                 #{nth($dim,2)}-#{nth($dir,2)}: #{$size}px;

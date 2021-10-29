@@ -188,7 +188,7 @@
           .el-input__inner {
             height: 24px;
             padding: 0;
-            text-align: center;
+            text-align: center !important;
           }
         }
         .el-form-item__error {
@@ -232,7 +232,7 @@
           .el-input__inner {
             height: 24px;
             padding: 0;
-            text-align: center;
+            text-align: center !important;
           }
         }
         .el-form-item__error {

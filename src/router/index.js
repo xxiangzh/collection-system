@@ -3,6 +3,8 @@ import VueRouter from 'vue-router';
 
 import rule from './modules/rule';
 import receivable from './modules/receivable';
+import operation from './modules/operation';
+import charge from './modules/charge';
 import errorPage from './modules/error-page';
 
 Vue.use(VueRouter);
@@ -10,8 +12,8 @@ Vue.use(VueRouter);
 const defaultRoute = {
   path: '/',
   component: () => import('@/layouts/BasicLayout.vue'),
-  redirect: '/rule/charge/type',
-  children: [...rule, ...receivable, ...errorPage],
+  redirect: '/rule/charge-type',
+  children: [...rule, ...receivable, ...operation, ...charge, ...errorPage],
 };
 
 const routes = [

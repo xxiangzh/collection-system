@@ -19,7 +19,7 @@
         @handleClick="handleClick"
       >
         <template v-slot:form-generateTime>
-          <el-time-picker value-format="hh:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
+          <el-time-picker value-format="HH:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
         </template>
       </elm-form>
     </div>
@@ -78,7 +78,6 @@
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;
       }
-      console.log(this.form);
       this.listTypeInfo.periodList = await useDictionary('SETPRD');
     },
     methods: {

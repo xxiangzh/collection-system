@@ -5,7 +5,7 @@
       <el-button size="mini" type="text" @click="handleClose(uniqueId)">取消</el-button>
       <el-button type="primary" size="mini" @click="handleConfirm(uniqueId)">确定</el-button>
     </div>
-    <el-button slot="reference" type="delete" size="medium">{{ buttonText }}</el-button>
+    <el-button slot="reference" :type="buttonType" size="medium">{{ buttonText }}</el-button>
   </el-popover>
 </template>
 
@@ -24,6 +24,10 @@
       buttonText: {
         type: String,
         default: '删除',
+      },
+      buttonType: {
+        type: String,
+        default: 'delete',
       },
     },
     methods: {

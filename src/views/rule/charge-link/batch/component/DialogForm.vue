@@ -26,8 +26,6 @@
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
-
   export default {
     name: 'DialogForm',
     props: {
@@ -67,7 +65,6 @@
       });
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       filterNode(value, data) {
         if (!value) return true;
         return data.name.indexOf(value) !== -1;

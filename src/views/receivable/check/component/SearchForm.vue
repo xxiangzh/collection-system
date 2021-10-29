@@ -25,7 +25,6 @@
   import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
@@ -42,21 +41,15 @@
           cityList: [],
           projectManageList: [],
           projectList: [],
-          buildingsList: [],
-          sourceList: [],
         },
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            buildingId: '',
-            roomNo: '',
             companyId: '',
             cityCode: '',
-            masterOrganizationId: '',
-            customerName: '',
-            sourceType: '',
-            ownerName: '',
+            projectId: '',
+            receivableObjectNo: '',
+            receivableDate: '',
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -77,14 +70,6 @@
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
         // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.getBuildingsList();
-        this.listTypeInfo.sourceList = await useDictionary('DUESRC');
-      },
-      async getBuildingsList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
-        });
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;
@@ -98,9 +83,6 @@
             const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeInfo.projectList = projectList;
             this.formData.data.projectId = projectId;
-            break;
-          case 'projectId':
-            this.getBuildingsList();
             break;
           default:
             break;

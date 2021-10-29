@@ -29,7 +29,7 @@
           row-key="id"
           :background="false"
           :pager-count="5"
-          :max-height="pageType === 'room' ? 290 : 490"
+          :max-height="pageType === 'room' ? 330 : 500"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"
@@ -260,7 +260,7 @@
     padding: 0 15px;
     color: #1b355a;
     .batch-left {
-      width: 500px;
+      width: 400px;
       .elm-pagination {
         padding-top: 0px !important;
         padding: 8px !important;

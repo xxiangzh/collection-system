@@ -54,7 +54,7 @@ export async function feeCategoriesProducts() {
 export async function productDetailList(productIds) {
   const { data } = await Api.baseApi(
     {
-      productIds: productIds.filter((i) => typeof i !== 'string'),
+      productIds: productIds.filter((i) => !i.includes('categoryId')),
       projectId: useProject().projectId,
     },
     'productDetailList'
@@ -69,7 +69,7 @@ export async function isRelationProductList(params) {
   const { data } = await Api.baseApi(
     {
       ...params,
-      productIds: params.productIds.filter((i) => typeof i !== 'string'),
+      productIds: params.productIds.filter((i) => !i.includes('categoryId')),
       projectId: useProject().projectId,
     },
     'isRelationProductList'
@@ -94,7 +94,7 @@ export async function relation(isCancel, params) {
     await Api.baseApi(
       {
         ...params,
-        productIds: params.productIds.filter((i) => typeof i !== 'string'),
+        productIds: params.productIds.filter((i) => !i.includes('categoryId')),
         projectId: useProject().projectId,
       },
       isCancel ? 'cancelRelation' : 'relation'

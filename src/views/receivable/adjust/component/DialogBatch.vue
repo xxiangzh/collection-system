@@ -4,10 +4,10 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1150px"
+    width="1160px"
     @close="handleClick('cancel')"
   >
-    <div class="link-dialog">
+    <div class="pb-10 pl-30 pr-30">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -48,6 +48,7 @@
               placeholder="请输入调整比例"
               :min="0"
               :max="100"
+              :style="{ width: '140px' }"
             >
             </el-input-number>
             <span>%</span>
@@ -55,7 +56,13 @@
           <el-button type="primary" size="small" @click="handleCount('ratio')">批量比例</el-button>
         </div>
         <div class="adjust-form-item">
-          <el-input-number v-model="form.amount" :controls="false" :precision="2" placeholder="请输入调整金额"></el-input-number>
+          <el-input-number
+            v-model="form.amount"
+            :controls="false"
+            :precision="2"
+            placeholder="请输入调整金额"
+            :style="{ width: '140px' }"
+          ></el-input-number>
           <el-button type="primary" size="small" @click="handleCount('amount')">批量金额</el-button>
         </div>
       </div>
@@ -139,7 +146,7 @@
       async getBuildingsList() {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
+          params: { projectId: this.form.projectId },
         });
       },
       handleCount(ev) {
@@ -178,11 +185,11 @@
   };
 </script>
 
-<style lang="scss">
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
+<style lang="scss" scoped>
+  ::v-deep .sub-descript {
+    margin: 0 0 15px 0;
   }
-  .adjust-form {
+  ::v-deep .adjust-form {
     display: flex;
     justify-content: left;
     &-item {
@@ -190,10 +197,10 @@
       justify-content: left;
       margin-right: 15px;
       .el-input__inner {
-        border-radius: 4px 0px 0px 4px !important;
+        border-radius: 4px 0px 0px 4px;
       }
       .el-button {
-        border-radius: 0px 4px 4px 0px !important;
+        border-radius: 0px 4px 4px 0px;
         padding: 8px 15px;
       }
       &__unit {
@@ -203,7 +210,9 @@
         position: relative;
         span {
           position: absolute;
-          right: 5px;
+          right: 10px;
+          font-size: 14px;
+          color: #1b355a;
         }
       }
     }
