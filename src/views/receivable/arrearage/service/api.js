@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   arrearsDetailTable: 'arrears/detail',
+  arrearsPrint: 'arrears/print',
 };
 
 export default {
