@@ -17,6 +17,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
   'share-way': '/shareRule/update',
+  'falsify-detail': 'penal/batchReduction',
 };
 
 export default {

@@ -6,9 +6,9 @@
       backgroundColor: defaultSettings.menuBg,
     }"
   >
-    <div class="sidebar-logo" v-show="!isCollapse">
+    <div class="sidebar-logo">
       <img :src="systemInfo.logoUrl" />
-      <span>{{ systemInfo.title }}</span>
+      <span v-show="!isCollapse">{{ systemInfo.title }}</span>
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
@@ -129,11 +129,11 @@
       img {
         max-width: 36px;
         max-height: 36px;
-        margin-right: 13px;
+        // margin-right: 13px;
         cursor: pointer;
-        margin-right: 15px;
       }
       span {
+        margin-left: 15px;
         font-size: 18px;
         color: $logoTitleColor;
         font-weight: bold;

@@ -4,6 +4,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '收费配置',
+      // icon: 'rule',
     },
     children: [
       {

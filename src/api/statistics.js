@@ -16,6 +16,8 @@ const urls = {
   'receivable-detail': 'receivable/statistics',
   'receivable-adjust': 'receivable/adjust/statistics',
   'receivable-meter': 'meter/reading/statistics',
+  'falsify-detail': 'penal/statistics',
+  'falsify-customer': 'penal/customerStatistics',
   'receivable-payment-notice': 'payment/notice/statistics',
   'receivable-arrearage': 'arrears/statistics',
 };

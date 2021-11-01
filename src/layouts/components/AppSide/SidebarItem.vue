@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-09-23 17:43:18
+ * @LastEditTime: 2021-11-01 10:59:02
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \project\PC\collection-system\src\layouts\components\AppSide\SidebarItem.vue
+-->
 <template>
   <div v-if="!item.meta || !item.meta.isHidden">
     <template v-if="isLinkMenu">
@@ -5,6 +13,7 @@
         <el-menu-item :index="nodeChild.path" class="menu-item">
           <template slot="title">
             <img v-if="nodeChild.meta.icon" :src="nodeChild.meta.icon" />
+            <!-- <svg-icon v-if="nodeChild.meta.icon" :name="nodeChild.meta.icon" class="svg-icon" /> -->
             <span v-if="nodeChild.meta.title">{{ nodeChild.meta.title }}</span>
           </template>
         </el-menu-item>
@@ -14,6 +23,7 @@
       <el-submenu :index="item.path" class="menu-submenu">
         <template slot="title">
           <img v-if="item.meta && item.meta.icon" :src="item.meta.icon" />
+          <!-- <svg-icon v-if="item.meta.icon" :name="item.meta.icon" class="svg-icon" /> -->
           <img v-else-if="item.meta && item.meta.iconUrl" :src="item.meta.iconUrl" />
           <span v-if="item.meta && item.meta.title">{{ item.meta.title }}</span>
         </template>
@@ -27,6 +37,7 @@
 
 <script>
   import { Submenu, MenuItem } from 'element-ui';
+  // import SvgIcon from '@/components/SvgIcon/index.vue';
   import SidebarItemLink from './SidebarItemLink.vue';
 
   export default {
@@ -35,6 +46,7 @@
       [Submenu.name]: Submenu,
       [MenuItem.name]: MenuItem,
       SidebarItemLink,
+      // SvgIcon,
     },
     props: {
       item: {

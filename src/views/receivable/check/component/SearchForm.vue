@@ -81,6 +81,7 @@
           case 'cityList':
           case 'projectManageList':
             const { projectId, projectList } = await useProjectList(this.formData.data);
+            console.log(this.formData.data, 'dadddwww');
             this.listTypeInfo.projectList = projectList;
             this.formData.data.projectId = projectId;
             break;
