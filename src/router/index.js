@@ -12,8 +12,21 @@ Vue.use(VueRouter);
 const defaultRoute = {
   path: '/',
   component: () => import('@/layouts/BasicLayout.vue'),
-  redirect: '/rule/charge-type',
-  children: [...rule, ...receivable, ...operation, ...charge, ...errorPage],
+  redirect: '/index',
+  children: [
+    {
+      path: '/index',
+      component: () => import('@/views/index.vue'),
+      meta: {
+        isHidden: true,
+      },
+    },
+    ...rule,
+    ...receivable,
+    ...operation,
+    ...charge,
+    ...errorPage,
+  ],
 };
 
 const routes = [
