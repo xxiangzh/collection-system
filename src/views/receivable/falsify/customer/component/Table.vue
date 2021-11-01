@@ -1,8 +1,8 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-10-26 16:35:04
- * @LastEditors: your name
+ * @LastEditTime: 2021-11-01 10:27:55
+ * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\customer\component\Table.vue
 -->
@@ -22,7 +22,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
+      :row-key="(row) => `${row.userId} + ${row.receivableDate} + ${row.id} + ${row.receivableObjectNameNo}`"
       :tree-props="{ children: 'receivablePenalVOS', hasChildren: 'hasChildren' }"
       ref="table"
       v-if="!isLoading"

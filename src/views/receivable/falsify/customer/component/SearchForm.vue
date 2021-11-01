@@ -33,7 +33,7 @@
           ref: null,
           data: {
             buildingId: undefined, // 楼栋单元
-            productId: 0, // 收费类别
+            productId: '', // 收费类别
             customerName: '',
             projectId: null,
             roomNo: '',

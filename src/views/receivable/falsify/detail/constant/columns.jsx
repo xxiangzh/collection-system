@@ -9,6 +9,7 @@ export const COLUMNS = [
   {
     label: '楼栋单元房间号',
     prop: 'buildFloorRoom',
+    showOverflowTooltip: true,
   },
   // {
   //   label: '来源单据',

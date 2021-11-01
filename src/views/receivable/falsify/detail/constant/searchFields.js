@@ -28,6 +28,7 @@ export const FIELD_LIST = [
     label: '城市',
     value: 'cityCode',
     type: 'slot',
+    event: 'cityList',
     hidden: true,
   },
   {

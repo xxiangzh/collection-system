@@ -86,6 +86,20 @@
         type: Object,
         default: () => {},
       },
+      listTypeInfo: {
+        type: Object,
+        default: () => {
+          return {
+            deductionList: [], // 违约类型
+            companyList: [], // 公司名称
+            cityList: [],
+            projectManageList: [], // 项管中心
+            buildingsList: [], // 楼栋单元
+            feeList: [], // 收费类别
+            projectList: [],
+          };
+        },
+      },
     },
     computed: {
       dialogTitle() {
@@ -95,10 +109,10 @@
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {
-          projectList: [],
-          buildingsList: [],
-        },
+        // listTypeInfo: {
+        //   projectList: [],
+        //   buildingsList: [],
+        // },
         form: {
           productId: '',
           buildingId: '',
@@ -128,15 +142,9 @@
         projectId,
         projectName,
       };
-      // console.log(this.form, 'form');
-      // this.getBuildingsList();
       this.getTableList();
     },
-    mounted() {
-      this.$EventBus.$on('falsifyDialog', (data) => {
-        this.listTypeInfo = { ...this.listTypeInfo, ...data };
-      });
-    },
+    mounted() {},
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getTableList() {
@@ -145,12 +153,6 @@
         this.tableData = data.records;
         this.amount = await batchTotal(this.form);
       },
-      // async getBuildingsList() {
-      //   this.listTypeInfo.buildingsList = await this.getSelectData({
-      //     apiName: 'buildingsList',
-      //     params: { projectId: this.form.projectId },
-      //   });
-      // },
       handleCount(ev) {
         if (ev === 'ratio') {
           this.form.deductionAmount = undefined;
@@ -159,15 +161,6 @@
         }
         this.getTableList();
       },
-      // async handleEvent(ev) {
-      //   switch (ev) {
-      //     case 'projectId':
-      //       this.getBuildingsList();
-      //       break;
-      //     default:
-      //       break;
-      //   }
-      // },
       async handleClick(evName) {
         switch (evName) {
           case 'save':
@@ -185,7 +178,7 @@
       },
     },
     destroy() {
-      this.$EventBus.$off('falsifyDialog');
+      // this.$EventBus.$off('falsifyDialog');
     },
   };
 </script>

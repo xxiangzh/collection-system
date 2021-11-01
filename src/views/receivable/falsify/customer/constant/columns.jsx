@@ -1,9 +1,17 @@
+/*
+ * @Author: your name
+ * @Date: 2021-10-29 10:07:23
+ * @LastEditTime: 2021-11-01 10:32:39
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\customer\constant\columns.jsx
+ */
 import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
     label: '物业收费项目',
-    prop: 'projectName',
+    prop: 'customerName',
     // fixed: 'left',
     showOverflowTooltip: true,
   },
@@ -44,11 +52,7 @@ export const COLUMNS = [
   {
     label: '违约时段',
     prop: 'startPenalDate',
-    render: (h, { row }) => (
-      <span>
-        {row.startPenalDate ?? '-'}至{row.endPenalDate ?? '-'}
-      </span>
-    ),
+    render: (h, { row }) => <span>{row.startPenalDate ? `${row.startPenalDate}至${row.endPenalDate}` : '-'}</span>,
     showOverflowTooltip: true,
   },
   {
