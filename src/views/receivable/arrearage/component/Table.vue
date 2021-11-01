@@ -50,7 +50,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 210,
+            width: 100,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -59,18 +59,6 @@
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     欠费明细
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
-                    打印
-                  </el-button>
-                  <el-dropdown on-command={this.handleCommand}>
-                    <el-button type="text" size="medium" class="el-dropdown-link ml-10">
-                      电子推送<i class="el-icon-arrow-down el-icon--right"></i>
-                    </el-button>
-                    <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item command={{ row, clickKey: 'WXPush' }}>公众号推送</el-dropdown-item>
-                      <el-dropdown-item command={{ row, clickKey: 'SMSPush' }}>短信推送</el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
                 </div>
               );
             },
@@ -78,6 +66,18 @@
         ],
       };
     },
+    //  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
+    //                 打印
+    //               </el-button>
+    //               <el-dropdown on-command={this.handleCommand}>
+    //                 <el-button type="text" size="medium" class="el-dropdown-link ml-10">
+    //                   电子推送<i class="el-icon-arrow-down el-icon--right"></i>
+    //                 </el-button>
+    //                 <el-dropdown-menu slot="dropdown">
+    //                   <el-dropdown-item command={{ row, clickKey: 'WXPush' }}>公众号推送</el-dropdown-item>
+    //                   <el-dropdown-item command={{ row, clickKey: 'SMSPush' }}>短信推送</el-dropdown-item>
+    //                 </el-dropdown-menu>
+    //               </el-dropdown>
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
