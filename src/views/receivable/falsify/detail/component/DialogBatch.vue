@@ -177,9 +177,7 @@
         }
       },
     },
-    destroy() {
-      // this.$EventBus.$off('falsifyDialog');
-    },
+    destroy() {},
   };
 </script>
 

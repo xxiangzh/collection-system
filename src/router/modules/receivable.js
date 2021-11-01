@@ -6,7 +6,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '应收平台',
-      icon: 'receivable',
+      // icon: 'receivable',
     },
     children: [
       {

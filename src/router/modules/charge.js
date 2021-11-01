@@ -6,7 +6,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '收费平台',
-      icon: 'charge',
+      // icon: 'charge',
     },
     children: [
       {

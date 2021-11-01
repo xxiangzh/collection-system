@@ -22,7 +22,6 @@ import '@/router/beforeEach.global';
 Vue.use(ElmUi);
 Vue.prototype.GLOBAL = globalEnums;
 Vue.prototype.directives = directivesEnum;
-Vue.prototype.$EventBus = new Vue();
 directive.install(Vue);
 
 new Vue({

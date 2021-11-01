@@ -61,7 +61,6 @@
         systemInfo: (state) => state.menu.systemInfo,
       }),
       activeMenu() {
-        console.log(this.menuData, 'menuData');
         const { meta, path } = this.$route;
         return meta.activeMenu ? meta.activeMenu : path;
       },
