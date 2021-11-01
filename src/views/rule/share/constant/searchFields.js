@@ -39,7 +39,7 @@ export const FIELD_LIST = [
   },
   {
     label: '分摊值计入',
-    value: 'productId', // TODO:修改
+    value: 'productId',
     type: 'select',
     list: 'shareValueList',
     defaultProps: {

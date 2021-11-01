@@ -1,9 +1,12 @@
+import tabsEnum from '@/enums/tabsEnum';
+
 export default [
   {
     path: '/receivable',
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '应收平台',
+      // icon: 'receivable',
     },
     children: [
       {
@@ -45,6 +48,45 @@ export default [
           title: '抄表读数',
           typeName: 'receivable-meter',
         },
+      },
+      {
+        path: '/receivable/falsify/layout',
+        redirect: '/receivable/falsify',
+        meta: {
+          title: '违约金明细',
+        },
+      },
+      {
+        path: '/receivable/falsify',
+        redirect: '/receivable/falsify/detail',
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/receivable/falsify/layout',
+          tabsEnum: tabsEnum.receive,
+        },
+        children: [
+          {
+            path: '/receivable/falsify/detail',
+            component: () => import('@/views/receivable/falsify/detail/index.vue'),
+            meta: {
+              title: '明细违约金',
+              typeName: 'falsify-detail',
+              activeMenu: '/receivable/falsify/layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/receivable/falsify/customer',
+            component: () => import('@/views/receivable/falsify/customer/index.vue'),
+            meta: {
+              title: '客户违约金',
+              typeName: 'falsify-customer',
+              activeMenu: '/receivable/falsify/layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/receivable/arrearage',

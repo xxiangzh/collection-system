@@ -1,7 +1,7 @@
 /*
  * @Author: your name
- * @Date: 2021-10-28 17:56:50
- * @LastEditTime: 2021-10-29 09:26:52
+ * @Date: 2021-10-14 14:18:03
+ * @LastEditTime: 2021-11-01 10:57:23
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\utils\auth.js

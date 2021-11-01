@@ -21,6 +21,8 @@ const urls = {
   'receivable-arrearage': 'arrears/page',
   'share-way': 'shareRule/page',
   'receivable-share-detail': 'share/page',
+  'falsify-detail': 'penal/page',
+  'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
 };
 

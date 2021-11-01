@@ -13,6 +13,20 @@ export default {
       },
     },
   ],
+  receive: [
+    {
+      path: '/receivable/falsify/detail',
+      meta: {
+        title: '明细违约金',
+      },
+    },
+    {
+      path: '/receivable/falsify/customer',
+      meta: {
+        title: '客户违约金',
+      },
+    },
+  ],
   collection: [
     {
       path: '/charge/collecting/manage',
