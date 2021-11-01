@@ -11,7 +11,6 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -35,7 +34,6 @@
       };
     },
     methods: {
-      ...mapActions('isEnable', ['enableData']),
       /**
        * @create 新增
        * @edit 修改

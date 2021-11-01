@@ -5,14 +5,14 @@
     lock-scroll
     class="normal-dialog arrearage"
     :visible.sync="dialogVisible"
-    width="455px"
+    width="470px"
   >
     <div class="sub-descript" v-if="isBatch">
       <svg-icon name="warning"></svg-icon>
       欠费房间 <span>{{ 1 }}</span> 间， 欠费金额<span> {{ 100 }}</span>
       元
     </div>
-    <div :class="[isBatch ? 'mt-20' : '', 'link-dialog']">
+    <div :class="{ 'mt-20': isBatch }">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -20,7 +20,7 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="150px"
+        label-width="145px"
         @handleClick="handleClick"
         @handleChange="handleChange"
       >
@@ -49,7 +49,6 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  // import { formatTime } from '@/utils/util.js';
   import { OR } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
 

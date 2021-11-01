@@ -69,7 +69,7 @@ export const BTN_LIST = [
 export const FIELD_DETAIL_LIST = [
   {
     label: '物业项目',
-    value: 'sendTime',
+    value: 'projectName',
     type: 'input',
     el: {
       disabled: true,
@@ -77,7 +77,7 @@ export const FIELD_DETAIL_LIST = [
   },
   {
     label: '楼栋房间号',
-    value: 'receivableObjectNameNo',
+    value: 'buildFloorRoom',
     type: 'input',
     el: {
       disabled: true,
@@ -85,7 +85,7 @@ export const FIELD_DETAIL_LIST = [
   },
   {
     label: '客户名称',
-    value: 'receivableObjectNameNo',
+    value: 'customerName',
     type: 'input',
     el: {
       disabled: true,

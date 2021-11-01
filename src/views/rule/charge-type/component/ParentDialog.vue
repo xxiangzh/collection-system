@@ -108,17 +108,15 @@
                       id: this.updateRow.id,
                     },
                   });
-                  this.$emit('save');
-                  this.$emit('input', false);
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.form,
                     },
                   });
-                  this.$emit('save');
-                  this.$emit('input', false);
                 }
+                this.$emit('save');
+                this.$emit('input', false);
               }
             });
             break;

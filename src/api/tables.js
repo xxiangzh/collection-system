@@ -23,6 +23,7 @@ const urls = {
   'receivable-share-detail': 'share/page',
   'falsify-detail': 'penal/page',
   'falsify-customer': 'penal/customerPenalPage',
+  'receivable-payment-notice': 'payment/notice/page',
 };
 
 export default {

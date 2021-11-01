@@ -7,7 +7,7 @@
     :visible.sync="dialogVisible"
     width="1150px"
   >
-    <div class="link-dialog">
+    <div class="pb-10 pl-30 pr-30">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -80,6 +80,7 @@
                   v-model={row.productId}
                   placeholder="请选择收费类别(必填)"
                   size="mini"
+                  filterable
                   onChange={() => this.handleChange(row)}
                 >
                   {(Object.values(this.feeList) || []).map((item) => {
@@ -197,7 +198,7 @@
       async delRow(row) {
         await relationDelete({
           chargeObjects: [this.form],
-          productIds: [row.id],
+          productIds: [row.productId],
         });
         this.isRelationProductTable();
       },
@@ -216,10 +217,7 @@
   };
 </script>
 
-<style>
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-  }
+<style scoped>
   .table-row-add {
     width: 100%;
     padding: 8px 0;

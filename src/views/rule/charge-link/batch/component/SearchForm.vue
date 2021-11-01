@@ -1,7 +1,7 @@
 <template>
   <el-form :label-position="labelPosition" label-width="120px" :model="form" size="small">
     <el-form-item label="楼栋单元号">
-      <el-select v-model="form.buildingId" placeholder="请选择楼栋单元号" :style="{ width: '100%' }">
+      <el-select v-model="form.buildingId" placeholder="请选择楼栋单元号" clearable filterable :style="{ width: '100%' }">
         <el-option
           :label="item.label"
           :value="item.value"
@@ -11,7 +11,7 @@
       </el-select>
     </el-form-item>
     <el-form-item label="收费类别">
-      <el-select v-model="form.productId" placeholder="请选择收费类别" :style="{ width: '100%' }">
+      <el-select v-model="form.productId" placeholder="请选择收费类别" clearable filterable :style="{ width: '100%' }">
         <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.feeTypeList" :key="item.value"></el-option>
       </el-select>
     </el-form-item>
@@ -28,7 +28,7 @@
     <el-row :gutter="12">
       <el-col :span="19">
         <el-form-item label="关键字">
-          <el-input v-model="form.roomNo" placeholder="请输入房号"></el-input>
+          <el-input v-model="form.roomNo" placeholder="请输入房号" clearable></el-input>
         </el-form-item>
       </el-col>
       <el-col :span="4">
