@@ -24,7 +24,7 @@
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch } from '@/hooks/event/useSearch';
+  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
@@ -52,7 +52,10 @@
             receivableDate: '',
           },
           rules: {},
-          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
           fieldList: [],
         },
       };
@@ -97,7 +100,7 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
-            useSearch(this.formData.data);
+            resetSearch(this.formData.data);
             break;
           default:
             break;

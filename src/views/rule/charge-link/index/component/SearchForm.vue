@@ -13,7 +13,7 @@
       label-width="90px"
     >
       <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
+        <elm-cascader ref="cascader" :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>
@@ -25,7 +25,7 @@
   import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch } from '@/hooks/event/useSearch';
+  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
@@ -56,7 +56,10 @@
             projectId: '',
           },
           rules: {},
-          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
           fieldList: [],
         },
       };
@@ -105,7 +108,10 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
-            useSearch(this.formData.data);
+            this.$refs.cascader.cascaderVal = ''; // 手动清空城市列表选择框
+            this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
+            // Object.assign(this.$data.formData.data, this.$options.data.call(this).formData.data);
+            resetSearch(this.formData.data);
             break;
           default:
             break;
