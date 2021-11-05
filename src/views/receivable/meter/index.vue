@@ -1,8 +1,19 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" :pageType="pageType" />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
+      <el-tabs type="card" v-model="pageType" class="tabs-card mb-15">
+        <el-tab-pane name="0">
+          <span slot="label">待锁定<span class="badge ml-5">1</span></span>
+        </el-tab-pane>
+        <el-tab-pane name="1">
+          <span slot="label">已锁定<span class="badge ml-5">1</span></span>
+        </el-tab-pane>
+        <el-tab-pane name="2">
+          <span slot="label">已生成应收<span class="badge ml-5">1</span></span>
+        </el-tab-pane>
+      </el-tabs>
+      <page-operation @behavior="handleTable" :pageType="pageType" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -11,6 +22,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -32,9 +44,11 @@
         uData: null,
         dialogTipShow: false,
         type: '',
+        pageType: '0',
       };
     },
     methods: {
+      ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       /**
        * @create 新增
        * @edit 修改
