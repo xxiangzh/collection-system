@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-05 14:20:50
+ * @LastEditTime: 2021-11-05 15:01:01
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -11,6 +11,7 @@
     <div class="dialog-header">
       <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案 </span>
     </div>
+
     <div>
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -29,6 +30,10 @@
       <el-button type="primary" @click="change">添加</el-button>
       <el-button type="default">删除</el-button>
     </div>
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      总套数：<span class="dialog-header-num">5000</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span> ㎡
+    </div>
     <elm-table
       border
       @pageChange="getTableList"
@@ -41,19 +46,19 @@
       @handleClick="handleClick"
     />
     <!-- </div> -->
-    <!-- <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog> -->
+    <object-add-dialog v-if="objectAddVisible" v-model="objectAddVisible"></object-add-dialog>
   </el-dialog>
 </template>
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
   import { OBJECT_LIST } from './searchFields';
-  //   import MeterAddDialog from './MeterAddDialog.vue';
+  import ObjectAddDialog from './ObjectAddDialog.vue';
 
   export default {
     name: 'MeterDialog',
     components: {
-      //   MeterAddDialog,
+      ObjectAddDialog,
     },
     props: {
       //   tableData: {
@@ -64,7 +69,7 @@
     data() {
       return {
         objectVisible: true,
-        // meterAddVisible: false,
+        objectAddVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           companyList: [],
@@ -146,7 +151,7 @@
     },
     methods: {
       change() {
-        this.meterAddVisible = true;
+        this.objectAddVisible = true;
       },
       getTableList() {},
       async handleClick(evName) {

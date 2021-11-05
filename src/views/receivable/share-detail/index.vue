@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-11-04 16:08:43
+ * @LastEditTime: 2021-11-05 14:40:07
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
@@ -21,12 +21,12 @@
     />
     <!-- @statistics="getStatistics" -->
     <div class="table-content">
-      <el-tabs type="card" v-model="formData.data.completedShare">
+      <el-tabs type="card" v-model="formData.data.completedShare" class="tabs-card mb-15">
         <el-tab-pane name="0">
-          <span slot="label">待分摊<el-badge :value="12" class="item"></el-badge></span>
+          <span slot="label">待分摊<span class="badge ml-5">15</span></span>
         </el-tab-pane>
         <el-tab-pane name="1">
-          <span slot="label">已分摊<el-badge :value="12" class="item"></el-badge></span>
+          <span slot="label">已分摊<span class="badge ml-5">15</span></span>
         </el-tab-pane>
       </el-tabs>
       <page-operation :completedShare="formData.data.completedShare" @behavior="handleTable" />

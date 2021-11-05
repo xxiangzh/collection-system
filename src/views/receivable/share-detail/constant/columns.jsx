@@ -1,14 +1,14 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-10-19 09:57:23
- * @LastEditors: your name
+ * @LastEditTime: 2021-11-05 14:54:29
+ * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
  */
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
   },
