@@ -1,6 +1,7 @@
 <template>
   <div>
     <search-form
+      ref="searchform"
       :dialogBatchShow="dialogBatchShow"
       :fieldAllList="fieldAllList"
       :listTypeInfo="listTypeInfo"
@@ -154,6 +155,8 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
+            this.$refs.searchform.$refs.cascader.cascaderVal = ''; // 手动清空城市列表选择框
+            await this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
             resetSearch(this.formData.data);
             break;
           default:

@@ -13,7 +13,7 @@
       label-width="90px"
     >
       <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
+        <elm-cascader ref="cascader" :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
       </template>
     </elm-form>
   </search-layout>
@@ -100,6 +100,8 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
+            this.$refs.cascader.cascaderVal = ''; // 手动清空城市列表选择框
+            await this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
             resetSearch(this.formData.data);
             break;
           default:

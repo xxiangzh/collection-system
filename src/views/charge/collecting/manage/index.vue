@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-10-29 09:26:25
+ * @LastEditTime: 2021-11-05 16:53:12
+ * @LastEditors: your name
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\views\charge\collecting\manage\index.vue
+-->
 <template>
   <div>
     <search-form />

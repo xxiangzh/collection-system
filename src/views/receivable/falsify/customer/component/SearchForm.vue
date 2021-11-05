@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-11-04 09:23:44
+ * @LastEditTime: 2021-11-05 16:49:51
+ * @LastEditors: your name
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\views\receivable\falsify\customer\component\SearchForm.vue
+-->
 <template>
   <search-layout>
     <div class="search-form">
@@ -20,7 +28,7 @@
 <script>
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
-  import { useSearch } from '@/hooks/event/useSearch';
+  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { FIELD_LIST } from '../constant/searchFields';
 
@@ -47,7 +55,7 @@
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
-            // { label: '重置', type: 'default', event: 'reset' },
+            { label: '重置', type: 'default', event: 'reset' },
           ],
           fieldList: FIELD_LIST,
         },
@@ -81,7 +89,7 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
-            useSearch(this.formData.data);
+            resetSearch(this.formData.data);
             break;
           default:
             break;

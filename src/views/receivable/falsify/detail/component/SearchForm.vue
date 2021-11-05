@@ -14,6 +14,7 @@
     >
       <template v-slot:form-cityCode>
         <elm-cascader
+          ref="cascader"
           :level="2"
           @change="(data) => $emit('handleChange', data)"
           :style="{ width: '240px' }"

@@ -22,7 +22,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useSearch } from '@/hooks/event/useSearch';
+  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
@@ -83,7 +83,7 @@
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
-            // { label: '重置', type: 'default', event: 'reset' },
+            { label: '重置', type: 'default', event: 'reset' },
           ],
           fieldList: [],
         },
@@ -139,6 +139,7 @@
         const { projectId, projectList } = await useProjectList();
         this.formData.data.projectId = projectId;
         this.listTypeInfo.projectList = projectList;
+        await useSearch(this.formData.data);
         // 分摊值计入
         this.listTypeInfo.shareValueList = await this.getSelectData({
           apiName: 'getProductList',
@@ -161,7 +162,7 @@
             break;
           case 'reset':
             await this.formData.ref.resetFields();
-            useSearch(this.formData.data);
+            resetSearch(this.formData.data);
             break;
           default:
             break;

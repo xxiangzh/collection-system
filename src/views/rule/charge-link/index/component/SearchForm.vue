@@ -29,7 +29,7 @@
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
-    name: 'SearchForm',
+    name: 'chargeLinkSearchForm',
     components: {
       SearchLayout,
       ElmCascader,
@@ -109,8 +109,7 @@
           case 'reset':
             await this.formData.ref.resetFields();
             this.$refs.cascader.cascaderVal = ''; // 手动清空城市列表选择框
-            this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
-            // Object.assign(this.$data.formData.data, this.$options.data.call(this).formData.data);
+            await this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
             resetSearch(this.formData.data);
             break;
           default:

@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-11-05 14:40:07
+ * @LastEditTime: 2021-11-05 15:38:03
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
@@ -192,9 +192,7 @@
         switch (evName) {
           case 'search':
             useSearch(this.formData.data);
-            console.log(2);
             useProject('set', this.formData.data.projectId);
-            console.log(3);
             break;
           case 'reset':
             await this.formData.ref.resetFields();
