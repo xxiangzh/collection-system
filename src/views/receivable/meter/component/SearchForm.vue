@@ -33,6 +33,11 @@
       SearchLayout,
       ElmCascader,
     },
+    props: {
+      pageType: {
+        type: String,
+      },
+    },
     data() {
       return {
         fieldAllList: FIELD_LIST,
@@ -113,6 +118,14 @@
           default:
             break;
         }
+      },
+    },
+    watch: {
+      pageType: {
+        handler(val) {
+          this.formData.data.pageType = val;
+        },
+        immediate: true,
       },
     },
   };
