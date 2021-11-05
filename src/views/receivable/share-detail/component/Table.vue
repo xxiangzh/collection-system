@@ -1,7 +1,7 @@
 <!--
- * @Author: your name
+ * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-10-19 13:39:34
+ * @LastEditTime: 2021-11-04 14:21:24
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -10,7 +10,7 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      校验明细 <span>{{ total || 0 }}</span> 条
+      分摊明细 <span>{{ total || 0 }}</span> 条
     </div>
     <elm-table
       border

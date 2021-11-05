@@ -31,8 +31,8 @@
   import { mapActions } from 'vuex';
   // import { getSpaceData } from '@/api/select';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE, COLUMNS_WEIGHT } from '../constant/dialogColumns';
-  import { saveAddRelation, getRelationsList } from '../service/interactors';
+  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE, COLUMNS_WEIGHT } from '../../constant/dialogColumns';
+  import { saveAddRelation, getRelationsList } from '../../service/interactors';
 
   export default {
     name: 'shareObjDialog',

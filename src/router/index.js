@@ -19,6 +19,7 @@ const defaultRoute = {
       component: () => import('@/views/index.vue'),
       meta: {
         isHidden: true,
+        title: '首页',
       },
     },
     ...rule,
