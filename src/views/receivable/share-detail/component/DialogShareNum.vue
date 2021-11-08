@@ -1,13 +1,13 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-11-04 16:05:46
+ * @LastEditTime: 2021-11-08 10:23:09
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
 -->
 <template>
-  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible">
+  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible" @close="$emit('input', false)">
     <div class="dialog-header">
       <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案-9月份分摊金额明细 </span>
       <span class="dialog-header-account">
@@ -30,6 +30,7 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
+  import { COLUMNS, COLUMNS_PROJECT } from '../constant/dialogColumns';
 
   export default {
     name: 'DialogForm',
@@ -38,6 +39,19 @@
         type: Array,
         default: () => [],
       },
+    },
+    watch: {
+      shareNumVisible(val) {
+        if (val) {
+          // this.getTableList();
+          this.columns = COLUMNS;
+        } else {
+          this.columns = COLUMNS_PROJECT;
+        }
+      },
+    },
+    mounted() {
+      this.getTableList();
     },
     data() {
       return {

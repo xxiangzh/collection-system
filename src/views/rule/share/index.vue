@@ -13,7 +13,7 @@
     </div>
     <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="dialogRow"></new-dialog>
-    <share-dialog v-if="shareDialogShow" v-model="shareDialogShow" :update-row="shareRow"></share-dialog>
+    <!-- <share-dialog v-if="shareDialogShow" v-model="shareDialogShow" :update-row="shareRow"></share-dialog> -->
     <meter-dialog v-if="meterVisible" v-model="meterVisible"></meter-dialog>
     <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog>
     <object-dialog v-if="objectVisible" v-model="objectVisible"></object-dialog>
@@ -31,7 +31,7 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import newDialog from './component/dialog/newDialog.vue';
-  import shareDialog from './component/dialog/shareDialog.vue';
+  // import shareDialog from './component/dialog/shareDialog.vue';
   import DialogLog from './component/dialog/DialogLog.vue';
   import MeterDialog from './component/dialog/MeterDialog.vue';
   import MeterAddDialog from './component/dialog/MeterAddDialog.vue';
@@ -45,7 +45,7 @@
       pageOperation,
       pageTable,
       newDialog,
-      shareDialog,
+      // shareDialog,
       DialogLog,
       MeterDialog,
       MeterAddDialog,
@@ -55,7 +55,7 @@
     data() {
       return {
         newDialogshow: false,
-        shareDialogShow: false,
+        // shareDialogShow: false,
         logVisible: false,
         meterVisible: false,
         meterAddVisible: false,
@@ -115,10 +115,10 @@
           case 'delete':
             this.deleteData({ id: row.id });
             break;
-          case 'share':
-            this.shareRow = { ...row };
-            this.shareDialogShow = true;
-            break;
+          // case 'share':
+          //   this.shareRow = { ...row };
+          //   this.shareDialogShow = true;
+          //   break;
           case 'meter':
             console.log('meter');
             this.meterVisible = true;

@@ -1,113 +1,176 @@
-export const COLUMNS_AREA = [
-  //   {
-  //     label: '是否空置',
-  //     render: (h, { row }) => {
-  //       return !row.newAdd ? (
-  //         <span>{row.phone}</span>
-  //       ) : (
-  //         <el-select disabled placeholder="" value={''}>
-  //           <el-option></el-option>
-  //         </el-select>
-  //       );
-  //     },
-  //     showOverflowTooltip: true,
-  //   },
+// 按面积分摊
+export const COLUMNS_AREA = Object.freeze([
   {
-    label: '建筑面积',
-    // prop: 'typeText',
-    render: (h, { row }) => {
-      return !row.isSave ? (
-        <span>{row.buildArea}</span>
-      ) : (
-        <el-input disabled placeholder="" value={row.buildArea ?? ''}></el-input>
-      );
-    },
+    type: 'selection',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'typeText',
     // width: 220,
     showOverflowTooltip: true,
   },
   {
-    label: '建筑面积权重',
-    render: (h, { row }) => {
-      return !row.isSave ? (
-        <span>{!row.total ? row.weightProportion : row.buildArea ? `${row.buildArea}/${row.total}` : ''}</span>
-      ) : (
-        <el-input disabled placeholder="" value={row.buildArea ? `${row.buildArea}/${row.total}` : ''}></el-input>
-      );
-    },
-    // width: 170,
+    label: '楼层',
+    prop: 'typeText',
+    // width: 220,
     showOverflowTooltip: true,
   },
-];
-export const COLUMNS_HOME = [
   {
-    label: '权重比例',
-    render: (h, { row }) => {
-      return !row.isSave ? (
-        <span>{!row.total ? row.weightProportion : `1/${row.total}` || ''}</span>
-      ) : (
-        <el-input disabled placeholder="" value={row.total ? `1/${row.total}` : ''}></el-input>
-      );
-    },
+    label: '房间号',
+    prop: 'typeText',
+    // width: 220,
     showOverflowTooltip: true,
   },
-];
-export const COLUMNS_LIST_USAGE = [
-  //   {
-  //     label: '房间号',
-  //     // prop: 'name',
-  //     render: (h, { row }) => {
-  //       return !row.newAdd ? (
-  //         <span>{row.phone}</span>
-  //       ) : (
-  //         <el-select>
-  //           <el-option></el-option>
-  //         </el-select>
-  //       );
-  //     },
-  //     // width: 170,
-  //     showOverflowTooltip: true,
-  //   },
   {
-    label: '仪表号',
-    render: (h, { row }) => {
-      return !row.isSave ? <span>{row.meterNo}</span> : <el-input disabled value={row.meterNo || ''}></el-input>;
-    },
+    label: '建筑面积',
+    prop: 'typeText',
+    // width: 220,
     showOverflowTooltip: true,
-    // width: 170,
-    // render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
   },
-];
-export const COLUMNS_WEIGHT = [
-  // {
-  //   label: '权重',
-  //   render: (h, { row }) => {
-  //     return !row.newAdd ? (
-  //       <span>{row.weight}</span>
-  //     ) : (
-  //       <el-input
-  //         value={row.weight}
-  //         onkeyup="value=value.replace(/[^\d]/g,'')"
-  //         onInput={(e) => {
-  //           row.weight = e.replace(/[^0-9.]/g, '');
-  //           this.calTotalArea();
-  //         }}
-  //         placeholder=""
-  //       ></el-input>
-  //     );
-  //   },
-  //   showOverflowTooltip: true,
-  //   // width: 170,
-  // },
   {
-    label: '权重比例',
-    render: (h, { row }) => {
-      return !row.isSave ? (
-        <span>{!row.total ? row.weightProportion : row.weight ? `${row.weight}/${row.total}` : ''}</span>
-      ) : (
-        <el-input disabled value={row.weight ? `${row.weight}/${row.total}` : ''} placeholder=""></el-input>
-      );
-    },
+    label: '分摊比例',
+    prop: 'typeText',
+    // width: 220,
     showOverflowTooltip: true,
-    // width: 170,
   },
-];
+  {
+    label: '空置房',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+]);
+// 按户数和按系数分摊
+export const COLUMNS_HOME = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼层',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '建筑面积',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊系数',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空置房',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+]);
+// 指定项目用量
+export const COLUMNS_LIST_USAGE = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费类别名称',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空置房',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+]);
+
+// 指定项目用量 添加
+export const COLUMNS_USAGE_ADD = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼层',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+]);
+
+// 除指定项目用量外 添加
+export const COLUMNS_OTHER_ADD = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼层',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '建筑面积',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空置房',
+    prop: 'typeText',
+    // width: 220,
+    showOverflowTooltip: true,
+  },
+]);

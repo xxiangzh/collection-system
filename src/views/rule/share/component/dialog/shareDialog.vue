@@ -31,7 +31,7 @@
   import { mapActions } from 'vuex';
   // import { getSpaceData } from '@/api/select';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE, COLUMNS_WEIGHT } from '../../constant/dialogColumns';
+  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
   import { saveAddRelation, getRelationsList } from '../../service/interactors';
 
   export default {
@@ -149,7 +149,7 @@
               this.columns = this.roomList.concat(COLUMNS_LIST_USAGE, this.operation);
               break;
             case 'SHTYPE02': // 按权重分摊
-              this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
+              // this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
               break;
 
             default:

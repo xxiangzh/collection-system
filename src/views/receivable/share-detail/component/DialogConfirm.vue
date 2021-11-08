@@ -1,5 +1,12 @@
 <template>
-  <el-dialog title="分摊确认" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="402px">
+  <el-dialog
+    title="分摊确认"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="402px"
+    @close="$emit('input', false)"
+  >
     <div class="share_dialog_text"> 确定要手动执行分摊方案么？ </div>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" size="small" @click="$emit('handleConfirm')">确认</el-button>

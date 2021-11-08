@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-05 14:53:51
+ * @LastEditTime: 2021-11-08 11:57:25
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -45,7 +45,8 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
-  import { OBJECT_LIST } from './searchFields';
+  import { OBJECT_LIST } from '../../constant/searchFields';
+  import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
 
   export default {
     name: 'MeterDialog',
@@ -125,6 +126,21 @@
           },
         ],
       };
+    },
+    watch: {
+      'form.type': {
+        handler(val) {
+          switch (val) {
+            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
+              this.columns = COLUMNS_USAGE_ADD;
+              break;
+
+            default:
+              this.columns = COLUMNS_OTHER_ADD;
+              break;
+          }
+        },
+      },
     },
     methods: {
       change() {

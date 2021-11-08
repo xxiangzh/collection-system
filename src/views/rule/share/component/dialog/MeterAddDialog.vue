@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-05 11:57:45
+ * @LastEditTime: 2021-11-08 11:27:24
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -46,7 +46,7 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
-  import { METER_ADD_LIST } from './searchFields';
+  import { METER_ADD_LIST } from '../../constant/searchFields.js';
 
   export default {
     name: 'DialogForm',
@@ -130,7 +130,7 @@
             showOverflowTooltip: true,
           },
           {
-            label: '操作',
+            label: '分摊方案',
             prop: 'projectName',
             // width: 170,
             showOverflowTooltip: true,

@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-05 15:01:01
+ * @LastEditTime: 2021-11-08 11:53:34
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -52,7 +52,8 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
-  import { OBJECT_LIST } from './searchFields';
+  import { OBJECT_LIST } from '../../constant/searchFields';
+  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
 
   export default {
@@ -100,54 +101,32 @@
         total: 0,
         params: QUERY_DATA,
         amount: 0,
-        columns: [
-          {
-            type: 'selection',
-          },
-          {
-            label: '仪表号',
-            prop: 'projectName',
-            // width: 50,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空间名称',
-            prop: 'projectName',
-            // width: 120,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空间类型',
-            prop: 'projectName',
-            // width: 300,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '仪表标识',
-            prop: 'projectName',
-            // width: 80,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '仪表分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '业务分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '操作',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-        ],
+        columns: COLUMNS_AREA,
       };
+    },
+    watch: {
+      'form.type': {
+        handler(val) {
+          switch (val) {
+            case 'SHTYPE03': // 按户分摊"
+              this.columns = this.roomList.concat(COLUMNS_HOME, this.operation);
+              break;
+
+            case 'SHTYPE01': // 按面积分摊
+              this.columns = this.roomList.concat(COLUMNS_AREA, this.operation);
+              break;
+            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
+              this.columns = this.roomList.concat(COLUMNS_LIST_USAGE, this.operation);
+              break;
+            // case 'SHTYPE02': // 按权重分摊
+            // this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
+            // break;
+
+            default:
+              break;
+          }
+        },
+      },
     },
     methods: {
       change() {
