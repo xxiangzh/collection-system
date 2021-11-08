@@ -21,11 +21,12 @@ export const FIELD_LIST = [
   //   hidden: true,
   // },
   {
-    label: '城市',
+    label: '所在城市',
     value: 'cityCode',
     type: 'select',
     event: 'cityList',
     list: 'cityList',
+    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -54,6 +55,7 @@ export const FIELD_LIST = [
     value: 'projectId',
     type: 'select',
     list: 'projectList',
+    event: 'projectId',
     defaultProps: {
       label: 'label',
       value: 'value',
