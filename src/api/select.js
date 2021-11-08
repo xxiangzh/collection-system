@@ -19,10 +19,10 @@ export default {
       data,
     });
   },
-  // 项目列表
+  // 当前租户下-项目列表
   projectList(data) {
     return request({
-      url: `${core}/org/project/list`,
+      url: `${core}/org/project/listByCurrentEmployee`,
       method: 'post',
       data: {
         cityCodes: data.cityCode,
@@ -31,7 +31,15 @@ export default {
       },
     });
   },
-  // 省市区接口
+  // 当前租户下-城市列表
+  listCitiesByCurrentEmployee(data) {
+    return request({
+      url: `${core}/org/project/listCitiesByCurrentEmployee`,
+      method: 'post',
+      data,
+    });
+  },
+  // 全部省市区接口
   regionList(data) {
     return request({
       url: `${config}/config/adminArea/listByParentCode`,

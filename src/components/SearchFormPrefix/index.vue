@@ -1,0 +1,139 @@
+<template>
+  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="formData.data"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :list-type-info="listTypeInfoList"
+      :btnList="formData.btnList"
+      @handleEvent="handleEvent"
+      @handleClick="handleClick"
+      inline
+      label-width="90px"
+    >
+    </elm-form>
+  </search-layout>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import SearchLayout from '@/components/SearchLayout/index.vue';
+  import { useProject, useProjectList } from '@/hooks/event/useProject';
+  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { FIELD_LIST } from './searchFields';
+
+  export default {
+    name: 'SearchForm',
+    components: {
+      SearchLayout,
+    },
+    props: {
+      fieldList: {
+        type: Array,
+        default: () => [],
+      },
+      data: {
+        type: Object,
+        default: () => {},
+      },
+      listTypeInfo: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    data() {
+      return {
+        fieldAllList: [],
+        listTypeInfoList: {
+          // companyList: [],
+          // projectManageList: [],
+          cityList: [],
+          projectList: [],
+        },
+        formData: {
+          ref: null,
+          data: {
+            companyId: '',
+            cityCode: '',
+            masterOrganizationId: '',
+            projectId: '',
+          },
+          rules: {},
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
+          fieldList: [],
+        },
+      };
+    },
+    created() {
+      this.fieldAllList = [
+        ...FIELD_LIST,
+        ...this.fieldList,
+        {
+          type: 'button',
+          className: 'form-item--btns',
+        },
+      ];
+      this.formData.data = { ...this.formData.data, ...this.data };
+      this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
+      this.getSelect();
+    },
+    watch: {
+      listTypeInfo: {
+        handler() {
+          this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
+        },
+        deep: true,
+      },
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async getSelect() {
+        // 项目列表
+        const { projectId, projectList } = await useProjectList(this.formData.data);
+        this.listTypeInfoList.projectList = projectList;
+        this.formData.data.projectId = projectId;
+        await useSearch(this.formData.data);
+        // 城市列表
+        this.listTypeInfoList.cityList = await this.getSelectData({ apiName: 'listCitiesByCurrentEmployee' });
+        // 公司列表-项管中心-暂时注掉
+        // this.listTypeInfoList.companyList = await this.getSelectData({ apiName: 'companyList' });
+        // this.listTypeInfoList.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
+      },
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'companyList':
+          case 'cityList':
+          case 'projectManageList':
+            const { projectId, projectList } = await useProjectList(this.formData.data);
+            this.listTypeInfoList.projectList = projectList;
+            this.formData.data.projectId = projectId;
+            break;
+          default:
+            break;
+        }
+      },
+      async handleClick(evName) {
+        switch (evName) {
+          case 'search':
+            // 查询并设置project
+            useSearch(this.formData.data);
+            useProject('set', this.formData.data.projectId);
+            this.$emit('search', this.formData.data);
+            break;
+          case 'reset':
+            // 重置
+            await this.formData.ref.resetFields();
+            resetSearch(this.formData.data);
+            this.$emit('reset', this.formData.data);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
