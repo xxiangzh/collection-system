@@ -79,7 +79,7 @@
       ];
       this.formData.data = { ...this.formData.data, ...this.data };
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
-      this.getSelect();
+      this.init();
     },
     watch: {
       listTypeInfo: {
@@ -91,12 +91,13 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async getSelect() {
+      async init() {
         // 项目列表
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
         this.formData.data.projectId = projectId;
         await useSearch(this.formData.data);
+        this.$emit('init');
         // 城市列表
         this.listTypeInfoList.cityList = await this.getSelectData({ apiName: 'listCitiesByCurrentEmployee' });
         // 公司列表-项管中心-暂时注掉

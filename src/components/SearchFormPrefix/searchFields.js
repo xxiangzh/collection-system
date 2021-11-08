@@ -26,7 +26,6 @@ export const FIELD_LIST = [
     type: 'select',
     event: 'cityList',
     list: 'cityList',
-    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -58,6 +57,9 @@ export const FIELD_LIST = [
     defaultProps: {
       label: 'label',
       value: 'value',
+    },
+    el: {
+      filterable: true,
     },
   },
 ];
