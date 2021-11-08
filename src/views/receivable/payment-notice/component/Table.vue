@@ -2,8 +2,8 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      已缴费通知单 <span>{{ payCount || 0 }}</span> 条，已缴费<span> {{ statistData.payAmount }}</span> 元，未缴费通知单
-      <span>{{ unPayCount || 0 }}</span> 条，未缴费<span> {{ statistData.unPayAmount }}</span>
+      已缴费通知单 <span>{{ statistData.payCount || 0 }}</span> 条，已缴费<span> {{ statistData.payAmount }}</span>
+      元，未缴费通知单 <span>{{ statistData.unPayCount || 0 }}</span> 条，未缴费<span> {{ statistData.unPayAmount }}</span>
       元，
     </div>
     <elm-table

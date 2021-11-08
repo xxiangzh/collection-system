@@ -1,28 +1,34 @@
 <template>
-  <div class="search-form">
-    <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      @handleClick="handleClick"
-      inline
-      label-width="auto"
-    >
-    </elm-form>
-  </div>
+  <search-layout>
+    <div class="search-form">
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        :btnList="formData.btnList"
+        @handleClick="handleClick"
+        inline
+        label-width="80px"
+      >
+      </elm-form>
+    </div>
+  </search-layout>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useSearch } from '@/hooks/event/useSearch';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { FIELD_LIST } from '../constant/searchFields';
 
   export default {
     name: 'SearchForm',
+    components: {
+      SearchLayout,
+    },
     data() {
       return {
         listTypeInfo: {
