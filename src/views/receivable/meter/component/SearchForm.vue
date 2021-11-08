@@ -20,7 +20,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import ElmCascader from '@/components/ElmCascader/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
@@ -33,11 +33,6 @@
       SearchLayout,
       ElmCascader,
     },
-    props: {
-      pageType: {
-        type: String,
-      },
-    },
     data() {
       return {
         fieldAllList: FIELD_LIST,
@@ -47,6 +42,7 @@
           projectManageList: [],
           projectList: [],
           buildingsList: [],
+          feeList: [],
         },
         formData: {
           ref: null,
@@ -64,6 +60,14 @@
         },
       };
     },
+    computed: {
+      ...mapState({
+        meterState: (state) => {
+          this.formData.data.meterState = state[this.$route.path].meterState;
+          return state[this.$route.path].meterState;
+        },
+      }),
+    },
     created() {
       this.getSelect();
     },
@@ -75,7 +79,6 @@
         this.formData.data.projectId = projectId;
         useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         this.getBuildingsList();
       },
@@ -118,14 +121,6 @@
           default:
             break;
         }
-      },
-    },
-    watch: {
-      pageType: {
-        handler(val) {
-          this.formData.data.pageType = val;
-        },
-        immediate: true,
       },
     },
   };

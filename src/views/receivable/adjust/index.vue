@@ -33,6 +33,9 @@
         type: '',
       };
     },
+    created() {
+      console.log(this.$store);
+    },
     methods: {
       /**
        * @create 新增

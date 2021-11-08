@@ -24,6 +24,12 @@ Vue.prototype.GLOBAL = globalEnums;
 Vue.prototype.directives = directivesEnum;
 directive.install(Vue);
 
+router.afterEach(async (to, from) => {
+  if (store._modules.root.state[from.path]) {
+    store.unregisterModule(from.path);
+  }
+});
+
 new Vue({
   router,
   store,

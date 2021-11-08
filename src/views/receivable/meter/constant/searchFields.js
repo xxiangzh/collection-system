@@ -69,6 +69,20 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '收费类别',
+    value: 'buildingId',
+    type: 'select',
+    list: 'feeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns',
   },
