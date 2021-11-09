@@ -40,7 +40,7 @@
           return this.$store.state.receivableMeter.meterState;
         },
         set(value) {
-          this.$store.commit(`${this.$route.path}/SET_STATUS`, value);
+          this.$store.commit(`receivableMeter/SET_STATUS`, value);
         },
       },
     },
