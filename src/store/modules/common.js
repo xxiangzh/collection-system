@@ -5,6 +5,7 @@
  * @Last Modified time: 2021-07-29
  * @Description: 公共模块处理
  */
+// import { isEmpty } from '@/utils/util.js';
 import { SET_SEARCH_KEYS, SET_LOADING, SET_QUERY } from '../mutation-types/common';
 import { QUERY_DATA } from '../Enums';
 
@@ -24,9 +25,9 @@ const getters = {};
 // actions
 const actions = {
   // 重置表格参数
-  defaultQuery({ state, commit }) {
-    state.tableQuery = QUERY_DATA;
-    commit('SET_QUERY', QUERY_DATA);
+  defaultQuery({ state, commit }, value) {
+    state.tableQuery = { ...state.tableQuery, ...value };
+    commit('SET_QUERY', { ...state.tableQuery, ...value });
   },
 };
 

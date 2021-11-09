@@ -6,20 +6,32 @@
  * @Description: 字典表数据统一处理
  */
 import store from '@/store';
+import { useProject } from '@/hooks/event/useProject.js';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
+import { QUERY_DATA } from '@/store/Enums.js';
 
-/**
- * @name useDictionary 使用字典表数据
- * @param {String} dictCode 字典类型
- * @param {String} commitType commit类型
- * @param {Object} options 选择性参数
- */
 export async function useSearch(keywords) {
   return new Promise(async (resolve, reject) => {
     try {
       store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
+      /* 查询表格分页参数，page：1,pageSize：继承 */
+      store.dispatch(`common/defaultQuery`, { pageNo: 1 });
+      await store.dispatch(`table/getTableData`);
+      await store.dispatch(`statistics/getStatisticData`);
+      resolve(true);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+export async function resetSearch(keywords) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { projectId } = useProject();
+      Object.assign(keywords, { projectId });
+      store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
       /* 重置表格分页参数 */
-      store.dispatch(`common/defaultQuery`);
+      store.dispatch(`common/defaultQuery`, QUERY_DATA);
       await store.dispatch(`table/getTableData`);
       await store.dispatch(`statistics/getStatisticData`);
       resolve(true);

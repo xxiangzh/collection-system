@@ -4,6 +4,7 @@ import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId } from '@/utils/auth';
 import { Loading, MessageBox } from 'element-ui';
 import { clearPending } from '@/utils/pending';
+import defaultSettings from '@/configs/defaultSettings.js';
 
 const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
@@ -14,6 +15,10 @@ router.beforeEach(async (to, from, next) => {
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
   store.dispatch(`common/defaultQuery`);
   store.commit(`table/SET_TABLE_DATA`, []);
+
+  if (to.meta.title) {
+    document.title = `${defaultSettings.title}-${to.meta.title}`;
+  }
 
   /* 本地设置 */
   if (isLocalhost) {
