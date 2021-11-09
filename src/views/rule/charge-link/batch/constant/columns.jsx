@@ -13,8 +13,13 @@ export const BUILDING_COLUMNS = [
   },
   {
     label: '楼栋单元号',
-    prop: 'name',
     showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <span>
+        {row.name}
+        {row.unitName}
+      </span>
+    ),
   },
 ];
 
