@@ -118,6 +118,9 @@
           }
         });
       },
+      resetFields() {
+        this.$refs.ladder.resetFields();
+      },
     },
   };
 </script>
