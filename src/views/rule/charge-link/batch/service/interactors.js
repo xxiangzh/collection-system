@@ -1,4 +1,4 @@
-import { Message, Loading } from 'element-ui';
+import { Message, Loading, MessageBox } from 'element-ui';
 import { useProject } from '@/hooks/event/useProject';
 import ApiCommon from '@/api/select';
 import Api from './api';
@@ -80,29 +80,53 @@ export async function isRelationProductList(params) {
 /**
  * 批量关联/取消关联接口
  */
-export async function relation(isCancel, params) {
+export async function relation(isCancel, params, pageType) {
   if (!params.buildingIds.length && !params.chargeObjects.length) {
-    Message.error('请选择关联对象');
+    switch (pageType) {
+      case 'building':
+        Message.error('请选择楼栋单元号!');
+        break;
+      case 'room':
+        Message.error('请选择房间号!');
+        break;
+      default:
+        Message.error('请选择车位号!');
+        break;
+    }
     throw new Error('不能为空');
   }
-  if (!params.productIds.length) {
+  if (!isCancel && !params.productIds.length) {
     Message.error('请选择收费类别');
     throw new Error('不能为空');
   }
-  const loading = Loading.service({ fullscreen: true });
-  try {
-    await Api.baseApi(
-      {
-        ...params,
-        productIds: params.productIds.filter((i) => !i.includes('categoryId')),
-        projectId: useProject().projectId,
-      },
-      isCancel ? 'cancelRelation' : 'relation'
-    );
-    Message.success(isCancel ? '批量取消关联成功' : '批量关联成功');
-    loading.close();
-  } catch (error) {
-    loading.close();
-    throw new Error(error);
-  }
+  return new Promise(async (resolve, reject) => {
+    MessageBox.confirm(`是否确认${isCancel ? '取消关联?' : '关联?'}`, '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      customClass: 'danger-msg',
+      center: true,
+    })
+      .then(async () => {
+        const loading = Loading.service({ fullscreen: true });
+        try {
+          await Api.baseApi(
+            {
+              ...params,
+              productIds: params.productIds.filter((i) => !i.includes('categoryId')),
+              projectId: useProject().projectId,
+            },
+            isCancel ? 'cancelRelation' : 'relation'
+          );
+          Message.success(isCancel ? '批量取消关联成功' : '批量关联成功');
+          loading.close();
+          resolve(true);
+        } catch (error) {
+          loading.close();
+          reject(error);
+        }
+      })
+      .catch((error) => {
+        reject(error);
+      });
+  });
 }

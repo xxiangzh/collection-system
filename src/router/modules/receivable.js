@@ -45,8 +45,9 @@ export default [
         path: '/receivable/meter',
         component: () => import('@/views/receivable/meter/index.vue'),
         meta: {
-          title: '抄表读数',
+          title: '户表抄表',
           typeName: 'receivable-meter',
+          namespace: 'receivableMeter',
         },
       },
       {

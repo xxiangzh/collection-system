@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="90px" />
 </template>
 
 <script>
@@ -62,11 +62,11 @@
       };
     },
     created() {
-      this.getSelect();
+      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async getSelect() {
+      async init() {
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');
         this.listTypeInfo.linkObjectList = {

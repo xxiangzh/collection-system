@@ -59,7 +59,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { OR, TAXRATE } from '@/enums/commonEnum';
-  import { RULES, FEERULES, FIELD_LIST } from '../constant/childFields.js';
+  import { RULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
   import { feesRulesListTranslators } from '../service/translators.js';
 
@@ -112,7 +112,7 @@
           unit: '',
         },
         formData: {
-          ref: null,
+          ref: 'form',
           rules: RULES,
           fieldList: FIELD_LIST,
         },
@@ -127,6 +127,8 @@
         await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
         this.form.isEnergy
       );
+
+      console.log(this.form, this.listTypeInfo.feesRulesList);
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
@@ -162,6 +164,9 @@
             break;
           case 'cancel':
             this.formData.ref.resetFields();
+            this.$nextTick(() => {
+              this.$refs.ladder ? this.$refs.ladder.resetFields() : '';
+            });
             this.$emit('input', false);
             break;
           default:
@@ -185,13 +190,16 @@
         // 走表才显示阶梯计价
         this.formData.fieldList[12].show = val === 4;
       },
-      invoiceToggleStatus(val) {
+      async invoiceToggleStatus(val) {
         const arr = ['taxCode', 'taxRate', 'unit'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
             i.el.disabled = !val;
-            this.formData.rules = val ? { ...this.formData.rules, ...FEERULES } : { ...this.formData.rules };
+            i.required = val;
           }
+        });
+        this.$nextTick(() => {
+          this.formData.ref.clearValidate();
         });
       },
       ladderToggleStatus(val) {

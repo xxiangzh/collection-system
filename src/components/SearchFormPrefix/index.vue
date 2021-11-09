@@ -10,7 +10,7 @@
       @handleEvent="handleEvent"
       @handleClick="handleClick"
       inline
-      label-width="90px"
+      :label-width="labelWidth"
     >
     </elm-form>
   </search-layout>
@@ -40,6 +40,10 @@
       listTypeInfo: {
         type: Object,
         default: () => {},
+      },
+      labelWidth: {
+        type: String,
+        default: '80px',
       },
     },
     data() {
@@ -79,7 +83,7 @@
       ];
       this.formData.data = { ...this.formData.data, ...this.data };
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
-      this.getSelect();
+      this.init();
     },
     watch: {
       listTypeInfo: {
@@ -91,19 +95,24 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async getSelect() {
+      async init() {
         // 项目列表
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
         this.formData.data.projectId = projectId;
         await useSearch(this.formData.data);
+        this.$emit('init');
         // 城市列表
-        this.listTypeInfoList.cityList = await this.getSelectData({ apiName: 'listCitiesByCurrentEmployee' });
+        this.listTypeInfoList.cityList = await this.getSelectData({
+          apiName: 'listCitiesByCurrentEmployee',
+          alias: { label: 'text', value: 'code' },
+        });
         // 公司列表-项管中心-暂时注掉
         // this.listTypeInfoList.companyList = await this.getSelectData({ apiName: 'companyList' });
         // this.listTypeInfoList.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
       },
       async handleEvent(ev) {
+        this.$emit('handleEvent', ev);
         switch (ev) {
           case 'companyList':
           case 'cityList':

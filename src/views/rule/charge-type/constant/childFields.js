@@ -9,11 +9,11 @@ export const RULES = {
   price: [{ validator: price, trigger: 'blur' }],
 };
 
-export const FEERULES = {
-  taxCode: [{ required: true, message: '请输入税收分类编码', trigger: 'blur' }],
-  taxRate: [{ required: true, message: '请输入发票税点', trigger: 'blur' }],
-  unit: [{ required: true, message: '请选择用量单位', trigger: 'change' }],
-};
+// export const FEERULES = {
+//   taxCode: [{ required: true, message: '请输入税收分类编码', trigger: 'blur' }],
+//   taxRate: [{ required: true, message: '请输入发票税点', trigger: 'blur' }],
+//   unit: [{ required: true, message: '请选择用量单位', trigger: 'change' }],
+// };
 
 export const FIELD_LIST = [
   {
@@ -48,6 +48,7 @@ export const FIELD_LIST = [
     label: '税收分类编码',
     value: 'taxCode',
     type: 'input',
+    required: false,
     el: {
       clearable: true,
       disabled: true,
@@ -67,6 +68,7 @@ export const FIELD_LIST = [
     value: 'taxRate',
     type: 'select',
     list: 'taxRateList',
+    required: false,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -90,6 +92,7 @@ export const FIELD_LIST = [
     value: 'unit',
     type: 'select',
     list: 'unitList',
+    required: false,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -122,6 +125,8 @@ export const FIELD_LIST = [
       type: 'textarea',
       rows: 4,
       clearable: true,
+      maxlength: 250,
+      showWordLimit: true,
     },
   },
   {

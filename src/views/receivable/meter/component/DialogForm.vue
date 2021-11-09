@@ -65,7 +65,6 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      ...mapActions('selects', ['getSelectData']),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

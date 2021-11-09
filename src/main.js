@@ -20,9 +20,16 @@ import directivesEnum from './enums/directivesEnum.js';
 import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
-Vue.prototype.GLOBAL = globalEnums;
-Vue.prototype.directives = directivesEnum;
+Vue.prototype.GLOBAL = globalEnums; // 全局数据
+Vue.prototype.directives = directivesEnum; // 自定义指令
+
 directive.install(Vue);
+
+router.afterEach(async (to, from) => {
+  if (store._modules.root.state[from.meta.namespace]) {
+    store.unregisterModule(from.meta.namespace);
+  }
+});
 
 new Vue({
   router,
