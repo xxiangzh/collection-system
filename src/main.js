@@ -26,8 +26,8 @@ Vue.prototype.directives = directivesEnum; // 自定义指令
 directive.install(Vue);
 
 router.afterEach(async (to, from) => {
-  if (store._modules.root.state[from.path]) {
-    store.unregisterModule(from.path);
+  if (store._modules.root.state[from.meta.namespace]) {
+    store.unregisterModule(from.meta.namespace);
   }
 });
 

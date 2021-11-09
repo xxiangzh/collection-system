@@ -37,7 +37,7 @@
     computed: {
       meterState: {
         get() {
-          return this.$store.state[this.$route.path].meterState;
+          return this.$store.state.receivableMeter.meterState;
         },
         set(value) {
           this.$store.commit(`${this.$route.path}/SET_STATUS`, value);

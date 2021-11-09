@@ -54,7 +54,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      ...mapActions('/receivable/meter', ['getLockNumSum']),
+      ...mapActions('receivableMeter', ['getLockNumSum']),
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {

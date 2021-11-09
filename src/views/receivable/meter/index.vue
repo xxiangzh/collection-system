@@ -23,7 +23,7 @@
 
   export default {
     beforeRouteEnter(to, from, next) {
-      store.registerModule(to.path, storeJS);
+      store.registerModule(to.meta.namespace, storeJS);
       next();
     },
     components: {

@@ -63,8 +63,8 @@
     computed: {
       ...mapState({
         meterState: (state) => {
-          this.formData.data.meterState = state[this.$route.path].meterState;
-          return state[this.$route.path].meterState;
+          this.formData.data.meterState = state.receivableMeter.meterState;
+          return state.receivableMeter.meterState;
         },
       }),
     },

@@ -45,7 +45,7 @@
           unReadCount: state.statistics.statistData?.unReadCount || 0,
         }),
         isLoading: (state) => state.common.isLoading,
-        meterState: (state) => state[this.$route.path].meterState,
+        meterState: (state) => state.receivableMeter.meterState,
       }),
       params: {
         get() {
