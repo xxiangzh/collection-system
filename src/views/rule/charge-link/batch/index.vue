@@ -75,6 +75,7 @@
 
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
+  import ElmPopover from '@/components/Elm-popover/index.vue';
   import DialogForm from './component/DialogForm.vue';
   import SearchForm from './component/SearchForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
@@ -108,13 +109,14 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button
-                    type="text"
-                    size="medium"
+                  <ElmPopover
+                    message="此操作将批量清除所选楼栋或房号已关联的收费项,确定是否删除？"
+                    buttonText=""
+                    buttonType="text"
                     icon="el-icon-error"
-                    on-click={() => this.handleTable('delete', row)}
-                    style={{ color: '#EA525A', fontSize: '16px' }}
-                  ></el-button>
+                    class="delete-icon"
+                    on-confirm={() => this.handleTable('delete', row)}
+                  />
                 </div>
               );
             },
@@ -164,6 +166,7 @@
         this.query.productIds = [];
         this.linkObjectTableData = [];
         this.handleClear();
+        this.params = QUERY_DATA;
         if (this.pageType !== 'room') this.getTableList();
       },
     },
@@ -240,7 +243,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            await relation(this.isCancel, this.query);
+            await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/rule/charge-link' });
             break;
           case 'cancel':
@@ -254,11 +257,15 @@
   };
 </script>
 
-<style lang="scss">
-  .charge-link-batch {
+<style lang="scss" scoped>
+  ::v-deep.charge-link-batch {
     background: #fff;
     padding: 0 15px;
     color: #1b355a;
+    .delete-icon .el-button--text {
+      color: #ea525a;
+      font-size: 16px;
+    }
     .batch-left {
       width: 400px;
       .elm-pagination {

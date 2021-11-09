@@ -16,14 +16,11 @@ router.beforeEach(async (to, from, next) => {
   store.dispatch(`common/defaultQuery`);
   store.commit(`table/SET_TABLE_DATA`, []);
 
-  if (to.meta.title) {
-    document.title = `${defaultSettings.title}-${to.meta.title}`;
-  }
-
   /* 本地设置 */
   if (isLocalhost) {
     setToken();
     setSystemId();
+    document.title = `${defaultSettings.title}`;
     await store.dispatch(`user/getUserInfo`);
     if (isLocalMenu) return next();
   }
