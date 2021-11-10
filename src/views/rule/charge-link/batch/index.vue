@@ -10,7 +10,7 @@
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
           <el-tabs type="card" v-model="active2" class="tabs-card">
-            <el-tab-pane label="楼栋单元号" name="building"></el-tab-pane>
+            <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
             <el-tab-pane label="房间号" name="room"></el-tab-pane>
           </el-tabs>
         </div>
@@ -44,8 +44,8 @@
       </el-col>
       <el-col :style="{ flex: 1 }">
         <div class="flex-between pt-15 pb-15">
-          <div>{{ isCancel ? '请取消收费类别：' : '请选择收费类别：' }}</div>
-          <div class="batch-des" v-if="isCancel"><span>*</span>以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
+          <div>请选择收费类别：</div>
+          <div class="batch-des" v-if="isCancel"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
           <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费类别</el-button>
         </div>
         <elm-table
@@ -178,6 +178,7 @@
       // 查询条件
       handleSearch(form) {
         this.searchForm = form;
+        this.params = QUERY_DATA;
         this.getTableList();
       },
       // 关联对象的数据楼栋/房屋/车位
@@ -288,7 +289,7 @@
           line-height: 28px !important;
         }
         .el-pagination .el-select .el-input {
-          width: 83px;
+          width: 90px;
         }
       }
       &-operate {

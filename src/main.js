@@ -23,6 +23,7 @@ Vue.use(ElmUi);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 
+ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
 
 router.afterEach(async (to, from) => {

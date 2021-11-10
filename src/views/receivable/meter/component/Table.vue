@@ -15,10 +15,8 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       ref="tableRef"
-      max-height="600"
-      :reserve-selection="true"
-      row-key="id"
-      @selection-change="handleSelectionChange"
+      max-height="540px"
+      class="myTable"
     />
   </div>
 </template>

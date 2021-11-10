@@ -42,6 +42,9 @@
   .el-pager li {
     line-height: 25px;
   }
+  .el-pagination__sizes {
+    line-height: normal !important;
+  }
   .el-pagination.is-background .el-pager li:not(.disabled).active {
     border: 0px;
   }
@@ -88,11 +91,45 @@
 /* ------------------------- 自定义扩展 --------------------------------- */
 // messageBox 自定义删除弹框样式
 .danger-msg {
+  padding-bottom: 0px;
+  width: auto;
+  min-width: 320px;
+  // .el-message-box__btns {
+  // .el-button--primary {
+  //   background-color: #F55023;
+  //   border-color: #F55023;
+  // }
+  // }
+  .el-message-box__header {
+    padding: 15px;
+    font-size: 17px;
+    font-weight: bolder;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .el-message-box__title {
+    justify-content: flex-start;
+    color: #1b355a;
+  }
+  .el-message-box__content {
+    text-align: left;
+    padding: 25px 40px;
+  }
   .el-message-box__btns {
-    .el-button--primary {
-      background-color: #F55023;
-      border-color: #F55023;
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #eeeeee;
+    .el-button--small {
+      padding: 12px 20px;
+      font-size: 14px;
+      border-radius: 4px;
     }
+    button:nth-child(2) {
+      margin-left: -150px;
+    }
+  }
+  .el-message-box__message {
+    font-size: 15px;
+    color: #1b355a;
   }
 }
 

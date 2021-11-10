@@ -10,7 +10,7 @@
   >
     <div class="batch-tree" v-loading="loading">
       <div class="batch-tree-title">请选择收费类别：</div>
-      <el-input placeholder="请搜索类别" v-model="filterText">
+      <el-input placeholder="请搜索收费项" v-model="filterText">
         <i slot="prefix" class="el-input__icon el-icon-search"></i>
       </el-input>
       <div class="batch-tree-content">
