@@ -59,7 +59,7 @@ export const CARPORT_COLUMNS = [
   },
   {
     label: '车位号',
-    prop: 'carNo',
+    prop: 'no',
     showOverflowTooltip: true,
   },
 ];
