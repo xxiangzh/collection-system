@@ -15,7 +15,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       ref="tableRef"
-      max-height="600"
+      max-height="540px"
       class="myTable"
     />
   </div>
