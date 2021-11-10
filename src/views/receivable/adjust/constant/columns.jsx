@@ -2,6 +2,18 @@ import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
+    label: '应收明细单号',
+    prop: 'receivableNo',
+    width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收调整单号',
+    prop: 'no',
+    width: 200,
+    showOverflowTooltip: true,
+  },
+  {
     label: '物业收费项目',
     prop: 'projectName',
     width: 140,
@@ -13,18 +25,6 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     width: 140,
     render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
-  },
-  {
-    label: '应收调整单号',
-    prop: 'receivableNo',
-    width: 200,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收明细单号',
-    prop: 'no',
-    width: 140,
-    showOverflowTooltip: true,
   },
   {
     label: '楼栋单元房间号',

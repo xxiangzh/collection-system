@@ -36,7 +36,7 @@ const actions = {
     const refresh = payload?.refresh ?? true;
     return new Promise(async (resolve, reject) => {
       try {
-        MessageBox.confirm(`${text}`, '提示', {
+        MessageBox.confirm(`${text}`, '信息提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           customClass: 'danger-msg',

@@ -10,7 +10,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '应收单号',
+    label: ' 应收明细单号',
     value: 'receivableNo',
     type: 'input',
     el: {
@@ -26,8 +26,8 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '楼栋单元号',
-    value: 'receivableObjectNameNo',
+    label: '楼栋单元房间号',
+    value: 'buildFloorRoom',
     type: 'input',
     el: {
       disabled: true,
@@ -76,10 +76,8 @@ export const FIELD_LIST = [
   {
     label: '调整月份',
     value: 'adjustDate',
-    type: 'date',
+    type: 'input',
     el: {
-      type: 'month',
-      valueFormat: 'yyyy-MM',
       disabled: true,
     },
   },
