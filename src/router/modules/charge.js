@@ -65,6 +65,55 @@ export default [
           typeName: 'receivable-monthly',
         },
       },
+      {
+        path: '/charge/sporadic/layout',
+        redirect: '/charge/sporadic',
+        meta: {
+          title: '零星收款单',
+        },
+      },
+      {
+        path: '/charge/sporadic',
+        redirect: '/charge/sporadic/collect',
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/sporadic/layout',
+          tabsEnum: tabsEnum.sporadic,
+        },
+        children: [
+          {
+            path: '/charge/sporadic/collect',
+            component: () => import('@/views/charge/sporadic/collect/index.vue'),
+            meta: {
+              title: '零星收款单',
+              typeName: 'charge-sporadic-collect',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/sporadic/refund',
+            component: () => import('@/views/charge/sporadic/refund/index.vue'),
+            meta: {
+              title: '零星退款单',
+              typeName: 'charge-sporadic-refund',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/sporadic/adjust',
+            component: () => import('@/views/charge/sporadic/adjust/index.vue'),
+            meta: {
+              title: '零星调账单',
+              typeName: 'charge-sporadic-adjust',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
+      },
     ],
   },
 ];

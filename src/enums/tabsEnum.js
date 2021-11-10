@@ -41,4 +41,24 @@ export default {
       },
     },
   ],
+  sporadic: [
+    {
+      path: '/charge/sporadic/collect',
+      meta: {
+        title: '零星收款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/refund',
+      meta: {
+        title: '零星退款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/adjust',
+      meta: {
+        title: '零星调账单',
+      },
+    },
+  ],
 };
