@@ -42,6 +42,9 @@
   .el-pager li {
     line-height: 25px;
   }
+  .el-pagination__sizes {
+    line-height: normal !important;
+  }
   .el-pagination.is-background .el-pager li:not(.disabled).active {
     border: 0px;
   }

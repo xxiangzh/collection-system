@@ -70,7 +70,7 @@
         padding: 15px;
       }
       &-main {
-        min-height: calc(100vh - 90px);
+        min-height: calc(100vh - 140px);
         background-color: #f0f2f5;
       }
     }
