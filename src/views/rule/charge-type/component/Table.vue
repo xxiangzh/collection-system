@@ -20,8 +20,9 @@
       ref="table"
       v-if="!isLoading"
       @expand-change="handleExpandChange"
+      max-height="540px"
     />
-    <div style="height: 400px" v-if="isLoading"></div>
+    <div style="height: 540px" v-if="isLoading"></div>
   </div>
 </template>
 

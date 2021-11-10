@@ -15,7 +15,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       ref="tableRef"
-      max-height="600"
+      max-height="540"
       :reserve-selection="true"
       row-key="id"
       @selection-change="handleSelectionChange"
@@ -72,14 +72,14 @@
                     修改
                   </el-button>
                   <el-button
-                    type="delete"
+                    type="text"
                     size="medium"
                     disabled={!row.isLock}
                     on-click={() => this.$emit('action', this.meterState === '0' ? 'lock' : 'unlock', row)}
                   >
-                    {this.meterState === '0' ? '锁定' : '取消锁定'}
+                    {this.meterState === '0' ? '锁定' : '解锁'}
                   </el-button>
-                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
                 </div>

@@ -29,13 +29,17 @@ const actions = {
     const { params } = payload;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
-    try {
-      await sApi.save({ ...params }, typeName);
-      Message.success(TEXT);
-      dispatch('table/getTableData', { typeName }, { root: true });
-    } catch (error) {
-      console.log('新增报错信息：', error);
-    }
+    return new Promise(async (resolve, reject) => {
+      try {
+        await sApi.save({ ...params }, typeName);
+        Message.success(TEXT);
+        dispatch('table/getTableData', { typeName }, { root: true });
+        resolve(true);
+      } catch (error) {
+        console.log('新增报错信息：', error);
+        reject(error);
+      }
+    });
   },
 };
 

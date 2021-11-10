@@ -26,16 +26,8 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '仪表号',
-    value: 'meterNo',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '倍率',
-    value: 'magnification',
+    label: '收费项',
+    value: 'roomNo',
     type: 'input',
     el: {
       disabled: true,
@@ -51,6 +43,25 @@ export const FIELD_LIST = [
   },
   {
     label: '本期读数',
+    value: 'currentPeriod',
+    type: 'inputNumber',
+    required: true,
+    el: {
+      precision: 2,
+      controls: false,
+      placeholder: '请输入本期读数',
+    },
+  },
+  {
+    label: '金额',
+    value: 'priorPeriod',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '应收金额',
     value: 'currentPeriod',
     type: 'inputNumber',
     required: true,

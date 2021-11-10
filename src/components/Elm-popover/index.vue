@@ -46,7 +46,7 @@
   .popover {
     &-message {
       color: #1b355a;
-      // margin-bottom: 20px;
+      margin-bottom: 10px;
       max-width: 200px;
     }
     &-buttons {

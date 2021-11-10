@@ -12,7 +12,7 @@ export const BUILDING_COLUMNS = [
     width: 50,
   },
   {
-    label: '楼栋单元号',
+    label: '楼栋单元',
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span>
@@ -35,7 +35,7 @@ export const ROOT_COLUMNS = [
     width: 50,
   },
   {
-    label: '楼栋单元号',
+    label: '楼栋单元',
     prop: 'buildingName',
     showOverflowTooltip: true,
   },
@@ -59,7 +59,7 @@ export const CARPORT_COLUMNS = [
   },
   {
     label: '车位号',
-    prop: 'carNo',
+    prop: 'no',
     showOverflowTooltip: true,
   },
 ];
@@ -72,7 +72,7 @@ export const LINK_OBJECT_COLUMN = [
     showOverflowTooltip: true,
   },
   {
-    label: '收费子类',
+    label: '收费项',
     prop: 'name',
     showOverflowTooltip: true,
   },
