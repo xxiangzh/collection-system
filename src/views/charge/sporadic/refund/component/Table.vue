@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-11-10 10:05:31
+ * @LastEditTime: 2021-11-10 13:47:36
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
@@ -21,6 +21,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="540px"
     />
   </div>
 </template>

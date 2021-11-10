@@ -49,6 +49,14 @@ export default [
           typeName: 'share-way',
         },
       },
+      {
+        path: '/rule/sporadic-collect',
+        component: () => import('@/views/rule/sporadic-collect/index.vue'),
+        meta: {
+          title: '零星收费类别',
+          typeName: 'rule-sporadic-collect',
+        },
+      },
     ],
   },
 ];

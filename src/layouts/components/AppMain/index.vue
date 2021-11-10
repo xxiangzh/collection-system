@@ -1,5 +1,5 @@
 <template>
-  <div class="content" :style="{ padding: $route.meta.isHiddenTitle ? '0px' : '15px' }">
+  <div class="content" :style="{ padding: $route.meta.isHiddenTitle ? '0px' : '15px 15px 0 15px' }">
     <transition name="fade-transform" mode="out-in">
       <keep-alive>
         <router-view class="router-component" v-if="$route.meta.keepAlive" />

@@ -7,7 +7,7 @@
  */
 export const QUERY_DATA = {
   pageNo: 1,
-  pageSize: 10,
+  pageSize: 100,
 };
 
 export const DELETE_TEXT = '请确认是否删除？';

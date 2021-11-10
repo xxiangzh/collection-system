@@ -42,6 +42,9 @@
   .el-pager li {
     line-height: 25px;
   }
+  .el-pagination__sizes {
+    line-height: normal !important;
+  }
   .el-pagination.is-background .el-pager li:not(.disabled).active {
     border: 0px;
   }
@@ -90,8 +93,8 @@
 .danger-msg {
   .el-message-box__btns {
     .el-button--primary {
-      background-color: #fa5555;
-      border-color: #fa5555;
+      background-color: #F55023;
+      border-color: #F55023;
     }
   }
 }
