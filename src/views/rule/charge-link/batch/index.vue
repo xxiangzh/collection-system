@@ -288,7 +288,7 @@
           line-height: 28px !important;
         }
         .el-pagination .el-select .el-input {
-          width: 83px;
+          width: 90px;
         }
       }
       &-operate {
