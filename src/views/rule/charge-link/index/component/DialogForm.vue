@@ -29,7 +29,7 @@
         :max-height="500"
         ref="table"
       />
-      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加类别</div>
+      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
     </div>
   </el-dialog>
 </template>

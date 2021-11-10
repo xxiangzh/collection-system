@@ -10,7 +10,7 @@
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
           <el-tabs type="card" v-model="active2" class="tabs-card">
-            <el-tab-pane label="楼栋单元号" name="building"></el-tab-pane>
+            <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
             <el-tab-pane label="房间号" name="room"></el-tab-pane>
           </el-tabs>
         </div>
