@@ -8,4 +8,5 @@ export default {
     page: 'pageNo',
     limit: 'pageSize',
   },
+  pageSizes: [100, 200, 300, 400, 500],
 };
