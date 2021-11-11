@@ -12,12 +12,7 @@
       max-height="540px"
       @handleClick="handleClick"
     > -->
-    <search-form-prefix
-      :field-list="formData.fieldList"
-      :list-type-info="listTypeInfo"
-      :data="formData.data"
-      labelWidth="110px"
-    />
+    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <!-- </elm-form> -->
   </div>
 </template>

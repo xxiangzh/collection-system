@@ -122,10 +122,7 @@
         this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: projectId } });
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');
-        this.listTypeInfo.linkObjectList = {
-          PLANHOUSE: chargeObjectList.PLANHOUSE,
-          EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
-        };
+        this.listTypeInfo.linkObjectList = chargeObjectList;
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;

@@ -2,6 +2,7 @@
   <div class="operate-button">
     <el-button type="primary" @click="handleAction('create')">新建收费类别</el-button>
     <el-button type="primary" @click="handleAction('edit')">修改零星收费项</el-button>
+    <el-button type="primary" @click="handleAction('createProject')">新建收费项</el-button>
     <!-- <el-button @click="() => exportTemplate()">下载模板</el-button>
     <el-upload
       action="#"

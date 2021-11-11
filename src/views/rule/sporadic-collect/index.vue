@@ -2,17 +2,16 @@
   <div>
     <search-form @search="handleSearch" ref="searchForm" />
     <div class="table-content">
-      <page-operation @action="handleTableClick('create')" />
+      <page-operation @action="handleTableClick" />
       <page-table @action="handleTableClick" ref="table" />
     </div>
-    <parent-dialog
-      v-if="parentDialogShow"
-      v-model="parentDialogShow"
+    <dialog-modify
+      v-if="modifyDialogShow"
+      v-model="modifyDialogShow"
       :update-row="parentRow"
       @save="updateFeesCategoriesList"
-    ></parent-dialog>
-    <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
-    <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
+    ></dialog-modify>
+    <dialog-new-type v-if="newDialogShow" v-model="newDialogShow" :update-row="childRow"></dialog-new-type>
   </div>
 </template>
 
@@ -21,25 +20,22 @@
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
-  import ParentDialog from './component/ParentDialog.vue';
-  import ChildDialog from './component/ChildDialog.vue';
-  import LinkDialog from './component/LinkDialog.vue';
+  import DialogModify from './component/DialogModify.vue';
+  import DialogNewType from './component/DialogNewType.vue';
   import { deleteChildRow } from './service/interactors.js';
 
   export default {
     components: {
       pageTable,
       SearchForm,
-      ParentDialog,
-      ChildDialog,
-      LinkDialog,
+      DialogModify,
+      DialogNewType,
       pageOperation,
     },
     data() {
       return {
-        parentDialogShow: false,
-        childDialogShow: false,
-        linkDialogShow: false,
+        modifyDialogShow: false,
+        newDialogShow: false,
         parentRow: null,
         childRow: null,
       };
@@ -58,30 +54,35 @@
         switch (action) {
           case 'create':
             this.parentRow = null;
-            this.parentDialogShow = true;
+            this.newDialogShow = true;
+            break;
+          case 'createProject':
+            this.parentRow = { ...row, isEdit: false };
+            this.modifyDialogShow = true;
             break;
           case 'edit':
-            this.parentRow = { ...row };
-            this.parentDialogShow = true;
+            console.log('edit');
+            this.parentRow = { ...row, isEdit: true };
+            this.modifyDialogShow = true;
             break;
           case 'detail':
             this.parentRow = { ...row, detail: true, isEdit: true };
-            this.parentDialogShow = true;
+            this.modifyDialogShow = true;
             break;
           case 'delete':
             this.deleteData({ id: row.id });
             break;
           case 'createChild':
             this.childRow = { categoryId: row.id, categoryName: row.name, isEnergy: row.isEnergy, resolve: row.resolve };
-            this.childDialogShow = true;
+            this.newDialogShow = true;
             break;
           case 'childEdit':
             this.childRow = { ...row, isEdit: true };
-            this.childDialogShow = true;
+            this.newDialogShow = true;
             break;
           case 'childDetail':
             this.childRow = { ...row, detail: true, isEdit: true };
-            this.childDialogShow = true;
+            this.newDialogShow = true;
             break;
           case 'childDelete':
             deleteChildRow(row);
