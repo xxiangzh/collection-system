@@ -109,14 +109,24 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <ElmPopover
-                    message="此操作将批量清除所选楼栋或房号已关联的收费项,确定是否删除？"
-                    buttonText=""
-                    buttonType="text"
-                    icon="el-icon-error"
-                    class="delete-icon"
-                    on-confirm={() => this.handleTable('delete', row)}
-                  />
+                  {this.isCancel ? (
+                    <ElmPopover
+                      message="此操作将批量清除所选楼栋或房号已关联的收费项,确定是否删除？"
+                      buttonText=""
+                      buttonType="text"
+                      icon="el-icon-error"
+                      class="delete-icon"
+                      on-confirm={() => this.handleTable('delete', row)}
+                    />
+                  ) : (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      icon="el-icon-error"
+                      on-click={() => this.handleTable('delete', row)}
+                      style={{ color: '#EA525A', fontSize: '16px' }}
+                    ></el-button>
+                  )}
                 </div>
               );
             },
