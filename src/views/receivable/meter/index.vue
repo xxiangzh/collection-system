@@ -44,12 +44,38 @@
       console.log(this.$store);
     },
     methods: {
+      // 页面操作
       handleClick(action) {
         switch (action) {
           case 'lock':
-            this.dialogTipShow = true;
+            this.$confirm(
+              `<span>{{ detail.projectName }}</span
+      >锁定抄表读数 <span>{{ detail.totalCount }}</span> 条，其中用量为0的仪表 <span>{{ detail.zeroCount }}</span> 条。请确认是否锁定！`,
+              '抄表读数锁定',
+              {
+                confirmButtonText: '锁定',
+                cancelButtonText: '取消',
+                customClass: 'danger-msg',
+                dangerouslyUseHTMLString: true,
+              }
+            )
+              .then(async () => {})
+              .catch((err) => {
+                console.log(err);
+              });
+            // this.dialogTipShow = true;
             break;
           case 'unlock':
+            this.$confirm(`确认要解锁仪表读数？<br />解锁之后可以修改，并重新锁定。`, '抄表读数锁定', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              dangerouslyUseHTMLString: true,
+            })
+              .then(async () => {})
+              .catch((err) => {
+                console.log(err);
+              });
             break;
           default:
             break;
