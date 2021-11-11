@@ -6,6 +6,7 @@ import receivable from './modules/receivable';
 import operation from './modules/operation';
 import charge from './modules/charge';
 import errorPage from './modules/error-page';
+import config from './modules/config';
 
 Vue.use(VueRouter);
 
@@ -25,6 +26,7 @@ const defaultRoute = {
     ...receivable,
     ...operation,
     ...charge,
+    ...config,
     ...errorPage,
   ],
 };
