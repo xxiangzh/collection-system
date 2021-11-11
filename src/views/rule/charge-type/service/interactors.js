@@ -62,7 +62,7 @@ export async function saveLinkObject(form) {
  * @resolve 局部挂在父节点方法
  */
 export async function deleteChildRow(row) {
-  MessageBox.confirm(`请确认是否删除？`, '提示', {
+  MessageBox.confirm(`您确定是否删除该收费项？`, '信息提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     customClass: 'danger-msg',
