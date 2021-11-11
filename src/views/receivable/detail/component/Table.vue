@@ -14,6 +14,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="540px"
     />
   </div>
 </template>

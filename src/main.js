@@ -24,8 +24,10 @@ import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
 Vue.use(preventReClick);
-Vue.prototype.GLOBAL = globalEnums;
-Vue.prototype.directives = directivesEnum;
+Vue.prototype.GLOBAL = globalEnums; // 全局数据
+Vue.prototype.directives = directivesEnum; // 自定义指令
+
+ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
 
 new Vue({

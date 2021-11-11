@@ -15,6 +15,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="id"
+      max-height="540px"
     />
   </div>
 </template>

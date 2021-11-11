@@ -41,7 +41,7 @@
             },
             {
               label: '关联对象号',
-              value: 'chargeObjectNameNo',
+              value: 'chargeObjectNo',
               type: 'input',
               hidden: true,
               el: {
@@ -67,12 +67,9 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
+        // TODO: 关联对象数据字段只要经营房屋/规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');
-        this.listTypeInfo.linkObjectList = {
-          PLANHOUSE: chargeObjectList.PLANHOUSE,
-          EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
-        };
+        this.listTypeInfo.linkObjectList = chargeObjectList;
       },
     },
   };

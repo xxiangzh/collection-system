@@ -67,7 +67,6 @@ export async function deleteChildRow(row) {
     cancelButtonText: '取消',
     customClass: 'danger-msg',
     center: true,
-    roundButton: true,
   })
     .then(async () => {
       await Api.baseApi(

@@ -25,6 +25,11 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{DATE[row.billDate]?.label}</span>,
   },
   {
+    label: '缴费日',
+    prop: 'payDate',
+    render: (h, { row }) => <span>{DATE[row.payDate]?.label}</span>,
+  },
+  {
     label: '结算周期',
     prop: 'periodText',
     showOverflowTooltip: true,

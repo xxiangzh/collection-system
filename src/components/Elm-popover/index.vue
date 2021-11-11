@@ -5,7 +5,7 @@
       <el-button size="mini" type="text" @click="handleClose(uniqueId)">取消</el-button>
       <el-button type="primary" size="mini" @click="handleConfirm(uniqueId)">确定</el-button>
     </div>
-    <el-button slot="reference" :type="buttonType" size="medium">{{ buttonText }}</el-button>
+    <el-button slot="reference" :type="buttonType" size="medium" v-bind="$attrs" v-on="$listeners">{{ buttonText }}</el-button>
   </el-popover>
 </template>
 
@@ -46,7 +46,8 @@
   .popover {
     &-message {
       color: #1b355a;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
+      max-width: 200px;
     }
     &-buttons {
       text-align: right;
