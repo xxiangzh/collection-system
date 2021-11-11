@@ -41,7 +41,7 @@
             },
             {
               label: '关联对象号',
-              value: 'chargeObjectNameNo',
+              value: 'chargeObjectNo',
               type: 'input',
               hidden: true,
               el: {
