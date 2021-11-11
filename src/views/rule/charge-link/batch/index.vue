@@ -189,6 +189,7 @@
       handleSearch(form) {
         this.searchForm = form;
         this.params = QUERY_DATA;
+        this.handleClear();
         this.getTableList();
       },
       // 关联对象的数据楼栋/房屋/车位
