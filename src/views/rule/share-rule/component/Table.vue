@@ -13,6 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="shareRuleId"
     />
   </div>
 </template>
@@ -47,6 +48,32 @@
         columns: [
           ...COLUMNS,
           {
+            label: '仪表列表',
+            width: 150,
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'meter', row)}>
+                    查看详情
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '分摊对象',
+            width: 150,
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'object', row)}>
+                    查看详情
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
             label: '操作',
             width: 230,
             prop: 'name',
@@ -54,17 +81,11 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                    查看
-                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    修改
+                    编辑
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'share', row)}>
-                    分摊对象
-                  </el-button>
-                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
-                    删除
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                    日志
                   </el-button>
                 </div>
               );

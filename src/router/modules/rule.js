@@ -42,11 +42,11 @@ export default [
         },
       },
       {
-        path: '/rule/share',
-        component: () => import('@/views/rule/share/index.vue'),
+        path: '/rule/share-rule',
+        component: () => import('@/views/rule/share-rule/index.vue'),
         meta: {
           title: '分摊方案',
-          typeName: 'share-way',
+          typeName: 'share-rule',
         },
       },
     ],

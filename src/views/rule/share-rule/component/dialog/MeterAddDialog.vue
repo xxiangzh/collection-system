@@ -1,17 +1,22 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-08 11:53:34
+ * @LastEditTime: 2021-11-12 15:15:31
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
 -->
 <template>
-  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="objectVisible" @close="handleClick('cancel')">
-    <div class="dialog-header">
-      <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案 </span>
-    </div>
-
+  <el-dialog
+    title="添加仪表"
+    class="normal-dialog"
+    custom-class="reset-style"
+    lock-scroll
+    append-to-body
+    width="1200px"
+    :visible.sync="meterAddVisible"
+    @close="handleClick('cancel')"
+  >
     <div>
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -25,16 +30,8 @@
         label-width="auto"
       />
     </div>
-    <!-- <div class="table-content"> -->
-    <div class="operate-button">
-      <el-button type="primary" @click="change">添加</el-button>
-      <el-button type="default">删除</el-button>
-    </div>
-    <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      总套数：<span class="dialog-header-num">5000</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span> ㎡
-    </div>
     <elm-table
+      v-loading="isLoading"
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -45,22 +42,17 @@
       :highlight-current-row="false"
       @handleClick="handleClick"
     />
-    <!-- </div> -->
-    <object-add-dialog v-if="objectAddVisible" v-model="objectAddVisible"></object-add-dialog>
   </el-dialog>
 </template>
 
 <script>
-  import { QUERY_DATA } from '@/store/Enums';
-  import { OBJECT_LIST } from '../../constant/searchFields';
-  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
-  import ObjectAddDialog from './ObjectAddDialog.vue';
+  // import { QUERY_DATA } from '@/store/Enums';
+  import { COLUMNS_METER_ADD_LIST } from '../../constant/dialogColumns';
+  import { getTableData } from '../../service/interactors';
+  import { METER_ADD_LIST } from '../../constant/searchFields.js';
 
   export default {
-    name: 'MeterDialog',
-    components: {
-      ObjectAddDialog,
-    },
+    name: 'DialogForm',
     props: {
       //   tableData: {
       //     type: Array,
@@ -69,8 +61,7 @@
     },
     data() {
       return {
-        objectVisible: true,
-        objectAddVisible: false,
+        meterAddVisible: true,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           companyList: [],
@@ -82,57 +73,44 @@
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            buildingId: '',
-            roomNo: '',
-            companyId: '',
-            cityCode: '',
-            masterOrganizationId: '',
+            spaceName: '',
+            meterNo: '',
+            meterType: '',
           },
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
             { label: '重置', type: 'default', event: 'reset' },
           ],
-          fieldList: OBJECT_LIST,
+          fieldList: METER_ADD_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
-        amount: 0,
-        columns: COLUMNS_AREA,
+        isLoading: false,
+        params: {
+          pageNo: 1,
+          pageSize: 100,
+        },
+        columns: COLUMNS_METER_ADD_LIST,
       };
     },
-    watch: {
-      'form.type': {
-        handler(val) {
-          switch (val) {
-            case 'SHTYPE03': // 按户分摊"
-              this.columns = this.roomList.concat(COLUMNS_HOME, this.operation);
-              break;
-
-            case 'SHTYPE01': // 按面积分摊
-              this.columns = this.roomList.concat(COLUMNS_AREA, this.operation);
-              break;
-            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
-              this.columns = this.roomList.concat(COLUMNS_LIST_USAGE, this.operation);
-              break;
-            // case 'SHTYPE02': // 按权重分摊
-            // this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
-            // break;
-
-            default:
-              break;
-          }
-        },
-      },
+    mounted() {
+      this.getTableList();
     },
     methods: {
-      change() {
-        this.objectAddVisible = true;
+      getTableList() {
+        const params = {
+          ...this.params,
+          ...this.formData.data,
+        };
+        this.isLoading = true;
+        const { records, total } = getTableData(params, 'getOriginMeter');
+        this.isLoading = false;
+        this.tableData = records;
+        this.total = total;
       },
-      getTableList() {},
+      // getTableList() {},
       async handleClick(evName) {
         switch (evName) {
           case 'search':
@@ -164,7 +142,7 @@
         color: #1b355a;
         font-size: 16px;
         font-weight: 600;
-        // margin-left: 14px;
+        margin-left: 14px;
       }
       &-account {
         font-size: 12px;

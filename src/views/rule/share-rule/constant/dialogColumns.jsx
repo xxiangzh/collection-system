@@ -174,3 +174,94 @@ export const COLUMNS_OTHER_ADD = Object.freeze([
     showOverflowTooltip: true,
   },
 ]);
+
+// 仪表列表
+export const COLUMNS_METER_LIST = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    // width: 50,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空间名称',
+    prop: 'spaceName',
+    // width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空间类型',
+    prop: 'spaceType',
+    // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表标识',
+    prop: 'meterTag',
+    // width: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表分类',
+    prop: 'meterType',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '业务分类',
+    prop: 'businessType',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+]);
+// 仪表新增列表
+export const COLUMNS_METER_ADD_LIST = Object.freeze([
+  {
+    type: 'selection',
+  },
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    // width: 50,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空间名称',
+    prop: 'spaceName',
+    // width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空间类型',
+    prop: 'spaceType',
+    // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表标识',
+    prop: 'meterTag',
+    // width: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表分类',
+    prop: 'meterType',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '业务分类',
+    prop: 'businessTypeName',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊方案',
+    prop: 'businessTypeName',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+]);

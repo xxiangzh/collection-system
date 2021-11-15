@@ -1,20 +1,19 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-08 11:27:24
+ * @LastEditTime: 2021-11-12 15:28:49
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
 -->
 <template>
   <el-dialog
-    title="添加仪表"
+    title="添加分摊对象"
+    lock-scroll
     class="normal-dialog"
     custom-class="reset-style"
-    lock-scroll
     append-to-body
-    width="1200px"
-    :visible.sync="meterAddVisible"
+    :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
     <div>
@@ -31,6 +30,7 @@
       />
     </div>
     <elm-table
+      v-loading="isLoading"
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -45,11 +45,13 @@
 </template>
 
 <script>
-  import { QUERY_DATA } from '@/store/Enums';
-  import { METER_ADD_LIST } from '../../constant/searchFields.js';
+  import { getTableData } from '../../service/interactors';
+  import { OBJECT_LIST } from '../../constant/searchFields';
+  import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
 
   export default {
-    name: 'DialogForm',
+    name: 'MeterDialog',
+    components: {},
     props: {
       //   tableData: {
       //     type: Array,
@@ -58,7 +60,7 @@
     },
     data() {
       return {
-        meterAddVisible: true,
+        objectAddVisible: true,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           companyList: [],
@@ -70,67 +72,57 @@
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            buildingId: '',
+            buildingName: '',
+            floorNo: '',
+            isEmpty: '',
+            projectId: '3',
             roomNo: '',
-            companyId: '',
-            cityCode: '',
-            masterOrganizationId: '',
           },
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
             { label: '重置', type: 'default', event: 'reset' },
           ],
-          fieldList: METER_ADD_LIST,
+          fieldList: OBJECT_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
-        amount: 0,
+        isLoading: false,
+        params: {
+          pageNo: 1,
+          pageSize: 100,
+        },
         columns: [
           {
             type: 'selection',
           },
           {
-            label: '仪表号',
+            label: '楼栋单元',
             prop: 'projectName',
             // width: 50,
             showOverflowTooltip: true,
           },
           {
-            label: '空间名称',
+            label: '楼层',
             prop: 'projectName',
             // width: 120,
             showOverflowTooltip: true,
           },
           {
-            label: '空间类型',
+            label: '房间号',
             prop: 'projectName',
             // width: 300,
             showOverflowTooltip: true,
           },
           {
-            label: '仪表标识',
+            label: '建筑面积',
             prop: 'projectName',
             // width: 80,
             showOverflowTooltip: true,
           },
           {
-            label: '仪表分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '业务分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '分摊方案',
+            label: '空置房',
             prop: 'projectName',
             // width: 170,
             showOverflowTooltip: true,
@@ -138,8 +130,36 @@
         ],
       };
     },
+    watch: {
+      'form.type': {
+        handler(val) {
+          switch (val) {
+            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
+              this.columns = COLUMNS_USAGE_ADD;
+              break;
+
+            default:
+              this.columns = COLUMNS_OTHER_ADD;
+              break;
+          }
+        },
+      },
+    },
+    mounted() {
+      this.getTableList();
+    },
     methods: {
-      getTableList() {},
+      getTableList() {
+        const params = {
+          ...this.params,
+          ...this.formData.data,
+        };
+        this.isLoading = true;
+        const { records, total } = getTableData(params, 'getOriginalObjPage');
+        this.isLoading = false;
+        this.tableData = records;
+        this.total = total;
+      },
       async handleClick(evName) {
         switch (evName) {
           case 'search':
@@ -150,7 +170,7 @@
             this.getTableList();
             break;
           case 'cancel':
-            // this.formData.ref.resetFields();
+            this.formData.ref.resetFields();
             this.$emit('input', false);
             break;
           default:
@@ -171,7 +191,7 @@
         color: #1b355a;
         font-size: 16px;
         font-weight: 600;
-        margin-left: 14px;
+        // margin-left: 14px;
       }
       &-account {
         font-size: 12px;

@@ -1,21 +1,17 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-08 11:57:25
+ * @LastEditTime: 2021-11-12 15:18:58
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
 -->
 <template>
-  <el-dialog
-    title="添加分摊对象"
-    lock-scroll
-    class="normal-dialog"
-    custom-class="reset-style"
-    append-to-body
-    :visible.sync="objectAddVisible"
-    @close="handleClick('cancel')"
-  >
+  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="objectVisible" @close="handleClick('cancel')">
+    <div class="dialog-header">
+      <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案 </span>
+    </div>
+
     <div>
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -29,7 +25,17 @@
         label-width="auto"
       />
     </div>
+    <!-- <div class="table-content"> -->
+    <div class="operate-button">
+      <el-button type="primary" @click="change">添加</el-button>
+      <el-button type="default">删除</el-button>
+    </div>
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      总套数：<span class="dialog-header-num">5000</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span> ㎡
+    </div>
     <elm-table
+      v-loading="isLoading"
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -40,17 +46,22 @@
       :highlight-current-row="false"
       @handleClick="handleClick"
     />
+    <!-- </div> -->
+    <object-add-dialog v-if="objectAddVisible" v-model="objectAddVisible"></object-add-dialog>
   </el-dialog>
 </template>
 
 <script>
-  import { QUERY_DATA } from '@/store/Enums';
+  import { getTableData } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
-  import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
+  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
+  import ObjectAddDialog from './ObjectAddDialog.vue';
 
   export default {
     name: 'MeterDialog',
-    components: {},
+    components: {
+      ObjectAddDialog,
+    },
     props: {
       //   tableData: {
       //     type: Array,
@@ -59,7 +70,8 @@
     },
     data() {
       return {
-        objectAddVisible: true,
+        objectVisible: true,
+        objectAddVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           companyList: [],
@@ -71,12 +83,10 @@
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            buildingId: '',
+            buildingName: '',
+            isEmpty: '',
             roomNo: '',
-            companyId: '',
-            cityCode: '',
-            masterOrganizationId: '',
+            shareRuleId: '',
           },
           rules: {},
           btnList: [
@@ -88,65 +98,56 @@
         /* ---------------------- table 相关 ---------------------*/
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
-        amount: 0,
-        columns: [
-          {
-            type: 'selection',
-          },
-          {
-            label: '楼栋单元',
-            prop: 'projectName',
-            // width: 50,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '楼层',
-            prop: 'projectName',
-            // width: 120,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '房间号',
-            prop: 'projectName',
-            // width: 300,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '建筑面积',
-            prop: 'projectName',
-            // width: 80,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空置房',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-        ],
+        isLoading: false,
+        params: {
+          pageNo: 1,
+          pageSize: 100,
+        },
+        columns: COLUMNS_AREA,
       };
     },
     watch: {
       'form.type': {
         handler(val) {
           switch (val) {
-            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
-              this.columns = COLUMNS_USAGE_ADD;
+            case 'SHTYPE03': // 按户分摊"
+              this.columns = this.roomList.concat(COLUMNS_HOME, this.operation);
               break;
 
+            case 'SHTYPE01': // 按面积分摊
+              this.columns = this.roomList.concat(COLUMNS_AREA, this.operation);
+              break;
+            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
+              this.columns = this.roomList.concat(COLUMNS_LIST_USAGE, this.operation);
+              break;
+            // case 'SHTYPE02': // 按权重分摊
+            // this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
+            // break;
+
             default:
-              this.columns = COLUMNS_OTHER_ADD;
               break;
           }
         },
       },
     },
+    mounted() {
+      this.getTableList();
+    },
     methods: {
       change() {
-        this.meterAddVisible = true;
+        this.objectAddVisible = true;
       },
-      getTableList() {},
+      getTableList() {
+        const params = {
+          ...this.params,
+          ...this.formData.data,
+        };
+        this.isLoading = true;
+        const { records, total } = getTableData(params, 'getRelatedObjPage');
+        this.isLoading = false;
+        this.tableData = records;
+        this.total = total;
+      },
       async handleClick(evName) {
         switch (evName) {
           case 'search':

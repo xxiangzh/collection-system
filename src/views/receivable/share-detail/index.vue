@@ -1,14 +1,14 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-11-05 15:38:03
+ * @LastEditTime: 2021-11-11 17:23:29
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
 -->
 <template>
   <div>
-    <search-form
+    <!-- <search-form
       ref="searchForm"
       :fieldAllList="fieldAllList"
       :listTypeInfo="listTypeInfo"
@@ -18,7 +18,8 @@
       @handleChangeCascader="handleChangeCascader"
       @handleChangeDate="handleChangeDate"
       @getFormFields="(data) => (formData.fieldList = data)"
-    />
+    /> -->
+    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="90px" />
     <!-- @statistics="getStatistics" -->
     <div class="table-content">
       <el-tabs type="card" v-model="formData.data.completedShare" class="tabs-card mb-15">
@@ -41,13 +42,13 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { useProject } from '@/hooks/event/useProject';
+  // import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from './constant/searchFields';
   import { getDefaultDate, getShareStatistics } from './service/interactors';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import SearchForm from './component/SearchForm.vue';
+  // import SearchForm from './component/SearchForm.vue';
   import DialogConfirm from './component/DialogConfirm.vue';
   import DialogLog from './component/DialogLog.vue';
   import DialogShareNum from './component/DialogShareNum.vue';
@@ -56,7 +57,7 @@
   export default {
     components: {
       pageTable,
-      SearchForm,
+      // SearchForm,
       pageOperation,
       DialogConfirm,
       DialogLog,
@@ -71,7 +72,7 @@
         shareAccountVisible: false,
         /* ------------search data--------------------- */
         // #region
-        fieldAllList: FIELD_LIST,
+        // fieldAllList: FIELD_LIST,
         listTypeInfo: {
           companyList: [],
           cityList: [],
@@ -90,7 +91,7 @@
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
-          fieldList: [],
+          fieldList: FIELD_LIST,
         },
         // #endregion
       };
@@ -140,15 +141,15 @@
       // #region
       async getSelect() {
         // 物业项目
-        const { projectId, projectList, projectName } = await useProjectList(this.formData.data);
-        this.listTypeInfo.projectList = projectList;
-        this.formData.data.projectId = projectId;
-        this.curProjectName = projectName;
-        useSearch(this.formData.data);
+        const { projectId } = await useProject(this.formData.data);
+        // this.listTypeInfo.projectList = projectList;
+        // this.formData.data.projectId = projectId;
+        // this.curProjectName = projectName;
+        // useSearch(this.formData.data);
         // 公司
-        this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
+        // this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
         // 项管中心
-        this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
+        // this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         // 分摊方案
         this.listTypeInfo.shareRuleList = await this.getSelectData({
           apiName: 'getShareRuleList',
@@ -163,40 +164,40 @@
           this.$emit('statistics', statisticsData);
         }
       },
-      handleChangeCascader(val) {
-        this.formData.data.cityCode = val.cityCode;
-        this.handleEvent('cityList');
-      },
-      handleChangeDate(val) {
-        this.formData.data.receivableDate = val;
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'companyList':
-          case 'cityList':
-          case 'projectManageList':
-            const { projectId, projectList, projectName } = await useProjectList(this.formData.data);
-            this.listTypeInfo.projectList = projectList;
-            this.formData.data.projectId = projectId;
-            this.curProjectName = projectName;
-            break;
-          case 'shareRuleId':
-            break;
-          case 'projectId':
-            break;
-          default:
-            break;
-        }
-      },
+      // handleChangeCascader(val) {
+      //   this.formData.data.cityCode = val.cityCode;
+      //   this.handleEvent('cityList');
+      // },
+      // handleChangeDate(val) {
+      //   this.formData.data.receivableDate = val;
+      // },
+      // async handleEvent(ev) {
+      //   switch (ev) {
+      //     case 'companyList':
+      //     case 'cityList':
+      //     case 'projectManageList':
+      //       const { projectId, projectList, projectName } = await useProjectList(this.formData.data);
+      //       this.listTypeInfo.projectList = projectList;
+      //       this.formData.data.projectId = projectId;
+      //       this.curProjectName = projectName;
+      //       break;
+      //     case 'shareRuleId':
+      //       break;
+      //     case 'projectId':
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // },
       async handleClick(evName) {
         switch (evName) {
           case 'search':
-            useSearch(this.formData.data);
-            useProject('set', this.formData.data.projectId);
+            // useSearch(this.formData.data);
+            // useProject('set', this.formData.data.projectId);
             break;
           case 'reset':
-            await this.formData.ref.resetFields();
-            resetSearch(this.formData.data);
+            // await this.formData.ref.resetFields();
+            // resetSearch(this.formData.data);
             break;
           default:
             break;

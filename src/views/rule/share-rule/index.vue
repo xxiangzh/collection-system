@@ -1,15 +1,14 @@
 <template>
   <div>
-    <search-form
-      :fieldAllList="fieldAllList"
-      :listTypeInfo="listTypeInfo"
-      :formData="formData"
-      @handleClick="handleClick"
-      @getFormFields="(data) => (formData.fieldList = data)"
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      labelWidth="100px"
     />
     <div class="table-content">
-      <page-operation @action="handleTableClick" />
-      <page-table @action="handleTableClick" />
+      <page-operation @action="handleClick" />
+      <page-table @action="handleClick" />
     </div>
     <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="dialogRow"></new-dialog>
@@ -22,16 +21,14 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
-  import { useProject, useProjectList } from '@/hooks/event/useProject';
+  import { useSearch } from '@/hooks/event/useSearch';
+  import { useProjectList } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
 
-  import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import newDialog from './component/dialog/newDialog.vue';
-  // import shareDialog from './component/dialog/shareDialog.vue';
   import DialogLog from './component/dialog/DialogLog.vue';
   import MeterDialog from './component/dialog/MeterDialog.vue';
   import MeterAddDialog from './component/dialog/MeterAddDialog.vue';
@@ -41,11 +38,9 @@
     name: 'share',
 
     components: {
-      SearchForm,
       pageOperation,
       pageTable,
       newDialog,
-      // shareDialog,
       DialogLog,
       MeterDialog,
       MeterAddDialog,
@@ -55,7 +50,6 @@
     data() {
       return {
         newDialogshow: false,
-        // shareDialogShow: false,
         logVisible: false,
         meterVisible: false,
         meterAddVisible: false,
@@ -63,29 +57,28 @@
 
         /* ---------------------- searchform data ---------------------*/
         // #region
-        fieldAllList: FIELD_LIST,
         listTypeInfo: {
           projectList: [], // 物业项目
           shareValueList: [], // 分摊值计入
-          shareWaylist: [], // 分摊方式
-          shareTypeList: [], // 分摊基数类型
-          feesCategoriesList: [],
+          shareTypeList: [], // 分摊方式
+          shareWayList: [], // 分摊基数类型
+          shareRuleNameOrCode: '', // 分摊方案
         },
         formData: {
           ref: null,
           data: {
             projectId: '', // 物业项目
-            type: '', // 分摊方式
-            way: '', // 分摊基数类型
-            name: '',
-            productId: '',
+            shareRuleType: '', // 分摊方式
+            shareRuleWay: '', // 分摊基数类型
+            shareRuleNameOrCode: '', // 分摊方案
+            productId: '', // 分摊值计入
           },
           rules: {},
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
-          ],
-          fieldList: [],
+          // btnList: [
+          //   { label: '查询', type: 'primary', event: 'search' },
+          //   { label: '重置', type: 'default', event: 'reset' },
+          // ],
+          fieldList: FIELD_LIST,
         },
         // #endregion
       };
@@ -98,7 +91,7 @@
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('selects', ['getSelectData']),
-      handleTableClick(action, row) {
+      handleClick(action, row) {
         switch (action) {
           case 'create':
             this.dialogRow = null;
@@ -108,13 +101,13 @@
             this.dialogRow = { ...row, isEdit: true };
             this.newDialogshow = true;
             break;
-          case 'detail':
-            this.dialogRow = { ...row, detail: true, isEdit: true };
-            this.newDialogshow = true;
+          case 'log':
+            this.dialogRow = { ...row };
+            this.logVisible = true;
             break;
-          case 'delete':
-            this.deleteData({ id: row.id });
-            break;
+          // case 'delete':
+          //   this.deleteData({ id: row.id });
+          //   break;
           // case 'share':
           //   this.shareRow = { ...row };
           //   this.shareDialogShow = true;
@@ -150,24 +143,24 @@
         this.listTypeInfo.shareWaylist = await useDictionary('SHTYPE');
         // 分摊基数类型
         this.listTypeInfo.shareTypeList = await useDictionary('SHBASE');
-        await useSearch(this.formData.data); // 搜索
+        // await useSearch(this.formData.data); // 搜索
       },
 
-      async handleClick(evName) {
-        switch (evName) {
-          case 'search':
-            useSearch(this.formData.data);
-            useProject('set', this.formData.data.projectId);
-            // this.$emit('search');
-            break;
-          case 'reset':
-            await this.formData.ref.resetFields();
-            resetSearch(this.formData.data);
-            break;
-          default:
-            break;
-        }
-      },
+      // async handleClick(evName) {
+      //   switch (evName) {
+      //     case 'search':
+      //       useSearch(this.formData.data);
+      //       useProject('set', this.formData.data.projectId);
+      //       // this.$emit('search');
+      //       break;
+      //     case 'reset':
+      //       await this.formData.ref.resetFields();
+      //       resetSearch(this.formData.data);
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // },
       // #endregion
     },
   };

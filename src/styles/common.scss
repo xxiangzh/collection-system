@@ -262,3 +262,12 @@ $dimensions: (
   opacity: 0;
   transform: translateX(30px);
 }
+
+// 圆点，标记点
+.mark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #26bdb7;
+}

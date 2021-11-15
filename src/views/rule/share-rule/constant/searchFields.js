@@ -1,21 +1,11 @@
 export const FIELD_LIST = [
-  {
-    label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    event: 'setProjectId',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
-  { label: '分摊方案', value: 'name', type: 'input' },
+  { label: '分摊方案', value: 'shareRuleNameOrCode', hidden: true, type: 'input' },
   {
     label: '分摊方式',
-    value: 'type',
+    value: 'shareRuleType',
     type: 'select',
-    list: 'shareWaylist',
+    list: 'shareTypeList',
+    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -26,9 +16,10 @@ export const FIELD_LIST = [
   },
   {
     label: '分摊基数类型',
-    value: 'way',
+    value: 'shareRuleWay',
     type: 'select',
-    list: 'shareTypeList',
+    list: 'shareWayList',
+    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -42,6 +33,7 @@ export const FIELD_LIST = [
     value: 'productId',
     type: 'select',
     list: 'shareValueList',
+    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -50,16 +42,16 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    type: 'button',
-    className: 'form-item--btns',
-  },
+  // {
+  //   type: 'button',
+  //   className: 'form-item--btns',
+  // },
 ];
 
 export const METER_LIST = [
   {
     label: '仪表号',
-    value: 'roomNo',
+    value: 'meterNo',
     type: 'input',
     el: {
       clearable: true,
@@ -67,7 +59,7 @@ export const METER_LIST = [
   },
   {
     label: '仪表分类',
-    value: 'buildingId',
+    value: 'meterType',
     type: 'select',
     list: 'buildingsList',
     defaultProps: {
@@ -86,7 +78,7 @@ export const METER_LIST = [
 export const METER_ADD_LIST = [
   {
     label: '空间名称',
-    value: 'roomNo',
+    value: 'spaceName',
     type: 'input',
     el: {
       clearable: true,
@@ -94,7 +86,7 @@ export const METER_ADD_LIST = [
   },
   {
     label: '仪表号',
-    value: 'roomNo',
+    value: 'meterNo',
     type: 'input',
     el: {
       clearable: true,
@@ -102,7 +94,7 @@ export const METER_ADD_LIST = [
   },
   {
     label: '仪表分类',
-    value: 'buildingId',
+    value: 'meterType',
     type: 'select',
     list: 'buildingsList',
     defaultProps: {

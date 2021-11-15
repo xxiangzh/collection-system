@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-08 11:25:10
+ * @LastEditTime: 2021-11-12 15:11:58
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -22,32 +22,35 @@
         inline
         label-position="left"
         label-width="auto"
+        @handleClick="handleClick"
       />
     </div>
     <div class="table-content">
       <div class="operate-button">
-        <el-button type="primary" @click="change">添加</el-button>
+        <el-button type="primary" @click="meterAddVisible = true">添加</el-button>
         <el-button type="default">删除</el-button>
       </div>
-      <elm-table
-        border
-        @pageChange="getTableList"
-        :columns="columns"
-        :data="tableData"
-        :total="total"
-        :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
-        :highlight-current-row="false"
-        @handleClick="handleClick"
-      />
+      <div class="table" v-loading="isLoading">
+        <elm-table
+          border
+          :columns="columns"
+          :data="tableData"
+          :total="total"
+          :listQuery.sync="params"
+          :queryParams="GLOBAL.queryField"
+          :highlight-current-row="false"
+          @pageChange="getTableList"
+        />
+      </div>
     </div>
     <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog>
   </el-dialog>
 </template>
 
-<script>
-  import { QUERY_DATA } from '@/store/Enums';
+<script lang="jsx">
+  import { getTableData } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
+  import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
   import MeterAddDialog from './MeterAddDialog.vue';
 
   export default {
@@ -55,12 +58,7 @@
     components: {
       MeterAddDialog,
     },
-    props: {
-      //   tableData: {
-      //     type: Array,
-      //     default: () => [],
-      //   },
-    },
+    props: {},
     data() {
       return {
         meterVisible: true,
@@ -76,12 +74,9 @@
         formData: {
           ref: null,
           data: {
-            projectId: '',
-            buildingId: '',
-            roomNo: '',
-            companyId: '',
-            cityCode: '',
-            masterOrganizationId: '',
+            shareRuleId: '1',
+            meterNo: '',
+            meterType: '',
           },
           rules: {},
           btnList: [
@@ -93,62 +88,45 @@
         /* ---------------------- table 相关 ---------------------*/
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
-        amount: 0,
+        isLoading: false,
+        params: {
+          pageNo: 1,
+          pageSize: 100,
+        },
         columns: [
-          {
-            type: 'selection',
-          },
-          {
-            label: '仪表号',
-            prop: 'projectName',
-            // width: 50,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空间名称',
-            prop: 'projectName',
-            // width: 120,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空间类型',
-            prop: 'projectName',
-            // width: 300,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '仪表标识',
-            prop: 'projectName',
-            // width: 80,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '仪表分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '业务分类',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
+          ...COLUMNS_METER_LIST,
           {
             label: '操作',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    删除
+                  </el-button>
+                </div>
+              );
+            },
           },
         ],
       };
     },
+    computed: {},
+    mounted() {
+      this.getTableList();
+    },
     methods: {
-      change() {
-        this.meterAddVisible = true;
+      // 获取关联仪表列表
+      getTableList() {
+        const params = {
+          ...this.params,
+          ...this.formData.data,
+        };
+        this.isLoading = true;
+        const { records, total } = getTableData(params, 'getRelatedMeter');
+        this.isLoading = false;
+        this.tableData = records;
+        this.total = total;
       },
-      getTableList() {},
       async handleClick(evName) {
         switch (evName) {
           case 'search':

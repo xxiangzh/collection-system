@@ -10,14 +10,14 @@
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
-      :field-list="formData.fieldList"
+      :field-list="isEditFieldList"
       :rules="formData.rules"
       :list-type-info="listType"
-      :btnList="formData.btnList"
       @handleClick="handleClick"
       label-width="140px"
       :disabled="disabled"
     >
+      <!-- :btnList="formData.btnList" -->
       <template v-slot:form-isEnable>
         <el-radio v-for="(i, index) in listType.orList" :key="index" v-model="formData.data.isEnable" :label="i.value">{{
           i.label
@@ -36,7 +36,7 @@
   import { OR_NUM } from '@/enums/commonEnum';
   import { useProjectList, useProject } from '@/hooks/event/useProject';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { RULES, BTN_LIST, FIELD_LIST } from '../../constant/newAddDialogFields';
+  import { RULES, FIELD_LIST } from '../../constant/newAddDialogFields';
 
   export default {
     name: 'DialogForm',
@@ -71,35 +71,34 @@
       listType() {
         return { ...this.listTypeInfo, orList: OR_NUM };
       },
+      isEditFieldList() {
+        if (this.updateRow?.isEdit) {
+          FIELD_LIST.forEach((item) => {
+            if (item.value === 'projectId') {
+              item.el.disabled = true;
+            }
+          });
+        }
+        return FIELD_LIST;
+      },
     },
     data() {
       return {
         dialogVisible: true,
-        // listTypeInfo: {
-        //   projectList: {}, // 物业项目
-        //   shareValueList: {}, // 分摊值计入
-        //   shareWaylist: {}, // 分摊方式
-        //   shareTypeList: {}, // 分摊基数类型
-        //   fullMeterList: {}, // 全额仪表
-        //   orList: OR_NUM,
-        // },
 
         formData: {
           ref: null,
           rules: RULES,
-          btnList: BTN_LIST,
-          fieldList: FIELD_LIST,
+          // btnList: BTN_LIST,
+          // fieldList: this.isEditFieldList,
           data: {
             projectId: '', // 物业项目
-            name: '', // 分摊方案名称
-            code: '', // 分摊方案编码
-            type: '', // 分摊方式
-            way: '', // 分摊基数类型
+            shareRuleName: '', // 分摊方案名称
+            shareRuleCode: '', // 分摊方案编码
+            shareRuleWay: '', // 分摊方式
+            shareRuleType: '', // 分摊基数类型
             productId: '', // 分摊值计入
             isEnable: 0, // 是否生效
-            fullMeterId: '', // 全额仪表
-            upperMeterId: undefined, // 差额上限仪表
-            lowerMeterId: undefined, // 差额下限仪表
           },
         },
       };
@@ -173,7 +172,7 @@
                   await this.handleUpdate({
                     params: {
                       ...this.formData.data,
-                      id: this.updateRow.id,
+                      shareRuleId: this.updateRow.shareRuleId,
                     },
                   });
                 } else {
