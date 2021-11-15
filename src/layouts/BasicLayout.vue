@@ -4,7 +4,7 @@
     <div class="wrapper-container">
       <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
       <page-header class="page-header"></page-header>
-      <el-main class="wrapper-container-main">
+      <el-main class="wrapper-container-main" :style="{ minHeight: contentMinHeight }">
         <app-main />
       </el-main>
     </div>
@@ -29,7 +29,21 @@
     data() {
       return {
         isCollapse: false,
+        isHiddenTitle: false,
       };
+    },
+    computed: {
+      contentMinHeight() {
+        return this.isHiddenTitle ? `calc(100vh - 89px)` : `calc(100vh - 140px)`;
+      },
+    },
+    watch: {
+      $route: {
+        handler(route) {
+          this.isHiddenTitle = route.meta.isHiddenTitle;
+        },
+        immediate: true,
+      },
     },
   };
 </script>
@@ -70,7 +84,7 @@
         padding: 15px;
       }
       &-main {
-        min-height: calc(100vh - 140px);
+        // min-height: calc(100vh - 140px);
         background-color: #f0f2f5;
       }
     }

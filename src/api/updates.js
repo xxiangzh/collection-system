@@ -12,8 +12,8 @@ const { base } = service;
 
 const urls = {
   'config-basic-config': 'fee/category/update',
+  'config-receivable-date': 'receivable/config/update',
   'receivable-meter': 'dvc/meter/reading/update',
-  'receivable-config': 'receivable/config/update',
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
   'share-way': '/shareRule/update',

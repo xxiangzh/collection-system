@@ -13,10 +13,10 @@ const { base } = service;
 const urls = {
   'config-basic-config': 'fee/category/page',
   'config-basic-link': 'fee/product/relation/page',
+  'config-receivable-date': 'receivable/config/page',
   'receivable-detail': 'receivable/page',
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter': 'meter/reading/page',
-  'receivable-config': 'receivable/config/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'share-way': 'shareRule/page',

@@ -14,8 +14,8 @@ export default [
         },
         children: [
           {
-            path: '/config/category/basic-config',
-            component: () => import('@/views/config/category/basic-config/index.vue'),
+            path: '/config/category/basic',
+            component: () => import('@/views/config/category/basic/index.vue'),
             meta: {
               title: '常规收费项配置',
               typeName: 'config-basic-config',
@@ -66,6 +66,23 @@ export default [
         ],
       },
       {
+        path: '/config/receivable',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        meta: {
+          title: '应收配置',
+        },
+        children: [
+          {
+            path: '/config/receivable/date',
+            component: () => import('@/views/config/receivable/date/index.vue'),
+            meta: {
+              title: '应收日期配置',
+              typeName: 'config-receivable-date',
+            },
+          },
+        ],
+      },
+      {
         path: '/config/charge',
         component: () => import('@/layouts/BlankLayout.vue'),
         meta: {
@@ -73,40 +90,40 @@ export default [
         },
         children: [
           {
-            path: '/config/charge/charge-config',
-            component: () => import('@/views/config/charge/charge-config/index.vue'),
+            path: '/config/charge/charge-set',
+            component: () => import('@/views/config/charge/charge-set/index.vue'),
             meta: {
               title: '收费设置',
-              typeName: 'config-charge-config',
+              typeName: 'config-charge-set',
             },
           },
           {
-            path: '/config/charge/collection-config',
-            component: () => import('@/views/config/charge/charge-config/index.vue'),
+            path: '/config/charge/collection',
+            component: () => import('@/views/config/charge/collection/index.vue'),
             meta: {
               title: '托收配置',
-              typeName: 'config-collection-config',
+              typeName: 'config-collection',
             },
           },
           {
-            path: '/config/charge/charge-account',
-            component: () => import('@/views/config/charge/charge-config/index.vue'),
+            path: '/config/charge/account',
+            component: () => import('@/views/config/charge/account/index.vue'),
             meta: {
               title: '收款账户',
               typeName: 'config-charge-account',
             },
           },
           {
-            path: '/config/charge/charge-code',
-            component: () => import('@/views/config/charge/charge-config/index.vue'),
+            path: '/config/charge/code',
+            component: () => import('@/views/config/charge/code/index.vue'),
             meta: {
               title: '收款码牌',
               typeName: 'config-charge-code',
             },
           },
           {
-            path: '/config/charge/charge-wx',
-            component: () => import('@/views/config/charge/charge-config/index.vue'),
+            path: '/config/charge/wx',
+            component: () => import('@/views/config/charge/wx/index.vue'),
             meta: {
               title: '收费公众号',
               typeName: 'config-charge-wx',

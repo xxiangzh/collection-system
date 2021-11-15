@@ -12,7 +12,7 @@ const { base } = service;
 
 const urls = {
   'config-basic-config': 'fee/category/save',
-  'receivable-config': 'receivable/config/save',
+  'config-receivable-date': 'receivable/config/save',
   'share-way': 'shareRule/save',
 };
 

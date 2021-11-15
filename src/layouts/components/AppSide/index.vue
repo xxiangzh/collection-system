@@ -79,12 +79,25 @@
     box-shadow: 2px 0px 6px 0px rgba(231, 231, 231, 0.5);
     .sidebar-menu {
       border-right: 0px;
+      .el-submenu {
+        // 一级
+        border-bottom: 1px solid #eee;
+        // 子级
+        .el-menu {
+          .el-submenu {
+            // .el-submenu__title {
+            //   font-weight: 400;
+            // }
+            border-bottom: 0px;
+          }
+        }
+      }
       .el-submenu__title,
       .el-menu-item {
         height: 45px;
         line-height: 45px;
-        margin: 0px 15px;
-        padding: 0 30px;
+        padding: 0px;
+        // margin: 0 15px;
         min-width: auto;
         display: flex;
         align-items: center;
@@ -105,6 +118,8 @@
         background: $menuActiveBg !important;
       }
 
+      // .el-submenu:hover,
+      // .el-submenu:focus,
       .el-submenu__title:hover,
       .el-submenu__title:focus,
       .el-menu-item:hover,
@@ -124,8 +139,9 @@
       height: 60px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      // justify-content: center;
       border-bottom: 1px solid #eeeeee;
+      padding: 0 15px;
       img {
         max-width: 36px;
         max-height: 36px;
