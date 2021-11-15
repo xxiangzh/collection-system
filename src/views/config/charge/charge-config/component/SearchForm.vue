@@ -62,7 +62,7 @@
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfo.projectList = projectList;
         this.formData.data.projectId = projectId;
-        useSearch(this.formData.data);
+        // useSearch(this.formData.data);
         this.getBuildingsList();
       },
       async getBuildingsList() {

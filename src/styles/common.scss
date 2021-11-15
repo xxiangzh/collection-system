@@ -1,19 +1,27 @@
 $ButtonMain: #def8f8;
 $ButtonText: #606266;
 
-$directions:("t":"top", "b":"bottom", "l":"left", "r":"right");
-$dimensions:("p":"padding", "m":"margin");
+$directions: (
+  't': 'top',
+  'b': 'bottom',
+  'l': 'left',
+  'r': 'right',
+);
+$dimensions: (
+  'p': 'padding',
+  'm': 'margin',
+);
 //获取padding margin间隔
 @each $dim in $dimensions {
-    //循环四个方向
-    @each $dir in $directions {
-        @for $i from 1 through 10 {
-            $size: $i*5;
-            .#{nth($dim,1)}#{nth($dir,1)}-#{$size} {
-                #{nth($dim,2)}-#{nth($dir,2)}: #{$size}px;
-            }
-        }
+  //循环四个方向
+  @each $dir in $directions {
+    @for $i from 1 through 10 {
+      $size: $i * 5;
+      .#{nth($dim,1)}#{nth($dir,1)}-#{$size} {
+        #{nth($dim,2)}-#{nth($dir,2)}: #{$size}px;
+      }
     }
+  }
 }
 
 #app {
@@ -61,10 +69,10 @@ $dimensions:("p":"padding", "m":"margin");
         background: transparent;
       }
       &.is-disabled {
-        color: #9DA1AA;
+        color: #9da1aa;
         &:hover,
         &:focus {
-          color: #9DA1AA;
+          color: #9da1aa;
           background: transparent;
         }
         background: transparent;
@@ -110,7 +118,7 @@ $dimensions:("p":"padding", "m":"margin");
   padding: 15px;
   border-top: 1px solid #eeeeee;
   .el-table__row--level-1 {
-    background-color: rgba(#F3F6FB,0.5);
+    background-color: rgba(#f3f6fb, 0.5);
   }
 }
 
@@ -135,16 +143,18 @@ $dimensions:("p":"padding", "m":"margin");
   }
   .el-input-number.is-without-controls {
     width: 240px;
-    .el-input__inner{
+    .el-input__inner {
       text-align: left;
     }
   }
-  .el-date-editor.el-input, .el-date-editor.el-input__inner {
+  .el-date-editor.el-input,
+  .el-date-editor.el-input__inner {
     width: 240px;
   }
 
   &.el-form--inline {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
   }
 
@@ -210,10 +220,9 @@ $dimensions:("p":"padding", "m":"margin");
 }
 
 // table 操作按钮
-.operate-button{
+.operate-button {
   margin-bottom: 15px;
 }
-
 
 // 页面底部操作样式
 .foot-operation {
@@ -222,7 +231,6 @@ $dimensions:("p":"padding", "m":"margin");
   border-top: 1px solid #eee;
   text-align: center;
 }
-
 
 // 过渡动画
 .fade-transform-leave-active,

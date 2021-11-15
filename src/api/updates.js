@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/update',
+  'config-basic-config': 'fee/category/update',
   'receivable-meter': 'dvc/meter/reading/update',
   'receivable-config': 'receivable/config/update',
   'receivable-adjust': 'receivable/adjust/red',

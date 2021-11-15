@@ -41,4 +41,44 @@ export default {
       },
     },
   ],
+  basic: [
+    {
+      path: '/charge/basic/collect',
+      meta: {
+        title: '常规收款单',
+      },
+    },
+    {
+      path: '/charge/basic/refund',
+      meta: {
+        title: '常规退款单',
+      },
+    },
+    {
+      path: '/charge/basic/adjust',
+      meta: {
+        title: '常规调账单',
+      },
+    },
+  ],
+  sporadic: [
+    {
+      path: '/charge/sporadic/collect',
+      meta: {
+        title: '零星收款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/refund',
+      meta: {
+        title: '零星退款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/adjust',
+      meta: {
+        title: '零星调账单',
+      },
+    },
+  ],
 };

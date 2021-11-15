@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/delete',
+  'config-basic-config': 'fee/category/delete',
   'share-way': 'shareRule/delete',
 };
 

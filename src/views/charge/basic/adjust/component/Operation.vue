@@ -1,0 +1,17 @@
+<template>
+  <div class="operate-button">
+    <el-button @click="handleAction('batch-edit')">批量应收调整</el-button>
+  </div>
+</template>
+
+<script lang="jsx">
+  export default {
+    name: 'Operation',
+    methods: {
+      // 处理按钮的事件
+      handleAction(evName) {
+        this.$emit('behavior', evName);
+      },
+    },
+  };
+</script>

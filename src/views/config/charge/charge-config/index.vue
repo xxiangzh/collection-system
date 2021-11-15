@@ -32,6 +32,9 @@
         uData: null,
       };
     },
+    created() {
+      console.log(222);
+    },
     methods: {
       /**
        * @create 新增

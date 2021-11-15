@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/save',
+  'config-basic-config': 'fee/category/save',
   'receivable-config': 'receivable/config/save',
   'share-way': 'shareRule/save',
 };
