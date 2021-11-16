@@ -79,19 +79,76 @@
     box-shadow: 2px 0px 6px 0px rgba(231, 231, 231, 0.5);
     .sidebar-menu {
       border-right: 0px;
+      .el-submenu__icon-arrow {
+        right: 0px;
+      }
       .el-submenu {
-        // 一级
-        border-bottom: 1px solid #eee;
-        // 子级
+        // 一级父级
+        margin: 0 15px;
+        border-bottom: 1px solid #d6dade;
+        // 一级title
+        .el-submenu__title {
+          padding-left: 0px !important;
+          &:hover,
+          &:focus {
+            background: #fff !important;
+          }
+        }
+        // 子级菜单
         .el-menu {
+          // 二级sub
           .el-submenu {
-            // .el-submenu__title {
-            //   font-weight: 400;
-            // }
             border-bottom: 0px;
+            margin: 0 0px;
+            &.is-opened {
+              border-bottom: 1px solid #d6dade;
+            }
+            // 二级title
+            .el-submenu__title {
+              font-weight: 400;
+              font-size: 14px;
+              padding-left: 0px !important;
+              &:hover,
+              &:focus {
+                background: #fff !important;
+              }
+            }
+          }
+          // 二级链接
+          .el-menu-item {
+            padding-left: 20px !important;
+            &:hover,
+            &:focus {
+              background: $menuActiveBg !important;
+            }
+          }
+          // 三级
+          .el-menu {
+            // 三级链接
+            .el-menu-item {
+              padding-left: 20px !important;
+              &:hover,
+              &:focus {
+                background: $menuActiveBg !important;
+              }
+            }
           }
         }
       }
+
+      &:last-child {
+        .is-opened {
+          border-bottom: 0px solid #d6dade;
+        }
+      }
+
+      .el-submenu__title:hover,
+      .el-submenu__title:focus,
+      .el-menu-item:hover,
+      .el-menu-item:focus {
+        background: $menuActiveBg !important;
+      }
+
       .el-submenu__title,
       .el-menu-item {
         height: 45px;
