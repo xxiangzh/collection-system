@@ -1,70 +1,52 @@
 export const COLUMNS = [
   {
-    label: '租户名称',
+    label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
   },
   {
     label: '收费渠道',
-    prop: 'buildingName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '资金管理方式',
-    prop: 'userName',
+    prop: 'chargeChannelText',
     showOverflowTooltip: true,
   },
   {
     label: '支付机构',
-    prop: 'priorPeriodArrears',
+    prop: 'payChannelText',
     showOverflowTooltip: true,
   },
   {
-    label: '托收主商户号',
-    prop: 'preReceivables',
+    label: '收款账户',
+    prop: 'accountNames',
     showOverflowTooltip: true,
   },
   {
-    label: '启用状态',
-    prop: 'curAmount',
+    label: '资金管理方式',
+    prop: 'shareMoneyMethodText',
     showOverflowTooltip: true,
   },
   {
-    label: '启用时间',
-    prop: 'curPayableAmount',
+    label: '创建人',
+    prop: 'createBy',
     showOverflowTooltip: true,
   },
   {
-    label: '禁用时间',
-    prop: 'penalty',
+    label: '创建时间',
+    prop: 'createTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '最后修改人',
+    prop: 'updateBy',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '最后修改时间',
+    prop: 'updateTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '状态',
+    prop: 'isEnabled',
     showOverflowTooltip: true,
   },
 ];
-
-export const COLUMNS_LOG = [
-  {
-    label: '修改用户',
-    prop: 'projectName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '修改字段',
-    prop: 'buildingName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '修改前值',
-    prop: 'userName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '修改后值',
-    prop: 'userName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '修改时间',
-    prop: 'userName',
-    showOverflowTooltip: true,
-  },
-]

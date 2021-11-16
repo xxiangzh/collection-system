@@ -81,4 +81,18 @@ export default {
       },
     },
   ],
+  collectionConfig: [
+    {
+      path: '/config/charge/collection/org',
+      meta: {
+        title: '托收机构',
+      },
+    },
+    {
+      path: '/config/charge/collection/merchant',
+      meta: {
+        title: '主商户号',
+      },
+    },
+  ],
 };

@@ -24,6 +24,9 @@ const urls = {
   'falsify-detail': 'penal/page',
   'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
+  'config-collection-org': 'config/collection/config/listForProject',
+  'config-collection-merchant': 'config/collection/config/listForTenant',
+  'config-charge-set': 'config/charge/config/page',
 };
 
 export default {

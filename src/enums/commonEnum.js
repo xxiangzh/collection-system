@@ -59,3 +59,14 @@ DATE.L = {
 };
 
 export { DATE };
+
+export const ISENABLEDLIST = {
+  true: {
+    label: '启用',
+    value: true,
+  },
+  false: {
+    label: '禁用',
+    value: false,
+  },
+};

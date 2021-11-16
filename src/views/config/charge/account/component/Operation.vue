@@ -1,7 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" @click="handleAction('create')">新建</el-button>
-    <el-button @click="handleAction('WXPushBatch')">导出</el-button>
+    <el-button type="primary" @click="handleAction('create')" icon="el-icon-plus">新建</el-button>
   </div>
 </template>
 

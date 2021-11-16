@@ -20,12 +20,13 @@
       />
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button @close="handleClick('cancel')">取消</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { QUERY_DATA } from '@/store/Enums';
   import { COLUMNS_LOG } from '../constant/columns';
 
@@ -58,6 +59,9 @@
       };
     },
     methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       async getTableList() {
         console.log(111);
       },

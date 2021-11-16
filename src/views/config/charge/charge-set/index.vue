@@ -6,7 +6,6 @@
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-log v-if="dialogLogShow" v-model="dialogLogShow" :update-row="uData"></dialog-log>
   </div>
 </template>
 
@@ -15,14 +14,12 @@
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogLog from './component/DialogLog.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
       DialogForm,
-      DialogLog,
       pageOperation,
     },
     data() {
@@ -31,9 +28,6 @@
         dialogLogShow: false,
         uData: null,
       };
-    },
-    created() {
-      console.log(222);
     },
     methods: {
       /**
@@ -48,14 +42,13 @@
             this.uData = null;
             this.dialogShow = true;
             break;
+          case 'create-project':
+            this.uData = null;
+            this.dialogShow = true;
+            break;
           case 'edit':
             this.uData = { ...row, isEdit: true };
             this.dialogShow = true;
-            break;
-          case 'cancellation':
-            break;
-          case 'log':
-            this.dialogLogShow = true;
             break;
           default:
             break;

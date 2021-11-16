@@ -1,3 +1,5 @@
+import tabsEnum from '@/enums/tabsEnum';
+
 export default [
   {
     path: '/config',
@@ -98,12 +100,44 @@ export default [
             },
           },
           {
-            path: '/config/charge/collection',
+            path: '/config/charge/collection/layout',
+            redirect: '/config/charge/collection',
             component: () => import('@/views/config/charge/collection/index.vue'),
             meta: {
               title: '托收配置',
-              typeName: 'config-collection',
             },
+          },
+          {
+            path: '/config/charge/collection',
+            redirect: '/config/charge/collection/org',
+            component: () => import('@/layouts/horizontalLayout.vue'),
+            meta: {
+              isHidden: true,
+              activeMenu: '/config/charge/collection/layout',
+              tabsEnum: tabsEnum.collectionConfig,
+            },
+            children: [
+              {
+                path: '/config/charge/collection/org',
+                component: () => import('@/views/config/charge/collection/org/index.vue'),
+                meta: {
+                  title: '托收机构',
+                  activeMenu: '/config/charge/collection/layout',
+                  isHiddenTitle: true,
+                  typeName: 'config-collection-org',
+                },
+              },
+              {
+                path: '/config/charge/collection/merchant',
+                component: () => import('@/views/config/charge/collection/merchant/index.vue'),
+                meta: {
+                  title: '主商户号',
+                  activeMenu: '/config/charge/collection/layout',
+                  isHiddenTitle: true,
+                  typeName: 'config-collection-merchant',
+                },
+              },
+            ],
           },
           {
             path: '/config/charge/account',
@@ -121,14 +155,14 @@ export default [
               typeName: 'config-charge-code',
             },
           },
-          {
-            path: '/config/charge/wx',
-            component: () => import('@/views/config/charge/wx/index.vue'),
-            meta: {
-              title: '收费公众号',
-              typeName: 'config-charge-wx',
-            },
-          },
+          // {
+          //   path: '/config/charge/wx',
+          //   component: () => import('@/views/config/charge/wx/index.vue'),
+          //   meta: {
+          //     title: '收费公众号',
+          //     typeName: 'config-charge-wx',
+          //   },
+          // },
         ],
       },
     ],

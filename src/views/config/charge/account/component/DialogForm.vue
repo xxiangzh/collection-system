@@ -3,7 +3,7 @@
     @close="handleClick('cancel')"
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog arrearage"
     :visible.sync="dialogVisible"
     width="455px"
   >
@@ -45,10 +45,9 @@
         dialogVisible: true,
         listTypeInfo: {
           tenementList: [],
+          channelList: [],
           fundManageList: [],
           payingAgencyList: [],
-          wxConfigRangeList: [],
-          projectList: [],
         },
         form: {
           sendTime: '',
@@ -70,7 +69,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '修改公众号' : '新建公众号';
+        return this.updateRow?.isEdit ? '修改收款账户' : '新建收款账户';
       },
     },
     async created() {
@@ -87,6 +86,9 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      async getSelect() {
+        console.log(222);
+      },
       handleChange(evName, value) {
         console.log(value);
         switch (evName) {
