@@ -11,13 +11,14 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/update',
+  'config-basic-config': 'fee/category/update',
+  'config-receivable-date': 'receivable/config/update',
   'receivable-meter': 'dvc/meter/reading/update',
-  'receivable-config': 'receivable/config/update',
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
   'share-rule': 'shareRule/update',
   'falsify-detail': 'penal/batchReduction',
+  'config-charge-set': 'config/charge/config/update',
 };
 
 export default {

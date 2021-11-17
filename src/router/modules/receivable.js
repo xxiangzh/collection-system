@@ -5,18 +5,9 @@ export default [
     path: '/receivable',
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
-      title: '应收平台',
-      // icon: 'receivable',
+      title: '应收管理',
     },
     children: [
-      {
-        path: '/receivable/config',
-        component: () => import('@/views/receivable/config/index.vue'),
-        meta: {
-          title: '应收配置',
-          typeName: 'receivable-config',
-        },
-      },
       {
         path: '/receivable/detail',
         component: () => import('@/views/receivable/detail/index.vue'),

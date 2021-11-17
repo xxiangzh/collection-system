@@ -11,21 +11,21 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const uploadUrls = {
-  'charge-type': 'fee/product/upload',
+  'config-basic-config': 'fee/product/upload',
   'receivable-meter': 'meter/reading/upload',
 };
 
 const exportUrls = {
-  'charge-type': 'fee/product/export/excel',
+  'config-basic-config': 'fee/product/export/excel',
+  'config-receivable-date': 'receivable/config/export/excel',
   'receivable-meter': 'meter/reading/export/excel',
-  'receivable-config': 'receivable/config/export/excel',
   'receivable-detail': 'receivable/export/excel',
   'share-rule': 'shareRule/export/excel',
   'receivable-share-detail': 'share/export/excel',
 };
 
 const exportTemplateUrls = {
-  'charge-type': 'fee/product/export/template',
+  'config-basic-config': 'fee/product/export/template',
   'receivable-meter': 'meter/reading/export/template',
 };
 

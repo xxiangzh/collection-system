@@ -11,12 +11,12 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/page',
-  'charge-link': 'fee/product/relation/page',
+  'config-basic-config': 'fee/category/page',
+  'config-basic-link': 'fee/product/relation/page',
+  'config-receivable-date': 'receivable/config/page',
   'receivable-detail': 'receivable/page',
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter': 'meter/reading/page',
-  'receivable-config': 'receivable/config/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'share-rule': 'shareRule/page',
@@ -25,6 +25,9 @@ const urls = {
   'falsify-detail': 'penal/page',
   'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
+  'config-collection-org': 'config/collection/config/listForProject',
+  'config-collection-merchant': 'config/collection/config/listForTenant',
+  'config-charge-set': 'config/charge/config/page',
 };
 
 export default {

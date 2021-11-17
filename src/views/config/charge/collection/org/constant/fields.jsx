@@ -1,0 +1,143 @@
+export const RULES = {};
+
+export const FIELD_LIST = [
+  {
+    label: '子商户号',
+    value: 'shopperNo',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '商户名称',
+    value: 'shopperName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '用户名',
+    value: 'shopperAccount',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '密码',
+    value: 'shopperPassword',
+    type: 'input',
+    required: true,
+    el: {
+      type: 'password',
+    },
+  },
+  {
+    label: '确认密码',
+    value: 'shopperPasswordReset',
+    type: 'input',
+    required: true,
+    el: {
+      type: 'password',
+    },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '状态',
+    value: 'isEnabled',
+    type: 'slot',
+    required: true,
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
+export const FIELD_LIST_BANKING = [
+  {
+    label: '所属城市',
+    value: 'bankCity',
+    type: 'select',
+    list: 'citysList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '托收银行',
+    value: 'bankCode',
+    type: 'select',
+    list: 'banksList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '托收代码',
+    value: 'collectionCode',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '代办机构号',
+    value: 'agentOrgNo',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '公司代码',
+    value: 'shopperNo',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '公司名称',
+    value: 'shopperName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '公司账号',
+    value: 'shopperAccount',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '状态',
+    value: 'isEnabled',
+    type: 'slot',
+    required: true,
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+export const BTN_LIST = [
+  { label: '保 存', type: 'primary', event: 'save' },
+  { label: '取 消', event: 'cancel' },
+];

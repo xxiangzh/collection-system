@@ -26,7 +26,6 @@ export default {
       method: 'post',
       data: {
         cityCodes: data.cityCode,
-        masterOrgId: data.masterOrganizationId,
         ...data,
       },
     });
@@ -35,6 +34,14 @@ export default {
   listCitiesByCurrentEmployee(data) {
     return request({
       url: `${core}/org/project/listCitiesByCurrentEmployee`,
+      method: 'post',
+      data,
+    });
+  },
+  // 银行-城市列表
+  listCitiesByBank(data) {
+    return request({
+      url: `${base}/config/charge/bank/listCities`,
       method: 'post',
       data,
     });
@@ -150,6 +157,14 @@ export default {
   getShareRuleList(data) {
     return request({
       url: `${base}/shareRule/getShareRuleList`,
+      method: 'post',
+      data,
+    });
+  },
+  // 托收银行列表
+  bankList(data) {
+    return request({
+      url: `${base}/config/charge/bank/list`,
       method: 'post',
       data,
     });
