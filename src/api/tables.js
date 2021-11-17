@@ -28,6 +28,8 @@ const urls = {
   'config-collection-org': 'config/collection/config/listForProject',
   'config-collection-merchant': 'config/collection/config/listForTenant',
   'config-charge-set': 'config/charge/config/page',
+  'config-sporadic-config': 'cal/fee/odd/category/page',
+  'config-sporadic-valuation': '',
 };
 
 export default {

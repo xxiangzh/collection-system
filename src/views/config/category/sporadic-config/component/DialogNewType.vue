@@ -25,6 +25,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { RULES, FIELD_NEW_TYPE } from '../constant/dialogFields.js';
 
   export default {
@@ -40,20 +41,36 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          feesRulesList: [],
-          unitList: [],
+          // feesRulesList: [],
+          // unitList: [],
         },
         formData: {
           ref: 'form',
           rules: RULES,
-          data: {},
+          data: {
+            code: '',
+            description: '',
+            name: '',
+            id: null,
+          },
           fieldList: FIELD_NEW_TYPE,
         },
       };
     },
-    mounted() {},
+    mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        ...this.updateRow,
+      };
+    },
     watch: {},
     methods: {
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       /**
        * @handleEvent 处理表单change事件
        * @handleClick 处理表单点击事件
@@ -61,7 +78,28 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            this.$emit('input', false);
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                // 修改
+                if (this.updateRow?.isEdit) {
+                  await this.handleUpdate({
+                    params: {
+                      ...this.formData.data,
+                      id: this.updateRow.id,
+                    },
+                    typeName: 'config-sporadic-config-category',
+                  });
+                } else {
+                  await this.handleSave({
+                    params: {
+                      ...this.formData.data,
+                    },
+                    typeName: 'config-sporadic-config-category',
+                  });
+                }
+                this.$emit('input', false);
+              }
+            });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
