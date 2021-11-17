@@ -11,12 +11,12 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  feeProductList: 'fee/product/list',
-  addChild: 'fee/product/save',
-  editChild: 'fee/product/update',
-  linkObject: 'fee/product/relation/object/page',
-  linkSave: 'fee/product/relation/mapper/cover',
-  deleteChildRow: 'fee/product/delete',
+  // childrenList: 'cal/fee/odd/product/list',
+  // addChild: 'fee/product/save',
+  // editChild: 'fee/product/update',
+  // linkObject: 'fee/product/relation/object/page',
+  // linkSave: 'fee/product/relation/mapper/cover',
+  // deleteChildRow: 'fee/product/delete',
 };
 
 export default {

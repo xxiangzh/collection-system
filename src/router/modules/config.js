@@ -39,7 +39,7 @@ export default [
           },
           {
             path: '/config/category/sporadic-valuation',
-            component: () => import('@/views/config/category/sporadic-config/index.vue'),
+            component: () => import('@/views/config/category/sporadic-valuation/index.vue'),
             meta: {
               title: '零星计价方案',
               typeName: 'config-sporadic-valuation',

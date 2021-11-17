@@ -5,23 +5,26 @@
       零星收费类别 <span>{{ total }}</span> 条
     </div>
     <elm-table
-      border
-      @pageChange="getTableList"
-      :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
-      :queryParams="GLOBAL.queryField"
-      :highlight-current-row="false"
-      :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      :load="load"
-      lazy
-      ref="table"
       v-if="!isLoading"
-      @expand-change="handleExpandChange"
+      lazy
+      border
+      ref="table"
       max-height="540px"
+      :columns="columns"
+      :data="[]"
+      :total="total"
+      :highlight-current-row="false"
+      row-key="id"
+      :tree-props="{ children: 'products', hasChildren: 'hasChildren' }"
+      :showPagination="false"
+      @expand-change="handleExpandChange"
     />
+    <!-- default-expand-all -->
+    <!-- :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}-${Math.random()}` : `${row.id}-${Math.random()}`)" -->
+    <!-- :load="load" -->
+    <!-- @pageChange="getTableList" -->
+    <!-- :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField" -->
     <div style="height: 540px" v-if="isLoading"></div>
   </div>
 </template>
@@ -29,16 +32,15 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { useProject } from '@/hooks/event/useProject';
   import { COLUMNS } from '../constant/columns';
-  import { getChildTable } from '../service/interactors';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
-        total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData.map((item) => ({ ...item, hasChildren: true })),
+        total: (state) => state.table.tableData.length,
+        tableData: (state) => state.table.tableData,
+        // tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -56,46 +58,27 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 230,
+            width: 200,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              // <el-button
-              //       type="text"
-              //       size="medium"
-              //       on-click={() => this.$emit('action', !row.categoryId ? 'detail' : 'childDetail', row)}
-              //     >
-              //       查看
-              //     </el-button>
               return (
                 <div>
                   <el-button
                     type="text"
                     size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
+                    on-click={() => this.$emit('action', !row.categoryId ? 'edit-category' : 'edit-product', row)}
                   >
                     修改
                   </el-button>
                   {!row.categoryId ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
-                      新建子类别
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'create-product', row)}>
+                      新建收费项
                     </el-button>
                   ) : (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
-                      分配
-                    </el-button>
+                    <span></span>
                   )}
-                  <el-button
-                    type="delete"
-                    size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
-                  >
-                    删除
-                  </el-button>
                 </div>
-                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
-                //   关联对象
-                // </el-button>
               );
             },
           },
@@ -109,8 +92,6 @@
       },
       // TODO: 表格懒加载实现重载
       toggleRowExpansion(row) {
-        // console.log(this.$refs.tablee.store.states)
-        // this.$refs.table.store.states.treeData = {};
         for (const i of this.tableData) {
           if (i.id !== row.id) {
             this.$refs.table.toggleRowExpansion(i, false);
@@ -121,10 +102,6 @@
         if (expanded) {
           this.toggleRowExpansion(row);
         }
-      },
-      async load(row, treeNode, resolve) {
-        row.resolve = resolve;
-        await getChildTable({ categoryId: row.id, categoryName: row.name, projectId: useProject().projectId }, resolve);
       },
     },
   };

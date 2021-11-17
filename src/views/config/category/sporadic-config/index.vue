@@ -8,21 +8,22 @@
     <dialog-modify
       v-if="modifyDialogShow"
       v-model="modifyDialogShow"
-      :update-row="parentRow"
+      :update-row="rowData"
       @save="updateFeesCategoriesList"
     ></dialog-modify>
-    <dialog-new-type v-if="newDialogShow" v-model="newDialogShow" :update-row="childRow"></dialog-new-type>
+    <dialog-new-type v-if="newDialogShow" v-model="newDialogShow" :update-row="rowData"></dialog-new-type>
   </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import { getRandomCode } from '@/api/common';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogModify from './component/DialogModify.vue';
   import DialogNewType from './component/DialogNewType.vue';
-  import { deleteChildRow } from './service/interactors.js';
+  // import { deleteChildRow } from './service/interactors.js';
 
   export default {
     components: {
@@ -36,8 +37,7 @@
       return {
         modifyDialogShow: false,
         newDialogShow: false,
-        parentRow: null,
-        childRow: null,
+        rowData: null,
       };
     },
     methods: {
@@ -50,48 +50,33 @@
        * @edit 修改
        * @delete 删除
        */
-      handleTableClick(action, row) {
+      async handleTableClick(action, row) {
         switch (action) {
-          case 'create':
-            this.parentRow = null;
+          case 'create-category':
+            this.rowData = null;
             this.newDialogShow = true;
             break;
-          case 'createProject':
-            this.parentRow = { ...row, isEdit: false };
+          case 'edit-category':
+            console.log(row, 'row');
+            this.rowData = { ...row, isEdit: false };
+            this.newDialogShow = true;
+            break;
+          case 'create-product':
+            console.log(row, 'row');
+            const { data } = await getRandomCode();
+            this.rowData = { code: data, isEdit: false };
             this.modifyDialogShow = true;
             break;
-          case 'edit':
-            console.log('edit');
-            this.parentRow = { ...row, isEdit: true };
+          case 'edit-product':
+            this.rowData = { ...row, isEdit: true };
             this.modifyDialogShow = true;
             break;
-          case 'detail':
-            this.parentRow = { ...row, detail: true, isEdit: true };
-            this.modifyDialogShow = true;
-            break;
-          case 'delete':
-            this.deleteData({ id: row.id });
-            break;
-          case 'createChild':
-            this.childRow = { categoryId: row.id, categoryName: row.name, isEnergy: row.isEnergy, resolve: row.resolve };
-            this.newDialogShow = true;
-            break;
-          case 'childEdit':
-            this.childRow = { ...row, isEdit: true };
-            this.newDialogShow = true;
-            break;
-          case 'childDetail':
-            this.childRow = { ...row, detail: true, isEdit: true };
-            this.newDialogShow = true;
-            break;
-          case 'childDelete':
-            deleteChildRow(row);
-            this.updateFeesCategoriesList();
-            break;
-          case 'link':
-            this.childRow = { ...row };
-            this.linkDialogShow = true;
-            break;
+          // case 'delete-category':
+          //   this.deleteData({ id: row.id, typeName: 'config-sporadic-config-category' });
+          //   break;
+          // case 'delete-product':
+          //   this.deleteData({ id: row.id, typeName: 'config-sporadic-config-product' });
+          //   break;
           default:
             break;
         }
@@ -99,7 +84,7 @@
 
       // 保存后，更新筛选项收费类型
       updateFeesCategoriesList() {
-        this.$refs.searchForm.getFeesCategoriesList();
+        this.$refs.searchForm.getTableList();
       },
     },
   };

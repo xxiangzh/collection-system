@@ -14,6 +14,8 @@ const urls = {
   'charge-type': 'fee/category/save',
   'receivable-config': 'receivable/config/save',
   'share-way': 'shareRule/save',
+  'config-sporadic-config-category': 'cal/fee/odd/category/save',
+  'config-sporadic-config-product': 'cal/fee/odd/product/save',
 };
 
 export default {

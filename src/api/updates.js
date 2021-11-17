@@ -18,6 +18,8 @@ const urls = {
   'receivable-detail': 'receivable/adjust/one',
   'share-way': '/shareRule/update',
   'falsify-detail': 'penal/batchReduction',
+  'config-sporadic-config-category': 'cal/fee/odd/category/update',
+  'config-sporadic-config-product': 'cal/fee/odd/product/update',
 };
 
 export default {

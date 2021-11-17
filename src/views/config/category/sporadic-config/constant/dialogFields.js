@@ -1,17 +1,9 @@
-/*
- * @Author: your name
- * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2021-11-11 11:02:12
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\parentFields.js
- */
 export const RULES = {};
 
 export const FIELD_LIST = [
   {
     label: '收费类别',
-    value: 'name',
+    value: 'categoryName',
     type: 'input',
     required: true,
     el: {
@@ -21,7 +13,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收费项',
-    value: 'code',
+    value: 'productName',
     type: 'input',
     required: true,
     el: {
@@ -39,7 +31,7 @@ export const FIELD_LIST = [
   },
   {
     label: '计算精度',
-    value: 'type',
+    value: 'caLPrecision',
     type: 'select',
     list: 'feeCategoriesTypeList',
     defaultProps: {
@@ -52,7 +44,7 @@ export const FIELD_LIST = [
   },
   {
     label: '是否提成',
-    value: 'isEnergy1',
+    value: 'isDeduct',
     type: 'slot',
     className: 'form-col-start-1',
     el: {
@@ -61,7 +53,7 @@ export const FIELD_LIST = [
   },
   {
     label: '临时收费',
-    value: 'isEnergy1',
+    value: 'isTemp',
     type: 'slot',
     className: 'form-col-start-1',
     el: {
@@ -70,7 +62,7 @@ export const FIELD_LIST = [
   },
   {
     label: '移动收费',
-    value: 'isEnergy1',
+    value: 'isMobile',
     type: 'slot',
     className: 'form-col-start-1',
     el: {
@@ -79,7 +71,7 @@ export const FIELD_LIST = [
   },
   {
     label: '备注',
-    value: 'code1',
+    value: 'description',
     type: 'input',
     el: {
       type: 'textarea',
@@ -90,7 +82,7 @@ export const FIELD_LIST = [
   },
   {
     label: '是否启用',
-    value: 'isEnergy',
+    value: 'isEnabled',
     type: 'slot',
     className: 'form-col-start-1',
     el: {
@@ -112,7 +104,7 @@ export const FIELD_LIST = [
 export const FIELD_NEW_TYPE = [
   {
     label: '收费类别',
-    value: 'categoryName',
+    value: 'name',
     type: 'input',
     required: true,
     el: {
@@ -121,7 +113,7 @@ export const FIELD_NEW_TYPE = [
   },
   {
     label: '编码',
-    value: 'taxCode',
+    value: 'code',
     type: 'input',
     required: true,
     el: {

@@ -24,6 +24,8 @@ const urls = {
   'falsify-detail': 'penal/page',
   'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
+  'config-sporadic-config': 'cal/fee/odd/category/page',
+  'config-sporadic-valuation': '',
 };
 
 export default {

@@ -1,19 +1,6 @@
 <template>
   <div class="search-form">
-    <!-- <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      inline
-      label-width="100px"
-      max-height="540px"
-      @handleClick="handleClick"
-    > -->
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
-    <!-- </elm-form> -->
   </div>
 </template>
 
@@ -25,24 +12,16 @@
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {
-          feesCategoriesList: [],
-        },
+        listTypeInfo: {},
         formData: {
           data: {
-            categoryId: '',
+            name: '',
           },
           fieldList: [
             {
-              label: '收费类别',
-              value: 'categoryId',
-              type: 'select',
-              hidden: true,
-              list: 'feesCategoriesList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
+              label: '收费项',
+              value: 'name',
+              type: 'input',
               el: {
                 clearable: true,
               },
