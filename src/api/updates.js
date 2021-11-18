@@ -19,6 +19,7 @@ const urls = {
   'share-way': '/shareRule/update',
   'falsify-detail': 'penal/batchReduction',
   'config-charge-set': 'config/charge/config/update',
+  'config-charge-account': 'config/charge/account/update',
 };
 
 export default {

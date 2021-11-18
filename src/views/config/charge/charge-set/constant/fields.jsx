@@ -5,6 +5,7 @@ export const FIELD_LIST = [
     label: '租户名称',
     value: 'tenantName',
     type: 'input',
+    show: false,
     el: {
       disabled: true,
     },
@@ -19,8 +20,9 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
+    show: false,
     el: {
-      disabled: true,
+      filterable: true,
       clearable: true,
     },
   },
@@ -42,7 +44,7 @@ export const FIELD_LIST = [
     label: '支付机构',
     value: 'payChannel',
     type: 'select',
-    list: 'payingAgencyList',
+    list: 'payingChannelList',
     required: true,
     defaultProps: {
       label: 'label',
@@ -54,7 +56,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-银行',
-    value: 'isIncludeZeroCustomer',
+    value: 'accounts',
     type: 'select',
     list: 'accountBankList',
     required: true,
@@ -68,7 +70,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-微信',
-    value: 'isIncludeZeroCustomer',
+    value: 'accounts',
     type: 'select',
     list: 'accountWxList',
     required: true,
@@ -82,7 +84,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-支付宝',
-    value: 'isIncludeZeroCustomer',
+    value: 'accounts',
     type: 'select',
     list: 'accountAlipayList',
     required: true,

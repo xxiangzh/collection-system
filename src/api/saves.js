@@ -17,6 +17,7 @@ const urls = {
   'config-collection-org': 'config/collection/config/save',
   'config-collection-merchant': 'config/collection/config/save',
   'config-charge-set': 'config/charge/config/save',
+  'config-charge-account': 'config/charge/account/save',
 };
 
 export default {

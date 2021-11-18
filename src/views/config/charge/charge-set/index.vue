@@ -10,6 +10,7 @@
 </template>
 
 <script>
+  import { mapState } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -29,6 +30,11 @@
         uData: null,
       };
     },
+    computed: {
+      ...mapState({
+        userData: (state) => state.user.userData,
+      }),
+    },
     methods: {
       /**
        * @create 新增
@@ -38,12 +44,12 @@
       handleTable(action, row) {
         console.log(action, row);
         switch (action) {
-          case 'create':
-            this.uData = null;
+          case 'create-tenant':
+            this.uData = { type: 'tenant', tenantName: this.userData.tenantName };
             this.dialogShow = true;
             break;
           case 'create-project':
-            this.uData = null;
+            this.uData = { type: 'project' };
             this.dialogShow = true;
             break;
           case 'edit':

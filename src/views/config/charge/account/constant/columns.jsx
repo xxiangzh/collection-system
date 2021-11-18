@@ -1,52 +1,69 @@
+import { ISENABLEDLIST } from '@/enums/commonEnum';
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
 export const COLUMNS = [
   {
     label: '账户名称',
     prop: 'accountName',
     showOverflowTooltip: true,
+    minWidth: '150',
   },
   {
     label: '开户行',
-    prop: 'chargeChannelText',
+    prop: 'accountTypeText',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.accountTypeText || '-'}</span>,
+    minWidth: '150',
   },
   {
     label: '账户号',
-    prop: 'payChannelText',
+    prop: 'accountNo',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.accountNo || '-'}</span>,
+    minWidth: '150',
   },
   {
     label: 'APPID',
-    prop: 'accountNames',
+    prop: 'userName',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.userName || '-'}</span>,
+    minWidth: '150',
   },
   {
     label: '密钥',
-    prop: 'shareMoneyMethodText',
+    prop: 'password',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.password || '-'}</span>,
+    minWidth: '150',
   },
   {
     label: '创建人',
     prop: 'createBy',
     showOverflowTooltip: true,
+    minWidth: '150',
   },
   {
     label: '创建时间',
     prop: 'createTime',
     showOverflowTooltip: true,
+    minWidth: '180',
   },
   {
     label: '最后修改人',
     prop: 'updateBy',
     showOverflowTooltip: true,
+    minWidth: '150',
   },
   {
     label: '最后修改时间',
     prop: 'updateTime',
     showOverflowTooltip: true,
+    minWidth: '180',
   },
   {
     label: '状态',
     prop: 'isEnabled',
     showOverflowTooltip: true,
+    render: (h, { row }) => <ElmBadge status={row.isEnabled ? 'success' : 'error'} text={ISENABLEDLIST[row.isEnabled]?.label} />,
   },
 ];

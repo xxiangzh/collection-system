@@ -5,6 +5,10 @@
  *  DUESRC 应收来源
  *  SHTYPE 分摊方式
  *  SHBASE 分摊基数类型
+ *  ACCTTP 账户类型
+ *  PAYCHL 支付机构/支付通道
+ *  CHRCHL 收费渠道
+ *  MNYMTH 资金管理方式
  */
 export default {
   SPTPE: {
@@ -35,6 +39,26 @@ export default {
   SHBASE: {
     commit: 'SET_SHARE_TYPE_ENUMS',
     state: 'sharetypeEnums',
+    option: {},
+  },
+  ACCTTP: {
+    commit: 'SET_ACCOUNT_TYPE_ENUMS',
+    state: 'accountTypeEnums',
+    option: {},
+  },
+  PAYCHL: {
+    commit: 'SET_PAY_CHANNEL_ENUMS',
+    state: 'payChannelEnums',
+    option: {},
+  },
+  CHRCHL: {
+    commit: 'SET_CHARGE_CHANNEL_ENUMS',
+    state: 'chargeChannelEnums',
+    option: {},
+  },
+  MNYMTH: {
+    commit: 'SET_FUND_MANAGE_ENUMS',
+    state: 'fundManageEnums',
     option: {},
   },
 };
