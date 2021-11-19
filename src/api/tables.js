@@ -30,6 +30,7 @@ const urls = {
   'config-charge-set': 'config/charge/config/page',
   'config-sporadic-config': 'cal/fee/odd/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
+  'config-charge-account': 'config/charge/account/page',
 };
 
 export default {

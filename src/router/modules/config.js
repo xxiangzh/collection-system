@@ -82,6 +82,14 @@ export default [
               typeName: 'config-receivable-date',
             },
           },
+          {
+            path: '/config/share-rule',
+            component: () => import('@/views/config/receivable/share-rule/index.vue'),
+            meta: {
+              title: '分摊方案',
+              typeName: 'share-rule',
+            },
+          },
         ],
       },
       {

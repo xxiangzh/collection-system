@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2021-11-18 15:00:16
+ * @LastEditTime: 2021-11-19 09:57:50
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
@@ -14,6 +14,11 @@
  *  SHTYPE 分摊方式
  *  SHBASE 分摊基数类型
  *  CALPMT 计价方式
+ *  ACCTTP 账户类型
+ *  PAYCHL 支付机构/支付通道
+ *  CHRCHL 收费渠道
+ *  MNYMTH 资金管理方式
+ *  PAYSCH 账户类型
  */
 export default {
   SPTPE: {
@@ -49,6 +54,31 @@ export default {
   CALPMT: {
     commit: 'SET_VALUATION_TYPE_ENUMS',
     state: 'sporadicEnums',
+    option: {},
+  },
+  ACCTTP: {
+    commit: 'SET_ACCOUNT_TYPE_ENUMS',
+    state: 'accountTypeEnums',
+    option: {},
+  },
+  PAYCHL: {
+    commit: 'SET_PAY_CHANNEL_ENUMS',
+    state: 'payChannelEnums',
+    option: {},
+  },
+  CHRCHL: {
+    commit: 'SET_CHARGE_CHANNEL_ENUMS',
+    state: 'chargeChannelEnums',
+    option: {},
+  },
+  MNYMTH: {
+    commit: 'SET_FUND_MANAGE_ENUMS',
+    state: 'fundManageEnums',
+    option: {},
+  },
+  PAYSCH: {
+    commit: 'SET_PAY_METHOD_ENUMS',
+    state: 'payMethodEnums',
     option: {},
   },
 };

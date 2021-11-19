@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  arrearsDetailTable: 'bop-charge/arrears/detail',
+  getByProject: 'receivable/config/getByProject',
 };
 
 export default {

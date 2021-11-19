@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <!-- <search-form /> -->
     <div class="table-content">
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
@@ -12,13 +12,13 @@
 <script>
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import SearchForm from './component/SearchForm.vue';
+  // import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
 
   export default {
     components: {
       pageTable,
-      SearchForm,
+      // SearchForm,
       DialogForm,
       pageOperation,
     },

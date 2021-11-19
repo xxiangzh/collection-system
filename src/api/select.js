@@ -166,7 +166,15 @@ export default {
     return request({
       url: `${base}/config/charge/bank/list`,
       method: 'post',
-      data,
+      data: data || null,
+    });
+  },
+  // 收款账户
+  chargeAccountList(data) {
+    return request({
+      url: `${base}/config/charge/account/list`,
+      method: 'post',
+      data: data || null,
     });
   },
 

@@ -19,6 +19,11 @@
         @handleClick="handleClick"
         @handleChange="handleChange"
       >
+        <template v-slot:form-isEnabled>
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+            >{{ i.label }}
+          </el-radio>
+        </template>
       </elm-form>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -30,6 +35,9 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProjectList } from '@/hooks/event/useProject';
+  import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -44,20 +52,21 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          tenementList: [],
-          channelList: [],
-          fundManageList: [],
-          payingAgencyList: [],
+          projectList: [], // 项目
+          channelList: [], // 渠道
+          payingChannelList: [], // 支付机构
+          fundManageList: [], // 资金管理方式
+          orList: ISENABLEDLIST,
         },
         form: {
-          sendTime: '',
-          receivableObjectNameNo: '',
-          pushType: '',
-          isIncludeZeroCustomer: '',
-          isIncludeCurPeriod: '',
-          pushScope: '',
-          pushScopeType: '',
-          pushTargetList: [],
+          tenantName: '',
+          projectId: '',
+          chargeChannel: '',
+          payChannel: '',
+          accounts: '',
+          shareMoneyMethod: '',
+          type: '',
+          isEnabled: true,
         },
         formData: {
           ref: null,
@@ -69,7 +78,11 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '修改收费配置' : '新建收费配置';
+        if (this.updateRow.type === 'tenant') {
+          return this.updateRow?.isEdit ? '修改租户设置' : '新建租户设置';
+        } else {
+          return this.updateRow?.isEdit ? '修改项目设置' : '新建项目设置';
+        }
       },
     },
     async created() {
@@ -77,6 +90,19 @@
         ...this.form,
         ...this.updateRow,
       };
+      if (this.form.type === 'tenant') {
+        this.formData.fieldList[0].show = true;
+        this.formData.fieldList[1].show = false;
+      } else {
+        this.formData.fieldList[0].show = false;
+        this.formData.fieldList[1].show = true;
+        const { projectList } = await useProjectList();
+        this.listTypeInfo.projectList = projectList;
+      }
+      this.listTypeInfo.channelList = await useDictionary('CHRCHL');
+      this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+      this.listTypeInfo.fundManageList = await useDictionary('MNYMTH');
+      this.getSelectData({ apiName: 'chargeAccountList' });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

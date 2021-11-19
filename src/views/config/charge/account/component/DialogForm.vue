@@ -3,7 +3,7 @@
     @close="handleClick('cancel')"
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog arrearage"
+    class="normal-dialog"
     :visible.sync="dialogVisible"
     width="455px"
   >
@@ -15,10 +15,15 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="150px"
+        label-width="120px"
         @handleClick="handleClick"
         @handleChange="handleChange"
       >
+        <template v-slot:form-isEnabled>
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+            >{{ i.label }}
+          </el-radio>
+        </template>
       </elm-form>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -29,7 +34,9 @@
 </template>
 
 <script lang="jsx">
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { mapActions } from 'vuex';
+  import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -44,20 +51,19 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          tenementList: [],
-          channelList: [],
-          fundManageList: [],
-          payingAgencyList: [],
+          accountTypeList: [],
+          bankList: [],
+          payMethodList: [],
+          orList: ISENABLEDLIST,
         },
         form: {
-          sendTime: '',
-          receivableObjectNameNo: '',
-          pushType: '',
-          isIncludeZeroCustomer: '',
-          isIncludeCurPeriod: '',
-          pushScope: '',
-          pushScopeType: '',
-          pushTargetList: [],
+          accountType: '',
+          accountName: '',
+          bankCode: '',
+          accountNo: '',
+          userName: '',
+          password: '',
+          isEnabled: true,
         },
         formData: {
           ref: null,
@@ -73,6 +79,9 @@
       },
     },
     async created() {
+      this.listTypeInfo.payMethodList = await useDictionary('ACCTTP');
+      this.listTypeInfo.bankList = await this.getSelectData({ apiName: 'bankList' });
+      this.listTypeInfo.accountTypeList = await useDictionary('PAYSCH');
       this.form = {
         ...this.form,
         ...this.updateRow,
@@ -86,14 +95,21 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      async getSelect() {
-        console.log(222);
-      },
       handleChange(evName, value) {
         console.log(value);
-        switch (evName) {
-          default:
-            break;
+        if (evName === 'accountType') {
+          switch (value) {
+            case 'BANK':
+              this.formData.fieldList[3].show = true;
+              this.formData.fieldList[5].show = false;
+              this.formData.fieldList[6].show = false;
+              break;
+            default:
+              this.formData.fieldList[3].show = false;
+              this.formData.fieldList[5].show = true;
+              this.formData.fieldList[6].show = true;
+              break;
+          }
         }
       },
       // 处理表单点击事件
@@ -132,18 +148,3 @@
     },
   };
 </script>
-
-<style lang="scss">
-  .arrearage {
-    .el-dialog__body {
-      position: relative;
-    }
-    .sub-descript {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-      margin: 0px;
-      width: 100%;
-    }
-  }
-</style>

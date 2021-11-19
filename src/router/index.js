@@ -1,7 +1,7 @@
 import Vue from 'vue';
 import VueRouter from 'vue-router';
 
-import rule from './modules/rule';
+// import rule from './modules/rule';
 import receivable from './modules/receivable';
 import charge from './modules/charge';
 import errorPage from './modules/error-page';
@@ -22,7 +22,7 @@ const defaultRoute = {
         title: '首页',
       },
     },
-    ...rule,
+    // ...rule,
     ...receivable,
     ...charge,
     ...config,

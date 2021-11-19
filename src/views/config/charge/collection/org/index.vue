@@ -6,7 +6,10 @@
         <div class="bg-purple">
           <ul class="collection-org-header">
             <li>广州银联</li>
-            <li>优先<el-switch v-model="uData.isPrior" class="ml-10" @change="handleSwitchChange(0)"> </el-switch></li>
+            <li
+              >优先<el-switch v-model="uData.isPrior" class="ml-10" @change="handleSwitchChange(0)" :disabled="!uData.id">
+              </el-switch
+            ></li>
           </ul>
           <ul>
             <li>子商户号：</li>
@@ -37,7 +40,11 @@
         <div class="bg-purple w-85">
           <ul class="collection-org-header">
             <li>金融联</li>
-            <li>优先<el-switch v-model="bankData.isPrior" class="ml-10" @change="handleSwitchChange(1)"> </el-switch></li>
+            <li
+              >优先
+              <el-switch v-model="bankData.isPrior" class="ml-10" @change="handleSwitchChange(1)" :disabled="!bankData.id">
+              </el-switch
+            ></li>
           </ul>
           <ul>
             <li>所属城市：</li>
@@ -83,8 +90,9 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
+  import { getByProject } from './service/interactors';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
@@ -103,10 +111,16 @@
         uData: {
           isEnabledName: '',
           isPrior: false,
+          collectionTime: '',
+          periodType: '',
+          collectionDate: '',
         },
         bankData: {
           isEnabledName: '',
           isPrior: false,
+          collectionTime: '',
+          periodType: '',
+          collectionDate: '',
         },
       };
     },
@@ -116,25 +130,74 @@
         isLoading: (state) => state.common.isLoading,
       }),
     },
-    created() {
-      this.uData = this.tableData && this.tableData.length ? this.tableData[0] : this.uData;
-      this.bankData = this.tableData && this.tableData.length ? this.tableData[1] : this.bankData;
+    async created() {
+      const data = await getByProject();
+      this.uData = {
+        ...this.uData,
+        collectionDate: data.payDate,
+        periodType: data.period,
+        collectionTime: !data.periodText
+          ? ''
+          : data.period === 'MONTH'
+          ? `每${data.periodText}${data.payDate}日`
+          : `每${data.periodText}首月${data.payDate}日`,
+      };
+      this.bankData = {
+        ...this.bankData,
+        collectionDate: data.payDate,
+        periodType: data.period,
+        collectionTime: !data.periodText
+          ? ''
+          : data.period === 'MONTH'
+          ? `每${data.periodText}${data.payDate}日`
+          : `每${data.periodText}首月${data.payDate}日`,
+      };
+    },
+    watch: {
+      tableData: {
+        async handler() {
+          if (!this.tableData || !this.tableData.length) return false;
+          const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
+          const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
+          this.uData = {
+            ...this.uData,
+            ...uData,
+            isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
+          };
+          this.bankData = {
+            ...this.bankData,
+            ...bankData,
+            isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
+          };
+          console.log(this.tableData, 'dkoj');
+        },
+        deep: true,
+      },
     },
     methods: {
-      // ...mapActions('isEnable', ['enableData']),
-      handleSwitchChange(val) {
-        if (val === 0) {
-          this.bankData.isPrior = !this.uData.isPrior;
-        } else {
-          this.uData.isPrior = !this.bankData.isPrior;
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      async handleSwitchChange(val) {
+        if (this.bankData.id && this.uData.id) {
+          if (val === 0) {
+            this.bankData.isPrior = !this.uData.isPrior;
+          } else {
+            this.uData.isPrior = !this.bankData.isPrior;
+          }
         }
+        await this.handleSave({
+          params: val === 0 ? this.uData : this.bankData,
+          text: '设置成功',
+        });
       },
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
-      handleClick(action) {
+      async handleClick(action) {
+        console.log(this.uData, 'uData');
         switch (action) {
           case 'org-edit':
             this.dialogShow = true;

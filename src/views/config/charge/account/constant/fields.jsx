@@ -3,10 +3,26 @@ export const RULES = {};
 export const FIELD_LIST = [
   {
     label: '账户类型',
-    value: 'chargeChannel',
+    value: 'accountType',
     type: 'select',
-    list: 'channelList',
+    list: 'accountTypeList',
     required: true,
+    event: 'accountType',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '支付子通道',
+    value: 'accountType',
+    type: 'select',
+    list: 'payMethodList',
+    required: true,
+    event: 'accountType',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -17,49 +33,54 @@ export const FIELD_LIST = [
   },
   {
     label: '账户名称',
-    value: 'tenantName',
+    value: 'accountName',
     type: 'input',
+    required: true,
     el: {
-      disabled: true,
+      clearable: true,
     },
   },
   {
     label: '开户行',
-    value: 'projectId',
+    value: 'bankCode',
     type: 'select',
-    list: 'projectList',
-    required: true,
+    list: 'bankList',
+    show: false,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
     el: {
-      disabled: true,
       clearable: true,
     },
   },
   {
     label: '账户号',
-    value: 'tenantName',
+    value: 'accountNo',
     type: 'input',
+    required: true,
     el: {
-      disabled: true,
+      clearable: true,
     },
   },
   {
     label: 'APPID',
-    value: 'tenantName',
+    value: 'userName',
     type: 'input',
+    required: true,
+    show: false,
     el: {
-      disabled: true,
+      clearable: true,
     },
   },
   {
     label: '密钥',
-    value: 'tenantName',
+    value: 'password',
     type: 'input',
+    show: false,
+    required: true,
     el: {
-      disabled: true,
+      clearable: true,
     },
   },
   {
