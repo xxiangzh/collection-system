@@ -9,6 +9,7 @@
  *  PAYCHL 支付机构/支付通道
  *  CHRCHL 收费渠道
  *  MNYMTH 资金管理方式
+ *  PAYSCH 账户类型
  */
 export default {
   SPTPE: {
@@ -59,6 +60,11 @@ export default {
   MNYMTH: {
     commit: 'SET_FUND_MANAGE_ENUMS',
     state: 'fundManageEnums',
+    option: {},
+  },
+  PAYSCH: {
+    commit: 'SET_PAY_METHOD_ENUMS',
+    state: 'payMethodEnums',
     option: {},
   },
 };

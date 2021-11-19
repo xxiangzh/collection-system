@@ -61,6 +61,7 @@
           shopperName: '',
           shopperAccount: '',
           collectionTime: '',
+          collectionOrg: 'FINANCE_UNION',
           isEnabled: true,
         },
         formData: {
@@ -77,7 +78,13 @@
       },
     },
     async created() {
-      this.form = { ...this.form, ...this.updateRow, projectId: useProject().projectId, projectName: useProject().projectName };
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        projectId: useProject().projectId,
+        projectName: useProject().projectName,
+        shopperPasswordReset: this.updateRow.shopperPassword,
+      };
       this.listTypeInfo.citysList = await this.getSelectData({ apiName: 'listCitiesByBank' });
       this.listTypeInfo.banksList = await this.getSelectData({ apiName: 'bankList' });
     },
@@ -96,6 +103,7 @@
                   params: {
                     ...this.form,
                   },
+                  text: this.updateRow.id ? '修改成功' : '新建成功',
                 });
                 this.$emit('input', false);
               }

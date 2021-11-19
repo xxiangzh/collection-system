@@ -53,6 +53,7 @@
         listTypeInfo: {
           accountTypeList: [],
           bankList: [],
+          payMethodList: [],
           orList: ISENABLEDLIST,
         },
         form: {
@@ -78,8 +79,9 @@
       },
     },
     async created() {
-      this.listTypeInfo.accountTypeList = await useDictionary('ACCTTP');
+      this.listTypeInfo.payMethodList = await useDictionary('ACCTTP');
       this.listTypeInfo.bankList = await this.getSelectData({ apiName: 'bankList' });
+      this.listTypeInfo.accountTypeList = await useDictionary('PAYSCH');
       this.form = {
         ...this.form,
         ...this.updateRow,
@@ -95,11 +97,19 @@
       }),
       handleChange(evName, value) {
         console.log(value);
-        switch (evName) {
-          case 'accountType':
-            break;
-          default:
-            break;
+        if (evName === 'accountType') {
+          switch (value) {
+            case 'BANK':
+              this.formData.fieldList[3].show = true;
+              this.formData.fieldList[5].show = false;
+              this.formData.fieldList[6].show = false;
+              break;
+            default:
+              this.formData.fieldList[3].show = false;
+              this.formData.fieldList[5].show = true;
+              this.formData.fieldList[6].show = true;
+              break;
+          }
         }
       },
       // 处理表单点击事件

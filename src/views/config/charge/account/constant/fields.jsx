@@ -17,6 +17,21 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '支付子通道',
+    value: 'accountType',
+    type: 'select',
+    list: 'payMethodList',
+    required: true,
+    event: 'accountType',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '账户名称',
     value: 'accountName',
     type: 'input',
@@ -30,6 +45,7 @@ export const FIELD_LIST = [
     value: 'bankCode',
     type: 'select',
     list: 'bankList',
+    show: false,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -42,6 +58,7 @@ export const FIELD_LIST = [
     label: '账户号',
     value: 'accountNo',
     type: 'input',
+    required: true,
     el: {
       clearable: true,
     },
@@ -50,6 +67,8 @@ export const FIELD_LIST = [
     label: 'APPID',
     value: 'userName',
     type: 'input',
+    required: true,
+    show: false,
     el: {
       clearable: true,
     },
@@ -58,6 +77,8 @@ export const FIELD_LIST = [
     label: '密钥',
     value: 'password',
     type: 'input',
+    show: false,
+    required: true,
     el: {
       clearable: true,
     },

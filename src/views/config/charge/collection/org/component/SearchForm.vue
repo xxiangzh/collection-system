@@ -3,28 +3,16 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
-
   export default {
     name: 'SearchForm',
     data() {
       return {
         listTypeInfo: {},
         formData: {
-          data: {
-            tenantId: '',
-          },
+          data: {},
           fieldList: [],
         },
       };
-    },
-    computed: {
-      ...mapState({
-        userData: (state) => state.user.userData,
-      }),
-    },
-    created() {
-      this.formData.data.tenantId = this.userData.tenantId;
     },
   };
 </script>

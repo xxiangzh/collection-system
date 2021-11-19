@@ -1,5 +1,5 @@
 <template>
-  <div class="collection-org">
+  <div class="collection-org" v-loading="isLoading">
     <el-row>
       <el-col :span="24">
         <div class="bg-purple">
@@ -29,7 +29,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import DialogForm from './component/DialogForm.vue';
 
   export default {
@@ -42,8 +42,26 @@
         uData: {},
       };
     },
+    computed: {
+      ...mapState({
+        tableData: (state) => state.table.tableData,
+        isLoading: (state) => state.common.isLoading,
+      }),
+    },
+    created() {
+      this.getTableList();
+    },
     methods: {
-      ...mapActions('isEnable', ['enableData']),
+      ...mapActions('table', ['getTableData']),
+      async getTableList() {
+        await this.getTableData();
+        if (this.tableData && this.tableData.length) {
+          this.uData = {
+            ...this.uData,
+            ...this.tableData[0],
+          };
+        }
+      },
       /**
        * @create 新增
        * @edit 修改
