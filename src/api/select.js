@@ -169,4 +169,13 @@ export default {
       data,
     });
   },
+
+  // 零星收费列表
+  getSporadicCategoryList(data) {
+    return request({
+      url: `${base}/cal/fee/odd/category/list`,
+      method: 'post',
+      data,
+    });
+  },
 };

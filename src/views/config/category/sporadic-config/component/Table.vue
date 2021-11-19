@@ -11,7 +11,7 @@
       ref="table"
       max-height="540px"
       :columns="columns"
-      :data="[]"
+      :data="tableData"
       :total="total"
       :highlight-current-row="false"
       row-key="id"

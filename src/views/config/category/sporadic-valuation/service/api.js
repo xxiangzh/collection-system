@@ -11,9 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  getShareStatistics: 'share/shareStatistics',
-  generateShareDetail: 'share/generateShare',
-  generateReceivable: 'share/generateReceivable',
+  getProductListByCategory: 'cal/fee/odd/product/list',
 };
 
 export default {

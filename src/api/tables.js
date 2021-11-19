@@ -29,7 +29,7 @@ const urls = {
   'config-collection-merchant': 'config/collection/config/listForTenant',
   'config-charge-set': 'config/charge/config/page',
   'config-sporadic-config': 'cal/fee/odd/category/page',
-  'config-sporadic-valuation': '',
+  'config-sporadic-valuation': 'cal/fee/odd/rule/page',
 };
 
 export default {

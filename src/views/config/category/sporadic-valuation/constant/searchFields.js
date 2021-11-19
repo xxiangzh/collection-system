@@ -1,11 +1,9 @@
 export const FIELD_LIST = [
   {
-    label: '公司名称',
-    value: 'companyId',
+    label: '收费类别',
+    value: 'categoryId',
     type: 'select',
-    list: 'companyList',
-    hidden: true,
-    event: 'companyList',
+    list: 'categoryList',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -15,18 +13,10 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '城市',
-    value: 'cityCode',
-    type: 'slot',
-    hidden: true,
-  },
-  {
-    label: '项管中心',
-    value: 'masterOrganizationId',
+    label: '是否启用',
+    value: 'isEnabled',
     type: 'select',
-    event: 'projectManageList',
-    list: 'projectManageList',
-    hidden: true,
+    list: 'enableList',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -36,46 +26,192 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    event: 'projectId',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
-  {
-    label: '分摊方案',
-    value: 'shareRuleId',
-    type: 'select',
-    list: 'shareRuleList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '名称',
+    value: 'name',
+    type: 'input',
     el: {
       clearable: true,
     },
-  },
-  {
-    label: '应收月份',
-    value: 'receivableDate',
-    type: 'slot',
-    hidden: true,
-    // list: 'sourceList',
-    // defaultProps: {
-    //   label: 'label',
-    //   value: 'value',
-    // },
-    // el: {
-    //   clearable: true,
-    // },
   },
   {
     type: 'button',
     className: 'form-item--btns',
   },
+];
+
+// export const typeObj = {
+//   value: 'FIXED',
+// };
+
+export const FORM_FIELD_LIST = [
+  {
+    label: '计价方案名称',
+    value: 'name',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '编码',
+    value: 'code',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收费类别',
+    value: 'categoryId',
+    type: 'select',
+    list: 'categoryList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    event: 'categoryEvent',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productId',
+    type: 'select',
+    list: 'productList',
+    defaultProps: {
+      label: 'productName',
+      value: 'id',
+    },
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '计价方式',
+    value: 'valuationType',
+    type: 'select',
+    list: 'valuationTypeList',
+    event: 'valuationTypeEvent',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  /* ---------------------- 固定收费 ---------------------*/
+  {
+    // 固定收费
+    show_flag: 'FIXED',
+    label: '单价',
+    value: 'price',
+    type: 'input',
+    show: true,
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  /* ---------------------- 单价收费 ---------------------*/
+  {
+    //  单价收费
+    show_flag: 'UNIT',
+    label: '单价',
+    value: 'price',
+    type: 'slot',
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    // 单价收费
+    show_flag: 'UNIT',
+    label: '最低价格',
+    value: 'minAmount',
+    type: 'input',
+    required: true,
+    show: false,
+    el: {
+      clearable: true,
+    },
+  },
+  /* ---------------------- 阶梯收费 ---------------------*/
+  {
+    // 阶梯收费
+    show_flag: 'LADDER',
+    label: '单位',
+    value: 'unit',
+    type: 'select',
+    list: 'unitList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    // 阶梯图
+    show_flag: 'LADDER',
+    label: '',
+    value: 'ladderPrice',
+    type: 'slot',
+    show: false,
+    required: true,
+    className: 'ladder-price',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    // 除固定收费外的其他收费方式
+    show_flag: 'LADDER',
+    label: '最低价格',
+    value: 'minAmount',
+    type: 'input',
+    required: true,
+    show: false,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '备注',
+    value: 'description',
+    type: 'input',
+    el: {
+      type: 'textarea',
+      rows: 3,
+      'show-word-limit': true,
+      maxlength: '200',
+    },
+  },
+  {
+    label: '是否启用',
+    value: 'isEnabled',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+  },
+  // {
+  //   type: 'button',
+  //   className: 'form-item--btns',
+  // },
+];
+export const RULES = {};
+export const BTN_LIST = [
+  { label: '提 交', type: 'primary', event: 'save' },
+  { label: '取 消', event: 'cancel' },
 ];

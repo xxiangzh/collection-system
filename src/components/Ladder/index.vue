@@ -1,6 +1,6 @@
 <template>
   <div class="ladder-main" :class="{ 'ladder-disabled': disabled }">
-    <div class="ladder-tip"><span>*</span>区间用量包含下限用量不包含上限用量</div>
+    <div class="ladder-tip"><span>*</span>{{ note.headerText }}</div>
     <div class="ladder-content">
       <el-form :model="form" ref="ladder" label-width="0px" class="ladder" :disabled="disabled">
         <div class="ladder-item" v-for="(item, index) in data" :key="index">
@@ -8,7 +8,7 @@
           <div class="ladder-item-num first" v-if="index === 0">0</div>
           <!-- 表单 -->
           <el-form-item v-else :prop="`data.${index}.start`" class="ladder-item-num" :rules="rules.start">
-            阶梯用量<el-input-number v-model="item.start" :controls="false" :precision="2"
+            {{ note.splitText }}<el-input-number v-model="item.start" :controls="false" :precision="2"
           /></el-form-item>
           <el-form-item :prop="`data.${index}.price`" class="ladder-item-input" :rules="rules.price">
             单价{{ index + 1 }}<el-input-number v-model="item.price" :controls="false" :precision="2" @blur="handleBlur" />
@@ -28,12 +28,21 @@
   export default {
     props: {
       value: {
-        type: Array,
-        default: () => [],
+        type: Array || Object,
+        // default: () => [],
       },
       disabled: {
         type: Boolean,
         default: false,
+      },
+      note: {
+        type: Object,
+        default: () => {
+          return {
+            headerText: '区间用量包含下限用量不包含上限用量',
+            splitText: '阶梯用量',
+          };
+        },
       },
     },
     data() {

@@ -22,7 +22,7 @@
           inline
         ></elm-form>
         <div class="">
-          <el-button type="primary" size="small" @click="showAddDialog">+ 添加</el-button>
+          <el-button type="primary" size="small" @click="dialogAddShow = true">+ 添加</el-button>
           <el-button size="small" @click="dialogVisible = false">取消</el-button>
         </div>
       </div>
@@ -41,7 +41,7 @@
         <el-button size="small" @click="dialogVisible = false">取消</el-button>
       </span>
     </el-dialog>
-    <dialog-add-project v-if="dialogShow" v-model="dialogShow"></dialog-add-project>
+    <dialog-add-project v-if="dialogAddShow" v-model="dialogAddShow" @refreshList="getTableList"></dialog-add-project>
   </div>
 </template>
 
@@ -71,7 +71,7 @@
     data() {
       return {
         dialogVisible: true,
-        dialogShow: true,
+        dialogAddShow: false,
         /* ---------------------- 搜索区域 ---------------------*/
         listTypeInfo: {
           projectList: {}, // 物业项目
@@ -125,7 +125,6 @@
                     type="text"
                     size="small"
                     onClick={() => {
-                      console.log(row);
                       // this.handleDetail(params.row);
                     }}
                   >
@@ -163,10 +162,6 @@
     mounted() {},
 
     methods: {
-      showAddDialog() {
-        this.dialogShow = true;
-        console.log(this.dialogShow);
-      },
       getTableList() {},
       // 处理表单点击事件
       handleClick(evName) {
@@ -183,7 +178,6 @@
             });
             break;
           case 'cancel':
-            console.log('cancel');
             this.formData.ref.resetFields();
             this.$emit('input', false);
             break;

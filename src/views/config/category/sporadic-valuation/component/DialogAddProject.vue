@@ -1,15 +1,16 @@
 <template>
   <div>
     <el-dialog
-      title="分配项目"
+      title="添加项目"
       lock-scroll
       class="normal-dialog"
-      :visible.sync="dialogVisible"
+      custom-class="reset-style"
+      append-to-body
+      width="490px"
+      :visible.sync="dialogAddShow"
       @close="$emit('input', false)"
-      width="1300px"
     >
-      <div class="second-title"> 计价方案：装修恢复保证金 </div>
-      <div class="search-content">
+      <div class="dialog-content">
         <elm-form
           :ref-obj.sync="formData.ref"
           :data="formData.data"
@@ -21,31 +22,28 @@
           label-width="auto"
           inline
         ></elm-form>
-        <div class="">
-          <el-button type="primary" size="small">+ 添加</el-button>
-          <el-button size="small" @click="dialogVisible = false">取消</el-button>
-        </div>
+        <elm-table
+          border
+          :columns="columns"
+          :data="tableData"
+          :total="total"
+          :listQuery.sync="params"
+          :queryParams="GLOBAL.queryField"
+          :highlight-current-row="false"
+          row-key="id"
+          @pageChange="getTableList"
+        />
       </div>
-      <elm-table
-        border
-        @pageChange="getTableList"
-        :columns="columns"
-        :data="tableData"
-        :total="total"
-        :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
-        :highlight-current-row="false"
-      />
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" size="small">提交</el-button>
-        <el-button size="small" @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" size="small" @click="handleClick('confirm')">确认选择</el-button>
+        <el-button size="small" @click="dialogAddShow = false">取消</el-button>
       </span>
     </el-dialog>
   </div>
 </template>
 
 <script lang="jsx">
-  import { COLUMNS_ALLOT } from '../constant/columns';
+  import { getProjectList, addProjectBatch } from '../service/interactors';
 
   export default {
     name: 'shareDialogConfirm',
@@ -64,7 +62,7 @@
 
     data() {
       return {
-        dialogVisible: true,
+        dialogAddShow: true,
         /* ---------------------- 搜索区域 ---------------------*/
         listTypeInfo: {
           projectList: {}, // 物业项目
@@ -76,14 +74,8 @@
           fieldList: [
             {
               label: '物业项目',
-              value: 'projectId',
+              value: 'name',
               type: 'input',
-              // list: 'projectList',
-              // defaultProps: {
-              //   label: 'label',
-              //   value: 'value',
-              // },
-              // required: true,
               el: {
                 clearable: false,
               },
@@ -94,49 +86,23 @@
             },
           ],
           rules: {},
-          btnList: [
-            { label: '查 询', type: 'primary', event: 'save' },
-            // { label: '取 消', event: 'cancel' },
-          ],
+          btnList: [{ label: '查 询', type: 'primary', event: 'save' }],
 
           data: {
-            projectId: '', // 物业项目
-            shareRuleId: '', // 分摊方案
-            receivableDate: '', // 月份
+            name: '',
           },
         },
         /* ---------------------- table ---------------------*/
         columns: [
-          ...COLUMNS_ALLOT,
           {
-            label: '操作',
-            width: '100px',
-            render: (h, { row }) => {
-              return (
-                <div class="action">
-                  <el-button
-                    type="text"
-                    size="small"
-                    onClick={() => {
-                      console.log(row);
-                      // this.handleDetail(params.row);
-                    }}
-                  >
-                    修改
-                  </el-button>
-                  <el-button
-                    type="text"
-                    size="small"
-                    onClick={() => {
-                      console.log(row);
-                      // this.handleDetail(params.row);
-                    }}
-                  >
-                    删除
-                  </el-button>
-                </div>
-              );
-            },
+            type: 'selection',
+            width: 50,
+            reserveSelection: true,
+          },
+          {
+            label: '物业项目',
+            prop: 'projectName',
+            showOverflowTooltip: true,
           },
         ],
         tableData: [],
@@ -147,32 +113,35 @@
         },
       };
     },
-    computed: {
-      monthDate() {
-        return this.updateRow.month.split('-')[1];
-      },
+    computed: {},
+
+    mounted() {
+      this.getTableList();
     },
 
-    mounted() {},
-
     methods: {
-      getTableList() {},
+      // 获取表格数据
+      async getTableList() {
+        this.tableData = await getProjectList(this.formData.data);
+      },
+
+      // 确认添加
+      async handleAdd() {
+        await addProjectBatch();
+        this.$emit('refreshList');
+      },
+
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
-          case 'save':
-            this.formData.ref.validate(async (valid) => {
-              if (valid) {
-                // await generateShare({
-                //   ...this.formData.data,
-                // });
-                // }
-                this.$emit('input', false);
-              }
-            });
+          case 'search':
+            this.getTableList();
+            break;
+          case 'confirm':
+            this.handleAdd();
+            this.$emit('input', false);
             break;
           case 'cancel':
-            console.log('cancel');
             this.formData.ref.resetFields();
             this.$emit('input', false);
             break;
@@ -186,18 +155,8 @@
 
 <style lang="scss" scoped>
   .normal-dialog {
-    ::v-deep .el-dialog__footer {
-      text-align: center;
-    }
-    .second-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1b355a;
-    }
-    .search-content {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
+    .dialog-content {
+      padding: 0 10px;
     }
   }
 </style>

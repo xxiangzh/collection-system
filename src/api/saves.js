@@ -19,6 +19,7 @@ const urls = {
   'config-charge-set': 'config/charge/config/save',
   'config-sporadic-config-category': 'cal/fee/odd/category/save',
   'config-sporadic-config-product': 'cal/fee/odd/product/save',
+  'config-sporadic-valuation': 'cal/fee/odd/rule/save',
 };
 
 export default {

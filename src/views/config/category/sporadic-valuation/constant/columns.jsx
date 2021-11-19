@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-11-15 14:02:25
+ * @LastEditTime: 2021-11-18 17:58:55
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
@@ -9,57 +9,90 @@
 export const COLUMNS = [
   {
     label: '方案编码',
-    prop: 'projectName',
+    // prop: 'code',
+    render: (h, params) => {
+      return h('span', {}, params.row.code ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '计价方案名称',
-    prop: 'receivableDate',
+    // prop: 'name',
+    render: (h, params) => {
+      return h('span', {}, params.row.name ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '收费类别',
-    prop: 'shareRuleName',
+    // prop: 'categoryName',
+    render: (h, params) => {
+      return h('span', {}, params.row.categoryName ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '收费项',
-    prop: 'shareNo',
+    // prop: 'productName',
+    render: (h, params) => {
+      return h('span', {}, params.row.productName ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '计价方式',
-    prop: 'productName',
+    // prop: 'valuationType',
+    render: (h, params) => {
+      return h('span', {}, params.row.valuationTypeText ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '收费标签',
-    prop: 'shareUsage',
+    // prop: 'label',
+    render: (h, params) => {
+      return h('span', {}, params.row.label ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '计量单位',
-    prop: 'amount',
+    // prop: 'unit',
+    render: (h, params) => {
+      return h('span', {}, params.row.unitText ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '单价',
-    prop: 'shareRatio',
+    // prop: 'price',
+    render: (h, params) => {
+      return h('span', {}, params.row.price ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '最低价格',
-    prop: 'shareAmount',
+    // prop: 'minAmount',
+    render: (h, params) => {
+      return h('span', {}, params.row.minAmount ?? '-');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '是否启用',
-    prop: 'auditStatusText',
+    // prop: 'isEnabled',
+    render: (h, params) => {
+      return h('span', {}, params.row.isEnabled ? '是' : '否');
+    },
     showOverflowTooltip: true,
   },
   {
     label: '备注',
-    prop: 'no',
+    // prop: 'description',
+    render: (h, params) => {
+      return h('span', {}, params.row.description);
+    },
     showOverflowTooltip: true,
   },
 ];
