@@ -17,46 +17,6 @@ export default [
       //   },
       // },
       // {
-      //   path: '/charge/collecting-layout',
-      //   component: () => import('@/layouts/BlankLayout.vue'),
-      //   redirect: '/charge/collecting',
-      //   meta: {
-      //     title: '托收管理',
-      //   },
-      // },
-      // {
-      //   path: '/charge/collecting',
-      //   redirect: '/charge/collecting/manage',
-      //   component: () => import('@/layouts/horizontalLayout.vue'),
-      //   meta: {
-      //     isHidden: true,
-      //     activeMenu: '/charge/collecting-layout',
-      //     tabsEnum: tabsEnum.collection,
-      //   },
-      //   children: [
-      //     {
-      //       path: '/charge/collecting/manage',
-      //       component: () => import('@/views/charge/collecting/manage/index.vue'),
-      //       meta: {
-      //         title: '托收管理',
-      //         typeName: 'charge-type',
-      //         activeMenu: '/charge/collecting-layout',
-      //         isHiddenTitle: true,
-      //       },
-      //     },
-      //     {
-      //       path: '/charge/collecting/config',
-      //       component: () => import('@/views/charge/collecting/config/index.vue'),
-      //       meta: {
-      //         title: '托收配置',
-      //         typeName: 'charge-link',
-      //         activeMenu: '/charge/collecting-layout',
-      //         isHiddenTitle: true,
-      //       },
-      //     },
-      //   ],
-      // },
-      // {
       //   path: '/charge/monthly',
       //   component: () => import('@/views/charge/monthly/index.vue'),
       //   meta: {
@@ -64,6 +24,7 @@ export default [
       //     typeName: 'receivable-monthly',
       //   },
       // },
+      // 常规收款
       {
         path: '/charge/basic/layout',
         redirect: '/charge/basic',
@@ -113,6 +74,7 @@ export default [
           },
         ],
       },
+      // 零星
       {
         path: '/charge/sporadic/layout',
         redirect: '/charge/sporadic',
@@ -157,6 +119,56 @@ export default [
               title: '零星调账单',
               typeName: 'charge-sporadic-adjust',
               activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
+      },
+      // 托收管理
+      {
+        path: '/charge/collection-layout',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        redirect: '/charge/collection',
+        meta: {
+          title: '托收管理',
+        },
+      },
+      {
+        path: '/charge/collection',
+        redirect: '/charge/collection/manage',
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/collection-layout',
+          tabsEnum: tabsEnum.collection,
+        },
+        children: [
+          {
+            path: '/charge/collection/manage',
+            component: () => import('@/views/charge/collection/manage/index.vue'),
+            meta: {
+              title: '托收管理',
+              typeName: 'charge-collection-manage',
+              activeMenu: '/charge/collection-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/collection/operation',
+            component: () => import('@/views/charge/collection/operation/index.vue'),
+            meta: {
+              title: '手动托收',
+              activeMenu: '/charge/collection-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/collection/sign',
+            component: () => import('@/views/charge/collection/sign/index.vue'),
+            meta: {
+              title: '托收签约',
+              typeName: 'charge-collection-sign',
+              activeMenu: '/charge/collection-layout',
               isHiddenTitle: true,
             },
           },

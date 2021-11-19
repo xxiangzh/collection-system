@@ -29,15 +29,21 @@ export default {
   ],
   collection: [
     {
-      path: '/charge/collecting/manage',
+      path: '/charge/collection/manage',
       meta: {
         title: '托收管理',
       },
     },
     {
-      path: '/charge/collecting/config',
+      path: '/charge/collection/operation',
       meta: {
-        title: '托收配置',
+        title: '手动托收',
+      },
+    },
+    {
+      path: '/charge/collection/sign',
+      meta: {
+        title: '托收签约',
       },
     },
   ],

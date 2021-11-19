@@ -28,6 +28,8 @@ const urls = {
   'config-collection-merchant': 'config/collection/config/listForTenant',
   'config-charge-set': 'config/charge/config/page',
   'config-charge-account': 'config/charge/account/page',
+  'charge-collection-manage': 'chr/collection/page',
+  'charge-collection-sign': 'chr/collectioncontract/sign',
 };
 
 export default {

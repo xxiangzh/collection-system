@@ -3,8 +3,26 @@ export const RULES = {};
 export const FIELD_LIST = [
   {
     label: '物业项目',
-    value: 'sendTime',
-    type: 'select',
+    value: 'projectName',
+    type: 'input',
+    required: true,
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收费对象',
+    value: 'objectName',
+    type: 'input',
+    required: true,
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productNames',
+    type: 'input',
     required: true,
     el: {
       disabled: true,
@@ -12,40 +30,45 @@ export const FIELD_LIST = [
   },
   {
     label: '客户名称',
-    value: 'smsTemplateText',
-    type: 'select',
+    value: 'customerName',
+    type: 'input',
     required: true,
     el: {
       disabled: true,
     },
   },
   {
-    label: '资金管理方式',
-    value: 'pushType',
-    type: 'select',
+    label: '证件号',
+    value: 'certNo',
+    type: 'input',
     required: true,
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '支付机构',
-    value: 'isIncludeZeroCustomer',
-    type: 'select',
-    required: true,
-    el: {
-      disabled: true,
-    },
   },
   {
     label: '托收机构',
-    value: 'isIncludeCurPeriod',
+    value: 'collectionOrgText',
     type: 'input',
+    required: true,
+    el: {
+      disabled: true,
+    },
   },
   {
-    label: '托收商户号',
-    value: 'pushRangeType',
+    label: '开户银行',
+    value: 'bankCode',
     type: 'input',
+    required: true,
+  },
+  {
+    label: '持卡人姓名',
+    value: 'bankAccountName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '银行卡号',
+    value: 'bankAccount',
+    type: 'input',
+    required: true,
   },
 ];
 

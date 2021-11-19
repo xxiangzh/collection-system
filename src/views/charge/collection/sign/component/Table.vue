@@ -2,7 +2,7 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      托收管理 <span>{{ total }}</span> 条
+      托收签约 <span>{{ total }}</span> 条
     </div>
     <elm-table
       border
@@ -28,9 +28,6 @@
       ...mapState({
         total: (state) => state.table.total,
         // tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          arrearsAmount: state.statistics.statistData?.arrearsAmount || 0,
-        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -44,30 +41,23 @@
     },
     data() {
       return {
-        tableData: [
-          {
-            projectName: '1',
-          },
-        ],
+        tableData: [{ name: 1 }],
         columns: [
           ...COLUMNS,
           {
             label: '操作',
-            width: 100,
+            width: 150,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-dropdown on-command={this.handleCommand}>
-                    <el-button type="text" size="medium">
-                      <i class="el-icon-paperclip"></i>附件<i class="el-icon-arrow-down el-icon--right"></i>
-                    </el-button>
-                    <el-dropdown-menu slot="dropdown">
-                      <el-dropdown-item command={row}>报盘报文</el-dropdown-item>
-                      <el-dropdown-item command={row}>回盘报文</el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    修改
+                  </el-button>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                    日志
+                  </el-button>
                 </div>
               );
             },

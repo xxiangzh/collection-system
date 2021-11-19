@@ -102,7 +102,7 @@
       this.listTypeInfo.channelList = await useDictionary('CHRCHL');
       this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
       this.listTypeInfo.fundManageList = await useDictionary('MNYMTH');
-      this.getSelectData({ apiName: 'chargeAccountList' });
+      // this.getSelectData({ apiName: 'chargeAccountList', params: { accountType: 'BANK' } });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

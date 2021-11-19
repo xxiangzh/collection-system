@@ -2,33 +2,27 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-tip v-if="dialogTipShow" v-model="dialogTipShow" :type="uData.type"></dialog-tip>
   </div>
 </template>
 
 <script>
   import pageTable from './component/Table.vue';
-  import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogTip from './component/DialogTip.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
       DialogForm,
-      DialogTip,
-      pageOperation,
     },
     data() {
       return {
         dialogShow: false,
-        dialogTipShow: false,
+        dialogLogShow: false,
         uData: null,
       };
     },
@@ -41,13 +35,18 @@
       handleTable(action, row) {
         console.log(action, row);
         switch (action) {
-          case 'offer': // 批量报盘
-            this.dialogTipShow = true;
-            this.uData = { type: action };
+          case 'create':
+            this.uData = null;
+            this.dialogShow = true;
             break;
-          case 'counteroffer': // 批量回盘
-            this.dialogTipShow = true;
-            this.uData = { type: action };
+          case 'edit':
+            this.uData = { ...row, isEdit: true };
+            this.dialogShow = true;
+            break;
+          case 'cancellation':
+            break;
+          case 'log':
+            this.dialogLogShow = true;
             break;
           default:
             break;

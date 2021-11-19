@@ -1,13 +1,6 @@
 <template>
-  <el-dialog
-    @close="handleClick('cancel')"
-    :title="dialogTitle"
-    lock-scroll
-    class="normal-dialog"
-    :visible.sync="dialogVisible"
-    width="455px"
-  >
-    <div class="link-dialog">
+  <div class="collection-operation">
+    <div class="collection-operation-form">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -15,65 +8,49 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="150px"
+        label-width="130px"
         @handleClick="handleClick"
         @handleChange="handleChange"
       >
+        <template v-slot:form-isCollectPenal>
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+            >{{ i.label }}
+          </el-radio>
+        </template>
       </elm-form>
     </div>
-    <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提交</el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
-    </span>
-  </el-dialog>
+  </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
-  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
 
   export default {
-    name: 'DialogForm',
-    props: {
-      updateRow: {
-        type: Object,
-        default: () => {},
-      },
-    },
     data() {
       return {
         dialogVisible: true,
         listTypeInfo: {
           orList: OR,
+          collectionOrgList: [],
+          cityList: [],
+          projectList: [],
         },
         form: {
-          sendTime: '',
-          receivableObjectNameNo: '',
-          pushType: '',
-          isIncludeZeroCustomer: '',
-          isIncludeCurPeriod: '',
-          pushScope: '',
-          pushScopeType: '',
-          pushTargetList: [],
+          collectionOrg: '',
+          cityCode: '',
+          projectId: '',
+          shopperName: '',
+          collectionMonth: '',
+          isCollectPenal: '',
         },
         formData: {
           ref: null,
           rules: RULES,
-          btnList: [],
+          btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
-      };
-    },
-    computed: {
-      dialogTitle() {
-        return this.updateRow?.isEdit ? '修改收费配置' : '新建收费配置';
-      },
-    },
-    async created() {
-      this.form = {
-        ...this.form,
-        ...this.updateRow,
       };
     },
     methods: {
@@ -97,16 +74,14 @@
                 await this.handleUpdate({
                   params: {
                     ...this.form,
-                    receivableId: this.updateRow.id,
                   },
+                  text: '手动托收成功',
                 });
-                this.$emit('input', false);
               }
             });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
-            this.$emit('input', false);
             break;
           default:
             break;
@@ -115,3 +90,27 @@
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep .elm-form {
+    .el-form-item {
+      margin-bottom: 24px;
+      &__content {
+        .el-input,
+        .el-select,
+        .el-textarea,
+        .el-cascader {
+          width: 300px;
+        }
+      }
+    }
+  }
+  .collection-operation {
+    background: #fff;
+    height: calc(100vh - 170px);
+    position: relative;
+    &-form {
+      padding: 40px;
+    }
+  }
+</style>

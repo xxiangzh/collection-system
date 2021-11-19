@@ -17,7 +17,7 @@
         :list-type-info="listTypeInfo"
         label-width="120px"
         @handleClick="handleClick"
-        @handleChange="handleChange"
+        @handleEvent="handleChange"
       >
         <template v-slot:form-isEnabled>
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
@@ -53,7 +53,7 @@
         listTypeInfo: {
           accountTypeList: [],
           bankList: [],
-          payMethodList: [],
+          paySubChannelList: [],
           orList: ISENABLEDLIST,
         },
         form: {
@@ -64,6 +64,7 @@
           userName: '',
           password: '',
           isEnabled: true,
+          paySubChannel: '',
         },
         formData: {
           ref: null,
@@ -79,13 +80,16 @@
       },
     },
     async created() {
-      this.listTypeInfo.payMethodList = await useDictionary('ACCTTP');
-      this.listTypeInfo.bankList = await this.getSelectData({ apiName: 'bankList' });
-      this.listTypeInfo.accountTypeList = await useDictionary('PAYSCH');
+      this.listTypeInfo.accountTypeList = await useDictionary('ACCTTP');
+      this.listTypeInfo.bankList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
+      this.listTypeInfo.paySubChannelList = await useDictionary('PAYSCH');
+      console.log(this.listTypeInfo.bankList, 'this.listTypeInfo.paySubChannelList');
       this.form = {
         ...this.form,
         ...this.updateRow,
       };
+      console.log(this.form);
+      this.handleChange('accountType', this.form.accountType);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -96,7 +100,7 @@
         handleUpdate: 'updateData',
       }),
       handleChange(evName, value) {
-        console.log(value);
+        console.log(evName, value);
         if (evName === 'accountType') {
           switch (value) {
             case 'BANK':
@@ -118,6 +122,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                this.form.bankName = this.listTypeInfo.bankList[this.form.bankCode]?.label;
                 // 修改
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({

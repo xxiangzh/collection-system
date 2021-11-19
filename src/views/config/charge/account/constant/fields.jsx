@@ -18,11 +18,10 @@ export const FIELD_LIST = [
   },
   {
     label: '支付子通道',
-    value: 'accountType',
+    value: 'paySubChannel',
     type: 'select',
-    list: 'payMethodList',
+    list: 'paySubChannelList',
     required: true,
-    event: 'accountType',
     defaultProps: {
       label: 'label',
       value: 'value',
