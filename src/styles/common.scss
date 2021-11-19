@@ -232,6 +232,21 @@ $dimensions: (
   text-align: center;
 }
 
+// 标注
+.badge {
+  background-color: #f55023;
+  border-radius: 10px;
+  color: #fff;
+  display: inline-block;
+  font-size: 10px;
+  height: 16px;
+  line-height: 16px;
+  padding: 0 5px;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
 // 过渡动画
 .fade-transform-leave-active,
 .fade-transform-enter-active {
@@ -246,4 +261,13 @@ $dimensions: (
 .fade-transform-leave-to {
   opacity: 0;
   transform: translateX(30px);
+}
+
+// 圆点，标记点
+.mark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #26bdb7;
 }

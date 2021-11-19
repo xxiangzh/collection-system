@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2021-10-12 09:58:08
+ * @LastEditTime: 2021-11-19 09:57:50
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\enums\dictionaryEnum.js
+ */
 /**
  *  SPTPE	空间类型
  *  CSTUT 用量单位
@@ -5,6 +13,7 @@
  *  DUESRC 应收来源
  *  SHTYPE 分摊方式
  *  SHBASE 分摊基数类型
+ *  CALPMT 计价方式
  *  ACCTTP 账户类型
  *  PAYCHL 支付机构/支付通道
  *  CHRCHL 收费渠道
@@ -40,6 +49,11 @@ export default {
   SHBASE: {
     commit: 'SET_SHARE_TYPE_ENUMS',
     state: 'sharetypeEnums',
+    option: {},
+  },
+  CALPMT: {
+    commit: 'SET_VALUATION_TYPE_ENUMS',
+    state: 'sporadicEnums',
     option: {},
   },
   ACCTTP: {

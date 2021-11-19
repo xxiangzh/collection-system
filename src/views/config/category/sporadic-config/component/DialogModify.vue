@@ -9,7 +9,7 @@
   >
     <elm-form
       :ref-obj.sync="formData.ref"
-      :data="form"
+      :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
@@ -17,16 +17,26 @@
     >
       <!-- @handleClick="handleClick" -->
       <!-- :btnList="formData.btnList" -->
-      <template v-slot:form-isEnergy>
-        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
+      <template v-slot:form-isDeduct>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isDeduct" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
+      <template v-slot:form-isTemp>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isTemp" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
+      <template v-slot:form-isMobile>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isMobile" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
+      <template v-slot:form-isEnabled>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isEnabled" :label="i.value">{{
           i.label
         }}</el-radio>
         <div v-if="updateRow && updateRow.isEdit" class="form-text">如选否，零星收费类别选取不到该项目</div>
-      </template>
-      <template v-slot:form-isEnergy1>
-        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
-          i.label
-        }}</el-radio>
       </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
@@ -39,7 +49,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
-  import { RULES, BTN_LIST, FIELD_LIST } from '../constant/dialogFields.js';
+  import { RULES, FIELD_LIST } from '../constant/dialogFields.js';
 
   export default {
     name: 'DialogForm',
@@ -58,35 +68,41 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          feesRulesList: [],
+          // feesRulesList: [],
           orList: OR,
-          feeCategoriesTypeList: [],
-        },
-        form: {
-          code: '',
-          isEnergy: false,
-          name: '',
-          type: '',
+          // feeCategoriesTypeList: [],
         },
         formData: {
           ref: null,
           rules: RULES,
+          data: {
+            categoryId: '',
+            categoryName: '',
+            code: '',
+            description: '',
+            id: '',
+            precision: '',
+            isMobile: false,
+            isDeduct: false,
+            isEnabled: false,
+            isTemp: false,
+            name: '',
+          },
           // btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
       };
     },
-    async created() {
-      if (this.updateRow?.detail) {
-        this.formData.btnList = [];
-      } else {
-        this.formData.btnList = BTN_LIST;
-      }
-      this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({ apiName: 'feeCategoriesTypeList' });
-    },
-    mounted() {
+    created() {},
+    async mounted() {
       if (this.updateRow?.isEdit) {
-        this.form = {
+        this.formData.data = {
+          ...this.formData.data,
+          ...this.updateRow,
+        };
+      } else {
+        this.formData.data = {
+          ...this.formData.data,
           ...this.updateRow,
         };
       }
@@ -109,18 +125,18 @@
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({
                     params: {
-                      ...this.form,
-                      id: this.updateRow.id,
+                      ...this.formData.data,
+                      // id: this.updateRow.id,
                     },
                   });
                 } else {
                   await this.handleSave({
                     params: {
-                      ...this.form,
+                      ...this.formData.data,
                     },
                   });
                 }
-                this.$emit('save');
+                // this.$emit('save');
                 this.$emit('input', false);
               }
             });

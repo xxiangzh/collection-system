@@ -20,6 +20,7 @@ const urls = {
   'falsify-customer': 'penal/customerStatistics',
   'receivable-payment-notice': 'payment/notice/statistics',
   'receivable-arrearage': 'arrears/statistics',
+  // 'receivable-share-detail': 'shareMonth/statistics', // 分摊明细无需使用
 };
 
 export default {

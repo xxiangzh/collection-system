@@ -1,26 +1,28 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-10-29 09:26:25
+ * @LastEditTime: 2021-11-05 16:53:12
+ * @LastEditors: your name
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\views\charge\collecting\manage\index.vue
+-->
 <template>
   <div>
     <search-form />
     <div class="table-content">
       <page-table @action="handleTable" />
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-tip v-if="dialogTipShow" v-model="dialogTipShow" :type="uData.type"></dialog-tip>
   </div>
 </template>
 
 <script>
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
-  import DialogForm from './component/DialogForm.vue';
-  import DialogTip from './component/DialogTip.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
-      DialogForm,
-      DialogTip,
     },
     data() {
       return {

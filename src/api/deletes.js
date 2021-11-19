@@ -13,6 +13,8 @@ const { base } = service;
 const urls = {
   'config-basic-config': 'fee/category/delete',
   'share-way': 'shareRule/delete',
+  // 'config-sporadic-config-category': 'cal/fee/odd/category/delete',
+  // 'config-sporadic-config-product': 'cal/fee/odd/product/delete',
 };
 
 export default {

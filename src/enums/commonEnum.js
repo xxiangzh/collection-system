@@ -1,20 +1,20 @@
-export const OR = {
-  true: {
+export const OR = [
+  {
     label: '是',
     value: true,
   },
-  false: {
+  {
     label: '否',
     value: false,
   },
-};
+];
 export const OR_NUM = {
   1: {
-    label: '是',
+    label: '启用',
     value: 1,
   },
   0: {
-    label: '否',
+    label: '禁用',
     value: 0,
   },
 };

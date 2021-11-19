@@ -59,7 +59,7 @@ export default [
           },
           {
             path: '/config/category/sporadic-valuation',
-            component: () => import('@/views/config/category/sporadic-config/index.vue'),
+            component: () => import('@/views/config/category/sporadic-valuation/index.vue'),
             meta: {
               title: '零星计价方案',
               typeName: 'config-sporadic-valuation',
@@ -80,6 +80,14 @@ export default [
             meta: {
               title: '应收日期配置',
               typeName: 'config-receivable-date',
+            },
+          },
+          {
+            path: '/config/share-rule',
+            component: () => import('@/views/config/receivable/share-rule/index.vue'),
+            meta: {
+              title: '分摊方案',
+              typeName: 'share-rule',
             },
           },
         ],

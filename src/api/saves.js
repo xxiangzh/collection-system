@@ -17,6 +17,9 @@ const urls = {
   'config-collection-org': 'config/collection/config/save',
   'config-collection-merchant': 'config/collection/config/save',
   'config-charge-set': 'config/charge/config/save',
+  'config-sporadic-config-category': 'cal/fee/odd/category/save',
+  'config-sporadic-config-product': 'cal/fee/odd/product/save',
+  'config-sporadic-valuation': 'cal/fee/odd/rule/save',
   'config-charge-account': 'config/charge/account/save',
 };
 

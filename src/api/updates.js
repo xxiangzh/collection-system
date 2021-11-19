@@ -16,9 +16,11 @@ const urls = {
   'receivable-meter': 'dvc/meter/reading/update',
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
-  'share-way': '/shareRule/update',
+  'share-rule': 'shareRule/update',
   'falsify-detail': 'penal/batchReduction',
   'config-charge-set': 'config/charge/config/update',
+  'config-sporadic-config-category': 'cal/fee/odd/category/update',
+  'config-sporadic-config-product': 'cal/fee/odd/product/update',
   'config-charge-account': 'config/charge/account/update',
 };
 

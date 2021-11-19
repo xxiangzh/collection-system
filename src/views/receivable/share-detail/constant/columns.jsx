@@ -1,19 +1,29 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-10-19 09:57:23
- * @LastEditors: your name
+ * @LastEditTime: 2021-11-12 09:16:00
+ * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
  */
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
   },
   {
     label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '自动生成应收日期',
     prop: 'receivableDate',
     showOverflowTooltip: true,
   },
@@ -23,43 +33,8 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '分摊明细单号',
-    prop: 'shareNo',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '子收费类别',
-    prop: 'productName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '分摊用量',
-    prop: 'shareUsage',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '分摊总额',
-    prop: 'amount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '分摊比例',
-    prop: 'shareRatio',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '分摊金额',
-    prop: 'shareAmount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '状态',
-    prop: 'auditStatusText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收明细单号',
-    prop: 'no',
+    label: '分摊方式',
+    prop: 'typeText',
     showOverflowTooltip: true,
   },
 ];
