@@ -4,7 +4,7 @@
       <div class="bankBox">
         <div class="bankTitleBox">
           <span class="boxTitle">银行托收</span>
-          <el-checkbox :value="formData.data.isCollection" @change="changeBank" />
+          <el-checkbox :value="formData.data.isCollection" @change="changeBank" :disabled="$route.meta.typeName === 'detail'" />
         </div>
         <elm-form
           :ref-obj.sync="formData.ref.ReceiptsBillsBank"
@@ -21,7 +21,7 @@
       <div class="invoiceBox">
         <div>
           <span class="boxTitle">开票信息</span>
-          <el-radio-group :value="formData.data.invoiceType" @input="changeInvoice">
+          <el-radio-group :value="formData.data.invoiceType" @input="changeInvoice" :disabled="$route.meta.typeName === 'detail'">
             <el-radio :label="value" v-for="{ label, value } in invoiceTypeList" :key="value">{{ label }}</el-radio>
           </el-radio-group>
         </div>
@@ -37,6 +37,7 @@
         >
           <template v-slot:form-invoiceAttachmentUrls>
             <el-upload
+              :disabled="$route.meta.typeName === 'detail'"
               action="#"
               accept=".png, .jpeg, .jpg, .gif"
               multiple
@@ -48,7 +49,7 @@
               :on-success="handleSuccess"
               :file-list="formData.data.invoiceAttachmentUrlsFileList"
             >
-              <el-button size="small" type="primary">点击上传</el-button>
+              <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
             </el-upload>
           </template>
         </elm-form>
@@ -60,6 +61,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
+  import { deepClone } from '@/utils/util';
   import { FIELD_LIST_BANK_COLLECTION, FIELD_LIST_GENERAL_INVOICE, FIELD_LIST_SPECIAL_INVOICE } from '../constant/fields';
   import Api from '../service/api';
 
@@ -98,11 +100,29 @@
               this.fieldList.invoiceFieldList = [];
               break;
           }
+          // 详情时禁止更改
+          if (this.$route.meta.typeName === 'detail') {
+            this.fieldList.invoiceFieldList = deepClone(this.fieldList.invoiceFieldList).map((item) => {
+              return {
+                ...item,
+                el: { ...item.el, disabled: true },
+              };
+            });
+          }
         },
       },
       'formData.data.isCollection': {
         handler(val) {
           this.fieldList.bankFieldList = val ? FIELD_LIST_BANK_COLLECTION : [];
+          // 详情时禁止更改
+          if (this.$route.meta.typeName === 'detail') {
+            this.fieldList.bankFieldList = deepClone(this.fieldList.bankFieldList).map((item) => {
+              return {
+                ...item,
+                el: { ...item.el, disabled: true },
+              };
+            });
+          }
         },
       },
     },

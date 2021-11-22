@@ -14,6 +14,7 @@
       <template v-slot:form-rentDateMonth>
         <div style="display: flex">
           <el-input
+            :disabled="$route.meta.typeName === 'detail'"
             placeholder="请输入数字"
             type="number"
             style="flex-shrink: 0.7; margin-right: 10px"
@@ -24,6 +25,7 @@
             <template slot="append">月</template>
           </el-input>
           <el-input
+            :disabled="$route.meta.typeName === 'detail'"
             placeholder="请输入日期"
             type="number"
             :value="formData.data.rentDateDay"
@@ -35,6 +37,7 @@
       </template>
       <template v-slot:form-penalExceedDays>
         <el-input
+          :disabled="$route.meta.typeName === 'detail'"
           placeholder="请输入逾期天数"
           type="number"
           :value="formData.data.penalExceedDays"
@@ -49,6 +52,7 @@
 </template>
 
 <script lang="jsx">
+  import { deepClone } from '@/utils/util';
   import { FIELD_LIST_DETAIL_MESSAGE } from '../constant/fields';
   import Api from '../service/api';
 
@@ -122,6 +126,16 @@
         const activeStrArr = this.$route.meta.activeMenu.split('/');
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
         this.$set(this.formData.data, 'no', data);
+      }
+
+      // 详情时禁止更改
+      if (this.$route.meta.typeName === 'detail') {
+        this.fieldList = deepClone(this.fieldList).map((item) => {
+          return {
+            ...item,
+            el: { ...item.el, disabled: true },
+          };
+        });
       }
     },
   };

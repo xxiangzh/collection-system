@@ -14,6 +14,7 @@
     >
       <template v-slot:form-attachmentUrls>
         <el-upload
+          :disabled="$route.meta.typeName === 'detail'"
           action="#"
           accept=".pdf"
           multiple
@@ -25,7 +26,7 @@
           :on-success="handleSuccess"
           :file-list="formData.data.attachmentUrlsFileList"
         >
-          <el-button size="small" type="primary">点击上传</el-button>
+          <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
         </el-upload>
       </template>
     </elm-form>
@@ -88,9 +89,17 @@
       this.listTypeInfoList.industryList = await PromiseIndustry;
       this.listTypeInfoList.idTypeList = await PromiseIdType;
 
-      // 如果是续签或者变更时
-      const disabledProps = new Set(['projectId', 'renterId', 'agreeDate']);
-      if (this.$route.meta.typeName === 'detail-renew' || this.$route.meta.typeName === 'detail-modify') {
+      // 详情时禁止更改
+      if (this.$route.meta.typeName === 'detail') {
+        this.fieldList = deepClone(this.fieldList).map((item) => {
+          return {
+            ...item,
+            el: { ...item.el, disabled: true },
+          };
+        });
+      } else if (this.$route.meta.typeName === 'renew' || this.$route.meta.typeName === 'modify') {
+        // 如果是续签或者变更时
+        const disabledProps = new Set(['projectId', 'renterId', 'agreeDate']);
         this.fieldList = deepClone(this.fieldList).map((item) => {
           if (disabledProps.has(item.value)) item.el.disabled = true;
           return item;

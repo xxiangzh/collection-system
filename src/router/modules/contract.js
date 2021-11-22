@@ -63,13 +63,13 @@ export default [
         },
       },
       {
-        path: '/contract/multi/detail/edit/:id',
+        path: '/contract/multi/detail/update/:id',
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {
           isHidden: true,
           title: '编辑多经合同',
           activeMenu: '/contract/multi',
-          typeName: 'edit',
+          typeName: 'update',
         },
       },
       {
@@ -111,13 +111,13 @@ export default [
         },
       },
       {
-        path: '/contract/rent/detail/edit/:id',
+        path: '/contract/rent/detail/update/:id',
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {
           isHidden: true,
           title: '编辑租赁合同',
           activeMenu: '/contract/rent',
-          typeName: 'edit',
+          typeName: 'update',
         },
       },
       {

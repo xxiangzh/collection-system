@@ -105,7 +105,7 @@
                     type="text"
                     size="medium"
                     disabled={row.checkStatus !== 'NOAPPROVE'}
-                    on-click={() => this.detailRoute('edit', row.id)}
+                    on-click={() => this.detailRoute('update', row.id)}
                   >
                     编辑
                   </el-button>

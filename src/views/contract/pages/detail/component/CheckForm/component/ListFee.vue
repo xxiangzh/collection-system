@@ -1,9 +1,9 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" @click="addOne">追加一期</el-button>
-      <el-button @click="delLastOne">删除最后一期</el-button>
-      <el-button @click="deleteByContractId">删除全部未生效</el-button>
+      <el-button type="primary" @click="addOne" :disabled="$route.meta.typeName === 'detail'">追加一期</el-button>
+      <el-button @click="delLastOne" :disabled="$route.meta.typeName === 'detail'">删除最后一期</el-button>
+      <el-button @click="deleteByContractId" :disabled="$route.meta.typeName === 'detail'">删除全部未生效</el-button>
     </div>
     <el-form ref="formData" :model="formData">
       <elm-table
@@ -76,7 +76,7 @@
             label: '调整值',
             prop: 'adjustAmount',
             render: (h, { row, column }) => {
-              if (!row.realPayDate) {
+              if (!row.realPayDate && this.$route.meta.typeName !== 'detail') {
                 return (
                   <el-form-item prop={column.property}>
                     <el-input

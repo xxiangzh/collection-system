@@ -2,15 +2,17 @@
   <div>
     <checkForm :formList="formList" :formData.sync="formData" />
     <div class="foot-operation foot-operation-check">
-      <template v-if="$route.meta.activeMenu === '/contract/check'">
-        <el-button type="primary" @click="beforeSubmit('APPROVED')"
-          >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
-        >
-        <el-button type="danger" @click="beforeSubmit('REJECTED')"
-          >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
-        >
+      <template v-if="$route.meta.typeName !== 'detail'">
+        <template v-if="$route.meta.activeMenu === '/contract/check'">
+          <el-button type="primary" @click="beforeSubmit('APPROVED')"
+            >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
+          >
+          <el-button type="danger" @click="beforeSubmit('REJECTED')"
+            >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
+          >
+        </template>
+        <el-button v-else type="primary" @click="submit">提交</el-button>
       </template>
-      <el-button v-else type="primary" @click="submit">提交</el-button>
       <el-button @click="$router.go(-1)">取消</el-button>
     </div>
 

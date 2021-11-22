@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" @click="dialogShow = true">+ 添加子项</el-button>
+      <el-button :disabled="$route.meta.typeName === 'detail'" type="primary" @click="dialogShow = true">+ 添加子项</el-button>
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
     <el-form ref="formData" :model="formData">
@@ -42,6 +42,7 @@
         columns: [
           {
             type: 'selection',
+            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
           },
           {
             label: '序号',
@@ -59,6 +60,7 @@
               return (
                 <el-form-item prop={column.property}>
                   <el-select
+                    disabled={this.$route.meta.typeName === 'detail'}
                     type="text"
                     value={row[column.property]}
                     placeholder="请选择收费项目"
@@ -83,6 +85,7 @@
               return (
                 <el-form-item prop={column.property}>
                   <el-date-picker
+                    disabled={this.$route.meta.typeName === 'detail'}
                     value={row[column.property]}
                     type="date"
                     placeholder="请选择起租日期"
@@ -110,6 +113,7 @@
               return (
                 <el-form-item prop={column.property}>
                   <el-date-picker
+                    disabled={this.$route.meta.typeName === 'detail'}
                     value={row[column.property]}
                     type="date"
                     placeholder="请选择到租日期"
@@ -141,6 +145,7 @@
               return (
                 <el-form-item prop={column.property}>
                   <el-input
+                    disabled={this.$route.meta.typeName === 'detail'}
                     type="number"
                     value={row[column.property]}
                     placeholder="请输入租金单价"
