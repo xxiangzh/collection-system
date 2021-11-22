@@ -20,6 +20,9 @@ const urls = {
   'falsify-customer': 'penal/customerStatistics',
   'receivable-payment-notice': 'payment/notice/statistics',
   'receivable-arrearage': 'arrears/statistics',
+  'contract-check': 'contract/check/statisByCheckStatus',
+  'contract-multi': 'contract/multi/statisByStatus',
+  'contract-rent': 'contract/rent/statisByStatus',
 };
 
 export default {

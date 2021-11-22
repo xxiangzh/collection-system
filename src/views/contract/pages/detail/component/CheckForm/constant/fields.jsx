@@ -1,0 +1,324 @@
+export const FIELD_LIST_BASIC_MESSAGE = [
+  {
+    label: '物业项目',
+    value: 'projectId',
+    type: 'select',
+    required: true,
+    list: 'projectList',
+    event: 'projectId',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '乙方',
+    value: 'renterId',
+    type: 'select',
+    required: true,
+    list: 'tenantList',
+    event: 'renterId',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true
+    },
+  },
+  {
+    label: '所属行业',
+    value: 'renterIndustry',
+    type: 'select',
+    list: 'industryList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '联系电话',
+    value: 'renterMobile',
+    type: 'input',
+    el: {
+      clearable: true,
+      type: 'number'
+    },
+  },
+  {
+    label: '证件类型',
+    value: 'renterCertType',
+    type: 'select',
+    list: 'idTypeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '证件号码',
+    value: 'renterCertNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '证件地址',
+    value: 'renterCertAddress',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '合同签订日期',
+    value: 'agreeDate',
+    type: 'date',
+    required: true,
+    el: {
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+    },
+  },
+  {
+    label: '合同起止日期',
+    value: 'startEndDate',
+    type: 'date',
+    required: true,
+    el: {
+      type: 'daterange',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+    }
+  },
+  {
+    label: '相关附件',
+    value: 'attachmentUrls',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '备注',
+    value: 'remark',
+    type: 'input',
+    className: 'flex-grow',
+    el: {
+      clearable: true,
+    },
+  },
+]
+export const FIELD_LIST_DETAIL_MESSAGE = [
+  {
+    label: '合同编号',
+    value: 'no',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '业务员',
+    value: 'businessEmployeeId',
+    type: 'select',
+    list: 'employeeList',
+    defaultProps: {
+      label: 'name',
+      value: 'id',
+    },
+    el: {
+      clearable: true,
+      filterable: true
+    },
+  },
+  {
+    label: '甲方公司',
+    value: 'partaCompanyName',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+      disabled: true
+    },
+  },
+  {
+    label: '交租周期',
+    value: 'rentCycle',
+    type: 'input',
+    slot: 'append',
+    slotName: '个月',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'number'
+    },
+  },
+  {
+    label: '交租日期',
+    value: 'rentDateMonth',
+    type: 'slot',
+  },
+  {
+    label: '自动续约',
+    value: 'isAutoRenew',
+    type: 'select',
+    list: 'autoRenewList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      type: 'number'
+    },
+  },
+  {
+    label: '开始计算违约金',
+    value: 'penalExceedDays',
+    type: 'slot',
+    required: true,
+  },
+  {
+    label: '违约金比例',
+    value: 'penalRate',
+    type: 'input',
+    slot: 'append',
+    slotName: '%',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'number'
+    },
+  },
+  {
+    label: '',
+    value: '',
+    type: '',
+  },
+]
+export const FIELD_LIST_BANK_COLLECTION = [
+  {
+    label: '开户银行',
+    value: 'collectionBankId',
+    type: 'select',
+    required: true,
+    list: 'bankList',
+    event: 'collectionBankId',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true
+    },
+  },
+  {
+    label: '银行账户',
+    value: 'collectionBankAccountNo',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '银行代码',
+    value: 'collectionBankCode',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '开户名称',
+    value: 'collectionBankAccountName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+]
+export const FIELD_LIST_GENERAL_INVOICE = [
+  {
+    label: '纳税人名称',
+    value: 'invoiceTitle',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '纳税人识别号',
+    value: 'invoiceTaxIdNo',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+]
+export const FIELD_LIST_SPECIAL_INVOICE = [
+  {
+    label: '户名',
+    value: 'invoiceBankAccountName',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '开户银行',
+    value: 'invoiceBankName',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '开户行账号',
+    value: 'invoiceBankAccountNo',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '地址',
+    value: 'invoiceAddress',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '联系电话',
+    value: 'invoicePhone',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'number'
+    },
+  },
+  {
+    label: '附件图片',
+    value: 'invoiceAttachmentUrls',
+    type: 'slot',
+  },
+]
