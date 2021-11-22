@@ -1,27 +1,5 @@
 <template>
   <div>
-    <el-tabs
-      v-model="curTab"
-      type="card"
-      @tab-click="
-        () => {
-          delete params.contractStatus;
-          pageRefresh(curTab === 'ALL' ? { ...params } : { ...params, contractStatus: curTab });
-        }
-      "
-    >
-      <el-tab-pane
-        v-for="({ queryStatusText, queryStatus, total }, index) in statistData"
-        :key="index"
-        :label="queryStatusText"
-        :name="queryStatus"
-      >
-        <div slot="label">
-          {{ queryStatusText }}<span class="tabTotalCount">{{ total }}</span>
-        </div>
-      </el-tab-pane>
-    </el-tabs>
-    <el-button type="primary" style="margin-bottom: 10px" @click="$router.push(`${$route.path}/detail/add`)">+ 新建</el-button>
     <div class="table" v-loading="isLoading">
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
@@ -62,7 +40,6 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { MessageBox } from 'element-ui';
   import CommonApi from '@/views/contract/service/api';
   import { pageRefresh } from '@/views/contract/service/interactors';
   import { COLUMNS, LOGS_COLUMNS, REVISIONS_COLUMNS } from '../constant/columns';
@@ -73,19 +50,12 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => state.statistics.statistData,
         isLoading: (state) => state.common.isLoading,
         params: (state) => state.common.tableQuery,
       }),
     },
-    watch: {
-      statistData(val) {
-        if (this.curTab === '0') this.curTab = Object.values(val)[0].queryStatus;
-      },
-    },
     data() {
       return {
-        curTab: 0,
         dialogData: {
           curDialogTitle: '',
           tableData: [],
@@ -171,31 +141,26 @@
       },
       // 打开弹窗，历史版本和日志
       async openDialog(type, id) {
-        switch (type) {
-          case 'logs':
-            const logsData = await CommonApi.baseApi({ id }, 'logs');
-            this.dialogData = {
-              tableData: logsData.data,
-              curDialogTitle: '操作日志',
-              columns: LOGS_COLUMNS,
-            };
-            break;
-          case 'revisions':
-            const revisionsData = await CommonApi.baseApi({ id }, 'revisions');
-            this.dialogData = {
-              tableData: revisionsData.data,
-              curDialogTitle: '历史版本',
-              columns: REVISIONS_COLUMNS,
-            };
-            break;
-          default:
-            break;
-        }
+        const typeData = {
+          logs: {
+            curDialogTitle: '操作日志',
+            columns: LOGS_COLUMNS,
+          },
+          revisions: {
+            curDialogTitle: '历史版本',
+            columns: REVISIONS_COLUMNS,
+          },
+        };
+        const { data } = await CommonApi.baseApi({ id }, type);
+        this.dialogData = {
+          tableData: data,
+          ...typeData[type],
+        };
         this.$set(this.dialogData, 'dialogVisible', true);
       },
       // 终止合同
       async terminate(id) {
-        MessageBox.confirm(`确定要提前终止合同？终止后不可撤回。`, '终止合同', {
+        this.$confirm(`确定要提前终止合同？终止后不可撤回。`, '终止合同', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           customClass: 'danger-msg',
@@ -203,7 +168,7 @@
         })
           .then(async () => {
             await CommonApi.baseApi({ id }, 'terminate');
-            this.pageRefresh();
+            pageRefresh();
           })
           .catch((err) => {
             console.log(err);
@@ -225,20 +190,6 @@
   }
 </style>
 <style lang="scss" scoped>
-  .tabTotalCount {
-    padding: 3px 6px;
-    margin-left: 4px;
-    background: #f55023;
-    color: #fff;
-    border-radius: 20px;
-    font-size: 12px;
-  }
-  ::v-deep .el-tabs__item {
-    background: #f3f6fb;
-    &.is-active {
-      background: #fff;
-    }
-  }
   ::v-deep .el-dropdown-link {
     cursor: pointer;
     color: #409eff;

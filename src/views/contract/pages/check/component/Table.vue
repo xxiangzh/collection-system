@@ -1,12 +1,5 @@
 <template>
   <div>
-    <el-tabs v-model="curTab" type="card" @tab-click="pageRefresh({ ...params, checkStatus: curTab })">
-      <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
-        <div slot="label">
-          {{ label }}<span class="tabTotalCount">{{ total || 0 }}</span>
-        </div>
-      </el-tab-pane>
-    </el-tabs>
     <div class="table" v-loading="isLoading">
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
@@ -47,7 +40,6 @@
 <script lang="jsx">
   import { mapState } from 'vuex';
   import { pageRefresh } from '@/views/contract/service/interactors';
-  import { useDictionary } from '@/hooks/data/useDictsData';
   import CommonApi from '@/views/contract/service/api';
   import { COLUMNS, LOGS_COLUMNS } from '../constant/columns';
 
@@ -57,24 +49,12 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => state.statistics.statistData,
         isLoading: (state) => state.common.isLoading,
         params: (state) => state.common.tableQuery,
       }),
     },
-    watch: {
-      statistData(arr) {
-        arr.forEach((item) => {
-          if (Object.prototype.hasOwnProperty.call(this.tabArr, 'item.queryStatus')) {
-            this.$set(this.tabArr[item.queryStatus], 'total', item.total);
-          }
-        });
-      },
-    },
     data() {
       return {
-        curTab: 'waiting',
-        tabArr: {},
         dialogData: {
           curDialogTitle: '',
           tableData: [],
@@ -120,10 +100,6 @@
         ],
       };
     },
-    async created() {
-      this.tabArr = await useDictionary('APPRST');
-      this.curTab = Object.values(this.tabArr)[0].value;
-    },
     methods: {
       pageRefresh,
       detailRoute(type, id) {
@@ -131,39 +107,21 @@
           path: `${this.$route.path}/detail/${type}/${id}`,
         });
       },
-      // 打开弹窗，历史版本和日志
+      // 打开弹窗，日志
       async openDialog(type, id) {
-        switch (type) {
-          case 'logs':
-            const logsData = await CommonApi.baseApi({ id }, 'logs');
-            this.dialogData = {
-              tableData: logsData.data,
-              curDialogTitle: '操作日志',
-              columns: LOGS_COLUMNS,
-            };
-            break;
-          default:
-            break;
-        }
+        const typeData = {
+          logs: {
+            curDialogTitle: '操作日志',
+            columns: LOGS_COLUMNS,
+          },
+        };
+        const { data } = await CommonApi.baseApi({ id }, type);
+        this.dialogData = {
+          tableData: data,
+          ...typeData[type],
+        };
         this.$set(this.dialogData, 'dialogVisible', true);
       },
     },
   };
 </script>
-
-<style lang="scss" scoped>
-  .tabTotalCount {
-    padding: 3px 6px;
-    margin-left: 4px;
-    background: #f55023;
-    color: #fff;
-    border-radius: 20px;
-    font-size: 12px;
-  }
-  ::v-deep .el-tabs__item {
-    background: #f3f6fb;
-    &.is-active {
-      background: #fff;
-    }
-  }
-</style>
