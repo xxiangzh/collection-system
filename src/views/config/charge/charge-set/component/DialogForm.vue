@@ -15,9 +15,8 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="150px"
+        label-width="130px"
         @handleClick="handleClick"
-        @handleChange="handleChange"
       >
         <template v-slot:form-isEnabled>
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
@@ -35,7 +34,6 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
@@ -44,6 +42,10 @@
     name: 'DialogForm',
     props: {
       updateRow: {
+        type: Object,
+        default: () => {},
+      },
+      selectList: {
         type: Object,
         default: () => {},
       },
@@ -57,13 +59,20 @@
           payingChannelList: [], // 支付机构
           fundManageList: [], // 资金管理方式
           orList: ISENABLEDLIST,
+          accountBankList: [], // 银行收款账户
+          accountWxList: [], // 微信收款账户
+          accountAlipayList: [], // 支付宝收款账户
         },
         form: {
           tenantName: '',
           projectId: '',
+          projectName: '',
           chargeChannel: '',
           payChannel: '',
-          accounts: '',
+          accounts: [],
+          accountBank: '',
+          accountWx: '',
+          accountAlipay: '',
           shareMoneyMethod: '',
           type: '',
           isEnabled: true,
@@ -90,6 +99,25 @@
         ...this.form,
         ...this.updateRow,
       };
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        ...this.selectList,
+      };
+      this.form.accounts.forEach((i) => {
+        switch (i.accountType) {
+          case 'BANK':
+            this.form.accountBank = i.accountId;
+            break;
+          case 'WECHAT':
+            this.form.accountWx = i.accountId;
+            break;
+          case 'ALIPAY':
+            this.form.accountAlipay = i.accountId;
+            break;
+          default:
+            break;
+        }
+      });
       if (this.form.type === 'tenant') {
         this.formData.fieldList[0].show = true;
         this.formData.fieldList[1].show = false;
@@ -99,10 +127,6 @@
         const { projectList } = await useProjectList();
         this.listTypeInfo.projectList = projectList;
       }
-      this.listTypeInfo.channelList = await useDictionary('CHRCHL');
-      this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
-      this.listTypeInfo.fundManageList = await useDictionary('MNYMTH');
-      // this.getSelectData({ apiName: 'chargeAccountList', params: { accountType: 'BANK' } });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -112,22 +136,19 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      async getSelect() {
-        console.log(222);
-      },
-      handleChange(evName, value) {
-        console.log(value);
-        switch (evName) {
-          default:
-            break;
-        }
-      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            this.form.accounts = [
+              this.listTypeInfo.accountBankList[this.form.accountBank],
+              this.listTypeInfo.accountWxList[this.form.accountWx],
+              this.listTypeInfo.accountAlipayList[this.form.accountAlipay],
+            ];
+            this.form.accounts = [this.form.accounts.find((i) => i !== null)];
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                this.form.projectName = this.listTypeInfo.projectList[this.form.projectId];
                 // 修改
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({
@@ -158,18 +179,3 @@
     },
   };
 </script>
-
-<style lang="scss">
-  .arrearage {
-    .el-dialog__body {
-      position: relative;
-    }
-    .sub-descript {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-      margin: 0px;
-      width: 100%;
-    }
-  }
-</style>

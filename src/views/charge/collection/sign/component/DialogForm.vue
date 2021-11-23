@@ -15,7 +15,7 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="150px"
+        label-width="120px"
         @handleClick="handleClick"
         @handleChange="handleChange"
       >
@@ -40,22 +40,28 @@
         type: Object,
         default: () => {},
       },
+      selectList: {
+        type: Object,
+        default: () => {},
+      },
     },
     data() {
       return {
         dialogVisible: true,
         listTypeInfo: {
           orList: OR,
+          bankList: [],
         },
         form: {
-          sendTime: '',
-          receivableObjectNameNo: '',
-          pushType: '',
-          isIncludeZeroCustomer: '',
-          isIncludeCurPeriod: '',
-          pushScope: '',
-          pushScopeType: '',
-          pushTargetList: [],
+          projectName: '',
+          chargeObjectName: '',
+          productNames: '',
+          customerName: '',
+          certNo: '',
+          collectionOrgText: '',
+          bankCode: '',
+          bankAccountName: '',
+          bankAccount: '',
         },
         formData: {
           ref: null,
@@ -75,9 +81,12 @@
         ...this.form,
         ...this.updateRow,
       };
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        ...this.selectList,
+      };
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),

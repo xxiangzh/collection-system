@@ -20,7 +20,7 @@
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
     name: 'SearchForm',
@@ -122,7 +122,7 @@
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
-            resetSearch(this.formData.data);
+            useSearch(this.formData.data);
             this.$emit('reset', this.formData.data);
             break;
           default:

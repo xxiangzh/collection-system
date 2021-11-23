@@ -23,6 +23,25 @@ export const COLUMNS = [
     label: '托收状态',
     prop: 'collectionStatusText',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      switch (row.collectionStatus) {
+        case 'NO_COLLECT':
+          row.collectionStatusText = '';
+          break;
+        case 'COLLECTING':
+          row.collectionStatusText = 'warning';
+          break;
+        case 'SUCCESS':
+          row.collectionStatusText = 'success';
+          break;
+        case 'FAILED':
+          row.collectionStatusText = 'error';
+          break;
+        default:
+          break;
+      }
+      return <ElmBadge status={row.collectionStatusBadge} text={row.collectionStatusText} />;
+    },
   },
   {
     label: '托收机构',
@@ -61,7 +80,7 @@ export const COLUMNS = [
   },
   {
     label: '失败原因',
-    prop: 'offerTime',
+    prop: 'counterofferStatusText',
     showOverflowTooltip: true,
   },
 ];

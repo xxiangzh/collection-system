@@ -36,6 +36,7 @@ export const FIELD_LIST = [
     type: 'select',
     list: 'projectList',
     event: 'projectId',
+    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -56,8 +57,12 @@ export const FIELD_LIST = [
   {
     label: '托收月份',
     value: 'collectionMonth',
-    type: 'input',
+    type: 'date',
     required: true,
+    el: {
+      disabled: true,
+      type: 'month',
+    },
   },
   {
     label: '是否托收违约金',
@@ -73,5 +78,5 @@ export const FIELD_LIST = [
 
 export const BTN_LIST = [
   { label: '确 定', type: 'primary', event: 'save' },
-  { label: '取 消', event: 'cancel' },
+  // { label: '取 消', event: 'cancel' },
 ];

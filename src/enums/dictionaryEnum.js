@@ -19,6 +19,9 @@
  *  CHRCHL 收费渠道
  *  MNYMTH 资金管理方式
  *  PAYSCH 支付子通道
+ *  COLORG 托收机构
+ *  CLLTST 托收状态
+ *  CCTRST 托收签约状态
  */
 export default {
   SPTPE: {
@@ -79,6 +82,21 @@ export default {
   PAYSCH: {
     commit: 'SET_PAY_SUB_CHANNEL_ENUMS',
     state: 'paySubChannelEnums',
+    option: {},
+  },
+  COLORG: {
+    commit: 'SET_COLORG_ENUMS',
+    state: 'COLORGEnums',
+    option: {},
+  },
+  CLLTST: {
+    commit: 'SET_CLLTST_ENUMS',
+    state: 'CLLTSTEnums',
+    option: {},
+  },
+  CCTRST: {
+    commit: 'SET_CCTRST_ENUMS',
+    state: 'CCTRSTEnums',
     option: {},
   },
 };

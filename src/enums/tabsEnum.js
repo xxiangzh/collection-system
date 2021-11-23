@@ -31,7 +31,7 @@ export default {
     {
       path: '/charge/collection/manage',
       meta: {
-        title: '托收管理',
+        title: '托收清单',
       },
     },
     {

@@ -15,7 +15,7 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="120px"
+        label-width="110px"
         @handleClick="handleClick"
       >
         <template v-slot:form-isEnabled>
@@ -41,6 +41,10 @@
         type: Object,
         default: () => {},
       },
+      selectList: {
+        type: Object,
+        default: () => {},
+      },
     },
     data() {
       return {
@@ -55,6 +59,7 @@
           projectName: '',
           bankCity: '',
           bankCode: '',
+          bankName: '',
           collectionCode: '',
           agentOrgNo: '',
           shopperNo: '',
@@ -85,11 +90,12 @@
         projectName: useProject().projectName,
         shopperPasswordReset: this.updateRow.shopperPassword,
       };
-      this.listTypeInfo.citysList = await this.getSelectData({ apiName: 'listCitiesByBank' });
-      this.listTypeInfo.banksList = await this.getSelectData({ apiName: 'bankList' });
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        ...this.selectList,
+      };
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
@@ -99,6 +105,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                this.form.bankName = this.listTypeInfo.banksList[this.form.bankCode]?.label;
                 await this.handleSave({
                   params: {
                     ...this.form,

@@ -13,6 +13,7 @@ import selects from './modules/selects';
 import dictionary from './modules/dictionary';
 import menu from './modules/menu';
 import project from './modules/project';
+import logs from './modules/logs';
 
 Vue.use(Vuex);
 
@@ -34,6 +35,7 @@ export default new Vuex.Store({
     dictionary,
     menu,
     project,
+    logs,
   },
   strict: debug,
   plugins: debug ? [createLogger()] : [],

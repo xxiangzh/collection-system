@@ -58,9 +58,9 @@
         formData: {
           ref: null,
           data: {
-            companyId: '',
+            // companyId: '',
             cityCode: '',
-            masterOrganizationId: '',
+            // masterOrganizationId: '',
             projectId: '',
           },
           rules: {},

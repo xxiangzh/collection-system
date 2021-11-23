@@ -15,7 +15,7 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="120px"
+        label-width="110px"
         @handleClick="handleClick"
       >
         <template v-slot:form-isEnabled>

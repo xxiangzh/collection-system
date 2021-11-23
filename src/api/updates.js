@@ -22,6 +22,7 @@ const urls = {
   'config-sporadic-config-category': 'cal/fee/odd/category/update',
   'config-sporadic-config-product': 'cal/fee/odd/product/update',
   'config-charge-account': 'config/charge/account/update',
+  'charge-collection-sign': 'chr/collectioncontract/update',
 };
 
 export default {

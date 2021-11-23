@@ -1,113 +1,69 @@
 <template>
-  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
-    <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      @handleEvent="handleEvent"
-      @handleClick="handleClick"
-      inline
-      label-width="90px"
-    >
-      <template v-slot:form-cityCode>
-        <elm-cascader :level="2" @change="handleChange" :style="{ width: '240px' }" placeholder="请选择城市" />
-      </template>
-    </elm-form>
-  </search-layout>
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
 </template>
 
 <script>
   import { mapActions } from 'vuex';
-  import SearchLayout from '@/components/SearchLayout/index.vue';
-  import ElmCascader from '@/components/ElmCascader/index.vue';
-  import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
-  import { FIELD_LIST } from '../constant/searchFields';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
     name: 'SearchForm',
-    components: {
-      SearchLayout,
-      ElmCascader,
-    },
     data() {
       return {
-        fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          projectList: [],
-          buildingsList: [],
+          contractStatusList: [],
         },
         formData: {
           ref: null,
           data: {
-            projectId: null,
-            buildingId: null,
+            chargeObjectName: '',
             customerName: '',
-            roomNo: '',
+            contractStatus: '',
           },
-          rules: {},
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
+          fieldList: [
+            {
+              label: '收费对象',
+              value: 'chargeObjectName',
+              type: 'input',
+              el: {
+                clearable: true,
+                placeholder: '请输入楼栋单元/房间号',
+              },
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '签约状态',
+              value: 'contractStatus',
+              type: 'select',
+              list: 'contractStatusList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+              },
+            },
           ],
-          fieldList: [],
         },
       };
     },
-    created() {
-      this.getSelect();
+    async created() {
+      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async getSelect() {
-        const { projectId, projectList } = await useProjectList(this.formData.data);
-        this.listTypeInfo.projectList = projectList;
-        this.formData.data.projectId = projectId;
-        useSearch(this.formData.data);
-        this.getBuildingsList();
-      },
-      async getBuildingsList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
-        });
-      },
-      handleChange(val) {
-        this.formData.data.cityCode = val.cityCode;
-        this.handleEvent('cityList');
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'companyList':
-          case 'cityList':
-          case 'projectManageList':
-            const { projectId, projectList } = await useProjectList(this.formData.data);
-            this.listTypeInfo.projectList = projectList;
-            this.formData.data.projectId = projectId;
-            break;
-          case 'projectId':
-            this.getBuildingsList();
-            break;
-          default:
-            break;
-        }
-      },
-      async handleClick(evName) {
-        switch (evName) {
-          case 'search':
-            useSearch(this.formData.data);
-            useProject('set', this.formData.data.projectId);
-            break;
-          case 'reset':
-            await this.formData.ref.resetFields();
-            resetSearch(this.formData.data);
-            break;
-          default:
-            break;
-        }
+      async init() {
+        this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
+        this.listTypeInfo.contractStatusList = await useDictionary('CCTRST');
       },
     },
   };

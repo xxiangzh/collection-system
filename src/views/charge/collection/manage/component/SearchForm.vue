@@ -1,56 +1,36 @@
 <template>
-  <search-form-prefix
-    :field-list="formData.fieldList"
-    :list-type-info="listTypeInfo"
-    :data="formData.data"
-    @handleEvent="handleEvent"
-    @init="init"
-  />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
 </template>
 
 <script>
   import { mapActions } from 'vuex';
-  import { useProject } from '@/hooks/event/useProject';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
         listTypeInfo: {
-          buildingsList: [],
-          feeList: [],
           collectionStatusList: [],
+          collectionOrgList: [],
         },
         formData: {
           ref: null,
           data: {
-            buildingId: null,
+            chargeObjectName: '',
             customerName: '',
-            roomNo: '',
             collectionStatus: '',
-            objectName: '',
+            collectionOrg: '',
+            collectionMonth: '',
           },
           fieldList: [
             {
-              label: '楼栋单元',
-              value: 'buildingId',
-              type: 'select',
-              list: 'buildingsList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
-            {
-              label: '房间号',
-              value: 'roomNo',
+              label: '收费对象',
+              value: 'chargeObjectName',
               type: 'input',
               el: {
                 clearable: true,
+                placeholder: '请输入楼栋单元/房间号',
               },
             },
             {
@@ -62,17 +42,12 @@
               },
             },
             {
-              label: '收费项',
-              value: 'objectName',
-              type: 'select',
-              list: 'feeList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
+              label: '托收月份',
+              value: 'collectionMonth',
+              type: 'date',
               el: {
                 clearable: true,
-                filterable: true,
+                type: 'month',
               },
             },
             {
@@ -89,33 +64,32 @@
                 filterable: true,
               },
             },
+            {
+              label: '托收机构',
+              value: 'collectionOrg',
+              type: 'select',
+              list: 'collectionOrgList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+              },
+            },
           ],
         },
       };
     },
     async created() {
-      this.listTypeInfo.collectionStatusList = [];
+      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.getList();
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'projectId':
-            this.getList();
-            break;
-          default:
-            break;
-        }
-      },
-      async getList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: useProject().projectId },
-        });
-        this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: useProject().projectId } });
+        this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
+        this.listTypeInfo.collectionStatusList = await useDictionary('CLLTST');
       },
     },
   };

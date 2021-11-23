@@ -13,7 +13,7 @@
         @handleChange="handleChange"
       >
         <template v-slot:form-isCollectPenal>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isCollectPenal" :label="i.value"
             >{{ i.label }}
           </el-radio>
         </template>
@@ -25,6 +25,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProjectList } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
 
   export default {
@@ -42,8 +44,8 @@
           cityCode: '',
           projectId: '',
           shopperName: '',
-          collectionMonth: '',
-          isCollectPenal: '',
+          collectionMonth: new Date(),
+          isCollectPenal: false,
         },
         formData: {
           ref: null,
@@ -52,6 +54,9 @@
           fieldList: FIELD_LIST,
         },
       };
+    },
+    created() {
+      this.init();
     },
     methods: {
       ...mapActions('updates', {
@@ -64,6 +69,16 @@
           default:
             break;
         }
+      },
+      async init() {
+        this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
+        // 城市列表
+        this.listTypeInfo.cityList = await this.getSelectData({
+          apiName: 'listCitiesByCurrentEmployee',
+          alias: { label: 'text', value: 'code' },
+        });
+        const { projectList } = await useProjectList(this.form.data);
+        this.listTypeInfo.projectList = projectList;
       },
       // 处理表单点击事件
       handleClick(evName) {

@@ -34,7 +34,6 @@
 </template>
 
 <script lang="jsx">
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { mapActions } from 'vuex';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
@@ -43,6 +42,10 @@
     name: 'DialogForm',
     props: {
       updateRow: {
+        type: Object,
+        default: () => {},
+      },
+      selectList: {
         type: Object,
         default: () => {},
       },
@@ -80,15 +83,14 @@
       },
     },
     async created() {
-      this.listTypeInfo.accountTypeList = await useDictionary('ACCTTP');
-      this.listTypeInfo.bankList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
-      this.listTypeInfo.paySubChannelList = await useDictionary('PAYSCH');
-      console.log(this.listTypeInfo.bankList, 'this.listTypeInfo.paySubChannelList');
       this.form = {
         ...this.form,
         ...this.updateRow,
       };
-      console.log(this.form);
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        ...this.selectList,
+      };
       this.handleChange('accountType', this.form.accountType);
     },
     methods: {
@@ -108,10 +110,13 @@
               this.formData.fieldList[5].show = false;
               this.formData.fieldList[6].show = false;
               break;
-            default:
+            case 'WECHAT':
+            case 'ALIPAY':
               this.formData.fieldList[3].show = false;
               this.formData.fieldList[5].show = true;
               this.formData.fieldList[6].show = true;
+              break;
+            default:
               break;
           }
         }

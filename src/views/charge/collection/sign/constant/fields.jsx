@@ -12,7 +12,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收费对象',
-    value: 'objectName',
+    value: 'chargeObjectName',
     type: 'input',
     required: true,
     el: {
@@ -55,8 +55,16 @@ export const FIELD_LIST = [
   {
     label: '开户银行',
     value: 'bankCode',
-    type: 'input',
+    type: 'select',
+    list: 'bankList',
     required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
   },
   {
     label: '持卡人姓名',

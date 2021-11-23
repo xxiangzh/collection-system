@@ -46,6 +46,7 @@ export const FIELD_LIST = [
     type: 'select',
     list: 'payingChannelList',
     required: true,
+    event: 'payChannel',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -56,10 +57,9 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-银行',
-    value: 'accounts',
+    value: 'accountBank',
     type: 'select',
     list: 'accountBankList',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -70,10 +70,9 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-微信',
-    value: 'accounts',
+    value: 'accountWx',
     type: 'select',
     list: 'accountWxList',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -84,10 +83,9 @@ export const FIELD_LIST = [
   },
   {
     label: '收款账户-支付宝',
-    value: 'accounts',
+    value: 'accountAlipay',
     type: 'select',
     list: 'accountAlipayList',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',

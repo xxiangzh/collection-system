@@ -1,5 +1,5 @@
 <template>
-  <div class="badge">
+  <div class="elm-badge">
     <span
       :style="{
         background,
@@ -26,8 +26,10 @@
             return '#26BDB7';
           case 'error':
             return '#F55023';
+          case 'warning':
+            return '#ECB551';
           default:
-            return '#26BDB7';
+            return '#9DA1AA';
         }
       },
     },
@@ -35,7 +37,7 @@
 </script>
 
 <style scoped lang="scss">
-  .badge {
+  .elm-badge {
     color: #5d5f64;
     font-size: 14px;
     display: flex;

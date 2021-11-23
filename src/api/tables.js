@@ -32,7 +32,7 @@ const urls = {
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
   'charge-collection-manage': 'chr/collection/page',
-  'charge-collection-sign': 'chr/collectioncontract/sign',
+  'charge-collection-sign': 'chr/collectioncontract/page',
 };
 
 export default {

@@ -48,7 +48,7 @@
           </ul>
           <ul>
             <li>所属城市：</li>
-            <li>{{ bankData.bankCity || '-' }}</li>
+            <li>{{ bankData.bankCityName || '-' }}</li>
           </ul>
           <ul>
             <li>托收代码：</li>
@@ -56,7 +56,7 @@
           </ul>
           <ul>
             <li>银行代码：</li>
-            <li>{{ bankData.bankCode || '-' }}</li>
+            <li>{{ bankData.bankName || '-' }}</li>
           </ul>
           <ul>
             <li>代办机构号：</li>
@@ -85,7 +85,12 @@
       </el-col>
     </el-row>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-form-bank v-if="dialogBankShow" v-model="dialogBankShow" :update-row="bankData"></dialog-form-bank>
+    <dialog-form-bank
+      v-if="dialogBankShow"
+      v-model="dialogBankShow"
+      :update-row="bankData"
+      :select-list="selectList"
+    ></dialog-form-bank>
   </div>
 </template>
 
@@ -122,6 +127,10 @@
           periodType: '',
           collectionDate: '',
         },
+        selectList: {
+          citysList: [],
+          banksList: [],
+        },
       };
     },
     computed: {
@@ -131,6 +140,10 @@
       }),
     },
     async created() {
+      this.selectList.citysList = await this.getSelectData({
+        apiName: 'listCitiesByBank',
+        alias: { label: 'name', value: 'code' },
+      });
       const data = await getByProject();
       this.uData = {
         ...this.uData,
@@ -152,6 +165,7 @@
           ? `每${data.periodText}${data.payDate}日`
           : `每${data.periodText}首月${data.payDate}日`,
       };
+      this.selectList.banksList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
     },
     watch: {
       tableData: {
@@ -167,14 +181,16 @@
           this.bankData = {
             ...this.bankData,
             ...bankData,
+            bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
             isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
           };
-          console.log(this.tableData, 'dkoj');
+          console.log(this.selectList.citysList, bankData?.bankCity);
         },
         deep: true,
       },
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
