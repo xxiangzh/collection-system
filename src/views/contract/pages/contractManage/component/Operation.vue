@@ -25,7 +25,7 @@
     name: 'Operation',
     data() {
       return {
-        curTab: 0,
+        curTab: '0',
       };
     },
     computed: {

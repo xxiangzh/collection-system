@@ -19,7 +19,7 @@
     name: 'Operation',
     data() {
       return {
-        curTab: 'waiting',
+        curTab: '',
         tabArr: {},
       };
     },
