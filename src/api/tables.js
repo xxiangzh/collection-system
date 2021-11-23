@@ -24,6 +24,9 @@ const urls = {
   'falsify-detail': 'penal/page',
   'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
+  'contract-check': 'contract/common/page',
+  'contract-multi': 'contract/multi/page',
+  'contract-rent': 'contract/rent/page',
 };
 
 export default {

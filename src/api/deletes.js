@@ -13,6 +13,9 @@ const { base } = service;
 const urls = {
   'charge-type': 'fee/category/delete',
   'share-way': 'shareRule/delete',
+  'contract-check': 'contract/common/delete',
+  'contract-multi': 'contract/common/delete',
+  'contract-rent': 'contract/common/delete',
 };
 
 export default {

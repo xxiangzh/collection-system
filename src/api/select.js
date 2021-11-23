@@ -154,4 +154,28 @@ export default {
       data,
     });
   },
+  // 租户列表
+  getTenantList(data) {
+    return request({
+      url: `${core}/psn/renter/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 楼栋列表
+  planhouseList(data) {
+    return request({
+      url: `${core}/spc/planhouse/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 银行列表
+  getBankList(data) {
+    return request({
+      url: `${base}/config/charge/bank/list`,
+      method: 'post',
+      data: data || {},
+    });
+  },
 };

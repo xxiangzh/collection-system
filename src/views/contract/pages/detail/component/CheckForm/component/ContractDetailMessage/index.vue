@@ -1,0 +1,221 @@
+<template>
+  <div>
+    <div class="operate-button">
+      <el-button :disabled="$route.meta.typeName === 'detail'" type="primary" @click="dialogShow = true">+ 添加子项</el-button>
+      <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
+    </div>
+    <el-form ref="formData" :model="formData">
+      <elm-table
+        border
+        :columns="columns"
+        :data="formData.data.items"
+        :highlight-current-row="true"
+        @selection-change="(val) => (selectArr = val)"
+        cell-class-name="noMarginBottom"
+      />
+    </el-form>
+
+    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" />
+  </div>
+</template>
+
+<script lang="jsx">
+  import { diffDate } from '@/utils/util';
+  import AddChild from './component/AddChild.vue';
+  import Api from '../../service/api';
+
+  export default {
+    // 合同详细信息
+    components: {
+      AddChild,
+    },
+    props: {
+      formData: {
+        default: {},
+      },
+    },
+    data() {
+      return {
+        dialogShow: false,
+        selectArr: [],
+        feeList: [],
+        columns: [
+          {
+            type: 'selection',
+            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+          },
+          {
+            label: '序号',
+            type: 'index',
+            width: 50,
+          },
+          {
+            label: '物业信息',
+            prop: 'spaceName',
+          },
+          {
+            label: '收费项目',
+            prop: 'feeProductId',
+            render: (h, { row, column }) => {
+              return (
+                <el-form-item prop={column.property}>
+                  <el-select
+                    disabled={this.$route.meta.typeName === 'detail'}
+                    type="text"
+                    value={row[column.property]}
+                    placeholder="请选择收费项目"
+                    filterable={true}
+                    clearable={true}
+                    onInput={(val) => {
+                      this.$set(row, column.property, val);
+                    }}
+                  >
+                    {this.feeList.map(({ label, value }) => {
+                      return <el-option key={value} label={label} value={value}></el-option>;
+                    })}
+                  </el-select>
+                </el-form-item>
+              );
+            },
+          },
+          {
+            label: '起租日期',
+            prop: 'startDate',
+            render: (h, { row, column }) => {
+              return (
+                <el-form-item prop={column.property}>
+                  <el-date-picker
+                    disabled={this.$route.meta.typeName === 'detail'}
+                    value={row[column.property]}
+                    type="date"
+                    placeholder="请选择起租日期"
+                    valueFormat="yyyy-MM-dd HH:mm:ss"
+                    onInput={(val) => {
+                      this.$set(row, column.property, val);
+                      this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate) : '');
+                      this.$set(row, 'term', val && row.endDate ? this.getDays(val, row.endDate) : 0);
+                      this.$set(row, 'totalPrice', Number.isNaN(row.price) ? 0 : row.price * row.term);
+                    }}
+                    picker-options={{
+                      disabledDate(time) {
+                        return row.endDate && time.getTime() > new Date(row.endDate).getTime();
+                      },
+                    }}
+                  />
+                </el-form-item>
+              );
+            },
+          },
+          {
+            label: '到租日期',
+            prop: 'endDate',
+            render: (h, { row, column }) => {
+              return (
+                <el-form-item prop={column.property}>
+                  <el-date-picker
+                    disabled={this.$route.meta.typeName === 'detail'}
+                    value={row[column.property]}
+                    type="date"
+                    placeholder="请选择到租日期"
+                    valueFormat="yyyy-MM-dd HH:mm:ss"
+                    onInput={(val) => {
+                      this.$set(row, column.property, val);
+                      this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val) : '');
+                      this.$set(row, 'term', val && row.startDate ? this.getDays(row.startDate, val) : 0);
+                      this.$set(row, 'totalPrice', Number.isNaN(row.price) ? 0 : row.price * row.term);
+                    }}
+                    picker-options={{
+                      disabledDate(time) {
+                        return row.startDate && time.getTime() < new Date(row.startDate).getTime();
+                      },
+                    }}
+                  />
+                </el-form-item>
+              );
+            },
+          },
+          {
+            label: '租期',
+            prop: 'termStr',
+          },
+          {
+            label: '租金单价',
+            prop: 'price',
+            render: (h, { row, column }) => {
+              return (
+                <el-form-item prop={column.property}>
+                  <el-input
+                    disabled={this.$route.meta.typeName === 'detail'}
+                    type="number"
+                    value={row[column.property]}
+                    placeholder="请输入租金单价"
+                    onInput={(val) => {
+                      this.$set(row, column.property, val);
+                      this.$set(row, 'totalPrice', val * row.term);
+                    }}
+                  />
+                </el-form-item>
+              );
+            },
+          },
+          {
+            label: '租金总价',
+            prop: 'totalPrice',
+          },
+        ],
+      };
+    },
+    watch: {
+      'formData.data.projectId': {
+        async handler(id) {
+          if (id) {
+            const { data } = await Api.baseApi({ id }, 'feeList');
+            this.feeList = Object.keys(data).map((item) => {
+              return {
+                label: data[item],
+                value: item,
+              };
+            });
+          } else {
+            this.feeList = [];
+          }
+        },
+      },
+    },
+    methods: {
+      handleAddChild(val) {
+        if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
+        this.$set(this.formData.data, 'items', [
+          ...this.formData.data.items,
+          ...val.map((i, index) => {
+            return {
+              ...i,
+              startDate: this.formData.data.startDate,
+              endDate: this.formData.data.endDate,
+              termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate),
+              term: this.getDays(this.formData.data.startDate, this.formData.data.endDate),
+              id:
+                this.formData.data.items.length !== 0
+                  ? this.formData.data.items[this.formData.data.items.length - 1].id + index + 1
+                  : index + 1,
+            };
+          }),
+        ]);
+      },
+      del() {
+        const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.id)).has(item.id));
+        this.$set(this.formData.data, 'items', arr);
+        this.$forceUpdate();
+      },
+      getDays(startDate, endDate) {
+        const times = new Date(endDate).getTime() - new Date(startDate).getTime();
+        return parseInt(times / (1000 * 60 * 60 * 24), 10) + 1;
+      },
+    },
+  };
+</script>
+<style lang="scss" scoped>
+  ::v-deep .noMarginBottom .el-form-item {
+    margin-bottom: 0;
+  }
+</style>

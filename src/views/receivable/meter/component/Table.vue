@@ -2,7 +2,7 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      已抄表读数 <span>{{ statistData.readCount }}</span> 条， 未抄表读数<span> {{ statistData.unReadCount }}</span>
+      已抄表读数 <span>{{ statistData.readCount }}</span> 条，未抄表读数<span> {{ statistData.unReadCount }}</span>
       条
     </div>
     <elm-table
@@ -28,6 +28,12 @@
 
   export default {
     name: 'PageTable',
+    props: {
+      pageType: {
+        type: String,
+        default: '0',
+      },
+    },
     computed: {
       ...mapState({
         total: (state) => state.table.total,
@@ -37,6 +43,7 @@
           unReadCount: state.statistics.statistData?.unReadCount || 0,
         }),
         isLoading: (state) => state.common.isLoading,
+        meterState: (state) => state.receivableMeter.meterState,
       }),
       params: {
         get() {
@@ -66,9 +73,12 @@
                     type="delete"
                     size="medium"
                     disabled={!row.isLock}
-                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
+                    on-click={() => this.$emit('action', this.meterState === '0' ? 'lock' : 'unlock', row)}
                   >
-                    取消锁定
+                    {this.meterState === '0' ? '锁定' : '取消锁定'}
+                  </el-button>
+                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                    日志
                   </el-button>
                 </div>
               );
@@ -82,6 +92,9 @@
       ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
+      },
+      handleSelectionChange(rows) {
+        console.log(rows);
       },
     },
   };

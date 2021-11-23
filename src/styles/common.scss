@@ -223,6 +223,20 @@ $dimensions:("p":"padding", "m":"margin");
   text-align: center;
 }
 
+// 标注
+.badge {
+  background-color: #F55023;
+  border-radius: 10px;
+  color: #fff;
+  display: inline-block;
+  font-size: 10px;
+  height: 16px;
+  line-height: 16px;
+  padding: 0 5px;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 400;
+}
 
 // 过渡动画
 .fade-transform-leave-active,
