@@ -49,8 +49,9 @@ router.beforeEach(async (to, from, next) => {
 
   /* 防止二次请求菜单 */
   const { inited } = router;
+  const toPath = to.matched[to.matched.length - 1].path;
   if (inited) {
-    if (!store.state.menu.menuPath.includes(to.path)) return next('/error-page/403');
+    if (!store.state.menu.menuPath.includes(toPath)) return next('/error-page/403');
     return next();
   }
 
@@ -63,7 +64,7 @@ router.beforeEach(async (to, from, next) => {
   await store.dispatch(`user/getUserInfo`);
   router.inited = true;
   loadingInstance.close();
-  if (!store.state.menu.menuPath.includes(to.path)) return next('/error-page/403');
+  if (!store.state.menu.menuPath.includes(toPath)) return next('/error-page/403');
   if (systemId) {
     next({ path: to.path, replace: true });
   } else {
