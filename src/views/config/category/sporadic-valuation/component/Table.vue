@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-11-18 11:16:27
+ * @LastEditTime: 2021-11-19 14:54:44
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -72,8 +72,7 @@
                     type="text"
                     size="small"
                     onClick={() => {
-                      console.log(row);
-                      // this.handleDetail(params.row);
+                      this.$emit('action', 'allot', row);
                     }}
                   >
                     分配

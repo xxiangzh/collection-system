@@ -22,7 +22,6 @@ const defaultRoute = {
         title: '首页',
       },
     },
-    // ...rule,
     ...receivable,
     ...charge,
     ...config,

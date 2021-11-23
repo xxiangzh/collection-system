@@ -31,9 +31,9 @@ export const FIELD_LIST = [
   },
   {
     label: '计算精度',
-    value: 'caLPrecision',
+    value: 'precision',
     type: 'select',
-    list: 'feeCategoriesTypeList',
+    list: 'precisionList',
     defaultProps: {
       label: 'label',
       value: 'value',

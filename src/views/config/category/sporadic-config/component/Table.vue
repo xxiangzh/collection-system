@@ -15,42 +15,28 @@
       :total="total"
       :highlight-current-row="false"
       row-key="id"
-      :tree-props="{ children: 'products', hasChildren: 'hasChildren' }"
+      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       :showPagination="false"
+      :load="load"
       @expand-change="handleExpandChange"
     />
-    <!-- default-expand-all -->
-    <!-- :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}-${Math.random()}` : `${row.id}-${Math.random()}`)" -->
-    <!-- :load="load" -->
-    <!-- @pageChange="getTableList" -->
-    <!-- :listQuery.sync="params"
-      :queryParams="GLOBAL.queryField" -->
     <div style="height: 540px" v-if="isLoading"></div>
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
+  import { getChildTable } from '../service/interactors';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.tableData.length,
-        tableData: (state) => state.table.tableData,
-        // tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData.map((item) => ({ ...item, hasChildren: true })),
         isLoading: (state) => state.common.isLoading,
       }),
-      params: {
-        get() {
-          return this.$store.state.common.tableQuery;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
-        },
-      },
     },
     data() {
       return {
@@ -102,6 +88,10 @@
         if (expanded) {
           this.toggleRowExpansion(row);
         }
+      },
+      async load(row, treeNode, resolve) {
+        row.resolve = resolve;
+        await getChildTable({ categoryId: row.id, categoryName: row.name }, resolve);
       },
     },
   };
