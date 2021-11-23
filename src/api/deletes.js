@@ -15,6 +15,9 @@ const urls = {
   'share-way': 'shareRule/delete',
   // 'config-sporadic-config-category': 'cal/fee/odd/category/delete',
   // 'config-sporadic-config-product': 'cal/fee/odd/product/delete',
+  'contract-check': 'contract/common/delete',
+  'contract-multi': 'contract/common/delete',
+  'contract-rent': 'contract/common/delete',
 };
 
 export default {

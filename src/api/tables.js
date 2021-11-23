@@ -33,6 +33,9 @@ const urls = {
   'config-charge-account': 'config/charge/account/page',
   'charge-collection-manage': 'chr/collection/page',
   'charge-collection-sign': 'chr/collectioncontract/page',
+  'contract-check': 'contract/common/page',
+  'contract-multi': 'contract/multi/page',
+  'contract-rent': 'contract/rent/page',
 };
 
 export default {

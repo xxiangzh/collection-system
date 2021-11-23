@@ -1,8 +1,8 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2021-11-23 11:29:43
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2021-11-23 15:53:48
+ * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
  */
@@ -24,6 +24,11 @@
  *  CCTRST 托收签约状态
  *  PAYSCH 账户类型
  *  CALPRC 计算精度
+ *  APPRST 审核状态
+ *  CNTRST 合同状态
+ *  INDSTR 行业列表
+ *  IDCTTP 证件类型
+ *  INVCTP 开票类型
  */
 export default {
   SPTPE: {
@@ -109,6 +114,31 @@ export default {
   CALPRC: {
     commit: 'SET_PRECISION_ENUMS',
     state: 'pricePrecision',
+    option: {},
+  },
+  APPRST: {
+    commit: 'SET_CHECK_STATUS_ENUMS',
+    state: 'checkStatusEnums',
+    option: {},
+  },
+  CNTRST: {
+    commit: 'SET_CONTRACT_STATUS_ENUMS',
+    state: 'contractStatusEnums',
+    option: {},
+  },
+  INDSTR: {
+    commit: 'SET_INDUSTRY_ENUMS',
+    state: 'industryEnums',
+    option: {},
+  },
+  IDCTTP: {
+    commit: 'SET_CERTIFY_TYPE',
+    state: 'certifyType',
+    option: {},
+  },
+  INVCTP: {
+    commit: 'SET_INVOICE_TYPE',
+    state: 'invoiceType',
     option: {},
   },
 };

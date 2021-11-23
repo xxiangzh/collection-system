@@ -227,3 +227,74 @@ export function isEmpty(val) {
 
   return false;
 }
+
+/**
+ * 计算两个日期之间的天数，转化成年月天，包含本天
+ * @param date1 开始时间
+ * @param date2 结束时间
+ * @param formatArr 输出文字格式
+ */
+export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
+  const begin = new Date(date1);
+  const end = new Date(date2);
+
+  // 分别取二个日期的年、月、日值
+  const d1 = begin.getDate();
+  const m1 = begin.getMonth() + 1;
+  const y1 = begin.getFullYear();
+  const d2 = end.getDate();
+  const m2 = end.getMonth() + 1;
+  const y2 = end.getFullYear();
+
+  // 获取每个月的天数，这里要注意一下闰年的2月
+  const getMonthDays = function (y, m) {
+    const aMonthDays = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (m === 2 && (y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0))) {
+      return 29;
+    }
+    return aMonthDays[m];
+  };
+
+  let m;
+  let d;
+  let tmpM = 0;
+  let tmpY = 0;
+  const tYear = m2 - 1 === 0 ? y2 - 1 : y2;
+  const tMonth = m2 - 1 === 0 ? 12 : m2 - 1;
+
+  // 计算日，不足时向月份借
+  if (d2 >= d1) {
+    d = d2 - d1 + 1;
+  } else {
+    tmpM = -1;
+    d = getMonthDays(tYear, tMonth) + d2 - d1 + 1;
+  }
+
+  // 计算月，不足时向年份借
+  if (m2 + tmpM >= m1) {
+    m = m2 + tmpM - m1;
+  } else {
+    tmpY = -1;
+    m = 12 + m2 + tmpM - m1;
+  }
+
+  // 计算年
+  const y = y2 + tmpY - y1;
+
+  // 拼接距离字符串
+  let str = '';
+  if (y > 0) {
+    str += y + formatArr[0];
+  }
+  if (m > 0) {
+    str += m + formatArr[1];
+  }
+  if (d > 0) {
+    str += d + formatArr[2];
+  }
+  if (begin.getTime() === end.getTime()) {
+    str = 1 + formatArr[2];
+  }
+  // 完整输出
+  return str;
+}
