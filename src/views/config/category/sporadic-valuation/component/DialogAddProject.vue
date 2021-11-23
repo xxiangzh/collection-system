@@ -32,6 +32,7 @@
           :highlight-current-row="false"
           row-key="id"
           @pageChange="getTableList"
+          @selection-change="handleSelectionChange"
         />
       </div>
       <span slot="footer" class="dialog-footer">
@@ -49,14 +50,9 @@
     name: 'shareDialogConfirm',
 
     props: {
-      updateRow: {
-        type: Object,
-        default: () => {
-          return {
-            // curProjectName: '',
-            // month: '',
-          };
-        },
+      productRuleId: {
+        type: String,
+        default: '',
       },
     },
 
@@ -86,7 +82,7 @@
             },
           ],
           rules: {},
-          btnList: [{ label: '查 询', type: 'primary', event: 'save' }],
+          btnList: [{ label: '查 询', type: 'primary', event: 'search' }],
 
           data: {
             name: '',
@@ -101,7 +97,7 @@
           },
           {
             label: '物业项目',
-            prop: 'projectName',
+            prop: 'name',
             showOverflowTooltip: true,
           },
         ],
@@ -111,6 +107,7 @@
           page: 1,
           limit: 10,
         },
+        selectRows: [],
       };
     },
     computed: {},
@@ -125,9 +122,19 @@
         this.tableData = await getProjectList(this.formData.data);
       },
 
+      handleSelectionChange(row) {
+        this.selectRows = row;
+      },
+
       // 确认添加
       async handleAdd() {
-        await addProjectBatch();
+        const params = this.selectRows.map((el) => {
+          return {
+            projectId: el.id,
+            productRuleId: this.productRuleId,
+          };
+        });
+        await addProjectBatch(params);
         this.$emit('refreshList');
       },
 

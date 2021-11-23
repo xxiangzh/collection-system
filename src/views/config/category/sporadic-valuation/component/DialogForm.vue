@@ -39,7 +39,6 @@
         <div class="ladder-price" :style="{ padding: '0 30px' }"
           ><ladder v-model="formData.data.ladderPrice" ref="ladder" :note="note"
         /></div>
-        <!-- @getPrices="(val) => (formData.ladderPriceNum = val)" -->
       </template>
     </elm-form>
     <span slot="footer" class="flex-center">
@@ -87,7 +86,7 @@
             price: '', // 单价
             unit: undefined, // 单位
             isEnabled: true, // 是否启用
-            ladderPrice: {}, // 阶梯价格
+            ladderPrice: [], // 阶梯价格
           },
         },
         note: {
@@ -103,21 +102,34 @@
     },
     watch: {},
     mounted() {
-      this.formData.data = { ...this.formData.data, ...this.updateRow };
-      this.selectList = { ...this.selectList, ...this.listTypeInfo };
+      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
+
+      async init() {
+        this.selectList.productList = await getProductList({});
+        this.formData.data = { ...this.formData.data, ...this.updateRow };
+
+        // 返回的ladderPrice未字符串格式
+        if (this.updateRow?.isEdit && this.updateRow.valuationType === 'LADDER') {
+          this.formData.data.ladderPrice = JSON.parse(this.updateRow.ladderPrice);
+        }
+        this.selectList = { ...this.selectList, ...this.listTypeInfo };
+        // 解决重新进入显示阶梯图bug
+        this.changeItemShow(this.formData.data.valuationType, FORM_FIELD_LIST);
+      },
 
       async handleEvent(ev, value) {
         if (ev === 'categoryEvent') {
           this.selectList.productList = await getProductList({
-            // TODO: categoryId后端未返回暂时写死
-            categoryId: 1,
-            // categoryId: this.formData.data.categoryId,
+            categoryId: this.formData.data.categoryId,
           });
         } else if (ev === 'valuationTypeEvent') {
           this.changeItemShow(value, FORM_FIELD_LIST);
@@ -141,10 +153,26 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
                 await this.handleSave({
                   params: {
                     ...this.formData.data,
-                    categoryId: 1, // TODO: categoryId后端未返回暂时写死
+                    ladderPrice,
+                  },
+                  typeName: 'config-sporadic-valuation',
+                });
+                this.$emit('input', false);
+              }
+            });
+            break;
+          case 'update':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
+                await this.handleUpdate({
+                  params: {
+                    ...this.formData.data,
+                    ladderPrice,
                   },
                   typeName: 'config-sporadic-valuation',
                 });
@@ -153,7 +181,6 @@
             });
             break;
           case 'cancel':
-            console.log('cancel');
             this.formData.ref.resetFields();
             this.$emit('input', false);
             break;

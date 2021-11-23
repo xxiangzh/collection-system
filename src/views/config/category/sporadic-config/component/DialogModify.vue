@@ -15,8 +15,6 @@
       :list-type-info="listTypeInfo"
       label-width="120px"
     >
-      <!-- @handleClick="handleClick" -->
-      <!-- :btnList="formData.btnList" -->
       <template v-slot:form-isDeduct>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isDeduct" :label="i.value">{{
           i.label
@@ -49,7 +47,9 @@
 <script>
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../constant/dialogFields.js';
+  import { saveChild } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -68,9 +68,8 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          // feesRulesList: [],
           orList: OR,
-          // feeCategoriesTypeList: [],
+          precisionList: [],
         },
         formData: {
           ref: null,
@@ -95,26 +94,14 @@
     },
     created() {},
     async mounted() {
-      if (this.updateRow?.isEdit) {
-        this.formData.data = {
-          ...this.formData.data,
-          ...this.updateRow,
-        };
-      } else {
-        this.formData.data = {
-          ...this.formData.data,
-          ...this.updateRow,
-        };
-      }
+      this.listTypeInfo.precisionList = await useDictionary('CALPRC');
+      this.formData.data = {
+        ...this.formData.data,
+        ...this.updateRow,
+      };
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      ...mapActions('saves', {
-        handleSave: 'saveData',
-      }),
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -122,21 +109,9 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 // 修改
-                if (this.updateRow?.isEdit) {
-                  await this.handleUpdate({
-                    params: {
-                      ...this.formData.data,
-                      // id: this.updateRow.id,
-                    },
-                  });
-                } else {
-                  await this.handleSave({
-                    params: {
-                      ...this.formData.data,
-                    },
-                  });
-                }
-                // this.$emit('save');
+                await saveChild({
+                  ...this.formData.data,
+                });
                 this.$emit('input', false);
               }
             });

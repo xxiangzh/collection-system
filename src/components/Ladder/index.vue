@@ -28,8 +28,8 @@
   export default {
     props: {
       value: {
-        type: Array || Object,
-        // default: () => [],
+        type: Array,
+        default: () => [],
       },
       disabled: {
         type: Boolean,

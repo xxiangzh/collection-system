@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2021-11-19 09:57:50
+ * @LastEditTime: 2021-11-23 10:19:03
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
@@ -19,6 +19,7 @@
  *  CHRCHL 收费渠道
  *  MNYMTH 资金管理方式
  *  PAYSCH 账户类型
+ *  CALPRC 计算精度
  */
 export default {
   SPTPE: {
@@ -79,6 +80,16 @@ export default {
   PAYSCH: {
     commit: 'SET_PAY_METHOD_ENUMS',
     state: 'payMethodEnums',
+    option: {},
+  },
+  PFLTTP: {
+    commit: 'SET_PRICE_FLOAT_ENUMS',
+    state: 'priceFloatEnums',
+    option: {},
+  },
+  CALPRC: {
+    commit: 'SET_PRECISION_ENUMS',
+    state: 'pricePrecision',
     option: {},
   },
 };

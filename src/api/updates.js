@@ -19,9 +19,10 @@ const urls = {
   'share-rule': 'shareRule/update',
   'falsify-detail': 'penal/batchReduction',
   'config-charge-set': 'config/charge/config/update',
-  'config-sporadic-config-category': 'cal/fee/odd/category/update',
-  'config-sporadic-config-product': 'cal/fee/odd/product/update',
+  'config-sporadic-config': 'cal/fee/odd/category/update',
+  // 'config-sporadic-config-product': 'cal/fee/odd/product/update',
   'config-charge-account': 'config/charge/account/update',
+  'config-sporadic-valuation': '/cal/fee/odd/rule/update',
 };
 
 export default {

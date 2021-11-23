@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2021-11-16 16:52:12
+ * @LastEditTime: 2021-11-23 11:08:02
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\columns.jsx
@@ -11,7 +11,7 @@ import { OR } from '@/enums/commonEnum';
 export const COLUMNS = [
   {
     label: '收费类别',
-    prop: 'categoryName',
+    prop: 'name',
     width: 180,
     showOverflowTooltip: true,
   },

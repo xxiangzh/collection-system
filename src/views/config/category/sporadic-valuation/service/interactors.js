@@ -2,20 +2,34 @@ import { Message } from 'element-ui';
 import { getProjectListByInput } from '@/api/common';
 import Api from './api';
 
-// /**
-//  * 子类型详情
-//  * @id 子类型id
-//  */
-// export async function getShareStatistics(params) {
-//   const { data } = await Api.baseApi(params, 'getShareStatistics');
-//   return data;
-// }
+/**
+ * 添加项目
+ */
 
-// export async function generateShare(params) {
-//   const { data } = await Api.baseApi(params, 'generateShareDetail');
-//   Message.success('操作成功');
-//   return data;
-// }
+export async function getAddProjectList(params) {
+  const { data } = await Api.baseApi(params, 'getAddProjectList');
+  return data;
+}
+
+/**
+ * 编辑项目
+ */
+
+export async function handleUpdateProject(params) {
+  const { data } = await Api.baseApi(params, 'handleUpdateProject');
+  Message.success('操作成功');
+  return data;
+}
+
+/**
+ * 编辑项目
+ */
+
+export async function handleDeleteProject(params) {
+  const { data } = await Api.baseApi(params, 'handleDeleteProject');
+  Message.success('操作成功');
+  return data;
+}
 
 /**
  * 获取物业项目列表 输入框进行模糊搜索
@@ -32,8 +46,8 @@ export async function getProjectList(params) {
 //  * @name 项目名称
  */
 export async function addProjectBatch(params) {
-  const { data } = await Api.baseApi(params, 'generateShareDetail');
-  Message.success('操作成功');
+  const { data } = await Api.baseApi(params, 'handleAddProject');
+  Message.success('添加成功');
   return data;
 }
 

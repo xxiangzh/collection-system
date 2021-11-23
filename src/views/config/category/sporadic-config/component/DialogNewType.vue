@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="新建收费类别"
+    :title="title"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -36,14 +36,10 @@
         default: () => {},
       },
     },
-    computed: {},
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {
-          // feesRulesList: [],
-          // unitList: [],
-        },
+        listTypeInfo: {},
         formData: {
           ref: 'form',
           rules: RULES,
@@ -56,6 +52,11 @@
           fieldList: FIELD_NEW_TYPE,
         },
       };
+    },
+    computed: {
+      title() {
+        return this.updateRow?.isEdit ? '编辑收费类别' : '新建收费类别';
+      },
     },
     mounted() {
       this.formData.data = {
@@ -82,19 +83,20 @@
               if (valid) {
                 // 修改
                 if (this.updateRow?.isEdit) {
+                  const { id, code, description, name } = this.formData.data;
                   await this.handleUpdate({
                     params: {
-                      ...this.formData.data,
-                      id: this.updateRow.id,
+                      id,
+                      code,
+                      description,
+                      name,
                     },
-                    typeName: 'config-sporadic-config-category',
                   });
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
                     },
-                    typeName: 'config-sporadic-config-category',
                   });
                 }
                 this.$emit('input', false);
