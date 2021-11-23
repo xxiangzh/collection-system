@@ -111,17 +111,6 @@
       },
     },
     async created() {
-      this.$set(this.formData.rules, 'rentDateMonth', [
-        {
-          validator: (rule, value, callback) => {
-            !this.formData.data.rentDateMonth || !this.formData.data.rentDateDay
-              ? callback(new Error('请输入交租日期'))
-              : callback();
-          },
-          required: true,
-          trigger: 'blur',
-        },
-      ]);
       if (!this.$route.params.id) {
         const activeStrArr = this.$route.meta.activeMenu.split('/');
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);

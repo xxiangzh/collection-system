@@ -14,16 +14,14 @@
     >
       <template v-slot:form-attachmentUrls>
         <el-upload
+          ref="elupload"
           :disabled="$route.meta.typeName === 'detail'"
           action="#"
           accept=".pdf"
           multiple
-          :http-request="({ file }) => uploadRequest(file)"
           :before-upload="handleBeforUpload"
           :on-remove="handleRemove"
           :on-change="handleChange"
-          :on-error="handleError"
-          :on-success="handleSuccess"
           :file-list="formData.data.attachmentUrlsFileList"
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
@@ -106,18 +104,9 @@
         });
       }
     },
+
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      uploadRequest(file) {
-        Api.fileUploadUrl({ file })
-          .then(() => {
-            console.log('value');
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      },
-
       /**
        * @projectId 选择项目之后，返回乙方租客列表
        * @renterId 选择租客之后，返回对应租客信息
@@ -161,28 +150,30 @@
       },
       // 文件上传前校验
       handleBeforUpload(file) {
-        console.log(file);
+        console.log('handleBeforUpload', file);
         const acceptList = ['application/pdf'];
         if (!acceptList.includes(file.type)) {
           this.$message.error('附件只允许 pdf 格式');
           return false;
+        } else {
+          return new Promise(async (resolve, reject) => {
+            try {
+              const { status } = await Api.fileUploadUrl({ file });
+              if (status !== 200) reject();
+            } catch (error) {
+              reject();
+            }
+          });
         }
       },
       handleChange(file, fileList) {
-        console.log(file);
-        console.log(fileList);
-      },
-      handleError(err, file, fileList) {
-        console.log(err, file, fileList, 'error');
-      },
-      async handleSuccess(res, file, fileList) {
-        console.log(res);
-        console.log(file);
-        console.log(fileList);
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
+        console.log('handleChange', file);
+        console.log('handleChange', fileList);
       },
       handleRemove(file, fileList) {
-        console.log(this.formData.data.attachmentUrls);
-        console.log(file, fileList);
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
+        console.log('handleRemove', file, fileList);
       },
     },
   };

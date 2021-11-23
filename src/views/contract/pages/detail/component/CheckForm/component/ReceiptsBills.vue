@@ -45,8 +45,6 @@
               :before-upload="handleBeforUpload"
               :on-remove="handleRemove"
               :on-change="handleChange"
-              :on-error="handleError"
-              :on-success="handleSuccess"
               :file-list="formData.data.invoiceAttachmentUrlsFileList"
             >
               <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
@@ -159,28 +157,30 @@
       },
       // 文件上传前校验
       handleBeforUpload(file) {
-        console.log(file);
+        console.log('handleBeforUpload', file);
         const acceptList = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
         if (!acceptList.includes(file.type)) {
           this.$message.error('上传图片只允许 jpg/jpeg/gif/png 格式');
           return false;
+        } else {
+          return new Promise(async (resolve, reject) => {
+            try {
+              const { status } = await Api.fileUploadUrl({ file });
+              if (status !== 200) reject();
+            } catch (error) {
+              reject();
+            }
+          });
         }
       },
       handleChange(file, fileList) {
-        console.log(file);
-        console.log(fileList);
-      },
-      handleError(err, file, fileList) {
-        console.log(err, file, fileList, 'error');
-      },
-      async handleSuccess(res, file, fileList) {
-        console.log(res);
-        console.log(file);
-        console.log(fileList);
+        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fileList);
+        console.log('handleChange', file);
+        console.log('handleChange', fileList);
       },
       handleRemove(file, fileList) {
-        console.log(this.formData.data.attachmentUrls);
-        console.log(file, fileList);
+        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fileList);
+        console.log('handleRemove', file, fileList);
       },
       /**
        * @collectionBankId 选择开户行之后，返回对应银行信息

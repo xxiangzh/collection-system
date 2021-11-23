@@ -59,7 +59,19 @@
             ReceiptsBillsInvoice: 'ReceiptsBillsInvoice',
           },
           data: {},
-          rules: {},
+          rules: {
+            rentDateMonth: [
+              {
+                validator: (rule, value, callback) => {
+                  !this.formData.data.rentDateMonth || !this.formData.data.rentDateDay
+                    ? callback(new Error('请输入交租日期'))
+                    : callback();
+                },
+                required: true,
+                trigger: 'blur',
+              },
+            ],
+          },
         },
       };
     },
@@ -78,8 +90,16 @@
         const { data } = await CommonApi.baseApi({ id }, 'contractDetail');
         this.formData.data = {
           ...data,
-          attachmentUrlsFileList: data.attachmentUrls ? data.attachmentUrls.split(',') : [],
-          invoiceAttachmentUrlsFileList: data.invoiceAttachmentUrls ? data.invoiceAttachmentUrls.split(',') : [],
+          attachmentUrlsFileList: data.attachmentUrls
+            ? data.attachmentUrls.split(',').map((name) => {
+                return { name };
+              })
+            : [],
+          invoiceAttachmentUrlsFileList: data.invoiceAttachmentUrls
+            ? data.invoiceAttachmentUrls.split(',').map((name) => {
+                return { name };
+              })
+            : [],
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           items: data.items.map((i) => {
             return {
@@ -122,8 +142,8 @@
         Promise.all(formPromise).then(() => {
           this.formData.data = {
             ...this.formData.data,
-            attachmentUrls: this.formData.data.attachmentUrlsFileList.join(','),
-            invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList.join(','),
+            attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => item.name).join(','),
+            invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList.map((item) => item.name).join(','),
           };
           let params;
           let megStr;
