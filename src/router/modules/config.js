@@ -1,0 +1,178 @@
+import tabsEnum from '@/enums/tabsEnum';
+
+export default [
+  {
+    path: '/config',
+    component: () => import('@/layouts/BlankLayout.vue'),
+    meta: {
+      title: '配置管理',
+    },
+    children: [
+      {
+        path: '/config/category',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        meta: {
+          title: '收费项配置',
+        },
+        children: [
+          {
+            path: '/config/category/basic',
+            component: () => import('@/views/config/category/basic/index.vue'),
+            meta: {
+              title: '常规收费项配置',
+              typeName: 'config-basic-config',
+            },
+          },
+          {
+            path: '/config/category/basic-link',
+            component: () => import('@/views/config/category/basic-link/index/index.vue'),
+            meta: {
+              title: '常规收费项关联',
+              typeName: 'config-basic-link',
+            },
+          },
+          {
+            path: '/config/category/basic-link/batch',
+            component: () => import('@/views/config/category/basic-link/batch/index.vue'),
+            meta: {
+              title: '批量关联',
+              isHidden: true,
+              activeMenu: '/config/category/basic-link',
+            },
+          },
+          {
+            path: '/config/category/basic-link/cancel',
+            component: () => import('@/views/config/category/basic-link/batch/index.vue'),
+            meta: {
+              title: '批量取消关联',
+              isHidden: true,
+              activeMenu: '/config/category/basic-link',
+            },
+          },
+          {
+            path: '/config/category/sporadic-config',
+            component: () => import('@/views/config/category/sporadic-config/index.vue'),
+            meta: {
+              title: '零星收费项配置',
+              typeName: 'config-sporadic-config',
+            },
+          },
+          {
+            path: '/config/category/sporadic-valuation',
+            component: () => import('@/views/config/category/sporadic-valuation/index.vue'),
+            meta: {
+              title: '零星计价方案',
+              typeName: 'config-sporadic-valuation',
+            },
+          },
+        ],
+      },
+      {
+        path: '/config/receivable',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        meta: {
+          title: '应收配置',
+        },
+        children: [
+          {
+            path: '/config/receivable/date',
+            component: () => import('@/views/config/receivable/date/index.vue'),
+            meta: {
+              title: '应收日期配置',
+              typeName: 'config-receivable-date',
+            },
+          },
+          {
+            path: '/config/share-rule',
+            component: () => import('@/views/config/receivable/share-rule/index.vue'),
+            meta: {
+              title: '分摊方案',
+              typeName: 'share-rule',
+            },
+          },
+        ],
+      },
+      {
+        path: '/config/charge',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        meta: {
+          title: '收费配置',
+        },
+        children: [
+          {
+            path: '/config/charge/charge-set',
+            component: () => import('@/views/config/charge/charge-set/index.vue'),
+            meta: {
+              title: '收费设置',
+              typeName: 'config-charge-set',
+            },
+          },
+          {
+            path: '/config/charge/collection/layout',
+            redirect: '/config/charge/collection',
+            component: () => import('@/views/config/charge/collection/index.vue'),
+            meta: {
+              title: '托收配置',
+            },
+          },
+          {
+            path: '/config/charge/collection',
+            redirect: '/config/charge/collection/org',
+            component: () => import('@/layouts/horizontalLayout.vue'),
+            meta: {
+              isHidden: true,
+              activeMenu: '/config/charge/collection/layout',
+              tabsEnum: tabsEnum.collectionConfig,
+            },
+            children: [
+              {
+                path: '/config/charge/collection/org',
+                component: () => import('@/views/config/charge/collection/org/index.vue'),
+                meta: {
+                  title: '托收机构',
+                  activeMenu: '/config/charge/collection/layout',
+                  isHiddenTitle: true,
+                  typeName: 'config-collection-org',
+                },
+              },
+              {
+                path: '/config/charge/collection/merchant',
+                component: () => import('@/views/config/charge/collection/merchant/index.vue'),
+                meta: {
+                  title: '主商户号',
+                  activeMenu: '/config/charge/collection/layout',
+                  isHiddenTitle: true,
+                  typeName: 'config-collection-merchant',
+                },
+              },
+            ],
+          },
+          {
+            path: '/config/charge/account',
+            component: () => import('@/views/config/charge/account/index.vue'),
+            meta: {
+              title: '收款账户',
+              typeName: 'config-charge-account',
+            },
+          },
+          {
+            path: '/config/charge/code',
+            component: () => import('@/views/config/charge/code/index.vue'),
+            meta: {
+              title: '收款码牌',
+              typeName: 'config-charge-code',
+            },
+          },
+          // {
+          //   path: '/config/charge/wx',
+          //   component: () => import('@/views/config/charge/wx/index.vue'),
+          //   meta: {
+          //     title: '收费公众号',
+          //     typeName: 'config-charge-wx',
+          //   },
+          // },
+        ],
+      },
+    ],
+  },
+];

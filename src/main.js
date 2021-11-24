@@ -1,7 +1,10 @@
 import Vue from 'vue';
 // ele二次封装
 import ElmUi from '@poly/elm-ui';
+
 import directive from '@/directives/button';
+// 防止二次点击
+import preventReClick from './directives/preventReClick';
 import App from './App.vue';
 import router from './router';
 import store from './store';
@@ -20,6 +23,7 @@ import directivesEnum from './enums/directivesEnum.js';
 import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
+Vue.use(preventReClick);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 

@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2021-10-12 09:58:08
+ * @LastEditTime: 2021-11-23 15:53:48
+ * @LastEditors: caihuijie
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\enums\dictionaryEnum.js
+ */
 /**
  *  SPTPE	空间类型
  *  CSTUT 用量单位
@@ -5,6 +13,17 @@
  *  DUESRC 应收来源
  *  SHTYPE 分摊方式
  *  SHBASE 分摊基数类型
+ *  CALPMT 计价方式
+ *  ACCTTP 账户类型
+ *  PAYCHL 支付机构/支付通道
+ *  CHRCHL 收费渠道
+ *  MNYMTH 资金管理方式
+ *  PAYSCH 支付子通道
+ *  COLORG 托收机构
+ *  CLLTST 托收状态
+ *  CCTRST 托收签约状态
+ *  PAYSCH 账户类型
+ *  CALPRC 计算精度
  *  APPRST 审核状态
  *  CNTRST 合同状态
  *  INDSTR 行业列表
@@ -40,6 +59,61 @@ export default {
   SHBASE: {
     commit: 'SET_SHARE_TYPE_ENUMS',
     state: 'sharetypeEnums',
+    option: {},
+  },
+  CALPMT: {
+    commit: 'SET_VALUATION_TYPE_ENUMS',
+    state: 'sporadicEnums',
+    option: {},
+  },
+  ACCTTP: {
+    commit: 'SET_ACCOUNT_TYPE_ENUMS',
+    state: 'accountTypeEnums',
+    option: {},
+  },
+  PAYCHL: {
+    commit: 'SET_PAY_CHANNEL_ENUMS',
+    state: 'payChannelEnums',
+    option: {},
+  },
+  CHRCHL: {
+    commit: 'SET_CHARGE_CHANNEL_ENUMS',
+    state: 'chargeChannelEnums',
+    option: {},
+  },
+  MNYMTH: {
+    commit: 'SET_FUND_MANAGE_ENUMS',
+    state: 'fundManageEnums',
+    option: {},
+  },
+  PAYSCH: {
+    commit: 'SET_PAY_SUB_CHANNEL_ENUMS',
+    state: 'paySubChannelEnums',
+    option: {},
+  },
+  COLORG: {
+    commit: 'SET_COLORG_ENUMS',
+    state: 'COLORGEnums',
+    option: {},
+  },
+  CLLTST: {
+    commit: 'SET_CLLTST_ENUMS',
+    state: 'CLLTSTEnums',
+    option: {},
+  },
+  CCTRST: {
+    commit: 'SET_CCTRST_ENUMS',
+    state: 'CCTRSTEnums',
+    option: {},
+  },
+  PFLTTP: {
+    commit: 'SET_PRICE_FLOAT_ENUMS',
+    state: 'priceFloatEnums',
+    option: {},
+  },
+  CALPRC: {
+    commit: 'SET_PRECISION_ENUMS',
+    state: 'pricePrecision',
     option: {},
   },
   APPRST: {

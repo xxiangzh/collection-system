@@ -29,15 +29,75 @@ export default {
   ],
   collection: [
     {
-      path: '/charge/collecting/manage',
+      path: '/charge/collection/manage',
       meta: {
-        title: '托收管理',
+        title: '托收清单',
       },
     },
     {
-      path: '/charge/collecting/config',
+      path: '/charge/collection/operation',
       meta: {
-        title: '托收配置',
+        title: '手动托收',
+      },
+    },
+    {
+      path: '/charge/collection/sign',
+      meta: {
+        title: '托收签约',
+      },
+    },
+  ],
+  basic: [
+    {
+      path: '/charge/basic/collect',
+      meta: {
+        title: '常规收款单',
+      },
+    },
+    {
+      path: '/charge/basic/refund',
+      meta: {
+        title: '常规退款单',
+      },
+    },
+    {
+      path: '/charge/basic/adjust',
+      meta: {
+        title: '常规调账单',
+      },
+    },
+  ],
+  sporadic: [
+    {
+      path: '/charge/sporadic/collect',
+      meta: {
+        title: '零星收款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/refund',
+      meta: {
+        title: '零星退款单',
+      },
+    },
+    {
+      path: '/charge/sporadic/adjust',
+      meta: {
+        title: '零星调账单',
+      },
+    },
+  ],
+  collectionConfig: [
+    {
+      path: '/config/charge/collection/org',
+      meta: {
+        title: '托收机构',
+      },
+    },
+    {
+      path: '/config/charge/collection/merchant',
+      meta: {
+        title: '主商户号',
       },
     },
   ],

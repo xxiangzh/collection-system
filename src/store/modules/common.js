@@ -29,6 +29,10 @@ const actions = {
     state.tableQuery = { ...state.tableQuery, ...value };
     commit('SET_QUERY', { ...state.tableQuery, ...value });
   },
+  // 清空表格参数 无分页的情况
+  clearQuery({ commit }) {
+    commit('SET_QUERY', {});
+  },
 };
 
 // mutations

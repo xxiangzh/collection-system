@@ -12,14 +12,15 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-link': 'fee/product/relation/statistics',
+  'config-basic-link': 'fee/product/relation/statistics',
   'receivable-detail': 'receivable/statistics',
   'receivable-adjust': 'receivable/adjust/statistics',
-  'receivable-meter': 'meter/reading/statistics',
+  'receivable-meter-house': 'meter/house/reading/statistics',
   'falsify-detail': 'penal/statistics',
   'falsify-customer': 'penal/customerStatistics',
   'receivable-payment-notice': 'payment/notice/statistics',
   'receivable-arrearage': 'arrears/statistics',
+  // 'receivable-share-detail': 'shareMonth/statistics', // 分摊明细无需使用
   'contract-check': 'contract/check/statisByCheckStatus',
   'contract-multi': 'contract/multi/statisByStatus',
   'contract-rent': 'contract/rent/statisByStatus',

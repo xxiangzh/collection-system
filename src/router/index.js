@@ -1,11 +1,11 @@
 import Vue from 'vue';
 import VueRouter from 'vue-router';
 
-import rule from './modules/rule';
+// import rule from './modules/rule';
 import receivable from './modules/receivable';
-import operation from './modules/operation';
 import charge from './modules/charge';
 import errorPage from './modules/error-page';
+import config from './modules/config';
 import contract from './modules/contract';
 
 Vue.use(VueRouter);
@@ -20,13 +20,13 @@ const defaultRoute = {
       component: () => import('@/views/index.vue'),
       meta: {
         isHidden: true,
+        title: '首页',
       },
     },
-    ...rule,
     ...receivable,
-    ...operation,
     ...charge,
     ...contract,
+    ...config,
     ...errorPage,
   ],
 };

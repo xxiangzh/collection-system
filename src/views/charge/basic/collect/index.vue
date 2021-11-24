@@ -1,0 +1,75 @@
+<template>
+  <div>
+    <search-form />
+    <div class="table-content">
+      <page-operation @behavior="handleTable" />
+      <page-table @action="handleTable" />
+    </div>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+    <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :type="type"></dialog-batch>
+  </div>
+</template>
+
+<script>
+  import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
+  import SearchForm from './component/SearchForm.vue';
+  import DialogForm from './component/DialogForm.vue';
+  import DialogBatch from './component/DialogBatch.vue';
+
+  export default {
+    components: {
+      pageTable,
+      SearchForm,
+      DialogForm,
+      DialogBatch,
+      pageOperation,
+    },
+    data() {
+      return {
+        dialogShow: false,
+        uData: null,
+        dialogBatchShow: false,
+        type: '',
+      };
+    },
+    methods: {
+      /**
+       * @create 新增
+       * @edit 修改
+       * @delete 删除
+       */
+      handleTable(action, row) {
+        switch (action) {
+          case 'lock':
+          case 'receivable':
+            this.type = action;
+            this.dialogTipShow = true;
+            break;
+          case 'create':
+            this.uData = null;
+            this.dialogShow = true;
+            break;
+          case 'edit':
+            this.uData = { ...row, isEdit: true };
+            this.dialogShow = true;
+            break;
+          case 'batch-edit':
+            this.dialogBatchShow = true;
+            break;
+          case 'delete':
+            this.enableData({
+              params: { id: row.id },
+            });
+            break;
+          case 'detail':
+            this.uData = { ...row, detail: true };
+            this.dialogShow = true;
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>

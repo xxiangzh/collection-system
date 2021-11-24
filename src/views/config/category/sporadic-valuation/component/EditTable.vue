@@ -1,0 +1,216 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-11-19 16:56:04
+ * @LastEditTime: 2021-11-23 11:22:47
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\views\config\category\sporadic-valuation\component\EditTable.vue
+-->
+<template>
+  <div>
+    <el-table :data="tableData" border style="width: 100%" @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="50"> </el-table-column>
+      <el-table-column prop="projectName" label="物业项目" show-overflow-tooltip></el-table-column>
+
+      <el-table-column label="是否浮动" width="90">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.isFloat ? '是' : '否' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <el-select v-model="scope.row.isFloat" placeholder="请选择" @change="(e) => changeFloat(e, scope.row)">
+              <el-option label="是" :value="true"> </el-option>
+              <el-option label="否" :value="false"> </el-option>
+            </el-select>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="浮动方式" width="120">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.floatTypeText ? scope.row.floatTypeText : '-' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <el-select v-model="scope.row.floatType" placeholder="请选择" :disabled="!scope.row.isFloat">
+              <el-option v-for="item in priceList" :key="item.value" :label="item.label" :value="item.value"> </el-option>
+            </el-select>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="浮动下限数值" width="140">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.floatLowLimit ? scope.row.floatLowLimit : '-' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <div class="adjust-form-item__unit">
+              <el-input-number
+                v-model="scope.row.floatLowLimit"
+                :controls="false"
+                :precision="2"
+                :disabled="!scope.row.isFloat"
+                style="width: 100px"
+                placeholder="请输入数值"
+              >
+              </el-input-number>
+              <span v-show="scope.row.floatType === 'PERCENT'">%</span>
+            </div>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="浮动上限数值" width="140">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.floatUpLimit ? scope.row.floatUpLimit : '-' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <div class="adjust-form-item__unit">
+              <el-input-number
+                v-model="scope.row.floatUpLimit"
+                :controls="false"
+                :precision="2"
+                :disabled="!scope.row.isFloat"
+                style="width: 100px"
+                placeholder="请输入数值"
+              >
+              </el-input-number>
+              <span v-show="scope.row.floatType === 'PERCENT'">%</span>
+            </div>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="是否开票" width="90">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.isOpenInvoice ? '是' : '否' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <el-select v-model="scope.row.isOpenInvoice" placeholder="请选择" @change="(e) => changeOpenInvoice(e, scope.row)">
+              <el-option label="是" :value="true"> </el-option>
+              <el-option label="否" :value="false"> </el-option>
+            </el-select>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="税率" width="120">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.taxRate ? scope.row.taxRate : '-' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <!-- <el-input v-model="scope.row.taxRate" :disabled="!scope.row.isOpenInvoice"></el-input> -->
+            <el-input-number
+              v-model="scope.row.taxRate"
+              :controls="false"
+              :precision="2"
+              :disabled="!scope.row.isOpenInvoice"
+              :min="0"
+              :max="100"
+              style="width: 80px"
+              placeholder="请输入数值"
+            >
+            </el-input-number>
+            <span>%</span>
+          </span>
+        </template>
+      </el-table-column>
+
+      <el-table-column label="税收分类编码">
+        <template slot-scope="scope">
+          <span v-show="!scope.row.isSave">
+            {{ scope.row.taxClassCode ? scope.row.taxClassCode : '-' }}
+          </span>
+          <span v-show="scope.row.isSave">
+            <el-input v-model="scope.row.taxClassCode" :disabled="!scope.row.isOpenInvoice"></el-input>
+          </span>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" width="120">
+        <template slot-scope="scope">
+          <el-button v-show="scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'save')">
+            保存
+          </el-button>
+          <el-button v-show="!scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'edit')"
+            >编辑</el-button
+          >
+          <ElmPopover message="此操作将删除该项目, 是否继续?" @confirm="$emit('handleRow', scope.row, 'delete')" />
+        </template>
+      </el-table-column>
+    </el-table>
+    <elm-pagination
+      :total="total"
+      :query="listQuery"
+      v-on="$listeners"
+      style="padding-top: 15px"
+      :defaultQuery="queryParams"
+      @pagination="getListData"
+    ></elm-pagination>
+  </div>
+</template>
+<script>
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+
+  export default {
+    name: 'editTable',
+    props: {
+      tableData: {
+        type: Array,
+        default: () => [],
+      },
+      total: {
+        type: Number,
+        default: 0,
+      },
+      listQuery: {
+        type: Object,
+        default: () => ({}),
+      },
+      queryParams: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
+    data() {
+      return {
+        priceList: [],
+        selectRows: [],
+      };
+    },
+    computed: {},
+    async mounted() {
+      this.priceList = await useDictionary('PFLTTP');
+      console.log(this.priceList, 'this.priceList');
+    },
+    methods: {
+      // 当是否浮动和是否开票为否时，不传值
+      changeFloat(flag, row) {
+        if (!flag) {
+          row.floatType = '';
+          row.floatLowLimit = '';
+          row.floatUpLimit = '';
+        }
+      },
+      changeOpenInvoice(flag, row) {
+        if (!flag) {
+          row.floatType = '';
+          row.taxRate = '';
+          row.taxClassCode = '';
+        }
+      },
+
+      handleSelectionChange(row) {
+        this.$emit('handleSelectionChange', row);
+      },
+
+      getListData(value) {
+        console.log(value, 'value');
+        this.$emit('update:listQuery', { ...this.listQuery, ...value }).$emit('pageChange');
+      },
+    },
+  };
+</script>

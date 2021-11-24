@@ -11,22 +11,22 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const uploadUrls = {
-  'charge-type': 'fee/product/upload',
-  'receivable-meter': 'meter/reading/upload',
+  'config-basic-config': 'fee/product/upload',
+  'receivable-meter-house': 'meter/house/reading/import',
 };
 
 const exportUrls = {
-  'charge-type': 'fee/product/export/excel',
-  'receivable-meter': 'meter/reading/export/excel',
-  'receivable-config': 'receivable/config/export/excel',
+  'config-basic-config': 'fee/product/export/excel',
+  'config-receivable-date': 'receivable/config/export/excel',
+  'receivable-meter-house': 'meter/house/reading/export/excel',
   'receivable-detail': 'receivable/export/excel',
-  'share-way': 'shareRule/export/excel',
+  'share-rule': 'shareRule/export/excel',
   'receivable-share-detail': 'share/export/excel',
 };
 
 const exportTemplateUrls = {
-  'charge-type': 'fee/product/export/template',
-  'receivable-meter': 'meter/reading/export/template',
+  'config-basic-config': 'fee/product/export/template',
+  'receivable-meter-house': 'meter/house/reading/export/template',
 };
 
 export default {
@@ -36,7 +36,6 @@ export default {
       method: 'post',
       data,
       dataType: 'formData',
-      responseType: 'blob',
     });
   },
   export(data, type) {

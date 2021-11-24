@@ -128,7 +128,7 @@
       this.invoiceTypeList = await useDictionary('INVCTP');
       this.$set(this.formData.data, 'invoiceType', this.formData.data.invoiceType || 'NONE');
       this.listTypeInfoList.bankList = await this.getSelectData({
-        apiName: 'getBankList',
+        apiName: 'bankList',
         keepRest: true,
       });
     },
@@ -253,3 +253,4 @@
     }
   }
 </style>
+CONTRACT-MANAGE

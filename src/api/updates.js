@@ -11,13 +11,19 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-type': 'fee/category/update',
-  'receivable-meter': 'dvc/meter/reading/update',
-  'receivable-config': 'receivable/config/update',
+  'config-basic-config': 'fee/category/update',
+  'config-receivable-date': 'receivable/config/update',
+  'receivable-meter-house': 'meter/house/reading/update',
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
-  'share-way': '/shareRule/update',
+  'share-rule': 'shareRule/update',
   'falsify-detail': 'penal/batchReduction',
+  'config-charge-set': 'config/charge/config/update',
+  'config-sporadic-config': 'cal/fee/odd/category/update',
+  // 'config-sporadic-config-product': 'cal/fee/odd/product/update',
+  'config-charge-account': 'config/charge/account/update',
+  'charge-collection-sign': 'chr/collectioncontract/update',
+  'config-sporadic-valuation': '/cal/fee/odd/rule/update',
 };
 
 export default {

@@ -26,7 +26,6 @@ export default {
       method: 'post',
       data: {
         cityCodes: data.cityCode,
-        masterOrgId: data.masterOrganizationId,
         ...data,
       },
     });
@@ -35,6 +34,14 @@ export default {
   listCitiesByCurrentEmployee(data) {
     return request({
       url: `${core}/org/project/listCitiesByCurrentEmployee`,
+      method: 'post',
+      data,
+    });
+  },
+  // 银行-城市列表
+  listCitiesByBank(data) {
+    return request({
+      url: `${base}/config/charge/bank/listCities`,
       method: 'post',
       data,
     });
@@ -154,6 +161,22 @@ export default {
       data,
     });
   },
+  // 托收银行列表
+  bankList(data) {
+    return request({
+      url: `${base}/config/charge/bank/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 收款账户
+  chargeAccountList(data) {
+    return request({
+      url: `${base}/config/charge/account/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
   // 租户列表
   getTenantList(data) {
     return request({
@@ -170,12 +193,13 @@ export default {
       data: data || null,
     });
   },
-  // 银行列表
-  getBankList(data) {
+
+  // 零星收费列表
+  getSporadicCategoryList(data) {
     return request({
-      url: `${base}/config/charge/bank/list`,
+      url: `${base}/cal/fee/odd/category/list`,
       method: 'post',
-      data: data || {},
+      data,
     });
   },
 };
