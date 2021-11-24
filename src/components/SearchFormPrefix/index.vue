@@ -50,17 +50,13 @@
       return {
         fieldAllList: [],
         listTypeInfoList: {
-          // companyList: [],
-          // projectManageList: [],
           cityList: [],
           projectList: [],
         },
         formData: {
           ref: null,
           data: {
-            // companyId: '',
             cityCode: '',
-            // masterOrganizationId: '',
             projectId: '',
           },
           rules: {},

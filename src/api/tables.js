@@ -16,7 +16,7 @@ const urls = {
   'config-receivable-date': 'receivable/config/page',
   'receivable-detail': 'receivable/page',
   'receivable-adjust': 'receivable/adjust/page',
-  'receivable-meter': 'meter/reading/page',
+  'receivable-meter-house': 'meter/house/reading/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'share-rule': 'shareRule/page',
@@ -33,6 +33,9 @@ const urls = {
   'config-charge-account': 'config/charge/account/page',
   'charge-collection-manage': 'chr/collection/page',
   'charge-collection-sign': 'chr/collectioncontract/page',
+  'contract-check': 'contract/common/page',
+  'contract-multi': 'contract/multi/page',
+  'contract-rent': 'contract/rent/page',
 };
 
 export default {

@@ -17,27 +17,11 @@ export default [
         },
       },
       {
-        path: '/receivable/check',
-        component: () => import('@/views/receivable/check/index.vue'),
+        path: '/receivable/arrearage',
+        component: () => import('@/views/receivable/arrearage/index.vue'),
         meta: {
-          title: '应收校验',
-          typeName: 'receivable-check',
-        },
-      },
-      {
-        path: '/receivable/adjust',
-        component: () => import('@/views/receivable/adjust/index.vue'),
-        meta: {
-          title: '应收调整',
-          typeName: 'receivable-adjust',
-        },
-      },
-      {
-        path: '/receivable/meter',
-        component: () => import('@/views/receivable/meter/index.vue'),
-        meta: {
-          title: '户表抄表',
-          typeName: 'receivable-meter',
+          title: '实时欠费',
+          typeName: 'receivable-arrearage',
         },
       },
       {
@@ -80,11 +64,21 @@ export default [
         ],
       },
       {
-        path: '/receivable/arrearage',
-        component: () => import('@/views/receivable/arrearage/index.vue'),
+        path: '/receivable/meter/house',
+        component: () => import('@/views/receivable/meter-house/index.vue'),
         meta: {
-          title: '实时欠费',
-          typeName: 'receivable-arrearage',
+          title: '户表抄表',
+          typeName: 'receivable-meter-house',
+          namespace: 'receivableMeter',
+        },
+      },
+      {
+        path: '/receivable/meter/share',
+        component: () => import('@/views/receivable/meter-share/index.vue'),
+        meta: {
+          title: '分摊抄表',
+          typeName: 'receivable-meter-share',
+          namespace: 'receivableMeter',
         },
       },
       {
@@ -93,6 +87,22 @@ export default [
         meta: {
           title: '分摊明细',
           typeName: 'receivable-share-detail',
+        },
+      },
+      {
+        path: '/receivable/check',
+        component: () => import('@/views/receivable/check/index.vue'),
+        meta: {
+          title: '应收校验',
+          typeName: 'receivable-check',
+        },
+      },
+      {
+        path: '/receivable/adjust',
+        component: () => import('@/views/receivable/adjust/index.vue'),
+        meta: {
+          title: '应收调整',
+          typeName: 'receivable-adjust',
         },
       },
       {

@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="110px"
       @handleClick="handleClick"
     />
   </el-dialog>
@@ -38,12 +38,13 @@
         listTypeInfo: {},
         form: {
           projectName: '',
-          buildingName: '',
+          buildUnitName: '',
           roomNo: '',
-          meterNo: '',
-          magnification: '',
-          priorPeriod: '',
-          currentPeriod: undefined,
+          productName: '',
+          priorPeriodReading: '',
+          currentPeriodReading: undefined,
+          amount: '',
+          receivableAmount: undefined,
         },
         formData: {
           ref: null,
@@ -65,7 +66,6 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      ...mapActions('selects', ['getSelectData']),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -75,7 +75,7 @@
                 await this.handleUpdate({
                   params: {
                     ...this.form,
-                    id: this.updateRow.id,
+                    meterReadingId: this.updateRow.id,
                   },
                 });
                 this.$emit('input', false);

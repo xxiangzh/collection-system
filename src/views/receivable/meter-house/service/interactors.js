@@ -34,7 +34,6 @@ export async function unlock(id) {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     customClass: 'danger-msg',
-    center: true,
   })
     .then(async () => {
       await Api.baseApi({ id }, 'unlock');

@@ -37,6 +37,9 @@ import {
   Dropdown,
   DropdownMenu,
   DropdownItem,
+  Collapse,
+  CollapseItem,
+  RadioGroup,
 } from 'element-ui';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -75,6 +78,9 @@ Vue.use(Tree);
 Vue.use(Dropdown);
 Vue.use(DropdownMenu);
 Vue.use(DropdownItem);
+Vue.use(Collapse);
+Vue.use(CollapseItem);
+Vue.use(RadioGroup);
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;
