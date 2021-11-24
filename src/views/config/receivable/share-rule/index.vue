@@ -11,9 +11,8 @@
       <page-table @action="handleClick" />
     </div>
     <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
-    <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="dialogRow"></new-dialog>
-    <!-- <share-dialog v-if="shareDialogShow" v-model="shareDialogShow" :update-row="shareRow"></share-dialog> -->
-    <meter-dialog v-if="meterVisible" v-model="meterVisible"></meter-dialog>
+    <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
+    <meter-dialog v-if="meterVisible" v-model="meterVisible" :update-row="rowData"></meter-dialog>
     <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog>
     <object-dialog v-if="objectVisible" v-model="objectVisible"></object-dialog>
   </div>
@@ -21,8 +20,8 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useSearch } from '@/hooks/event/useSearch';
-  import { useProjectList } from '@/hooks/event/useProject';
+  // import { useSearch } from '@/hooks/event/useSearch';
+  import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
 
@@ -35,7 +34,7 @@
   import ObjectDialog from './component/dialog/ObjectDialog.vue';
 
   export default {
-    name: 'share',
+    name: 'shareRule',
 
     components: {
       pageOperation,
@@ -54,15 +53,16 @@
         meterVisible: false,
         meterAddVisible: false,
         objectVisible: false,
+        rowData: {},
 
         /* ---------------------- searchform data ---------------------*/
         // #region
         listTypeInfo: {
-          projectList: [], // 物业项目
+          // projectList: [], // 物业项目
           shareValueList: [], // 分摊值计入
           shareTypeList: [], // 分摊方式
           shareWayList: [], // 分摊基数类型
-          shareRuleNameOrCode: '', // 分摊方案
+          // shareRuleNameOrCode: '', // 分摊方案
         },
         formData: {
           ref: null,
@@ -94,26 +94,20 @@
       handleClick(action, row) {
         switch (action) {
           case 'create':
-            this.dialogRow = null;
+            this.rowData = null;
             this.newDialogshow = true;
             break;
           case 'edit':
-            this.dialogRow = { ...row, isEdit: true };
+            this.rowData = { ...row, isEnable: row.isEnable ? 1 : 0, isEdit: true };
             this.newDialogshow = true;
             break;
           case 'log':
-            this.dialogRow = { ...row };
+            this.rowData = { ...row };
             this.logVisible = true;
             break;
-          // case 'delete':
-          //   this.deleteData({ id: row.id });
-          //   break;
-          // case 'share':
-          //   this.shareRow = { ...row };
-          //   this.shareDialogShow = true;
-          //   break;
           case 'meter':
             console.log('meter');
+            this.rowData = { projectId: row.projectId, shareRuleId: row.shareRuleId };
             this.meterVisible = true;
             break;
           case 'object':
@@ -129,21 +123,21 @@
       // #region
       async getSelect() {
         // 物业项目
-        const { projectId, projectList } = await useProjectList();
+        const { projectId } = await useProject();
         this.formData.data.projectId = projectId;
-        this.listTypeInfo.projectList = projectList;
-        await useSearch(this.formData.data);
         // 分摊值计入
         this.listTypeInfo.shareValueList = await this.getSelectData({
           apiName: 'getProductList',
           params: { projectId },
+          alias: {
+            label: 'productName',
+            value: 'productId',
+          },
         });
-        console.log(this.listTypeInfo.shareValueList, ' this.listTypeInfo.shareValueList');
         // 分摊方式
-        this.listTypeInfo.shareWaylist = await useDictionary('SHTYPE');
+        this.listTypeInfo.shareTypeList = await useDictionary('SHTYPE');
         // 分摊基数类型
-        this.listTypeInfo.shareTypeList = await useDictionary('SHBASE');
-        // await useSearch(this.formData.data); // 搜索
+        this.listTypeInfo.shareWayList = await useDictionary('SHBASE');
       },
 
       // async handleClick(evName) {

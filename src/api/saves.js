@@ -13,7 +13,7 @@ const { base } = service;
 const urls = {
   'config-basic-config': 'fee/category/save',
   'config-receivable-date': 'receivable/config/save',
-  'share-way': 'shareRule/save',
+  'share-rule': 'shareRule/save',
   'config-collection-org': 'config/collection/config/save',
   'config-collection-merchant': 'config/collection/config/save',
   'config-charge-set': 'config/charge/config/save',

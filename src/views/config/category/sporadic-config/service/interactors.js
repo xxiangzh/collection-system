@@ -55,5 +55,5 @@ export async function saveChild(params) {
     Message.success('新增成功');
   }
   await getChildTable(params, params.resolve);
-  this.$forceUpdate();
+  // this.$forceUpdate();
 }

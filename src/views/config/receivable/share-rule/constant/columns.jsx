@@ -20,23 +20,17 @@ export const COLUMNS = [
   },
   {
     label: '方案编码',
-    prop: 'shareRuleCode',
+    render: (h, { row }) => <span>{row.shareRuleCode ?? '-'}</span>,
     showOverflowTooltip: true,
-    // width: 170,
-    // render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
   },
   {
     label: '分摊方式',
-    // prop: 'typeText',
     render: (h, { row }) => <span>{row.shareTypeText ?? '-'}</span>,
-    // width: 220,
     showOverflowTooltip: true,
   },
   {
     label: '分摊基数类型',
-    // prop: 'wayText',
     render: (h, { row }) => <span>{row.shareWayText ?? '-'}</span>,
-    // width: 170,
     showOverflowTooltip: true,
   },
   {
@@ -47,7 +41,6 @@ export const COLUMNS = [
   },
   {
     label: '状态',
-    // render: (h, { row }) => <span>{OR_NUM[row.isEnable]?.label ?? '-'}</span>,
-    render: (h, { row }) => <span>{row.isEnableText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.isEnable ? '启用' : '禁用'}</span>,
   },
 ];

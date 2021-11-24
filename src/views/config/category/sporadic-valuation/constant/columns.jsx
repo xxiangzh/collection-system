@@ -1,14 +1,14 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-11-23 11:22:09
+ * @LastEditTime: 2021-11-23 17:17:48
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
  */
 export const COLUMNS = [
   {
-    label: '方案编码',
+    label: '编码',
     // prop: 'code',
     render: (h, params) => {
       return h('span', {}, params.row.code ?? '-');
@@ -16,7 +16,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '计价方案名称',
+    label: '名称',
     // prop: 'name',
     render: (h, params) => {
       return h('span', {}, params.row.name ?? '-');

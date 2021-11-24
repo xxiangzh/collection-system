@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-12 15:11:58
+ * @LastEditTime: 2021-11-23 18:22:33
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -48,6 +48,7 @@
 </template>
 
 <script lang="jsx">
+  import { QUERY_DATA } from '@/store/Enums';
   import { getTableData } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
   import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
@@ -58,7 +59,12 @@
     components: {
       MeterAddDialog,
     },
-    props: {},
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
     data() {
       return {
         meterVisible: true,
@@ -89,10 +95,7 @@
         tableData: [],
         total: 0,
         isLoading: false,
-        params: {
-          pageNo: 1,
-          pageSize: 100,
-        },
+        params: QUERY_DATA,
         columns: [
           ...COLUMNS_METER_LIST,
           {
@@ -100,7 +103,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="delete" size="medium" on-click={this.change(row)}>
                     删除
                   </el-button>
                 </div>
@@ -112,20 +115,28 @@
     },
     computed: {},
     mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        ...this.updateRow,
+      };
       this.getTableList();
     },
     methods: {
       // 获取关联仪表列表
-      getTableList() {
+      async getTableList() {
         const params = {
           ...this.params,
           ...this.formData.data,
+          projectId: 1416,
         };
         this.isLoading = true;
-        const { records, total } = getTableData(params, 'getRelatedMeter');
+        const { records, total } = await getTableData(params, 'getRelatedObjPage');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
+      },
+      change(row) {
+        console.log(row, 'row');
       },
       async handleClick(evName) {
         switch (evName) {

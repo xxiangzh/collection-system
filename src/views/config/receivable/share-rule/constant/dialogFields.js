@@ -1,19 +1,27 @@
+/*
+ * @Author: your name
+ * @Date: 2021-11-23 11:32:44
+ * @LastEditTime: 2021-11-23 16:05:09
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \collection-system\src\views\config\receivable\share-rule\constant\dialogFields.js
+ */
 export const RULES = {};
 
 export const FIELD_LIST = [
   {
     label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    required: true,
+    value: 'projectName',
+    type: 'input',
+    // list: 'projectList',
+    // defaultProps: {
+    //   label: 'label',
+    //   value: 'value',
+    // },
+    // required: true,
     el: {
-      clearable: true,
-      disabled: false,
+      // clearable: true,
+      disabled: true,
     },
   },
   {
@@ -25,20 +33,20 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '分摊方案编码',
-    value: 'shareRuleCode	',
-    type: 'input',
-    required: true,
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '分摊方案编码',
+  //   value: 'shareRuleCode	',
+  //   type: 'input',
+  //   required: true,
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '分摊方式',
-    value: 'shareRuleWay',
+    value: 'shareRuleType',
     type: 'select',
-    list: 'shareWayList',
+    list: 'shareTypeList',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -50,9 +58,9 @@ export const FIELD_LIST = [
   },
   {
     label: '分摊基数类型',
-    value: 'shareRuleType',
+    value: 'shareRuleWay',
     type: 'select',
-    list: 'shareTypeList',
+    list: 'shareWayList',
     defaultProps: {
       label: 'label',
       value: 'value',
