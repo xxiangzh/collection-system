@@ -1,0 +1,36 @@
+<template>
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+</template>
+
+<script>
+  import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
+  import { useDictionary } from '@/hooks/data/useDictsData';
+  import { FIELD_LIST } from '../constant/searchFields';
+
+  export default {
+    name: 'SearchFormPrefix',
+    components: {
+      SearchFormPrefix,
+    },
+    data() {
+      return {
+        listTypeInfo: {
+          contractStatusList: [],
+        },
+        formData: {
+          ref: null,
+          data: {},
+          fieldList: FIELD_LIST,
+        },
+      };
+    },
+    created() {
+      this.getSelect();
+    },
+    methods: {
+      async getSelect() {
+        this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
+      },
+    },
+  };
+</script>

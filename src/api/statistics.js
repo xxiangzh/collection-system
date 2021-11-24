@@ -21,6 +21,9 @@ const urls = {
   'receivable-payment-notice': 'payment/notice/statistics',
   'receivable-arrearage': 'arrears/statistics',
   // 'receivable-share-detail': 'shareMonth/statistics', // 分摊明细无需使用
+  'contract-check': 'contract/check/statisByCheckStatus',
+  'contract-multi': 'contract/multi/statisByStatus',
+  'contract-rent': 'contract/rent/statisByStatus',
 };
 
 export default {

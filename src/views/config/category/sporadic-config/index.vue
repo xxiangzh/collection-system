@@ -23,7 +23,6 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogModify from './component/DialogModify.vue';
   import DialogNewType from './component/DialogNewType.vue';
-  // import { deleteChildRow } from './service/interactors.js';
 
   export default {
     components: {
@@ -57,26 +56,19 @@
             this.newDialogShow = true;
             break;
           case 'edit-category':
-            console.log(row, 'row');
-            this.rowData = { ...row, isEdit: false };
+            this.rowData = { ...row, name: row.categoryName, isEdit: true };
             this.newDialogShow = true;
             break;
           case 'create-product':
-            console.log(row, 'row');
             const { data } = await getRandomCode();
-            this.rowData = { code: data, isEdit: false };
+            this.rowData = { categoryId: row.id, categoryName: row.categoryName, code: data, isEdit: false };
             this.modifyDialogShow = true;
             break;
           case 'edit-product':
+            console.log(row, 'row');
             this.rowData = { ...row, isEdit: true };
             this.modifyDialogShow = true;
             break;
-          // case 'delete-category':
-          //   this.deleteData({ id: row.id, typeName: 'config-sporadic-config-category' });
-          //   break;
-          // case 'delete-product':
-          //   this.deleteData({ id: row.id, typeName: 'config-sporadic-config-product' });
-          //   break;
           default:
             break;
         }

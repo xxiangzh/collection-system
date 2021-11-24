@@ -3,12 +3,13 @@
     <el-dialog
       title="分配项目"
       lock-scroll
+      top="5vh"
       class="normal-dialog"
       :visible.sync="dialogVisible"
       @close="$emit('input', false)"
       width="1300px"
     >
-      <div class="second-title"> 计价方案：装修恢复保证金 </div>
+      <div class="second-title"> 计价方案：{{ updateRow.name }} </div>
       <div class="search-content">
         <elm-form
           :ref-obj.sync="formData.ref"
@@ -23,37 +24,45 @@
         ></elm-form>
         <div class="">
           <el-button type="primary" size="small" @click="dialogAddShow = true">+ 添加</el-button>
-          <el-button size="small" @click="dialogVisible = false">取消</el-button>
+          <el-button size="small" @click="handleBatchDelete">删除</el-button>
         </div>
       </div>
-      <elm-table
-        border
-        @pageChange="getTableList"
-        :columns="columns"
-        :data="tableData"
+      <edit-table
+        :tableData="tableData"
         :total="total"
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
-        :highlight-current-row="false"
-      />
+        @pageChange="getTableList"
+        @handleRow="handleRow"
+        @handleSelectionChange="handleSelectionChange"
+      ></edit-table>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" size="small">提交</el-button>
         <el-button size="small" @click="dialogVisible = false">取消</el-button>
       </span>
     </el-dialog>
-    <dialog-add-project v-if="dialogAddShow" v-model="dialogAddShow" @refreshList="getTableList"></dialog-add-project>
+    <dialog-add-project
+      v-if="dialogAddShow"
+      v-model="dialogAddShow"
+      :productRuleId="updateRow.id"
+      @refreshList="getTableList"
+    ></dialog-add-project>
   </div>
 </template>
 
-<script lang="jsx">
+<script>
+  import { QUERY_DATA } from '@/store/Enums';
+  import { MessageBox } from 'element-ui';
   import dialogAddProject from './DialogAddProject.vue';
-  import { COLUMNS_ALLOT } from '../constant/columns';
+  import { getAddProjectList, handleUpdateProject, handleDeleteProject } from '../service/interactors';
+  import editTable from './EditTable.vue';
 
   export default {
-    name: 'shareDialogConfirm',
+    name: 'AllotDialog',
 
     components: {
       dialogAddProject,
+      editTable,
     },
 
     props: {
@@ -61,8 +70,9 @@
         type: Object,
         default: () => {
           return {
-            // curProjectName: '',
-            // month: '',
+            name: '',
+            projectName: '',
+            productRuleId: '',
           };
         },
       },
@@ -83,14 +93,8 @@
           fieldList: [
             {
               label: '物业项目',
-              value: 'projectId',
+              value: 'projectName',
               type: 'input',
-              // list: 'projectList',
-              // defaultProps: {
-              //   label: 'label',
-              //   value: 'value',
-              // },
-              // required: true,
               el: {
                 clearable: false,
               },
@@ -102,70 +106,85 @@
           ],
           rules: {},
           btnList: [
-            { label: '查 询', type: 'primary', event: 'save' },
+            { label: '查 询', type: 'primary', event: 'search' },
             // { label: '取 消', event: 'cancel' },
           ],
 
           data: {
-            projectId: '', // 物业项目
-            shareRuleId: '', // 分摊方案
-            receivableDate: '', // 月份
+            projectName: '', // 物业项目名称
+            productRuleId: '', // 零星计价方案ID
           },
         },
         /* ---------------------- table ---------------------*/
-        columns: [
-          ...COLUMNS_ALLOT,
-          {
-            label: '操作',
-            width: '100px',
-            render: (h, { row }) => {
-              return (
-                <div class="action">
-                  <el-button
-                    type="text"
-                    size="small"
-                    onClick={() => {
-                      // this.handleDetail(params.row);
-                    }}
-                  >
-                    修改
-                  </el-button>
-                  <el-button
-                    type="text"
-                    size="small"
-                    onClick={() => {
-                      console.log(row);
-                      // this.handleDetail(params.row);
-                    }}
-                  >
-                    删除
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
         tableData: [],
         total: 0,
-        params: {
-          page: 1,
-          limit: 10,
-        },
+        params: QUERY_DATA,
+        selectRows: [],
       };
     },
-    computed: {
-      monthDate() {
-        return this.updateRow.month.split('-')[1];
-      },
+    computed: {},
+
+    mounted() {
+      this.init();
     },
 
-    mounted() {},
-
     methods: {
-      getTableList() {},
+      init() {
+        this.formData.data.productRuleId = this.updateRow.id;
+        console.log(this.formData.data, 'this.formData.data');
+        this.getTableList();
+      },
+      async getTableList() {
+        const data = await getAddProjectList({
+          ...this.formData.data,
+          ...this.params,
+        });
+        // 添加编辑字段
+        data.records.forEach((el) => {
+          el.isSave = false;
+        });
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+
+      // 表格操作
+      handleRow(row, flag) {
+        switch (flag) {
+          case 'edit':
+            row.isSave = true;
+            break;
+          case 'save':
+            row.isSave = false;
+            handleUpdateProject(row);
+            break;
+          case 'delete':
+            handleDeleteProject({ ids: [row.id] });
+            break;
+          default:
+            break;
+        }
+      },
+
+      handleSelectionChange(row) {
+        this.selectRows = row;
+      },
+      // 批量删除
+      handleBatchDelete() {
+        MessageBox.confirm('确定删除吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const ids = this.selectRows.map((el) => el.id);
+          handleDeleteProject({ ids });
+        });
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
+          case 'search':
+            this.getTableList();
+            break;
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {

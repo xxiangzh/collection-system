@@ -12,6 +12,10 @@ const { base } = service;
 
 const urls = {
   getProductListByCategory: 'cal/fee/odd/product/list',
+  getAddProjectList: 'cal/fee/odd/product/relation/page',
+  handleAddProject: 'cal/fee/odd/product/relation/save',
+  handleUpdateProject: 'cal/fee/odd/product/relation/update',
+  handleDeleteProject: 'cal/fee/odd/product/relation/batchDelete',
 };
 
 export default {

@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-11-19 09:52:19
+ * @LastEditTime: 2021-11-23 11:17:37
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
@@ -13,7 +13,7 @@
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
-    <dialog-allot v-if="dialogAllotShow" v-model="dialogAllotShow"></dialog-allot>
+    <dialog-allot v-if="dialogAllotShow" v-model="dialogAllotShow" :update-row="rowData"></dialog-allot>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :listTypeInfo="listTypeInfo" :update-row="rowData"></dialog-form>
   </div>
 </template>
@@ -63,8 +63,7 @@
           params: {}, // 接口问题 不可用默认的空字符串
           alias: {
             label: 'categoryName',
-            // value: 'categoryId',
-            value: 'id', // TODO: 后端测试数据categoryId给的是null，造成接口异常，暂时用id代替
+            value: 'categoryId',
           },
         });
       },
@@ -73,11 +72,9 @@
       async getDialogSelect() {
         // 计价方式
         this.listTypeInfo.valuationTypeList = await useDictionary('CALPMT');
+        console.log(this.listTypeInfo.valuationTypeList);
         // 单价列表
         this.listTypeInfo.unitList = await useDictionary('CSTUT');
-
-        // const { data } = await getRandomCode();
-        // this.listTypeInfo.randomCode = data;
       },
 
       async getRandomCode() {
@@ -93,9 +90,9 @@
         switch (action) {
           case 'add':
             await this.getRandomCode();
+            await this.getDialogSelect();
             this.dialogShow = true;
             this.rowData = { code: this.randomCode, isEdit: false };
-            await this.getDialogSelect();
             break;
           case 'edit':
             await this.getDialogSelect();
