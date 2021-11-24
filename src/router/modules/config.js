@@ -94,7 +94,7 @@ export default [
       },
       {
         path: '/config/charge',
-        component: () => import('@/layouts/BlankLayout.vue'),
+        // component: () => import('@/layouts/BlankLayout.vue'),
         meta: {
           title: '收费配置',
         },
@@ -110,7 +110,7 @@ export default [
           {
             path: '/config/charge/collection/layout',
             redirect: '/config/charge/collection',
-            component: () => import('@/views/config/charge/collection/index.vue'),
+            component: () => import('@/layouts/BlankLayout.vue'),
             meta: {
               title: '托收配置',
             },
@@ -155,14 +155,14 @@ export default [
               typeName: 'config-charge-account',
             },
           },
-          {
-            path: '/config/charge/code',
-            component: () => import('@/views/config/charge/code/index.vue'),
-            meta: {
-              title: '收款码牌',
-              typeName: 'config-charge-code',
-            },
-          },
+          // {
+          //   path: '/config/charge/code',
+          //   component: () => import('@/views/config/charge/code/index.vue'),
+          //   meta: {
+          //     title: '收款码牌',
+          //     typeName: 'config-charge-code',
+          //   },
+          // },
           // {
           //   path: '/config/charge/wx',
           //   component: () => import('@/views/config/charge/wx/index.vue'),

@@ -72,15 +72,15 @@ export default [
           namespace: 'receivableMeter',
         },
       },
-      {
-        path: '/receivable/meter/share',
-        component: () => import('@/views/receivable/meter-share/index.vue'),
-        meta: {
-          title: '分摊抄表',
-          typeName: 'receivable-meter-share',
-          namespace: 'receivableMeter',
-        },
-      },
+      // {
+      //   path: '/receivable/meter/share',
+      //   component: () => import('@/views/receivable/meter-share/index.vue'),
+      //   meta: {
+      //     title: '分摊抄表',
+      //     typeName: 'receivable-meter-share',
+      //     namespace: 'receivableMeter',
+      //   },
+      // },
       {
         path: '/receivable/share-detail',
         component: () => import('@/views/receivable/share-detail/index.vue'),
