@@ -11,14 +11,14 @@ export const FIELD_LIST = [
   },
   {
     label: '楼栋单元',
-    value: 'buildingName',
+    value: 'buildUnitName',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '房间号',
+    label: '房号',
     value: 'roomNo',
     type: 'input',
     el: {
@@ -26,16 +26,8 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '仪表号',
-    value: 'meterNo',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '倍率',
-    value: 'magnification',
+    label: '收费项',
+    value: 'productName',
     type: 'input',
     el: {
       disabled: true,
@@ -43,7 +35,7 @@ export const FIELD_LIST = [
   },
   {
     label: '上期读数',
-    value: 'priorPeriod',
+    value: 'priorPeriodReading',
     type: 'input',
     el: {
       disabled: true,
@@ -51,9 +43,27 @@ export const FIELD_LIST = [
   },
   {
     label: '本期读数',
-    value: 'currentPeriod',
+    value: 'currentPeriodReading',
     type: 'inputNumber',
     required: true,
+    el: {
+      precision: 2,
+      controls: false,
+      placeholder: '请输入本期读数',
+    },
+  },
+  {
+    label: '金额',
+    value: 'amount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '应收金额',
+    value: 'receivableAmount',
+    type: 'inputNumber',
     el: {
       precision: 2,
       controls: false,

@@ -15,7 +15,7 @@ const urls = {
   'config-basic-link': 'fee/product/relation/statistics',
   'receivable-detail': 'receivable/statistics',
   'receivable-adjust': 'receivable/adjust/statistics',
-  'receivable-meter': 'meter/reading/statistics',
+  'receivable-meter-house': 'meter/house/reading/statistics',
   'falsify-detail': 'penal/statistics',
   'falsify-customer': 'penal/customerStatistics',
   'receivable-payment-notice': 'payment/notice/statistics',

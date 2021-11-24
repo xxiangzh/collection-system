@@ -16,7 +16,7 @@ const urls = {
   'config-receivable-date': 'receivable/config/page',
   'receivable-detail': 'receivable/page',
   'receivable-adjust': 'receivable/adjust/page',
-  'receivable-meter': 'meter/reading/page',
+  'receivable-meter-house': 'meter/house/reading/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'share-rule': 'shareRule/page',

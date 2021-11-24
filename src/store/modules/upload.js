@@ -22,23 +22,27 @@ const actions = {
    * @typeName 必传，表示是哪个类型的列表
    */
   async upload({ dispatch }, payload) {
-    const { file } = payload;
+    const { file, ...rest } = payload;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const formData = new FormData();
     formData.append('file', file);
-
+    if (rest && Object.keys(rest).length) {
+      Object.keys(rest).forEach((i) => {
+        formData.append(i, rest[i]);
+      });
+    }
     const loadingInstance = Loading.service({
       fullscreen: true,
       text: UPLOAD_TEXT,
     });
 
     try {
-      const res = await uploadApi.upload(formData, typeName);
+      await uploadApi.upload(formData, typeName);
       loadingInstance.close();
       Message.success('导入成功');
-      downloadFile(res);
+      // downloadFile(res);
 
-      dispatch('common/defaultQuery', { root: true });
+      dispatch('common/defaultQuery', {}, { root: true });
       dispatch('table/getTableData', { typeName }, { root: true });
     } catch (error) {
       loadingInstance.close();
@@ -72,7 +76,7 @@ const actions = {
    * 导出文件模板
    * @typeName 必传，表示是哪个类型的列表
    */
-  async exportTemplate() {
+  async exportTemplate(_, payload) {
     const typeName = router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
@@ -80,11 +84,12 @@ const actions = {
     });
 
     try {
-      const res = await uploadApi.exportTemplate({}, typeName);
+      const res = await uploadApi.exportTemplate(payload, typeName);
       loadingInstance.close();
       downloadFile(res);
       Message.success('导出成功');
     } catch (error) {
+      // Message.error(error.message);
       loadingInstance.close();
     }
   },

@@ -92,12 +92,12 @@ server.interceptors.response.use(
 
     switch (response.status) {
       case 200:
+        const res = response.data;
+        console.log(response);
         // 特殊处理上传、下载文件
         if (response.config.responseType === 'blob') {
           return Promise.resolve(response);
         }
-
-        const res = response.data;
         if (res.errorCode === 0) {
           return Promise.resolve(res);
         } else {
