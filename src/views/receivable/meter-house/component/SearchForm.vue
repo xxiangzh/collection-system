@@ -22,7 +22,7 @@
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
-  import * as dayjs from 'dayjs';
+  import dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
