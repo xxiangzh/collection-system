@@ -101,4 +101,18 @@ export default {
       },
     },
   ],
+  advance: [
+    {
+      path: '/charge/advance/flow',
+      meta: {
+        title: '预收流水',
+      },
+    },
+    {
+      path: '/charge/advance/rule',
+      meta: {
+        title: '预收抵扣规则',
+      },
+    },
+  ],
 };
