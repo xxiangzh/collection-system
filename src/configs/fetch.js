@@ -93,7 +93,6 @@ server.interceptors.response.use(
     switch (response.status) {
       case 200:
         const res = response.data;
-        console.log(response);
         // 特殊处理上传、下载文件
         if (response.config.responseType === 'blob') {
           return Promise.resolve(response);

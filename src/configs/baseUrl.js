@@ -37,6 +37,7 @@ export const unifiedURI = () => {
     case 'test':
       return 'http://portal-test.itianding.com/';
     case 'development':
+    case 'localhost':
       return 'http://192.168.18.108:6006/';
     default:
       return 'http://portal-test.itianding.com/';

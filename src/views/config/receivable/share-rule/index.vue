@@ -14,7 +14,7 @@
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
     <meter-dialog v-if="meterVisible" v-model="meterVisible" :update-row="rowData"></meter-dialog>
     <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog>
-    <object-dialog v-if="objectVisible" v-model="objectVisible"></object-dialog>
+    <object-dialog v-if="objectVisible" v-model="objectVisible" :update-row="rowData"></object-dialog>
   </div>
 </template>
 
@@ -107,11 +107,17 @@
             break;
           case 'meter':
             console.log('meter');
-            this.rowData = { projectId: row.projectId, shareRuleId: row.shareRuleId };
+            this.rowData = { shareRuleName: row.shareRuleName, projectId: row.projectId, shareRuleId: row.shareRuleId };
             this.meterVisible = true;
             break;
           case 'object':
             console.log('object');
+            this.rowData = {
+              shareRuleName: row.shareRuleName,
+              projectId: row.projectId,
+              shareRuleId: row.shareRuleId,
+              shareRuleType: row.shareRuleType,
+            };
             this.objectVisible = true;
             break;
           default:

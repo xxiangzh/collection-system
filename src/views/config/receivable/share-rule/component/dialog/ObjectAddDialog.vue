@@ -1,11 +1,3 @@
-<!--
- * @Author: wyf
- * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-12 15:28:49
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
--->
 <template>
   <el-dialog
     title="添加分摊对象"
@@ -13,6 +5,7 @@
     class="normal-dialog"
     custom-class="reset-style"
     append-to-body
+    top="5vh"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
@@ -27,36 +20,46 @@
         inline
         label-position="left"
         label-width="auto"
+        @handleClick="handleClick"
       />
     </div>
     <elm-table
       v-loading="isLoading"
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      @handleClick="handleClick"
+      max-height="500"
+      @pageChange="getTableList"
+      @select="handleSelectRow"
     />
+    <!-- @handleClick="handleClick" -->
+    <span slot="footer" class="flex-center">
+      <el-button type="primary" @click="handleClick('save')">保 存</el-button>
+      <el-button @click="handleClick('cancel')">取 消</el-button>
+    </span>
   </el-dialog>
 </template>
 
 <script>
-  import { getTableData } from '../../service/interactors';
+  import { QUERY_DATA } from '@/store/Enums';
+  import { getTableData, saveAddRelation } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
   import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
 
   export default {
-    name: 'MeterDialog',
+    name: 'MeterDialogAdd',
     components: {},
     props: {
-      //   tableData: {
-      //     type: Array,
-      //     default: () => [],
-      //   },
+      // projectId: {
+      //   type: Number || String,
+      // },
+      updateRow: {
+        type: Object,
+      },
     },
     data() {
       return {
@@ -74,8 +77,7 @@
           data: {
             buildingName: '',
             floorNo: '',
-            isEmpty: '',
-            projectId: '3',
+            projectId: '',
             roomNo: '',
           },
           rules: {},
@@ -89,76 +91,60 @@
         tableData: [],
         total: 0,
         isLoading: false,
-        params: {
-          pageNo: 1,
-          pageSize: 100,
-        },
-        columns: [
-          {
-            type: 'selection',
-          },
-          {
-            label: '楼栋单元',
-            prop: 'projectName',
-            // width: 50,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '楼层',
-            prop: 'projectName',
-            // width: 120,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '房间号',
-            prop: 'projectName',
-            // width: 300,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '建筑面积',
-            prop: 'projectName',
-            // width: 80,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '空置房',
-            prop: 'projectName',
-            // width: 170,
-            showOverflowTooltip: true,
-          },
-        ],
+        params: QUERY_DATA,
+        columns: [],
+        selectRows: [],
       };
     },
     watch: {
-      'form.type': {
+      'updateRow.shareRuleType': {
         handler(val) {
           switch (val) {
-            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
+            case 'SHTYPE04': // 按户表用量分摊
               this.columns = COLUMNS_USAGE_ADD;
               break;
-
             default:
               this.columns = COLUMNS_OTHER_ADD;
               break;
           }
         },
+        immediate: true,
       },
     },
     mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        projectId: this.updateRow.projectId,
+      };
       this.getTableList();
     },
     methods: {
-      getTableList() {
+      async getTableList() {
         const params = {
           ...this.params,
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = getTableData(params, 'getOriginalObjPage');
+        const { records, total } = await getTableData(params, 'getOriginalObjPage');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
+      },
+      handleSelectRow(selection) {
+        this.selectRows = selection;
+      },
+      async handleAdd() {
+        const list = this.selectRows.map((item) => {
+          return {
+            relatedObjId: item.objId,
+            chargeObjectType: item.objType,
+          };
+        });
+        const params = {
+          shareRuleId: this.updateRow.shareRuleId,
+          list,
+        };
+        await saveAddRelation(params, 'addRelation');
       },
       async handleClick(evName) {
         switch (evName) {
@@ -168,6 +154,11 @@
           case 'reset':
             await this.formData.ref.resetFields();
             this.getTableList();
+            break;
+          case 'save':
+            this.handleAdd();
+            this.$emit('input', false);
+            this.$emit('refreshTable');
             break;
           case 'cancel':
             this.formData.ref.resetFields();
