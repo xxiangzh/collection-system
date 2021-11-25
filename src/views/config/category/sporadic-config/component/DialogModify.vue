@@ -34,7 +34,7 @@
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isEnabled" :label="i.value">{{
           i.label
         }}</el-radio>
-        <div v-if="updateRow && updateRow.isEdit" class="form-text">如选否，零星收费类别选取不到该项目</div>
+        <div class="form-text">如选否，零星收费类别选取不到该项目</div>
       </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
@@ -80,7 +80,7 @@
             code: '',
             description: '',
             id: '',
-            precision: '',
+            calPrecision: undefined,
             isMobile: false,
             isDeduct: false,
             isEnabled: false,
@@ -133,7 +133,7 @@
     color: #5d5f64;
     font-size: 12px;
     margin-right: 38px;
-    height: 22px;
+    // height: 22px;
     line-height: 22px;
     padding: 0 10px;
   }

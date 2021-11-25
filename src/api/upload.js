@@ -6,7 +6,7 @@
  * @Description: 上传下载文件接口
  */
 import request from 'configs/fetch';
-import { service } from 'configs/baseUrl';
+import baseUrl, { service } from 'configs/baseUrl';
 
 const { base } = service;
 
@@ -29,6 +29,7 @@ const exportTemplateUrls = {
   'receivable-meter-house': 'meter/house/reading/export/template',
 };
 
+export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
 export default {
   upload(data, type) {
     return request({

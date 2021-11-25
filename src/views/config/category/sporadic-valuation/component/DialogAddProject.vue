@@ -26,14 +26,15 @@
           border
           :columns="columns"
           :data="tableData"
-          :total="total"
-          :listQuery.sync="params"
-          :queryParams="GLOBAL.queryField"
           :highlight-current-row="false"
           row-key="id"
-          @pageChange="getTableList"
+          :showPagination="false"
           @selection-change="handleSelectionChange"
         />
+        <!-- :total="total" -->
+        <!-- @pageChange="getTableList"
+          :listQuery.sync="params"
+          :queryParams="GLOBAL.queryField" -->
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" size="small" @click="handleClick('confirm')">确认选择</el-button>
@@ -102,11 +103,11 @@
           },
         ],
         tableData: [],
-        total: 0,
-        params: {
-          page: 1,
-          limit: 10,
-        },
+        // total: 0,
+        // params: {
+        //   page: 1,
+        //   limit: 10,
+        // },
         selectRows: [],
       };
     },

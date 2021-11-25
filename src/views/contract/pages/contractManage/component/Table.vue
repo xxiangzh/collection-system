@@ -3,7 +3,7 @@
     <div class="table" v-loading="isLoading">
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
-        分摊方案 <span>{{ total }}</span> 条
+        {{ curContract }} <span>{{ total }}</span> 条
       </div>
       <elm-table
         border
@@ -53,6 +53,20 @@
         isLoading: (state) => state.common.isLoading,
         params: (state) => state.common.tableQuery,
       }),
+      curContract() {
+        let str;
+        switch (this.$route.meta.typeName) {
+          case 'contract-multi':
+            str = '多经合同';
+            break;
+          case 'contract-rent':
+            str = '租赁合同';
+            break;
+          default:
+            break;
+        }
+        return str;
+      },
     },
     data() {
       return {

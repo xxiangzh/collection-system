@@ -18,8 +18,8 @@
 </template>
 
 <script lang="jsx">
-  // import Api from '../service/api'
   import { formatTime } from '@/utils/util';
+  import Api from '../service/api';
 
   export default {
     // 合同详细信息
@@ -151,7 +151,7 @@
       },
       async deleteByContractId() {
         try {
-          // await Api.baseApi({ id: this.$route.params.id }, 'deleteByContractId')
+          await Api.baseApi({ id: this.$route.params.id }, 'deleteByContractId');
           this.$set(
             this.formData.data,
             'previews',
@@ -161,9 +161,12 @@
           console.log(error);
         }
       },
-      delLastOne() {
+      async delLastOne() {
         const lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
         if (!lastObj.realPayDate) {
+          if (lastObj.type !== 'edit') {
+            await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
+          }
           const preArr = this.formData.data.previews;
           preArr.pop();
           this.$set(this.formData.data, 'previews', preArr);

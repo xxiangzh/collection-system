@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-12 15:11:58
+ * @LastEditTime: 2021-11-25 18:11:59
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -9,7 +9,7 @@
 <template>
   <el-dialog title="仪表列表" lock-scroll class="normal-dialog" :visible.sync="meterVisible" @close="handleClick('cancel')">
     <div class="dialog-header">
-      <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案 </span>
+      <span class="dialog-header-title"> {{ updateRow.shareRuleName }} </span>
     </div>
     <div>
       <elm-form
@@ -40,15 +40,22 @@
           :queryParams="GLOBAL.queryField"
           :highlight-current-row="false"
           @pageChange="getTableList"
+          @select="handleSelectRow"
         />
       </div>
     </div>
-    <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog>
+    <meter-add-dialog
+      v-if="meterAddVisible"
+      v-model="meterAddVisible"
+      :updateRow="updateRow"
+      @refreshTable="getTableList"
+    ></meter-add-dialog>
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import { getTableData } from '../../service/interactors';
+  import { QUERY_DATA } from '@/store/Enums';
+  import { getTableData, delRelateItem } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
   import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
   import MeterAddDialog from './MeterAddDialog.vue';
@@ -58,7 +65,12 @@
     components: {
       MeterAddDialog,
     },
-    props: {},
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
     data() {
       return {
         meterVisible: true,
@@ -89,10 +101,7 @@
         tableData: [],
         total: 0,
         isLoading: false,
-        params: {
-          pageNo: 1,
-          pageSize: 100,
-        },
+        params: QUERY_DATA,
         columns: [
           ...COLUMNS_METER_LIST,
           {
@@ -100,7 +109,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="delete" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="delete" size="medium" on-click={() => this.handleDeleteRow([row])}>
                     删除
                   </el-button>
                 </div>
@@ -112,21 +121,41 @@
     },
     computed: {},
     mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        ...this.updateRow,
+      };
       this.getTableList();
     },
     methods: {
       // 获取关联仪表列表
-      getTableList() {
+      async getTableList() {
         const params = {
           ...this.params,
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = getTableData(params, 'getRelatedMeter');
+        const { records, total } = await getTableData(params, 'getOriginMeter');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
       },
+
+      // 勾选框
+      handleSelectRow(selection) {
+        this.selectRows = selection;
+      },
+
+      // 删除和批量删除
+      async handleDeleteRow(row = []) {
+        const rows = row.length ? row : this.selectRows;
+        const shareRuleMeterIds = rows.map((item) => {
+          return item.id;
+        });
+        await delRelateItem({ shareRuleMeterIds }, 'delRelatedMeter');
+        await this.getTableList();
+      },
+
       async handleClick(evName) {
         switch (evName) {
           case 'search':
@@ -137,7 +166,7 @@
             this.getTableList();
             break;
           case 'cancel':
-            // this.formData.ref.resetFields();
+            this.formData.ref.resetFields();
             this.$emit('input', false);
             break;
           default:

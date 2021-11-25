@@ -12,11 +12,11 @@
       :data="formData.data"
       :field-list="isEditFieldList"
       :rules="formData.rules"
-      :list-type-info="listType"
+      :list-type-info="listTypeInfo"
       @handleClick="handleClick"
       label-width="140px"
-      :disabled="disabled"
     >
+      <!-- :disabled="disabled" -->
       <!-- :btnList="formData.btnList" -->
       <template v-slot:form-isEnable>
         <el-radio v-for="(i, index) in listType.orList" :key="index" v-model="formData.data.isEnable" :label="i.value">{{
@@ -34,9 +34,9 @@
 <script>
   import { mapActions } from 'vuex';
   import { OR_NUM } from '@/enums/commonEnum';
-  import { useProjectList, useProject } from '@/hooks/event/useProject';
+  import { useProject } from '@/hooks/event/useProject';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { RULES, FIELD_LIST } from '../../constant/newAddDialogFields';
+  import { RULES, FIELD_LIST } from '../../constant/dialogFields';
 
   export default {
     name: 'DialogForm',
@@ -51,8 +51,8 @@
           return {
             projectList: [], // 物业项目
             shareValueList: [], // 分摊值计入
-            shareWaylist: [], // 分摊方式
-            shareTypeList: [], // 分摊基数类型
+            shareWayList: {}, // 分摊基数类型
+            shareTypeList: [], // 分摊方式
             feesCategoriesList: [],
           };
         },
@@ -60,13 +60,7 @@
     },
     computed: {
       dialogTitle() {
-        if (this.updateRow?.detail) {
-          return '查看分摊方案';
-        }
         return this.updateRow?.isEdit ? '编辑分摊方案' : `新建分摊方案`;
-      },
-      disabled() {
-        return this.updateRow?.detail;
       },
       listType() {
         return { ...this.listTypeInfo, orList: OR_NUM };
@@ -93,39 +87,29 @@
           // fieldList: this.isEditFieldList,
           data: {
             projectId: '', // 物业项目
+            projectName: '',
             shareRuleName: '', // 分摊方案名称
-            shareRuleCode: '', // 分摊方案编码
-            shareRuleWay: '', // 分摊方式
-            shareRuleType: '', // 分摊基数类型
+            // shareRuleCode: '', // 分摊方案编码
+            shareRuleWay: '', // 分摊基数类型
+            shareRuleType: '', // 分摊方式
             productId: '', // 分摊值计入
             isEnable: 0, // 是否生效
           },
         },
       };
     },
-    watch: {
-      // 'formData.data.way': {
-      //   handler(val) {
-      //     if (val === 'SHBASE01') {
-      //       this.formData.fieldList = FIELD_LIST;
-      //     } else if (val === 'SHBASE02') {
-      //       this.formData.fieldList = FIELD_LIST2;
-      //     }
-      //   },
-      // },
-    },
+    watch: {},
     async created() {
       this.init();
     },
     async mounted() {
-      if (this.updateRow?.isEdit) {
-        const { projectId, projectName } = await useProject();
-        this.formData.data = {
-          ...this.updateRow,
-          projectId,
-          projectName,
-        };
-      }
+      const { projectId, projectName } = await useProject();
+      this.formData.data = {
+        ...this.formData.data,
+        projectId,
+        projectName,
+        ...this.updateRow,
+      };
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -138,16 +122,14 @@
       // 初始请求
       async init() {
         // 物业项目
-        const { projectId } = await useProjectList();
-        this.formData.data.projectId = projectId;
+        // const { projectId } = await useProjectList();
+        // this.formData.data.projectId = projectId;
         // this.listTypeInfo.projectList = projectList;
-
         // // 分摊值计入
         // this.listTypeInfo.shareValueList = await this.getSelectData({
         //   apiName: 'getProductList',
         //   params: { projectId },
         // });
-
         // // 分摊方式
         // this.listTypeInfo.shareWaylist = await useDictionary('SHTYPE');
         // this.listTypeInfo.shareTypeList = await useDictionary('SHBASE');

@@ -113,21 +113,15 @@ export const METER_ADD_LIST = [
 export const OBJECT_LIST = [
   {
     label: '楼栋单元',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    value: 'buildingName',
+    type: 'input',
     el: {
       clearable: true,
-      filterable: true,
     },
   },
   {
     label: '楼层',
-    value: 'roomNo',
+    value: 'floorNo',
     type: 'input',
     el: {
       clearable: true,
@@ -141,19 +135,19 @@ export const OBJECT_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '空置房',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    // el: {
-    //   clearable: true,
-    // },
-  },
+  // {
+  //   label: '空置房',
+  //   value: 'buildingId',
+  //   type: 'select',
+  //   list: 'buildingsList',
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  // el: {
+  //   clearable: true,
+  // },
+  // },
   {
     type: 'button',
     className: 'form-item--btns',

@@ -1,53 +1,13 @@
 /*
  * @Author: wyf
  * @Date: 2021-10-09 17:01:33
- * @LastEditTime: 2021-11-12 15:10:37
+ * @LastEditTime: 2021-11-25 18:03:46
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  */
 import { Message } from 'element-ui';
 import Api from './api';
 
-// /**
-//  * 获取已关联分摊仪表
-//  */
-// export async function getRelatedMeterPage(params) {
-//   try {
-//     const {
-//       data: { records, total },
-//     } = await Api.baseApi(params, 'getRelatedMeter');
-//     return { records, total };
-//   } catch (error) {
-//     return { records: [], total: 0 };
-//   }
-// }
-// /**
-//  * 获取待关联分摊仪表
-//  */
-// export async function getOriginMeter(params) {
-//   try {
-//     const {
-//       data: { records, total },
-//     } = await Api.baseApi(params, 'getOriginMeter');
-//     return { records, total };
-//   } catch (error) {
-//     return { records: [], total: 0 };
-//   }
-// }
-
-// /**
-//  * 获取待关联分摊仪表
-//  */
-// export async function getRelatedObjPage(params) {
-//   try {
-//     const {
-//       data: { records, total },
-//     } = await Api.baseApi(params, 'getRelatedObjPage');
-//     return { records, total };
-//   } catch (error) {
-//     return { records: [], total: 0 };
-//   }
-// }
 /**
  * 获取dialog中tableData
  */
@@ -63,18 +23,19 @@ export async function getTableData(params, urlName) {
 }
 
 /**
- * 保存新增分摊
+ * 保存新增分摊对象/分摊仪表
  */
-export async function saveAddRelation(params) {
-  const { data } = await Api.baseApi(params, 'addRelation');
-  Message.success('保存成功');
+export async function saveAddRelation(params, urlName) {
+  const { data } = await Api.baseApi(params, urlName);
+  Message.success('添加成功');
   return data;
 }
+
 /**
- * 保存新增分摊
+ * 删除关联分摊对象/仪表
  */
-export async function getRelationsList(params) {
-  const { data } = await Api.baseApi(params, 'getRelations');
-  // Message.success('保存成功');
+export async function delRelateItem(params, urlName) {
+  const { data } = await Api.baseApi(params, urlName);
+  Message.success('删除成功');
   return data;
 }

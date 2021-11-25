@@ -1,7 +1,16 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button :disabled="$route.meta.typeName === 'detail'" type="primary" @click="dialogShow = true">+ 添加子项</el-button>
+      <el-tooltip content="请先选择物业项目" placement="top" :disabled="!!formData.data.projectId">
+        <div class="el-button" style="padding: 0; border: 0">
+          <el-button
+            :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId"
+            type="primary"
+            @click="dialogShow = true"
+            >+ 添加子项</el-button
+          >
+        </div>
+      </el-tooltip>
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
     <el-form ref="formData" :model="formData">
@@ -15,12 +24,12 @@
       />
     </el-form>
 
-    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" />
+    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" :projectId="formData.data.projectId" />
   </div>
 </template>
 
 <script lang="jsx">
-  import { diffDate } from '@/utils/util';
+  import { diffDate, isEmpty } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
 
@@ -80,6 +89,7 @@
           },
           {
             label: '起租日期',
+            width: 300,
             prop: 'startDate',
             render: (h, { row, column }) => {
               return (
@@ -92,9 +102,13 @@
                     valueFormat="yyyy-MM-dd HH:mm:ss"
                     onInput={(val) => {
                       this.$set(row, column.property, val);
-                      this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate) : '');
+                      this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
                       this.$set(row, 'term', val && row.endDate ? this.getDays(val, row.endDate) : 0);
-                      this.$set(row, 'totalPrice', Number.isNaN(row.price) ? 0 : row.price * row.term);
+                      this.$set(
+                        row,
+                        'totalPrice',
+                        val && row.endDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(val, row.endDate) : 0
+                      );
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -108,6 +122,7 @@
           },
           {
             label: '到租日期',
+            width: 300,
             prop: 'endDate',
             render: (h, { row, column }) => {
               return (
@@ -120,9 +135,13 @@
                     valueFormat="yyyy-MM-dd HH:mm:ss"
                     onInput={(val) => {
                       this.$set(row, column.property, val);
-                      this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val) : '');
+                      this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
                       this.$set(row, 'term', val && row.startDate ? this.getDays(row.startDate, val) : 0);
-                      this.$set(row, 'totalPrice', Number.isNaN(row.price) ? 0 : row.price * row.term);
+                      this.$set(
+                        row,
+                        'totalPrice',
+                        val && row.startDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(row.startDate, val) : 0
+                      );
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -151,7 +170,7 @@
                     placeholder="请输入租金单价"
                     onInput={(val) => {
                       this.$set(row, column.property, val);
-                      this.$set(row, 'totalPrice', val * row.term);
+                      this.$set(row, 'totalPrice', val * this.getPriceMonth(row.startDate, row.endDate));
                     }}
                   />
                 </el-form-item>
@@ -161,6 +180,7 @@
           {
             label: '租金总价',
             prop: 'totalPrice',
+            render: (h, { row, column }) => <div>{row[column.property] ? row[column.property].toFixed(2) : ''}</div>,
           },
         ],
       };
@@ -192,7 +212,7 @@
               ...i,
               startDate: this.formData.data.startDate,
               endDate: this.formData.data.endDate,
-              termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate),
+              termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
               term: this.getDays(this.formData.data.startDate, this.formData.data.endDate),
               id:
                 this.formData.data.items.length !== 0
@@ -210,6 +230,10 @@
       getDays(startDate, endDate) {
         const times = new Date(endDate).getTime() - new Date(startDate).getTime();
         return parseInt(times / (1000 * 60 * 60 * 24), 10) + 1;
+      },
+      getPriceMonth(startDate, endDate) {
+        const dDate = diffDate(startDate, endDate);
+        return dDate.m + 12 * dDate.y + dDate.d / 30;
       },
     },
   };
