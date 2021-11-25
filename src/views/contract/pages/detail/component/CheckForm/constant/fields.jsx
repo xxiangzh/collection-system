@@ -251,7 +251,7 @@ export const FIELD_LIST_BANK_COLLECTION = [
 ]
 export const FIELD_LIST_GENERAL_INVOICE = [
   {
-    label: '纳税人名称',
+    label: '个人或者公司抬头',
     value: 'invoiceTitle',
     type: 'input',
     required: true,

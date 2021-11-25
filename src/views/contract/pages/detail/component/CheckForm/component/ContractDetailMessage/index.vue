@@ -1,7 +1,16 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button :disabled="$route.meta.typeName === 'detail'" type="primary" @click="dialogShow = true">+ 添加子项</el-button>
+      <el-tooltip content="请先选择物业项目" placement="top" :disabled="!!formData.data.projectId">
+        <div class="el-button" style="padding: 0; border: 0">
+          <el-button
+            :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId"
+            type="primary"
+            @click="dialogShow = true"
+            >+ 添加子项</el-button
+          >
+        </div>
+      </el-tooltip>
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
     <el-form ref="formData" :model="formData">
@@ -15,7 +24,7 @@
       />
     </el-form>
 
-    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" />
+    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" :projectId="formData.data.projectId" />
   </div>
 </template>
 

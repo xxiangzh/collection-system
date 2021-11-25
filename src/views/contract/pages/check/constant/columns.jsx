@@ -7,6 +7,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '合同编号',
+    prop: 'no',
+    width: 200,
+    showOverflowTooltip: true,
+  },
+  {
     label: '甲方',
     prop: 'partaCompanyName',
     fixed: 'left',
@@ -20,7 +26,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '空间名称',
+    label: '物业信息',
     prop: 'spaceNames',
     width: 140,
     showOverflowTooltip: true,
@@ -32,21 +38,9 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '合同编号',
-    prop: 'no',
-    width: 200,
-    showOverflowTooltip: true,
-  },
-  {
     label: '合同类型',
     prop: 'contractTypeText',
     width: 140,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '起止日期',
-    width: 200,
-    render: (h, { row }) => <div>{ `${row.startDate.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
     showOverflowTooltip: true,
   },
   {
@@ -59,6 +53,12 @@ export const COLUMNS = [
     label: '审核状态',
     prop: 'checkStatusText',
     width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '起止日期',
+    width: 200,
+    render: (h, { row }) => <div>{ `${row.startDate.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
     showOverflowTooltip: true,
   },
   {
