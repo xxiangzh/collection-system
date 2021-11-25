@@ -21,7 +21,7 @@ const actions = {
    * @file 文件
    * @typeName 必传，表示是哪个类型的列表
    */
-  async upload({ dispatch }, payload) {
+  async upload(_, payload) {
     const { file, ...rest } = payload;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const formData = new FormData();
@@ -35,18 +35,20 @@ const actions = {
       fullscreen: true,
       text: UPLOAD_TEXT,
     });
-
-    try {
-      await uploadApi.upload(formData, typeName);
-      loadingInstance.close();
-      Message.success('导入成功');
-      // downloadFile(res);
-
-      dispatch('common/defaultQuery', {}, { root: true });
-      dispatch('table/getTableData', { typeName }, { root: true });
-    } catch (error) {
-      loadingInstance.close();
-    }
+    return new Promise(async (resolve, reject) => {
+      try {
+        const { data } = await uploadApi.upload(formData, typeName);
+        loadingInstance.close();
+        Message.success('导入成功');
+        // downloadFile(res);
+        resolve(data);
+        // dispatch('common/defaultQuery', {}, { root: true });
+        // dispatch('table/getTableData', { typeName }, { root: true });
+      } catch (error) {
+        reject(error);
+        loadingInstance.close();
+      }
+    });
   },
 
   /**

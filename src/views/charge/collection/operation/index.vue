@@ -10,7 +10,7 @@
         :list-type-info="listTypeInfo"
         label-width="130px"
         @handleClick="handleClick"
-        @handleChange="handleChange"
+        @handleEvent="handleChange"
       >
         <template v-slot:form-isCollectPenal>
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isCollectPenal" :label="i.value"
@@ -28,6 +28,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
+  import { getShopName } from './service/interactors';
 
   export default {
     data() {
@@ -63,9 +64,13 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
-      handleChange(evName, value) {
+      async handleChange(evName, value) {
         console.log(value);
         switch (evName) {
+          case 'projectId':
+          case 'collectionOrg':
+            this.form.shopperName = await getShopName(this.form);
+            break;
           default:
             break;
         }

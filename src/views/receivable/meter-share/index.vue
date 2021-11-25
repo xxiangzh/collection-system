@@ -1,0 +1,82 @@
+<template>
+  <div>
+    <search-form :status="meterState" ref="search" />
+    <div class="table-content">
+      <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
+        <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
+          <span slot="label"
+            >{{ i.label }}<span class="badge ml-5">{{ i.num }}</span></span
+          >
+        </el-tab-pane>
+      </el-tabs>
+      <page-table @action="handleTable" :status="meterState" />
+    </div>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+  </div>
+</template>
+
+<script>
+  import pageTable from './component/Table.vue';
+  import SearchForm from './component/SearchForm.vue';
+  import DialogForm from './component/DialogForm.vue';
+  import { getLockNumSum, cancelLock } from './service/interactors';
+
+  export default {
+    components: {
+      pageTable,
+      SearchForm,
+      DialogForm,
+    },
+    data() {
+      return {
+        dialogShow: false,
+        uData: null,
+        dialogTipShow: false,
+        meterState: '0',
+        meterStatusData: [
+          {
+            label: '待锁定',
+            value: '0',
+            num: 100,
+          },
+          {
+            label: '已锁定',
+            value: '1',
+            num: 100,
+          },
+          {
+            label: '已生成应收',
+            value: '2',
+            num: 100,
+          },
+        ],
+      };
+    },
+    methods: {
+      /**
+       * @create 新增
+       * @edit 修改
+       * @delete 删除
+       */
+      async handleTable(action, row) {
+        switch (action) {
+          case 'edit':
+            this.uData = { ...row };
+            this.dialogShow = true;
+            break;
+          case 'lock':
+            await getLockNumSum([row.meterReadingId]);
+            break;
+          case 'unlock':
+            await cancelLock([row.meterReadingId]);
+            break;
+          case 'log':
+            this.uData = { ...row };
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>

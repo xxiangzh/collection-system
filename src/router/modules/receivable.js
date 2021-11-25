@@ -69,7 +69,14 @@ export default [
         meta: {
           title: '户表抄表',
           typeName: 'receivable-meter-house',
-          namespace: 'receivableMeter',
+        },
+      },
+      {
+        path: '/receivable/meter/house/import',
+        component: () => import('@/views/receivable/meter-house/import.vue'),
+        meta: {
+          title: '导入',
+          isHidden: true,
         },
       },
       // {

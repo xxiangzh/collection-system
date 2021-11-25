@@ -7,18 +7,16 @@
     :visible.sync="dialogVisible"
     width="800px"
   >
-    <div class="link-dialog">
-      <elm-table
-        border
-        @pageChange="getTableList"
-        :columns="columns"
-        :data="tableData"
-        :total="total"
-        :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
-        :highlight-current-row="false"
-      />
-    </div>
+    <elm-table
+      border
+      @pageChange="getTableList"
+      :columns="columns"
+      :data="tableData"
+      :total="total"
+      :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
+      :highlight-current-row="false"
+    />
   </el-dialog>
 </template>
 
@@ -55,8 +53,18 @@
     methods: {
       ...mapActions('logs', ['getlogsData']),
       async getTableList() {
-        const data = await this.getlogsData({ params: { ...this.params, id: this.updateRow.id || 0 } });
-        console.log(data);
+        const { records, total } = await this.getlogsData({ params: { ...this.params, id: this.updateRow.id || 0 } });
+        this.tableData = records;
+        this.total = total;
+      },
+      handleClick(evName) {
+        switch (evName) {
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
       },
     },
   };

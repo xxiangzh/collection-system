@@ -107,14 +107,19 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
   } else if (objType(data, 'Array') && data.length > 0) {
     data.forEach((item) => {
       const rest = keepRest ? item : {};
-      newObj[item[alias.value]] = {
-        label:
-          objType(alias.label, 'Array') && alias.label.length > 0
-            ? alias.label.reduce((pre, cur) => item[pre] + item[cur])
-            : item[alias.label],
-        value: item[alias.value],
-        ...rest,
-      };
+      if (objType(alias.label, 'Array') && alias.label.length > 0) {
+        newObj[item[alias.value]] = {
+          label: alias.label.reduce((pre, cur) => item[pre] + item[cur]),
+          value: item[alias.value],
+          ...rest,
+        };
+      } else {
+        newObj[item[alias.value]] = {
+          label: item[alias.label],
+          value: item[alias.value],
+          ...rest,
+        };
+      }
     });
     return newObj;
   } else {

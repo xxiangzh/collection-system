@@ -66,7 +66,7 @@
       </div>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">批量减免</el-button>
+      <el-button type="primary" @click="handleClick('save')">保存</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>

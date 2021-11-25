@@ -44,7 +44,7 @@
       </el-col>
       <el-col :style="{ flex: 1 }">
         <div class="flex-between pt-15 pb-15">
-          <div>请选择收费类别：</div>
+          <div>请选择收费项：</div>
           <div class="batch-des" v-if="isCancel"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
           <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费类别</el-button>
         </div>
@@ -101,6 +101,24 @@
         linkObjectTableData: [],
         linkObjectColumn: [
           ...LINK_OBJECT_COLUMN,
+          {
+            label: '倍率',
+            prop: 'magnification',
+            width: 120,
+            render: (h, { row }) => {
+              if (row.feeRuleId / 1 === 4) row.magnification = 1;
+              return row.feeRuleId / 1 === 4 ? (
+                <el-input-number
+                  size="mini"
+                  controls={false}
+                  v-model={row.magnification}
+                  style={{ width: '95px' }}
+                ></el-input-number>
+              ) : (
+                <span>{row.magnification}</span>
+              );
+            },
+          },
           {
             label: '操作',
             width: 80,
@@ -165,7 +183,7 @@
         }
       },
       isCancel() {
-        return this.$route.path === '/rule/charge-link/batch/cancel';
+        return this.$route.path === '/config/category/basic-link/cancel';
       },
     },
     watch: {
@@ -256,10 +274,10 @@
         switch (evName) {
           case 'save':
             await relation(this.isCancel, this.query, this.pageType);
-            this.$router.push({ path: '/rule/charge-link' });
+            this.$router.push({ path: '/config/category/basic-link' });
             break;
           case 'cancel':
-            this.$router.push({ path: '/rule/charge-link' });
+            this.$router.push({ path: '/config/category/basic-link' });
             break;
           default:
             break;

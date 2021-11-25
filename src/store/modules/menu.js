@@ -80,7 +80,6 @@ const actions = {
         const { title, logoUrl, children } = entities(data);
         const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
         const menuPath = getMenuPath(children); // 菜单权限
-
         commit('SET_MENU_DATA', menuData);
         commit('SET_MENU_PATH_DATA', menuPath);
         // 系统详细信息

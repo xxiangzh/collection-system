@@ -38,7 +38,8 @@
   import { mapActions } from 'vuex';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, TYPE_COLUMNS } from '../constant/fields.jsx';
+  import { OR } from '@/enums/commonEnum';
+  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
 
   export default {
@@ -71,14 +72,14 @@
         },
         columns: [
           {
-            label: '收费类别',
+            label: '收费项',
             prop: 'id',
             width: 190,
             render: (h, { row }) => {
               return row.editStatus ? (
                 <el-select
                   v-model={row.productId}
-                  placeholder="请选择收费类别(必填)"
+                  placeholder="请选择收费项(必填)"
                   size="mini"
                   filterable
                   onChange={() => this.handleChange(row)}
@@ -92,7 +93,63 @@
               );
             },
           },
-          ...TYPE_COLUMNS,
+          {
+            label: '是否托收',
+            prop: 'isCollection',
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              const label = OR[row.isCollection]?.label ?? '';
+              return row.editStatus ? <el-input size="mini" v-model={label} disabled /> : <span>{label}</span>;
+            },
+          },
+          {
+            label: '违约金比例',
+            prop: 'penaltyRatio',
+            render: (h, { row }) => {
+              return row.editStatus ? (
+                <el-input size="mini" v-model={row.penaltyRatio} disabled />
+              ) : (
+                <span>{row.penaltyRatio}</span>
+              );
+            },
+          },
+          {
+            label: '计费方式',
+            prop: 'feeRuleName',
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return row.editStatus ? (
+                <el-input size="mini" v-model={row.feeRuleName} disabled />
+              ) : (
+                <span>{row.feeRuleName}</span>
+              );
+            },
+          },
+          {
+            label: '计费单价',
+            prop: 'price',
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return row.editStatus ? <el-input size="mini" v-model={row.price} disabled /> : <span>{row.price}</span>;
+            },
+          },
+          {
+            label: '倍率',
+            prop: 'magnification',
+            render: (h, { row }) => {
+              return row.editStatus ? (
+                <el-input-number
+                  size="mini"
+                  controls={false}
+                  v-model={row.magnification}
+                  disabled={row.feeRuleId / 1 !== 4}
+                  width="100%"
+                ></el-input-number>
+              ) : (
+                <span>{row.magnification}</span>
+              );
+            },
+          },
           {
             label: '操作',
             width: 100,
@@ -127,7 +184,7 @@
           isCollection: '',
           isLadderPrice: '',
           ladderPrice: '',
-          magnification: '',
+          magnification: undefined,
           name: '',
           penaltyRatio: '',
           price: '',
@@ -169,6 +226,9 @@
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
+        if (detail.feeRuleId / 1 === 4) {
+          detail.magnification = 1;
+        }
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       // 添加一行
