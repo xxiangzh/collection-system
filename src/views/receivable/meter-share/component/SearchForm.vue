@@ -4,7 +4,6 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import * as dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
@@ -27,7 +26,7 @@
             meterNo: '',
             meterBusinessType: '',
             readingStatus: '',
-            receivableMonth: dayjs().format('YYYY-MM'),
+            receivableMonth: '',
           },
           rules: {},
           btnList: [
