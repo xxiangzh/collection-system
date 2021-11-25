@@ -37,14 +37,22 @@
         >
           <template v-slot:form-invoiceAttachmentUrls>
             <el-upload
-              :disabled="$route.meta.typeName === 'detail'"
-              action="#"
+              ref="eluploadInvoice"
               accept=".png, .jpeg, .jpg, .gif"
+              :disabled="$route.meta.typeName === 'detail'"
+              :headers="headers"
+              :action="fileUrl"
+              :auto-upload="true"
+              :data="{
+                bucketName: 'bz-core-all', // 每个项目需要自己的桶
+                dir: 'default/',
+              }"
               multiple
-              :http-request="({ file }) => uploadRequest(file)"
               :before-upload="handleBeforUpload"
-              :on-remove="handleRemove"
-              :on-change="handleChange"
+              :on-remove="setFileList"
+              :on-change="setFileList"
+              :on-success="handleSuccess"
+              :on-error="handleError"
               :file-list="formData.data.invoiceAttachmentUrlsFileList"
             >
               <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
@@ -60,8 +68,9 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { deepClone } from '@/utils/util';
+  import { fileUrl } from '@/api/upload';
+  import { getToken } from '@/utils/auth';
   import { FIELD_LIST_BANK_COLLECTION, FIELD_LIST_GENERAL_INVOICE, FIELD_LIST_SPECIAL_INVOICE } from '../constant/fields';
-  import Api from '../service/api';
 
   export default {
     // 收款及票据
@@ -74,6 +83,7 @@
     },
     data() {
       return {
+        fileUrl,
         invoiceTypeList: [],
         fieldList: {
           bankFieldList: [],
@@ -83,6 +93,13 @@
           bankList: [],
         },
       };
+    },
+    computed: {
+      headers() {
+        return {
+          Authorization: `bearer ${getToken()}`,
+        };
+      },
     },
     watch: {
       'formData.data.invoiceType': {
@@ -146,41 +163,34 @@
           this.$set(this.formData.data, item.value, '');
         });
       },
-      uploadRequest(file) {
-        Api.fileUploadUrl({ file })
-          .then((value) => {
-            console.log('value', value);
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      },
       // 文件上传前校验
       handleBeforUpload(file) {
-        console.log('handleBeforUpload', file);
         const acceptList = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
         if (!acceptList.includes(file.type)) {
           this.$message.error('上传图片只允许 jpg/jpeg/gif/png 格式');
           return false;
-        } else {
-          return new Promise(async (resolve, reject) => {
-            try {
-              const { status } = await Api.fileUploadUrl({ file });
-              if (status !== 200) reject();
-            } catch (error) {
-              reject();
-            }
-          });
         }
       },
-      handleChange(file, fileList) {
-        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fileList);
-        console.log('handleChange', file);
-        console.log('handleChange', fileList);
+      async handleSuccess(res, file, fileList) {
+        const fList = fileList
+          .filter((item) => item.response && item.response.errorCode === 0)
+          .map((item) => {
+            return { ...item, url: item.response.data };
+          });
+        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fList);
+        if (res.errorCode !== 0) {
+          this.$message.error(`${file.name}：${res.message}`);
+          this.$refs.eluploadInvoice.handleRemove(file);
+        }
       },
-      handleRemove(file, fileList) {
-        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fileList);
-        console.log('handleRemove', file, fileList);
+      handleError(err, file, fileList) {
+        console.log(err, file, fileList, 'error');
+      },
+      setFileList(file, fileList) {
+        const fList = fileList.map((item) => {
+          return { ...item, url: item.response ? item.response.data : '' };
+        });
+        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fList);
       },
       /**
        * @collectionBankId 选择开户行之后，返回对应银行信息
