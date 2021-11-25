@@ -6,6 +6,7 @@ export const FIELD_LIST = [
     value: 'collectionOrg',
     type: 'select',
     list: 'collectionOrgList',
+    event: 'collectionOrg',
     defaultProps: {
       label: 'label',
       value: 'value',

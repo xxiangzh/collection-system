@@ -86,6 +86,7 @@ export const LINK_OBJECT_COLUMN = [
     label: '违约金比例',
     prop: 'penaltyRatio',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.penaltyRatio}%</span>,
   },
   {
     label: '计费方式',

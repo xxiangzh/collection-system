@@ -48,7 +48,7 @@
           data: {
             cityCode: '',
             projectId: '',
-            buildingUnit: '',
+            buildingId: '',
             roomNo: '',
             readingStatus: '',
             productId: '',
@@ -69,7 +69,7 @@
         ...[
           {
             label: '楼栋单元',
-            value: 'buildingUnit',
+            value: 'buildingId',
             type: 'select',
             list: 'buildingsList',
             defaultProps: {

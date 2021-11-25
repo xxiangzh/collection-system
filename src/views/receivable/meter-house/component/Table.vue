@@ -35,6 +35,8 @@
         :reserve-selection="true"
         row-key="id"
         @selection-change="handleSelectionChange"
+        @select-all="handleSelectionAll"
+        key="meterReadingId"
       />
     </div>
   </div>
@@ -42,8 +44,10 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
+  import { getLockNumSum, cancelLock } from '../service/interactors';
 
   export default {
     name: 'PageTable',
@@ -61,6 +65,7 @@
           unReadCount: state.statistics.statistData?.unReadCount || 0,
         }),
         isLoading: (state) => state.common.isLoading,
+        keywords: (state) => state.common.keywords,
       }),
       params: {
         get() {
@@ -101,26 +106,41 @@
             },
           },
         ],
+        ids: [],
       };
     },
     watch: {
       status() {
-        this.getTableList();
+        useSearch({ ...this.keywords, readingStatus: this.status });
       },
     },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
-      ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
+      ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
-      handleAction(evName, file) {
-        this.$emit('behavior', evName, file);
+      async handleAction(evName, file) {
+        switch (evName) {
+          case 'lock':
+            await getLockNumSum(this.ids);
+            break;
+          case 'unlock':
+            await cancelLock(this.ids);
+            break;
+          default:
+            this.$emit('behavior', evName, file);
+            break;
+        }
       },
       getTableList() {
         this.getTableData();
       },
       handleSelectionChange(rows) {
-        console.log(rows);
+        this.ids = rows.map((i) => i.meterReadingId);
+        console.log(this.ids);
+      },
+      handleSelectionAll(selection) {
+        console.log(selection, '全选');
       },
     },
   };

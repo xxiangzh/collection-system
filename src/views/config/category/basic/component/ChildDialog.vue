@@ -119,16 +119,15 @@
       };
     },
     async created() {
+      this.form = { ...this.form, ...this.updateRow };
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
       this.form.projectName = projectName;
-      this.form = { ...this.form, ...this.updateRow };
       this.listTypeInfo.feesRulesList = feesRulesListTranslators(
         await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
         this.form.isEnergy
       );
 
-      console.log(this.form, this.listTypeInfo.feesRulesList);
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
@@ -181,8 +180,9 @@
        * @val 值
        */
       feeToggleStatus(val) {
+        console.log(val);
         // 走表和按面积才显示计费单价
-        if ([1, 4].includes(val)) {
+        if ([1, 4].includes(val / 1)) {
           this.formData.fieldList[13].show = true;
         } else {
           this.formData.fieldList[13].show = false;

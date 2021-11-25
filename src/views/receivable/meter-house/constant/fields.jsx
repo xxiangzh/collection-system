@@ -36,15 +36,20 @@ export const FIELD_LIST = [
   {
     label: '上期读数',
     value: 'priorPeriodReading',
-    type: 'input',
+    type: 'inputNumber',
+    event: 'priorPeriodReading',
+    required: true,
     el: {
-      disabled: true,
+      precision: 2,
+      controls: false,
+      placeholder: '请输入上期读数',
     },
   },
   {
     label: '本期读数',
     value: 'currentPeriodReading',
     type: 'inputNumber',
+    event: 'currentPeriodReading',
     required: true,
     el: {
       precision: 2,

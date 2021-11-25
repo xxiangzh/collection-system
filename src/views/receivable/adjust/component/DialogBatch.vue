@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1160px"
+    width="1195px"
     @close="handleClick('cancel')"
   >
     <div class="pb-10 pl-30 pr-30">
@@ -68,7 +68,7 @@
       </div>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">批量调整</el-button>
+      <el-button type="primary" @click="handleClick('save')">保存</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>
