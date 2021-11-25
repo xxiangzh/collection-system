@@ -52,7 +52,7 @@
             roomNo: '',
             readingStatus: '',
             productId: '',
-            receivableMonth: dayjs().format('YYYY-MM'),
+            receivableMonth: '',
           },
           rules: {},
           btnList: [
@@ -64,6 +64,7 @@
       };
     },
     created() {
+      this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
       this.fieldAllList = [
         ...FIELD_LIST,
         ...[
@@ -137,7 +138,6 @@
         });
       },
       async handleEvent(ev) {
-        this.$emit('handleEvent', ev);
         switch (ev) {
           case 'companyList':
           case 'cityList':
