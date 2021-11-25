@@ -40,6 +40,7 @@ import {
   Collapse,
   CollapseItem,
   RadioGroup,
+  Tooltip,
 } from 'element-ui';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -81,6 +82,7 @@ Vue.use(DropdownItem);
 Vue.use(Collapse);
 Vue.use(CollapseItem);
 Vue.use(RadioGroup);
+Vue.use(Tooltip);
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;

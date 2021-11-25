@@ -15,7 +15,7 @@
       <template v-slot:form-attachmentUrls>
         <el-upload
           ref="eluploadAttachmentUrls"
-          accept=".pdf"
+          accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
           :disabled="$route.meta.typeName === 'detail'"
           :headers="headers"
           :action="fileUrl"
@@ -33,6 +33,7 @@
           :file-list="formData.data.attachmentUrlsFileList"
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
+          <span slot="tip" class="el-upload__tip" style="margin-left: 10px">只支持.jpg, .png, .doc, .pdf, .ppt</span>
         </el-upload>
       </template>
     </elm-form>
@@ -167,9 +168,16 @@
       },
       // 文件上传前校验
       handleBeforUpload(file) {
-        const acceptList = ['application/pdf'];
+        const acceptList = [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.ms-powerpoint',
+          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+          'image/png',
+          'image/jpeg',
+        ];
         if (!acceptList.includes(file.type)) {
-          this.$message.error('附件只允许 pdf 格式');
+          this.$message.error('附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式');
           return false;
         }
       },

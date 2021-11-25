@@ -83,6 +83,7 @@
           attachmentUrlsFileList: [],
           invoiceAttachmentUrlsFileList: [],
           isCollection: false,
+          isAutoRenew: false,
         };
       } else {
         this.formList = [1, 2, 3, 4, 5];
@@ -153,6 +154,10 @@
               .map((item) => `${item.name}+++++${item.url}`)
               .join(','),
           };
+          if (!this.formData.data.items || this.formData.data.items.length === 0) {
+            this.$message.warning('合同详细信息不能为空');
+            return false;
+          }
           let params;
           let megStr;
           switch (this.$route.meta.activeMenu) {
