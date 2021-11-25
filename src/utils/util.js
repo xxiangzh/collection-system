@@ -197,7 +197,7 @@ export function formatTime(time, cFormat) {
 // isEmpty：检查 value 是否为空
 export function isEmpty(val) {
   // null or undefined
-  if (val == null) return true;
+  if (val == null || val === '') return true;
 
   if (typeof val === 'boolean') return false;
 
@@ -228,6 +228,15 @@ export function isEmpty(val) {
   return false;
 }
 
+// 获取每个月的天数，这里要注意一下闰年的2月
+export const getMonthDays = function (y, m) {
+  const aMonthDays = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (m === 2 && (y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0))) {
+    return 29;
+  }
+  return aMonthDays[m];
+};
+
 /**
  * 计算两个日期之间的天数，转化成年月天，包含本天
  * @param date1 开始时间
@@ -245,15 +254,6 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
   const d2 = end.getDate();
   const m2 = end.getMonth() + 1;
   const y2 = end.getFullYear();
-
-  // 获取每个月的天数，这里要注意一下闰年的2月
-  const getMonthDays = function (y, m) {
-    const aMonthDays = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    if (m === 2 && (y % 400 === 0 || (y % 4 === 0 && y % 100 !== 0))) {
-      return 29;
-    }
-    return aMonthDays[m];
-  };
 
   let m;
   let d;
@@ -279,7 +279,13 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
   }
 
   // 计算年
-  const y = y2 + tmpY - y1;
+  const y = y2 + tmpY - y1 > 0 ? y2 + tmpY - y1 : 0;
+
+  // 如果天数刚好等于结束日期的月数，亦或者起止号数相差1
+  if ((d1 === 1 && d === getMonthDays(y2, m2)) || d1 - d2 === 1) {
+    d = 0;
+    m += 1;
+  }
 
   // 拼接距离字符串
   let str = '';
@@ -293,8 +299,9 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
     str += d + formatArr[2];
   }
   if (begin.getTime() === end.getTime()) {
+    d = 1;
     str = 1 + formatArr[2];
   }
   // 完整输出
-  return str;
+  return { y, m, d, str };
 }

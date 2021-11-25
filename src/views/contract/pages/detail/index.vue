@@ -91,20 +91,26 @@
         this.formData.data = {
           ...data,
           attachmentUrlsFileList: data.attachmentUrls
-            ? data.attachmentUrls.split(',').map((name) => {
-                return { name };
+            ? data.attachmentUrls.split(',').map((item) => {
+                return {
+                  name: item.split('+++++')[0],
+                  url: item.split('+++++')[1],
+                };
               })
             : [],
           invoiceAttachmentUrlsFileList: data.invoiceAttachmentUrls
-            ? data.invoiceAttachmentUrls.split(',').map((name) => {
-                return { name };
+            ? data.invoiceAttachmentUrls.split(',').map((item) => {
+                return {
+                  name: item.split('+++++')[0],
+                  url: item.split('+++++')[1],
+                };
               })
             : [],
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           items: data.items.map((i) => {
             return {
               ...i,
-              termStr: diffDate(i.startDate, i.endDate),
+              termStr: diffDate(i.startDate, i.endDate).str,
             };
           }),
         };
@@ -142,8 +148,10 @@
         Promise.all(formPromise).then(() => {
           this.formData.data = {
             ...this.formData.data,
-            attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => item.name).join(','),
-            invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList.map((item) => item.name).join(','),
+            attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => `${item.name}+++++${item.url}`).join(','),
+            invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList
+              .map((item) => `${item.name}+++++${item.url}`)
+              .join(','),
           };
           let params;
           let megStr;

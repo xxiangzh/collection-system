@@ -14,14 +14,22 @@
     >
       <template v-slot:form-attachmentUrls>
         <el-upload
-          ref="elupload"
-          :disabled="$route.meta.typeName === 'detail'"
-          action="#"
+          ref="eluploadAttachmentUrls"
           accept=".pdf"
+          :disabled="$route.meta.typeName === 'detail'"
+          :headers="headers"
+          :action="fileUrl"
+          :auto-upload="true"
+          :data="{
+            bucketName: 'bz-core-all', // 每个项目需要自己的桶
+            dir: 'default/',
+          }"
           multiple
           :before-upload="handleBeforUpload"
-          :on-remove="handleRemove"
-          :on-change="handleChange"
+          :on-remove="setFileList"
+          :on-change="setFileList"
+          :on-success="handleSuccess"
+          :on-error="handleError"
           :file-list="formData.data.attachmentUrlsFileList"
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
@@ -36,7 +44,8 @@
   import { useProjectList } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { formatTime, deepClone } from '@/utils/util';
-  import Api from '../service/api';
+  import { fileUrl } from '@/api/upload';
+  import { getToken } from '@/utils/auth';
   import { FIELD_LIST_BASIC_MESSAGE } from '../constant/fields';
 
   export default {
@@ -48,6 +57,7 @@
     },
     data() {
       return {
+        fileUrl,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
         listTypeInfoList: {
           projectList: {},
@@ -56,6 +66,13 @@
           idTypeList: {},
         },
       };
+    },
+    computed: {
+      headers() {
+        return {
+          Authorization: `bearer ${getToken()}`,
+        };
+      },
     },
     watch: {
       'formData.data.startEndDate': {
@@ -150,30 +167,32 @@
       },
       // 文件上传前校验
       handleBeforUpload(file) {
-        console.log('handleBeforUpload', file);
         const acceptList = ['application/pdf'];
         if (!acceptList.includes(file.type)) {
           this.$message.error('附件只允许 pdf 格式');
           return false;
-        } else {
-          return new Promise(async (resolve, reject) => {
-            try {
-              const { status } = await Api.fileUploadUrl({ file });
-              if (status !== 200) reject();
-            } catch (error) {
-              reject();
-            }
-          });
         }
       },
-      handleChange(file, fileList) {
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
-        console.log('handleChange', file);
-        console.log('handleChange', fileList);
+      async handleSuccess(res, file, fileList) {
+        const fList = fileList
+          .filter((item) => item.response && item.response.errorCode === 0)
+          .map((item) => {
+            return { ...item, url: item.response.data };
+          });
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
+        if (res.errorCode !== 0) {
+          this.$message.error(`${file.name}：${res.message}`);
+          this.$refs.eluploadAttachmentUrls.handleRemove(file);
+        }
       },
-      handleRemove(file, fileList) {
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
-        console.log('handleRemove', file, fileList);
+      handleError(err, file, fileList) {
+        console.log(err, file, fileList, 'error');
+      },
+      setFileList(file, fileList) {
+        const fList = fileList.map((item) => {
+          return { ...item, url: item.response ? item.response.data : '' };
+        });
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
       },
     },
   };
