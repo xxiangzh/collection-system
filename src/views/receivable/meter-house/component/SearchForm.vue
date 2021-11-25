@@ -22,7 +22,7 @@
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
-  import * as dayjs from 'dayjs';
+  // import * as dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
@@ -52,7 +52,7 @@
             roomNo: '',
             readingStatus: '',
             productId: '',
-            receivableMonth: dayjs().format('YYYY-MM'),
+            receivableMonth: '',
           },
           rules: {},
           btnList: [
