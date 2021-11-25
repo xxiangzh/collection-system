@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-12 15:18:58
+ * @LastEditTime: 2021-11-25 18:27:11
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -9,7 +9,7 @@
 <template>
   <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="objectVisible" @close="handleClick('cancel')">
     <div class="dialog-header">
-      <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案 </span>
+      <span class="dialog-header-title"> {{ updateRow.shareRuleName }} </span>
     </div>
 
     <div>
@@ -23,36 +23,47 @@
         inline
         label-position="left"
         label-width="auto"
+        @handleClick="handleClick"
       />
     </div>
     <!-- <div class="table-content"> -->
     <div class="operate-button">
-      <el-button type="primary" @click="change">添加</el-button>
-      <el-button type="default">删除</el-button>
+      <el-button type="primary" @click="objectAddVisible = true">添加</el-button>
+      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'">设置系数</el-button>
+      <el-button type="default" @click="handleDeleteRow">删除</el-button>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      总套数：<span class="dialog-header-num">5000</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span> ㎡
+      总套数：<span class="dialog-header-num">{{ total || 0 }}</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span>
+      ㎡
     </div>
     <elm-table
       v-loading="isLoading"
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      @pageChange="getTableList"
       @handleClick="handleClick"
+      @select="handleSelectRow"
     />
     <!-- </div> -->
-    <object-add-dialog v-if="objectAddVisible" v-model="objectAddVisible"></object-add-dialog>
+    <object-add-dialog
+      v-if="objectAddVisible"
+      v-model="objectAddVisible"
+      :updateRow="updateRow"
+      @refreshTable="getTableList"
+    ></object-add-dialog>
+    <!-- :projectId="formData.data.projectId" :shareRuleType="formData.data.shareRuleType" -->
   </el-dialog>
 </template>
 
-<script>
-  import { getTableData } from '../../service/interactors';
+<script lang="jsx">
+  import { QUERY_DATA } from '@/store/Enums';
+  import { getTableData, delRelateItem } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
   import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
@@ -63,10 +74,10 @@
       ObjectAddDialog,
     },
     props: {
-      //   tableData: {
-      //     type: Array,
-      //     default: () => [],
-      //   },
+      updateRow: {
+        type: Object,
+        default: () => ({}),
+      },
     },
     data() {
       return {
@@ -84,9 +95,11 @@
           ref: null,
           data: {
             buildingName: '',
-            isEmpty: '',
             roomNo: '',
+            floorNo: '',
             shareRuleId: '',
+            projectId: '',
+            shareRuleType: '', // 分摊方式
           },
           rules: {},
           btnList: [
@@ -96,66 +109,99 @@
           fieldList: OBJECT_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
+        selectRows: [],
         tableData: [],
         total: 0,
         isLoading: false,
-        params: {
-          pageNo: 1,
-          pageSize: 100,
-        },
-        columns: COLUMNS_AREA,
+        params: QUERY_DATA,
+        columns: [],
+        operation: [
+          {
+            label: '操作',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="delete" size="medium" on-click={() => this.handleClick('delete', [row])}>
+                    删除
+                  </el-button>
+                </div>
+              );
+            },
+          },
+        ],
       };
     },
     watch: {
-      'form.type': {
+      'updateRow.shareRuleType': {
         handler(val) {
           switch (val) {
             case 'SHTYPE03': // 按户分摊"
-              this.columns = this.roomList.concat(COLUMNS_HOME, this.operation);
+            case 'SHTYPE02': // 按系数分摊
+              this.columns = this.columns.concat(COLUMNS_HOME, this.operation);
               break;
 
             case 'SHTYPE01': // 按面积分摊
-              this.columns = this.roomList.concat(COLUMNS_AREA, this.operation);
+              console.log('SHTYPE01');
+              this.columns = this.columns.concat(COLUMNS_AREA, this.operation);
               break;
-            case 'SHTYPE04' || 'SHTYPE02': // 按户表用量分摊
-              this.columns = this.roomList.concat(COLUMNS_LIST_USAGE, this.operation);
+            case 'SHTYPE04': // 按户表用量分摊
+              this.columns = this.columns.concat(COLUMNS_LIST_USAGE, this.operation);
               break;
-            // case 'SHTYPE02': // 按权重分摊
-            // this.columns = this.roomList.concat(this.weightColumn, COLUMNS_WEIGHT, this.operation);
-            // break;
 
             default:
               break;
           }
         },
+        immediate: true,
       },
     },
     mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        ...this.updateRow,
+      };
       this.getTableList();
     },
     methods: {
-      change() {
-        this.objectAddVisible = true;
-      },
-      getTableList() {
+      async getTableList() {
         const params = {
           ...this.params,
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = getTableData(params, 'getRelatedObjPage');
+        const { records, total } = await getTableData(params, 'getRelatedObjPage');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
       },
-      async handleClick(evName) {
+
+      // 勾选框
+      handleSelectRow(selection) {
+        this.selectRows = selection;
+      },
+
+      // 删除和批量删除
+      async handleDeleteRow(row = []) {
+        const rows = row.length ? row : this.selectRows;
+        const list = rows.map((item) => {
+          return item.id;
+        });
+        await delRelateItem({ list }, 'deleteRelatedObj');
+        await this.getTableList();
+      },
+
+      // 统一事件
+      async handleClick(evName, row) {
         switch (evName) {
           case 'search':
             this.getTableList();
             break;
           case 'reset':
             await this.formData.ref.resetFields();
-            this.getTableList();
+            await this.getTableList();
+            break;
+          case 'delete':
+            this.handleDeleteRow(row);
             break;
           case 'cancel':
             // this.formData.ref.resetFields();
