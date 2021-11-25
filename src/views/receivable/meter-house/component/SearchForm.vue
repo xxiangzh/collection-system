@@ -137,7 +137,6 @@
         });
       },
       async handleEvent(ev) {
-        this.$emit('handleEvent', ev);
         switch (ev) {
           case 'companyList':
           case 'cityList':
