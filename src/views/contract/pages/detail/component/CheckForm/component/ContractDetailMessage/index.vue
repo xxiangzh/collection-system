@@ -13,7 +13,7 @@
       </el-tooltip>
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
-    <el-form ref="formData" :model="formData">
+    <el-form :ref="formData.ref.ContractDetailMessage" :model="formData.data">
       <elm-table
         border
         :columns="columns"
@@ -23,7 +23,6 @@
         cell-class-name="noMarginBottom"
       />
     </el-form>
-
     <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" :projectId="formData.data.projectId" />
   </div>
 </template>
@@ -65,9 +64,12 @@
           {
             label: '收费项目',
             prop: 'feeProductId',
-            render: (h, { row, column }) => {
+            render: (h, { $index, row, column }) => {
               return (
-                <el-form-item prop={column.property}>
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
                   <el-select
                     disabled={this.$route.meta.typeName === 'detail'}
                     type="text"
@@ -86,14 +88,25 @@
                 </el-form-item>
               );
             },
+            renderHeader: (h, { column }) => {
+              return (
+                <div>
+                  <span style="color: red">* </span>
+                  <span>{column.label}</span>
+                </div>
+              );
+            },
           },
           {
             label: '起租日期',
             width: 300,
             prop: 'startDate',
-            render: (h, { row, column }) => {
+            render: (h, { $index, row, column }) => {
               return (
-                <el-form-item prop={column.property}>
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
                   <el-date-picker
                     disabled={this.$route.meta.typeName === 'detail'}
                     value={row[column.property]}
@@ -119,14 +132,25 @@
                 </el-form-item>
               );
             },
+            renderHeader: (h, { column }) => {
+              return (
+                <div>
+                  <span style="color: red">* </span>
+                  <span>{column.label}</span>
+                </div>
+              );
+            },
           },
           {
             label: '到租日期',
             width: 300,
             prop: 'endDate',
-            render: (h, { row, column }) => {
+            render: (h, { $index, row, column }) => {
               return (
-                <el-form-item prop={column.property}>
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
                   <el-date-picker
                     disabled={this.$route.meta.typeName === 'detail'}
                     value={row[column.property]}
@@ -152,6 +176,14 @@
                 </el-form-item>
               );
             },
+            renderHeader: (h, { column }) => {
+              return (
+                <div>
+                  <span style="color: red">* </span>
+                  <span>{column.label}</span>
+                </div>
+              );
+            },
           },
           {
             label: '租期',
@@ -160,9 +192,12 @@
           {
             label: '租金单价',
             prop: 'price',
-            render: (h, { row, column }) => {
+            render: (h, { $index, row, column }) => {
               return (
-                <el-form-item prop={column.property}>
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
                   <el-input
                     disabled={this.$route.meta.typeName === 'detail'}
                     type="number"
@@ -170,10 +205,22 @@
                     placeholder="请输入租金单价"
                     onInput={(val) => {
                       this.$set(row, column.property, val);
-                      this.$set(row, 'totalPrice', val * this.getPriceMonth(row.startDate, row.endDate));
+                      this.$set(
+                        row,
+                        'totalPrice',
+                        row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
+                      );
                     }}
                   />
                 </el-form-item>
+              );
+            },
+            renderHeader: (h, { column }) => {
+              return (
+                <div>
+                  <span style="color: red">* </span>
+                  <span>{column.label}</span>
+                </div>
               );
             },
           },
@@ -236,10 +283,18 @@
         return dDate.m + 12 * dDate.y + dDate.d / 30;
       },
     },
+    mounted() {
+      this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
+    },
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .noMarginBottom .el-form-item {
-    margin-bottom: 0;
+  ::v-deep .noMarginBottom .cell {
+    .el-form-item {
+      margin-bottom: 0;
+    }
+    .el-form-item.is-error {
+      margin-bottom: 18px;
+    }
   }
 </style>

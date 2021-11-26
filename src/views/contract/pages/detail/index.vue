@@ -57,6 +57,7 @@
             SettlementTerms: 'SettlementTerms',
             ReceiptsBillsBank: 'ReceiptsBillsBank',
             ReceiptsBillsInvoice: 'ReceiptsBillsInvoice',
+            ContractDetailMessage: 'ContractDetailMessage',
           },
           data: {},
           rules: {
