@@ -224,20 +224,20 @@ export const FIELD_LIST_BANK_COLLECTION = [
     },
   },
   {
+    label: '银行代码',
+    value: 'collectionBankCode',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
     label: '银行账户',
     value: 'collectionBankAccountNo',
     type: 'input',
     required: true,
     el: {
       clearable: true,
-    },
-  },
-  {
-    label: '银行代码',
-    value: 'collectionBankCode',
-    type: 'input',
-    el: {
-      disabled: true,
     },
   },
   {
@@ -251,7 +251,7 @@ export const FIELD_LIST_BANK_COLLECTION = [
 ]
 export const FIELD_LIST_GENERAL_INVOICE = [
   {
-    label: '个人或者公司抬头',
+    label: '纳税人名称',
     value: 'invoiceTitle',
     type: 'input',
     required: true,
