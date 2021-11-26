@@ -196,7 +196,7 @@
           this.$message.success(megStr);
           this.$router.push(
             this.$route.meta.typeName === 'add'
-              ? `${this.$route.meta.activeMenu}/detail/detail/${data.id}`
+              ? `${this.$route.meta.activeMenu}/detail/detail/${data}`
               : this.$route.meta.activeMenu
           );
         });
