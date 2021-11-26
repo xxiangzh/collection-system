@@ -41,6 +41,7 @@
   import { mapState } from 'vuex';
   import { pageRefresh } from '@/views/contract/service/interactors';
   import CommonApi from '@/views/contract/service/api';
+  import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS, LOGS_COLUMNS } from '../constant/columns';
 
   export default {
@@ -50,8 +51,15 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
-        params: (state) => state.common.tableQuery,
       }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
     },
     data() {
       return {

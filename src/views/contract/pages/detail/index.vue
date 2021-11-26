@@ -1,23 +1,26 @@
 <template>
-  <div>
+  <div :key="$route.meta.typeName">
     <checkForm :formList="formList" :formData.sync="formData" />
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
         <template v-if="$route.meta.activeMenu === '/contract/check'">
-          <el-button type="primary" @click="beforeSubmit('APPROVED')"
+          <el-button type="primary" @click="validateForm(() => beforeSubmit('APPROVED'))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
           >
-          <el-button type="danger" @click="beforeSubmit('REJECTED')"
+          <el-button type="danger" @click="validateForm(() => beforeSubmit('REJECTED'))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="submit">提交</el-button>
+        <el-button v-else type="primary" @click="validateForm(submit)">提交</el-button>
       </template>
-      <el-button @click="$router.go(-1)">取消</el-button>
+      <el-button @click="$router.push($route.meta.activeMenu)">取消</el-button>
     </div>
 
     <el-dialog
-      @close="$set(formData.data, 'comment', '')"
+      @close="
+        $set(formData.data, 'comment', '');
+        $refs.commentForm.clearValidate();
+      "
       title="审核确认"
       lock-scroll
       class="normal-dialog"
@@ -28,10 +31,14 @@
         <div style="color: #1b355a">{{
           `您已经看完全部合同，确认审核${formData.data.checkStatus === 'REJECTED' ? '不' : ''}通过？`
         }}</div>
-        <el-input style="margin: 30px 0" type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
+        <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
+          <el-form-item prop="comment" :rules="{ required: formData.data.checkStatus === 'REJECTED', message: `请输入审核意见` }">
+            <el-input type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
+          </el-form-item>
+        </el-form>
       </div>
       <div class="foot-operation">
-        <el-button type="primary" @click="submit">确定</el-button>
+        <el-button type="primary" @click="validateComment(submit)">确定</el-button>
         <el-button @click="dialogVisible = false">取消</el-button>
       </div>
     </el-dialog>
@@ -123,7 +130,7 @@
         this.formData.data.checkStatus = checkStatus;
         this.dialogVisible = true;
       },
-      submit() {
+      validateForm(func) {
         const formPromise = [];
         Object.values(this.formData.ref).forEach((item) => {
           formPromise.push(
@@ -137,6 +144,16 @@
           );
         });
 
+        Promise.all(formPromise).then(() => {
+          func();
+        });
+      },
+      validateComment(func) {
+        this.$refs.commentForm.validate((valid) => {
+          if (valid) func();
+        });
+      },
+      submit() {
         let typeName;
         switch (this.$route.meta.typeName) {
           case 'add':
@@ -147,38 +164,41 @@
             typeName = this.$route.meta.typeName;
             break;
         }
-        Promise.all(formPromise).then(() => {
-          this.formData.data = {
-            ...this.formData.data,
-            attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => `${item.name}+++++${item.url}`).join(','),
-            invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList
-              .map((item) => `${item.name}+++++${item.url}`)
-              .join(','),
-          };
-          if (!this.formData.data.items || this.formData.data.items.length === 0) {
-            this.$message.warning('合同详细信息不能为空');
-            return false;
-          }
-          let params;
-          let megStr;
-          switch (this.$route.meta.activeMenu) {
-            case '/contract/check':
-              params = {
-                contract: this.formData.data,
-                checkStatus: this.formData.data.checkStatus,
-                comment: this.formData.data.comment,
-              };
-              megStr = '审核成功';
-              break;
-            default:
-              params = this.formData.data;
-              megStr = '提交成功';
-              break;
-          }
-          CommonApi.baseApi(params, typeName).then(() => {
-            this.$message.success(megStr);
-            this.$router.push(this.$route.meta.activeMenu);
-          });
+
+        this.formData.data = {
+          ...this.formData.data,
+          attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => `${item.name}+++++${item.url}`).join(','),
+          invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList
+            .map((item) => `${item.name}+++++${item.url}`)
+            .join(','),
+        };
+        if (!this.formData.data.items || this.formData.data.items.length === 0) {
+          this.$message.warning('合同详细信息不能为空');
+          return false;
+        }
+        let params;
+        let megStr;
+        switch (this.$route.meta.activeMenu) {
+          case '/contract/check':
+            params = {
+              contract: this.formData.data,
+              checkStatus: this.formData.data.checkStatus,
+              comment: this.formData.data.comment,
+            };
+            megStr = '审核成功';
+            break;
+          default:
+            params = this.formData.data;
+            megStr = '提交成功';
+            break;
+        }
+        CommonApi.baseApi(params, typeName).then(({ data }) => {
+          this.$message.success(megStr);
+          this.$router.push(
+            this.$route.meta.typeName === 'add'
+              ? `${this.$route.meta.activeMenu}/detail/detail/${data.id}`
+              : this.$route.meta.activeMenu
+          );
         });
       },
     },

@@ -66,10 +66,7 @@
             prop: 'feeProductId',
             render: (h, { $index, row, column }) => {
               return (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
+                <el-form-item prop={`items.${$index}.${column.property}`}>
                   <el-select
                     disabled={this.$route.meta.typeName === 'detail'}
                     type="text"
@@ -86,14 +83,6 @@
                     })}
                   </el-select>
                 </el-form-item>
-              );
-            },
-            renderHeader: (h, { column }) => {
-              return (
-                <div>
-                  <span style="color: red">* </span>
-                  <span>{column.label}</span>
-                </div>
               );
             },
           },
