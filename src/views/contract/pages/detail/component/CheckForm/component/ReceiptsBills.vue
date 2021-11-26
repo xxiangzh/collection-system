@@ -36,6 +36,7 @@
           label-position="top"
         >
           <template v-slot:form-invoiceAttachmentUrls>
+            <div slot="tip" class="el-upload__tip" style="line-height: 1; margin: 0 0 10px 0">注：上传图片不能超过20M</div>
             <el-upload
               ref="eluploadInvoice"
               accept=".png, .jpeg, .jpg, .gif"
@@ -106,7 +107,10 @@
         handler(curType) {
           switch (curType) {
             case 'COMMON':
-              this.fieldList.invoiceFieldList = FIELD_LIST_GENERAL_INVOICE;
+              this.fieldList.invoiceFieldList = deepClone(FIELD_LIST_GENERAL_INVOICE).map((item) => {
+                if (item.value === 'invoiceTaxIdNo') item.required = false;
+                return item;
+              });
               break;
             case 'SPECIAL':
               this.fieldList.invoiceFieldList = [...FIELD_LIST_GENERAL_INVOICE, ...FIELD_LIST_SPECIAL_INVOICE];

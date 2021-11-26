@@ -147,7 +147,7 @@
               this.selectArr.map((item) => {
                 return {
                   ...item,
-                  spaceName: this.curTab === '1' ? item.name : `${item.buildingName}${item.floorNo}${item.no}`,
+                  spaceName: this.curTab === '1' ? item.name : `${item.buildingName}-${item.floorNo}-${item.no}`,
                 };
               })
             );

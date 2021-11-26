@@ -13,6 +13,9 @@
       label-position="top"
     >
       <template v-slot:form-attachmentUrls>
+        <div slot="tip" class="el-upload__tip" style="line-height: 1; margin: 0 0 10px 0"
+          >注：支持文件格式（.jpg 、.png、.docx、.pdf、.pptx）</div
+        >
         <el-upload
           ref="eluploadAttachmentUrls"
           accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
@@ -33,7 +36,6 @@
           :file-list="formData.data.attachmentUrlsFileList"
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
-          <span slot="tip" class="el-upload__tip" style="margin-left: 10px">只支持.jpg, .png, .doc, .pdf, .ppt</span>
         </el-upload>
       </template>
     </elm-form>
