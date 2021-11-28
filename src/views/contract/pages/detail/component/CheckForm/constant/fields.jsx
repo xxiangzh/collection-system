@@ -191,14 +191,8 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
   {
     label: '违约金比例',
     value: 'penalRate',
-    type: 'input',
-    slot: 'append',
-    slotName: '%',
+    type: 'slot',
     required: true,
-    el: {
-      clearable: true,
-      type: 'number'
-    },
   },
   {
     label: '',
@@ -251,7 +245,7 @@ export const FIELD_LIST_BANK_COLLECTION = [
 ]
 export const FIELD_LIST_GENERAL_INVOICE = [
   {
-    label: '纳税人名称',
+    label: '个人或者公司抬头',
     value: 'invoiceTitle',
     type: 'input',
     required: true,

@@ -45,6 +45,10 @@
         type: String,
         default: '80px',
       },
+      initSearch: {
+        type: Boolean,
+        default: true,
+      },
     },
     data() {
       return {
@@ -100,7 +104,7 @@
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
         this.formData.data.projectId = projectId;
-        await useSearch(this.formData.data);
+        if (this.initSearch) await useSearch(this.formData.data);
         this.$emit('init');
         // 城市列表
         this.listTypeInfoList.cityList = await this.getSelectData({

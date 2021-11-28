@@ -105,43 +105,12 @@
     watch: {
       'formData.data.invoiceType': {
         handler(curType) {
-          switch (curType) {
-            case 'COMMON':
-              this.fieldList.invoiceFieldList = deepClone(FIELD_LIST_GENERAL_INVOICE).map((item) => {
-                if (item.value === 'invoiceTaxIdNo') item.required = false;
-                return item;
-              });
-              break;
-            case 'SPECIAL':
-              this.fieldList.invoiceFieldList = [...FIELD_LIST_GENERAL_INVOICE, ...FIELD_LIST_SPECIAL_INVOICE];
-              break;
-            default:
-              this.fieldList.invoiceFieldList = [];
-              break;
-          }
-          // 详情时禁止更改
-          if (this.$route.meta.typeName === 'detail') {
-            this.fieldList.invoiceFieldList = deepClone(this.fieldList.invoiceFieldList).map((item) => {
-              return {
-                ...item,
-                el: { ...item.el, disabled: true },
-              };
-            });
-          }
+          this.watchInvoiceType(curType);
         },
       },
       'formData.data.isCollection': {
         handler(val) {
-          this.fieldList.bankFieldList = val ? FIELD_LIST_BANK_COLLECTION : [];
-          // 详情时禁止更改
-          if (this.$route.meta.typeName === 'detail') {
-            this.fieldList.bankFieldList = deepClone(this.fieldList.bankFieldList).map((item) => {
-              return {
-                ...item,
-                el: { ...item.el, disabled: true },
-              };
-            });
-          }
+          this.watchIsCollection(val);
         },
       },
     },
@@ -152,9 +121,51 @@
         apiName: 'getBankList',
         keepRest: true,
       });
+
+      if (this.formData.data.projectId) {
+        this.watchInvoiceType(this.formData.data.invoiceType);
+        this.watchIsCollection(this.formData.data.isCollection);
+      }
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      watchInvoiceType(invoiceType) {
+        switch (invoiceType) {
+          case 'COMMON':
+            this.fieldList.invoiceFieldList = deepClone(FIELD_LIST_GENERAL_INVOICE).map((item) => {
+              if (item.value === 'invoiceTaxIdNo') item.required = false;
+              return item;
+            });
+            break;
+          case 'SPECIAL':
+            this.fieldList.invoiceFieldList = [...FIELD_LIST_GENERAL_INVOICE, ...FIELD_LIST_SPECIAL_INVOICE];
+            break;
+          default:
+            this.fieldList.invoiceFieldList = [];
+            break;
+        }
+        // 详情时禁止更改
+        if (this.$route.meta.typeName === 'detail') {
+          this.fieldList.invoiceFieldList = deepClone(this.fieldList.invoiceFieldList).map((item) => {
+            return {
+              ...item,
+              el: { ...item.el, disabled: true },
+            };
+          });
+        }
+      },
+      watchIsCollection(isCollection) {
+        this.fieldList.bankFieldList = isCollection ? FIELD_LIST_BANK_COLLECTION : [];
+        // 详情时禁止更改
+        if (this.$route.meta.typeName === 'detail') {
+          this.fieldList.bankFieldList = deepClone(this.fieldList.bankFieldList).map((item) => {
+            return {
+              ...item,
+              el: { ...item.el, disabled: true },
+            };
+          });
+        }
+      },
       changeBank(val) {
         this.$set(this.formData.data, 'isCollection', val);
         this.fieldList.bankFieldList.forEach((item) => {

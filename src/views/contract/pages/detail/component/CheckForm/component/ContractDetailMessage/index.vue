@@ -193,12 +193,14 @@
                     value={row[column.property]}
                     placeholder="请输入租金单价"
                     onInput={(val) => {
-                      this.$set(row, column.property, val);
-                      this.$set(
-                        row,
-                        'totalPrice',
-                        row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
-                      );
+                      if (val.length < 9) {
+                        this.$set(row, column.property, val);
+                        this.$set(
+                          row,
+                          'totalPrice',
+                          row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
+                        );
+                      }
                     }}
                   />
                 </el-form-item>
@@ -272,8 +274,17 @@
         return dDate.m + 12 * dDate.y + dDate.d / 30;
       },
     },
-    mounted() {
+    async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
+      if (this.formData.data.projectId) {
+        const { data } = await Api.baseApi({ id: this.formData.data.projectId }, 'feeList');
+        this.feeList = Object.keys(data).map((item) => {
+          return {
+            label: data[item],
+            value: item,
+          };
+        });
+      }
     },
   };
 </script>

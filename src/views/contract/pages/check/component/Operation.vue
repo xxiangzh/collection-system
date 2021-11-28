@@ -50,7 +50,8 @@
     async created() {
       this.tabArr = await useDictionary('APPRST');
       this.curTab = Object.values(this.tabArr)[0].value;
-      this.params = QUERY_DATA;
+      this.params = { ...QUERY_DATA, checkStatus: this.curTab };
+      this.pageRefresh(this.params);
     },
     methods: { pageRefresh },
   };

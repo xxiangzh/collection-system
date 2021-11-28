@@ -18,8 +18,7 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
-  import { pageRefresh } from '@/views/contract/service/interactors';
+  import { mapState, mapActions } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
 
@@ -49,13 +48,22 @@
       },
     },
     methods: {
+      ...mapActions('statistics', ['getStatisticData']),
+      ...mapActions('table', ['getTableData']),
       tabClick() {
+        this.getTable();
+        this.getStatisticData();
+      },
+      getTable() {
         delete this.params.contractStatus;
-        pageRefresh(this.curTab === 'ALL' ? { ...this.params } : { ...this.params, contractStatus: this.curTab });
+        this.params = this.curTab === 'ALL' ? { ...this.params } : { ...this.params, contractStatus: this.curTab };
+        this.getTableData(this.params);
       },
     },
-    created() {
+    async created() {
       this.params = QUERY_DATA;
+      await this.getStatisticData();
+      this.getTable();
     },
   };
 </script>

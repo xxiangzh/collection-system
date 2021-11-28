@@ -46,6 +46,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { diffDate } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
@@ -83,21 +84,33 @@
         },
       };
     },
+    watch: {
+      '$route.meta.typeName': {
+        handler(val) {
+          val === 'add' ? this.getAddForm() : this.getDetailForm();
+        },
+      },
+    },
     async created() {
-      if (this.$route.meta.typeName === 'add') {
+      this.$route.meta.typeName === 'add' ? this.getAddForm() : this.getDetailForm();
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      getAddForm() {
         this.formList = [1, 2, 3, 4];
-        this.formData.data = {
+        this.$set(this.formData, 'data', {
           ...this.formData.data,
           attachmentUrlsFileList: [],
           invoiceAttachmentUrlsFileList: [],
           isCollection: false,
           isAutoRenew: false,
-        };
-      } else {
+        });
+      },
+      async getDetailForm() {
         this.formList = [1, 2, 3, 4, 5];
         const { id } = this.$route.params;
         const { data } = await CommonApi.baseApi({ id }, 'contractDetail');
-        this.formData.data = {
+        this.$set(this.formData, 'data', {
           ...data,
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
@@ -122,10 +135,8 @@
               termStr: diffDate(i.startDate, i.endDate).str,
             };
           }),
-        };
-      }
-    },
-    methods: {
+        });
+      },
       beforeSubmit(checkStatus) {
         this.formData.data.checkStatus = checkStatus;
         this.dialogVisible = true;

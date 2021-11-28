@@ -47,6 +47,17 @@
           <template slot="append">日</template>
         </el-input>
       </template>
+      <template v-slot:form-penalRate>
+        <el-input
+          :disabled="$route.meta.typeName === 'detail'"
+          placeholder="请输入违约金比例"
+          type="number"
+          :value="formData.data.penalRate"
+          @input="(val) => val.length < 9 && $set(formData.data, 'penalRate', val)"
+        >
+          <template slot="append">%</template>
+        </el-input>
+      </template>
     </elm-form>
   </div>
 </template>
@@ -125,6 +136,11 @@
             el: { ...item.el, disabled: true },
           };
         });
+      }
+
+      if (this.formData.data.projectId) {
+        const { data } = await Api.coreApi({ id: this.formData.data.projectId }, 'employeeList');
+        this.$set(this.listTypeInfoList, 'employeeList', data);
       }
     },
   };

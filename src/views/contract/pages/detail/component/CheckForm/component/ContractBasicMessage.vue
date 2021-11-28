@@ -123,6 +123,14 @@
           return item;
         });
       }
+
+      if (this.formData.data.projectId) {
+        this.listTypeInfoList.tenantList = await this.getSelectData({
+          apiName: 'getTenantList',
+          params: { projectId: this.formData.data.projectId },
+          keepRest: true,
+        });
+      }
     },
 
     methods: {
