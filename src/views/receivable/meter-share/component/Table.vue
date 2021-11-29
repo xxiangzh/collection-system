@@ -19,7 +19,7 @@
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
-        ref="tableRef"
+        ref="multipleTable"
         max-height="540"
         :reserve-selection="true"
         row-key="id"
@@ -100,11 +100,15 @@
           },
         ],
         ids: [],
+        multipleSelection: [],
       };
     },
     watch: {
       status() {
         useSearch({ ...this.keywords, readingStatus: this.status });
+        this.$nextTick(() => {
+          this.$refs.multipleTable.clearSelection();
+        });
       },
     },
     methods: {
@@ -129,11 +133,20 @@
         this.getTableData();
       },
       handleSelectionChange(rows) {
+        this.multipleSelection = [...rows];
         this.ids = rows.map((i) => i.meterReadingId);
         console.log(this.ids);
       },
-      handleSelectionAll(selection) {
-        console.log(selection, '全选');
+      handleSelectionAll(rows) {
+        this.multipleSelection = [...rows];
+        // this.$nextTick(() => {
+        //   this.$refs.multipleTable.clearSelection()
+        //   setTimeout(() => {
+        //     this.multipleSelection.forEach(row => {
+        //       this.$refs.multipleTable.toggleRowSelection(row, true)
+        //     })
+        //   }, 100)
+        // })
       },
     },
   };
