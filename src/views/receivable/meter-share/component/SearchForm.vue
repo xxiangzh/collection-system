@@ -1,9 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeList" :data="formData.data" @init="init" />
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
@@ -90,10 +91,14 @@
         },
       };
     },
-
+    created() {
+      this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      // async init() {},
+      async init() {
+        console.log(111);
+      },
     },
     watch: {
       status: {

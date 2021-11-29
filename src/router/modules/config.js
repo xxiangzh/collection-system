@@ -94,7 +94,7 @@ export default [
       },
       {
         path: '/config/charge',
-        // component: () => import('@/layouts/BlankLayout.vue'),
+        component: () => import('@/layouts/BlankLayout.vue'),
         meta: {
           title: '收费配置',
         },

@@ -129,7 +129,7 @@
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeList.projectList = projectList;
         this.formData.data.projectId = projectId;
-        this.getFeeList('immediate');
+        await this.getFeeList('immediate');
         this.getBuildingsList();
         // 城市列表
         this.listTypeList.cityList = await this.getSelectData({
@@ -147,8 +147,8 @@
             this.formData.data.projectId = projectId;
             break;
           case 'projectId':
+            await this.getFeeList();
             this.getBuildingsList();
-            this.getFeeList();
             break;
           default:
             break;
