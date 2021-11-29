@@ -21,6 +21,7 @@
   import { mapState, mapActions } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
@@ -57,12 +58,15 @@
       getTable() {
         delete this.params.contractStatus;
         this.params = this.curTab === 'ALL' ? { ...this.params } : { ...this.params, contractStatus: this.curTab };
+        this.$emit('getOperaData', this.params)
         this.getTableData(this.params);
       },
     },
     async created() {
       this.params = QUERY_DATA;
       await this.getStatisticData();
+      const { projectId } = await useProject()
+      // this.params.projectId = projectId
       this.getTable();
     },
   };

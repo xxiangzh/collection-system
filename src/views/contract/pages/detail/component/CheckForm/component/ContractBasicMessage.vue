@@ -123,14 +123,17 @@
           return item;
         });
       }
-
-      if (this.formData.data.projectId) {
-        this.listTypeInfoList.tenantList = await this.getSelectData({
-          apiName: 'getTenantList',
-          params: { projectId: this.formData.data.projectId },
-          keepRest: true,
-        });
-      }
+      await this.$nextTick(async () => {
+        if (this.formData.data.projectId && Object.values(this.listTypeInfoList.tenantList).length === 0) {
+          console.log('created');
+          console.log(this.listTypeInfoList.tenantList);
+          this.listTypeInfoList.tenantList = await this.getSelectData({
+            apiName: 'getTenantList',
+            params: { projectId: this.formData.data.projectId },
+            keepRest: true,
+          });
+        }
+      })
     },
 
     methods: {

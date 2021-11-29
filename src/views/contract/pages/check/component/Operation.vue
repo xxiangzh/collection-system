@@ -16,6 +16,7 @@
   import { pageRefresh } from '@/views/contract/service/interactors';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
@@ -49,8 +50,9 @@
     },
     async created() {
       this.tabArr = await useDictionary('APPRST');
+      const { projectId } = await useProject()
       this.curTab = Object.values(this.tabArr)[0].value;
-      this.params = { ...QUERY_DATA, checkStatus: this.curTab };
+      this.params = { ...QUERY_DATA, checkStatus: this.curTab, projectId };
       this.pageRefresh(this.params);
     },
     methods: { pageRefresh },
