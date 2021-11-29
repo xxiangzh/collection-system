@@ -33,9 +33,9 @@ export async function setLock(meterReadingIdList) {
         },
         'lock'
       );
+      Message.success('锁定成功');
       await store.dispatch(`table/getTableData`);
       await store.dispatch(`statistics/getStatisticData`);
-      Message.success('锁定成功');
       resolve(data);
     } catch (error) {
       reject(error);
@@ -134,9 +134,9 @@ export async function cancelLock(meterReadingIdList) {
         },
         'unlock'
       );
+      Message.success('取消锁定成功');
       await store.dispatch(`table/getTableData`);
       await store.dispatch(`statistics/getStatisticData`);
-      Message.success('取消锁定成功');
     })
     .catch((err) => {
       console.log(err);

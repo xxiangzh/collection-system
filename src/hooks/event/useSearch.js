@@ -16,8 +16,8 @@ export async function useSearch(keywords) {
       store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
       /* 查询表格分页参数，page：1,pageSize：继承 */
       store.dispatch(`common/defaultQuery`, { pageNo: 1 });
-      await store.dispatch(`statistics/getStatisticData`);
       await store.dispatch(`table/getTableData`);
+      await store.dispatch(`statistics/getStatisticData`);
       resolve(true);
     } catch (error) {
       reject(error);
