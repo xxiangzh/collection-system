@@ -64,7 +64,8 @@ export const COLUMNS = [
   {
     label: '签订日期',
     prop: 'agreeDate',
-    width: 200,
+    width: 140,
+    render: (h, { row }) => <div>{ row.agreeDate.split(' ')[0] }</div>,
     showOverflowTooltip: true,
   },
 ];

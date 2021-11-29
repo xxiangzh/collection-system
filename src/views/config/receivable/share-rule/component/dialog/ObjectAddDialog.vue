@@ -136,7 +136,7 @@
       async handleAdd() {
         const list = this.selectRows.map((item) => {
           return {
-            relatedObjId: item.objId,
+            chargeObjectId: item.objId,
             chargeObjectType: item.objType,
           };
         });
@@ -156,7 +156,7 @@
             this.getTableList();
             break;
           case 'save':
-            this.handleAdd();
+            await this.handleAdd();
             this.$emit('input', false);
             this.$emit('refreshTable');
             break;

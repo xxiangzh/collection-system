@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-25 18:11:59
+ * @LastEditTime: 2021-11-29 11:53:46
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -28,7 +28,7 @@
     <div class="table-content">
       <div class="operate-button">
         <el-button type="primary" @click="meterAddVisible = true">添加</el-button>
-        <el-button type="default">删除</el-button>
+        <el-button type="default" @click="handleDeleteRow">删除</el-button>
       </div>
       <div class="table" v-loading="isLoading">
         <elm-table
@@ -55,6 +55,7 @@
 
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { getTableData, delRelateItem } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
   import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
@@ -77,11 +78,7 @@
         meterAddVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
-          companyList: [],
-          cityList: [],
-          projectManageList: [],
-          projectList: [],
-          buildingsList: [],
+          meterTypeList: [],
         },
         formData: {
           ref: null,
@@ -121,13 +118,17 @@
     },
     computed: {},
     mounted() {
-      this.formData.data = {
-        ...this.formData.data,
-        ...this.updateRow,
-      };
-      this.getTableList();
+      this.init();
     },
     methods: {
+      async init() {
+        this.formData.data = {
+          ...this.formData.data,
+          ...this.updateRow,
+        };
+        this.listTypeInfo.meterTypeList = await useDictionary('METTP');
+        await this.getTableList();
+      },
       // 获取关联仪表列表
       async getTableList() {
         const params = {
@@ -135,7 +136,7 @@
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getOriginMeter');
+        const { records, total } = await getTableData(params, 'getRelatedMeter');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
@@ -149,10 +150,11 @@
       // 删除和批量删除
       async handleDeleteRow(row = []) {
         const rows = row.length ? row : this.selectRows;
-        const shareRuleMeterIds = rows.map((item) => {
+        console.log(rows, 'rows');
+        const ids = rows.map((item) => {
           return item.id;
         });
-        await delRelateItem({ shareRuleMeterIds }, 'delRelatedMeter');
+        await delRelateItem({ ids }, 'delRelatedMeter');
         await this.getTableList();
       },
 

@@ -53,6 +53,16 @@ export default [
         },
       },
       {
+        path: '/contract/multi/detail/detail/:id',
+        component: () => import('@/views/contract/pages/detail/index.vue'),
+        meta: {
+          isHidden: true,
+          title: '多经合同详情',
+          activeMenu: '/contract/multi',
+          typeName: 'detail',
+        },
+      },
+      {
         path: '/contract/multi/detail/add',
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {
@@ -108,6 +118,16 @@ export default [
           title: '新建租赁合同',
           activeMenu: '/contract/rent',
           typeName: 'add',
+        },
+      },
+      {
+        path: '/contract/rent/detail/detail/:id',
+        component: () => import('@/views/contract/pages/detail/index.vue'),
+        meta: {
+          isHidden: true,
+          title: '租赁合同详情',
+          activeMenu: '/contract/rent',
+          typeName: 'detail',
         },
       },
       {
