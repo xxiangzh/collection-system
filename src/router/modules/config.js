@@ -148,6 +148,14 @@ export default [
             ],
           },
           {
+            path: '/config/charge/charge-code',
+            component: () => import('@/views/config/charge/charge-code/index.vue'),
+            meta: {
+              title: '收款码设置',
+              typeName: 'config-charge-code',
+            },
+          },
+          {
             path: '/config/charge/account',
             component: () => import('@/views/config/charge/account/index.vue'),
             meta: {
@@ -155,14 +163,6 @@ export default [
               typeName: 'config-charge-account',
             },
           },
-          // {
-          //   path: '/config/charge/code',
-          //   component: () => import('@/views/config/charge/code/index.vue'),
-          //   meta: {
-          //     title: '收款码牌',
-          //     typeName: 'config-charge-code',
-          //   },
-          // },
           // {
           //   path: '/config/charge/wx',
           //   component: () => import('@/views/config/charge/wx/index.vue'),

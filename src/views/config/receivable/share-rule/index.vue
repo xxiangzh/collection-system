@@ -27,7 +27,7 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogLog from './component/dialog/DialogLog.vue';
-  import NewDialog from './component/dialog/NewDialog.vue';
+  import NewDialog from './component/dialog/newAddDialog.vue';
   import MeterDialog from './component/dialog/MeterDialog.vue';
   import ObjectDialog from './component/dialog/ObjectDialog.vue';
 
