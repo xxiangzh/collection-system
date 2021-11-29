@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-tabs v-model="curTab" type="card" @tab-click="pageRefresh({ ...params, checkStatus: curTab })">
+    <el-tabs v-model="curTab" type="card" @tab-click="useSearch({ ...params, checkStatus: curTab })">
       <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
         <div slot="label">
           {{ label }}<span class="tabTotalCount">{{ total || 0 }}</span>
@@ -13,10 +13,10 @@
 <script>
   import { mapState } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
-  import { pageRefresh } from '@/views/contract/service/interactors';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
+  import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
     name: 'Operation',
@@ -50,12 +50,12 @@
     },
     async created() {
       this.tabArr = await useDictionary('APPRST');
-      const { projectId } = await useProject()
+      const { projectId } = await useProject();
       this.curTab = Object.values(this.tabArr)[0].value;
       this.params = { ...QUERY_DATA, checkStatus: this.curTab, projectId };
-      this.pageRefresh(this.params);
+      useSearch(this.params);
     },
-    methods: { pageRefresh },
+    methods: { useSearch },
   };
 </script>
 

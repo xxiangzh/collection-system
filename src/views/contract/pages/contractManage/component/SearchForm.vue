@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" :initSearch="false" />
+  <search-form-prefix
+    ref="seac"
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    :initSearch="false"
+  />
 </template>
 
 <script>
@@ -12,6 +18,7 @@
     components: {
       SearchFormPrefix,
     },
+    props: ['fData'],
     data() {
       return {
         listTypeInfo: {
@@ -24,13 +31,15 @@
         },
       };
     },
-    created() {
-      this.getSelect();
-    },
-    methods: {
-      async getSelect() {
-        this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
+    watch: {
+      fData: {
+        handler(v) {
+          this.formData.data = { ...this.formData.data, ...v };
+        },
       },
+    },
+    async created() {
+      this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
     },
   };
 </script>

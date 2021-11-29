@@ -19,7 +19,7 @@
 
 <script>
   import { mapState, mapActions } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common';
+  import { SET_QUERY, SET_SEARCH_KEYS } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
 
@@ -29,6 +29,11 @@
       return {
         curTab: '0',
       };
+    },
+    props: {
+      formData: {
+        default: () => {},
+      },
     },
     computed: {
       ...mapState({
@@ -42,32 +47,51 @@
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
       },
+      keywords: {
+        get() {
+          return this.$store.state.common.keywords;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_SEARCH_KEYS}`, value);
+        },
+      },
     },
     watch: {
       statistData(val) {
         if (this.curTab === '0') this.curTab = Object.values(val)[0].queryStatus;
       },
+      'keywords.contractStatus': {
+        handler(val) {
+          this.curTab = this.statistData.map((i) => i.queryStatus).includes(val) ? val : 'ALL';
+        },
+      },
     },
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('table', ['getTableData']),
-      tabClick() {
+      tabClick(tab) {
+        this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? '' : tab.name });
         this.getTable();
         this.getStatisticData();
       },
       getTable() {
-        delete this.params.contractStatus;
-        this.params = this.curTab === 'ALL' ? { ...this.params } : { ...this.params, contractStatus: this.curTab };
-        this.$emit('getOperaData', this.params)
-        this.getTableData(this.params);
+        // 后端接口中contractStatus条件为空报错，因为为空时去除
+        this.keywords.contractStatus = this.curTab;
+        if (this.curTab === 'ALL') delete this.keywords.contractStatus;
+        this.getTableData(this.keywords);
+      },
+      async init() {
+        // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
+        this.params = QUERY_DATA;
+        await this.getStatisticData();
+        const { projectId } = await useProject();
+        this.keywords.projectId = projectId;
+        this.getTable();
+        this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? '' : this.curTab });
       },
     },
-    async created() {
-      this.params = QUERY_DATA;
-      await this.getStatisticData();
-      const { projectId } = await useProject()
-      // this.params.projectId = projectId
-      this.getTable();
+    created() {
+      this.init();
     },
   };
 </script>

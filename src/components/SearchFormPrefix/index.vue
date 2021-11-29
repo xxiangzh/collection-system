@@ -96,6 +96,12 @@
         },
         deep: true,
       },
+      data: {
+        handler(val) {
+          this.formData.data = { ...this.formData.data, ...val };
+        },
+        deep: true,
+      },
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
