@@ -13,15 +13,26 @@
       label-position="top"
     >
       <template v-slot:form-attachmentUrls>
+        <div slot="tip" class="el-upload__tip" style="line-height: 1; margin: 0 0 10px 0"
+          >注：支持文件格式（.jpg 、.png、.docx、.pdf、.pptx）</div
+        >
         <el-upload
-          ref="elupload"
+          ref="eluploadAttachmentUrls"
+          accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
           :disabled="$route.meta.typeName === 'detail'"
-          action="#"
-          accept=".pdf"
+          :headers="headers"
+          :action="fileUrl"
+          :auto-upload="true"
+          :data="{
+            bucketName: 'bz-core-all', // 每个项目需要自己的桶
+            dir: 'default/',
+          }"
           multiple
           :before-upload="handleBeforUpload"
-          :on-remove="handleRemove"
-          :on-change="handleChange"
+          :on-remove="setFileList"
+          :on-change="setFileList"
+          :on-success="handleSuccess"
+          :on-error="handleError"
           :file-list="formData.data.attachmentUrlsFileList"
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
@@ -36,7 +47,8 @@
   import { useProjectList } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { formatTime, deepClone } from '@/utils/util';
-  import Api from '../service/api';
+  import { fileUrl } from '@/api/upload';
+  import { getToken } from '@/utils/auth';
   import { FIELD_LIST_BASIC_MESSAGE } from '../constant/fields';
 
   export default {
@@ -48,6 +60,7 @@
     },
     data() {
       return {
+        fileUrl,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
         listTypeInfoList: {
           projectList: {},
@@ -56,6 +69,13 @@
           idTypeList: {},
         },
       };
+    },
+    computed: {
+      headers() {
+        return {
+          Authorization: `bearer ${getToken()}`,
+        };
+      },
     },
     watch: {
       'formData.data.startEndDate': {
@@ -150,30 +170,39 @@
       },
       // 文件上传前校验
       handleBeforUpload(file) {
-        console.log('handleBeforUpload', file);
-        const acceptList = ['application/pdf'];
+        const acceptList = [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.ms-powerpoint',
+          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+          'image/png',
+          'image/jpeg',
+        ];
         if (!acceptList.includes(file.type)) {
-          this.$message.error('附件只允许 pdf 格式');
+          this.$message.error('附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式');
           return false;
-        } else {
-          return new Promise(async (resolve, reject) => {
-            try {
-              const { status } = await Api.fileUploadUrl({ file });
-              if (status !== 200) reject();
-            } catch (error) {
-              reject();
-            }
-          });
         }
       },
-      handleChange(file, fileList) {
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
-        console.log('handleChange', file);
-        console.log('handleChange', fileList);
+      async handleSuccess(res, file, fileList) {
+        const fList = fileList
+          .filter((item) => item.response && item.response.errorCode === 0)
+          .map((item) => {
+            return { ...item, url: item.response.data };
+          });
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
+        if (res.errorCode !== 0) {
+          this.$message.error(`${file.name}：${res.message}`);
+          this.$refs.eluploadAttachmentUrls.handleRemove(file);
+        }
       },
-      handleRemove(file, fileList) {
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fileList);
-        console.log('handleRemove', file, fileList);
+      handleError(err, file, fileList) {
+        console.log(err, file, fileList, 'error');
+      },
+      setFileList(file, fileList) {
+        const fList = fileList.map((item) => {
+          return { ...item, url: item.response ? item.response.data : '' };
+        });
+        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
       },
     },
   };

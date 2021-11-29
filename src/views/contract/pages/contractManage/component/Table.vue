@@ -3,7 +3,7 @@
     <div class="table" v-loading="isLoading">
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
-        分摊方案 <span>{{ total }}</span> 条
+        {{ curContract }} <span>{{ total }}</span> 条
       </div>
       <elm-table
         border
@@ -42,6 +42,7 @@
   import { mapActions, mapState } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { pageRefresh } from '@/views/contract/service/interactors';
+  import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS, LOGS_COLUMNS, REVISIONS_COLUMNS } from '../constant/columns';
 
   export default {
@@ -51,8 +52,29 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
-        params: (state) => state.common.tableQuery,
       }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
+      curContract() {
+        let str;
+        switch (this.$route.meta.typeName) {
+          case 'contract-multi':
+            str = '多经合同';
+            break;
+          case 'contract-rent':
+            str = '租赁合同';
+            break;
+          default:
+            break;
+        }
+        return str;
+      },
     },
     data() {
       return {
@@ -66,11 +88,14 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 250,
+            width: 270,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.id)}>
+                    查看
+                  </el-button>
                   <el-button
                     type="text"
                     size="medium"
@@ -79,7 +104,12 @@
                   >
                     编辑
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('modify', row.id)}>
+                  <el-button
+                    disabled={row.checkStatus === 'NOAPPROVE'}
+                    type="text"
+                    size="medium"
+                    on-click={() => this.detailRoute('modify', row.id)}
+                  >
                     变更
                   </el-button>
                   <el-button type="text" size="medium" on-click={() => this.detailRoute('renew', row.id)}>
@@ -116,7 +146,7 @@
                           type="text"
                           size="medium"
                           disabled={row.checkStatus !== 'NOAPPROVE'}
-                          on-click={() => this.deleteData({ id: row.id, text: '是否确认删除该合同？删除后不可找回。' })}
+                          on-click={() => this.del(row)}
                         >
                           删除
                         </el-button>
@@ -133,6 +163,7 @@
     methods: {
       pageRefresh,
       ...mapActions('deletes', ['deleteData']),
+      ...mapActions('statistics', ['getStatisticData']),
       // 路由跳转
       detailRoute(type, id) {
         this.$router.push({
@@ -173,6 +204,10 @@
           .catch((err) => {
             console.log(err);
           });
+      },
+      async del(row) {
+        await this.deleteData({ id: row.id, text: '是否确认删除该合同？删除后不可找回。' });
+        this.getStatisticData();
       },
     },
   };

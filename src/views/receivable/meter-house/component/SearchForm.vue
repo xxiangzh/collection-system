@@ -22,7 +22,7 @@
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
-  import * as dayjs from 'dayjs';
+  import dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
@@ -48,11 +48,11 @@
           data: {
             cityCode: '',
             projectId: '',
-            buildingUnit: '',
+            buildingId: '',
             roomNo: '',
             readingStatus: '',
             productId: '',
-            receivableMonth: dayjs().format('YYYY-MM'),
+            receivableMonth: '',
           },
           rules: {},
           btnList: [
@@ -64,12 +64,13 @@
       };
     },
     created() {
+      this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
       this.fieldAllList = [
         ...FIELD_LIST,
         ...[
           {
             label: '楼栋单元',
-            value: 'buildingUnit',
+            value: 'buildingId',
             type: 'select',
             list: 'buildingsList',
             defaultProps: {
@@ -137,7 +138,6 @@
         });
       },
       async handleEvent(ev) {
-        this.$emit('handleEvent', ev);
         switch (ev) {
           case 'companyList':
           case 'cityList':

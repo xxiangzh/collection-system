@@ -11,11 +11,13 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  lockDetail: 'meter/reading/lock/details',
-  lock: 'meter/reading/lock/project',
+  lockDetail: 'meter/house/reading/lock/detail',
+  lock: 'meter/house/reading/lock',
   receivableDetail: 'meter/reading/generate/receivable/details',
   receivable: 'meter/reading/generate/receivable',
-  unlock: 'meter/reading/unlock',
+  unlock: 'meter/house/reading/unlock',
+  importSave: 'meter/house/reading/import/save',
+  calProductAmount: 'meter/house/reading/calProductAmount',
 };
 
 export default {

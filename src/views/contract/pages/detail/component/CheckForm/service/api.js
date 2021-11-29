@@ -12,6 +12,7 @@ const urls = {
   managehouseList: 'spc/managehouse/list',
   feeList: 'fee/product/option/fee/products',
   deleteByContractId: 'contract/common/deleteByContractId',
+  deleteByPreviewId: 'contract/common/deleteByPreviewId',
 };
 
 export default {
@@ -21,7 +22,7 @@ export default {
     formData.append('file', file);
 
     return request({
-      url: `${service.file}/upload`,
+      url: `${service.file}/oss/file/upload`,
       method: 'post',
       formData,
       dataType: 'formData',

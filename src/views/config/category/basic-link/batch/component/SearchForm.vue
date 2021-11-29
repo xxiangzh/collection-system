@@ -64,6 +64,8 @@
       this.listTypeInfo.buildingsList = await this.getSelectData({
         apiName: 'buildingsList',
         params: { projectId: useProject().projectId },
+        keepRest: true,
+        alias: { label: ['name', 'unitName'], value: 'id' },
       });
       // TODO: 房屋类别只要规划房屋/经营房屋数据
       const roomTypeList = await useDictionary('SPTPE');

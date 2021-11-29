@@ -115,6 +115,7 @@
       },
       handleBlur() {
         this.prices = this.data.map((i) => i.price).join(',');
+        // 【0-用量1】单价1 ， 【用量1-用量2】单价2 ，【用量2-X】单价3
         this.$emit('getPrices', this.prices);
       },
       async validate() {

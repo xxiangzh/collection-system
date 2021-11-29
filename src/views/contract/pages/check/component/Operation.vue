@@ -14,25 +14,34 @@
   import { mapState } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { pageRefresh } from '@/views/contract/service/interactors';
+  import { SET_QUERY } from '@/store/mutation-types/common';
+  import { QUERY_DATA } from '@/store/Enums';
 
   export default {
     name: 'Operation',
     data() {
       return {
-        curTab: 'waiting',
+        curTab: '',
         tabArr: {},
       };
     },
     computed: {
       ...mapState({
         statistData: (state) => state.statistics.statistData,
-        params: (state) => state.common.tableQuery,
       }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
     },
     watch: {
       statistData(arr) {
         arr.forEach((item) => {
-          if (Object.prototype.hasOwnProperty.call(this.tabArr, 'item.queryStatus')) {
+          if (Object.prototype.hasOwnProperty.call(this.tabArr, item.queryStatus)) {
             this.$set(this.tabArr[item.queryStatus], 'total', item.total);
           }
         });
@@ -41,6 +50,7 @@
     async created() {
       this.tabArr = await useDictionary('APPRST');
       this.curTab = Object.values(this.tabArr)[0].value;
+      this.params = QUERY_DATA;
     },
     methods: { pageRefresh },
   };

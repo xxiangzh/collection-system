@@ -51,15 +51,21 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '起止日期',
-    width: 200,
-    render: (h, { row }) => <div>{ `${row.startDate.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
-    showOverflowTooltip: true,
-  },
-  {
     label: '合同状态',
     prop: 'contractStatusText',
     width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '审核状态',
+    prop: 'checkStatusText',
+    width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '起止日期',
+    width: 200,
+    render: (h, { row }) => <div>{ `${row.startDate.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
     showOverflowTooltip: true,
   },
   {
@@ -67,12 +73,6 @@ export const COLUMNS = [
     prop: 'agreeDate',
     width: 140,
     render: (h, { row }) => <div>{ row.agreeDate.split(' ')[0] }</div>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '审核状态',
-    prop: 'checkStatusText',
-    width: 140,
     showOverflowTooltip: true,
   },
 ];

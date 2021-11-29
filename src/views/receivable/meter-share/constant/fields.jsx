@@ -1,0 +1,79 @@
+export const RULES = {};
+
+export const FIELD_LIST = [
+  {
+    label: '物业项目',
+    value: 'projectName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收费对象',
+    value: 'spaceName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '仪表号',
+    value: 'meterNo',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '倍率',
+    value: 'magnification',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '上期读数',
+    value: 'priorPeriodReading',
+    type: 'inputNumber',
+    event: 'priorPeriodReading',
+    required: true,
+    el: {
+      precision: 2,
+      controls: false,
+      placeholder: '请输入上期读数',
+    },
+  },
+  {
+    label: '本期读数',
+    value: 'currentPeriodReading',
+    type: 'inputNumber',
+    event: 'currentPeriodReading',
+    required: true,
+    el: {
+      precision: 2,
+      controls: false,
+      placeholder: '请输入本期读数',
+    },
+  },
+  {
+    label: '应收金额',
+    value: 'receivableAmount',
+    type: 'inputNumber',
+    el: {
+      precision: 2,
+      controls: false,
+      placeholder: '请输入本期读数',
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
+export const BTN_LIST = [
+  { label: '保存', type: 'primary', event: 'save' },
+  { label: '取 消', event: 'cancel' },
+];

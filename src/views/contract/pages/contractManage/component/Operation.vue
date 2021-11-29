@@ -20,19 +20,28 @@
 <script>
   import { mapState } from 'vuex';
   import { pageRefresh } from '@/views/contract/service/interactors';
+  import { SET_QUERY } from '@/store/mutation-types/common';
+  import { QUERY_DATA } from '@/store/Enums';
 
   export default {
     name: 'Operation',
     data() {
       return {
-        curTab: 0,
+        curTab: '0',
       };
     },
     computed: {
       ...mapState({
         statistData: (state) => state.statistics.statistData,
-        params: (state) => state.common.tableQuery,
       }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
     },
     watch: {
       statistData(val) {
@@ -44,6 +53,9 @@
         delete this.params.contractStatus;
         pageRefresh(this.curTab === 'ALL' ? { ...this.params } : { ...this.params, contractStatus: this.curTab });
       },
+    },
+    created() {
+      this.params = QUERY_DATA;
     },
   };
 </script>

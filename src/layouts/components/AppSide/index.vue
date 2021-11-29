@@ -107,7 +107,7 @@
             .el-submenu__title {
               font-weight: 400;
               font-size: 14px;
-              padding-left: 0px !important;
+              padding-left: 20px !important;
               &:hover,
               &:focus {
                 background: #fff !important;
@@ -116,7 +116,7 @@
           }
           // 二级链接
           .el-menu-item {
-            padding-left: 20px !important;
+            padding-left: 27px !important;
             &:hover,
             &:focus {
               background: $menuActiveBg !important;
@@ -126,7 +126,7 @@
           .el-menu {
             // 三级链接
             .el-menu-item {
-              padding-left: 20px !important;
+              padding-left: 39px !important;
               &:hover,
               &:focus {
                 background: $menuActiveBg !important;

@@ -41,12 +41,12 @@
         switch (action) {
           case 'batch':
             this.$router.push({
-              path: '/rule/charge-link/batch',
+              path: '/config/category/basic-link/batch',
             });
             break;
           case 'batch-cancel':
             this.$router.push({
-              path: '/rule/charge-link/batch/cancel',
+              path: '/config/category/basic-link/cancel',
             });
             break;
           case 'edit':

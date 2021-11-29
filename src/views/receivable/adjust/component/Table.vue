@@ -48,26 +48,26 @@
       return {
         columns: [
           ...COLUMNS,
-          {
-            label: '操作',
-            width: 150,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={row.adjustType === 'BONUSHEDGE'}
-                    on-click={() => this.$emit('action', 'edit', row)}
-                  >
-                    红冲
-                  </el-button>
-                </div>
-              );
-            },
-          },
+          // {
+          //   label: '操作',
+          //   width: 150,
+          //   prop: 'name',
+          //   fixed: 'right',
+          //   render: (h, { row }) => {
+          //     return (
+          //       <div>
+          //         <el-button
+          //           type="text"
+          //           size="medium"
+          //           disabled={row.adjustType === 'BONUSHEDGE'}
+          //           on-click={() => this.$emit('action', 'edit', row)}
+          //         >
+          //           红冲
+          //         </el-button>
+          //       </div>
+          //     );
+          //   },
+          // },
         ],
       };
     },

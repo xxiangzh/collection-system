@@ -45,6 +45,11 @@
   import Api from '../../../service/api';
 
   export default {
+    props: {
+      projectId: {
+        default: '',
+      },
+    },
     data() {
       return {
         dialogVisible: true,
@@ -93,14 +98,15 @@
     },
     watch: {
       curTab(val) {
-        this.searchFunc(this.formData.data);
         this.formData.fieldList = val === '1' ? FIELD_PUBLIC_LIST : FIELD_BUSINESS_LIST;
         this.columns = val === '1' ? [...this.basicColumns, ...PUBLIC_COLUMNS] : [...this.basicColumns, ...BUSINESS_COLUMNS];
-        this.formData.data = {};
+        this.formData.data = { projectId: this.projectId };
+        this.searchFunc(this.formData.data);
       },
     },
     created() {
       this.curTab = this.tabArr[0].value;
+      this.formData.data.projectId = this.projectId;
       this.searchFunc(this.formData.data);
       this.getList();
     },
@@ -116,9 +122,11 @@
       },
       async getList() {
         const PromiseBuilding = this.getSelectData({
+          params: { projectId: this.projectId },
           apiName: 'buildingsList',
         });
         const PromisePlanhouse = this.getSelectData({
+          params: { projectId: this.projectId },
           apiName: 'planhouseList',
           alias: { label: 'buildingFloorRoom', value: 'id' },
         });
@@ -131,7 +139,7 @@
             this.searchFunc(this.formData.data);
             break;
           case 'reset':
-            this.formData.data = {};
+            this.formData.data = { projectId: this.projectId };
             break;
           case 'save':
             this.$emit(
@@ -139,7 +147,7 @@
               this.selectArr.map((item) => {
                 return {
                   ...item,
-                  spaceName: this.curTab === '1' ? item.name : `${item.buildingName}${item.floorNo}${item.no}`,
+                  spaceName: this.curTab === '1' ? item.name : `${item.buildingName}-${item.floorNo}-${item.no}`,
                 };
               })
             );

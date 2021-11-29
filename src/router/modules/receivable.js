@@ -69,18 +69,24 @@ export default [
         meta: {
           title: '户表抄表',
           typeName: 'receivable-meter-house',
-          namespace: 'receivableMeter',
         },
       },
-      // {
-      //   path: '/receivable/meter/share',
-      //   component: () => import('@/views/receivable/meter-share/index.vue'),
-      //   meta: {
-      //     title: '分摊抄表',
-      //     typeName: 'receivable-meter-share',
-      //     namespace: 'receivableMeter',
-      //   },
-      // },
+      {
+        path: '/receivable/meter/house/import',
+        component: () => import('@/views/receivable/meter-house/import.vue'),
+        meta: {
+          title: '导入',
+          isHidden: true,
+        },
+      },
+      {
+        path: '/receivable/meter/share',
+        component: () => import('@/views/receivable/meter-share/index.vue'),
+        meta: {
+          title: '分摊抄表',
+          typeName: 'receivable-meter-share',
+        },
+      },
       {
         path: '/receivable/share-detail',
         component: () => import('@/views/receivable/share-detail/index.vue'),
