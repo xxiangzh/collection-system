@@ -137,6 +137,9 @@
               termStr: diffDate(i.startDate, i.endDate).str,
             };
           }),
+          disabledAddOne:
+            data.previews.length > 0 &&
+            !(new Date(data.previews[data.previews.length - 1].endDate).getTime() < new Date(data.endDate).getTime()),
         });
       },
       beforeSubmit(checkStatus) {

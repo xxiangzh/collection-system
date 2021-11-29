@@ -245,12 +245,13 @@ export const FIELD_LIST_BANK_COLLECTION = [
 ]
 export const FIELD_LIST_GENERAL_INVOICE = [
   {
-    label: '个人或者公司抬头',
+    label: '纳税人名称',
     value: 'invoiceTitle',
     type: 'input',
     required: true,
     el: {
       clearable: true,
+      placeholder: '请输入个人或者公司抬头'
     },
   },
   {

@@ -111,6 +111,7 @@
                         'totalPrice',
                         val && row.endDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(val, row.endDate) : 0
                       );
+                      this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -155,6 +156,7 @@
                         'totalPrice',
                         val && row.startDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(row.startDate, val) : 0
                       );
+                      this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -200,6 +202,7 @@
                           'totalPrice',
                           row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
                         );
+                        this.$route.meta.typeName !== 'add' && this.updateFee();
                       }
                     }}
                   />
@@ -291,6 +294,33 @@
           const LAST_DAYS = (sMonthDays - start.d + 1) / sMonthDays + end.d / eMonthDays;
           return WHOLE_MONTH_COUNT + LAST_DAYS;
         }
+      },
+      updateFee() {
+        const previews = this.formData.data.previews.map((item) => {
+          const finalAmount = this.countAmount(item.startDate, item.endDate);
+          return {
+            ...item,
+            receivableAmount: parseFloat(finalAmount).toFixed(2),
+            adjustedReceivableAmount: parseFloat(finalAmount + item.adjustAmount).toFixed(2),
+          };
+        });
+        this.$set(this.formData.data, 'previews', previews);
+      },
+      countAmount(startDate, endDate) {
+        let receivableAmount = 0;
+        this.formData.data.items.forEach((item) => {
+          const eDate = new Date(item.endDate);
+          const sDate = new Date(item.startDate);
+          if (!(new Date(startDate).getTime() > eDate.getTime())) {
+            const countEndDate = new Date(endDate).getTime() > eDate.getTime() ? eDate : new Date(endDate);
+            const countStartDate = new Date(startDate).getTime() > sDate.getTime() ? new Date(startDate) : sDate;
+            const COUNTS =
+              (countEndDate.getDate() - countStartDate.getDate() + 1) /
+              getMonthDays(countEndDate.getFullYear(), countEndDate.getMonth() + 1);
+            receivableAmount += item.price ? COUNTS * item.price : 0;
+          }
+        });
+        return receivableAmount;
       },
     },
     async mounted() {
