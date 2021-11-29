@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-25 18:27:11
+ * @LastEditTime: 2021-11-29 13:56:18
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -29,13 +29,18 @@
     <!-- <div class="table-content"> -->
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加</el-button>
-      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'">设置系数</el-button>
+      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="radioVisible = true">设置系数</el-button>
       <el-button type="default" @click="handleDeleteRow">删除</el-button>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      总套数：<span class="dialog-header-num">{{ total || 0 }}</span> 套 | 总建筑面积：<span class="dialog-header-num">5000</span>
+      总套数：<span class="dialog-header-num">{{ total || 0 }}</span> 套 | 总建筑面积：<span class="dialog-header-num">{{
+        totalAreas || 0
+      }}</span>
       ㎡
+      <span v-if="updateRow.shareRuleType === 'SHTYPE02'">
+        | 总系数：<span class="dialog-header-num">{{ totalWeight || 0 }}</span>
+      </span>
     </div>
     <elm-table
       v-loading="isLoading"
@@ -50,14 +55,13 @@
       @handleClick="handleClick"
       @select="handleSelectRow"
     />
-    <!-- </div> -->
     <object-add-dialog
       v-if="objectAddVisible"
       v-model="objectAddVisible"
       :updateRow="updateRow"
       @refreshTable="getTableList"
     ></object-add-dialog>
-    <!-- :projectId="formData.data.projectId" :shareRuleType="formData.data.shareRuleType" -->
+    <radio-set-dialog v-if="radioVisible" v-model="radioVisible"></radio-set-dialog>
   </el-dialog>
 </template>
 
@@ -67,11 +71,13 @@
   import { OBJECT_LIST } from '../../constant/searchFields';
   import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
+  import RadioSetDialog from './RadioSetDialog.vue';
 
   export default {
     name: 'MeterDialog',
     components: {
       ObjectAddDialog,
+      RadioSetDialog,
     },
     props: {
       updateRow: {
@@ -83,6 +89,7 @@
       return {
         objectVisible: true,
         objectAddVisible: false,
+        radioVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           companyList: [],
@@ -112,6 +119,8 @@
         selectRows: [],
         tableData: [],
         total: 0,
+        totalAreas: 0,
+        totalWeight: 0,
         isLoading: false,
         params: QUERY_DATA,
         columns: [],
@@ -137,15 +146,16 @@
           switch (val) {
             case 'SHTYPE03': // 按户分摊"
             case 'SHTYPE02': // 按系数分摊
-              this.columns = this.columns.concat(COLUMNS_HOME, this.operation);
+              // this.columns = this.columns.concat(COLUMNS_HOME, this.operation);
+              this.columns = [...COLUMNS_HOME, ...this.operation];
               break;
 
             case 'SHTYPE01': // 按面积分摊
               console.log('SHTYPE01');
-              this.columns = this.columns.concat(COLUMNS_AREA, this.operation);
+              this.columns = [...COLUMNS_AREA, ...this.operation];
               break;
             case 'SHTYPE04': // 按户表用量分摊
-              this.columns = this.columns.concat(COLUMNS_LIST_USAGE, this.operation);
+              this.columns = [...COLUMNS_LIST_USAGE, ...this.operation];
               break;
 
             default:
@@ -169,10 +179,12 @@
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getRelatedObjPage');
+        const { records, total, totalAreas, totalWeight } = await getTableData(params, 'getRelatedObjPage');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
+        this.totalAreas = totalAreas;
+        this.totalWeight = totalWeight;
       },
 
       // 勾选框
@@ -183,10 +195,10 @@
       // 删除和批量删除
       async handleDeleteRow(row = []) {
         const rows = row.length ? row : this.selectRows;
-        const list = rows.map((item) => {
+        const ids = rows.map((item) => {
           return item.id;
         });
-        await delRelateItem({ list }, 'deleteRelatedObj');
+        await delRelateItem({ ids }, 'deleteRelatedObj');
         await this.getTableList();
       },
 

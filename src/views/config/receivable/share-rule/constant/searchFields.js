@@ -61,7 +61,7 @@ export const METER_LIST = [
     label: '仪表分类',
     value: 'meterType',
     type: 'select',
-    list: 'buildingsList',
+    list: 'meterTypeList',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -96,7 +96,7 @@ export const METER_ADD_LIST = [
     label: '仪表分类',
     value: 'meterType',
     type: 'select',
-    list: 'buildingsList',
+    list: 'meterTypeList',
     defaultProps: {
       label: 'label',
       value: 'value',

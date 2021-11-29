@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-25 18:22:39
+ * @LastEditTime: 2021-11-29 11:34:06
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -53,6 +53,7 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { COLUMNS_METER_ADD_LIST } from '../../constant/dialogColumns';
   import { getTableData, saveAddRelation } from '../../service/interactors';
   import { METER_ADD_LIST } from '../../constant/searchFields.js';
@@ -70,11 +71,7 @@
         meterAddVisible: true,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
-          companyList: [],
-          cityList: [],
-          projectManageList: [],
-          projectList: [],
-          buildingsList: [],
+          meterTypeList: [],
         },
         formData: {
           ref: null,
@@ -100,21 +97,25 @@
       };
     },
     mounted() {
-      this.formData.data = {
-        ...this.formData.data,
-        projectId: this.updateRow.projectId,
-        shareRuleId: this.updateRow.shareRuleId,
-      };
-      this.getTableList();
+      this.init();
     },
     methods: {
+      async init() {
+        this.formData.data = {
+          ...this.formData.data,
+          projectId: this.updateRow.projectId,
+          shareRuleId: this.updateRow.shareRuleId,
+        };
+        this.listTypeInfo.meterTypeList = await useDictionary('METTP');
+        await this.getTableList();
+      },
       async getTableList() {
         const params = {
           ...this.params,
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getRelatedMeter');
+        const { records, total } = await getTableData(params, 'getOriginMeter');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
@@ -123,10 +124,10 @@
         this.selectRows = selection;
       },
       async handleSave() {
-        const meterId = this.selectRows.map((item) => item.meterId);
+        const meterIds = this.selectRows.map((item) => item.meterIds);
         const params = {
           shareRuleId: this.updateRow.shareRuleId,
-          meterId,
+          meterIds,
         };
         await saveAddRelation(params, 'addRelatedMeter');
       },

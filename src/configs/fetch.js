@@ -118,6 +118,11 @@ server.interceptors.response.use(
           }
           return false;
         }
+      case 500:
+        Message.error({
+          message: `${response.statusText}`,
+        });
+        return Promise.reject(response);
       default:
         return response;
     }
