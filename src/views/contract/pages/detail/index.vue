@@ -13,7 +13,7 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)">提交</el-button>
       </template>
-      <el-button @click="$router.push($route.meta.activeMenu)">取消</el-button>
+      <el-button @click="$router.push($route.meta.activeMenu)">返回</el-button>
     </div>
 
     <el-dialog
@@ -129,9 +129,11 @@
               })
             : [],
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
-          items: data.items.map((i) => {
+          items: data.items.map((i, index) => {
             return {
               ...i,
+              uIndex: index,
+              feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
             };
           }),

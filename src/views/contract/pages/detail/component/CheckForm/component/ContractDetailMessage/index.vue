@@ -28,7 +28,7 @@
 </template>
 
 <script lang="jsx">
-  import { diffDate, isEmpty } from '@/utils/util';
+  import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
 
@@ -252,16 +252,15 @@
               endDate: this.formData.data.endDate,
               termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
               term: this.getDays(this.formData.data.startDate, this.formData.data.endDate),
-              id:
-                this.formData.data.items.length !== 0
-                  ? this.formData.data.items[this.formData.data.items.length - 1].id + index + 1
-                  : index + 1,
+              uIndex: this.formData.data.items[this.formData.data.items.length - 1]
+                ? this.formData.data.items[this.formData.data.items.length - 1].uIndex + index + 1
+                : index,
             };
           }),
         ]);
       },
       del() {
-        const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.id)).has(item.id));
+        const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
@@ -270,8 +269,28 @@
         return parseInt(times / (1000 * 60 * 60 * 24), 10) + 1;
       },
       getPriceMonth(startDate, endDate) {
-        const dDate = diffDate(startDate, endDate);
-        return dDate.m + 12 * dDate.y + dDate.d / 30;
+        const sDate = new Date(startDate);
+        const eDate = new Date(endDate);
+        const start = {
+          y: sDate.getFullYear(),
+          m: sDate.getMonth() + 1,
+          d: sDate.getDate(),
+        };
+        const end = {
+          y: eDate.getFullYear(),
+          m: eDate.getMonth() + 1,
+          d: eDate.getDate(),
+        };
+        if (start.y === end.y && start.m === end.m) {
+          const MonthDays = getMonthDays(end.y, end.m);
+          return (end.d - start.d + 1) / MonthDays;
+        } else {
+          const WHOLE_MONTH_COUNT = (end.y - start.y) * 12 + end.m - start.m - 1;
+          const sMonthDays = getMonthDays(start.y, start.m);
+          const eMonthDays = getMonthDays(end.y, end.m);
+          const LAST_DAYS = (sMonthDays - start.d + 1) / sMonthDays + end.d / eMonthDays;
+          return WHOLE_MONTH_COUNT + LAST_DAYS;
+        }
       },
     },
     async mounted() {

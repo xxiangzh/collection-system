@@ -76,8 +76,8 @@
       },
       getTable() {
         // 后端接口中contractStatus条件为空报错，因为为空时去除
-        this.keywords.contractStatus = this.curTab;
-        if (this.curTab === 'ALL') delete this.keywords.contractStatus;
+        this.keywords.contractStatus = this.curTab === 'ALL' ? '' : this.curTab;
+        // if (this.curTab === 'ALL') delete this.keywords.contractStatus;
         this.getTableData(this.keywords);
       },
       async init() {
