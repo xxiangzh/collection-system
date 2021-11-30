@@ -28,7 +28,7 @@
 </template>
 
 <script lang="jsx">
-  import { diffDate, isEmpty } from '@/utils/util';
+  import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
 
@@ -111,6 +111,7 @@
                         'totalPrice',
                         val && row.endDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(val, row.endDate) : 0
                       );
+                      this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -155,6 +156,7 @@
                         'totalPrice',
                         val && row.startDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(row.startDate, val) : 0
                       );
+                      this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
                       disabledDate(time) {
@@ -193,12 +195,15 @@
                     value={row[column.property]}
                     placeholder="请输入租金单价"
                     onInput={(val) => {
-                      this.$set(row, column.property, val);
-                      this.$set(
-                        row,
-                        'totalPrice',
-                        row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
-                      );
+                      if (val.length < 9) {
+                        this.$set(row, column.property, val);
+                        this.$set(
+                          row,
+                          'totalPrice',
+                          row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
+                        );
+                        this.$route.meta.typeName !== 'add' && this.updateFee();
+                      }
                     }}
                   />
                 </el-form-item>
@@ -250,16 +255,15 @@
               endDate: this.formData.data.endDate,
               termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
               term: this.getDays(this.formData.data.startDate, this.formData.data.endDate),
-              id:
-                this.formData.data.items.length !== 0
-                  ? this.formData.data.items[this.formData.data.items.length - 1].id + index + 1
-                  : index + 1,
+              uIndex: this.formData.data.items[this.formData.data.items.length - 1]
+                ? this.formData.data.items[this.formData.data.items.length - 1].uIndex + index + 1
+                : index,
             };
           }),
         ]);
       },
       del() {
-        const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.id)).has(item.id));
+        const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
@@ -268,12 +272,68 @@
         return parseInt(times / (1000 * 60 * 60 * 24), 10) + 1;
       },
       getPriceMonth(startDate, endDate) {
-        const dDate = diffDate(startDate, endDate);
-        return dDate.m + 12 * dDate.y + dDate.d / 30;
+        const sDate = new Date(startDate);
+        const eDate = new Date(endDate);
+        const start = {
+          y: sDate.getFullYear(),
+          m: sDate.getMonth() + 1,
+          d: sDate.getDate(),
+        };
+        const end = {
+          y: eDate.getFullYear(),
+          m: eDate.getMonth() + 1,
+          d: eDate.getDate(),
+        };
+        if (start.y === end.y && start.m === end.m) {
+          const MonthDays = getMonthDays(end.y, end.m);
+          return (end.d - start.d + 1) / MonthDays;
+        } else {
+          const WHOLE_MONTH_COUNT = (end.y - start.y) * 12 + end.m - start.m - 1;
+          const sMonthDays = getMonthDays(start.y, start.m);
+          const eMonthDays = getMonthDays(end.y, end.m);
+          const LAST_DAYS = (sMonthDays - start.d + 1) / sMonthDays + end.d / eMonthDays;
+          return WHOLE_MONTH_COUNT + LAST_DAYS;
+        }
+      },
+      updateFee() {
+        const previews = this.formData.data.previews.map((item) => {
+          const finalAmount = this.countAmount(item.startDate, item.endDate);
+          return {
+            ...item,
+            receivableAmount: parseFloat(finalAmount).toFixed(2),
+            adjustedReceivableAmount: parseFloat(finalAmount + item.adjustAmount).toFixed(2),
+          };
+        });
+        this.$set(this.formData.data, 'previews', previews);
+      },
+      countAmount(startDate, endDate) {
+        let receivableAmount = 0;
+        this.formData.data.items.forEach((item) => {
+          const eDate = new Date(item.endDate);
+          const sDate = new Date(item.startDate);
+          if (!(new Date(startDate).getTime() > eDate.getTime())) {
+            const countEndDate = new Date(endDate).getTime() > eDate.getTime() ? eDate : new Date(endDate);
+            const countStartDate = new Date(startDate).getTime() > sDate.getTime() ? new Date(startDate) : sDate;
+            const COUNTS =
+              (countEndDate.getDate() - countStartDate.getDate() + 1) /
+              getMonthDays(countEndDate.getFullYear(), countEndDate.getMonth() + 1);
+            receivableAmount += item.price ? COUNTS * item.price : 0;
+          }
+        });
+        return receivableAmount;
       },
     },
-    mounted() {
+    async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
+      if (this.formData.data.projectId) {
+        const { data } = await Api.baseApi({ id: this.formData.data.projectId }, 'feeList');
+        this.feeList = Object.keys(data).map((item) => {
+          return {
+            label: data[item],
+            value: item,
+          };
+        });
+      }
     },
   };
 </script>

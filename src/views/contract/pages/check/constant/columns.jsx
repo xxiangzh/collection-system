@@ -9,13 +9,13 @@ export const COLUMNS = [
   {
     label: '合同编号',
     prop: 'no',
+    fixed: 'left',
     width: 200,
     showOverflowTooltip: true,
   },
   {
     label: '甲方',
     prop: 'partaCompanyName',
-    fixed: 'left',
     width: 140,
     showOverflowTooltip: true,
   },

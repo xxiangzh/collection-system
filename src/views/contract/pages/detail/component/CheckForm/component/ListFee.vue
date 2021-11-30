@@ -1,9 +1,19 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" @click="addOne" :disabled="$route.meta.typeName === 'detail'">追加一期</el-button>
-      <el-button @click="delLastOne" :disabled="$route.meta.typeName === 'detail'">删除最后一期</el-button>
-      <el-button @click="deleteByContractId" :disabled="$route.meta.typeName === 'detail'">删除全部未生效</el-button>
+      <el-button type="primary" @click="addOne" :disabled="$route.meta.typeName === 'detail' || formData.data.disabledAddOne"
+        >追加一期</el-button
+      >
+      <el-button
+        @click="delLastOne"
+        :disabled="$route.meta.typeName === 'detail' || (formData.data.previews && formData.data.previews.length === 0)"
+        >删除最后一期</el-button
+      >
+      <el-button
+        @click="deleteByContractId"
+        :disabled="$route.meta.typeName === 'detail' || (formData.data.previews && formData.data.previews.length === 0)"
+        >删除全部未生效</el-button
+      >
     </div>
     <el-form ref="formData" :model="formData">
       <elm-table
@@ -18,7 +28,7 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime } from '@/utils/util';
+  import { formatTime, getMonthDays } from '@/utils/util';
   import Api from '../service/api';
 
   export default {
@@ -50,26 +60,26 @@
             label: '应缴金额',
             prop: 'receivableAmount',
             render: (h, { row, column }) => {
-              if (row.type === 'edit') {
-                return (
-                  <el-form-item prop={column.property}>
-                    <el-input
-                      type="number"
-                      value={row[column.property]}
-                      onInput={(val) => {
-                        this.$set(row, column.property, val);
-                        this.$set(
-                          row,
-                          'adjustedReceivableAmount',
-                          (val ? parseFloat(val) : 0) + (row.adjustAmount ? parseFloat(row.adjustAmount) : 0)
-                        );
-                      }}
-                    />
-                  </el-form-item>
-                );
-              } else {
-                return <div>{row[column.property]}</div>;
-              }
+              // if (row.type === 'edit') {
+              //   return (
+              //     <el-form-item prop={column.property}>
+              //       <el-input
+              //         type="number"
+              //         value={row[column.property]}
+              //         onInput={(val) => {
+              //           this.$set(row, column.property, val);
+              //           this.$set(
+              //             row,
+              //             'adjustedReceivableAmount',
+              //             (val ? parseFloat(val) : 0) + (row.adjustAmount ? parseFloat(row.adjustAmount) : 0)
+              //           );
+              //         }}
+              //       />
+              //     </el-form-item>
+              //   );
+              // } else {
+              return <div>{parseFloat(row[column.property]).toFixed(2)}</div>;
+              // }
             },
           },
           {
@@ -87,7 +97,7 @@
                         this.$set(
                           row,
                           'adjustedReceivableAmount',
-                          (val ? parseFloat(val) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)
+                          ((val ? parseFloat(val) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)).toFixed(2)
                         );
                       }}
                     />
@@ -101,6 +111,7 @@
           {
             label: '实际应缴',
             prop: 'adjustedReceivableAmount',
+            render: (h, { row, column }) => <div>{parseFloat(row[column.property]).toFixed(2)}</div>,
           },
           {
             label: '实际交款日',
@@ -116,21 +127,22 @@
     methods: {
       addOne() {
         if (this.formData.data.previews.length === 0) {
-          this.$set(this.formData.data, 'previews', [
-            ...this.formData.data.previews,
-            {
-              type: 'edit',
-              issueNo: 1,
-              startDate: this.formData.data.startDate,
-              endDate: formatTime(
-                new Date(
-                  new Date(this.formData.data.startDate).getFullYear(),
-                  new Date(this.formData.data.startDate).getMonth() + 1,
-                  0
-                )
-              ),
-            },
-          ]);
+          const nextObj = {
+            // type: 'edit',
+            issueNo: 1,
+            startDate: this.formData.data.startDate,
+            endDate: formatTime(
+              new Date(
+                new Date(this.formData.data.startDate).getFullYear(),
+                new Date(this.formData.data.startDate).getMonth() + 1,
+                0
+              )
+            ),
+          };
+          const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
+          nextObj.receivableAmount = parseFloat(finalAmount).toFixed(2);
+          nextObj.adjustedReceivableAmount = parseFloat(finalAmount).toFixed(2);
+          this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
         } else {
           let lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
           lastObj = {
@@ -138,15 +150,22 @@
             startDate: new Date(lastObj.startDate),
             endDate: new Date(lastObj.endDate),
           };
-          this.$set(this.formData.data, 'previews', [
-            ...this.formData.data.previews,
-            {
-              type: 'edit',
-              issueNo: parseInt(lastObj.issueNo, 10) + 1,
-              startDate: formatTime(new Date(lastObj.startDate.getFullYear(), lastObj.startDate.getMonth() + 1, 1)),
-              endDate: formatTime(new Date(lastObj.endDate.getFullYear(), lastObj.endDate.getMonth() + 2, 0)),
-            },
-          ]);
+          const nextObj = {
+            // type: 'edit',
+            issueNo: parseInt(lastObj.issueNo, 10) + 1,
+            // 追加起始日期
+            startDate: formatTime(new Date(lastObj.startDate.getFullYear(), lastObj.startDate.getMonth() + 1, 1)),
+            // 追加结束日期
+            endDate: this.isOverEndDate(new Date(lastObj.endDate.getFullYear(), lastObj.endDate.getMonth() + 2, 0))
+              ? this.formData.data.endDate
+              : formatTime(new Date(lastObj.endDate.getFullYear(), lastObj.endDate.getMonth() + 2, 0)),
+          };
+
+          const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
+          nextObj.receivableAmount = parseFloat(finalAmount).toFixed(2);
+          nextObj.adjustedReceivableAmount = parseFloat(finalAmount).toFixed(2);
+          this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
+          this.$set(this.formData.data, 'disabledAddOne', this.isOverEndDate(nextObj.endDate));
         }
       },
       async deleteByContractId() {
@@ -164,13 +183,37 @@
       async delLastOne() {
         const lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
         if (!lastObj.realPayDate) {
-          if (lastObj.type !== 'edit') {
-            await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
-          }
+          // if (lastObj.type !== 'edit') {
+          await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
+          // }
           const preArr = this.formData.data.previews;
           preArr.pop();
           this.$set(this.formData.data, 'previews', preArr);
+          this.$set(
+            this.formData.data,
+            'disabledAddOne',
+            preArr.length > 0 ? this.isOverEndDate(preArr[preArr.length - 1].endDate) : false
+          );
         }
+      },
+      isOverEndDate(date) {
+        return !(new Date(date).getTime() < new Date(this.formData.data.endDate).getTime());
+      },
+      countAmount(startDate, endDate) {
+        let receivableAmount = 0;
+        this.formData.data.items.forEach((item) => {
+          const eDate = new Date(item.endDate);
+          const sDate = new Date(item.startDate);
+          if (!(new Date(startDate).getTime() > eDate.getTime())) {
+            const countEndDate = new Date(endDate).getTime() > eDate.getTime() ? eDate : new Date(endDate);
+            const countStartDate = new Date(startDate).getTime() > sDate.getTime() ? new Date(startDate) : sDate;
+            const COUNTS =
+              (countEndDate.getDate() - countStartDate.getDate() + 1) /
+              getMonthDays(countEndDate.getFullYear(), countEndDate.getMonth() + 1);
+            receivableAmount += item.price ? COUNTS * item.price : 0;
+          }
+        });
+        return receivableAmount;
       },
     },
   };

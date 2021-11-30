@@ -7,7 +7,7 @@
       </div>
       <elm-table
         border
-        @pageChange="pageRefresh"
+        @pageChange="getTableData"
         :columns="columns"
         :data="tableData"
         :total="total"
@@ -41,8 +41,8 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
-  import { pageRefresh } from '@/views/contract/service/interactors';
   import { SET_QUERY } from '@/store/mutation-types/common';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { COLUMNS, LOGS_COLUMNS, REVISIONS_COLUMNS } from '../constant/columns';
 
   export default {
@@ -99,26 +99,35 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus !== 'NOAPPROVE'}
+                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.detailRoute('update', row.id)}
                   >
                     编辑
                   </el-button>
                   <el-button
-                    disabled={row.checkStatus === 'NOAPPROVE'}
+                    disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
                     type="text"
                     size="medium"
                     on-click={() => this.detailRoute('modify', row.id)}
                   >
                     变更
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('renew', row.id)}>
+                  <el-button
+                    type="text"
+                    disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
+                    size="medium"
+                    on-click={() => this.detailRoute('renew', row.id)}
+                  >
                     续签
                   </el-button>
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.contractStatus === 'TERMINATED'}
+                    disabled={
+                      row.contractStatus === 'TERMINATED' ||
+                      (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'RENEW') ||
+                      (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'MODIFIED')
+                    }
                     on-click={() => this.terminate(row.id)}
                   >
                     终止
@@ -145,7 +154,7 @@
                         <el-button
                           type="text"
                           size="medium"
-                          disabled={row.checkStatus !== 'NOAPPROVE'}
+                          disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                           on-click={() => this.del(row)}
                         >
                           删除
@@ -161,8 +170,9 @@
       };
     },
     methods: {
-      pageRefresh,
+      useSearch,
       ...mapActions('deletes', ['deleteData']),
+      ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
       // 路由跳转
       detailRoute(type, id) {
@@ -199,7 +209,7 @@
         })
           .then(async () => {
             await CommonApi.baseApi({ id }, 'terminate');
-            pageRefresh();
+            useSearch(this.params);
           })
           .catch((err) => {
             console.log(err);
