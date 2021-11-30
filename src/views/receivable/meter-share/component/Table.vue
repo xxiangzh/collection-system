@@ -71,10 +71,13 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 120,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
+              //  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+              //    日志
+              //  </el-button>
               return (
                 <div>
                   {this.status === '0' ? (
@@ -90,9 +93,6 @@
                     on-click={() => this.$emit('action', this.status === '0' ? 'lock' : 'unlock', row)}
                   >
                     {this.status === '0' ? '锁定' : '解锁'}
-                  </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-                    日志
                   </el-button>
                 </div>
               );
