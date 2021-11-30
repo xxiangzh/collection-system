@@ -70,14 +70,13 @@
       ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('table', ['getTableData']),
       tabClick(tab) {
-        this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? '' : tab.name });
+        this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? null : tab.name });
         this.getTable();
         this.getStatisticData();
       },
       getTable() {
-        // 后端接口中contractStatus条件为空报错，因为为空时去除
-        this.keywords.contractStatus = this.curTab === 'ALL' ? '' : this.curTab;
-        // if (this.curTab === 'ALL') delete this.keywords.contractStatus;
+        // 后端接口中contractStatus条件为空报错，传null
+        this.keywords.contractStatus = this.curTab === 'ALL' ? null : this.curTab;
         this.getTableData(this.keywords);
       },
       async init() {
@@ -87,7 +86,7 @@
         const { projectId } = await useProject();
         this.keywords.projectId = projectId;
         this.getTable();
-        this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? '' : this.curTab });
+        this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
       },
     },
     created() {
