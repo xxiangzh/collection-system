@@ -5,7 +5,7 @@
       <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
         <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
           <span slot="label"
-            >{{ i.label }}<span class="badge ml-5">{{ i.num }}</span></span
+            >{{ i.label }}<span class="badge ml-5" v-if="i.num">{{ i.num }}</span></span
           >
         </el-tab-pane>
       </el-tabs>
@@ -37,17 +37,17 @@
           {
             label: '待锁定',
             value: '0',
-            num: 100,
+            num: 0,
           },
           {
             label: '已锁定',
             value: '1',
-            num: 100,
+            num: 0,
           },
           {
             label: '已生成应收',
             value: '2',
-            num: 100,
+            num: 0,
           },
         ],
       };

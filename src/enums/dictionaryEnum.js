@@ -146,4 +146,9 @@ export default {
     state: 'meterType',
     option: {},
   },
+  METBUS: {
+    commit: 'SET_METER_BUSINSS_TYPE',
+    state: 'meterBusinessType',
+    option: {},
+  },
 };

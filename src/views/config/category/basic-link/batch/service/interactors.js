@@ -113,6 +113,7 @@ export async function relation(isCancel, params, pageType) {
             {
               ...params,
               productIds: params.productIds.filter((i) => !i.includes('categoryId')),
+              productList: params.productList,
               projectId: useProject().projectId,
             },
             isCancel ? 'cancelRelation' : 'relation'

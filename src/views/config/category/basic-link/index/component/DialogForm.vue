@@ -137,16 +137,15 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return row.editStatus ? (
+              return row.editStatus && row.feeRuleId / 1 === 4 ? (
                 <el-input-number
                   size="mini"
                   controls={false}
                   v-model={row.magnification}
-                  disabled={row.feeRuleId / 1 !== 4}
-                  width="100%"
+                  style={{ width: '100%' }}
                 ></el-input-number>
               ) : (
-                <span>{row.magnification}</span>
+                <span>{row.magnification || '-'}</span>
               );
             },
           },
@@ -226,8 +225,11 @@
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
+        // 走表用量倍率默认是1
         if (detail.feeRuleId / 1 === 4) {
           detail.magnification = 1;
+        } else {
+          detail.magnification = '';
         }
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
@@ -245,7 +247,7 @@
         if (!row.productId) return this.$message.error('请选择收费类别');
         await relationAppend({
           chargeObjects: [this.form],
-          productIds: [row.productId],
+          productList: [row],
         });
         row.editStatus = false;
         this.isRelationProductTable();
