@@ -313,3 +313,24 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
   // 完整输出
   return { y, m, d, str };
 }
+
+/**
+ * 表格总计累加
+ * @param param 表格的参数，包括栏目和数据
+ * @param propArr 需要显示的字段数组
+ * @param sumText 总计行的title
+ */
+export function getSummaries(param, propArr, sumText = '总计') {
+  const { columns, data } = param;
+  const sums = [];
+  columns.forEach((column, index) => {
+    if (index === 0) {
+      sums[index] = sumText;
+      return;
+    }
+    if (!propArr.includes(column.property)) return;
+    const values = data.map((item) => Number(item[column.property]));
+    sums[index] = values.reduce((pv, cv) => pv + cv);
+  });
+  return sums;
+}

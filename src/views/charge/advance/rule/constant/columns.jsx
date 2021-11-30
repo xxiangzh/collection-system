@@ -1,0 +1,64 @@
+export const COLUMNS = [
+  {
+    label: '物业项目',
+    prop: 'projectName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费类别',
+    prop: 'chargeObjectName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计费计算方式',
+    prop: 'accountName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '排序',
+    prop: 'amount',
+    showOverflowTooltip: true,
+    render: (h, { row, column }) => {
+      if(row?.isEdit) {
+        return (
+          <el-input
+            type="number"
+            value={row[column.property]}
+            placeholder="请输入排序"
+            onInput={(val) => {
+              row[column.property] = val
+            }}
+          />
+        )
+      } else {
+        return <div>{row[column.property]}</div>
+      }
+    }
+  },
+  {
+    label: '是否支持预收扣款',
+    prop: 'isSupport',
+    showOverflowTooltip: true,
+    render: (h, { row, column }) => {
+      if(row?.isEdit) {
+        return (
+          <el-radio-group 
+            value={row[column.property]}
+            onInput={(val) => {
+              row[column.property] = val
+            }}>
+            <el-radio label={1}>是</el-radio>
+            <el-radio label={0}>否</el-radio>
+          </el-radio-group>
+        )
+      } else {
+        return <div>{row[column.property] === 1 ? '是' : '否'}</div>
+      }
+    }
+  },
+];
