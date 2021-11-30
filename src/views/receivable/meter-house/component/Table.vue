@@ -13,7 +13,7 @@
       >
         导入
       </el-upload>
-      <el-button @click="() => exportFile()">导出</el-button>
+      <el-button @click="() => handleAction('export')">导出</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <div class="sub-descript">
@@ -30,7 +30,7 @@
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
-        ref="tableRef"
+        ref="multipleTable"
         max-height="540"
         :reserve-selection="true"
         row-key="id"
@@ -111,6 +111,7 @@
           },
         ],
         ids: [],
+        isSelectAll: false,
       };
     },
     watch: {
@@ -131,20 +132,35 @@
           case 'unlock':
             await cancelLock(this.ids);
             break;
+          case 'export':
+            const params = {
+              isFullExport: this.isSelectAll,
+              meterReadingIdList: this.ids,
+            };
+            this.$emit('behavior', evName, params);
+            break;
           default:
             this.$emit('behavior', evName, file);
             break;
         }
       },
-      getTableList() {
-        this.getTableData();
+      async getTableList() {
+        await this.getTableData();
+        this.$nextTick(() => {
+          if (this.isSelectAll) {
+            this.tableData.forEach((row) => {
+              this.$refs.multipleTable.toggleRowSelection(row, true);
+            });
+          } else {
+            this.$refs.multipleTable.clearSelection();
+          }
+        });
       },
       handleSelectionChange(rows) {
         this.ids = rows.map((i) => i.meterReadingId);
-        console.log(this.ids);
       },
-      handleSelectionAll(selection) {
-        console.log(selection, '全选');
+      handleSelectionAll() {
+        this.isSelectAll = !this.isSelectAll;
       },
     },
   };

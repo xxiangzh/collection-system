@@ -56,8 +56,8 @@ const actions = {
    * @params 参数
    * @typeName 必传，表示是哪个类型的列表
    */
-  async exportFile({ rootState }) {
-    const { keywords, tableQuery } = rootState.common;
+  async exportFile(_, payload) {
+    // const { keywords } = rootState.common;
     const typeName = router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
@@ -65,7 +65,7 @@ const actions = {
     });
 
     try {
-      const res = await uploadApi.export({ ...tableQuery, ...keywords }, typeName);
+      const res = await uploadApi.export({ ...payload }, typeName);
       loadingInstance.close();
       downloadFile(res);
       Message.success('导出成功');
