@@ -174,6 +174,56 @@ export default [
           },
         ],
       },
+      // 预收管理
+      {
+        path: '/charge/advance-layout',
+        redirect: '/charge/advance',
+        meta: {
+          title: '预收管理',
+        },
+      },
+      {
+        path: '/charge/advance',
+        redirect: '/charge/advance/flow',
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/advance-layout',
+          tabsEnum: tabsEnum.advance,
+        },
+        children: [
+          {
+            path: '/charge/advance/flow',
+            component: () => import('@/views/charge/advance/flow/index.vue'),
+            meta: {
+              title: '预收流水',
+              typeName: 'charge-advance-flow',
+              activeMenu: '/charge/advance-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/advance/deductionFlow',
+            component: () => import('@/views/charge/advance/deductionFlow/index.vue'),
+            meta: {
+              title: '预收抵扣流水',
+              typeName: 'charge-advance-deductionFlow',
+              activeMenu: '/charge/advance-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/advance/rule',
+            component: () => import('@/views/charge/advance/rule/index.vue'),
+            meta: {
+              title: '预收抵扣设置',
+              typeName: 'charge-advance-rule',
+              activeMenu: '/charge/advance-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
+      },
     ],
   },
 ];

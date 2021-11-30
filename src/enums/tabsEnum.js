@@ -109,6 +109,12 @@ export default {
       },
     },
     {
+      path: '/charge/advance/deductionFlow',
+      meta: {
+        title: '预收抵扣流水',
+      },
+    },
+    {
       path: '/charge/advance/rule',
       meta: {
         title: '预收抵扣规则',
