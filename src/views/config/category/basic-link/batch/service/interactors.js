@@ -14,7 +14,7 @@ export async function getTableList(type, params) {
   };
   switch (type) {
     case 'building':
-      res = await Api.coreApi(Query, 'buildingTable');
+      res = await Api.baseApi(Query, 'buildingTable');
       break;
     case 'room':
       res = await Api.baseApi(Query, 'roomTable');
