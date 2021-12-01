@@ -106,8 +106,8 @@
             prop: 'magnification',
             width: 120,
             render: (h, { row }) => {
-              if (row.feeRuleId / 1 === 4) row.magnification = 1;
-              return row.feeRuleId / 1 === 4 ? (
+              if ([4, 5].includes(row.feeRuleId / 1)) row.magnification = 1;
+              return [4, 5].includes(row.feeRuleId / 1) ? (
                 <el-input-number
                   size="mini"
                   controls={false}
