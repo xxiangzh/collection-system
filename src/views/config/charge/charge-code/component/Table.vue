@@ -1,0 +1,216 @@
+<template>
+  <div class="table" v-loading="isLoading">
+    <elm-table
+      border
+      @pageChange="getTableList"
+      :columns="columns"
+      :data="tableData"
+      :total="total"
+      :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
+      :highlight-current-row="false"
+      max-height="540px"
+    />
+  </div>
+</template>
+
+<script lang="jsx">
+  import { mapActions, mapState } from 'vuex';
+  import { ISENABLEDLIST } from '@/enums/commonEnum';
+  import { SET_QUERY } from '@/store/mutation-types/common.js';
+  import ElmBadge from '@/components/Elm-badge/index.vue';
+
+  export default {
+    name: 'PageTable',
+    computed: {
+      ...mapState({
+        total: (state) => state.table.total,
+        tableData: (state) => state.table.tableData,
+        isLoading: (state) => state.common.isLoading,
+      }),
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
+    },
+    data() {
+      return {
+        columns: [
+          {
+            label: '物业项目',
+            prop: 'projectName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '通用收款码',
+            render: (h, { row }) => {
+              return (
+                <el-button type="text" size="small" onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}>
+                  点击查看
+                </el-button>
+              );
+            },
+          },
+          {
+            label: '账单码',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-switch v-model={row.billCode}></el-switch>
+                  <el-button
+                    type="text"
+                    size="small"
+                    style="margin-left: 15px;"
+                    disabled={!row.billCode}
+                    onClick={() => {
+                      this.$emit('action', 'code', { ...row, flag: 'billCode' });
+                    }}
+                  >
+                    下载
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '月卡码',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-switch v-model={row.parkMonthCardCode}></el-switch>
+                  <el-button
+                    type="text"
+                    size="small"
+                    style="margin-left: 15px;"
+                    disabled={!row.parkMonthCardCode}
+                    onClick={() => {
+                      this.$emit('action', 'code', { ...row, flag: 'parkMonthCardCode' });
+                    }}
+                  >
+                    下载
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '临停码',
+            render: (h, { row, column }) => {
+              return (
+                <div>
+                  <el-switch v-model={row.parkTempCode}></el-switch>
+                  <el-button
+                    type="text"
+                    size="small"
+                    style="margin-left: 15px;"
+                    disabled={!row.parkTempCode}
+                    onClick={() => {
+                      console.log(column, 'column');
+                      this.$emit('action', 'code', { ...row, flag: 'parkTempCode' });
+                    }}
+                  >
+                    下载
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '产权车位码',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-switch v-model={row.exclusiveLotCode}></el-switch>
+                  <el-button
+                    type="text"
+                    size="small"
+                    style="margin-left: 15px;"
+                    disabled={!row.exclusiveLotCode}
+                    onClick={() => {
+                      this.$emit('action', 'code', { ...row, flag: 'exclusiveLotCode' });
+                    }}
+                  >
+                    下载
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '业主抄表码',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-switch v-model={row.meterReadingCode}></el-switch>
+                  <el-button
+                    type="text"
+                    size="small"
+                    style="margin-left: 15px;"
+                    disabled={!row.meterReadingCode}
+                    onClick={() => {
+                      this.$emit('action', 'code', { ...row, flag: 'meterReadingCode' });
+                    }}
+                  >
+                    下载
+                  </el-button>
+                </div>
+              );
+            },
+          },
+          {
+            label: '创建人',
+            prop: 'createBy',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '创建时间',
+            prop: 'createTime',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '状态',
+            render: (h, { row }) => {
+              return <ElmBadge status={row.isEnabled ? 'success' : 'error'} text={ISENABLEDLIST[row.isEnabled]?.label} />;
+            },
+          },
+          {
+            label: '操作',
+            width: 100,
+            fixed: 'right',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    编辑
+                  </el-button>
+                </div>
+              );
+            },
+          },
+        ],
+      };
+    },
+    methods: {
+      ...mapActions('table', ['getTableData']),
+      ...mapActions('statistics', ['getStatisticData']),
+      getTableList() {
+        this.getTableData();
+      },
+      handleClick(name) {
+        this.$emit('action', name);
+      },
+    },
+  };
+</script>
+<style lang="scss">
+  .table-row-style {
+    background-color: red;
+    color: violet;
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+</style>

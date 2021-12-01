@@ -21,6 +21,7 @@ const urls = {
   'config-sporadic-config-product': 'cal/fee/odd/product/save',
   'config-sporadic-valuation': 'cal/fee/odd/rule/save',
   'config-charge-account': 'config/charge/account/save',
+  'config-charge-code': 'config/charge/code/save',
 };
 
 export default {

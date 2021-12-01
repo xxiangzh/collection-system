@@ -73,7 +73,7 @@ export const FIELD_LIST = [
 export const RADIO_FIELD_LIST = [
   {
     label: '起始楼层',
-    value: 'projectName',
+    value: 'startFloor',
     type: 'input',
     required: true,
     el: {
@@ -82,7 +82,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '结束楼层',
-    value: 'shareRuleName',
+    value: 'endFloor',
     type: 'input',
     required: true,
     el: {
@@ -91,7 +91,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '起始系数',
-    value: 'shareRuleName',
+    value: 'startWeight',
     type: 'input',
     required: true,
     el: {
@@ -100,7 +100,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '每递增楼层数',
-    value: 'shareRuleName',
+    value: 'increasingFloorQuantity',
     type: 'input',
     required: true,
     el: {
@@ -109,7 +109,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '递增系数',
-    value: 'shareRuleName',
+    value: 'increasingWeight',
     type: 'input',
     required: true,
     el: {

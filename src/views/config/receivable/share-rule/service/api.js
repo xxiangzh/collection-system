@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-10-09 17:01:19
- * @LastEditTime: 2021-11-29 13:51:45
+ * @LastEditTime: 2021-11-30 15:26:49
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\rule\share\service\api.js
@@ -21,6 +21,7 @@ const urls = {
   // 添加和删除仪表
   addRelatedMeter: 'shareRule/addRelatedMeter',
   delRelatedMeter: 'shareRule/deleteRelatedMeter',
+  handleSetWeight: 'shareRule/weight/set',
 };
 
 export default {

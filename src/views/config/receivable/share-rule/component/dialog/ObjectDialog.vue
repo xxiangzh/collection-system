@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-29 13:56:18
+ * @LastEditTime: 2021-11-30 16:00:23
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -38,9 +38,9 @@
         totalAreas || 0
       }}</span>
       ㎡
-      <span v-if="updateRow.shareRuleType === 'SHTYPE02'">
+      <div v-if="updateRow.shareRuleType === 'SHTYPE02'">
         | 总系数：<span class="dialog-header-num">{{ totalWeight || 0 }}</span>
-      </span>
+      </div>
     </div>
     <elm-table
       v-loading="isLoading"
@@ -61,7 +61,7 @@
       :updateRow="updateRow"
       @refreshTable="getTableList"
     ></object-add-dialog>
-    <radio-set-dialog v-if="radioVisible" v-model="radioVisible"></radio-set-dialog>
+    <radio-set-dialog v-if="radioVisible" v-model="radioVisible" @refreshTable="getTableList"></radio-set-dialog>
   </el-dialog>
 </template>
 
@@ -239,8 +239,16 @@
         font-weight: 600;
         // margin-left: 14px;
       }
-      &-account {
-        font-size: 12px;
+      // &-account {
+      //   font-size: 12px;
+      //   .dialog-header-num {
+      //     color: #2d73da;
+      //   }
+      // }
+    }
+    .sub-descript {
+      div {
+        display: inline;
         .dialog-header-num {
           color: #2d73da;
         }
