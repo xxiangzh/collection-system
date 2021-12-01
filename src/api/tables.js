@@ -37,6 +37,7 @@ const urls = {
   'contract-check': 'contract/common/page',
   'contract-multi': 'contract/multi/page',
   'contract-rent': 'contract/rent/page',
+  'config-charge-code': 'config/charge/code/page',
   'charge-advance-flow': 'chr/advance/page',
   'charge-advance-rule': 'chr/advancerule/list',
 };

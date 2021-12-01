@@ -1,0 +1,139 @@
+<template>
+  <div>
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      labelWidth="100px"
+    />
+    <div class="table-content">
+      <page-table @action="handleClick" />
+    </div>
+    <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
+    <new-dialog v-if="newDialogShow" v-model="newDialogShow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
+  </div>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { FIELD_LIST } from './constant/searchFields';
+
+  import pageTable from './component/Table.vue';
+  import DialogLog from './component/DialogLog.vue';
+  import NewDialog from './component/newAddDialog.vue';
+
+  export default {
+    name: 'shareRule',
+
+    components: {
+      pageTable,
+      NewDialog,
+      DialogLog,
+    },
+
+    data() {
+      return {
+        newDialogShow: false,
+        logVisible: false,
+        meterVisible: false,
+        meterAddVisible: false,
+        objectVisible: false,
+        rowData: {},
+
+        /* ---------------------- searchform data ---------------------*/
+        // #region
+        listTypeInfo: {
+          // projectList: [], // 物业项目
+          shareValueList: [], // 分摊值计入
+          shareTypeList: [], // 分摊方式
+          shareWayList: [], // 分摊基数类型
+          // shareRuleNameOrCode: '', // 分摊方案
+        },
+        formData: {
+          ref: null,
+          data: {
+            projectId: '', // 物业项目
+            shareRuleType: '', // 分摊方式
+            shareRuleWay: '', // 分摊基数类型
+            shareRuleNameOrCode: '', // 分摊方案
+            productId: '', // 分摊值计入
+          },
+          rules: {},
+          // btnList: [
+          //   { label: '查询', type: 'primary', event: 'search' },
+          //   { label: '重置', type: 'default', event: 'reset' },
+          // ],
+          fieldList: FIELD_LIST,
+        },
+        // #endregion
+      };
+    },
+
+    mounted() {
+      this.getSelect();
+    },
+
+    methods: {
+      ...mapActions('deletes', ['deleteData']),
+      ...mapActions('selects', ['getSelectData']),
+      handleClick(action, row) {
+        switch (action) {
+          case 'create':
+            this.rowData = null;
+            this.newDialogShow = true;
+            break;
+          case 'edit':
+            this.rowData = { ...row, isEnable: row.isEnable ? 1 : 0, isEdit: true };
+            this.newDialogShow = true;
+            break;
+          case 'log':
+            this.rowData = { ...row };
+            this.logVisible = true;
+            break;
+          case 'meter':
+            this.rowData = { shareRuleName: row.shareRuleName, projectId: row.projectId, shareRuleId: row.shareRuleId };
+            this.meterVisible = true;
+            break;
+          case 'object':
+            this.rowData = {
+              shareRuleName: row.shareRuleName,
+              projectId: row.projectId,
+              shareRuleId: row.shareRuleId,
+              shareRuleType: row.shareRuleType,
+            };
+            this.objectVisible = true;
+            break;
+          default:
+            break;
+        }
+      },
+
+      /* ---------------------- searchform 方法 ---------------------*/
+      // #region
+      async getSelect() {
+        // 物业项目
+        const { projectId } = await useProject();
+        this.formData.data.projectId = projectId;
+        // 分摊值计入
+        this.listTypeInfo.shareValueList = await this.getSelectData({
+          apiName: 'getProductList',
+          params: { projectId },
+          alias: {
+            label: 'productName',
+            value: 'productId',
+          },
+        });
+        // 分摊方式
+        this.listTypeInfo.shareTypeList = await useDictionary('SHTYPE');
+        // 分摊基数类型
+        this.listTypeInfo.shareWayList = await useDictionary('SHBASE');
+      },
+
+      // #endregion
+    },
+  };
+</script>
+
+<style lang="scss" scoped></style>
