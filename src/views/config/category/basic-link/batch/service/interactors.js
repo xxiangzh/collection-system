@@ -14,7 +14,7 @@ export async function getTableList(type, params) {
   };
   switch (type) {
     case 'building':
-      res = await Api.coreApi(Query, 'buildingTable');
+      res = await Api.baseApi(Query, 'buildingTable');
       break;
     case 'room':
       res = await Api.baseApi(Query, 'roomTable');
@@ -113,6 +113,7 @@ export async function relation(isCancel, params, pageType) {
             {
               ...params,
               productIds: params.productIds.filter((i) => !i.includes('categoryId')),
+              productList: params.productList,
               projectId: useProject().projectId,
             },
             isCancel ? 'cancelRelation' : 'relation'

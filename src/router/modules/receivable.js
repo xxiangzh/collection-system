@@ -77,6 +77,7 @@ export default [
         meta: {
           title: '导入',
           isHidden: true,
+          activeMenu: '/receivable/meter/house',
         },
       },
       {

@@ -59,6 +59,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { OR, TAXRATE } from '@/enums/commonEnum';
+  import { deepClone } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
   import { feesRulesListTranslators } from '../service/translators.js';
@@ -119,7 +120,7 @@
       };
     },
     async created() {
-      this.form = { ...this.form, ...this.updateRow };
+      this.form = deepClone({ ...this.form, ...this.updateRow });
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
       this.form.projectName = projectName;
@@ -127,7 +128,6 @@
         await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
         this.form.isEnergy
       );
-
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
@@ -180,9 +180,8 @@
        * @val 值
        */
       feeToggleStatus(val) {
-        console.log(val);
         // 走表和按面积才显示计费单价
-        if ([1, 4].includes(val / 1)) {
+        if ([1, 4, 5, 6, 7].includes(val / 1)) {
           this.formData.fieldList[13].show = true;
         } else {
           this.formData.fieldList[13].show = false;

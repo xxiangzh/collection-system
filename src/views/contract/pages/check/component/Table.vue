@@ -7,7 +7,7 @@
       </div>
       <elm-table
         border
-        @pageChange="pageRefresh"
+        @pageChange="getTableData"
         :columns="columns"
         :data="tableData"
         :total="total"
@@ -38,8 +38,7 @@
 </template>
 
 <script lang="jsx">
-  import { mapState } from 'vuex';
-  import { pageRefresh } from '@/views/contract/service/interactors';
+  import { mapState, mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS, LOGS_COLUMNS } from '../constant/columns';
@@ -109,7 +108,7 @@
       };
     },
     methods: {
-      pageRefresh,
+      ...mapActions('table', ['getTableData']),
       detailRoute(type, id) {
         this.$router.push({
           path: `${this.$route.path}/detail/${type}/${id}`,

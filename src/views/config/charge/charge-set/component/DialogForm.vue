@@ -140,15 +140,17 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            this.form.accounts = [
+            const accounts = [
               this.listTypeInfo.accountBankList[this.form.accountBank],
               this.listTypeInfo.accountWxList[this.form.accountWx],
               this.listTypeInfo.accountAlipayList[this.form.accountAlipay],
             ];
-            this.form.accounts = [this.form.accounts.find((i) => i !== null)];
+            accounts.forEach((i) => {
+              if (i) this.form.accounts.push(i);
+            });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                this.form.projectName = this.listTypeInfo.projectList[this.form.projectId];
+                this.form.projectName = this.listTypeInfo.projectList[this.form.projectId]?.label;
                 // 修改
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({
