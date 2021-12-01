@@ -30,6 +30,7 @@
           accountTypeList: [],
           bankList: [],
           paySubChannelList: [],
+          payingChannelList: [],
         },
       };
     },
@@ -42,6 +43,7 @@
         this.selectList.accountTypeList = await useDictionary('ACCTTP');
         this.selectList.bankList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
         this.selectList.paySubChannelList = await useDictionary('PAYSCH');
+        this.selectList.payingChannelList = await await useDictionary('PAYCHL');
       },
       /**
        * @create 新增
