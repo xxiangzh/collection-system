@@ -57,6 +57,7 @@
     "vite-plugin-style-import": "^1.0.1",
     "vite-plugin-svg-icons": "0.4.3",
     "vite-plugin-vue2": "^1.4.0",
+    "vue-qr": "^3.2.2",
     "vue-template-compiler": "^2.6.13"
   },
   "config": {
