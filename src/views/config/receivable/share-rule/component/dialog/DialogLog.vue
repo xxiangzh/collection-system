@@ -1,24 +1,24 @@
 <template>
   <el-dialog title="操作日志" lock-scroll class="normal-dialog" :visible.sync="logVisible" @close="$emit('input', false)">
-    <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" />
+    <elm-table border max-height="550px" :columns="columns" :data="logData" :highlight-current-row="false" />
   </el-dialog>
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  // import { mapActions } from 'vuex';
 
   export default {
     name: 'DialogForm',
     props: {
-      updateRow: {
-        type: Object,
-        default: () => ({}),
+      logData: {
+        type: Array,
+        default: () => [],
       },
     },
     data() {
       return {
         logVisible: true,
-        tableData: [],
+        // tableData: [],
         columns: [
           {
             label: '序号',
@@ -54,14 +54,14 @@
       };
     },
     mounted() {
-      this.getTableList();
+      // this.getTableList();
     },
     methods: {
-      ...mapActions('logs', ['getlogsData']),
-      async getTableList() {
-        const data = await this.getlogsData({ params: { shareRuleId: this.updateRow.shareRuleId || 0 } });
-        this.tableData = data;
-      },
+      // ...mapActions('logs', ['getlogsData']),
+      // async getTableList() {
+      //   const data = await this.getlogsData({ params: { shareRuleId: this.updateRow.shareRuleId || 0 } });
+      //   this.tableData = data;
+      // },
     },
   };
 </script>

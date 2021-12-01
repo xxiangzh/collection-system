@@ -10,7 +10,7 @@
       <page-operation @action="handleClick" />
       <page-table @action="handleClick" />
     </div>
-    <dialog-log v-if="logVisible" v-model="logVisible" :update-row="rowData"></dialog-log>
+    <dialog-log v-if="logVisible" v-model="logVisible" :log-data="rowData"></dialog-log>
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
     <meter-dialog v-if="meterVisible" v-model="meterVisible" :update-row="rowData"></meter-dialog>
     <!-- <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog> -->
@@ -88,7 +88,8 @@
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('selects', ['getSelectData']),
-      handleClick(action, row) {
+      ...mapActions('logs', ['getlogsData']),
+      async handleClick(action, row) {
         switch (action) {
           case 'create':
             this.rowData = null;
@@ -99,7 +100,7 @@
             this.newDialogshow = true;
             break;
           case 'log':
-            this.rowData = { ...row };
+            await this.getLogList(row);
             this.logVisible = true;
             break;
           case 'meter':
@@ -118,6 +119,12 @@
           default:
             break;
         }
+      },
+
+      // 获取日志信息
+      async getLogList(row) {
+        const data = await this.getlogsData({ params: { shareRuleId: row.shareRuleId || 0 } });
+        this.rowData = data;
       },
 
       /* ---------------------- searchform 方法 ---------------------*/
