@@ -6,6 +6,7 @@ const { base } = service;
 const urls = {
   'charge-collection-sign': 'chr/collectioncontract/logs',
   'charge-advance-flow': 'chr/advance/logs',
+  'charge-monthclose': 'chr/monthclose/logs',
 };
 
 export default {

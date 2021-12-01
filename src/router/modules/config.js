@@ -163,6 +163,14 @@ export default [
               typeName: 'config-charge-account',
             },
           },
+          {
+            path: '/config/charge/monthclose',
+            component: () => import('@/views/config/charge/monthclose/index.vue'),
+            meta: {
+              title: '月结设置',
+              typeName: 'config-charge-monthclose',
+            },
+          },
           // {
           //   path: '/config/charge/wx',
           //   component: () => import('@/views/config/charge/wx/index.vue'),
