@@ -5,7 +5,7 @@
       <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
         <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
           <span slot="label"
-            >{{ i.label }}<span class="badge ml-5">{{ i.num }}</span></span
+            >{{ i.label }}<span class="badge ml-5" v-if="i.num">{{ i.num }}</span></span
           >
         </el-tab-pane>
       </el-tabs>
@@ -38,17 +38,17 @@
           {
             label: '待锁定',
             value: '0',
-            num: 100,
+            num: 0,
           },
           {
             label: '已锁定',
             value: '1',
-            num: 100,
+            num: 0,
           },
           {
             label: '已生成应收',
             value: '2',
-            num: 100,
+            num: 0,
           },
         ],
       };
@@ -56,7 +56,7 @@
     methods: {
       ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       // 页面操作
-      async handleClick(action, file) {
+      async handleClick(action, data) {
         const params = this.$refs.search.getFormData();
         if (!params.projectId) return this.$message.error('请选择物业项目');
         if (!params.productId) return this.$message.error('请选择收费项');
@@ -64,11 +64,18 @@
 
         switch (action) {
           case 'import':
-            const { dataList } = await this.upload({ ...params, file });
+            const { dataList } = await this.upload({ ...params, file: data });
             this.$router.push({ path: '/receivable/meter/house/import', query: { tableData: JSON.stringify(dataList) } });
             break;
           case 'exportTemplate':
             this.exportTemplate(params);
+            break;
+          case 'export':
+            if (!params.meterReadingIdList || !params.meterReadingIdList.length) return this.$message.error('请选择导出对象');
+            this.exportFile({
+              ...data,
+              exportSearchCondition: params,
+            });
             break;
           default:
             break;

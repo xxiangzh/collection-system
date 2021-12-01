@@ -1,9 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeList" :data="formData.data" />
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import dayjs from 'dayjs';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
     name: 'SearchForm',
@@ -90,10 +91,10 @@
         },
       };
     },
-
-    methods: {
-      ...mapActions('selects', ['getSelectData']),
-      // async init() {},
+    async created() {
+      this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
+      this.listTypeList.meterTypeList = await useDictionary('METTP');
+      this.listTypeList.meterBusinessTypeList = await useDictionary('METBUS');
     },
     watch: {
       status: {

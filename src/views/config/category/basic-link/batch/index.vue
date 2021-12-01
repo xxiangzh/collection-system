@@ -106,8 +106,8 @@
             prop: 'magnification',
             width: 120,
             render: (h, { row }) => {
-              if (row.feeRuleId / 1 === 4) row.magnification = 1;
-              return row.feeRuleId / 1 === 4 ? (
+              if ([4, 5].includes(row.feeRuleId / 1)) row.magnification = 1;
+              return [4, 5].includes(row.feeRuleId / 1) ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -115,7 +115,7 @@
                   style={{ width: '95px' }}
                 ></el-input-number>
               ) : (
-                <span>{row.magnification}</span>
+                <span>{row.magnification || '-'}</span>
               );
             },
           },
@@ -159,6 +159,7 @@
           buildingIds: [],
           chargeObjects: [],
           productIds: [],
+          productList: [],
         },
       };
     },
@@ -219,10 +220,10 @@
         this.loadingLeft = false;
       },
       // 获取收费类别数据
-      async getCheckedKeys(value) {
+      async getCheckedKeys(productIds) {
         this.loadingRight = true;
-        this.query.productIds = value;
-        this.linkObjectTableData = await productDetailList(value);
+        this.query.productIds = productIds;
+        this.linkObjectTableData = await productDetailList(productIds);
         this.dialogShow = false;
         this.loadingRight = false;
       },
@@ -256,7 +257,6 @@
        * @delete 删除
        */
       handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
           case 'create':
             this.dialogShow = true;
@@ -273,6 +273,8 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            console.log(this.linkObjectTableData);
+            this.query.productList = this.linkObjectTableData;
             await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/config/category/basic-link' });
             break;

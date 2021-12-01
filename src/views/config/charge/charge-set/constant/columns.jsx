@@ -12,7 +12,7 @@ export const COLUMNS = [
   {
     label: '收费渠道',
     prop: 'chargeChannelText',
-    minWidth: 120,
+    minWidth: 180,
     showOverflowTooltip: true,
   },
   {

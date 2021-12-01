@@ -19,7 +19,7 @@
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
-        ref="tableRef"
+        ref="multipleTable"
         max-height="540"
         :reserve-selection="true"
         row-key="id"
@@ -71,15 +71,22 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 120,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
+              //  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+              //    日志
+              //  </el-button>
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    修改
-                  </el-button>
+                  {this.status === '0' ? (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                      修改
+                    </el-button>
+                  ) : (
+                    ''
+                  )}
                   <el-button
                     type="text"
                     size="medium"
@@ -87,20 +94,21 @@
                   >
                     {this.status === '0' ? '锁定' : '解锁'}
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-                    日志
-                  </el-button>
                 </div>
               );
             },
           },
         ],
         ids: [],
+        multipleSelection: [],
       };
     },
     watch: {
       status() {
         useSearch({ ...this.keywords, readingStatus: this.status });
+        this.$nextTick(() => {
+          this.$refs.multipleTable.clearSelection();
+        });
       },
     },
     methods: {
@@ -125,11 +133,20 @@
         this.getTableData();
       },
       handleSelectionChange(rows) {
+        this.multipleSelection = [...rows];
         this.ids = rows.map((i) => i.meterReadingId);
         console.log(this.ids);
       },
-      handleSelectionAll(selection) {
-        console.log(selection, '全选');
+      handleSelectionAll(rows) {
+        this.multipleSelection = [...rows];
+        // this.$nextTick(() => {
+        //   this.$refs.multipleTable.clearSelection()
+        //   setTimeout(() => {
+        //     this.multipleSelection.forEach(row => {
+        //       this.$refs.multipleTable.toggleRowSelection(row, true)
+        //     })
+        //   }, 100)
+        // })
       },
     },
   };
