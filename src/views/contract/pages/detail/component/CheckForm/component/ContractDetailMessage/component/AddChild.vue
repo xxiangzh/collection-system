@@ -147,7 +147,10 @@
               this.selectArr.map((item) => {
                 return {
                   ...item,
+                  id: null,
                   spaceName: this.curTab === '1' ? item.name : `${item.buildingName}-${item.floorNo}-${item.no}`,
+                  manageHouseId: this.curTab === '2' ? item.id : null,
+                  publicAreaId: this.curTab === '1' ? item.id : null,
                 };
               })
             );
