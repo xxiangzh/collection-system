@@ -11,7 +11,7 @@
       <div class="dialog_body_firstTitle">扫码查询账单缴费</div>
       <div class="dialog_body_secondTitle">{{ updateRow.projectName }}</div>
       <div class="dialog_body_code">
-        <vue-qr :logoSrc="logoSrc" text="123" :size="200" :margin="10"></vue-qr>
+        <vue-qr :logoSrc="logoSrc" :text="updateRow.code_url || '暂无信息'" :size="200" :margin="10"></vue-qr>
       </div>
       <div class="dialog_body_tip"> 请使用微信、支付宝或田丁APP扫码支付 </div>
     </div>
@@ -47,7 +47,7 @@
     },
     computed: {
       dialogTitle() {
-        return '账单缴费码';
+        return this.updateRow.dialogTitle;
       },
     },
 

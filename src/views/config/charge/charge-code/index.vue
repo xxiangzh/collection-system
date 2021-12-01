@@ -49,9 +49,42 @@
             break;
           case 'code':
             console.log('create');
+            this.handleRow(row);
             this.uData = { ...row };
             this.dialogCodeShow = true;
             break;
+          default:
+            break;
+        }
+      },
+      // 确定弹窗标题及弹窗二维码
+      handleRow(row) {
+        switch (row.flag) {
+          case 'general':
+            row.dialogTitle = '通用收款码';
+            row.code_url = row.generalQRSourceUrl;
+            break;
+          case 'billCode':
+            row.dialogTitle = '账单码';
+            row.code_url = row.billCodeUrl;
+            break;
+          case 'parkMonthCardCode':
+            row.dialogTitle = '月卡码';
+            row.code_url = row.parkMonthCardCodeUrl;
+            break;
+          case 'parkTempCode':
+            row.dialogTitle = '临停码';
+            row.code_url = row.parkTempCode;
+            break;
+          case 'exclusiveLotCode':
+            row.dialogTitle = '产权车位码';
+            row.code_url = row.exclusiveLotCode;
+            break;
+          case 'meterReadingCode':
+            row.dialogTitle = '业主抄表码';
+            row.code_url = row.meterReadingCode;
+            break;
+
           default:
             break;
         }

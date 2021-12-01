@@ -124,6 +124,14 @@ export default [
           },
         ],
       },
+      {
+        path: '/charge/refund-management',
+        component: () => import('@/views/charge/refund/index.vue'),
+        meta: {
+          title: '退款管理',
+          typeName: 'charge-refund-management',
+        },
+      },
       // 托收管理
       {
         path: '/charge/collection-layout',

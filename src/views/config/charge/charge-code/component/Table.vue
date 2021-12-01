@@ -19,7 +19,6 @@
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import ElmBadge from '@/components/Elm-badge/index.vue';
-  // import { COLUMNS } from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -48,10 +47,9 @@
           },
           {
             label: '通用收款码',
-            // prop: 'chargeObjectText',
             render: (h, { row }) => {
               return (
-                <el-button type="text" size="small" onClick={() => this.$emit('action', 'code', row)}>
+                <el-button type="text" size="small" onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}>
                   点击查看
                 </el-button>
               );
@@ -67,8 +65,9 @@
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
+                    disabled={!row.billCode}
                     onClick={() => {
-                      this.handleClick('detail', row);
+                      this.$emit('action', 'code', { ...row, flag: 'billCode' });
                     }}
                   >
                     下载
@@ -87,8 +86,9 @@
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
+                    disabled={!row.parkMonthCardCode}
                     onClick={() => {
-                      this.handleClick('detail', row);
+                      this.$emit('action', 'code', { ...row, flag: 'parkMonthCardCode' });
                     }}
                   >
                     下载
@@ -99,7 +99,7 @@
           },
           {
             label: '临停码',
-            render: (h, { row }) => {
+            render: (h, { row, column }) => {
               return (
                 <div>
                   <el-switch v-model={row.parkTempCode}></el-switch>
@@ -107,8 +107,10 @@
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
+                    disabled={!row.parkTempCode}
                     onClick={() => {
-                      this.handleClick('detail', row);
+                      console.log(column, 'column');
+                      this.$emit('action', 'code', { ...row, flag: 'parkTempCode' });
                     }}
                   >
                     下载
@@ -127,8 +129,9 @@
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
+                    disabled={!row.exclusiveLotCode}
                     onClick={() => {
-                      this.handleClick('detail', row);
+                      this.$emit('action', 'code', { ...row, flag: 'exclusiveLotCode' });
                     }}
                   >
                     下载
@@ -147,8 +150,9 @@
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
+                    disabled={!row.meterReadingCode}
                     onClick={() => {
-                      this.handleClick('detail', row);
+                      this.$emit('action', 'code', { ...row, flag: 'meterReadingCode' });
                     }}
                   >
                     下载
