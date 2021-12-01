@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-10-09 17:01:33
- * @LastEditTime: 2021-11-29 13:51:53
+ * @LastEditTime: 2021-11-30 15:27:17
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  */
@@ -13,10 +13,8 @@ import Api from './api';
  */
 export async function getTableData(params, urlName) {
   try {
-    const {
-      data: { records, total },
-    } = await Api.baseApi(params, urlName);
-    return { records, total };
+    const { data } = await Api.baseApi(params, urlName);
+    return data;
   } catch (error) {
     return { records: [], total: 0 };
   }
@@ -37,5 +35,14 @@ export async function saveAddRelation(params, urlName) {
 export async function delRelateItem(params, urlName) {
   const { data } = await Api.baseApi(params, urlName);
   Message.success('删除成功');
+  return data;
+}
+
+/**
+ * 删除关联分摊对象/仪表
+ */
+export async function handleSetWeight(params) {
+  const { data } = await Api.baseApi(params, 'handleSetWeight');
+  Message.success('设置成功');
   return data;
 }

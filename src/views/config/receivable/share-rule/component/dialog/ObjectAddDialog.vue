@@ -79,6 +79,7 @@
             floorNo: '',
             projectId: '',
             roomNo: '',
+            shareRuleId: '',
           },
           rules: {},
           btnList: [
@@ -123,6 +124,7 @@
         const params = {
           ...this.params,
           ...this.formData.data,
+          shareRuleId: this.updateRow.shareRuleId,
         };
         this.isLoading = true;
         const { records, total } = await getTableData(params, 'getOriginalObjPage');
