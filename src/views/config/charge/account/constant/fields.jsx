@@ -2,6 +2,21 @@ export const RULES = {};
 
 export const FIELD_LIST = [
   {
+    label: '支付机构',
+    value: 'payChannel',
+    type: 'select',
+    list: 'payingChannelList',
+    required: true,
+    // event: 'payChannel',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '账户类型',
     value: 'accountType',
     type: 'select',

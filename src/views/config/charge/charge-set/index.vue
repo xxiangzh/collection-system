@@ -59,24 +59,6 @@
         this.selectList.channelList = await useDictionary('CHRCHL');
         this.selectList.payingChannelList = await useDictionary('PAYCHL');
         this.selectList.fundManageList = await useDictionary('MNYMTH');
-        this.selectList.accountBankList = await this.getSelectData({
-          apiName: 'chargeAccountList',
-          params: { accountType: 'BANK' },
-          keepRest: true,
-          alias: { label: 'accountName', value: 'id' },
-        });
-        this.selectList.accountWxList = await this.getSelectData({
-          apiName: 'chargeAccountList',
-          params: { accountType: 'WECHAT' },
-          keepRest: true,
-          alias: { label: 'accountName', value: 'id' },
-        });
-        this.selectList.accountAlipayList = await this.getSelectData({
-          apiName: 'chargeAccountList',
-          params: { accountType: 'ALIPAY' },
-          keepRest: true,
-          alias: { label: 'accountName', value: 'id' },
-        });
       },
       async handleTable(action, row) {
         console.log(action, row);

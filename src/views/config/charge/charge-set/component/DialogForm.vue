@@ -17,6 +17,7 @@
         :list-type-info="listTypeInfo"
         label-width="130px"
         @handleClick="handleClick"
+        @handleEvent="handleEvent"
       >
         <template v-slot:form-isEnabled>
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
@@ -136,6 +137,32 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      async handleEvent(evName) {
+        switch (evName) {
+          case 'payChannel':
+            this.listTypeInfo.accountBankList = await this.getSelectData({
+              apiName: 'chargeAccountList',
+              params: { accountType: 'BANK', payChannel: this.form.payChannel },
+              keepRest: true,
+              alias: { label: 'accountName', value: 'id' },
+            });
+            this.listTypeInfo.accountWxList = await this.getSelectData({
+              apiName: 'chargeAccountList',
+              params: { accountType: 'WECHAT', payChannel: this.form.payChannel },
+              keepRest: true,
+              alias: { label: 'accountName', value: 'id' },
+            });
+            this.listTypeInfo.accountAlipayList = await this.getSelectData({
+              apiName: 'chargeAccountList',
+              params: { accountType: 'ALIPAY', payChannel: this.form.payChannel },
+              keepRest: true,
+              alias: { label: 'accountName', value: 'id' },
+            });
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

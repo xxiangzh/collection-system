@@ -58,6 +58,7 @@
           bankList: [],
           paySubChannelList: [],
           orList: ISENABLEDLIST,
+          payingChannelList: [],
         },
         form: {
           accountType: '',
@@ -68,6 +69,7 @@
           password: '',
           isEnabled: true,
           paySubChannel: '',
+          payChannel: '',
         },
         formData: {
           ref: null,
@@ -106,15 +108,15 @@
         if (evName === 'accountType') {
           switch (value) {
             case 'BANK':
-              this.formData.fieldList[3].show = true;
-              this.formData.fieldList[5].show = false;
+              this.formData.fieldList[4].show = true;
               this.formData.fieldList[6].show = false;
+              this.formData.fieldList[7].show = false;
               break;
             case 'WECHAT':
             case 'ALIPAY':
-              this.formData.fieldList[3].show = false;
-              this.formData.fieldList[5].show = true;
+              this.formData.fieldList[4].show = false;
               this.formData.fieldList[6].show = true;
+              this.formData.fieldList[7].show = true;
               break;
             default:
               break;
