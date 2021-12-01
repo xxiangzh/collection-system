@@ -10,7 +10,7 @@
       <page-operation @action="handleClick" />
       <page-table @action="handleClick" />
     </div>
-    <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
+    <dialog-log v-if="logVisible" v-model="logVisible" :update-row="rowData"></dialog-log>
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
     <meter-dialog v-if="meterVisible" v-model="meterVisible" :update-row="rowData"></meter-dialog>
     <!-- <meter-add-dialog v-if="meterAddVisible" v-model="meterAddVisible"></meter-add-dialog> -->
