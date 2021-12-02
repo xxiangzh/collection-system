@@ -38,8 +38,11 @@ const urls = {
   'contract-multi': 'contract/multi/page',
   'contract-rent': 'contract/rent/page',
   'config-charge-code': 'config/charge/code/page',
-  'charge-advance-flow': 'chr/advance/page',
+  'charge-advance-flow': 'chr/charge/pageAdvance',
+  'charge-advance-deductionFlow': '/chr/charge/pageAdvanceDeduct',
   'charge-advance-rule': 'chr/advancerule/list',
+  'charge-monthclose': 'chr/monthclose/page',
+  'config-charge-monthclose': 'config/charge/monthclose/list',
 };
 
 export default {

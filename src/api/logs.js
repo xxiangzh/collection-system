@@ -7,6 +7,7 @@ const urls = {
   'charge-collection-sign': 'chr/collectioncontract/logs',
   'charge-advance-flow': 'chr/advance/logs',
   'share-rule': '/shareRule/operationlog',
+  'charge-monthclose': 'chr/monthclose/logs',
 };
 
 export default {
