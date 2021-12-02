@@ -47,6 +47,10 @@
           };
         },
       },
+      selectRows: {
+        type: Array,
+        default: () => [],
+      },
     },
     computed: {},
     data() {
@@ -75,7 +79,17 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await handleSetWeight(this.formData.data);
+                const shareRuleObject = this.selectRows.map((el) => {
+                  return {
+                    chargeObjectId: el.chargeObjectId,
+                    chargeObjectType: el.chargeObjectType,
+                    floorNo: el.floorNo,
+                    id: el.id,
+                    tenantId: el.tenantId,
+                  };
+                });
+                // const params =
+                await handleSetWeight({ ...this.formData.data, shareRuleObject });
                 this.$emit('refreshTable');
                 this.$emit('input', false);
               }

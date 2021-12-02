@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-01 11:54:41
+ * @LastEditTime: 2021-12-02 16:18:37
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\component\Table.vue
@@ -14,14 +14,17 @@
     </div> -->
     <elm-table
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :summary-method="getSummaries"
+      show-summary
       row-key="shareRuleId"
+      @pageChange="getTableList"
+      @select="handleSelectRow"
     />
   </div>
 </template>
@@ -53,7 +56,8 @@
     },
     data() {
       return {
-        tableData: [],
+        tableData: [{ projectName: 100 }],
+        total: { projectName: 400 },
         columns: [
           ...COLUMNS,
           {
@@ -82,6 +86,27 @@
       ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
+      },
+      getSummaries(params) {
+        console.log(params, 'params');
+        const { columns } = params;
+        const sums = [];
+        columns.forEach((column) => {
+          if (this.total[column.property]) {
+            sums.push(this.total[column.property]);
+          } else {
+            sums.push('-');
+          }
+        });
+        sums[0] = '合计';
+        return sums;
+      },
+      handleSelectRow(selection) {
+        if (selection.length === 0) {
+          return;
+        }
+        this.total = { projectName: 600 };
+        this.getSummaries({ columns: this.columns });
       },
     },
   };
