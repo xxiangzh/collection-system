@@ -69,7 +69,7 @@
 
 <script lang="jsx">
   import { mapState } from 'vuex';
-  import { getMonthDays, formatTime } from '@/utils/util';
+  import { getMonthDays, formatTime, deepClone } from '@/utils/util';
   import { COLUMNS } from '../constant/columns';
 
   export default {
@@ -95,16 +95,18 @@
       'dialogData.show': {
         handler(val) {
           if (val) {
-            this.formData.data = this.dialogData.data;
-            if (this.dialogData.data.projectInfos) {
-              this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
-            }
             this.transferData = Object.values(this.projectList).map((item) => {
               return {
                 key: item.value,
                 label: item.label,
               };
             });
+            if (this.dialogData.type === 'update') {
+              this.formData.data = deepClone(this.dialogData.data);
+              if (this.dialogData.data.projectInfos) {
+                this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
+              }
+            }
           }
         },
       },
@@ -147,7 +149,10 @@
             });
             break;
           case 'cancel':
-            this.$refs[this.formData.ref].resetFields();
+            this.formData.data = {};
+            this.transferSelectData = [];
+            this.transferData = [];
+            this.$nextTick(() => this.$refs[this.formData.ref].clearValidate());
             this.$set(this.dialogData, 'show', false);
             break;
           default:

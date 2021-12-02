@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form-prefix />
+    <search-form-prefix :initProjectId="true" />
     <div class="table-content">
       <page-operation @action="handleEvent" />
     </div>
