@@ -28,16 +28,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
-        // 造数据
-        tableData: () => {
-          return [
-            { id: 1, amount: 300, businessNo: 12, businessTime: '2021-2-13', projectText: '国人通信' },
-            { id: 2, amount: 100, businessNo: 34, businessTime: '2021-2-10', projectText: '国人通信' },
-            { id: 3, amount: 200, businessNo: 56, businessTime: '2021-2-14', projectText: '国人通信' },
-            { id: 4, amount: 600, businessNo: 78, businessTime: '2021-2-11', projectText: '国人通信' },
-          ];
-        },
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {

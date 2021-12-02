@@ -49,6 +49,10 @@
         type: Boolean,
         default: true,
       },
+      initProjectId: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -105,7 +109,11 @@
         // 项目列表
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
-        this.formData.data.projectId = projectId;
+        this.fieldAllList = this.fieldAllList.map((item) => {
+          if (item.value === 'projectId') item.el.clearable = this.initProjectId;
+          return item;
+        });
+        this.formData.data.projectId = this.initProjectId ? '' : projectId;
         if (this.initSearch) await useSearch(this.formData.data);
         this.$emit('init');
         // 城市列表
