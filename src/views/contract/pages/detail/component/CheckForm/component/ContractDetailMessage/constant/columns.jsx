@@ -22,3 +22,13 @@ export const BUSINESS_COLUMNS = [
     prop: 'no',
   },
 ]
+export const PLAN_COLUMNS = [
+  {
+    label: '楼层',
+    prop: 'floorNo',
+  },
+  {
+    label: '规划房号',
+    prop: 'roomNo',
+  },
+]

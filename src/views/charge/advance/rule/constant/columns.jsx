@@ -6,22 +6,22 @@ export const COLUMNS = [
   },
   {
     label: '收费类别',
-    prop: 'chargeObjectName',
+    prop: 'categoryName',
     showOverflowTooltip: true,
   },
   {
     label: '收费项',
-    prop: 'customerName',
+    prop: 'productName',
     showOverflowTooltip: true,
   },
   {
     label: '计费计算方式',
-    prop: 'accountName',
+    prop: 'feeRuleName',
     showOverflowTooltip: true,
   },
   {
     label: '排序',
-    prop: 'amount',
+    prop: 'deductOrder',
     showOverflowTooltip: true,
     render: (h, { row, column }) => {
       if(row?.isEdit) {
@@ -42,7 +42,7 @@ export const COLUMNS = [
   },
   {
     label: '是否支持预收扣款',
-    prop: 'isSupport',
+    prop: 'isDeduct',
     showOverflowTooltip: true,
     render: (h, { row, column }) => {
       if(row?.isEdit) {
@@ -52,12 +52,12 @@ export const COLUMNS = [
             onInput={(val) => {
               row[column.property] = val
             }}>
-            <el-radio label={1}>是</el-radio>
-            <el-radio label={0}>否</el-radio>
+            <el-radio label={true}>是</el-radio>
+            <el-radio label={false}>否</el-radio>
           </el-radio-group>
         )
       } else {
-        return <div>{row[column.property] === 1 ? '是' : '否'}</div>
+        return <div>{row[column.property] ? '是' : '否'}</div>
       }
     }
   },

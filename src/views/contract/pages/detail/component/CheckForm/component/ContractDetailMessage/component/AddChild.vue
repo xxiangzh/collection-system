@@ -40,8 +40,8 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST } from '../constant/fields';
-  import { PUBLIC_COLUMNS, BUSINESS_COLUMNS } from '../constant/columns';
+  import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
+  import { PUBLIC_COLUMNS, BUSINESS_COLUMNS, PLAN_COLUMNS } from '../constant/columns';
   import Api from '../../../service/api';
 
   export default {
@@ -54,16 +54,7 @@
       return {
         dialogVisible: true,
         curTab: '',
-        tabArr: [
-          {
-            label: '从公共区域选择',
-            value: '1',
-          },
-          {
-            label: '从经营房屋选择',
-            value: '2',
-          },
-        ],
+        tabArr: [],
         selectArr: [],
         tableData: [{}],
         columns: [],
@@ -98,13 +89,28 @@
     },
     watch: {
       curTab(val) {
-        this.formData.fieldList = val === '1' ? FIELD_PUBLIC_LIST : FIELD_BUSINESS_LIST;
-        this.columns = val === '1' ? [...this.basicColumns, ...PUBLIC_COLUMNS] : [...this.basicColumns, ...BUSINESS_COLUMNS];
+        switch (val) {
+          case '1':
+            this.formData.fieldList = FIELD_PUBLIC_LIST;
+            this.columns = [...this.basicColumns, ...PUBLIC_COLUMNS];
+            break;
+          case '2':
+            this.formData.fieldList = FIELD_BUSINESS_LIST;
+            this.columns = [...this.basicColumns, ...BUSINESS_COLUMNS];
+            break;
+          case '3':
+            this.formData.fieldList = FIELD_PLAN_LIST;
+            this.columns = [...this.basicColumns, ...PLAN_COLUMNS];
+            break;
+          default:
+            break;
+        }
         this.formData.data = { projectId: this.projectId };
         this.searchFunc(this.formData.data);
       },
     },
     created() {
+      this.tabArr = TAB_ARR[this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
       this.formData.data.projectId = this.projectId;
       this.searchFunc(this.formData.data);
@@ -117,7 +123,7 @@
         this.$refs.tableRef.clearSelection();
       },
       async searchFunc(params) {
-        const { data } = await Api.coreApi(params, this.curTab === '1' ? 'publicareaList' : 'managehouseList');
+        const { data } = await Api.coreApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
         this.tableData = data;
       },
       async getList() {
@@ -145,10 +151,25 @@
             this.$emit(
               'action',
               this.selectArr.map((item) => {
+                let spaceName;
+                switch (this.curTab) {
+                  case '1':
+                    spaceName = item.name;
+                    break;
+                  case '2':
+                    spaceName = `${item.buildingName}-${item.floorNo}-${item.no}`;
+                    break;
+                  case '3':
+                    spaceName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
+                    break;
+                  default:
+                    break;
+                }
                 return {
                   ...item,
                   id: null,
-                  spaceName: this.curTab === '1' ? item.name : `${item.buildingName}-${item.floorNo}-${item.no}`,
+                  spaceName,
+                  planHouseId: this.curTab === '3' ? item.id : null,
                   manageHouseId: this.curTab === '2' ? item.id : null,
                   publicAreaId: this.curTab === '1' ? item.id : null,
                 };

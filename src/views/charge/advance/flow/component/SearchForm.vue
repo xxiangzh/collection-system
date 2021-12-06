@@ -1,9 +1,9 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
 </template>
 
 <script>
-  // import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useDictionary } from '@/hooks/data/useDictsData';
 
   export default {
     name: 'SearchForm',
@@ -40,7 +40,7 @@
               value: 'advanceType',
               type: 'select',
               hidden: true,
-              list: '',
+              list: 'payingChannelList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -53,6 +53,9 @@
           ],
         },
       };
+    },
+    async created() {
+      this.$set(this.listTypeInfo, 'payingChannelList', await useDictionary('PAYCHL'));
     },
   };
 </script>
