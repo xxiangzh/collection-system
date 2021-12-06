@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-11-12 10:18:07
+ * @LastEditTime: 2021-12-06 11:21:48
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -14,7 +14,6 @@
     </div>
     <elm-table
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -22,12 +21,15 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="shareMonthRecordId"
+      @pageChange="getTableList"
+      @selection-change="handleSelect"
     />
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
+  import ElmBadge from '@/components/Elm-badge/index.vue';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
 
@@ -37,10 +39,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        // statistData: (state) => ({
-        //   shareAmount: state.statist.shareAmount,
-        //   shareCount: state.statist.shareCount,
-        // }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -59,11 +57,10 @@
           {
             label: '分摊金额',
             width: 150,
-            // prop: 'shareAmount',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
                     {row.shareAmount}
                   </el-button>
                 </div>
@@ -73,17 +70,11 @@
           {
             label: '分摊来源',
             width: 150,
-            // prop: 'source',
             render: (h, { row }) => {
               return (
-                <span
-                  class="mark-dot"
-                  style={{
-                    backgroundColor: `${row.source}` === '0' ? '#9DA1AA' : '#26BDB7',
-                  }}
-                >
-                  {`${row.source}` === '0' ? '未完成' : '已完成'}
-                </span>
+                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'source', row)}>
+                  查看详情
+                </el-button>
               );
             },
           },
@@ -91,6 +82,12 @@
             label: '来源状态',
             width: 150,
             prop: 'source',
+            render: (h, { row }) => (
+              <ElmBadge
+                status={`${row.sourceState}` === '1' ? 'success' : ''}
+                text={`${row.sourceState}` === '1' ? '已完成' : '未完成'}
+              />
+            ),
           },
           {
             label: '分摊对象',
@@ -98,31 +95,8 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'childDelete', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'object', row)}>
                     查看详情
-                  </el-button>
-                </div>
-              );
-            },
-          },
-          {
-            label: '操作',
-            width: 150,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    分摊计算
-                  </el-button>
-                  <el-button
-                    type="delete"
-                    size="medium"
-                    disabled={!row.isLock}
-                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
-                  >
-                    日志
                   </el-button>
                 </div>
               );
@@ -133,8 +107,12 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      getTableList() {
-        this.getTableData();
+      async getTableList() {
+        const tableData = await this.getTableData();
+        this.$emit('handleResult', tableData);
+      },
+      handleSelect(row) {
+        this.$emit('select', row);
       },
     },
   };

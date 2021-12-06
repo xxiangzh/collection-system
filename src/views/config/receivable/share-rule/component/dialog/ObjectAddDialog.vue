@@ -34,7 +34,7 @@
       :highlight-current-row="false"
       max-height="500"
       @pageChange="getTableList"
-      @select="handleSelectRow"
+      @selection-change="handleSelectRow"
     />
     <!-- @handleClick="handleClick" -->
     <span slot="footer" class="flex-center">

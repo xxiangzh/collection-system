@@ -37,6 +37,7 @@ const actions = {
       commit(SET_TABLE_DATA, records ? records : data);
       commit(SET_TOTAL, total);
       commit(`common/${SET_LOADING}`, false, { root: true });
+      return data;
     } catch (error) {
       commit(SET_TABLE_DATA, []);
       commit(SET_TOTAL, 0);

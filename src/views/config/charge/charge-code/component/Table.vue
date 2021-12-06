@@ -60,7 +60,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.billCode}></el-switch>
+                  <el-switch v-model={row.billCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
                   <el-button
                     type="text"
                     size="small"
@@ -81,7 +81,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.parkMonthCardCode}></el-switch>
+                  <el-switch v-model={row.parkMonthCardCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
                   <el-button
                     type="text"
                     size="small"
@@ -102,7 +102,7 @@
             render: (h, { row, column }) => {
               return (
                 <div>
-                  <el-switch v-model={row.parkTempCode}></el-switch>
+                  <el-switch v-model={row.parkTempCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
                   <el-button
                     type="text"
                     size="small"
@@ -124,7 +124,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.exclusiveLotCode}></el-switch>
+                  <el-switch v-model={row.exclusiveLotCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
                   <el-button
                     type="text"
                     size="small"
@@ -145,7 +145,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.meterReadingCode}></el-switch>
+                  <el-switch v-model={row.meterReadingCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
                   <el-button
                     type="text"
                     size="small"
@@ -197,11 +197,17 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       getTableList() {
         this.getTableData();
       },
       handleClick(name) {
         this.$emit('action', name);
+      },
+      async handleUpdateRow(flag, row) {
+        await this.handleUpdate({ params: row });
       },
     },
   };

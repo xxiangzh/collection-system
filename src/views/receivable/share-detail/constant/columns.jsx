@@ -1,12 +1,6 @@
-/*
- * @Author: your name
- * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-11-12 09:16:00
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
- */
-export const COLUMNS = [
+import { formatTime } from '@/utils/util.js';
+
+export const COLUMNS = Object.freeze([
   {
     type: 'selection',
     width: 50,
@@ -19,22 +13,177 @@ export const COLUMNS = [
   },
   {
     label: '应收月份',
-    prop: 'receivableMonth',
+    render: (h, { row }) => <span>{row.receivableMonth ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '自动生成应收日期',
-    prop: 'receivableDate',
+    render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}-{d}')}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊方案',
-    prop: 'shareRuleName',
+    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊方式',
-    prop: 'typeText',
+    render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
-];
+]);
+
+// 分摊对象中除了按指定项目用量的columns
+export const COLUMNS_DIALOG = Object.freeze([
+  {
+    label: '楼栋单元',
+    prop: 'buildFloorRoom',
+    // width: 50,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'roomNo',
+    // width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '建筑面积/抄表读数',
+    prop: 'shareRatioBase',
+    // width: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊比例',
+    prop: 'shareRatio',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊金额',
+    prop: 'shareAmount',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+]);
+// 分摊对象中按指定项目用量的columns
+export const COLUMNS_PROJECT = Object.freeze([
+  {
+    label: '楼栋单元',
+    prop: 'buildFloorRoom',
+    // width: 50,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼层',
+    prop: 'buildFloorRoom',
+    // width: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'roomNo',
+    // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '上期读数',
+    prop: 'priorPeriod',
+    // width: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期读数',
+    prop: 'currentPeriod',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期用量',
+    prop: 'shareUsage',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊系数',
+    prop: 'shareRatio',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊金额',
+    prop: 'shareAmount',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+]);
+
+// 分摊明细和分摊来源弹窗
+export const COLUMNS_METER = Object.freeze([
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    // width: 50,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '空间名称/物业名称',
+    prop: 'spaceName',
+    width: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表分类',
+    prop: 'meterTypeText',
+    // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '业务分类',
+    prop: 'businessTypeText',
+    // width: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '上期读数',
+    prop: 'priorPeriod',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期读数',
+    prop: 'currentPeriod',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本期用量',
+    prop: 'periodQuantity',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '倍率',
+    prop: 'magnification',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '单价',
+    prop: 'price',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '金额',
+    prop: 'receivableAmount',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '状态',
+    prop: 'isLock',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+]);

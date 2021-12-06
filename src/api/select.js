@@ -129,6 +129,14 @@ export default {
       data,
     });
   },
+  // 指定项目的收费项下拉列表
+  getProductChargeList(data) {
+    return request({
+      url: `${base}/shareRule/getProductChargeItem`,
+      method: 'post',
+      data,
+    });
+  },
   // 全额仪表list
   getFullMeterList(data) {
     return request({

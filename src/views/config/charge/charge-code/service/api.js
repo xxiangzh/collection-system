@@ -11,10 +11,11 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  feeProductDetail: 'fee/product/details',
-  isRelationProductTable: 'fee/product/relation/details',
-  relationAppend: 'fee/product/relation/mapper',
-  relationDelete: 'fee/product/relation/mapper/cancel',
+  // feeProductDetail: 'fee/product/details',
+  // isRelationProductTable: 'fee/product/relation/details',
+  // relationAppend: 'fee/product/relation/mapper',
+  // relationDelete: 'fee/product/relation/mapper/cancel',
+  getGeneralUrl: 'config/charge/code/getGeneralUrl',
 };
 
 export default {
