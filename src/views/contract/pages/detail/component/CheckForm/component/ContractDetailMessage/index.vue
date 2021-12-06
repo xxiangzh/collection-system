@@ -265,6 +265,7 @@
       del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
         this.$set(this.formData.data, 'items', arr);
+        this.$route.meta.typeName !== 'add' && this.updateFee();
         this.$forceUpdate();
       },
       getDays(startDate, endDate) {
