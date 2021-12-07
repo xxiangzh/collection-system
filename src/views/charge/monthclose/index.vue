@@ -62,6 +62,7 @@
               type,
               show: true,
               title: '新建月结',
+              data: {},
               fieldList: FIELD_LIST,
             };
             break;
