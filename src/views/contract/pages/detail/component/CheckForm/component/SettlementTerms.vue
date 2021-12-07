@@ -58,6 +58,17 @@
           <template slot="append">%</template>
         </el-input>
       </template>
+      <template v-slot:form-autoRenewTerm>
+        <el-input
+          :disabled="$route.meta.typeName === 'detail'"
+          placeholder="请输入续约时长"
+          type="number"
+          :value="formData.data.autoRenewTerm"
+          @input="(val) => $set(formData.data, 'autoRenewTerm', val)"
+        >
+          <template slot="append">个月</template>
+        </el-input>
+      </template>
     </elm-form>
   </div>
 </template>
@@ -76,7 +87,7 @@
     },
     data() {
       return {
-        fieldList: FIELD_LIST_DETAIL_MESSAGE,
+        fieldList: deepClone(FIELD_LIST_DETAIL_MESSAGE),
         listTypeInfoList: {
           autoRenewList: [
             { label: '是', value: true },
@@ -120,8 +131,14 @@
           });
         },
       },
+      'formData.data.isAutoRenew': {
+        handler(val) {
+          this.showAutoRenewTerm(val);
+        },
+      },
     },
     async created() {
+      this.showAutoRenewTerm(this.formData.data.isAutoRenew);
       if (!this.$route.params.id) {
         const activeStrArr = this.$route.meta.activeMenu.split('/');
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
@@ -142,6 +159,27 @@
         const { data } = await Api.coreApi({ id: this.formData.data.projectId }, 'employeeList');
         this.$set(this.listTypeInfoList, 'employeeList', data);
       }
+    },
+    methods: {
+      showAutoRenewTerm(val) {
+        const len = FIELD_LIST_DETAIL_MESSAGE.length;
+        this.$set(
+          this.fieldList,
+          len,
+          val
+            ? {
+                label: '续约时长',
+                value: 'autoRenewTerm',
+                type: 'slot',
+                required: true,
+              }
+            : {
+                label: '',
+                value: '',
+              }
+        );
+        this.$nextTick(() => this.formData.ref.SettlementTerms.clearValidate());
+      },
     },
   };
 </script>
