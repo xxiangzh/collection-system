@@ -181,21 +181,13 @@
             typeName = this.$route.meta.typeName;
             break;
         }
-
-        this.formData.data = {
-          ...this.formData.data,
-          attachmentUrls: this.formData.data.attachmentUrlsFileList.map((item) => `${item.name}+++++${item.url}`).join(','),
-          invoiceAttachmentUrls: this.formData.data.invoiceAttachmentUrlsFileList
-            .map((item) => `${item.name}+++++${item.url}`)
-            .join(','),
-        };
         if (!this.formData.data.items || this.formData.data.items.length === 0) {
           this.$message.warning('合同详细信息不能为空');
           return false;
         }
 
         // 如果该租客为自定义租客，则需先调用租客新增接口
-        if (this.formData.data.renterId.indexOf('cache-') !== -1) {
+        if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
           const rentForm = {
             ...this.formData.data.tenantList[this.formData.data.renterId],
             relations: this.formData.data.items.map((item) => {

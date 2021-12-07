@@ -36,30 +36,29 @@
         </div>
       </template>
       <template v-slot:form-attachmentUrls>
-        <div slot="tip" class="el-upload__tip" style="line-height: 1; margin: 0 0 10px 0">
-          注：支持文件格式（.jpg 、.png、.docx、.pdf、.pptx）
-        </div>
-        <el-upload
-          ref="eluploadAttachmentUrls"
-          accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
+        <UploadFile
           :disabled="$route.meta.typeName === 'detail'"
-          :headers="headers"
-          :action="fileUrl"
-          :auto-upload="true"
-          :data="{
-            bucketName: 'bz-core-all', // 每个项目需要自己的桶
-            dir: 'default/',
-          }"
-          multiple
-          :before-upload="handleBeforUpload"
-          :on-remove="setFileList"
-          :on-change="setFileList"
-          :on-success="handleSuccess"
-          :on-error="handleError"
+          tipText="注：支持文件格式（.jpg 、.png、.docx、.pdf、.pptx）"
+          accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
+          :acceptList="[
+            'application/pdf',
+            'application/msword',
+            'application/vnd.ms-powerpoint',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'image/png',
+            'image/jpeg',
+          ]"
+          acceptListMessage="附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式"
           :file-list="formData.data.attachmentUrlsFileList"
+          @getFileList="
+            (val) => {
+              $set(formData.data, 'attachmentUrlsFileList', val);
+              $set(formData.data, 'attachmentUrls', val.map((item) => `${item.name}+++++${item.url}`).join(','));
+            }
+          "
         >
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
-        </el-upload>
+        </UploadFile>
       </template>
     </elm-form>
     <el-dialog
@@ -94,6 +93,7 @@
   import { fileUrl } from '@/api/upload';
   import { getToken } from '@/utils/auth';
   import { isValidPhone } from '@/utils/validate';
+  import UploadFile from '@/components/UploadFile/index.vue';
   import { FIELD_LIST_BASIC_MESSAGE, FIELD_LIST_RENTER } from '../constant/fields';
 
   export default {
@@ -102,6 +102,9 @@
       formData: {
         default: {},
       },
+    },
+    components: {
+      UploadFile,
     },
     data() {
       return {
@@ -243,42 +246,6 @@
           default:
             break;
         }
-      },
-      // 文件上传前校验
-      handleBeforUpload(file) {
-        const acceptList = [
-          'application/pdf',
-          'application/msword',
-          'application/vnd.ms-powerpoint',
-          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-          'image/png',
-          'image/jpeg',
-        ];
-        if (!acceptList.includes(file.type)) {
-          this.$message.error('附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式');
-          return false;
-        }
-      },
-      async handleSuccess(res, file, fileList) {
-        const fList = fileList
-          .filter((item) => item.response && item.response.errorCode === 0)
-          .map((item) => {
-            return { ...item, url: item.response.data };
-          });
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
-        if (res.errorCode !== 0) {
-          this.$message.error(`${file.name}：${res.message}`);
-          this.$refs.eluploadAttachmentUrls.handleRemove(file);
-        }
-      },
-      handleError(err, file, fileList) {
-        console.log(err, file, fileList, 'error');
-      },
-      setFileList(file, fileList) {
-        const fList = fileList.map((item) => {
-          return { ...item, url: item.response ? item.response.data : '' };
-        });
-        this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
       },
       handleClick(type) {
         switch (type) {
