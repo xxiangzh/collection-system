@@ -14,7 +14,7 @@ export const FIELD_PUBLIC_LIST = [
     },
   },
   {
-    label: '公共区域名称',
+    label: '公区名称',
     value: 'name',
     type: 'input',
   },
@@ -106,7 +106,7 @@ export const TAB_ARR = {
   ],
   '/contract/multi': [
     {
-      label: '从公共区域选择',
+      label: '从公区选择',
       list: 'publicareaList',
       value: '1',
     },

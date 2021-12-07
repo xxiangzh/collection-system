@@ -17,18 +17,8 @@ export const FIELD_LIST_BASIC_MESSAGE = [
   {
     label: '乙方',
     value: 'renterId',
-    type: 'select',
+    type: 'slot',
     required: true,
-    list: 'tenantList',
-    event: 'renterId',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-      filterable: true
-    },
   },
   {
     label: '所属行业',
@@ -194,11 +184,6 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     type: 'slot',
     required: true,
   },
-  {
-    label: '',
-    value: '',
-    type: '',
-  },
 ]
 export const FIELD_LIST_BANK_COLLECTION = [
   {
@@ -315,5 +300,69 @@ export const FIELD_LIST_SPECIAL_INVOICE = [
     label: '附件图片',
     value: 'invoiceAttachmentUrls',
     type: 'slot',
+  },
+]
+export const FIELD_LIST_RENTER = [
+  {
+    label: '租客姓名',
+    value: 'name',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '租客类型',
+    value: 'type',
+    type: 'select',
+    list: 'tenantType',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+    },
+  },
+  {
+    label: '手机号',
+    value: 'mobile',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '证件类型',
+    value: 'certType',
+    type: 'select',
+    list: 'idTypeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '证件号码',
+    value: 'certNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '证件地址',
+    value: 'renterCertAddress',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
   },
 ]

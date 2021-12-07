@@ -28,7 +28,7 @@
       :columns="columns"
       :data="tableData"
       :highlight-current-row="true"
-      @selection-change="(val) => (selectArr = val)"
+      @selection-change="selectTable"
       cell-class-name="noMarginBottom"
     />
     <span slot="footer" class="dialog-footer">
@@ -40,6 +40,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
   import { PUBLIC_COLUMNS, BUSINESS_COLUMNS, PLAN_COLUMNS } from '../constant/columns';
   import Api from '../../../service/api';
@@ -109,12 +110,20 @@
         this.searchFunc(this.formData.data);
       },
     },
-    created() {
+    async created() {
       this.tabArr = TAB_ARR[this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
       this.formData.data.projectId = this.projectId;
       this.searchFunc(this.formData.data);
       this.getList();
+      const chargeObjectList = await useDictionary('SPTPE');
+      this.tabArr = this.tabArr.map((item) => {
+        const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
+        return {
+          ...item,
+          valueType: Object.values(chargeObjectList)[index].value,
+        };
+      });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -169,6 +178,8 @@
                   ...item,
                   id: null,
                   spaceName,
+                  spaceId: item.id,
+                  spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
                   planHouseId: this.curTab === '3' ? item.id : null,
                   manageHouseId: this.curTab === '2' ? item.id : null,
                   publicAreaId: this.curTab === '1' ? item.id : null,
@@ -182,6 +193,25 @@
             break;
           default:
             break;
+        }
+      },
+      selectTable(val) {
+        this.selectArr = val;
+        const filterArr = val.filter((i) => !Object.prototype.hasOwnProperty.call(i, 'ownerName'));
+        filterArr.forEach(async (item) => {
+          const { data } = await Api.coreApi(
+            {
+              projectId: this.formData.data.projectId,
+              spaceId: item.id,
+              spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
+            },
+            'getOwnerName'
+          );
+          const index = this.selectArr.findIndex((it) => it.id === item.id);
+          this.selectArr[index].ownerName = data ? data.name : null;
+        });
+        if (val.length !== 0) {
+          Api.baseApi(val, 'checkItems');
         }
       },
     },
