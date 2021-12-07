@@ -1,9 +1,16 @@
 <template>
-  <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="450px">
+  <el-dialog
+    @close="handleClick('cancel')"
+    :title="dialogData.title"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogData.show"
+    width="450px"
+  >
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
-      :field-list="formData.fieldList"
+      :field-list="dialogData.fieldList"
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
@@ -32,7 +39,6 @@
           data: {},
           rules: RULES,
           btnList: BTN_LIST,
-          fieldList: [],
         },
       };
     },
@@ -43,13 +49,12 @@
       'dialogData.show': {
         async handler(val) {
           if (val) {
+            this.$nextTick(() => this.formData.ref.clearValidate());
             this.listTypeInfo.projectList = this.projectList;
             this.listTypeInfo.cityList = await this.getSelectData({
               apiName: 'listCitiesByCurrentEmployee',
               alias: { label: 'text', value: 'code' },
             });
-            this.$set(this.formData, 'fieldList', this.dialogData.fieldList);
-            this.$nextTick(() => this.formData.ref.clearValidate());
             this.formData.data = deepClone(this.dialogData.data);
           }
         },

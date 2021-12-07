@@ -36,28 +36,23 @@
           label-position="top"
         >
           <template v-slot:form-invoiceAttachmentUrls>
-            <div slot="tip" class="el-upload__tip" style="line-height: 1; margin: 0 0 10px 0">注：上传图片不能超过20M</div>
-            <el-upload
-              ref="eluploadInvoice"
-              accept=".png, .jpeg, .jpg, .gif"
+            <UploadFile
               :disabled="$route.meta.typeName === 'detail'"
-              :headers="headers"
-              :action="fileUrl"
-              :auto-upload="true"
-              :data="{
-                bucketName: 'bz-core-all', // 每个项目需要自己的桶
-                dir: 'default/',
-              }"
-              multiple
-              :before-upload="handleBeforUpload"
-              :on-remove="setFileList"
-              :on-change="setFileList"
-              :on-success="handleSuccess"
-              :on-error="handleError"
+              tipText="注：上传图片不能超过20M"
+              accept=".png, .jpeg, .jpg, .gif"
+              :acceptList="['image/jpeg', 'image/jpg', 'image/png', 'image/gif']"
+              acceptListMessage="上传图片只允许 jpg/jpeg/gif/png 格式"
+              :maxSize="20"
               :file-list="formData.data.invoiceAttachmentUrlsFileList"
+              @getFileList="
+                (val) => {
+                  $set(formData.data, 'invoiceAttachmentUrlsFileList', val);
+                  $set(formData.data, 'invoiceAttachmentUrls', val.map((item) => `${item.name}+++++${item.url}`).join(','));
+                }
+              "
             >
               <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
-            </el-upload>
+            </UploadFile>
           </template>
         </elm-form>
       </div>
@@ -71,6 +66,7 @@
   import { deepClone } from '@/utils/util';
   import { fileUrl } from '@/api/upload';
   import { getToken } from '@/utils/auth';
+  import UploadFile from '@/components/UploadFile/index.vue';
   import { FIELD_LIST_BANK_COLLECTION, FIELD_LIST_GENERAL_INVOICE, FIELD_LIST_SPECIAL_INVOICE } from '../constant/fields';
 
   export default {
@@ -81,6 +77,9 @@
           data: {},
         },
       },
+    },
+    components: {
+      UploadFile,
     },
     data() {
       return {
@@ -178,35 +177,6 @@
           this.$set(this.formData.data, item.value, '');
         });
       },
-      // 文件上传前校验
-      handleBeforUpload(file) {
-        const acceptList = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-        if (!acceptList.includes(file.type)) {
-          this.$message.error('上传图片只允许 jpg/jpeg/gif/png 格式');
-          return false;
-        }
-      },
-      async handleSuccess(res, file, fileList) {
-        const fList = fileList
-          .filter((item) => item.response && item.response.errorCode === 0)
-          .map((item) => {
-            return { ...item, url: item.response.data };
-          });
-        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fList);
-        if (res.errorCode !== 0) {
-          this.$message.error(`${file.name}：${res.message}`);
-          this.$refs.eluploadInvoice.handleRemove(file);
-        }
-      },
-      handleError(err, file, fileList) {
-        console.log(err, file, fileList, 'error');
-      },
-      setFileList(file, fileList) {
-        const fList = fileList.map((item) => {
-          return { ...item, url: item.response ? item.response.data : '' };
-        });
-        this.$set(this.formData.data, 'invoiceAttachmentUrlsFileList', fList);
-      },
       /**
        * @collectionBankId 选择开户行之后，返回对应银行信息
        */
@@ -215,7 +185,6 @@
           case 'collectionBankId':
             this.$set(this.formData.data, 'collectionBankCode', val ? this.listTypeInfoList.bankList[val].code : '');
             break;
-
           default:
             break;
         }

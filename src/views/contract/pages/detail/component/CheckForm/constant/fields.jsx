@@ -95,7 +95,7 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     label: '相关附件',
     value: 'attachmentUrls',
     type: 'slot',
-    // required: true,
+    required: true,
   },
   {
     label: '备注',
