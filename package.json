@@ -33,6 +33,7 @@
     "@poly/elm-ui": "git+http://120.79.150.108:8062/h5/elm-secondary.git#v1.0.0",
     "@vitejs/plugin-vue-jsx": "^1.1.6",
     "babel-eslint": "^10.1.0",
+    "big.js": "^6.1.1",
     "commitizen": "^4.2.3",
     "cz-conventional-changelog": "^3.3.0",
     "cz-customizable": "^6.3.0",

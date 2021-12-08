@@ -166,13 +166,16 @@
       // 收费项
       async getFeeList(key) {
         this.listTypeList.feeList = await this.getSelectData({
-          apiName: 'feeList',
-          params: { id: useProject().projectId, feeRuleId: 4 },
+          apiName: 'meterfeeList',
+          params: { projectId: useProject().projectId },
+          alias: { label: 'productName', value: 'productId' },
         });
+        console.log(this.listTypeList.feeList, 'this.listTypeList.feeList');
         // 收费项默认第一个
         const feeIds = Object.keys(this.listTypeList.feeList);
         this.formData.data.productId = feeIds.length ? feeIds[0] : '';
         sessionStorage.setItem('productId', this.formData.data.productId);
+        console.log(this.formData.data, 'this.formData.data');
         if (key === 'immediate') useSearch(this.formData.data);
       },
       async handleClick(evName) {

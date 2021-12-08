@@ -5,6 +5,7 @@ const { base } = service;
 
 const urls = {
   getShopName: 'config/collection/config/listForProject',
+  manual: 'chr/collection/manual',
 };
 
 export default {

@@ -137,7 +137,7 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return row.editStatus && [4, 5].includes(row.feeRuleId / 1) ? (
+              return row.editStatus && row.isEnergy ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -212,7 +212,7 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
       };
-      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.projectId } });
+      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: this.form.projectId } });
       this.isRelationProductTable();
     },
     methods: {
@@ -225,8 +225,8 @@
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
-        // 走表用量倍率默认是1
-        if ([4, 5].includes(detail.feeRuleId / 1)) {
+        // 能耗默认是1
+        if (detail.isEnergy) {
           detail.magnification = 1;
         } else {
           detail.magnification = '';

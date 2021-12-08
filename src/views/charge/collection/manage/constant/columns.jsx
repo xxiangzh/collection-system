@@ -1,3 +1,5 @@
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
 export const COLUMNS = [
   {
     label: '物业项目',

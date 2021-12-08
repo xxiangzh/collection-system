@@ -27,8 +27,9 @@
   import { OR } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
+  import dayjs from 'dayjs';
   import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
-  import { getShopName } from './service/interactors';
+  import { getShopName, manual } from './service/interactors';
 
   export default {
     data() {
@@ -45,7 +46,7 @@
           cityCode: '',
           projectId: '',
           shopperName: '',
-          collectionMonth: new Date(),
+          collectionMonth: dayjs(new Date()).format('YYYY-MM'),
           isCollectPenal: false,
         },
         formData: {
@@ -91,12 +92,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await this.handleUpdate({
-                  params: {
-                    ...this.form,
-                  },
-                  text: '手动托收成功',
-                });
+                await manual(this.form);
               }
             });
             break;

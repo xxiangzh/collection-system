@@ -30,6 +30,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, BTN_LIST, FIELD_LIST } from '../constant/parentFields.js';
 
   export default {
@@ -77,7 +78,7 @@
       } else {
         this.formData.btnList = BTN_LIST;
       }
-      this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({ apiName: 'feeCategoriesTypeList' });
+      this.listTypeInfo.feeCategoriesTypeList = await useDictionary('CHRGTP');
     },
     mounted() {
       if (this.updateRow?.isEdit) {
@@ -112,6 +113,7 @@
                   await this.handleSave({
                     params: {
                       ...this.form,
+                      orderBuzCode: '01',
                     },
                   });
                 }

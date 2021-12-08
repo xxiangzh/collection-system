@@ -1,0 +1,348 @@
+<template>
+  <el-dialog
+    @close="handleClick('cancel')"
+    :title="dialogTitle"
+    lock-scroll
+    class="normal-dialog advanceConfig"
+    :visible.sync="dialogVisible"
+    width="548px"
+  >
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      收款金额不能低于欠款金额
+    </div>
+    <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+    <div>
+      <el-form :model="ruleForm" label-width="70px">
+        <el-checkbox-group v-model="checkboxActive" @change="handleCheckboxChange">
+          <el-collapse v-model="collapseActive" class="collapse">
+            <el-collapse-item :name="index" v-for="(i, index) of data" :key="index">
+              <template slot="title">
+                <div class="collapse-header">
+                  <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+                  <div v-if="!i.isGeneral"
+                    >小计：<span class="primary-color mr-5">{{ i.amount }}</span
+                    >元</div
+                  >
+                </div>
+              </template>
+              <div class="collapse-content">
+                <el-form-item label="预缴金额" class="advanceConfig-input pr-10" v-if="i.isGeneral">
+                  <el-input-number
+                    v-model="i.amount"
+                    :controls="false"
+                    placeholder="请输入预缴金额"
+                    @change="handleGeneralChange"
+                    @focus="handleGeneralFocus(i)"
+                    :min="1"
+                  ></el-input-number>
+                </el-form-item>
+                <div v-else>
+                  <div class="mb-20"><span class="mr-20 collapse-content-label">单价</span> {{ i.price }} 元/月</div>
+                  <div class="flex-center">
+                    <span class="mr-15 collapse-content-label">选择月份</span>
+                    <div class="flex-center tag-radio">
+                      <el-radio v-model="i.month" :label="3" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                        >3个月</el-radio
+                      >
+                      <el-radio v-model="i.month" :label="6" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                        >6个月</el-radio
+                      >
+                      <el-radio v-model="i.month" :label="12" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                        >12个月</el-radio
+                      >
+                      <el-input-number
+                        v-model="i.monthNum"
+                        :min="1"
+                        :controls="false"
+                        placeholder="其他月份"
+                        class="ml-10"
+                        @focus="handleFocus(i)"
+                        @change="(val) => handleInputChange(val, i)"
+                        :precision="0"
+                      ></el-input-number>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-collapse-item>
+          </el-collapse>
+        </el-checkbox-group>
+        <div class="advanceConfig-des">
+          <el-form-item label="备注">
+            <el-input type="textarea" v-model="remark" placeholder="请输入备注"></el-input>
+          </el-form-item>
+        </div>
+      </el-form>
+    </div>
+    <span slot="footer" class="dialog-footer">
+      <div class="flex-between">
+        <div class="amount">
+          缴费总额：<span>{{ amount }}</span
+          >元</div
+        >
+        <div>
+          <el-button type="primary" @click="handleClick('scan')">扫码支付</el-button>
+          <el-button @click="handleClick('cash')">现金支付</el-button>
+        </div>
+      </div>
+    </span>
+    <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData"></pay>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
+  import Big from 'big.js';
+  import Pay from './Pay.vue';
+  import { advanceDetails, advancePay, omsReq } from '../service/interactors.js';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    components: {
+      Pay,
+    },
+    data() {
+      return {
+        ruleForm: {},
+        dialogVisible: true,
+        dialogPayShow: false,
+        collapseActive: [0],
+        checkboxActive: [],
+        num: 0,
+        data: [],
+        remark: '',
+        uData: {},
+        amount: 0,
+      };
+    },
+    computed: {
+      dialogTitle() {
+        return '收预收款';
+      },
+    },
+    async created() {
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        projectName: useProject().projectName,
+      };
+      const { advanceAccounts } = await advanceDetails({
+        chargeObjectId: this.form.chargeObjectId,
+        chargeObjectName: this.form.buildFloorRoom,
+        chargeObjectType: this.form.chargeObjectType,
+        projectId: this.form.projectId,
+      });
+      this.data = advanceAccounts;
+      this.collapseActive = this.data.map((_, index) => index);
+    },
+    methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
+      ...mapActions('selects', ['getSelectData']),
+      // 选择项
+      handleCheckboxChange() {
+        // 取消父级，子级状态清空
+        // this.data.forEach((i) => {
+        //   // if (!arr.includes(i.accountId)) {
+        //   //   i.monthNum = undefined;
+        //   //   i.month = undefined;
+        //   //   i.amount = undefined;
+        //   // }
+        // });
+        this.countAmount();
+      },
+      // 计算总金额
+      countAmount() {
+        this.amount = this.data.reduce((pre, cur) => {
+          return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
+        }, Big(0));
+      },
+      handleFocus(row) {
+        // 选中子级，父级也选中
+        if (!this.checkboxActive.includes(row.accountId)) {
+          this.checkboxActive.push(row.accountId);
+        }
+        // 与单选联动
+        row.month = 0;
+        if (!row.monthNum) {
+          row.monthNum = 1;
+          this.handleInputChange(1, row);
+        }
+      },
+      handleInputChange(val, row) {
+        // 计算小计
+        row.amount = Big(val || 0).times(row.price);
+        // 计算总金额
+        this.countAmount();
+      },
+      // 计算收费类别小计
+      handleRadioChange(val, row) {
+        // 选中子级，父级也选中
+        if (val && !this.checkboxActive.includes(row.accountId)) {
+          this.checkboxActive.push(row.accountId);
+        }
+        // 计算小计
+        row.amount = Big(val).times(row.price);
+        // 计算总金额
+        this.countAmount();
+        // 与input联动
+        if (val) {
+          row.monthNum = undefined;
+        }
+      },
+      handleGeneralChange() {
+        this.countAmount();
+      },
+      handleGeneralFocus(row) {
+        // 选中子级，父级也选中
+        if (!this.checkboxActive.includes(row.accountId)) {
+          this.checkboxActive.push(row.accountId);
+        }
+      },
+      // 预缴支付
+      async advancePay(type) {
+        if (!this.checkboxActive.length) {
+          return this.$message.error('请选择收费项');
+        }
+        const chargeDetails = this.data.filter((i) => this.checkboxActive.includes(i.accountId));
+        let flag = false;
+        chargeDetails.forEach((i) => {
+          if (!i.amount) {
+            flag = true;
+          }
+          i.monthNum ? (i.month = i.monthNum) : null;
+        });
+        if (flag) return this.$message.error('已选择的收费项,请填写完整！');
+        // 拉取账单
+        const { accountPayRequestParams } = await advancePay({
+          chargeChannel: 'COMMUNITY_CODE_PLATE',
+          chargeDetails,
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectName: this.form.buildFloorRoom,
+          chargeObjectType: this.form.chargeObjectType,
+          projectId: this.form.projectId,
+          remark: this.remark,
+          isCashPay: type === 'isCashPay',
+        });
+        console.log(accountPayRequestParams, 'accountPayRequestParams');
+        // eslint-disable-next-line prefer-destructuring
+        const payRequestParam = accountPayRequestParams[0].payRequestParam;
+        // 获取支付码
+        await omsReq(JSON.stringify(payRequestParam));
+        this.uData = { ...this.form, isScan: type === 'isScan' };
+        this.dialogPayShow = true;
+      },
+      // 处理表单点击事件
+      async handleClick(evName) {
+        switch (evName) {
+          case 'scan':
+            this.uData = { isScan: true };
+            this.advancePay('isScan');
+            break;
+          case 'cash':
+            this.uData = { isScan: false };
+            this.advancePay('isCashPay');
+            break;
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+<style lang="scss">
+  .advanceConfig {
+    &-des {
+      padding: 15px 25px 0 15px;
+      margin-top: 15px;
+      border: 1px solid #dddddd;
+    }
+    .el-dialog__body {
+      position: relative;
+    }
+    .sub-descript {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      margin: 0px;
+      width: 100%;
+    }
+    .collapse {
+      border: 1px solid #dddddd;
+      &-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      &-content {
+        padding: 15px;
+        font-size: 14px;
+        color: #1b355a;
+      }
+      &-content-label {
+        width: 56px;
+        text-align: right;
+        display: inline-block;
+      }
+
+      .el-collapse-item__header {
+        background: #f3f6fb;
+        height: 40px;
+        line-height: 40px;
+        padding: 0 15px;
+        border-bottom: 1px solid #dddddd;
+      }
+      .el-collapse-item__content {
+        padding-bottom: 5px;
+      }
+      .el-collapse-item__arrow {
+        display: none;
+      }
+    }
+
+    .el-checkbox__label {
+      color: #1b355a;
+      font-weight: bolder;
+    }
+
+    .el-radio {
+      margin-right: 5px;
+      .el-radio__input {
+        display: none;
+      }
+      .el-radio__label {
+        padding-left: 0px;
+      }
+      &.el-radio--medium.is-bordered {
+        padding: 8px 20px;
+        height: auto;
+      }
+    }
+    .tag-radio {
+      .el-input-number--small {
+        width: 90px;
+      }
+    }
+    &-input {
+      .el-input-number--small {
+        width: 100%;
+      }
+      &.el-form-item--small.el-form-item {
+        margin-bottom: 0px;
+      }
+    }
+  }
+</style>

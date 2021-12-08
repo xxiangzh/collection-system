@@ -75,7 +75,7 @@
       };
       this.listTypeInfo.feeTypeList = await this.getSelectData({
         apiName: 'feeList',
-        params: { id: useProject().projectId },
+        params: { projectId: useProject().projectId },
       });
       this.form.chargeObjectType = 'PLANHOUSE';
       this.handleClick();

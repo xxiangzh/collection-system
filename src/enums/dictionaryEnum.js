@@ -7,6 +7,7 @@
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
  */
 /**
+ *  CHRGTP 收费类别类型
  *  SPTPE	空间类型
  *  CSTUT 用量单位
  *  SETPRD 结算周期
@@ -31,6 +32,11 @@
  *  INVCTP 开票类型
  */
 export default {
+  CHRGTP: {
+    commit: 'SET_PRODUCT_TYPE_ENUMS',
+    state: 'productTypeEnums',
+    option: {},
+  },
   SPTPE: {
     commit: 'SET_SPACE_TYPE_ENUMS',
     state: 'spaceTypeEnums',

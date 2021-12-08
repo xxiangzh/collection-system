@@ -77,7 +77,7 @@
         });
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'feeList',
-          params: { id: this.formData.data.projectId },
+          params: { projectId: this.formData.data.projectId },
         });
       },
       async handleClick(evName) {

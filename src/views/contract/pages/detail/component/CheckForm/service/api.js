@@ -10,7 +10,7 @@ const urls = {
   employeeList: 'org/employee/list',
   publicareaList: 'spc/publicarea/list',
   managehouseList: 'spc/managehouse/list',
-  feeList: 'fee/product/option/fee/products',
+  feeList: 'fee/product/list',
   deleteByContractId: 'contract/common/deleteByContractId',
   deleteByPreviewId: 'contract/common/deleteByPreviewId',
 };
