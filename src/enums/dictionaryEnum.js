@@ -30,6 +30,7 @@
  *  INDSTR 行业列表
  *  IDCTTP 证件类型
  *  INVCTP 开票类型
+ *  RNTTP 租客类型
  */
 export default {
   CHRGTP: {
@@ -160,6 +161,11 @@ export default {
   METBUS: {
     commit: 'SET_METER_BUSINSS_TYPE',
     state: 'meterBusinessType',
+    option: {},
+  },
+  RNTTP: {
+    commit: 'SET_TENANT_TYPE',
+    state: 'tenantType',
     option: {},
   },
 };

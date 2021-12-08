@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  ruleSave: 'chr/advancerule/batchSetk',
+  ruleSave: 'chr/advancerule/batchSet',
 };
 
 export default {

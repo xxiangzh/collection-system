@@ -1,0 +1,218 @@
+<template>
+  <el-dialog
+    @close="handleClick('cancel')"
+    :title="dialogData.title"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogData.show"
+    width="1200px"
+  >
+    <div style="padding: 25px">
+      <el-form :ref="formData.ref" :model="formData.data">
+        <el-form-item
+          label="月结模板名称"
+          prop="templateName"
+          label-width="110px"
+          :rules="[{ required: true, message: `月结模板名称不能为空` }]"
+        >
+          <el-input v-model="formData.data.templateName" placeholder="请输入月结模板名称" style="width: 300px" />
+        </el-form-item>
+        <div style="padding: 25px 15px; background: #f3f4f6">
+          <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold"
+            >请填写每个月月份自动月结时间（精确到秒）</div
+          >
+          <div style="display: flex; flex-wrap: wrap; margin-left: -10px">
+            <el-form-item
+              class="monthClass"
+              :label="item.title"
+              :prop="item.prop"
+              label-width="70px"
+              v-for="item in COLUMNS"
+              :key="item.title"
+              :rules="[{ required: true, message: `${item.title}月结时间不能为空` }]"
+            >
+              <el-date-picker
+                :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
+                popper-class="autoMonthPicker"
+                v-model="formData.data[item.prop]"
+                format="dd日 HH:mm:ss"
+                @input="selectDate(formData.data[item.prop])"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                type="datetime"
+                placeholder="请选择自动月结时间"
+                style="width: 200px"
+                :picker-options="{
+                  disabledDate(time) {
+                    return new Date(time).getMonth() !== item.month - 1;
+                  },
+                }"
+              />
+            </el-form-item>
+          </div>
+        </div>
+        <el-transfer
+          :titles="['未选择物业项目', '已选择物业项目']"
+          :button-texts="['', '']"
+          v-model="transferSelectData"
+          @change="transferChange"
+          filterable
+          :data="transferData"
+        ></el-transfer>
+      </el-form>
+    </div>
+    <div class="foot-operation">
+      <el-button type="primary" @click="handleClick('save')">保存</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </div>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapState } from 'vuex';
+  import { getMonthDays, formatTime, deepClone } from '@/utils/util';
+  import { COLUMNS } from '../constant/columns';
+
+  export default {
+    name: 'DialogForm',
+    props: ['dialogData'],
+    data() {
+      return {
+        COLUMNS,
+        transferSelectData: [],
+        transferData: [],
+        dialogVisible: true,
+        listTypeInfo: {},
+        formData: {
+          ref: 'autoMonthRef',
+          data: {},
+        },
+      };
+    },
+    computed: {
+      ...mapState('project', ['projectList']),
+    },
+    watch: {
+      'dialogData.show': {
+        handler(val) {
+          if (val) {
+            this.transferData = Object.values(this.projectList).map((item) => {
+              return {
+                key: item.value,
+                label: item.label,
+              };
+            });
+            if (this.dialogData.type === 'update') {
+              this.formData.data = deepClone(this.dialogData.data);
+              if (this.dialogData.data.projectInfos) {
+                this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
+              }
+            }
+          }
+        },
+      },
+    },
+    methods: {
+      transferChange(arr) {
+        this.formData.data.projectInfos = arr.map((item) => {
+          return {
+            projectId: this.projectList[item].value,
+            projectName: this.projectList[item].label,
+          };
+        });
+      },
+      selectDate(curDate) {
+        if (curDate) {
+          const v = new Date(curDate);
+          const y = v.getFullYear();
+          const d = v.getDate();
+          const h = v.getHours();
+          const m = v.getMinutes();
+          const s = v.getSeconds();
+          COLUMNS.forEach((item) => {
+            if (this.formData.data[item.prop]) return;
+            this.$set(
+              this.formData.data,
+              item.prop,
+              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d} ${h}:${m}:${s}`)
+            );
+          });
+        }
+      },
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.$refs[this.formData.ref].validate(async (valid) => {
+              if (valid) {
+                this.$emit('action', 'save', this.formData.data);
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.data = {};
+            this.transferSelectData = [];
+            this.transferData = [];
+            this.$nextTick(() => this.$refs[this.formData.ref].clearValidate());
+            this.$set(this.dialogData, 'show', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style lang="scss">
+  .autoMonthPicker {
+    .el-picker-panel__link-btn.el-button--text {
+      display: none;
+    }
+    .el-date-picker__editor-wrap {
+      &:nth-of-type(1) {
+        display: none;
+      }
+    }
+    .el-date-picker__header {
+      .el-date-picker__header-label {
+        &:nth-of-type(1) {
+          display: none;
+        }
+      }
+      .el-picker-panel__icon-btn {
+        display: none;
+      }
+    }
+  }
+</style>
+<style lang="scss" scoped>
+  ::v-deep .el-dialog__body {
+    padding: 0;
+  }
+  .el-form-item.monthClass {
+    min-width: 25%;
+  }
+  ::v-deep .el-transfer {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+    .el-transfer-panel__filter .el-input__inner {
+      border-radius: 0;
+    }
+    .el-transfer-panel {
+      width: 40%;
+    }
+    .el-transfer__buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 20%;
+      .el-transfer__button {
+        &:first-child {
+          margin: 0;
+          margin-right: 20px;
+        }
+      }
+    }
+  }
+</style>

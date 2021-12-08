@@ -34,10 +34,14 @@
         total: (state) => state.table.total,
         isLoading: (state) => state.common.isLoading,
       }),
-      // tableData: {
-      //   get() { return this.$store.state.table.tableData },
-      //   set(v) { this.$store.commit('table/SET_TABLE_DATA', v) }
-      // },
+      tableData: {
+        get() {
+          return this.$store.state.table.tableData;
+        },
+        set(v) {
+          this.$store.commit('table/SET_TABLE_DATA', v);
+        },
+      },
       params: {
         get() {
           return this.$store.state.common.tableQuery;
@@ -51,17 +55,7 @@
       return {
         isEdit: false,
         CLONE_DATA: [],
-        columns: [...COLUMNS],
-        tableData: [
-          {
-            amount: 1,
-            isSupport: 0,
-          },
-          {
-            amount: 2,
-            isSupport: 1,
-          },
-        ],
+        columns: COLUMNS,
       };
     },
     watch: {
@@ -81,7 +75,7 @@
         this.isEdit = false;
       },
       async handleSave() {
-        await Api.baseApi({ data: this.tableData }, 'ruleSave');
+        await Api.baseApi(this.tableData, 'ruleSave');
         this.tableData = this.tableData.map((item) => {
           return { ...item, isEdit: false };
         });

@@ -22,13 +22,17 @@
         :data="formData.data.previews"
         :highlight-current-row="true"
         cell-class-name="noMarginBottom"
+        show-summary
+        :summary-method="
+          (param) => getSummaries(param, ['receivableAmount', 'adjustAmount', 'adjustedReceivableAmount', 'realPaidAmount'])
+        "
       />
     </el-form>
   </div>
 </template>
 
 <script lang="jsx">
-  import { formatTime, getMonthDays } from '@/utils/util';
+  import { formatTime, getMonthDays, getSummaries } from '@/utils/util';
   import Api from '../service/api';
 
   export default {
@@ -125,6 +129,7 @@
       };
     },
     methods: {
+      getSummaries,
       addOne() {
         if (this.formData.data.previews.length === 0) {
           const nextObj = {
