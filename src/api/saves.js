@@ -23,6 +23,7 @@ const urls = {
   'config-charge-account': 'config/charge/account/save',
   'config-charge-code': 'config/charge/code/save',
   'config-charge-monthclose': 'config/charge/monthclose/save',
+  'charge-receipt-seal': 'chr/receipt/seal/save',
 };
 
 export default {

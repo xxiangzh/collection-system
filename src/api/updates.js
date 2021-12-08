@@ -27,6 +27,7 @@ const urls = {
   'config-sporadic-valuation': 'cal/fee/odd/rule/update',
   'config-charge-code': 'config/charge/code/update',
   'config-charge-monthclose': 'config/charge/monthclose/update',
+  'charge-receipt-seal': 'chr/receipt/seal/update',
 };
 
 export default {

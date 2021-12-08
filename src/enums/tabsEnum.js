@@ -121,4 +121,18 @@ export default {
       },
     },
   ],
+  receipt: [
+    {
+      path: '/charge/receipt/list',
+      meta: {
+        title: '收据清单',
+      },
+    },
+    {
+      path: '/charge/receipt/seal',
+      meta: {
+        title: '电子印章',
+      },
+    },
+  ],
 };

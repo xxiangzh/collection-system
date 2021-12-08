@@ -44,6 +44,8 @@ const urls = {
   'charge-advance-rule': 'chr/advancerule/list',
   'charge-monthclose': 'chr/monthclose/page',
   'config-charge-monthclose': 'config/charge/monthclose/list',
+  'charge-receipt-seal': 'chr/receipt/seal/page',
+  'charge-receipt-list': 'chr/receipt/page',
 };
 
 export default {
