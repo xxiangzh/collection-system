@@ -2,26 +2,20 @@
   <div>
     <search-form />
     <div class="table-content">
-      <!-- <page-operation @action="handleTable('create')" /> -->
       <page-table @action="handleTable" />
     </div>
-    <!-- <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form> -->
   </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
-  // import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
-  // import DialogForm from './component/DialogForm.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
-      // DialogForm,
-      // pageOperation,
     },
     data() {
       return {

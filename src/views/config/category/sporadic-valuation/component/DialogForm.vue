@@ -114,8 +114,10 @@
       }),
 
       async init() {
-        this.selectList.productList = await getProductList({});
         this.formData.data = { ...this.formData.data, ...this.updateRow };
+        this.selectList.productList = await getProductList({
+          categoryId: this.formData.data.categoryId,
+        });
 
         // 返回的ladderPrice未字符串格式
         if (this.updateRow?.isEdit && this.updateRow.valuationType === 'LADDER') {
@@ -131,6 +133,7 @@
           this.selectList.productList = await getProductList({
             categoryId: this.formData.data.categoryId,
           });
+          console.log(this.selectList.productList, 'this.selectList.productList');
         } else if (ev === 'valuationTypeEvent') {
           this.changeItemShow(value, FORM_FIELD_LIST);
         }

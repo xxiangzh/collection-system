@@ -90,6 +90,7 @@
                       code,
                       description,
                       name,
+                      orderBuzCode: '03',
                     },
                   });
                 } else {

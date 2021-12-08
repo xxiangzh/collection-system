@@ -17,6 +17,7 @@
         :btnList="formData.btnList"
         label-width="100px"
         @handleClick="handleClick"
+        @handleEvent="handleEvent"
       />
     </div>
   </el-dialog>
@@ -57,6 +58,10 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      handleEvent(event, value) {
+        console.log(event, 'event');
+        console.log(value, 'value');
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

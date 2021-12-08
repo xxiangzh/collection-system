@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  getProductListByCategory: 'cal/fee/odd/product/list',
+  getProductListByCategory: 'fee/product/list',
   getAddProjectList: 'cal/fee/odd/product/relation/page',
   handleAddProject: 'cal/fee/odd/product/relation/save',
   handleUpdateProject: 'cal/fee/odd/product/relation/update',

@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2021-11-17 18:02:56
+ * @LastEditTime: 2021-12-08 16:07:38
  * @LastEditors: Please set LastEditors
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -14,7 +14,7 @@ const { base, core } = service;
 // 获取随机编码
 export async function getRandomCode(data) {
   return request({
-    url: `${base}/cal/fee/odd/product/getCode`,
+    url: `${base}/fee/product/getCode`,
     method: 'post',
     data,
   });

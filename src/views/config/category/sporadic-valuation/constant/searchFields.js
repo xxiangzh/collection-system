@@ -83,7 +83,7 @@ export const FORM_FIELD_LIST = [
     type: 'select',
     list: 'productList',
     defaultProps: {
-      label: 'productName',
+      label: 'name',
       value: 'id',
     },
     required: true,
@@ -117,6 +117,7 @@ export const FORM_FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      type: 'number',
     },
   },
   /* ---------------------- 单价收费 ---------------------*/
@@ -130,6 +131,7 @@ export const FORM_FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      type: 'number',
     },
   },
   {

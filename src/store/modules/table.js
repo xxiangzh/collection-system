@@ -35,7 +35,6 @@ const actions = {
         data,
       } = await tableApi.pageList({ ...tableQuery, ...keywords }, typeName);
       commit(SET_TABLE_DATA, records ? records : []);
-      console.log(records, 'records');
       commit(SET_TOTAL, total);
       commit(`common/${SET_LOADING}`, false, { root: true });
       return data;

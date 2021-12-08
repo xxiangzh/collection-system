@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2021-12-01 17:57:32
+ * @LastEditTime: 2021-12-08 15:58:12
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\columns.jsx
+ */
 import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
@@ -8,7 +16,7 @@ export const COLUMNS = [
   },
   {
     label: '楼栋单元房间号',
-    prop: 'buildFloorRoom',
+    prop: 'chargeObjectName',
     showOverflowTooltip: true,
   },
   // {
@@ -18,7 +26,7 @@ export const COLUMNS = [
   // },
   {
     label: '来源单据号',
-    prop: 'receivableId',
+    prop: 'penalSourceTypeText',
     showOverflowTooltip: true,
   },
   {
@@ -54,7 +62,7 @@ export const COLUMNS = [
   },
   {
     label: '违约金额',
-    prop: 'penalMoney',
+    prop: 'penalAmount',
     showOverflowTooltip: true,
   },
 ];

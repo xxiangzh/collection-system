@@ -109,6 +109,7 @@
         projectName,
         ...this.updateRow,
       };
+      this.handleItemShow(this.formData.data.shareRuleType);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -157,24 +158,17 @@
       async handleEvent(ev, value) {
         console.log(ev, 'ev');
         if (ev === 'shareRuleType') {
-          FIELD_LIST.forEach((item) => {
-            if (item.value === 'productChargeId') {
-              item.show = value === 'SHTYPE04';
-            }
-          });
+          this.handleItemShow(value);
         }
       },
-
-      // 修改filedList中的item显示或隐藏
-      // changeItemShow(value, arr) {
-      //   arr.forEach((item) => {
-      //     if (item.show_flag === value) {
-      //       item.show = true;
-      //     } else if (item.show_flag && item.show_flag !== value) {
-      //       item.show = false;
-      //     }
-      //   });
-      // },
+      // 处理表单item项的显示与隐藏
+      handleItemShow(value) {
+        FIELD_LIST.forEach((item) => {
+          if (item.value === 'productChargeId') {
+            item.show = value === 'SHTYPE04';
+          }
+        });
+      },
     },
   };
 </script>

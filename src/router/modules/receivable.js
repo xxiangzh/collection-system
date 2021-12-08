@@ -45,22 +45,22 @@ export default [
             path: '/receivable/falsify/detail',
             component: () => import('@/views/receivable/falsify/detail/index.vue'),
             meta: {
-              title: '明细违约金',
+              title: '违约金明细',
               typeName: 'falsify-detail',
               activeMenu: '/receivable/falsify/layout',
               isHiddenTitle: true,
             },
           },
-          {
-            path: '/receivable/falsify/customer',
-            component: () => import('@/views/receivable/falsify/customer/index.vue'),
-            meta: {
-              title: '客户违约金',
-              typeName: 'falsify-customer',
-              activeMenu: '/receivable/falsify/layout',
-              isHiddenTitle: true,
-            },
-          },
+          // {
+          //   path: '/receivable/falsify/customer',
+          //   component: () => import('@/views/receivable/falsify/customer/index.vue'),
+          //   meta: {
+          //     title: '客户违约金',
+          //     typeName: 'falsify-customer',
+          //     activeMenu: '/receivable/falsify/layout',
+          //     isHiddenTitle: true,
+          //   },
+          // },
         ],
       },
       {

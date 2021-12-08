@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-10-26 16:32:19
+ * @LastEditTime: 2021-12-08 18:24:17
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
@@ -69,7 +69,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'reduction', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.canReduce === 0}
+                    on-click={() => this.$emit('action', 'reduction', row)}
+                  >
                     减免
                   </el-button>
                 </div>

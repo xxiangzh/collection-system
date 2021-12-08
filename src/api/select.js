@@ -205,7 +205,7 @@ export default {
   // 零星收费列表
   getSporadicCategoryList(data) {
     return request({
-      url: `${base}/cal/fee/odd/category/list`,
+      url: `${base}/fee/category/odd/list`,
       method: 'post',
       data,
     });

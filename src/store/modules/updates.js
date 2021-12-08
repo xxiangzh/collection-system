@@ -33,8 +33,9 @@ const actions = {
       try {
         await uApi.update({ ...params }, typeName);
         Message.success(TEXT);
-        resolve(true);
         dispatch('table/getTableData', { typeName }, { root: true });
+        dispatch('statistics/getStatisticData', { typeName }, { root: true });
+        resolve(true);
       } catch (error) {
         console.log('修改报错信息：', error);
         reject(error);

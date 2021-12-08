@@ -13,7 +13,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收费项',
-    value: 'productName',
+    value: 'name',
     type: 'input',
     required: true,
     el: {
@@ -29,19 +29,19 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '计算精度',
-    value: 'calPrecision',
-    type: 'select',
-    list: 'precisionList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '计算精度',
+  //   value: 'calPrecision',
+  //   type: 'select',
+  //   list: 'precisionList',
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '是否提成',
     value: 'isDeduct',
@@ -85,6 +85,7 @@ export const FIELD_LIST = [
     value: 'isEnabled',
     type: 'slot',
     className: 'form-col-start-1',
+    required: true,
     el: {
       clearable: true,
     },
