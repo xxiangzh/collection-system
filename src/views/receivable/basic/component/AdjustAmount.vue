@@ -28,6 +28,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST_ADJUST, FIELD_LIST_LIQUIDATED, FIELD_LIST_REFUND, BTN_LIST } from '../constant/fields.jsx';
+  import { adjustReceivable, adjustLiquidated } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -42,18 +43,9 @@
         dialogVisible: true,
         listTypeInfo: {},
         form: {
-          no: '',
-          receivableNo: '',
-          projectName: '',
-          projectId: '',
-          receivableObjectNameNo: '',
-          productName: '',
-          receivableDate: '',
-          ownerName: '',
-          oldAdjustDate: '',
-          adjustDate: '',
-          oldAmount: '',
           amount: undefined,
+          description: '',
+          deductionAmount: undefined,
         },
         formData: {
           ref: null,
@@ -77,7 +69,6 @@
             title = '预收退款';
             break;
           default:
-            title = '预收退款';
             break;
         }
         return title;
@@ -118,11 +109,28 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await this.handleUpdate({
-                  params: {
-                    ...this.form,
-                  },
-                });
+                switch (this.updateRow.type) {
+                  case 'adjust':
+                    await adjustReceivable({
+                      amount: this.form.amount,
+                      description: this.form.description,
+                      projectId: this.form.projectId,
+                      receivableId: this.form.id,
+                    });
+                    this.$emit('afresh');
+                    break;
+                  case 'liquidated':
+                    await adjustLiquidated({
+                      deductionAmount: this.form.deductionAmount,
+                      receivableId: this.form.id,
+                    });
+                    this.$emit('afresh');
+                    break;
+                  case 'refund':
+                    break;
+                  default:
+                    break;
+                }
                 this.$emit('input', false);
               }
             });
@@ -138,3 +146,11 @@
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep .el-input.is-disabled .el-input__inner {
+    background-color: #fff;
+    border-color: #fff;
+    color: #1b355a;
+  }
+</style>

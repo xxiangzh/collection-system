@@ -34,6 +34,7 @@
   import AdvanceConfig from './component/AdvanceConfig.vue';
   import DialogArrearage from './component/DialogArrearage.vue';
   import DialogLiquidated from './component/DialogLiquidated.vue';
+  import DialogAdvance from './component/DialogAdvance.vue';
   // import DialogForm from './component/DialogForm.vue';
   // import DialogPrint from './component/DialogPrint.vue';
 
@@ -45,6 +46,7 @@
       AdvanceConfig,
       DialogArrearage,
       DialogLiquidated,
+      DialogAdvance,
       // DialogForm,
       // DialogPrint,
       pageOperation,
@@ -81,22 +83,44 @@
       handleTable(action, row) {
         console.log(action, row);
         switch (action) {
+          // 欠费明细
           case 'detail':
             this.uData = { ...row };
             this.dialogDetailShow = true;
             break;
+          // 应收
           case 'receivable-total':
             console.log('receivable-total');
-            this.uData = { ...row };
+            this.uData = { ...row, type: 'receivable' };
             this.dialogReceivableShow = true;
             break;
+          // 已收
+          case 'receipts-total':
+            console.log('receipts-total');
+            this.uData = { ...row, type: 'receipts' };
+            this.dialogReceivableShow = true;
+            break;
+          // 未收
+          case 'uncollected':
+            console.log('uncollected');
+            this.uData = { ...row, type: 'uncollected' };
+            this.dialogReceivableShow = true;
+            break;
+          // 预收配置
           case 'advance':
             this.uData = { ...row };
             this.advanceConfigShow = true;
             break;
+          // 违约金
           case 'liquidated':
             this.uData = { ...row };
             this.dialogLiquidatedShow = true;
+            break;
+          // 预收余额
+          case 'advance-balance':
+            this.uData = { ...row };
+            console.log(this.uData, 'this.uData');
+            this.dialogAdvanceShow = true;
             break;
           // case 'SMSPush':
           // case 'WXPush':

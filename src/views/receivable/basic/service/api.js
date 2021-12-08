@@ -14,9 +14,14 @@ const urls = {
   arrearsDetailTable: 'arrears/detail',
   arrearsPrint: 'arrears/print',
   advanceDetails: 'chr/advanceaccount/details',
+  advanceDetailsHistory: 'chr/advanceaccount/history',
   advancePay: 'chr/advanceaccount/charge',
   omsReq: 'open/pay/request',
   getLiquidated: '',
+  getReceivableMonthTotal: 'receivable/overview/list/monthTotal',
+  getReceivableMonthDetail: 'receivable/overview/listByChargeObjectAndMonth',
+  adjustReceivable: 'receivable/adjust/one',
+  adjustLiquidated: 'penal/reductionByReceivableId',
 };
 
 export default {

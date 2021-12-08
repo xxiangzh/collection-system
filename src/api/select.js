@@ -59,7 +59,10 @@ export default {
     return request({
       url: `${base}/fee/category/option/category/type`,
       method: 'post',
-      data,
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
     });
   },
   // 收费一级类别
@@ -97,7 +100,10 @@ export default {
     return request({
       url: `${base}/fee/category/listAll`,
       method: 'post',
-      data,
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
     });
   },
   // 收费计算方式

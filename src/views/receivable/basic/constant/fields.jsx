@@ -98,7 +98,7 @@ export const FIELD_DETAIL_LIST = [
 export const FIELD_LIST_ADJUST = [
   {
     label: '基本费',
-    value: 'projectName',
+    value: 'receivableAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -106,8 +106,9 @@ export const FIELD_LIST_ADJUST = [
   },
   {
     label: '调整金额',
-    value: 'projectName',
+    value: 'amount',
     required: true,
+    type: 'inputNumber',
     el: {
       clearable: true,
       precision: 2,
@@ -117,11 +118,12 @@ export const FIELD_LIST_ADJUST = [
   },
   {
     label: '调整原因',
-    value: 'projectName',
+    value: 'description',
     type: 'input',
     el: {
       clearable: true,
       type: 'textarea',
+      row: 5,
     },
   },
 ];
@@ -130,7 +132,7 @@ export const FIELD_LIST_ADJUST = [
 export const FIELD_LIST_LIQUIDATED = [
   {
     label: '违约金',
-    value: 'projectName',
+    value: 'penalAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -138,7 +140,7 @@ export const FIELD_LIST_LIQUIDATED = [
   },
   {
     label: '减免金额',
-    value: 'projectName',
+    value: 'deductionAmount',
     required: true,
     type: 'inputNumber',
     el: {

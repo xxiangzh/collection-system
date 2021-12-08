@@ -1,12 +1,19 @@
 // import store from '@/store';
 // import { Message, MessageBox } from 'element-ui';
 import { useProject } from '@/hooks/event/useProject';
+import { Message } from 'element-ui';
 import * as dayjs from 'dayjs';
 import Api from './api';
 
-// 预收配置明细
+// 预收-收费项查询
 export async function advanceDetails(params) {
   const { data } = await Api.baseApi({ ...params }, 'advanceDetails');
+  return data;
+}
+
+// 预收-流水
+export async function advanceDetailsHistory(params) {
+  const { data } = await Api.baseApi({ ...params }, 'advanceDetailsHistory');
   return data;
 }
 
@@ -34,10 +41,46 @@ export async function omsReq(params) {
   });
 }
 
-// 获取违约金总额
+// 应收月份汇总
+export async function getReceivableMonthTotal(params) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi(params, 'getReceivableMonthTotal');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+// 应收月份明细
+export async function getReceivableMonthDetail(params) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi(params, 'getReceivableMonthDetail');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+// 获取违约金
 export async function getLiquidated(params) {
   const { data } = await Api.baseApi(params, 'getLiquidated');
   return data;
+}
+
+// 应收调整
+export async function adjustReceivable(params) {
+  await Api.baseApi(params, 'adjustReceivable');
+  Message.success('调整成功');
+}
+
+// 违约金调整
+export async function adjustLiquidated(params) {
+  await Api.baseApi(params, 'adjustLiquidated');
+  Message.success('调整成功');
 }
 
 // 欠费明细

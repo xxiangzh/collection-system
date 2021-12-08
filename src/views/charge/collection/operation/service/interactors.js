@@ -9,7 +9,7 @@ export async function getShopName(params) {
 
 export function exportTxt(name, data) {
   const urlObject = window.URL || window.webkitURL || window;
-  const exportBlob = new Blob([data]);
+  const exportBlob = new Blob([data], { type: 'text/plain,charset=GBK' });
   const savelink = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
   savelink.href = urlObject.createObjectURL(exportBlob);
   savelink.download = name;

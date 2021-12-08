@@ -35,7 +35,6 @@
   import { mapActions } from 'vuex';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS_LIQUIDATED } from '../constant/columns';
   import { getLiquidated } from '../service/interactors.js';
 
   export default {
@@ -49,7 +48,48 @@
     data() {
       return {
         dialogVisible: true,
-        columns: COLUMNS_LIQUIDATED,
+        columns: [
+          {
+            label: '应收月份',
+            prop: 'receivableDate',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收金额',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '违约天数',
+            prop: 'penalDayNumber',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '计算方案',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '违约金',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '减免金额',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应缴违约金',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '状态',
+            prop: 'totalAmount',
+            showOverflowTooltip: true,
+          },
+        ],
         tableData: [],
         total: 0,
         params: QUERY_DATA,
