@@ -125,8 +125,8 @@
         // this.listTypeInfoList.companyList = await this.getSelectData({ apiName: 'companyList' });
         // this.listTypeInfoList.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
       },
-      async handleEvent(ev) {
-        this.$emit('handleEvent', ev);
+      async handleEvent(ev, val) {
+        this.$emit('handleEvent', ev, val);
         switch (ev) {
           case 'companyList':
           case 'cityList':

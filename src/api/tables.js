@@ -20,6 +20,7 @@ const urls = {
   'receivable-meter-share': 'meter/share/reading/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
+  'receivable-detail-basic': 'receivable/overview/page',
   'share-rule': 'shareRule/page',
   'meter-dialog-list': 'shareRule/getRelatedMeterPage',
   'receivable-share-detail': 'shareMonth/page',
@@ -43,6 +44,8 @@ const urls = {
   'charge-advance-rule': 'chr/advancerule/list',
   'charge-monthclose': 'chr/monthclose/page',
   'config-charge-monthclose': 'config/charge/monthclose/list',
+  'charge-receipt-seal': 'chr/receipt/seal/page',
+  'charge-receipt-list': 'chr/receipt/page',
 };
 
 export default {

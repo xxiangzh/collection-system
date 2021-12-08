@@ -1,0 +1,189 @@
+<template>
+  <el-dialog
+    @close="handleClick('cancel')"
+    :title="dialogTitle"
+    lock-scroll
+    class="normal-dialog dialogReceivableDetail"
+    :visible.sync="dialogVisible"
+    width="1200px"
+    top="30px"
+  >
+    <div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+      <el-row class="dialogReceivableDetail-table">
+        <el-col :span="7">
+          <elm-table
+            :columns="columns"
+            :data="tableData"
+            highlight-current-row
+            :showPagination="false"
+            @current-change="handleCurrentChange"
+            height="550"
+            key="receivableMonth"
+            class="dialogReceivableDetail-table-l"
+            ref="singleTable"
+            v-loading="loading"
+          />
+        </el-col>
+        <el-col :span="17">
+          <elm-table
+            :columns="columnsDetail"
+            :data="tableDetailData"
+            :highlight-current-row="false"
+            :showPagination="false"
+            max-height="500"
+            class="dialogReceivableDetail-table-r"
+            v-loading="loadingDetail"
+            key="receivableMonth"
+          />
+        </el-col>
+      </el-row>
+    </div>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapActions } from 'vuex';
+  import { advanceDetails, advanceDetailsHistory } from '../service/interactors';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        columns: [
+          {
+            label: '余额账户',
+            prop: 'accountName',
+            minWidth: '90',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '余额',
+            prop: 'balance',
+            showOverflowTooltip: true,
+          },
+        ],
+        columnsDetail: [
+          {
+            label: '业务时间',
+            prop: 'businessTime',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '财务编号',
+            prop: 'serialNo',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '发生金额',
+            prop: 'amount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '收费项',
+            prop: 'accountName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '预收类型',
+            prop: 'advanceTypeText',
+            showOverflowTooltip: true,
+          },
+        ],
+        tableData: [],
+        tableDetailData: [],
+        loading: false,
+        loadingDetail: false,
+      };
+    },
+    computed: {
+      dialogTitle() {
+        return '预收余额';
+      },
+    },
+    async created() {
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+      };
+      this.getTableList();
+    },
+    methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
+      ...mapActions('selects', ['getSelectData']),
+      async getTableList() {
+        this.loading = true;
+        const { advanceAccounts } = await advanceDetails(this.form);
+        this.tableData = advanceAccounts || [];
+        this.loading = false;
+        // 显示默认收费项
+        if (this.tableData.length) {
+          this.setCurrent(this.tableData[0]);
+          this.advanceDetailsHistory(this.tableData[0]);
+          this.handleSelectionChange(this.tableData);
+        }
+      },
+      setCurrent(row) {
+        this.$refs.singleTable.setCurrentRow(row);
+      },
+      async handleCurrentChange(val) {
+        this.advanceDetailsHistory(val);
+      },
+      async advanceDetailsHistory(val) {
+        this.loadingDetail = true;
+        this.tableDetailData = await advanceDetailsHistory({
+          ...val,
+          ...this.form,
+        });
+        this.loadingDetail = false;
+      },
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style lang="scss">
+  .dialogReceivableDetail {
+    &-table {
+      background: #f9f9f9;
+      border: 1px solid #dddddd;
+      &-r {
+        padding: 10px;
+      }
+      &-l {
+        .el-table::before {
+          height: 0px;
+        }
+        .el-table--border {
+          border: 0px;
+        }
+      }
+    }
+    &-foot {
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid #dddddd;
+      border-top: 0px solid #dddddd;
+      padding: 15px 10px;
+    }
+  }
+</style>

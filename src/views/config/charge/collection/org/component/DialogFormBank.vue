@@ -67,7 +67,7 @@
           shopperAccount: '',
           collectionTime: '',
           collectionOrg: 'FINANCE_UNION',
-          isEnabled: true,
+          isEnabled: false,
         },
         formData: {
           ref: null,

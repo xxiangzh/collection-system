@@ -112,6 +112,7 @@
                   await this.handleSave({
                     params: {
                       ...this.form,
+                      orderBuzCode: '01',
                     },
                   });
                 }

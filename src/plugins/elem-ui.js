@@ -41,6 +41,7 @@ import {
   CollapseItem,
   RadioGroup,
   Tooltip,
+  CheckboxGroup,
   Transfer,
 } from 'element-ui';
 
@@ -84,6 +85,7 @@ Vue.use(Collapse);
 Vue.use(CollapseItem);
 Vue.use(RadioGroup);
 Vue.use(Tooltip);
+Vue.use(CheckboxGroup);
 Vue.use(Transfer);
 
 Vue.prototype.$message = Message;

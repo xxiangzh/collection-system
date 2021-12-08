@@ -59,21 +59,38 @@ export default {
     return request({
       url: `${base}/fee/category/option/category/type`,
       method: 'post',
-      data,
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
     });
   },
   // 收费一级类别
   feeCategoriesList(data) {
     return request({
-      url: `${base}/fee/category/option/fee/categories`,
+      url: `${base}/fee/category/list`,
       method: 'post',
-      data,
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
     });
   },
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/fee/product/option/fee/products`,
+      url: `${base}/fee/product/list`,
+      method: 'post',
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
+    });
+  },
+  // 户表子类别
+  meterfeeList(data) {
+    return request({
+      url: `${base}/meter/house/reading/getProductList`,
       method: 'post',
       data,
     });
@@ -81,9 +98,12 @@ export default {
   // 收费一级类别子类别tree
   feeCategoriesProducts(data) {
     return request({
-      url: `${base}/fee/category/option/fee/categories-products`,
+      url: `${base}/fee/category/listAll`,
       method: 'post',
-      data,
+      data: {
+        ...data,
+        orderBuzCode: '01',
+      },
     });
   },
   // 收费计算方式
