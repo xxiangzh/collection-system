@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-01 13:52:27
+ * @LastEditTime: 2021-12-03 15:23:07
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -42,7 +42,7 @@
       :queryParams="GLOBAL.queryField"
       @handleClick="handleClick"
       @pageChange="getTableList"
-      @select="handleSelectRow"
+      @selection-change="handleSelectRow"
     />
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">保 存</el-button>

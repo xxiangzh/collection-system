@@ -194,7 +194,7 @@ export const COLUMNS_METER_LIST = Object.freeze([
   },
   {
     label: '空间类型',
-    prop: 'spaceType',
+    prop: 'spaceTypeText',
     // width: 300,
     showOverflowTooltip: true,
   },
@@ -206,13 +206,13 @@ export const COLUMNS_METER_LIST = Object.freeze([
   },
   {
     label: '仪表分类',
-    prop: 'meterType',
+    prop: 'meterTypeText',
     // width: 170,
     showOverflowTooltip: true,
   },
   {
     label: '业务分类',
-    prop: 'businessType',
+    prop: 'businessTypeText',
     // width: 170,
     showOverflowTooltip: true,
   },
@@ -236,7 +236,7 @@ export const COLUMNS_METER_ADD_LIST = Object.freeze([
   },
   {
     label: '空间类型',
-    prop: 'spaceType',
+    prop: 'spaceTypeText',
     // width: 300,
     showOverflowTooltip: true,
   },
@@ -248,19 +248,19 @@ export const COLUMNS_METER_ADD_LIST = Object.freeze([
   },
   {
     label: '仪表分类',
-    prop: 'meterType',
+    prop: 'meterTypeText',
     // width: 170,
     showOverflowTooltip: true,
   },
   {
     label: '业务分类',
-    prop: 'businessTypeName',
+    prop: 'businessTypeText',
     // width: 170,
     showOverflowTooltip: true,
   },
   {
     label: '分摊方案',
-    prop: 'businessTypeName',
+    prop: 'shareRuleText',
     // width: 170,
     showOverflowTooltip: true,
   },

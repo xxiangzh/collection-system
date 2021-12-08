@@ -86,6 +86,7 @@
             isEnabled: false,
             isTemp: false,
             name: '',
+            orderBuzCode: '03',
           },
           // btnList: BTN_LIST,
           fieldList: FIELD_LIST,

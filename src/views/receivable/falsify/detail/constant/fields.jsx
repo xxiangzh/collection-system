@@ -53,9 +53,10 @@ export const FIELD_LIST = [
     label: '减免金额',
     value: 'deductionAmount',
     type: 'input',
+    event: 'deductionAmount',
     required: true,
     el: {
-      disabled: false,
+      type: 'number',
     },
   },
   {

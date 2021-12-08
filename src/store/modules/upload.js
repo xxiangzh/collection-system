@@ -8,7 +8,7 @@
 import uploadApi from '@/api/upload';
 import router from '@/router';
 import { Loading, Message } from 'element-ui';
-import { downloadFile } from '@/utils/util';
+import { downloadFile, isEmpty } from '@/utils/util';
 import { UPLOAD_TEXT, EXPORT_TEXT } from '../Enums';
 
 const state = () => ({});
@@ -57,7 +57,7 @@ const actions = {
    * @typeName 必传，表示是哪个类型的列表
    */
   async exportFile(_, payload) {
-    // const { keywords } = rootState.common;
+    const { keywords } = _.rootState.common;
     const typeName = router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
@@ -65,7 +65,8 @@ const actions = {
     });
 
     try {
-      const res = await uploadApi.export({ ...payload }, typeName);
+      const params = isEmpty(payload) ? keywords : payload;
+      const res = await uploadApi.export({ ...params }, typeName);
       loadingInstance.close();
       downloadFile(res);
       Message.success('导出成功');

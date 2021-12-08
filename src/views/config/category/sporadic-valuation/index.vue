@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-11-25 13:36:58
+ * @LastEditTime: 2021-12-08 19:42:31
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
@@ -62,8 +62,8 @@
           apiName: 'getSporadicCategoryList',
           params: {}, // 接口问题 不可用默认的空字符串
           alias: {
-            label: 'categoryName',
-            value: 'categoryId',
+            label: 'name',
+            value: 'id',
           },
         });
       },

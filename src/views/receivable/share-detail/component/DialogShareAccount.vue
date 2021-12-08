@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-11-08 10:39:44
+ * @LastEditTime: 2021-12-03 14:48:26
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
@@ -11,13 +11,17 @@
     title="分摊金额"
     lock-scroll
     class="normal-dialog"
+    width="1020px"
     :visible.sync="shareAccountVisible"
     @close="$emit('input', false)"
   >
     <div class="dialog-header">
-      <span class="dialog-header-title"> 北12期12栋1单元公摊电费方案-9月份分摊金额明细 </span>
+      <span class="dialog-header-title"> {{ updateRow.projectName }}</span>
       <span class="dialog-header-account">
-        分摊总额：<span class="dialog-header-num">5000</span> 元 | 分摊来源：<span class="dialog-header-num">5000</span> 户
+        分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 | 分摊来源：<span class="dialog-header-num">{{
+          shareCount
+        }}</span>
+        户
       </span>
     </div>
     <div class="sub-descript">
@@ -40,66 +44,47 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
-
-  const COLUMNS = Object.freeze([
-    {
-      label: '楼栋单元',
-      prop: 'projectName',
-      // width: 50,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '房间号',
-      prop: 'projectName',
-      // width: 120,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '空置房',
-      prop: 'projectName',
-      // width: 300,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '建筑面积/抄表读数',
-      prop: 'projectName',
-      // width: 80,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '分摊比例',
-      prop: 'projectName',
-      // width: 170,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '分摊金额',
-      prop: 'projectName',
-      // width: 170,
-      showOverflowTooltip: true,
-    },
-  ]);
+  import { COLUMNS_METER } from '../constant/columns';
+  import { getTableData } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
     props: {
-      tableData: {
-        type: Array,
-        default: () => [],
+      updateRow: {
+        type: Object,
+        default: () => ({
+          projectName: '',
+        }),
       },
     },
     data() {
       return {
         shareAccountVisible: true,
-        // tableData: [],
+        tableData: [],
         total: 0,
         params: QUERY_DATA,
-        amount: 0,
-        columns: COLUMNS,
+        columns: COLUMNS_METER,
+        shareAmount: 0,
+        shareCount: 0,
       };
     },
+    mounted() {
+      this.getTableList();
+    },
     methods: {
-      getTableList() {},
+      async getTableList() {
+        const params = {
+          ...this.params,
+          shareMonthId: 1638433986070 || this.updateRow.shareRuleId, // TODO: 测试，待删除1638433986070
+        };
+        this.isLoading = true;
+        const { records, total, shareAmount, shareCount } = await getTableData(params, 'getMeterPage');
+        this.isLoading = false;
+        this.tableData = records;
+        this.shareAmount = shareAmount;
+        this.shareCount = shareCount;
+        this.total = total;
+      },
     },
   };
 </script>

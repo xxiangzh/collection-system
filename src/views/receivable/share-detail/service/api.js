@@ -11,9 +11,9 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  getShareStatistics: 'share/shareStatistics',
-  generateShareDetail: 'share/generateShare',
-  generateReceivable: 'share/generateReceivable',
+  getObjPage: 'shareMonth/objPage',
+  getMeterPage: 'shareMonth/meterPage',
+  handleCalculate: 'shareMonth/calculate',
 };
 
 export default {

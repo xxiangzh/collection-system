@@ -30,7 +30,7 @@ const urls = {
   'config-collection-org': 'config/collection/config/listForProject',
   'config-collection-merchant': 'config/collection/config/listForTenant',
   'config-charge-set': 'config/charge/config/page',
-  'config-sporadic-config': 'cal/fee/odd/category/page',
+  'config-sporadic-config-category': 'fee/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
   'charge-collection-manage': 'chr/collection/page',

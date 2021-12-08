@@ -22,30 +22,35 @@
           <!-- <el-input v-model="formData.data.productName" disabled></el-input> -->
         </template>
         <template v-slot:form-billCode>
-          <el-switch v-model="formData.data.billCode"></el-switch>
+          <el-switch v-model="formData.data.billCode" @change="getGeneralUrlFn"></el-switch>
         </template>
         <template v-slot:form-parkMonthCardCode>
-          <el-switch v-model="formData.data.parkMonthCardCode"></el-switch>
+          <el-switch v-model="formData.data.parkMonthCardCode" @change="getGeneralUrlFn"></el-switch>
         </template>
         <template v-slot:form-parkTempCode>
-          <el-switch v-model="formData.data.parkTempCode"></el-switch>
+          <el-switch v-model="formData.data.parkTempCode" @change="getGeneralUrlFn"></el-switch>
         </template>
         <template v-slot:form-exclusiveLotCode>
-          <el-switch v-model="formData.data.exclusiveLotCode"></el-switch>
+          <el-switch v-model="formData.data.exclusiveLotCode" @change="getGeneralUrlFn"></el-switch>
         </template>
         <template v-slot:form-meterReadingCode>
-          <el-switch v-model="formData.data.meterReadingCode"></el-switch>
+          <el-switch v-model="formData.data.meterReadingCode" @change="getGeneralUrlFn"></el-switch>
         </template>
         <template v-slot:form-isEnabled>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isEnabled" :label="i.value">{{
-            i.label
-          }}</el-radio>
+          <el-radio
+            v-for="(i, index) in listTypeInfo.orList"
+            :key="index"
+            v-model="formData.data.isEnabled"
+            :label="i.value"
+            @change="getGeneralUrlFn"
+            >{{ i.label }}</el-radio
+          >
         </template>
       </elm-form>
       <div class="dialog-body-code">
         <div class="dialog-body-codeTitle"> 收款码： </div>
         <div>
-          <vue-qr text="123" :size="180" :margin="0"></vue-qr>
+          <vue-qr :text="curQrCode" :size="180" :margin="0"></vue-qr>
         </div>
       </div>
     </div>
@@ -63,6 +68,7 @@
   import vueQr from 'vue-qr';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
+  import { getGeneralUrl } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -83,6 +89,7 @@
     data() {
       return {
         dialogVisible: true,
+        curQrCode: '', // 当前二维码
         listTypeInfo: {
           orList: OR,
           precisionList: [],
@@ -106,7 +113,8 @@
       };
     },
     async mounted() {
-      this.init();
+      await this.init();
+      this.getGeneralUrlFn();
     },
     methods: {
       ...mapActions('saves', {
@@ -143,6 +151,12 @@
           default:
             break;
         }
+      },
+
+      // 实时获取二维码
+      async getGeneralUrlFn() {
+        const data = await getGeneralUrl(this.formData.data);
+        this.curQrCode = data;
       },
     },
   };

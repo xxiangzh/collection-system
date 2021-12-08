@@ -1,73 +1,11 @@
-import { Message } from 'element-ui';
-import { useProject } from '@/hooks/event/useProject';
+// import { Message } from 'element-ui';
+// import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
 /**
- * 已经关联收费类型表格
- * @chargeObjectId 关联对象id
- * @chargeObjectType 关联对象类型
- * @projectId 项目id
+ * 实时获取二维码
  */
-export async function isRelationProductTable(params) {
-  const { data } = await Api.baseApi(
-    {
-      chargeObjectId: params.chargeObjectId,
-      chargeObjectType: params.chargeObjectType,
-      projectId: useProject().projectId,
-    },
-    'isRelationProductTable'
-  );
-  return data;
-}
-
-/**
- * 子收费类别详情
- * @id 子类型id
- */
-export async function feeProductDetail(params) {
-  const { data } = await Api.baseApi(
-    {
-      chargeObjectId: params.chargeObjectId,
-      chargeObjectType: params.chargeObjectType,
-      productId: params.productId,
-      projectId: useProject().projectId,
-    },
-    'feeProductDetail'
-  );
-  return data;
-}
-
-/**
- * 关联
- * @chargeObjectId 关联对象id
- * @chargeObjectType 关联对象类型
- * @projectId 项目id
- * @productId 子类型id
- */
-export async function relationAppend(params) {
-  const { data } = await Api.baseApi(
-    {
-      ...params,
-      projectId: useProject().projectId,
-    },
-    'relationAppend'
-  );
-  Message.success('关联成功');
-  return data;
-}
-
-/**
- * 关联删除
- * @id 关联对象id
- */
-export async function relationDelete(params) {
-  const { data } = await Api.baseApi(
-    {
-      ...params,
-      projectId: useProject().projectId,
-    },
-    'relationDelete'
-  );
-  Message.success('删除成功');
+export async function getGeneralUrl(params) {
+  const { data } = await Api.baseApi(params, 'getGeneralUrl');
   return data;
 }

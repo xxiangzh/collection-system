@@ -143,15 +143,15 @@
         switch (evName) {
           case 'search':
             // 查询并设置project
-            useSearch(this.formData.data);
+            const data = await useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);
-            this.$emit('search', this.formData.data);
+            this.$emit('handleResult', data);
             break;
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
-            resetSearch(this.formData.data);
-            this.$emit('reset', this.formData.data);
+            const result = await resetSearch(this.formData.data);
+            this.$emit('handleResult', result); // 获取查询结果
             break;
           default:
             break;

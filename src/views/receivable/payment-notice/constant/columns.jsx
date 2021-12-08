@@ -11,7 +11,7 @@ export const COLUMNS = [
   {
     label: '楼栋单元房间号',
     width: 120,
-    prop: 'roomNo',
+    prop: 'buildFloorRoom',
   },
   {
     label: '客户名称',
@@ -27,21 +27,21 @@ export const COLUMNS = [
   },
   {
     label: '账期',
-    prop: 'periodType',
+    prop: 'periodTypeText',
     width: 80,
     showOverflowTooltip: true,
   },
   {
     label: '账单日',
     prop: 'orderDate',
-    width: 150,
+    width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{formatTime(row.orderDate, '{y}-{m}-{d}')}</span>,
   },
   {
     label: '应收月份',
     prop: 'receivableMonths',
-    width: 120,
+    width: 100,
     showOverflowTooltip: true,
   },
   {
@@ -77,7 +77,7 @@ export const COLUMNS = [
   {
     label: '推送/打印次数',
     prop: 'count',
-    width: 90,
+    width: 120,
     showOverflowTooltip: true,
   },
   {
@@ -88,12 +88,12 @@ export const COLUMNS = [
   },
   {
     label: '缴费状态',
-    prop: 'payStatus',
+    prop: 'payStatusText',
     width: 160,
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>{row.payStatus ? (row.payStatus === 0 ? '未缴清' : row.payStatus === 1 ? '已缴清' : '部分缴清') : '-'}</span>
-    ),
+    // render: (h, { row }) => (
+    //   <span>{row.payStatus ? (row.payStatus === 0 ? '未缴清' : row.payStatus === 1 ? '已缴清' : '部分缴清') : '-'}</span>
+    // ),
   },
   {
     label: '应缴合计',
@@ -103,7 +103,7 @@ export const COLUMNS = [
   },
   {
     label: '生成方式',
-    prop: 'generationType',
+    prop: 'generationTypeText',
     width: 120,
     showOverflowTooltip: true,
   },

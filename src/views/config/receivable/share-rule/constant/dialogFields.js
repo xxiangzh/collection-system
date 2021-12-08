@@ -23,6 +23,7 @@ export const FIELD_LIST = [
     value: 'shareRuleType',
     type: 'select',
     list: 'shareTypeList',
+    event: 'shareRuleType',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -51,6 +52,21 @@ export const FIELD_LIST = [
     value: 'productId',
     type: 'select',
     list: 'shareValueList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '指定项目收费项',
+    value: 'productChargeId',
+    type: 'select',
+    show: false,
+    list: 'productChargeList',
     defaultProps: {
       label: 'label',
       value: 'value',

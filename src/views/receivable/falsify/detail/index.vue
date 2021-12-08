@@ -12,7 +12,7 @@
       @getFormFields="(data) => (formData.fieldList = data)"
     />
     <div class="table-content">
-      <page-operation @action="handleTable" />
+      <!-- <page-operation @action="handleTable" /> -->
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -30,7 +30,7 @@
 
   // 组件
   import pageTable from './component/Table.vue';
-  import pageOperation from './component/Operation.vue';
+  // import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
@@ -41,7 +41,7 @@
       SearchForm,
       DialogForm,
       DialogBatch,
-      pageOperation,
+      // pageOperation,
     },
     data() {
       return {
@@ -90,7 +90,6 @@
        * @reduction 减免
        */
       handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
           case 'reduction':
             this.uData = row;
@@ -119,6 +118,11 @@
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.formData.data.projectId },
+          keepRest: true,
+          alias: {
+            value: 'id',
+            label: ['name', 'unitName'],
+          },
         });
         this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId } });
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据

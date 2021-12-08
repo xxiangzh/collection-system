@@ -13,6 +13,7 @@
       :field-list="isEditFieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
+      @handleEvent="handleEvent"
       @handleClick="handleClick"
       label-width="140px"
     >
@@ -94,14 +95,12 @@
             shareRuleType: '', // 分摊方式
             productId: '', // 分摊值计入
             isEnable: 0, // 是否生效
+            productChargeId: undefined, // 指定项目收费项
           },
         },
       };
     },
     watch: {},
-    async created() {
-      this.init();
-    },
     async mounted() {
       const { projectId, projectName } = await useProject();
       this.formData.data = {
@@ -110,6 +109,7 @@
         projectName,
         ...this.updateRow,
       };
+      this.handleItemShow(this.formData.data.shareRuleType);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -119,30 +119,6 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      // 初始请求
-      async init() {
-        // 物业项目
-        // const { projectId } = await useProjectList();
-        // this.formData.data.projectId = projectId;
-        // this.listTypeInfo.projectList = projectList;
-        // // 分摊值计入
-        // this.listTypeInfo.shareValueList = await this.getSelectData({
-        //   apiName: 'getProductList',
-        //   params: { projectId },
-        // });
-        // // 分摊方式
-        // this.listTypeInfo.shareWaylist = await useDictionary('SHTYPE');
-        // this.listTypeInfo.shareTypeList = await useDictionary('SHBASE');
-        // // 获取仪表list
-        // this.listTypeInfo.fullMeterList = await this.getSelectData({
-        //   apiName: 'getFullMeterList',
-        //   params: { projectId },
-        //   alias: {
-        //     label: 'meterNo',
-        //     value: 'id',
-        //   },
-        // });
-      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -176,6 +152,22 @@
           default:
             break;
         }
+      },
+
+      // 处理表单选择
+      async handleEvent(ev, value) {
+        console.log(ev, 'ev');
+        if (ev === 'shareRuleType') {
+          this.handleItemShow(value);
+        }
+      },
+      // 处理表单item项的显示与隐藏
+      handleItemShow(value) {
+        FIELD_LIST.forEach((item) => {
+          if (item.value === 'productChargeId') {
+            item.show = value === 'SHTYPE04';
+          }
+        });
       },
     },
   };

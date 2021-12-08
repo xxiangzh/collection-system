@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-12-01 17:57:32
+ * @LastEditTime: 2021-12-08 20:22:19
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\config\category\sporadic-config\index.vue
+-->
 <template>
   <div>
     <search-form @search="handleSearch" ref="searchForm" />
@@ -56,12 +64,17 @@
             this.newDialogShow = true;
             break;
           case 'edit-category':
-            this.rowData = { ...row, name: row.categoryName, isEdit: true };
+            this.rowData = { ...row, name: row.name, isEdit: true };
             this.newDialogShow = true;
             break;
           case 'create-product':
             const { data } = await getRandomCode();
-            this.rowData = { categoryId: row.id, categoryName: row.categoryName, code: data, isEdit: false };
+            this.rowData = {
+              categoryId: row.id,
+              categoryName: row.name,
+              code: data,
+              isEdit: false,
+            };
             this.modifyDialogShow = true;
             break;
           case 'edit-product':

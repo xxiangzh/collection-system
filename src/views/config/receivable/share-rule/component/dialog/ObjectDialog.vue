@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-11-30 16:00:23
+ * @LastEditTime: 2021-12-03 15:23:19
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -29,7 +29,7 @@
     <!-- <div class="table-content"> -->
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加</el-button>
-      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="radioVisible = true">设置系数</el-button>
+      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="setRadio">设置系数</el-button>
       <el-button type="default" @click="handleDeleteRow">删除</el-button>
     </div>
     <div class="sub-descript">
@@ -53,7 +53,7 @@
       :highlight-current-row="false"
       @pageChange="getTableList"
       @handleClick="handleClick"
-      @select="handleSelectRow"
+      @selection-change="handleSelectRow"
     />
     <object-add-dialog
       v-if="objectAddVisible"
@@ -61,7 +61,12 @@
       :updateRow="updateRow"
       @refreshTable="getTableList"
     ></object-add-dialog>
-    <radio-set-dialog v-if="radioVisible" v-model="radioVisible" @refreshTable="getTableList"></radio-set-dialog>
+    <radio-set-dialog
+      v-if="radioVisible"
+      v-model="radioVisible"
+      :selectRows="selectRows"
+      @refreshTable="getTableList"
+    ></radio-set-dialog>
   </el-dialog>
 </template>
 
@@ -190,6 +195,14 @@
       // 勾选框
       handleSelectRow(selection) {
         this.selectRows = selection;
+      },
+
+      setRadio() {
+        if (this.selectRows.length === 0) {
+          this.$message.warning('请勾选需要设置的行');
+          return;
+        }
+        this.radioVisible = true;
       },
 
       // 删除和批量删除

@@ -149,6 +149,14 @@ export default {
       data,
     });
   },
+  // 指定项目的收费项下拉列表
+  getProductChargeList(data) {
+    return request({
+      url: `${base}/shareRule/getProductChargeItem`,
+      method: 'post',
+      data,
+    });
+  },
   // 全额仪表list
   getFullMeterList(data) {
     return request({
@@ -176,7 +184,7 @@ export default {
   // 分摊方案
   getShareRuleList(data) {
     return request({
-      url: `${base}/shareRule/getShareRuleList`,
+      url: `${base}/shareRule/getShareRuleItem`,
       method: 'post',
       data,
     });
@@ -217,7 +225,7 @@ export default {
   // 零星收费列表
   getSporadicCategoryList(data) {
     return request({
-      url: `${base}/cal/fee/odd/category/list`,
+      url: `${base}/fee/category/odd/list`,
       method: 'post',
       data,
     });

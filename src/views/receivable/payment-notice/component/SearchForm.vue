@@ -73,15 +73,18 @@
         this.formData.data.projectId = projectId;
         useSearch(this.formData.data);
         this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
         this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
         this.getBuildingsList();
-        // this.listTypeInfo.sourceList = await useDictionary('DUESRC');
       },
       async getBuildingsList() {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.formData.data.projectId },
+          keepRest: true,
+          alias: {
+            value: 'id',
+            label: ['name', 'unitName'],
+          },
         });
       },
       handleChange(val) {

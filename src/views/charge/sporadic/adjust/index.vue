@@ -17,9 +17,6 @@
 <script>
   // js
   import { mapActions } from 'vuex';
-  // import { useDictionary } from '@/hooks/data/useDictsData.js';
-  // import { useProjectList } from '@/hooks/event/useProject';
-  // import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from './constant/searchFields';
 
   // 组件
@@ -39,7 +36,6 @@
         rowData: null,
 
         // ----------------------searchForm-data-------------------------------
-        // fieldAllList: FIELD_LIST,
         listTypeInfo: {
           // deductionList: DEDUCTION_LIST, // 违约类型
           companyList: [], // 公司名称
@@ -65,9 +61,7 @@
         },
       };
     },
-    created() {
-      this.getSelect();
-    },
+    created() {},
     methods: {
       ...mapActions('selects', ['getSelectData']),
       /**
@@ -93,23 +87,6 @@
       },
 
       // ------------------searchForm-methods--------------
-
-      // 获取下拉框数据
-      async getSelect() {
-        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
-        // this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        // this.listTypeInfo.buildingsList = await this.getSelectData({
-        //   apiName: 'buildingsList',
-        //   params: { projectId: this.formData.data.projectId },
-        // });
-        // this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: projectId } });
-        // // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
-        // const chargeObjectList = await useDictionary('SPTPE');
-        // this.listTypeInfo.linkObjectList = {
-        //   PLANHOUSE: chargeObjectList.PLANHOUSE,
-        //   EXCLUSIVELOT: chargeObjectList.EXCLUSIVELOT,
-        // };
-      },
     },
   };
 </script>
