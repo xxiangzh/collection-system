@@ -72,6 +72,7 @@
       tabClick(tab) {
         this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? null : tab.name });
         this.getTable();
+        delete this.keywords.contractStatus;
         this.getStatisticData();
       },
       getTable() {
@@ -82,9 +83,9 @@
       async init() {
         // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
         this.params = QUERY_DATA;
-        await this.getStatisticData();
         const { projectId } = await useProject();
         this.keywords.projectId = projectId;
+        await this.getStatisticData();
         this.getTable();
         this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
       },

@@ -75,7 +75,7 @@
         this.isEdit = false;
       },
       async handleSave() {
-        await Api.baseApi({ data: this.tableData }, 'ruleSave');
+        await Api.baseApi(this.tableData, 'ruleSave');
         this.tableData = this.tableData.map((item) => {
           return { ...item, isEdit: false };
         });

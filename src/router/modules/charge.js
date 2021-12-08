@@ -232,6 +232,14 @@ export default [
           },
         ],
       },
+      {
+        path: '/charge/monthclose',
+        component: () => import('@/views/charge/monthclose/index.vue'),
+        meta: {
+          title: '月结管理',
+          typeName: 'charge-monthclose',
+        },
+      },
     ],
   },
 ];
