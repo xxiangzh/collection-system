@@ -21,7 +21,7 @@ const exportUrls = {
   'receivable-meter-house': 'meter/house/reading/export/excel',
   'receivable-detail': 'receivable/export/excel',
   'share-rule': 'shareRule/export/excel',
-  'receivable-share-detail': 'share/export/excel',
+  'receivable-share-detail': 'shareMonth/export/excel',
 };
 
 const exportTemplateUrls = {

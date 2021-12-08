@@ -164,7 +164,7 @@ export default {
   // 分摊方案
   getShareRuleList(data) {
     return request({
-      url: `${base}/shareRule/getShareRuleList`,
+      url: `${base}/shareRule/getShareRuleItem`,
       method: 'post',
       data,
     });

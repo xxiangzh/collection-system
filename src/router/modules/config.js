@@ -54,7 +54,7 @@ export default [
             component: () => import('@/views/config/category/sporadic-config/index.vue'),
             meta: {
               title: '零星收费项配置',
-              typeName: 'config-sporadic-config',
+              typeName: 'config-sporadic-config-category',
             },
           },
           {

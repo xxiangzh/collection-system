@@ -96,7 +96,9 @@
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
+                      orderBuzCode: '03',
                     },
+                    typeName: 'config-sporadic-config-category',
                   });
                 }
                 this.$emit('input', false);

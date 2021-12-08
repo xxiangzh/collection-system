@@ -131,7 +131,7 @@
       },
 
       selectRow(rows) {
-        this.shareMonthIdList = rows.map((item) => item.shareRuleId);
+        this.shareMonthIdList = rows.map((item) => item.shareMonthRecordId);
       },
 
       handleComputed() {

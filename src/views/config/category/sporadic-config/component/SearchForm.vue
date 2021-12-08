@@ -15,12 +15,13 @@
         listTypeInfo: {},
         formData: {
           data: {
-            name: '',
+            productName: '',
+            orderBuzCode: '03',
           },
           fieldList: [
             {
               label: '收费项',
-              value: 'name',
+              value: 'productName',
               type: 'input',
               el: {
                 clearable: true,
