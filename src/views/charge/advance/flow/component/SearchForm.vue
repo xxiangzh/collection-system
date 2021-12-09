@@ -1,5 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -26,8 +31,9 @@
             },
             {
               label: '收款时间',
-              value: 'businessTime',
+              value: 'chargeTime',
               type: 'date',
+              event: 'chargeTime',
               hidden: true,
               el: {
                 clearable: true,
@@ -37,7 +43,7 @@
             },
             {
               label: '付款方式',
-              value: 'advanceType',
+              value: 'payChannel',
               type: 'select',
               hidden: true,
               list: 'payingChannelList',
@@ -56,6 +62,18 @@
     },
     async created() {
       this.$set(this.listTypeInfo, 'payingChannelList', await useDictionary('PAYCHL'));
+    },
+    methods: {
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
