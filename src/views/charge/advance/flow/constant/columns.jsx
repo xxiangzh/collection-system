@@ -1,7 +1,10 @@
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
 export const COLUMNS = [
   {
     type: 'selection',
-    width: 60
+    width: 60,
+    selectable: (row) => (row.checkStatus === 'NOAPPROVE' ? true : false),
   },
   {
     label: '物业项目',
@@ -30,46 +33,45 @@ export const COLUMNS = [
   },
   {
     label: '付款方式',
-    prop: 'advanceTypeText',
+    prop: 'payChannelText',
     showOverflowTooltip: true,
   },
   {
     label: '收款时间',
-    prop: 'businessTime',
+    prop: 'chargeTime',
+    width: 160,
     showOverflowTooltip: true,
   },
   {
     label: '业务单据号',
-    prop: 'businessNo',
+    prop: 'no',
+    width: 200,
     showOverflowTooltip: true,
   },
   {
     label: '审核状态',
-    prop: 'collectionStatusText',
+    prop: 'checkStatusText',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      switch (row.collectionStatus) {
-        case 'NO_COLLECT':
-          row.collectionStatusText = '';
+      switch (row.checkStatus) {
+        case 'NOAPPROVE':
+          row.checkStatus = '';
           break;
-        case 'COLLECTING':
-          row.collectionStatusText = 'warning';
+        case 'APPROVED':
+          row.checkStatus = 'success';
           break;
-        case 'SUCCESS':
-          row.collectionStatusText = 'success';
-          break;
-        case 'FAILED':
-          row.collectionStatusText = 'error';
+        case 'REJECTED':
+          row.checkStatus = 'error';
           break;
         default:
           break;
       }
-      return <ElmBadge status={row.collectionStatusBadge} text={row.collectionStatusText} />;
+      return <ElmBadge status={row.collectionStatusText} text={row.checkStatusText} />;
     },
   },
   {
     label: '月结月份',
-    prop: '',
+    prop: 'closeMonth',
     showOverflowTooltip: true,
   },
 ];

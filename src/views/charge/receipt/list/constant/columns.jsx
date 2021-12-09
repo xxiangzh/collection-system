@@ -1,0 +1,74 @@
+export const COLUMNS = [
+  {
+    label: '物业项目',
+    prop: 'projectName',
+    fixed: 'left',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收据号',
+    prop: 'no',
+    fixed: 'left',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收据状态',
+    prop: '',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '业务单据号',
+    prop: 'serialNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收款类型',
+    prop: 'businessText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productNames',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费对象',
+    prop: 'chargeObjectName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '手机号',
+    prop: 'customerMobile',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '实收金额',
+    prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '付款方式',
+    prop: 'payChannelText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收款人员',
+    prop: 'chargeEmployeeName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '生成时间',
+    prop: 'createTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '备注',
+    prop: 'remark',
+    showOverflowTooltip: true,
+  },
+];
