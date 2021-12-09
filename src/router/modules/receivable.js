@@ -24,14 +24,14 @@ export default [
           typeName: 'receivable-detail',
         },
       },
-      {
-        path: '/receivable/arrearage',
-        component: () => import('@/views/receivable/arrearage/index.vue'),
-        meta: {
-          title: '实时欠费',
-          typeName: 'receivable-arrearage',
-        },
-      },
+      // {
+      //   path: '/receivable/arrearage',
+      //   component: () => import('@/views/receivable/arrearage/index.vue'),
+      //   meta: {
+      //     title: '实时欠费',
+      //     typeName: 'receivable-arrearage',
+      //   },
+      // },
       {
         path: '/receivable/falsify/layout',
         redirect: '/receivable/falsify',

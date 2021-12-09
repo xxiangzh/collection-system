@@ -25,55 +25,55 @@ export default [
       //   },
       // },
       // 常规收款
-      {
-        path: '/charge/basic/layout',
-        redirect: '/charge/basic',
-        meta: {
-          title: '常规收款管理',
-        },
-      },
-      {
-        path: '/charge/basic',
-        redirect: '/charge/basic/collect',
-        component: () => import('@/layouts/horizontalLayout.vue'),
-        meta: {
-          isHidden: true,
-          activeMenu: '/charge/basic/layout',
-          tabsEnum: tabsEnum.basic,
-        },
-        children: [
-          {
-            path: '/charge/basic/collect',
-            component: () => import('@/views/charge/basic/collect/index.vue'),
-            meta: {
-              title: '常规收款单',
-              typeName: 'charge-basic-collect',
-              activeMenu: '/charge/basic/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/basic/refund',
-            component: () => import('@/views/charge/basic/refund/index.vue'),
-            meta: {
-              title: '常规退款单',
-              typeName: 'charge-basic-refund',
-              activeMenu: '/charge/basic/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/basic/adjust',
-            component: () => import('@/views/charge/basic/adjust/index.vue'),
-            meta: {
-              title: '常规调账单',
-              typeName: 'charge-basic-adjust',
-              activeMenu: '/charge/basic/layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
-      },
+      // {
+      //   path: '/charge/basic/layout',
+      //   redirect: '/charge/basic',
+      //   meta: {
+      //     title: '常规收款管理',
+      //   },
+      // },
+      // {
+      //   path: '/charge/basic',
+      //   redirect: '/charge/basic/collect',
+      //   component: () => import('@/layouts/horizontalLayout.vue'),
+      //   meta: {
+      //     isHidden: true,
+      //     activeMenu: '/charge/basic/layout',
+      //     tabsEnum: tabsEnum.basic,
+      //   },
+      //   children: [
+      //     {
+      //       path: '/charge/basic/collect',
+      //       component: () => import('@/views/charge/basic/collect/index.vue'),
+      //       meta: {
+      //         title: '常规收款单',
+      //         typeName: 'charge-basic-collect',
+      //         activeMenu: '/charge/basic/layout',
+      //         isHiddenTitle: true,
+      //       },
+      //     },
+      //     {
+      //       path: '/charge/basic/refund',
+      //       component: () => import('@/views/charge/basic/refund/index.vue'),
+      //       meta: {
+      //         title: '常规退款单',
+      //         typeName: 'charge-basic-refund',
+      //         activeMenu: '/charge/basic/layout',
+      //         isHiddenTitle: true,
+      //       },
+      //     },
+      //     {
+      //       path: '/charge/basic/adjust',
+      //       component: () => import('@/views/charge/basic/adjust/index.vue'),
+      //       meta: {
+      //         title: '常规调账单',
+      //         typeName: 'charge-basic-adjust',
+      //         activeMenu: '/charge/basic/layout',
+      //         isHiddenTitle: true,
+      //       },
+      //     },
+      //   ],
+      // },
       // 零星
       {
         path: '/charge/sporadic/layout',

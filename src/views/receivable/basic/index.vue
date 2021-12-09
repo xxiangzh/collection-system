@@ -86,7 +86,7 @@
           // 欠费明细
           case 'detail':
             this.uData = { ...row };
-            this.dialogDetailShow = true;
+            this.dialogArrearageShow = true;
             break;
           // 应收
           case 'receivable-total':
@@ -102,7 +102,8 @@
             break;
           // 未收
           case 'uncollected':
-            console.log('uncollected');
+          case 'arrearage-current':
+          case 'arrearage-previous':
             this.uData = { ...row, type: 'uncollected' };
             this.dialogReceivableShow = true;
             break;
