@@ -12,7 +12,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  childrenList: 'fee/product/list',
+  childrenList: 'fee/product/listByProjectId',
   updateProduct: 'fee/product/update',
   saveProduct: 'fee/product/save',
 };

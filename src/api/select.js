@@ -79,7 +79,7 @@ export default {
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/fee/product/list`,
+      url: `${base}/fee/product/listByProjectId`,
       method: 'post',
       data: {
         ...data,
@@ -91,6 +91,22 @@ export default {
   meterfeeList(data) {
     return request({
       url: `${base}/meter/house/reading/getProductList`,
+      method: 'post',
+      data,
+    });
+  },
+  // 未关联的子类别
+  relationfeeList(data) {
+    return request({
+      url: `${base}/fee/product/relation/product/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 已关联的子类别
+  relationCancelfeeList(data) {
+    return request({
+      url: `${base}/fee/product/relation/product/cancel/list`,
       method: 'post',
       data,
     });

@@ -8,22 +8,6 @@ export default [
       title: '收费管理',
     },
     children: [
-      // {
-      //   path: '/charge/wx-config',
-      //   component: () => import('@/views/charge/wx-config/index.vue'),
-      //   meta: {
-      //     title: '公众号配置',
-      //     typeName: 'receivable-wx-config',
-      //   },
-      // },
-      // {
-      //   path: '/charge/monthly',
-      //   component: () => import('@/views/charge/monthly/index.vue'),
-      //   meta: {
-      //     title: '月结管理',
-      //     typeName: 'receivable-monthly',
-      //   },
-      // },
       // 常规收款
       // {
       //   path: '/charge/basic/layout',
@@ -239,46 +223,6 @@ export default [
           title: '月结管理',
           typeName: 'charge-monthclose',
         },
-      },
-      // 收据管理
-      {
-        path: '/charge/receipt-layout',
-        redirect: '/charge/receipt',
-        meta: {
-          title: '收据管理',
-        },
-      },
-      {
-        path: '/charge/receipt',
-        redirect: '/charge/receipt/list',
-        component: () => import('@/layouts/horizontalLayout.vue'),
-        meta: {
-          isHidden: true,
-          activeMenu: '/charge/receipt-layout',
-          tabsEnum: tabsEnum.receipt,
-        },
-        children: [
-          {
-            path: '/charge/receipt/list',
-            component: () => import('@/views/charge/receipt/list/index.vue'),
-            meta: {
-              title: '收据清单',
-              typeName: 'charge-receipt-list',
-              activeMenu: '/charge/receipt-layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/receipt/seal',
-            component: () => import('@/views/charge/receipt/seal/index.vue'),
-            meta: {
-              title: '电子印章',
-              typeName: 'charge-receipt-seal',
-              activeMenu: '/charge/receipt-layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
       },
     ],
   },

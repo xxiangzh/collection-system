@@ -15,7 +15,7 @@
           </el-tabs>
         </div>
         <div v-if="pageType === 'room'">
-          <search-form @search="handleSearch"></search-form>
+          <search-form @search="handleSearch" isCancel></search-form>
         </div>
         <elm-table
           border

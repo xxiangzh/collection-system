@@ -61,7 +61,7 @@
           {
             label: '业主名称',
             showOverflowTooltip: true,
-            minWidth: 130,
+            width: 100,
             prop: 'ownerName',
             render: (h, { row }) => {
               return (
