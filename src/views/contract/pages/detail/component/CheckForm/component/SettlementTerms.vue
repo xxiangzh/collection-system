@@ -62,9 +62,9 @@
         <el-input
           :disabled="$route.meta.typeName === 'detail'"
           placeholder="请输入续约时长"
-          type="number"
+          type="text"
           :value="formData.data.autoRenewTerm"
-          @input="(val) => $set(formData.data, 'autoRenewTerm', val)"
+          @input="(val) => $set(formData.data, 'autoRenewTerm', val.replace(/\D/g, ''))"
         >
           <template slot="append">个月</template>
         </el-input>

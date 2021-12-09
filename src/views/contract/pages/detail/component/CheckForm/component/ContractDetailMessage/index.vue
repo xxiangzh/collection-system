@@ -237,9 +237,19 @@
       ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
+        const newArr = val.filter(
+          (vItem) =>
+            !this.formData.data.items.find(
+              (it) =>
+                it.spaceId === vItem.spaceId ||
+                it.planHouseId === vItem.spaceId ||
+                it.manageHouseId === vItem.spaceId ||
+                it.planHouseId === vItem.spaceId
+            )
+        );
         this.$set(this.formData.data, 'items', [
           ...this.formData.data.items,
-          ...val.map((i, index) => {
+          ...newArr.map((i, index) => {
             return {
               ...i,
               startDate: this.formData.data.startDate,
