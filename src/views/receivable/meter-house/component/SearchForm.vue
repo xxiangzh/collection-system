@@ -158,7 +158,7 @@
       async getBuildingsList() {
         this.listTypeList.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
-          params: { projectId: useProject().projectId },
+          params: { projectId: this.formData.data.projectId },
           keepRest: true,
           alias: { label: ['name', 'unitName'], value: 'id' },
         });
@@ -167,15 +167,14 @@
       async getFeeList(key) {
         this.listTypeList.feeList = await this.getSelectData({
           apiName: 'meterfeeList',
-          params: { projectId: useProject().projectId },
+          params: { projectId: this.formData.data.projectId },
           alias: { label: 'productName', value: 'productId' },
         });
-        console.log(this.listTypeList.feeList, 'this.listTypeList.feeList');
         // 收费项默认第一个
         const feeIds = Object.keys(this.listTypeList.feeList);
         this.formData.data.productId = feeIds.length ? feeIds[0] : '';
         sessionStorage.setItem('productId', this.formData.data.productId);
-        console.log(this.formData.data, 'this.formData.data');
+        if (!this.formData.data.productId) return false;
         if (key === 'immediate') useSearch(this.formData.data);
       },
       async handleClick(evName) {

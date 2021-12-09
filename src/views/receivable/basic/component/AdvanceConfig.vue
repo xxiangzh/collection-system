@@ -82,8 +82,9 @@
           >元</div
         >
         <div>
-          <el-button type="primary" @click="handleClick('scan')">扫码支付</el-button>
-          <el-button @click="handleClick('cash')">现金支付</el-button>
+          <el-button type="primary" @click="handleClick('isWxScan')">微信扫码支付</el-button>
+          <el-button type="primary" @click="handleClick('isAlipayScan')">支付宝扫码支付</el-button>
+          <el-button @click="handleClick('isCashPay')">现金支付</el-button>
         </div>
       </div>
     </span>
@@ -223,7 +224,7 @@
         });
         if (flag) return this.$message.error('已选择的收费项,请填写完整！');
         // 拉取账单
-        const { accountPayRequestParam } = await advancePay({
+        const { accountPayRequestParam, amount } = await advancePay({
           chargeChannel: 'COMMUNITY_CODE_PLATE',
           chargeDetails,
           chargeObjectId: this.form.chargeObjectId,
@@ -233,22 +234,22 @@
           remark: this.remark,
           isCashPay: type === 'isCashPay',
         });
-        // 获取支付码
-        const payRequestParam = { ...accountPayRequestParam.payRequestParam, paySubChannel: 'wx_pub_qr', openId: null };
-
-        this.uData = { ...this.form, isScan: type === 'isScan', payRequestParam };
+        // 处理支付凭证
+        const payRequestParam = {
+          ...accountPayRequestParam?.payRequestParam,
+          paySubChannel: type === 'isWxScan' ? 'wx_pub_qr' : 'alipay_qr',
+          openId: null,
+        };
+        this.uData = { ...this.form, type, payRequestParam, amount };
         this.dialogPayShow = true;
       },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
-          case 'scan':
-            this.uData = { isScan: true };
-            this.advancePay('isScan');
-            break;
-          case 'cash':
-            this.uData = { isScan: false };
-            this.advancePay('isCashPay');
+          case 'isWxScan':
+          case 'isAlipayScan':
+          case 'isCashPay':
+            this.advancePay(evName);
             break;
           case 'cancel':
             this.$emit('input', false);
