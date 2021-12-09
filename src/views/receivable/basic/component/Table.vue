@@ -1,4 +1,6 @@
 <template>
+  <!-- :summary-method="getSummaries" -->
+  <!-- show-summary -->
   <div class="table receivable-basic">
     <elm-table
       border
@@ -10,11 +12,9 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="id"
-      :summary-method="getSummaries"
-      show-summary
       @selection-change="handleSelectionChange"
       v-loading="isLoading"
-      max-height="530px"
+      max-height="630px"
     />
   </div>
 </template>
@@ -64,10 +64,9 @@
             minWidth: 130,
             prop: 'ownerName',
             render: (h, { row }) => {
-              // row.ownerInfo = [row];
               return (
                 <el-popover placement="right" width="400" trigger="hover">
-                  <el-table data={row.ownerInfo} class="table">
+                  <el-table data={[row]} class="table">
                     <el-table-column property="ownerName" label="业主名称"></el-table-column>
                     <el-table-column property="ownerMobile" label="联系电话"></el-table-column>
                     <el-table-column property="ownerWeChatNo" label="微信号"></el-table-column>
@@ -84,73 +83,96 @@
             label: '应收总额',
             showOverflowTooltip: true,
             prop: 'receiveAmount',
-            render: (h, { row }) => (
-              <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
-                {row.receiveAmount}
-              </el-button>
-            ),
+            render: (h, { row }) =>
+              row.receiveAmount !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
+                  {row.receiveAmount}
+                </el-button>
+              ) : (
+                <span>{row.receiveAmount}</span>
+              ),
           },
           {
             label: '实收总额',
             prop: 'chargeAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
-                {row.chargeAmount}
-              </el-button>
-            ),
+            render: (h, { row }) =>
+              row.chargeAmount !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
+                  {row.chargeAmount}
+                </el-button>
+              ) : (
+                <span>{row.chargeAmount}</span>
+              ),
           },
           {
             label: '预收余额',
             prop: 'advanceBalanceAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <el-button type="text" on-click={() => this.$emit('action', 'advance-balance', row)}>
-                {row.advanceBalanceAmount}
-              </el-button>
-            ),
+            render: (h, { row }) =>
+              row.advanceBalanceAmount !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'advance-balance', row)}>
+                  {row.advanceBalanceAmount}
+                </el-button>
+              ) : (
+                <span>{row.advanceBalanceAmount}</span>
+              ),
           },
           {
             label: '本月欠费',
             prop: 'currentMonthOwingAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span on-click={() => this.$emit('action', 'arrearage-current', row)}>{row.currentMonthOwingAmount}</span>
-            ),
+            render: (h, { row }) =>
+              row.currentMonthOwingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
+                  {row.currentMonthOwingAmount}
+                </span>
+              ) : (
+                <span>{row.currentMonthOwingAmount}</span>
+              ),
           },
           {
             label: '往月欠费',
             prop: 'pastOwingAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
-                {row.pastOwingAmount}
-              </span>
-            ),
+            render: (h, { row }) =>
+              row.pastOwingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
+                  {row.pastOwingAmount}
+                </span>
+              ) : (
+                <span>{row.pastOwingAmount}</span>
+              ),
           },
           {
             label: '违约金',
             prop: 'totalPenaltyAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
-                {row.totalPenaltyAmount}
-              </span>
-            ),
+            render: (h, { row }) =>
+              row.totalPenaltyAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
+                  {row.totalPenaltyAmount}
+                </span>
+              ) : (
+                <span>{row.totalPenaltyAmount}</span>
+              ),
           },
           {
             label: '未收合计',
             prop: 'totalOwingAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
-                {row.totalOwingAmount}
-              </span>
-            ),
+            render: (h, { row }) =>
+              row.totalOwingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
+                  {row.totalOwingAmount}
+                </span>
+              ) : (
+                <span>{row.totalOwingAmount}</span>
+              ),
           },
           {
             label: '操作',
-            width: 220,
+            width: 170,
             fixed: 'right',
             render: (h, { row }) => {
               return (
