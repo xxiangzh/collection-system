@@ -33,7 +33,7 @@ const urls = {
   'config-sporadic-config-category': 'fee/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
-  'charge-collection-manage': '/chr/charge/pageCollection',
+  'charge-collection-manage': 'chr/charge/pageCollection',
   'charge-collection-sign': 'chr/collectioncontract/page',
   'contract-check': 'contract/common/page',
   'contract-multi': 'contract/multi/page',

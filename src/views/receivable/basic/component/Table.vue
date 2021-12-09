@@ -45,7 +45,6 @@
     },
     data() {
       return {
-        // tableData: [{ amount: 10 }, { amount: 2 }],
         columns: [
           {
             type: 'selection',
