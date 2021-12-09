@@ -1,7 +1,7 @@
 <template>
   <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="450px">
     <div class="el-form-item--small el-form-item"
-      >物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectText : '' }}</div
+      >物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div
     >
     <div class="el-form-item--small el-form-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
     <div class="el-form-item--small el-form-item">{{ dialogData.title }}条数：{{ dialogData.data.length }}</div>
@@ -34,7 +34,7 @@
     watch: {
       'dialogData.data': {
         handler() {
-          const dateArr = this.dialogData.data.map((item) => new Date(item.businessTime).getTime()).sort((a, b) => a - b);
+          const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
           this.startDate = formatTime(new Date(dateArr[0]), '{y}-{m}-{d}');
           this.endDate = formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}');
           this.sum =

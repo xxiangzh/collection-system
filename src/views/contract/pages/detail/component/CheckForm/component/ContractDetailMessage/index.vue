@@ -28,9 +28,9 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
-  import Api from '../../service/api';
 
   export default {
     // 合同详细信息
@@ -78,7 +78,7 @@
                       this.$set(row, column.property, val);
                     }}
                   >
-                    {this.feeList.map(({ label, value }) => {
+                    {Object.values(this.feeList).map(({ label, value }) => {
                       return <el-option key={value} label={label} value={value}></el-option>;
                     })}
                   </el-select>
@@ -229,21 +229,12 @@
     watch: {
       'formData.data.projectId': {
         async handler(id) {
-          if (id) {
-            const { data } = await Api.baseApi({ id }, 'feeList');
-            this.feeList = Object.keys(data).map((item) => {
-              return {
-                label: data[item],
-                value: item,
-              };
-            });
-          } else {
-            this.feeList = [];
-          }
+          this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: id, feeRuleId: 3 } });
         },
       },
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
         this.$set(this.formData.data, 'items', [
@@ -327,13 +318,7 @@
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
       if (this.formData.data.projectId) {
-        const { data } = await Api.baseApi({ projectId: this.formData.data.projectId }, 'feeList');
-        this.feeList = Object.keys(data).map((item) => {
-          return {
-            label: data[item],
-            value: item,
-          };
-        });
+        this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.data.projectId, feeRuleId: 3 } });
       }
     },
   };

@@ -4,9 +4,9 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  cancelCheck: 'chr/advance/cancelCheck',
-  check: 'chr/advance/check',
-  redHedge: 'chr/advance/redHedge',
+  cancelCheck: 'chr/charge/cancelCheck',
+  check: 'chr/charge/check',
+  redHedge: 'chr/charge/redHedge',
 };
 
 export default {

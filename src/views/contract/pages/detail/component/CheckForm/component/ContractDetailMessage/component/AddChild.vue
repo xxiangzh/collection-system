@@ -22,6 +22,7 @@
       label-width="100px"
     />
     <elm-table
+      v-loading="loading"
       border
       ref="tableRef"
       max-height="400"
@@ -53,6 +54,7 @@
     },
     data() {
       return {
+        loading: false,
         dialogVisible: true,
         curTab: '',
         tabArr: [],
@@ -132,7 +134,9 @@
         this.$refs.tableRef.clearSelection();
       },
       async searchFunc(params) {
+        this.loading = true;
         const { data } = await Api.coreApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
+        this.loading = false;
         this.tableData = data;
       },
       async getList() {

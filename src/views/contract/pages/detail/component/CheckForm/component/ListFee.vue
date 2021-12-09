@@ -97,12 +97,16 @@
                       type="number"
                       value={row[column.property]}
                       onInput={(val) => {
-                        this.$set(row, column.property, val);
-                        this.$set(
-                          row,
-                          'adjustedReceivableAmount',
-                          ((val ? parseFloat(val) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)).toFixed(2)
-                        );
+                        if (val.length < 7) {
+                          this.$set(row, column.property, val ? Number(val) : 0);
+                          this.$set(
+                            row,
+                            'adjustedReceivableAmount',
+                            ((val ? parseFloat(val) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)).toFixed(
+                              2
+                            )
+                          );
+                        }
                       }}
                     />
                   </el-form-item>

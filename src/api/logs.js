@@ -5,7 +5,7 @@ const { base } = service;
 
 const urls = {
   'charge-collection-sign': 'chr/collectioncontract/logs',
-  'charge-advance-flow': 'chr/advance/logs',
+  'charge-advance-flow': 'chr/charge/logs',
   'share-rule': '/shareRule/operationlog',
   'charge-monthclose': 'chr/monthclose/logs',
 };
