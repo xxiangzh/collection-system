@@ -11,7 +11,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  feeProductList: 'fee/product/list',
+  feeProductList: 'fee/product/listByProjectId',
   addChild: 'fee/product/save',
   editChild: 'fee/product/update',
   linkObject: 'fee/product/relation/object/page',

@@ -80,7 +80,7 @@ export async function adjustReceivable(params) {
 // 违约金调整
 export async function adjustLiquidated(params) {
   await Api.baseApi(params, 'adjustLiquidated');
-  Message.success('调整成功');
+  Message.success('减免违约金调整成功');
 }
 
 // 欠费明细

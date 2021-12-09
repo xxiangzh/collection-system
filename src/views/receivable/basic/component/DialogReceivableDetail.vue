@@ -1,3 +1,4 @@
+/* eslint-disable prefer-destructuring */
 <template>
   <el-dialog
     @close="handleClick('cancel')"
@@ -40,7 +41,7 @@
             max-height="500"
             class="dialogReceivableDetail-table-r"
             v-loading="loadingDetail"
-            key="receivableMonth"
+            key="id"
           />
         </el-col>
       </el-row>
@@ -236,29 +237,36 @@
       ...mapActions('selects', ['getSelectData']),
       handleAfresh() {
         this.getTableList();
-        this.setCurrent(this.activeRow);
-        this.getReceivableMonthDetail(this.activeRow);
       },
       async getTableList(init) {
         this.loading = true;
         this.tableData = await getReceivableMonthTotal(this.form);
         this.loading = false;
-        // 显示默认收费项
-        if (this.tableData.length && init) {
-          this.setCurrent(this.tableData[0]);
-          this.getReceivableMonthDetail(this.tableData[0]);
+        if (this.tableData.length) {
+          // eslint-disable-next-line prefer-destructuring
+          if (init) this.activeRow = this.tableData[0];
+          console.log(this.activeRow, 'this.activeRow');
+          this.setCurrent(this.activeRow);
           this.handleSelectionChange(this.tableData);
+          // debugger;
+          // await this.getReceivableMonthDetail(this.activeRow);
         }
       },
       setCurrent(row) {
-        this.activeRow = row;
+        console.log(row, 'rowrowrow');
         this.$refs.singleTable.setCurrentRow(row);
       },
+      // 单选选择
       async handleCurrentChange(val) {
+        // to do...val调了一次为null的情况
+        if (!val) return false;
         this.activeRow = val;
+        // debugger;
         this.getReceivableMonthDetail(val);
       },
       async getReceivableMonthDetail(val) {
+        // debugger;
+        console.log(val, 'val.receivableMonth');
         this.loadingDetail = true;
         this.tableDetailData = await getReceivableMonthDetail({
           ...val,
@@ -266,8 +274,8 @@
         });
         this.loadingDetail = false;
       },
+      // 多选计算总额
       handleSelectionChange(rows) {
-        console.log(rows, 'rows');
         this.amountTotal = rows.reduce((pre, cur) => {
           return pre.plus(cur.receivableTotalAmount || 0);
         }, Big(0));

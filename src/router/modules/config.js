@@ -155,14 +155,14 @@ export default [
               typeName: 'config-charge-code',
             },
           },
-          {
-            path: '/config/charge/account',
-            component: () => import('@/views/config/charge/account/index.vue'),
-            meta: {
-              title: '收款账户',
-              typeName: 'config-charge-account',
-            },
-          },
+          // {
+          //   path: '/config/charge/account',
+          //   component: () => import('@/views/config/charge/account/index.vue'),
+          //   meta: {
+          //     title: '收款账户',
+          //     typeName: 'config-charge-account',
+          //   },
+          // },
           {
             path: '/config/charge/monthclose',
             component: () => import('@/views/config/charge/monthclose/index.vue'),
