@@ -96,7 +96,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import Big from 'big.js';
   import Pay from './Pay.vue';
-  import { advanceDetails, advancePay, omsReq } from '../service/interactors.js';
+  import { advanceDetails, advancePay } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -223,7 +223,7 @@
         });
         if (flag) return this.$message.error('已选择的收费项,请填写完整！');
         // 拉取账单
-        const { accountPayRequestParams } = await advancePay({
+        const { accountPayRequestParam } = await advancePay({
           chargeChannel: 'COMMUNITY_CODE_PLATE',
           chargeDetails,
           chargeObjectId: this.form.chargeObjectId,
@@ -233,12 +233,10 @@
           remark: this.remark,
           isCashPay: type === 'isCashPay',
         });
-        console.log(accountPayRequestParams, 'accountPayRequestParams');
-        // eslint-disable-next-line prefer-destructuring
-        const payRequestParam = accountPayRequestParams[0].payRequestParam;
         // 获取支付码
-        await omsReq(JSON.stringify(payRequestParam));
-        this.uData = { ...this.form, isScan: type === 'isScan' };
+        const payRequestParam = { ...accountPayRequestParam.payRequestParam, paySubChannel: 'wx_pub_qr', openId: null };
+
+        this.uData = { ...this.form, isScan: type === 'isScan', payRequestParam };
         this.dialogPayShow = true;
       },
       // 处理表单点击事件

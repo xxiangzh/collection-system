@@ -8,7 +8,7 @@
     width="514px"
     append-to-body
   >
-    <div>
+    <div v-loading="isLoading">
       <div class="mb-20 pay-tip">
         <svg-icon name="warning"></svg-icon>
         <span v-if="form.isScan">请将如下收款码出示给客户，尽快完成支付</span>
@@ -17,10 +17,13 @@
       <ul class="pay-detail">
         <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
         <li><span class="mr-20">客户名称</span>{{ form.projectName }}</li>
-        <li><span class="mr-20">收费对象</span>A栋2单元6C</li>
-        <li><span class="mr-20">收款金额</span><span class="pay-detail-num">2000.00</span>元</li>
-        <li v-if="form.isScan"><span class="mr-20">支付单号</span>350102012030230103120302130230203</li>
-        <div class="pay-scan-img" v-if="form.isScan"></div>
+        <li><span class="mr-20">收费对象</span>{{ form.buildFloorRoom }}</li>
+        <li
+          ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.totalOwingAmount }}</span
+          >元</li
+        >
+        <li v-if="form.isScan"><span class="mr-20">支付单号</span>{{ form.orderNo }}</li>
+        <div class="pay-scan-img" v-if="form.isScan"><img width="100%" height="100%" v-qrcode="qrcode" /></div>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -31,7 +34,9 @@
 </template>
 
 <script lang="jsx">
+  import QRCode from 'qrcode';
   import { mapActions } from 'vuex';
+  import { omsReq } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -45,19 +50,30 @@
       return {
         dialogVisible: true,
         form: {},
+        qrcode: '',
+        isLoading: false,
       };
+    },
+    directives: {
+      async qrcode(el, binding) {
+        el.src = await QRCode.toDataURL(binding.value);
+      },
     },
     computed: {
       dialogTitle() {
         return this.form.isScan ? '扫码收款' : '现金收款';
       },
     },
-    created() {
+    async created() {
+      this.isLoading = true;
       this.form = {
         ...this.form,
         ...this.updateRow,
       };
-      console.log(this.form, 'this.form');
+      const data = await omsReq(JSON.stringify(this.form.payRequestParam));
+      this.form.orderNo = data.orderNo;
+      this.qrcode = data.credential.wx_pub_qr;
+      this.isLoading = false;
     },
     methods: {
       ...mapActions('updates', {
@@ -86,7 +102,6 @@
     &-scan-img {
       width: 180px;
       height: 180px;
-      background: #eee;
       margin: auto;
     }
     &-detail {
