@@ -82,8 +82,9 @@
           >元</div
         >
         <div>
-          <el-button type="primary" @click="handleClick('scan')">扫码支付</el-button>
-          <el-button @click="handleClick('cash')">现金支付</el-button>
+          <el-button type="primary" @click="handleClick('isWxScan')">微信扫码支付</el-button>
+          <el-button type="primary" @click="handleClick('isAlipayScan')">支付宝扫码支付</el-button>
+          <el-button @click="handleClick('isCashPay')">现金支付</el-button>
         </div>
       </div>
     </span>
@@ -96,7 +97,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import Big from 'big.js';
   import Pay from './Pay.vue';
-  import { advanceDetails, advancePay, omsReq } from '../service/interactors.js';
+  import { advanceDetails, advancePay } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -223,7 +224,7 @@
         });
         if (flag) return this.$message.error('已选择的收费项,请填写完整！');
         // 拉取账单
-        const { accountPayRequestParams } = await advancePay({
+        const { accountPayRequestParam, amount } = await advancePay({
           chargeChannel: 'COMMUNITY_CODE_PLATE',
           chargeDetails,
           chargeObjectId: this.form.chargeObjectId,
@@ -233,24 +234,22 @@
           remark: this.remark,
           isCashPay: type === 'isCashPay',
         });
-        console.log(accountPayRequestParams, 'accountPayRequestParams');
-        // eslint-disable-next-line prefer-destructuring
-        const payRequestParam = accountPayRequestParams[0].payRequestParam;
-        // 获取支付码
-        await omsReq(JSON.stringify(payRequestParam));
-        this.uData = { ...this.form, isScan: type === 'isScan' };
+        // 处理支付凭证
+        const payRequestParam = {
+          ...accountPayRequestParam?.payRequestParam,
+          paySubChannel: type === 'isWxScan' ? 'wx_pub_qr' : 'alipay_qr',
+          openId: null,
+        };
+        this.uData = { ...this.form, type, payRequestParam, amount };
         this.dialogPayShow = true;
       },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
-          case 'scan':
-            this.uData = { isScan: true };
-            this.advancePay('isScan');
-            break;
-          case 'cash':
-            this.uData = { isScan: false };
-            this.advancePay('isCashPay');
+          case 'isWxScan':
+          case 'isAlipayScan':
+          case 'isCashPay':
+            this.advancePay(evName);
             break;
           case 'cancel':
             this.$emit('input', false);
