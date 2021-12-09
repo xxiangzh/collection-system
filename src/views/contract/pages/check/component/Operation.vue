@@ -1,6 +1,13 @@
 <template>
   <div class="operate-button">
-    <el-tabs v-model="curTab" type="card" @tab-click="useSearch({ ...params, checkStatus: curTab })">
+    <el-tabs
+      v-model="curTab"
+      type="card"
+      @tab-click="
+        params = { ...params, checkStatus: curTab };
+        useSearch(params);
+      "
+    >
       <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
         <div slot="label">
           {{ label }}<span class="tabTotalCount">{{ total || 0 }}</span>

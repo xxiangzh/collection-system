@@ -41,6 +41,7 @@
   import { mapState, mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { SET_QUERY } from '@/store/mutation-types/common';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { COLUMNS, LOGS_COLUMNS } from '../constant/columns';
 
   export default {
@@ -77,7 +78,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  {this.curTab === 'APPROVED' && (
+                  {this.params.checkStatus === 'APPROVED' && (
                     <span>
                       <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.id)}>
                         查看
@@ -86,14 +87,19 @@
                         type="text"
                         size="medium"
                         style="margin-right: 10px"
-                        on-click={() => this.detailRoute('recheck', row.id)}
+                        on-click={() => this.handleCheck('recheck', row.id)}
                       >
-                        复审
+                        反审核
                       </el-button>
                     </span>
                   )}
-                  {this.curTab !== 'APPROVED' && (
-                    <el-button type="text" size="medium" on-click={() => this.detailRoute('check', row.id)}>
+                  {this.params.checkStatus !== 'APPROVED' && (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      on-click={() => this.detailRoute('check', row.id)}
+                      disabled={row.contractStatus === 'TERMINATED'}
+                    >
                       审核
                     </el-button>
                   )}
@@ -128,6 +134,11 @@
           ...typeData[type],
         };
         this.$set(this.dialogData, 'dialogVisible', true);
+      },
+      // 反审核
+      async handleCheck(type, id) {
+        await CommonApi.baseApi({ checkStatus: 'NOAPPROVE', contract: { id } }, type);
+        useSearch();
       },
     },
   };
