@@ -12,7 +12,8 @@ const { base, core } = service;
 
 const urls = {
   buildingTable: 'fee/product/relation/building/page',
-  roomTable: 'fee/product/relation/roomExclude/page',
+  roomTable: 'fee/product/relation/room/page',
+  roomCancelTable: 'fee/product/relation/room/cancel/page',
   parkIotTable: 'spc/parklot/page',
   // productsTable: 'fee/category/option/fee/categories-products',
   productDetailList: 'fee/product/details/list',
