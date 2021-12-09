@@ -214,7 +214,11 @@
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
         this.loadingLeft = true;
-        const { total, records } = await getTableList(this.pageType, { ...this.searchForm, ...this.params });
+        const { total, records } = await getTableList(this.pageType, {
+          ...this.searchForm,
+          ...this.params,
+          isCancel: this.isCancel,
+        });
         this.total = total;
         this.tableData = records;
         this.loadingLeft = false;
