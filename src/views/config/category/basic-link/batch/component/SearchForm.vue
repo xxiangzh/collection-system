@@ -47,6 +47,7 @@
     props: {
       isCancel: {
         type: Boolean,
+        default: false,
       },
     },
     data() {
