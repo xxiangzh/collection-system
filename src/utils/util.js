@@ -1,3 +1,4 @@
+import userApi from '@/api/user';
 /*
  * @Author: LenGxin
  * @Date: 2021-07-07 11:10:07
@@ -334,4 +335,10 @@ export function getSummaries(param, propArr, sumText = '总计') {
     sums[index] = values.reduce((pv, cv) => pv + cv).toFixed(2);
   });
   return sums;
+}
+
+// 获取client IP
+export async function getClientIP() {
+  const IP = await userApi.getClientIP();
+  console.log(IP);
 }
