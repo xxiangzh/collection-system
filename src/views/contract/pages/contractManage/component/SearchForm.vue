@@ -1,10 +1,11 @@
 <template>
   <search-form-prefix
-    ref="seac"
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
     :initSearch="false"
+    :initProjectId="true"
+    @handleEvent="handleEvent"
   />
 </template>
 
@@ -40,6 +41,18 @@
     },
     async created() {
       this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
+    },
+    methods: {
+      handleEvent(type, val) {
+        switch (type) {
+          case 'agreeDate':
+            this.$set(this.formData.data, 'agreeDateStart', val[0]);
+            this.$set(this.formData.data, 'agreeDateEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
