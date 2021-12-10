@@ -13,6 +13,7 @@ const urls = {
   planhouseList: 'spc/planhouse/list',
   deleteByContractId: 'contract/common/deleteByContractId',
   deleteByPreviewId: 'contract/common/deleteByPreviewId',
+  deleteItemId: 'contract/common/deleteItemId',
   getOwnerName: 'psn/owner/getBySpace',
   checkItems: 'contract/common/checkItems',
 };

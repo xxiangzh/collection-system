@@ -10,3 +10,8 @@ isValidIdcard.pattern =
 export const isValidPhone = (password) => isValidPhone.pattern.test(password);
 /** 手机号验证的正则表达式 */
 isValidPhone.pattern = /^1[3-9]\d{9}$/;
+
+/** 是否为数字 */
+/** (0 | 正数 | 正小数 | 负数 | 负小数) */
+export const isNum = (num) => isNum.pattern.test(num);
+isNum.pattern = /^(0|[1-9][0-9]*|([1-9]\d*|0)\.\d*|\-(0|[1-9]([0-9]*)|)|\-(0|[1-9]([0-9]*))\.\d*)$/;
