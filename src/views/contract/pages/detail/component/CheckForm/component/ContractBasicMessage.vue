@@ -38,22 +38,16 @@
       <template v-slot:form-attachmentUrls>
         <UploadFile
           :disabled="$route.meta.typeName === 'detail'"
-          tipText="注：支持文件格式（.jpg 、.png、.docx、.pdf、.pptx）"
-          accept=".jpg, .png, .doc, .docx, .pdf, .pptx, .ppt"
-          :acceptList="[
-            'application/pdf',
-            'application/msword',
-            'application/vnd.ms-powerpoint',
-            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-            'image/png',
-            'image/jpeg',
-          ]"
-          acceptListMessage="附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式"
+          tipText="注：支持文件格式（.pdf）"
+          accept=".pdf"
+          :acceptList="['application/pdf']"
+          acceptListMessage="附件只允许.pdf格式"
           :file-list="formData.data.attachmentUrlsFileList"
           @getFileList="
             (val) => {
               $set(formData.data, 'attachmentUrlsFileList', val);
               $set(formData.data, 'attachmentUrls', val.map((item) => `${item.name}+++++${item.url}`).join(','));
+              formData.ref.ContractBasicMessage.validateField('attachmentUrls');
             }
           "
         >
@@ -90,8 +84,6 @@
   import { useProjectList } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { formatTime, deepClone } from '@/utils/util';
-  import { fileUrl } from '@/api/upload';
-  import { getToken } from '@/utils/auth';
   import { isValidPhone } from '@/utils/validate';
   import UploadFile from '@/components/UploadFile/index.vue';
   import { FIELD_LIST_BASIC_MESSAGE, FIELD_LIST_RENTER } from '../constant/fields';
@@ -108,7 +100,6 @@
     },
     data() {
       return {
-        fileUrl,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
         listTypeInfoList: {
           projectList: {},
@@ -133,13 +124,6 @@
           fieldList: FIELD_LIST_RENTER,
         },
       };
-    },
-    computed: {
-      headers() {
-        return {
-          Authorization: `bearer ${getToken()}`,
-        };
-      },
     },
     watch: {
       'formData.data.startEndDate': {

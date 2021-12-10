@@ -87,9 +87,9 @@
                         type="text"
                         size="medium"
                         style="margin-right: 10px"
-                        on-click={() => this.handleCheck('recheck', row.id)}
+                        on-click={() => this.detailRoute('recheck', row.id)}
                       >
-                        反审核
+                        复审
                       </el-button>
                     </span>
                   )}

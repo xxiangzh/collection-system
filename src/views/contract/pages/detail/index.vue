@@ -48,7 +48,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
-  import { diffDate } from '@/utils/util';
+  import { diffDate, formatTime } from '@/utils/util';
   import Api from './service/api';
   import checkForm from './component/CheckForm/index.vue';
 
@@ -81,6 +81,12 @@
                 trigger: 'blur',
               },
             ],
+            attachmentUrls: [
+              {
+                required: true,
+                message: '请上传附件！',
+              },
+            ],
           },
         },
       };
@@ -101,6 +107,7 @@
         this.formList = [1, 2, 3, 4];
         this.$set(this.formData, 'data', {
           ...this.formData.data,
+          agreeDate: formatTime(new Date()),
           attachmentUrlsFileList: [],
           invoiceAttachmentUrlsFileList: [],
           isCollection: false,
