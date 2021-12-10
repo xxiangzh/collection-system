@@ -31,6 +31,7 @@
   import { mapActions } from 'vuex';
   import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
+  import Api from '../../service/api';
 
   export default {
     // 合同详细信息
@@ -263,8 +264,12 @@
           }),
         ]);
       },
-      del() {
+      async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
+        await Api.baseApi(
+          this.selectArr.map((item) => item.id),
+          'deleteItemId'
+        );
         this.$set(this.formData.data, 'items', arr);
         this.$route.meta.typeName !== 'add' && this.updateFee();
         this.$forceUpdate();

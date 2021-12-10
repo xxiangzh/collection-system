@@ -8,7 +8,7 @@
         :name="queryStatus"
       >
         <div slot="label">
-          {{ queryStatusText }}<span class="tabTotalCount">{{ total }}</span>
+          {{ queryStatusText }}<span class="tabTotalCount" v-if="queryStatus === 'RENEWING'">{{ total }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>

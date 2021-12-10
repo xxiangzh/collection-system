@@ -10,7 +10,7 @@
     >
       <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
         <div slot="label">
-          {{ label }}<span class="tabTotalCount">{{ total || 0 }}</span>
+          {{ label }}<span class="tabTotalCount" v-if="value === 'NOAPPROVE'">{{ total || 0 }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>

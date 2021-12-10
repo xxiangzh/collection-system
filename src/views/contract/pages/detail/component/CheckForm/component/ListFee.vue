@@ -33,6 +33,7 @@
 
 <script lang="jsx">
   import { formatTime, getMonthDays, getSummaries } from '@/utils/util';
+  import { isNum } from '@/utils/validate';
   import Api from '../service/api';
 
   export default {
@@ -94,18 +95,30 @@
                 return (
                   <el-form-item prop={column.property}>
                     <el-input
-                      type="number"
+                      type="text"
                       value={row[column.property]}
+                      onBlur={(e) =>
+                        this.$set(row, column.property, !e.target.value || Number(e.target.value) === 0 ? 0 : e.target.value)
+                      }
                       onInput={(val) => {
-                        if (val.length < 7) {
-                          this.$set(row, column.property, val ? Number(val) : 0);
-                          this.$set(
-                            row,
-                            'adjustedReceivableAmount',
-                            ((val ? parseFloat(val) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)).toFixed(
-                              2
-                            )
-                          );
+                        if (isNum(val) || val === '') {
+                          let VALUE = row[column.property];
+                          // 当调整值 + 应缴 小于0， 调整值设为0
+                          if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
+                            VALUE = 0 - row.receivableAmount;
+                          } else if (val.length < 7) {
+                            VALUE = val;
+                          }
+                          this.$set(row, column.property, VALUE);
+                          if (VALUE !== '-') {
+                            this.$set(
+                              row,
+                              'adjustedReceivableAmount',
+                              (
+                                (VALUE ? parseFloat(VALUE) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)
+                              ).toFixed(2)
+                            );
+                          }
                         }
                       }}
                     />

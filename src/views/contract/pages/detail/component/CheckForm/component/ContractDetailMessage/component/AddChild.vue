@@ -71,7 +71,7 @@
             width: 50,
           },
           {
-            label: '楼层单元',
+            label: '楼栋单元',
             prop: 'buildingName',
           },
         ],
@@ -135,6 +135,7 @@
       },
       async searchFunc(params) {
         this.loading = true;
+        if (this.curTab === '1') params.manageAttribute = 'MANAGED';
         const { data } = await Api.coreApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
         this.loading = false;
         this.tableData = data;
