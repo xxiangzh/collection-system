@@ -6,6 +6,7 @@
     class="normal-dialog advanceConfig"
     :visible.sync="dialogVisible"
     width="548px"
+    top="20px"
   >
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -38,8 +39,12 @@
                   ></el-input-number>
                 </el-form-item>
                 <div v-else>
+                  <div class="mb-20" v-if="i.arrears"
+                    ><span class="mr-20 collapse-content-label">欠款</span>
+                    <span class="waring-color">{{ i.arrears }} 元</span></div
+                  >
                   <div class="mb-20"><span class="mr-20 collapse-content-label">单价</span> {{ i.price }} 元/月</div>
-                  <div class="flex-center">
+                  <div class="flex-center mb-20">
                     <span class="mr-15 collapse-content-label">选择月份</span>
                     <div class="flex-center tag-radio">
                       <el-radio v-model="i.month" :label="3" border size="medium" @change="(val) => handleRadioChange(val, i)"
@@ -63,6 +68,7 @@
                       ></el-input-number>
                     </div>
                   </div>
+                  <div><span class="mr-20 collapse-content-label">本地预收</span> {{ i.receivableAmount }} 元</div>
                 </div>
               </div>
             </el-collapse-item>
@@ -95,6 +101,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
+  // import { getClientIP } from '@/utils/util';
   import Big from 'big.js';
   import Pay from './Pay.vue';
   import { advanceDetails, advancePay } from '../service/interactors.js';
@@ -181,7 +188,8 @@
       },
       handleInputChange(val, row) {
         // 计算小计
-        row.amount = Big(val || 0).times(row.price);
+        row.receivableAmount = Big(val || 0).times(row.price);
+        row.amount = Big(row.receivableAmount || 0).add(row.arrears || 0);
         // 计算总金额
         this.countAmount();
       },
@@ -192,7 +200,8 @@
           this.checkboxActive.push(row.accountId);
         }
         // 计算小计
-        row.amount = Big(val).times(row.price);
+        row.receivableAmount = Big(val || 0).times(row.price);
+        row.amount = Big(row.receivableAmount || 0).add(row.arrears || 0);
         // 计算总金额
         this.countAmount();
         // 与input联动
@@ -234,6 +243,7 @@
           remark: this.remark,
           isCashPay: type === 'isCashPay',
         });
+        // const data = await getClientIP();
         // 处理支付凭证
         const payRequestParam = {
           ...accountPayRequestParam?.payRequestParam,

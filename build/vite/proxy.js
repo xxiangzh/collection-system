@@ -17,5 +17,6 @@ export function createProxy(list) {
       ...(isHttps ? { secure: false } : {}),
     };
   }
+  console.log(ret, 'ret');
   return ret;
 }

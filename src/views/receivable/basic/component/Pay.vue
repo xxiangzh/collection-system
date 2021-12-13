@@ -23,7 +23,7 @@
           >元</li
         >
         <li v-if="isScan"><span class="mr-20">支付单号</span>{{ form.orderNo }}</li>
-        <div class="pay-scan-img" v-if="isScan"><img width="100%" height="100%" v-qrcode="qrcode" /></div>
+        <div class="pay-scan-img" v-if="isScan"><vue-qr :text="qrcode" :size="180"></vue-qr></div>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -34,7 +34,7 @@
 </template>
 
 <script lang="jsx">
-  import QRCode from 'qrcode';
+  import vueQr from 'vue-qr';
   import { omsReq } from '../service/interactors.js';
 
   export default {
@@ -44,6 +44,9 @@
         type: Object,
         default: () => {},
       },
+    },
+    components: {
+      vueQr,
     },
     data() {
       return {
@@ -58,11 +61,6 @@
         qrcode: '',
         isLoading: false,
       };
-    },
-    directives: {
-      async qrcode(el, binding) {
-        el.src = await QRCode.toDataURL(binding.value);
-      },
     },
     computed: {
       dialogTitle() {

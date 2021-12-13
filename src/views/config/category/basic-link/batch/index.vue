@@ -15,7 +15,7 @@
           </el-tabs>
         </div>
         <div v-if="pageType === 'room'">
-          <search-form @search="handleSearch" isCancel></search-form>
+          <search-form @search="handleSearch" :isCancel="isCancel"></search-form>
         </div>
         <elm-table
           border
@@ -106,7 +106,6 @@
             prop: 'magnification',
             width: 120,
             render: (h, { row }) => {
-              if (row.isEnergy) row.magnification = 1;
               return row.isEnergy ? (
                 <el-input-number
                   size="mini"
@@ -228,6 +227,12 @@
         this.loadingRight = true;
         this.query.productIds = productIds;
         this.linkObjectTableData = await productDetailList(productIds);
+        this.linkObjectTableData = this.linkObjectTableData.map((i) => {
+          if (i.isEnergy) {
+            i.magnification = 1;
+          }
+          return i;
+        });
         this.dialogShow = false;
         this.loadingRight = false;
       },
