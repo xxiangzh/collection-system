@@ -10,7 +10,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '楼栋单元号',
+    label: '收费对象',
     value: 'buildFloorRoom',
     type: 'input',
     el: {

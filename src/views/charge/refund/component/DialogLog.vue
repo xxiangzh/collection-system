@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="操作日志" lock-scroll class="normal-dialog" :visible.sync="logVisible">
+  <el-dialog title="操作日志" lock-scroll class="normal-dialog" :visible.sync="logVisible" @close="$emit('input', false)">
     <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" />
   </el-dialog>
 </template>

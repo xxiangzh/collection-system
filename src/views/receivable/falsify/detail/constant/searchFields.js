@@ -10,67 +10,7 @@ export const DEDUCTION_LIST = [
 ];
 export const FIELD_LIST = [
   {
-    label: '公司名称',
-    value: 'companyId',
-    type: 'select',
-    list: 'companyList',
-    hidden: true,
-    event: 'companyList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '城市',
-    value: 'cityCode',
-    type: 'slot',
-    event: 'cityList',
-    hidden: true,
-  },
-  {
-    label: '项管中心',
-    value: 'masterOrganizationId',
-    type: 'select',
-    event: 'projectManageList',
-    list: 'projectManageList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
-  {
-    label: '楼栋单元',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '房间号',
+    label: '收费对象',
     value: 'roomNo',
     type: 'input',
     el: {
@@ -87,7 +27,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费类别',
+    label: '收费项',
     value: 'productId',
     type: 'select',
     list: 'feeList',
@@ -101,7 +41,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '违约类型',
+    label: '状态',
     value: 'isDeduction',
     type: 'select',
     list: 'deductionList',
@@ -115,7 +55,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '客户',
+    label: '客户名称',
     value: 'customerName',
     type: 'input',
     hidden: true,
@@ -123,8 +63,8 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    type: 'button',
-    className: 'form-item--btns',
-  },
+  // {
+  //   type: 'button',
+  //   className: 'form-item--btns',
+  // },
 ];

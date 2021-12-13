@@ -210,4 +210,13 @@ export default {
       data,
     });
   },
+
+  // 常规收费项列表
+  normalProductList(data) {
+    return request({
+      url: `${base}/fee/product/normal/list`,
+      method: 'post',
+      data,
+    });
+  },
 };

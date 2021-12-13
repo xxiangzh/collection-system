@@ -43,6 +43,7 @@ const urls = {
   'charge-advance-rule': 'chr/advancerule/list',
   'charge-monthclose': 'chr/monthclose/page',
   'config-charge-monthclose': 'config/charge/monthclose/list',
+  'charge-detail': 'chr/charge/page',
 };
 
 export default {

@@ -8,117 +8,67 @@ export default [
       title: '收费管理',
     },
     children: [
-      // {
-      //   path: '/charge/wx-config',
-      //   component: () => import('@/views/charge/wx-config/index.vue'),
-      //   meta: {
-      //     title: '公众号配置',
-      //     typeName: 'receivable-wx-config',
-      //   },
-      // },
-      // {
-      //   path: '/charge/monthly',
-      //   component: () => import('@/views/charge/monthly/index.vue'),
-      //   meta: {
-      //     title: '月结管理',
-      //     typeName: 'receivable-monthly',
-      //   },
-      // },
-      // 常规收款
       {
-        path: '/charge/basic/layout',
-        redirect: '/charge/basic',
+        path: '/charge/detail',
+        component: () => import('@/views/charge/detail/index.vue'),
         meta: {
-          title: '常规收款管理',
+          title: '收款明细',
+          typeName: 'charge-detail',
         },
       },
       {
-        path: '/charge/basic',
-        redirect: '/charge/basic/collect',
+        path: '/charge/cash-manage',
+        component: () => import('@/views/charge/cash/index.vue'),
+        meta: {
+          title: '现金收款管理',
+          typeName: 'charge-cash-manage',
+        },
+      },
+      // 预收管理
+      {
+        path: '/charge/advance-layout',
+        redirect: '/charge/advance',
+        meta: {
+          title: '预收管理',
+        },
+      },
+      {
+        path: '/charge/advance',
+        redirect: '/charge/advance/flow',
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
-          activeMenu: '/charge/basic/layout',
-          tabsEnum: tabsEnum.basic,
+          activeMenu: '/charge/advance-layout',
+          tabsEnum: tabsEnum.advance,
         },
         children: [
           {
-            path: '/charge/basic/collect',
-            component: () => import('@/views/charge/basic/collect/index.vue'),
+            path: '/charge/advance/flow',
+            component: () => import('@/views/charge/advance/flow/index.vue'),
             meta: {
-              title: '常规收款单',
-              typeName: 'charge-basic-collect',
-              activeMenu: '/charge/basic/layout',
+              title: '预收流水',
+              typeName: 'charge-advance-flow',
+              activeMenu: '/charge/advance-layout',
               isHiddenTitle: true,
             },
           },
           {
-            path: '/charge/basic/refund',
-            component: () => import('@/views/charge/basic/refund/index.vue'),
+            path: '/charge/advance/deductionFlow',
+            component: () => import('@/views/charge/advance/deductionFlow/index.vue'),
             meta: {
-              title: '常规退款单',
-              typeName: 'charge-basic-refund',
-              activeMenu: '/charge/basic/layout',
+              title: '预收抵扣流水',
+              typeName: 'charge-advance-deductionFlow',
+              activeMenu: '/charge/advance-layout',
               isHiddenTitle: true,
             },
           },
           {
-            path: '/charge/basic/adjust',
-            component: () => import('@/views/charge/basic/adjust/index.vue'),
+            path: '/charge/advance/rule',
+            component: () => import('@/views/charge/advance/rule/index.vue'),
             meta: {
-              title: '常规调账单',
-              typeName: 'charge-basic-adjust',
-              activeMenu: '/charge/basic/layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
-      },
-      // 零星
-      {
-        path: '/charge/sporadic/layout',
-        redirect: '/charge/sporadic',
-        meta: {
-          title: '零星收款管理',
-        },
-      },
-      {
-        path: '/charge/sporadic',
-        redirect: '/charge/sporadic/collect',
-        component: () => import('@/layouts/horizontalLayout.vue'),
-        meta: {
-          isHidden: true,
-          activeMenu: '/charge/sporadic/layout',
-          tabsEnum: tabsEnum.sporadic,
-        },
-        children: [
-          {
-            path: '/charge/sporadic/collect',
-            component: () => import('@/views/charge/sporadic/collect/index.vue'),
-            meta: {
-              title: '零星收款单',
-              typeName: 'charge-sporadic-collect',
-              activeMenu: '/charge/sporadic/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/sporadic/refund',
-            component: () => import('@/views/charge/sporadic/refund/index.vue'),
-            meta: {
-              title: '零星退款单',
-              typeName: 'charge-sporadic-refund',
-              activeMenu: '/charge/sporadic/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/sporadic/adjust',
-            component: () => import('@/views/charge/sporadic/adjust/index.vue'),
-            meta: {
-              title: '零星调账单',
-              typeName: 'charge-sporadic-adjust',
-              activeMenu: '/charge/sporadic/layout',
+              title: '预收抵扣设置',
+              typeName: 'charge-advance-rule',
+              activeMenu: '/charge/advance-layout',
               isHiddenTitle: true,
             },
           },
@@ -177,56 +127,6 @@ export default [
               title: '托收签约',
               typeName: 'charge-collection-sign',
               activeMenu: '/charge/collection-layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
-      },
-      // 预收管理
-      {
-        path: '/charge/advance-layout',
-        redirect: '/charge/advance',
-        meta: {
-          title: '预收管理',
-        },
-      },
-      {
-        path: '/charge/advance',
-        redirect: '/charge/advance/flow',
-        component: () => import('@/layouts/horizontalLayout.vue'),
-        meta: {
-          isHidden: true,
-          activeMenu: '/charge/advance-layout',
-          tabsEnum: tabsEnum.advance,
-        },
-        children: [
-          {
-            path: '/charge/advance/flow',
-            component: () => import('@/views/charge/advance/flow/index.vue'),
-            meta: {
-              title: '预收流水',
-              typeName: 'charge-advance-flow',
-              activeMenu: '/charge/advance-layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/advance/deductionFlow',
-            component: () => import('@/views/charge/advance/deductionFlow/index.vue'),
-            meta: {
-              title: '预收抵扣流水',
-              typeName: 'charge-advance-deductionFlow',
-              activeMenu: '/charge/advance-layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/charge/advance/rule',
-            component: () => import('@/views/charge/advance/rule/index.vue'),
-            meta: {
-              title: '预收抵扣设置',
-              typeName: 'charge-advance-rule',
-              activeMenu: '/charge/advance-layout',
               isHiddenTitle: true,
             },
           },

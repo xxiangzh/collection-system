@@ -24,44 +24,53 @@ export default [
           typeName: 'receivable-arrearage',
         },
       },
+      // 零星收款
       {
-        path: '/receivable/falsify/layout',
-        redirect: '/receivable/falsify',
+        path: '/receivable/sporadic/layout',
+        redirect: '/receivable/sporadic',
         meta: {
-          title: '违约金明细',
+          title: '零星收款',
         },
       },
       {
-        path: '/receivable/falsify',
-        redirect: '/receivable/falsify/detail',
+        path: '/receivable/sporadic',
+        redirect: '/receivable/sporadic/collect',
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
-          activeMenu: '/receivable/falsify/layout',
-          tabsEnum: tabsEnum.receive,
+          activeMenu: '/receivable/sporadic/layout',
+          tabsEnum: tabsEnum.sporadic,
         },
         children: [
           {
-            path: '/receivable/falsify/detail',
-            component: () => import('@/views/receivable/falsify/detail/index.vue'),
+            path: '/receivable/sporadic/collect',
+            component: () => import('@/views/receivable/sporadic/collect/index.vue'),
             meta: {
-              title: '违约金明细',
-              typeName: 'falsify-detail',
-              activeMenu: '/receivable/falsify/layout',
+              title: '收款列表',
+              typeName: 'receivable-sporadic-collect',
+              activeMenu: '/receivable/sporadic/layout',
               isHiddenTitle: true,
             },
           },
-          // {
-          //   path: '/receivable/falsify/customer',
-          //   component: () => import('@/views/receivable/falsify/customer/index.vue'),
-          //   meta: {
-          //     title: '客户违约金',
-          //     typeName: 'falsify-customer',
-          //     activeMenu: '/receivable/falsify/layout',
-          //     isHiddenTitle: true,
-          //   },
-          // },
+          {
+            path: '/receivable/sporadic/refund',
+            component: () => import('@/views/receivable/sporadic/refund/index.vue'),
+            meta: {
+              title: '退款列表',
+              typeName: 'receivable-sporadic-refund',
+              activeMenu: '/receivable/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
         ],
+      },
+      {
+        path: '/receivable/falsify/detail',
+        component: () => import('@/views/receivable/falsify/detail/index.vue'),
+        meta: {
+          title: '违约金明细',
+          typeName: 'falsify-detail',
+        },
       },
       {
         path: '/receivable/meter/house',

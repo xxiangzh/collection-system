@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-12-08 18:24:17
+ * @LastEditTime: 2021-12-09 10:48:55
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
@@ -76,6 +76,9 @@
                     on-click={() => this.$emit('action', 'reduction', row)}
                   >
                     减免
+                  </el-button>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                    日志
                   </el-button>
                 </div>
               );
