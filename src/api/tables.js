@@ -20,6 +20,7 @@ const urls = {
   'receivable-meter-share': 'meter/share/reading/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
+  'receivable-detail-basic': 'receivable/overview/page',
   'share-rule': 'shareRule/page',
   'meter-dialog-list': 'shareRule/getRelatedMeterPage',
   'receivable-share-detail': 'shareMonth/page',
@@ -28,11 +29,11 @@ const urls = {
   'receivable-payment-notice': 'payment/notice/page',
   'config-collection-org': 'config/collection/config/listForProject',
   'config-collection-merchant': 'config/collection/config/listForTenant',
-  'config-charge-set': 'config/charge/config/page',
+  'config-charge-set': 'config/charge/config/list',
   'config-sporadic-config-category': 'fee/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
-  'charge-collection-manage': 'chr/collection/page',
+  'charge-collection-manage': 'chr/charge/pageCollection',
   'charge-collection-sign': 'chr/collectioncontract/page',
   'contract-check': 'contract/common/page',
   'contract-multi': 'contract/multi/page',
@@ -44,6 +45,8 @@ const urls = {
   'charge-monthclose': 'chr/monthclose/page',
   'config-charge-monthclose': 'config/charge/monthclose/list',
   'charge-detail': 'chr/charge/page',
+  'charge-receipt-seal': 'chr/receipt/seal/page',
+  'charge-receipt-list': 'chr/receipt/page',
 };
 
 export default {

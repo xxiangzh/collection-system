@@ -22,6 +22,7 @@
       label-width="100px"
     />
     <elm-table
+      v-loading="loading"
       border
       ref="tableRef"
       max-height="400"
@@ -53,6 +54,7 @@
     },
     data() {
       return {
+        loading: false,
         dialogVisible: true,
         curTab: '',
         tabArr: [],
@@ -69,7 +71,7 @@
             width: 50,
           },
           {
-            label: '楼层单元',
+            label: '楼栋单元',
             prop: 'buildingName',
           },
         ],
@@ -132,7 +134,10 @@
         this.$refs.tableRef.clearSelection();
       },
       async searchFunc(params) {
+        this.loading = true;
+        if (this.curTab === '1') params.manageAttribute = 'MANAGED';
         const { data } = await Api.coreApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
+        this.loading = false;
         this.tableData = data;
       },
       async getList() {

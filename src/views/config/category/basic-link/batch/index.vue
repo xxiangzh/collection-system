@@ -15,7 +15,7 @@
           </el-tabs>
         </div>
         <div v-if="pageType === 'room'">
-          <search-form @search="handleSearch"></search-form>
+          <search-form @search="handleSearch" :isCancel="isCancel"></search-form>
         </div>
         <elm-table
           border
@@ -106,8 +106,7 @@
             prop: 'magnification',
             width: 120,
             render: (h, { row }) => {
-              if ([4, 5].includes(row.feeRuleId / 1)) row.magnification = 1;
-              return [4, 5].includes(row.feeRuleId / 1) ? (
+              return row.isEnergy ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -214,7 +213,11 @@
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
         this.loadingLeft = true;
-        const { total, records } = await getTableList(this.pageType, { ...this.searchForm, ...this.params });
+        const { total, records } = await getTableList(this.pageType, {
+          ...this.searchForm,
+          ...this.params,
+          isCancel: this.isCancel,
+        });
         this.total = total;
         this.tableData = records;
         this.loadingLeft = false;
@@ -224,6 +227,12 @@
         this.loadingRight = true;
         this.query.productIds = productIds;
         this.linkObjectTableData = await productDetailList(productIds);
+        this.linkObjectTableData = this.linkObjectTableData.map((i) => {
+          if (i.isEnergy) {
+            i.magnification = 1;
+          }
+          return i;
+        });
         this.dialogShow = false;
         this.loadingRight = false;
       },

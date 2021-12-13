@@ -23,7 +23,6 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -37,6 +36,7 @@
     },
     data() {
       return {
+        tableData: [],
         columns: [
           ...COLUMNS,
           {
@@ -62,8 +62,8 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      getTableList() {
-        this.getTableData();
+      async getTableList() {
+        this.tableData = await this.getTableData();
       },
       handleCommand({ row, clickKey }) {
         this.$emit('action', clickKey, row);

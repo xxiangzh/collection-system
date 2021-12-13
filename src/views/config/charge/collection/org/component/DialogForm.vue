@@ -58,7 +58,7 @@
           shopperPasswordReset: '',
           collectionTime: '',
           collectionOrg: 'GUANGZHOU_UNION',
-          isEnabled: true,
+          isEnabled: false,
         },
         formData: {
           ref: null,

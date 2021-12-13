@@ -114,7 +114,7 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
+                    disabled={row.checkStatus === 'NOAPPROVE'}
                     size="medium"
                     on-click={() => this.detailRoute('renew', row.id)}
                   >
@@ -189,7 +189,19 @@
           },
           revisions: {
             curDialogTitle: '历史版本',
-            columns: REVISIONS_COLUMNS,
+            columns: [
+              ...REVISIONS_COLUMNS,
+              {
+                label: '版本号',
+                prop: 'revisionNo',
+                showOverflowTooltip: true,
+                render: (h, { row, column }) => (
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.contractId)}>
+                    {row[column.property]}
+                  </el-button>
+                ),
+              },
+            ],
           },
         };
         const { data } = await CommonApi.baseApi({ id }, type);

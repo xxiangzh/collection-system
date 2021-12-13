@@ -51,7 +51,7 @@ export const COLUMNS = [
   },
   {
     label: '倍率',
-    prop: 'magnification',
+    prop: 'meterMagnification',
     showOverflowTooltip: true,
   },
   {

@@ -25,6 +25,7 @@ export const service = {
   core: '/bop-core',
   config: '/bop-base',
   file: '/bop-file',
+  oms: '/bop-oms',
 };
 
 // 统一门户地址

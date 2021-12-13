@@ -83,15 +83,15 @@ export default {
   ],
   collectionConfig: [
     {
-      path: '/config/charge/collection/org',
-      meta: {
-        title: '托收机构',
-      },
-    },
-    {
       path: '/config/charge/collection/merchant',
       meta: {
         title: '主商户号',
+      },
+    },
+    {
+      path: '/config/charge/collection/org',
+      meta: {
+        title: '托收机构',
       },
     },
   ],
@@ -112,6 +112,20 @@ export default {
       path: '/charge/advance/rule',
       meta: {
         title: '预收抵扣规则',
+      },
+    },
+  ],
+  receipt: [
+    {
+      path: '/charge/receipt/list',
+      meta: {
+        title: '收据清单',
+      },
+    },
+    {
+      path: '/charge/receipt/seal',
+      meta: {
+        title: '电子印章',
       },
     },
   ],

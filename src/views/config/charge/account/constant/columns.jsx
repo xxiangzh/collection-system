@@ -10,9 +10,9 @@ export const COLUMNS = [
   },
   {
     label: '开户行',
-    prop: 'accountTypeText',
+    prop: 'bankName',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.accountTypeText || '-'}</span>,
+    render: (h, { row }) => <span>{row.bankName || '-'}</span>,
     minWidth: '150',
   },
   {
@@ -29,13 +29,14 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.userName || '-'}</span>,
     minWidth: '150',
   },
-  {
-    label: '密钥',
-    prop: 'password',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.password || '-'}</span>,
-    minWidth: '150',
-  },
+  // {
+  //   label: '密钥',
+  //   prop: 'password',
+  //   showOverflowTooltip: true,
+  //   // eslint-disable-next-line no-unused-vars
+  //   render: (h) => <span>*********</span>,
+  //   minWidth: '150',
+  // },
   {
     label: '创建人',
     prop: 'createBy',

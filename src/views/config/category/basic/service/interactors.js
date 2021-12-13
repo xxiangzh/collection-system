@@ -12,6 +12,7 @@ export async function getChildTable({ categoryId, categoryName, projectId }, res
   const { data } = await Api.baseApi(
     {
       categoryId,
+      orderBuzCode: '01',
       pageNo: 1,
       pageSize: 1000,
       projectId,

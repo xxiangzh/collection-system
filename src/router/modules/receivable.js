@@ -9,19 +9,19 @@ export default [
     },
     children: [
       {
+        path: '/receivable/basic',
+        component: () => import('@/views/receivable/basic/index.vue'),
+        meta: {
+          title: '应收总览-常规',
+          typeName: 'receivable-detail-basic',
+        },
+      },
+      {
         path: '/receivable/detail',
         component: () => import('@/views/receivable/detail/index.vue'),
         meta: {
           title: '应收明细',
           typeName: 'receivable-detail',
-        },
-      },
-      {
-        path: '/receivable/arrearage',
-        component: () => import('@/views/receivable/arrearage/index.vue'),
-        meta: {
-          title: '实时欠费',
-          typeName: 'receivable-arrearage',
         },
       },
       // 零星收款

@@ -41,4 +41,13 @@ export default {
       data,
     });
   },
+  // 获取客户端IP
+  getClientIP(data) {
+    return request({
+      baseURL: '/sohu-api',
+      url: `/sohu-api/cityjson?ie=utf-8`,
+      method: 'post',
+      data,
+    });
+  },
 };

@@ -11,9 +11,9 @@ const urls = {
   publicareaList: 'spc/publicarea/list',
   managehouseList: 'spc/managehouse/list',
   planhouseList: 'spc/planhouse/list',
-  feeList: 'fee/product/option/fee/products',
   deleteByContractId: 'contract/common/deleteByContractId',
   deleteByPreviewId: 'contract/common/deleteByPreviewId',
+  deleteItemId: 'contract/common/deleteItemId',
   getOwnerName: 'psn/owner/getBySpace',
   checkItems: 'contract/common/checkItems',
 };

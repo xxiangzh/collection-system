@@ -97,11 +97,13 @@ export const TAB_ARR = {
       label: '从经营房屋选择',
       list: 'managehouseList',
       value: '2',
+      valueType: 'MANAGEHOUSE',
     },
     {
       label: '从规划房屋中选择',
       list: 'planhouseList',
       value: '3',
+      valueType: 'PLANHOUSE',
     },
   ],
   '/contract/multi': [
@@ -109,16 +111,19 @@ export const TAB_ARR = {
       label: '从公区选择',
       list: 'publicareaList',
       value: '1',
+      valueType: 'PUBLICAREA',
     },
     {
       label: '从经营房屋选择',
       list: 'managehouseList',
       value: '2',
+      valueType: 'MANAGEHOUSE',
     },
     {
       label: '从规划房屋中选择',
       list: 'planhouseList',
       value: '3',
+      valueType: 'PLANHOUSE',
     },
   ]
 }

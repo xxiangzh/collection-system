@@ -1,12 +1,9 @@
 <template>
-  <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      月结管理 <span>{{ total }}</span> 条
-    </div>
+  <div class="table">
     <elm-table
+      v-loading="isLoading"
       border
-      @pageChange="getTableList"
+      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -19,8 +16,7 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import ElmPopover from '@/components/Elm-popover/index.vue';
+  import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS } from '../constant/columns';
 
   export default {
@@ -28,8 +24,8 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        tableData: (state) => state.table.tableData,
       }),
       params: {
         get() {
@@ -42,28 +38,19 @@
     },
     data() {
       return {
-        tableData: [
-          {
-            projectName: '1',
-          },
-        ],
         columns: [
           ...COLUMNS,
           {
             label: '操作',
-            width: 210,
+            width: 150,
             prop: 'name',
             fixed: 'right',
-            render: (h, { $index, row }) => {
+            render: (h, { row }) => {
               return (
                 <div>
-                  <ElmPopover
-                    uniqueId={$index}
-                    button-text={row.isOnline ? '取消结账' : '结账'}
-                    message={`是否确认${row.isOnline ? '取消结账' : '结账'}？`}
-                    on-confirm={() => this.$emit('action', 'cancellation', row)}
-                    buttonType="text"
-                  />
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    打印
+                  </el-button>
                 </div>
               );
             },
@@ -73,12 +60,6 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      getTableList() {
-        this.getTableData();
-      },
-      handleCommand({ row, clickKey }) {
-        this.$emit('action', clickKey, row);
-      },
     },
   };
 </script>

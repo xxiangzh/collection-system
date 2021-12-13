@@ -19,6 +19,7 @@ const urls = {
   'contract-multi': 'contract/common/delete',
   'contract-rent': 'contract/common/delete',
   'config-charge-monthclose': 'config/charge/monthclose/delete',
+  'charge-receipt-seal': 'chr/receipt/seal/delete',
 };
 
 export default {

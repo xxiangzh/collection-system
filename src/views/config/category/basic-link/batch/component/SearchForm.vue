@@ -10,7 +10,7 @@
         ></el-option>
       </el-select>
     </el-form-item>
-    <el-form-item label="收费类别">
+    <el-form-item label="收费项">
       <el-select v-model="form.productId" placeholder="请选择收费类别" clearable filterable :style="{ width: '100%' }">
         <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.feeTypeList" :key="item.value"></el-option>
       </el-select>
@@ -44,6 +44,12 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
+    props: {
+      isCancel: {
+        type: Boolean,
+        default: false,
+      },
+    },
     data() {
       return {
         labelPosition: 'left',
@@ -74,8 +80,8 @@
         MANAGEHOUSE: roomTypeList.MANAGEHOUSE,
       };
       this.listTypeInfo.feeTypeList = await this.getSelectData({
-        apiName: 'feeList',
-        params: { id: useProject().projectId },
+        apiName: this.isCancel ? 'relationCancelfeeList' : 'relationfeeList',
+        params: { projectId: useProject().projectId },
       });
       this.form.chargeObjectType = 'PLANHOUSE';
       this.handleClick();

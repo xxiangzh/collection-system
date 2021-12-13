@@ -60,7 +60,7 @@
               customClass: 'danger-msg',
               center: true,
             }).then(async () => {
-              await handleSave({ id: value }, type);
+              await handleSave(value, type);
             });
             break;
           case 'logs':
@@ -78,7 +78,13 @@
             this.dialogCheckData.title = '反审';
             break;
           case 'save':
-            await handleSave({}, this.dialogCheckData.type);
+            await handleSave(
+              {
+                checkStatus: 'NOAPPROVE', // 目前只有未审核的状态下才可以进行操作
+                serialNos: this.dialogCheckData.data.map((item) => item.id),
+              },
+              this.dialogCheckData.type
+            );
             this.$refs.flowTable.$refs.elTable.clearSelection();
             this.dialogCheckData.show = false;
             break;

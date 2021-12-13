@@ -131,7 +131,7 @@
         projectName,
       };
       this.getBuildingsList();
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: projectId } });
+      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId } });
       this.getTableList();
       console.log(this.listTypeInfo.feeList, 'this.listTypeInfo.feeList');
     },

@@ -17,7 +17,7 @@ export async function getTableList(type, params) {
       res = await Api.baseApi(Query, 'buildingTable');
       break;
     case 'room':
-      res = await Api.baseApi(Query, 'roomTable');
+      res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
       break;
     default:
       res = await Api.coreApi(Query, 'parkIotTable');
@@ -36,8 +36,8 @@ export async function feeCategoriesProducts() {
   });
   function translators(arr) {
     return arr.map(function (item) {
-      item.name = item.categoryName ? item.categoryName : item.productName;
-      item.id = item.categoryId ? `${item.categoryId}-categoryId` : item.productId;
+      item.name = item.name ? item.name : item.productName;
+      item.id = item.id ? `${item.id}-categoryId` : item.productId;
       if (item.products) {
         translators(item.products);
       }

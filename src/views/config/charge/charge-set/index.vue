@@ -1,6 +1,5 @@
 <template>
   <div>
-    <search-form />
     <div class="table-content">
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
@@ -10,18 +9,14 @@
 </template>
 
 <script>
-  import { mapState, mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import SearchForm from './component/SearchForm.vue';
+  import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
-  import { details } from './service/interactors';
 
   export default {
     components: {
       pageTable,
-      SearchForm,
       DialogForm,
       pageOperation,
     },
@@ -31,49 +26,27 @@
         dialogLogShow: false,
         uData: null,
         selectList: {
-          channelList: [],
           payingChannelList: [],
           fundManageList: [],
-          accountBankList: [],
-          accountWxList: [],
-          accountAlipayList: [],
         },
       };
-    },
-    computed: {
-      ...mapState({
-        userData: (state) => state.user.userData,
-      }),
     },
     created() {
       this.init();
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
-      /**
-       * @create 新增
-       * @edit 修改
-       * @delete 删除
-       */
       async init() {
-        this.selectList.channelList = await useDictionary('CHRCHL');
         this.selectList.payingChannelList = await useDictionary('PAYCHL');
         this.selectList.fundManageList = await useDictionary('MNYMTH');
       },
       async handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
-          case 'create-tenant':
-            this.uData = { type: 'tenant', tenantName: this.userData.tenantName };
-            this.dialogShow = true;
-            break;
-          case 'create-project':
-            this.uData = { type: 'project' };
+          case 'create':
+            this.uData = {};
             this.dialogShow = true;
             break;
           case 'edit':
-            const data = await details(row.id);
-            this.uData = { ...data, isEdit: true };
+            this.uData = { ...row, isEdit: true };
             this.dialogShow = true;
             break;
           default:

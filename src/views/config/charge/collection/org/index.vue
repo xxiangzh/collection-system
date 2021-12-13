@@ -13,23 +13,23 @@
           </ul>
           <ul>
             <li>子商户号：</li>
-            <li>{{ uData.shopperNo || '-' }}</li>
+            <li>{{ uData.shopperNo }}</li>
           </ul>
           <ul>
             <li>商户名称：</li>
-            <li>{{ uData.shopperName || '-' }}</li>
+            <li>{{ uData.shopperName }}</li>
           </ul>
           <ul>
             <li>用户名：</li>
-            <li>{{ uData.shopperAccount || '-' }}</li>
+            <li>{{ uData.shopperAccount }}</li>
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.collectionTime || '-' }}</li>
+            <li>{{ uData.id ? uData.collectionTime : '' }}</li>
           </ul>
           <ul>
             <li>状态：</li>
-            <li>{{ uData.isEnabledName || '-' }}</li>
+            <li>{{ uData.isEnabledName }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
@@ -48,35 +48,35 @@
           </ul>
           <ul>
             <li>所属城市：</li>
-            <li>{{ bankData.bankCityName || '-' }}</li>
+            <li>{{ bankData.bankCityName }}</li>
           </ul>
           <ul>
             <li>托收代码：</li>
-            <li>{{ bankData.collectionCode || '-' }}</li>
+            <li>{{ bankData.collectionCode }}</li>
           </ul>
           <ul>
             <li>银行代码：</li>
-            <li>{{ bankData.bankName || '-' }}</li>
+            <li>{{ bankData.bankName }}</li>
           </ul>
           <ul>
             <li>代办机构号：</li>
-            <li>{{ bankData.agentOrgNo || '-' }}</li>
+            <li>{{ bankData.agentOrgNo }}</li>
           </ul>
           <ul>
             <li>公司代码：</li>
-            <li>{{ bankData.shopperNo || '-' }}</li>
+            <li>{{ bankData.shopperNo }}</li>
           </ul>
           <ul>
             <li>公司名称：</li>
-            <li>{{ bankData.shopperName || '-' }}</li>
+            <li>{{ bankData.shopperName }}</li>
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ bankData.collectionTime || '-' }}</li>
+            <li>{{ bankData.id ? bankData.collectionTime : '' }}</li>
           </ul>
           <ul>
             <li>状态：</li>
-            <li>{{ bankData.isEnabledName || '-' }}</li>
+            <li>{{ bankData.isEnabledName }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
@@ -170,7 +170,11 @@
     watch: {
       tableData: {
         async handler() {
-          if (!this.tableData || !this.tableData.length) return false;
+          if (!this.tableData || !this.tableData.length) {
+            this.uData = { collectionTime: this.uData.collectionTime };
+            this.bankData = { collectionTime: this.bankData.collectionTime };
+            return false;
+          }
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
           this.uData = {
@@ -203,7 +207,11 @@
           }
         }
         await this.handleSave({
-          params: val === 0 ? this.uData : this.bankData,
+          params: this.uData,
+          text: '设置成功',
+        });
+        await this.handleSave({
+          params: this.bankData,
           text: '设置成功',
         });
       },
@@ -213,7 +221,6 @@
        * @delete 删除
        */
       async handleClick(action) {
-        console.log(this.uData, 'uData');
         switch (action) {
           case 'org-edit':
             this.dialogShow = true;

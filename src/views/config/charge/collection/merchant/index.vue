@@ -8,15 +8,15 @@
           </ul>
           <ul>
             <li>商户号：</li>
-            <li>{{ uData.shopperNo || '-' }}</li>
+            <li>{{ uData.shopperNo }}</li>
           </ul>
           <ul>
             <li>商户名称：</li>
-            <li>{{ uData.shopperName || '-' }}</li>
+            <li>{{ uData.shopperName }}</li>
           </ul>
           <ul>
             <li>用户名：</li>
-            <li>{{ uData.shopperAccount || '-' }}</li>
+            <li>{{ uData.shopperAccount }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>

@@ -16,6 +16,7 @@
           ref: null,
           data: {
             categoryId: '',
+            orderBuzCode: '01',
           },
           rules: {},
           fieldList: [

@@ -118,9 +118,4 @@ export const REVISIONS_COLUMNS = [
     prop: 'confirmTime',
     showOverflowTooltip: true,
   },
-  {
-    label: '版本号',
-    prop: 'revisionNo',
-    showOverflowTooltip: true,
-  },
 ]

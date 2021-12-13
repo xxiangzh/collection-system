@@ -2,96 +2,17 @@ export const RULES = {};
 
 export const FIELD_LIST = [
   {
-    label: '租户名称',
-    value: 'tenantName',
-    type: 'input',
-    show: false,
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    show: false,
-    el: {
-      filterable: true,
-      clearable: true,
-    },
-  },
-  {
-    label: '收费渠道',
-    value: 'chargeChannel',
-    type: 'select',
-    list: 'channelList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '支付机构',
+    label: '账户类别',
     value: 'payChannel',
     type: 'select',
     list: 'payingChannelList',
     required: true,
-    event: 'payChannel',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
     el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收款账户-银行',
-    value: 'accountBank',
-    type: 'select',
-    list: 'accountBankList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收款账户-微信',
-    value: 'accountWx',
-    type: 'select',
-    list: 'accountWxList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收款账户-支付宝',
-    value: 'accountAlipay',
-    type: 'select',
-    list: 'accountAlipayList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
+      disabled: true,
     },
   },
   {
@@ -105,8 +26,32 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      clearable: true,
+      disabled: true,
     },
+  },
+  {
+    label: '账户名称',
+    value: 'accountName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '账户号',
+    value: 'accountNo',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: 'APPID',
+    value: 'userName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '密钥',
+    value: 'password',
+    type: 'input',
+    required: true,
   },
   {
     label: '状态',

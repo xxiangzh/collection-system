@@ -28,6 +28,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
@@ -78,7 +79,7 @@
                       this.$set(row, column.property, val);
                     }}
                   >
-                    {this.feeList.map(({ label, value }) => {
+                    {Object.values(this.feeList).map(({ label, value }) => {
                       return <el-option key={value} label={label} value={value}></el-option>;
                     })}
                   </el-select>
@@ -229,26 +230,27 @@
     watch: {
       'formData.data.projectId': {
         async handler(id) {
-          if (id) {
-            const { data } = await Api.baseApi({ id }, 'feeList');
-            this.feeList = Object.keys(data).map((item) => {
-              return {
-                label: data[item],
-                value: item,
-              };
-            });
-          } else {
-            this.feeList = [];
-          }
+          this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: id, feeRuleId: 3 } });
         },
       },
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
+        const newArr = val.filter(
+          (vItem) =>
+            !this.formData.data.items.find(
+              (it) =>
+                it.spaceId === vItem.spaceId ||
+                it.planHouseId === vItem.spaceId ||
+                it.manageHouseId === vItem.spaceId ||
+                it.planHouseId === vItem.spaceId
+            )
+        );
         this.$set(this.formData.data, 'items', [
           ...this.formData.data.items,
-          ...val.map((i, index) => {
+          ...newArr.map((i, index) => {
             return {
               ...i,
               startDate: this.formData.data.startDate,
@@ -262,8 +264,12 @@
           }),
         ]);
       },
-      del() {
+      async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
+        await Api.baseApi(
+          this.selectArr.map((item) => item.id),
+          'deleteItemId'
+        );
         this.$set(this.formData.data, 'items', arr);
         this.$route.meta.typeName !== 'add' && this.updateFee();
         this.$forceUpdate();
@@ -327,13 +333,7 @@
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
       if (this.formData.data.projectId) {
-        const { data } = await Api.baseApi({ id: this.formData.data.projectId }, 'feeList');
-        this.feeList = Object.keys(data).map((item) => {
-          return {
-            label: data[item],
-            value: item,
-          };
-        });
+        this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.data.projectId, feeRuleId: 3 } });
       }
     },
   };
