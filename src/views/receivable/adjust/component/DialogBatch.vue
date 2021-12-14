@@ -6,6 +6,7 @@
     :visible.sync="dialogVisible"
     width="1195px"
     @close="handleClick('cancel')"
+    top="20px"
   >
     <div class="pb-10 pl-30 pr-30">
       <elm-form
@@ -37,6 +38,7 @@
         :highlight-current-row="false"
         @handleClick="handleClick"
         row-key="id"
+        height="500px"
       />
       <div class="adjust-form" :style="{ marginTop: total <= 0 ? '20px' : '-30px' }">
         <div class="adjust-form-item">

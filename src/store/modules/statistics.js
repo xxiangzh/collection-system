@@ -22,7 +22,6 @@ const actions = {
     const { keywords } = rootState.common;
     try {
       const { data } = await sApi.statistic({ ...keywords, ...params }, typeName);
-
       commit('SET_STATIST_DATA', data);
     } catch (error) {
       console.log('统计信息报错信息：', error);

@@ -35,8 +35,11 @@ export const removePending = (config) => {
  * 清空 pending 中的请求（在路由跳转时调用）
  */
 export const clearPending = () => {
-  for (const [url, cancel] of pending) {
-    cancel(url);
-  }
-  pending.clear();
+  return new Promise(function (resolve) {
+    for (const [url, cancel] of pending) {
+      cancel(url);
+    }
+    pending.clear();
+    resolve(true);
+  });
 };

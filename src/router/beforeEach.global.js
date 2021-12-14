@@ -11,7 +11,7 @@ const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
-  clearPending();
+  await clearPending();
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
   store.dispatch(`common/defaultQuery`);
   store.commit(`table/SET_TABLE_DATA`, []);
