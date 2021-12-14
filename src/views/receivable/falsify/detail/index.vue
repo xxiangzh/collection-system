@@ -1,18 +1,7 @@
 <template>
   <div>
-    <search-form
-      ref="searchform"
-      :dialogBatchShow="dialogBatchShow"
-      :fieldAllList="fieldAllList"
-      :listTypeInfo="listTypeInfo"
-      :formData="formData"
-      @handleChange="handleChange"
-      @handleClick="handleClick"
-      @handleEvent="handleEvent"
-      @getFormFields="(data) => (formData.fieldList = data)"
-    />
+    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <div class="table-content">
-      <!-- <page-operation @action="handleTable" /> -->
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -23,25 +12,23 @@
 <script>
   // js
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST, DEDUCTION_LIST } from './constant/searchFields';
 
   // 组件
   import pageTable from './component/Table.vue';
-  // import pageOperation from './component/Operation.vue';
-  import SearchForm from './component/SearchForm.vue';
+  // import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
 
   export default {
     components: {
       pageTable,
-      SearchForm,
+      // SearchForm,
       DialogForm,
       DialogBatch,
-      // pageOperation,
     },
     data() {
       return {
@@ -53,11 +40,7 @@
         fieldAllList: FIELD_LIST,
         listTypeInfo: {
           deductionList: DEDUCTION_LIST, // 违约类型
-          companyList: [], // 公司名称
-          cityList: [],
-          projectManageList: [], // 项管中心
-          buildingsList: [], // 楼栋单元
-          feeList: [], // 收费类别
+          feeList: [], // 收费项
           projectList: [],
         },
         formData: {
@@ -76,7 +59,7 @@
             { label: '查询', type: 'primary', event: 'search' },
             { label: '重置', type: 'default', event: 'reset' },
           ],
-          fieldList: [],
+          fieldList: FIELD_LIST,
         },
       };
     },
@@ -96,7 +79,6 @@
             this.dialogShow = true;
             break;
           case 'batch-reduction':
-            // this.uData = { ...row, isEdit: true };
             this.dialogBatchShow = true;
             break;
           default:
@@ -108,26 +90,28 @@
 
       // 获取下拉框数据
       async getSelect() {
-        const { projectId, projectList } = await useProjectList(this.formData.data);
-        this.listTypeInfo.projectList = projectList;
-        this.formData.data.projectId = projectId;
-        await useSearch(this.formData.data);
-        this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        // this.listTypeInfo.cityList = await this.getSelectData({ apiName: 'cityList' });
-        this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
-          keepRest: true,
-          alias: {
-            value: 'id',
-            label: ['name', 'unitName'],
-          },
+        // const { projectId, projectList } = await useProjectList(this.formData.data);
+        // this.listTypeInfo.projectList = projectList;
+        // this.formData.data.projectId = projectId;
+        // await useSearch(this.formData.data);
+        // this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
+        // this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
+        // this.listTypeInfo.buildingsList = await this.getSelectData({
+        //   apiName: 'buildingsList',
+        //   params: { projectId: useProject().projectId },
+        //   keepRest: true,
+        //   alias: {
+        //     value: 'id',
+        //     label: ['name', 'unitName'],
+        //   },
+        // });
+        this.listTypeInfo.feeList = await this.getSelectData({
+          apiName: 'normalProductList',
+          params: { projectId: useProject().projectId },
         });
-        this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId } });
         // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
-        const chargeObjectList = await useDictionary('SPTPE');
-        this.listTypeInfo.linkObjectList = chargeObjectList;
+        // const chargeObjectList = await useDictionary('SPTPE');
+        // this.listTypeInfo.linkObjectList = chargeObjectList;
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;

@@ -10,20 +10,19 @@
     <div class="link-dialog">
       <elm-form
         :ref-obj.sync="formData.ref"
-        :data="form"
+        :data="formData.data"
         :field-list="formData.fieldList"
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
         label-width="100px"
         @handleClick="handleClick"
-        @handleEvent="handleEvent"
       />
     </div>
   </el-dialog>
 </template>
 
-<script lang="jsx">
+<script>
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
@@ -47,21 +46,20 @@
           rules: RULES,
           fieldList: FIELD_LIST,
           btnList: BTN_LIST,
+          data: {
+            deductionAmount: '',
+          },
         },
       };
     },
     computed: {},
     async created() {
-      this.form = { ...this.form, ...this.updateRow };
+      this.formData.data = { ...this.formData.data, ...this.updateRow };
     },
     methods: {
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      handleEvent(event, value) {
-        console.log(event, 'event');
-        console.log(value, 'value');
-      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -74,8 +72,8 @@
               if (valid) {
                 await this.handleUpdate({
                   params: {
-                    deductionAmount: this.form.deductionAmount,
-                    ids: [this.form.id],
+                    deductionAmount: this.formData.data.deductionAmount,
+                    ids: [this.formData.data.id],
                   },
                 });
                 this.$emit('input', false);

@@ -69,21 +69,15 @@ export default {
   ],
   sporadic: [
     {
-      path: '/charge/sporadic/collect',
+      path: '/receivable/sporadic/collect',
       meta: {
-        title: '零星收款单',
+        title: '收款列表',
       },
     },
     {
-      path: '/charge/sporadic/refund',
+      path: '/receivable/sporadic/refund',
       meta: {
-        title: '零星退款单',
-      },
-    },
-    {
-      path: '/charge/sporadic/adjust',
-      meta: {
-        title: '零星调账单',
+        title: '退款列表',
       },
     },
   ],

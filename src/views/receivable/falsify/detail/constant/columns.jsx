@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 17:57:32
- * @LastEditTime: 2021-12-08 15:58:12
+ * @LastEditTime: 2021-12-13 10:58:24
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\columns.jsx
@@ -12,57 +12,96 @@ export const COLUMNS = [
   {
     label: '物业收费项目',
     prop: 'projectName',
+    fixed: 'left',
+    width: '130',
     showOverflowTooltip: true,
   },
   {
-    label: '楼栋单元房间号',
+    label: '收费对象',
     prop: 'chargeObjectName',
+    fixed: 'left',
+    width: '130',
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '来源单据',
-  //   prop: 'receivableId',
-  //   showOverflowTooltip: true,
-  // },
+  {
+    label: '来源单据',
+    prop: 'penalSourceTypeText',
+    width: '100',
+    showOverflowTooltip: true,
+  },
   {
     label: '来源单据号',
-    prop: 'penalSourceTypeText',
+    prop: 'penalSourceNo',
+    width: '130',
     showOverflowTooltip: true,
   },
   {
     label: '业主名称',
     prop: 'ownerName',
+    width: '130',
     showOverflowTooltip: true,
   },
   {
     label: '客户名称',
     prop: 'customerName',
+    width: '130',
     showOverflowTooltip: true,
   },
   {
     label: '应收月份',
-    prop: 'receivableDate',
+    width: '100',
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
   },
   {
-    label: '子收费类别',
+    label: '收费项',
     prop: 'productName',
+    width: '130',
     showOverflowTooltip: true,
   },
   {
     label: '违约基数',
     prop: 'amount',
+    width: '90',
     showOverflowTooltip: true,
   },
   {
     label: '违约天数',
     prop: 'penalDayNumber',
+    width: '90',
     showOverflowTooltip: true,
   },
   {
     label: '违约金额',
     prop: 'penalAmount',
+    width: '100',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '减免金额',
+    prop: '',
+    width: '100',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '实际应缴',
+    prop: '',
+    width: '100',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '状态',
+    prop: '',
+    width: '90',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约时段',
+    prop: '',
+    width: '200',
+    render: (h, { row }) => (
+      <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}至${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>
+    ),
     showOverflowTooltip: true,
   },
 ];
