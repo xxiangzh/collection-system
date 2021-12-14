@@ -2,13 +2,13 @@ import { OR } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
-    label: '收费类别名称',
+    label: '收费类别',
     prop: 'name',
     width: 180,
     showOverflowTooltip: true,
   },
   {
-    label: '收费类别编码',
+    label: '编码',
     prop: 'code',
     showOverflowTooltip: true,
     width: 180,
