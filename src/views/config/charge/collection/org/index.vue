@@ -188,7 +188,6 @@
             bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
             isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
           };
-          console.log(this.selectList.citysList, bankData?.bankCity);
         },
         deep: true,
       },
