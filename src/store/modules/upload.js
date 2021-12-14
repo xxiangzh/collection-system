@@ -92,7 +92,7 @@ const actions = {
       downloadFile(res);
       Message.success('导出成功');
     } catch (error) {
-      // Message.error(error.message);
+      Message.error('导出模板失败');
       loadingInstance.close();
     }
   },

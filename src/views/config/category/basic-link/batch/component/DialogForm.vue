@@ -9,7 +9,6 @@
     top="30px"
   >
     <div class="batch-tree" v-loading="loading">
-      <div class="batch-tree-title">请选择收费类别：</div>
       <el-input placeholder="请搜索收费项" v-model="filterText">
         <i slot="prefix" class="el-input__icon el-icon-search"></i>
       </el-input>
@@ -51,7 +50,7 @@
     },
     computed: {
       dialogTitle() {
-        return '添加收费类别';
+        return '请选择收费项';
       },
     },
     watch: {
@@ -91,7 +90,7 @@
 
 <style lang="scss">
   .batch-tree {
-    padding: 20px 40px 10px 40px;
+    padding: 0px 40px 10px 40px;
     &-title {
       font-size: 14px;
       color: #1b355a;

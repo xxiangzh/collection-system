@@ -1,20 +1,15 @@
 export const COLUMNS = [
   {
-    label: '序号',
-    type: 'index',
-    width: 50,
-  },
-  {
     label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
   },
   {
-    label: '关联对象',
+    label: '收费对象类型',
     prop: 'chargeObjectText',
   },
   {
-    label: '关联对象号',
+    label: '收费对象',
     prop: 'chargeObjectNo',
     showOverflowTooltip: true,
   },
