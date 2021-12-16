@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="90px" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="110px" />
 </template>
 
 <script>
@@ -26,7 +26,7 @@
           },
           fieldList: [
             {
-              label: '关联对象',
+              label: '收费对象类型',
               value: 'chargeObjectType',
               type: 'select',
               list: 'linkObjectList',
@@ -40,7 +40,7 @@
               },
             },
             {
-              label: '关联对象号',
+              label: '收费对象',
               value: 'chargeObjectNo',
               type: 'input',
               hidden: true,

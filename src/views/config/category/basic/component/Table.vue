@@ -78,20 +78,20 @@
                   </el-button>
                   {!row.categoryId ? (
                     <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
-                      新建子类别
+                      新建收费项
                     </el-button>
                   ) : null}
-                  <el-button
-                    type="delete"
-                    size="medium"
-                    on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
-                  >
-                    删除
-                  </el-button>
                 </div>
                 // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
                 //   关联对象
                 // </el-button>
+                // <el-button
+                //     type="delete"
+                //     size="medium"
+                //     on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
+                //   >
+                //     删除
+                //   </el-button>
               );
             },
           },

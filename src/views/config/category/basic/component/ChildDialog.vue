@@ -48,8 +48,8 @@
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
     /></div>
     <span slot="footer" class="flex-center" v-if="!disabled">
+      <el-button type="primary" @click="handleClick('save')">提 交</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="handleClick('save')">确 定</el-button>
     </span>
   </el-dialog>
 </template>
@@ -74,8 +74,8 @@
     },
     computed: {
       dialogTitle() {
-        if (this.updateRow?.detail) return '查看子收费类别';
-        return this.updateRow?.isEdit ? '修改子收费类别' : `新建子收费类别`;
+        if (this.updateRow?.detail) return '查看收费项';
+        return this.updateRow?.isEdit ? '修改收费项' : `新建收费项`;
       },
       isLadderShow() {
         return this.formData.fieldList[12].show && this.form.isLadderPrice;
@@ -156,6 +156,8 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            // eslint-disable-next-line operator-assignment
+            // this.form.penaltyRatio = this.form.penaltyRatio / 100;
             await this.formData.ref.validate();
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
             await saveChild({ ...this.form, orderBuzCode: '01' });

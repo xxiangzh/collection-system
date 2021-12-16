@@ -2,7 +2,7 @@ export const RULES = {};
 
 export const FIELD_LIST = [
   {
-    label: '收费类别名称',
+    label: '收费类别',
     value: 'name',
     type: 'input',
     required: true,
@@ -11,7 +11,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费类别编码',
+    label: '编码',
     value: 'code',
     type: 'input',
     required: true,

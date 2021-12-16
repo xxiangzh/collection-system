@@ -145,7 +145,7 @@
                   style={{ width: '100%' }}
                 ></el-input-number>
               ) : (
-                <span>{row.magnification || '-'}</span>
+                <span>{row.isEnergy ? row.magnification : '-'}</span>
               );
             },
           },
