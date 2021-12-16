@@ -1,18 +1,25 @@
 export const FIELD_LIST = [
   {
-    label: '收款事件',
-    value: 'receivableDate',
+    label: '收款时间',
+    value: 'chargeTime',
     type: 'date',
     hidden: true,
+    event: 'chargeTime',
     el: {
-      clearable: true,
+      clearable: false,
+      style: { width: '400px' },
+      type: 'daterange',
+      valueFormat: 'yyyy-MM-dd',
+      rangeSeparator: '至',
+      startPlaceholder: '开始日期',
+      endPlaceholder: '结束日期',
     },
   },
   {
-    label: '收费项',
-    value: 'productId',
+    label: '支付方式',
+    value: 'payChannel',
     type: 'select',
-    list: 'feeList',
+    list: 'payingChannelList',
     hidden: true,
     defaultProps: {
       label: 'label',
@@ -24,35 +31,62 @@ export const FIELD_LIST = [
   },
   {
     label: '月结月份',
-    value: 'receivableDate',
+    value: 'closeMonth',
     type: 'date',
     hidden: true,
     el: {
       clearable: true,
       type: 'month',
+      valueFormat: 'yyyy-MM',
     },
   },
   {
     label: '审核状态',
-    value: 'productId',
+    value: 'checkStatus',
     type: 'select',
-    list: 'feeList',
+    list: 'approveList',
     hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
+  },
+];
+export const FIELD_DIALOG_LIST = [
+  {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'slot',
+    required: true,
+  },
+  {
+    label: '收费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    required: true,
     el: {
-      clearable: true,
+      disabled: true,
     },
   },
   {
-    label: '关键字',
-    value: 'receivableId',
+    label: '计价方案',
+    value: 'details',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '收款金额',
+    value: 'amountTotal',
     type: 'input',
-    hidden: true,
+    // required: true,
     el: {
-      clearable: true,
+      disabled: true,
     },
+  },
+  {
+    label: '收款方式',
+    value: 'isCashPay',
+    type: 'slot',
+    required: true,
   },
 ];

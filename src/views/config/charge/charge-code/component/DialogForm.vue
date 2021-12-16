@@ -157,6 +157,40 @@
       async getGeneralUrlFn() {
         const data = await getGeneralUrl(this.formData.data);
         this.curQrCode = data;
+        const obj = {
+          amount: 120,
+          commonPayInfo: null,
+          accountPayRequestParam: {
+            payChannel: 'PAY_PING_PLUS_PLUS',
+            payChannelText: 'PING++（账户类型确定子通道）',
+            accountName: '保利物业有限公司',
+            accountNo: '12345678',
+            payRequestParam: {
+              projectId: '1431',
+              payChannel: 'PAY_PING_PLUS_PLUS',
+              paySubChannel: '前端根据实际支付通道替换',
+              submitTime: '2021-12-15 10:16:58',
+              payOrders: [
+                { orderId: '1470940918746992644', orderLineId: '1470940918881210454', orderLineAmount: 0 },
+                { orderId: '1470940918746992644', orderLineId: '1470940918960902228', orderLineAmount: 120 },
+              ],
+              payPenals: null,
+              serialNo: '13211215303255675776',
+              payUser: null,
+              payeeUser: null,
+              appId: 'app_9e5SqTPmv1qT1uzz',
+              apiKey: 'sk_test_n1G480WH4mD4uHmPC8mfLGWL',
+              clientIp: '0.0.0.0',
+              successUrl: null,
+              scanCode: null,
+              terminalId: null,
+              buyerUserId: null,
+              openId: null,
+            },
+          },
+        };
+        this.curQrCode = `https://www.baidu.com?${JSON.stringify(obj)}`;
+        console.log(this.curQrCode, 'obj');
       },
     },
   };

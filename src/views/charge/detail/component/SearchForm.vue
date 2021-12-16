@@ -1,27 +1,38 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          payingChannelList: [],
+          approveList: [],
+        },
         formData: {
           ref: null,
           data: {},
           fieldList: [
             {
               label: '收款',
-              value: 'closeMonth',
+              value: 'chargeTime',
               type: 'date',
               hidden: true,
+              event: 'chargeTime',
               el: {
                 clearable: true,
                 style: { width: '400px' },
                 type: 'daterange',
-                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                valueFormat: 'yyyy-MM-dd',
                 rangeSeparator: '至',
                 startPlaceholder: '开始日期',
                 endPlaceholder: '结束日期',
@@ -40,9 +51,9 @@
             },
             {
               label: '审核状态',
-              value: 'shareRuleWay',
+              value: 'checkStatus',
               type: 'select',
-              list: 'shareWayList',
+              list: 'approveList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -51,15 +62,15 @@
             },
             {
               label: '关键字',
-              value: 'shareRuleWay',
+              value: 'keyword',
               type: 'input',
               hidden: true,
             },
             {
               label: '付款方式',
-              value: 'shareRuleWay',
+              value: 'payChannel',
               type: 'select',
-              list: 'shareWayList',
+              list: 'payingChannelList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -69,6 +80,25 @@
           ],
         },
       };
+    },
+    mounted() {
+      this.init();
+    },
+    methods: {
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
+      async init() {
+        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
+      },
     },
   };
 </script>

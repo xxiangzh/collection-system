@@ -44,6 +44,7 @@ export default ({ command, mode }) => {
     base: VITE_PUBLIC_PATH,
 
     server: {
+      host: '0.0.0.0',
       port: VITE_PORT,
       open: true,
       cors: true,

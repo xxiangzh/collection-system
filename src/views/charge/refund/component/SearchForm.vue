@@ -9,6 +9,7 @@
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
         @handleClick="(data) => $emit('handleClick', data)"
+        @handleEvent="handleEvent"
         inline
         label-width="100px"
       >
@@ -67,6 +68,17 @@
     data() {
       return {};
     },
-    methods: {},
+    methods: {
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'collectionTime':
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
+    },
   };
 </script>

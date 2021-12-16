@@ -1,81 +1,40 @@
 export const FIELD_LIST = [
   {
-    label: '楼栋单元房间号',
-    value: 'roomNo',
-    type: 'input',
+    label: '收款时间',
+    value: 'chargeTime',
+    type: 'date',
     hidden: true,
+    event: 'chargeTime',
     el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '客户名称',
-    value: 'customerName',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '退款单号',
-    value: 'receivableId',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收据号',
-    value: 'receivableId',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
+      clearable: false,
+      style: { width: '400px' },
+      type: 'daterange',
+      valueFormat: 'yyyy-MM-dd',
+      rangeSeparator: '至',
+      startPlaceholder: '开始日期',
+      endPlaceholder: '结束日期',
     },
   },
   {
     label: '月结月份',
-    value: 'receivableDate',
+    value: 'closeMonth',
     type: 'date',
     hidden: true,
     el: {
       clearable: true,
-      filterable: true,
       type: 'month',
+      valueFormat: 'yyyy-MM',
     },
   },
   {
-    label: '收费类别',
-    value: 'productId',
+    label: '审核状态',
+    value: 'checkStatus',
     type: 'select',
-    list: 'feeList',
+    list: 'approveList',
     hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
-    el: {
-      clearable: true,
-    },
   },
-  {
-    label: '退款状态',
-    value: 'isDeduction',
-    type: 'select',
-    list: 'deductionList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  // {
-  //   type: 'button',
-  //   className: 'form-item--btns',
-  // },
 ];

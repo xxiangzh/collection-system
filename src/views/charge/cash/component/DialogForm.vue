@@ -9,8 +9,8 @@
   >
     <div class="examine-dialog-content">
       <div class="examine-dialog-item">物业项目：{{ dialogData.projectName || '' }}</div>
-      <div class="examine-dialog-item">收款时间：</div>
-      <div class="examine-dialog-item">审核条数：</div>
+      <div class="examine-dialog-item">收款时间：{{ dialogData.chargeTime || '' }}</div>
+      <!-- <div class="examine-dialog-item">审核条数：</div> -->
       <div class="examine-dialog-item">合计金额：</div>
     </div>
     <span slot="footer" class="flex-center">
