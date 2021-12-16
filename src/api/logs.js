@@ -6,8 +6,11 @@ const { base } = service;
 const urls = {
   'charge-collection-sign': 'chr/collectioncontract/logs',
   'charge-advance-flow': 'chr/charge/logs',
-  'share-rule': '/shareRule/operationlog',
+  'share-rule': 'shareRule/operationlog',
   'charge-monthclose': 'chr/monthclose/logs',
+  'charge-logs': 'chr/charge/logs',
+  'charge-detail': 'chr/charge/getChargeDetails', // 收款流水明细（非日志）
+  'view-charge-odd-detail': 'chr/charge/getOddDetails', // 查看零星收款收费详情（非日志）
 };
 
 export default {

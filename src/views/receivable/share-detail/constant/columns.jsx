@@ -71,49 +71,51 @@ export const COLUMNS_PROJECT = Object.freeze([
   {
     label: '楼栋单元',
     prop: 'buildFloorRoom',
-    // width: 50,
     showOverflowTooltip: true,
   },
   {
     label: '楼层',
     prop: 'buildFloorRoom',
-    // width: 120,
     showOverflowTooltip: true,
   },
   {
     label: '房间号',
     prop: 'roomNo',
-    // width: 300,
     showOverflowTooltip: true,
   },
   {
     label: '上期读数',
     prop: 'priorPeriod',
-    // width: 80,
     showOverflowTooltip: true,
   },
   {
     label: '本期读数',
     prop: 'currentPeriod',
-    // width: 170,
     showOverflowTooltip: true,
   },
   {
     label: '本期用量',
     prop: 'shareUsage',
-    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '倍率',
+    prop: 'magnification',
     showOverflowTooltip: true,
   },
   {
     label: '分摊系数',
     prop: 'shareRatio',
-    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊比例',
+    prop: 'shareRatio',
     showOverflowTooltip: true,
   },
   {
     label: '分摊金额',
     prop: 'shareAmount',
-    // width: 170,
     showOverflowTooltip: true,
   },
 ]);

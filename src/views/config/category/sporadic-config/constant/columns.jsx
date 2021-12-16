@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2021-12-08 18:32:11
+ * @LastEditTime: 2021-12-13 16:14:50
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\columns.jsx
@@ -45,7 +45,7 @@ export const COLUMNS = [
   {
     label: '是否启用',
     width: 180,
-    render: (h, { row }) => <span>{OR[row.isEnable]?.label ?? '-'}</span>,
+    render: (h, { row }) => <span>{OR[row.isEnabled]?.label ?? '-'}</span>,
   },
   {
     label: '备注',

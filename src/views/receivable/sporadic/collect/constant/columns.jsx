@@ -1,4 +1,5 @@
 import { formatTime } from '@/utils/util.js';
+import ElmBadge from '@/components/Elm-badge/index.vue';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -6,98 +7,93 @@ const sendThis = (_this) => {
 };
 export default {
   sendThis,
-  COLUMNS: [
+  columns: [
     {
       label: '物业项目',
       prop: 'projectName',
-      width: '120',
+      fixed: 'left',
+      width: 120,
       showOverflowTooltip: true,
     },
     {
       label: '业务单据号',
-      prop: 'buildFloorRoom',
-      width: '120',
+      width: 130,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
       showOverflowTooltip: true,
     },
     {
-      label: '收费类别',
-      prop: 'buildFloorRoom',
-      width: '120',
-      showOverflowTooltip: true,
-    },
-    {
-      label: '收费项',
-      prop: 'customerName',
-      width: '120',
-      showOverflowTooltip: true,
-    },
-    {
-      label: '计价方案',
-      prop: 'receivableId',
-      width: '120',
-      showOverflowTooltip: true,
+      label: '收费详情',
+      prop: 'businessTypeText',
+      width: 130,
+      render: (h, { row }) => {
+        return (
+          <div>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              查看详情
+            </el-button>
+          </div>
+        );
+      },
     },
     {
       label: '收费对象',
-      prop: 'receivableDate',
       fixed: 'left',
-      width: '120',
+      width: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
+      render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '客户名称',
       fixed: 'left',
-      width: '120',
-      prop: 'receivableId',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     {
       label: '手机号',
-      prop: 'ownerName',
-      width: '120',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
     },
     {
       label: '实收金额',
-      prop: 'customerName',
-      width: '120',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
-      label: '付款方式',
-      prop: 'productName',
-      width: '120',
+      label: '支付方式',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
     },
     {
       label: '审核状态',
-      prop: 'amount',
-      width: '120',
+      width: '120px',
       showOverflowTooltip: true,
+      render: (h, { row }) => <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />,
     },
     {
       label: '收款时间',
-      prop: 'penalDayNumber',
-      width: '120',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     {
       label: '月结月份',
-      prop: 'penalMoney',
-      width: '120',
+      width: 130,
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
     },
     {
       label: '备注',
-      prop: 'penalMoney',
-      width: '120',
+      width: 120,
+      render: (h, { row }) => <span>{row.remark || '-'}</span>,
       showOverflowTooltip: true,
     },
     {
       label: '操作',
       width: 100,
-      prop: 'name',
       fixed: 'right',
       render: (h, { row }) => {
         return (
@@ -113,4 +109,246 @@ export default {
       },
     },
   ],
+  sporadicColumns: [
+    {
+      label: '序号',
+      width: 50,
+      render: (h, { $index }) => {
+        return <span>{$index + 1}</span>;
+      },
+    },
+    {
+      label: '计价方案',
+      render: (h, { row }) => {
+        return <span>{row.productRuleName || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '收费类别',
+      render: (h, { row }) => {
+        return <span>{row.categoryName || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '收费项',
+      render: (h, { row }) => {
+        return <span>{row.productName || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '计价方式',
+      render: (h, { row }) => {
+        return <span>{row.valuationTypeText || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '单价',
+      render: (h, { row }) => {
+        return <span>{row.price || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '最低收费',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '数量',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '参考金额',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '实收金额',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '备注',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+    {
+      label: '操作',
+      render: (h, { row }) => {
+        return <span>{row.minAmount || '-'}</span>;
+      },
+      showOverflowTooltip: true,
+    },
+  ],
 };
+
+export const COLUMNS_SPORADIC_LIST = [
+  {
+    type: 'selection',
+    width: 50,
+  },
+  {
+    label: '计价方案',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.name ?? '-');
+    },
+  },
+  {
+    label: '收费类别',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.categoryName ?? '-');
+    },
+  },
+  {
+    label: '收费项',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.productName ?? '-');
+    },
+  },
+  {
+    label: '计价方式',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.valuationTypeText ?? '-');
+    },
+  },
+  {
+    label: '单价',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.price ?? '-');
+    },
+  },
+  {
+    label: '最低收费',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.minAmount ?? '-');
+    },
+  },
+  {
+    label: '是否浮动',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.isFloat ? '是' : '否');
+    },
+  },
+  {
+    label: '浮动方式',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.floatTypeText || '-'}</span>;
+    },
+  },
+  {
+    label: '浮动下限',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.floatLowLimit || '-'}</span>;
+    },
+  },
+  {
+    label: '浮动上限',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.floatUpLimit || '-'}</span>;
+    },
+  },
+  {
+    label: '是否开票',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.isOpenInvoice ? '是' : '否');
+    },
+  },
+  {
+    label: '税率',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.taxRate || '-'}</span>;
+    },
+  },
+  {
+    label: '备注',
+    showOverflowTooltip: true,
+    render: (h, params) => {
+      return h('span', {}, params.row.description);
+    },
+  },
+];
+
+export const COLUMNS_DETAIL = [
+  {
+    label: '序号',
+    prop: 'operation',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计价方案',
+    prop: 'ruleName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费类别',
+    prop: 'categoryName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计价方式',
+    prop: 'valuationTypeText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '单价',
+    prop: 'price',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '最低收费',
+    prop: 'minAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '数量',
+    prop: 'quantity',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '参考金额',
+    prop: 'calAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '实收金额',
+    prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '备注',
+    prop: 'description',
+    showOverflowTooltip: true,
+  },
+];

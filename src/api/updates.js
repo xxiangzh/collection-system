@@ -29,6 +29,7 @@ const urls = {
   'config-charge-code': 'config/charge/code/update',
   'config-charge-monthclose': 'config/charge/monthclose/update',
   'charge-receipt-seal': 'chr/receipt/seal/update',
+  'receivable-sporadic-collect': 'chr/charge/refundOdd',
 };
 
 export default {

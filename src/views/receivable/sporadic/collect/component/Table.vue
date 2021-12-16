@@ -41,12 +41,12 @@
     },
     data() {
       return {
+        columns: columnsObj.columns,
         tableData: [
           {
-            projectName: '123',
+            projectName: 1,
           },
         ],
-        columns: columnsObj.COLUMNS,
       };
     },
     methods: {

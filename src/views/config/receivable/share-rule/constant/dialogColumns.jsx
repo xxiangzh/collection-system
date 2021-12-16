@@ -27,12 +27,12 @@ export const COLUMNS_AREA = Object.freeze([
     // width: 220,
     showOverflowTooltip: true,
   },
-  {
-    label: '分摊比例',
-    prop: 'weight',
-    // width: 220,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '分摊比例',
+  //   prop: 'weight',
+  //   // width: 220,
+  //   showOverflowTooltip: true,
+  // },
   // {
   //   label: '空置房',
   //   prop: 'typeText',
@@ -100,7 +100,7 @@ export const COLUMNS_LIST_USAGE = Object.freeze([
     showOverflowTooltip: true,
   },
   {
-    label: '收费类别名称',
+    label: '收费项',
     prop: 'chargeObjectTypeText',
     // width: 220,
     showOverflowTooltip: true,

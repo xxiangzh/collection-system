@@ -1,5 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -19,7 +24,7 @@
               hidden: true,
               el: {
                 clearable: true,
-                style: { width: '400px' },
+                style: { width: '440px' },
                 type: 'daterange',
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
                 rangeSeparator: '至',
@@ -41,6 +46,21 @@
           ],
         },
       };
+    },
+    methods: {
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'collectionTime':
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
+      // async init() {
+      //   this.selectList.payingChannelList = await await useDictionary('PAYCHL');
+      // },
     },
   };
 </script>
