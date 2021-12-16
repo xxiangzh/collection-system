@@ -45,4 +45,21 @@ export const unifiedURI = () => {
   }
 };
 
+// 统一门户地址
+export const ownerMobileUrl = () => {
+  switch (import.meta.env.VITE_MODE_API_KEY) {
+    case 'production':
+      return 'http://portal.itianding.com/';
+    case 'uat':
+      return 'http://portal-uat.itianding.com/';
+    case 'test':
+      return 'https://owner-test.itianding.com/';
+    case 'development':
+    case 'localhost':
+      return 'http://192.168.18.108:6008/';
+    default:
+      return 'http://192.168.18.108:6008/';
+  }
+};
+
 export default baseUrl();

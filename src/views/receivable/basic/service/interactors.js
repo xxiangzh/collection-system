@@ -41,6 +41,18 @@ export async function omsReq(params) {
   });
 }
 
+// serPay 存储参数
+export async function setPay(params) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi(params, 'setPay');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 // 应收月份汇总
 export async function getReceivableMonthTotal(params) {
   return new Promise(async (resolve, reject) => {

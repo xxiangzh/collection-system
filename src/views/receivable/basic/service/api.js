@@ -22,6 +22,7 @@ const urls = {
   getReceivableMonthDetail: 'receivable/overview/listByChargeObjectAndMonth',
   adjustReceivable: 'receivable/adjust/one',
   adjustLiquidated: 'penal/reductionByReceivableId',
+  setPay: 'chr/charge/setPaying',
 };
 
 export default {
