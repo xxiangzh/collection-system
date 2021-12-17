@@ -117,6 +117,7 @@
         this.formData.data = { ...this.formData.data, ...this.updateRow };
         this.selectList.productList = await getProductList({
           categoryId: this.formData.data.categoryId,
+          isEnabled: true,
         });
 
         // 返回的ladderPrice未字符串格式
@@ -132,8 +133,8 @@
         if (ev === 'categoryEvent') {
           this.selectList.productList = await getProductList({
             categoryId: this.formData.data.categoryId,
+            isEnabled: true,
           });
-          console.log(this.selectList.productList, 'this.selectList.productList');
         } else if (ev === 'valuationTypeEvent') {
           this.changeItemShow(value, FORM_FIELD_LIST);
         }

@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-03 13:51:18
+ * @LastEditTime: 2021-12-13 18:14:12
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\component\Table.vue
@@ -20,8 +20,6 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      :summary-method="getSummaries"
-      show-summary
       row-key="shareRuleId"
       @pageChange="getTableList"
       @select="handleSelectRow"
@@ -87,19 +85,19 @@
       getTableList() {
         this.getTableData();
       },
-      getSummaries(params) {
-        const { columns } = params;
-        const sums = [];
-        columns.forEach((column) => {
-          if (this.totalNum[column.property]) {
-            sums.push(this.totalNum[column.property]);
-          } else {
-            sums.push('-');
-          }
-        });
-        sums[0] = '合计';
-        return sums;
-      },
+      // getSummaries(params) {
+      //   const { columns } = params;
+      //   const sums = [];
+      //   columns.forEach((column) => {
+      //     if (this.totalNum[column.property]) {
+      //       sums.push(this.totalNum[column.property]);
+      //     } else {
+      //       sums.push('-');
+      //     }
+      //   });
+      //   sums[0] = '合计';
+      //   return sums;
+      // },
       handleSelectRow(selection) {
         if (selection.length === 0) {
           return;
@@ -108,47 +106,6 @@
         this.totalNum = [{ projectName: 600 }, { projectName: 1200 }, { projectName: 100 }];
         this.getSummaries({ columns: this.columns, data: this.totalNum });
       },
-      // handleSelectionChange(selection) {
-      //   console.log(selection);
-      //   this.getSummaries({
-      //     columns: this.columns_table,
-      //     data: selection,
-      //   });
-      // },
-      // getSummaries(param) {
-      //   // console.log(param);
-      //   const { columns, data } = param;
-      //   this.columns_table = columns;
-      //   const sums = [];
-      //   columns.forEach((column, index) => {
-      //     // if (index === 0) {
-      //     //   sums[index] = '';
-      //     //   return;
-      //     // }
-      //     if (index === 0) {
-      //       sums[index] = '总计';
-      //       return;
-      //     }
-      //     console.log(data, 'data');
-      //     const values = data.map((item) => Number(item[column.property]));
-      //     // console.log(values);
-      //     // if (!values.every((value) => isNaN(value))) {
-      //     sums[index] = values.reduce((prev, curr) => {
-      //       // const value = Number(curr);
-      //       // if (!isNaN(value)) {
-      //       return prev + curr;
-      //       // } else {
-      //       // return prev;
-      //       // }
-      //     }, 0);
-      //     sums[index] += ' 元';
-      //     // } else {
-      //     //   sums[index] = 'N/A';
-      //     // }
-      //   });
-      //   console.log(sums, 'fmkfjek');
-      //   return sums;
-      // },
     },
   };
 </script>

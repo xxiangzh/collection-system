@@ -36,10 +36,6 @@
         @handleRow="handleRow"
         @handleSelectionChange="handleSelectionChange"
       ></edit-table>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="primary" size="small">提交</el-button>
-        <el-button size="small" @click="dialogVisible = false">取消</el-button>
-      </span>
     </el-dialog>
     <dialog-add-project
       v-if="dialogAddShow"
@@ -135,6 +131,7 @@
         this.getTableList();
       },
       async getTableList() {
+        console.log('ref');
         const data = await getAddProjectList({
           ...this.formData.data,
           ...this.params,
@@ -159,6 +156,7 @@
             break;
           case 'delete':
             handleDeleteProject({ ids: [row.id] });
+            this.getTableList();
             break;
           default:
             break;
@@ -177,6 +175,7 @@
         }).then(async () => {
           const ids = this.selectRows.map((el) => el.id);
           handleDeleteProject({ ids });
+          this.getTableList();
         });
       },
       // 处理表单点击事件

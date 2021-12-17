@@ -31,8 +31,8 @@
       },
     },
     methods: {
-      async handleConfirm(id) {
-        await this.$emit('confirm');
+      handleConfirm(id) {
+        this.$emit('confirm');
         this.$refs[`popover-${id}`].doClose();
       },
       handleClose(id) {

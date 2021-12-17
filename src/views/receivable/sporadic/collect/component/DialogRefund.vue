@@ -45,12 +45,15 @@
           ref: null,
           rules: {},
           data: {
-            projectId: '',
+            chargeSerialNo: '', // 收款流水号
+            projectId: '', // 项目id
+            refundAmount: '', // 退款金额
+            remark: '', // 备注
           },
           fieldList: [
             {
               label: '实收金额',
-              value: 'projectId',
+              value: 'amount',
               type: 'input',
               required: true,
               el: {
@@ -59,13 +62,13 @@
             },
             {
               label: '退款金额',
-              value: 'projectId1',
+              value: 'refundAmount',
               type: 'input',
               required: true,
             },
             {
               label: '备注',
-              value: 'projectId2',
+              value: 'remark',
               type: 'input',
               required: false,
               el: {
@@ -80,7 +83,15 @@
         },
       };
     },
-    computed: {},
+    mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        amount: this.updateRow.amount,
+        projectId: this.updateRow.projectId,
+        chargeSerialNo: this.updateRow.no,
+        remark: this.updateRow.remark,
+      };
+    },
 
     methods: {
       ...mapActions('updates', {
@@ -98,9 +109,10 @@
               if (valid) {
                 await this.handleUpdate({
                   params: {
-                    deductionAmount: this.form.deductionAmount,
-                    ids: [this.form.id],
+                    ...this.formData.data,
                   },
+                  // typeName: 'receivable-sporadic-collect-refund',
+                  text: '退款成功',
                 });
                 this.$emit('input', false);
               }

@@ -71,3 +71,14 @@ export const ISENABLEDLIST = {
     value: false,
   },
 };
+
+// export const EXAMINE_STATUS = {
+//   CHECKED: {
+//     label: '已审核',
+//     value: true,
+//   },
+//   NOAPPROVE: {
+//     label: '待审核',
+//     value: false,
+//   },
+// };

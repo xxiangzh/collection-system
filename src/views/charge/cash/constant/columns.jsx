@@ -14,22 +14,21 @@ export default {
     },
     {
       label: '物业项目',
-      prop: 'projectName',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.projectName || '-'}</span>,
     },
     {
       label: '业务单据号',
-      prop: 'closeMonthPeriod',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
       label: '收款类型',
-      prop: 'periodStartTime',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
     {
       label: '收费项',
-      // prop: 'periodEndTime',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         return (
@@ -43,46 +42,45 @@ export default {
     },
     {
       label: '收费对象',
-      prop: 'status',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '客户名称',
-      prop: 'closeTime',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     {
       label: '手机号',
-      prop: 'updateBy',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
     },
     {
       label: '实收金额',
-      prop: 'updateBy',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '收款人员',
-      prop: 'updateBy',
+      prop: 'chargeEmployeeName',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeEmployeeName || '-'}</span>,
     },
     {
       label: '审核状态',
-      prop: 'updateBy',
       showOverflowTooltip: true,
-      render: (h, { row }) => (
-        <ElmBadge status={row.contractStatus === 'SIGNED' ? 'success' : ''} text={row.contractStatusText} />
-      ),
+      render: (h, { row }) => <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />,
     },
     {
       label: '收款时间',
-      prop: 'updateBy',
+      prop: 'chargeTime',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     {
       label: '备注',
-      prop: 'updateBy',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.remark || '-'}</span>,
     },
     {
       label: '操作',
@@ -94,7 +92,7 @@ export default {
             <el-button type="text" size="medium" disabled={false} on-click={() => vm.$emit('action', 'examine', row)}>
               审核
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'logs', row)}>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>
@@ -130,6 +128,33 @@ export const COLUMNS_LOG = [
   },
   {
     label: '操作时间',
+    prop: 'createTime',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+];
+
+export const COLUMNS_DETAIL = [
+  {
+    label: '收费项',
+    prop: 'operation',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '基本费',
+    prop: 'description',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金',
+    prop: 'operator',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收小计',
     prop: 'createTime',
     minWidth: 150,
     showOverflowTooltip: true,

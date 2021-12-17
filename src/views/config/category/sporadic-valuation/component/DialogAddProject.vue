@@ -52,8 +52,7 @@
 
     props: {
       productRuleId: {
-        type: String,
-        default: '',
+        type: Number,
       },
     },
 
@@ -136,17 +135,17 @@
           };
         });
         await addProjectBatch(params);
-        this.$emit('refreshList');
       },
 
       // 处理表单点击事件
-      handleClick(evName) {
+      async handleClick(evName) {
         switch (evName) {
           case 'search':
             this.getTableList();
             break;
           case 'confirm':
-            this.handleAdd();
+            await this.handleAdd();
+            await this.$emit('refreshList');
             this.$emit('input', false);
             break;
           case 'cancel':

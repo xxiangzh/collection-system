@@ -3,34 +3,13 @@
     title="新增零星收款"
     @close="handleClick('cancel')"
     lock-scroll
+    top="5vh"
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="820px"
+    width="1220px"
   >
-    <div>
-      <!-- <el-form>
-        <el-form-item>
-          <div>物业项目：{{ projectName }} </div>
-        </el-form-item>
-        <el-form-item label="客户名称"> name <el-button>修改</el-button> </el-form-item>
-        <el-form-item label="收费对象"><el-input style="width: 300px"></el-input> </el-form-item>
-        <el-form-item label="计价方案">
-          <el-button type="primary"> + 选择方案 </el-button>
-          <el-table :data="tableData" style="width: 100%">
-            <el-table-column prop="date" label="日期" width="180"> </el-table-column>
-            <el-table-column prop="name" label="姓名" width="180"> </el-table-column>
-            <el-table-column prop="address" label="地址"> </el-table-column>
-          </el-table>
-        </el-form-item>
-        <el-form-item label="收费金额"><el-input style="width: 300px"></el-input> </el-form-item>
-        <el-form-item label="收款方式">
-          <el-radio-group v-model="resource">
-            <el-radio label="扫码支付"></el-radio>
-            <el-radio label="现金支付"></el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </el-form> -->
-      <div>物业项目：{{ projectName }} </div>
+    <div class="sporadic-create">
+      <div class="sporadic-create-title">物业项目：{{ projectName }} </div>
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="formData.data"
@@ -39,21 +18,33 @@
         :rules="formData.rules"
       >
         <template v-slot:form-customerName>
-          <div v-if="true">{{ formData.data.customerName }}</div>
-          <div v-else><el-button type="primary"> + 选择客户 </el-button></div>
+          <div v-if="formData.data.customerName"
+            >{{ formData.data.customerName }}
+            <i
+              class="el-icon-edit-outline"
+              style="color: #2d73da; font-size: 16px; cursor: pointer"
+              @click="customerVisible = true"
+            ></i
+          ></div>
+          <div v-else><el-button type="primary" @click="customerVisible = true"> + 选择客户 </el-button></div>
         </template>
-        <template v-slot:form-jijiafangan>
-          <el-button type="primary"> + 选择方案 </el-button>
-          <el-table :data="tableData" style="width: 100%">
-            <el-table-column prop="date" label="日期" width="180"> </el-table-column>
-            <el-table-column prop="name" label="姓名" width="180"> </el-table-column>
-            <el-table-column prop="address" label="地址"> </el-table-column>
-          </el-table>
+        <template v-slot:form-details>
+          <el-button class="sporadic-way" type="primary" @click="addVisible = true"> + 选择方案 </el-button>
+          <elm-table
+            border
+            empty-text="请先选择计价方案！"
+            :columns="columns"
+            :data="tableData"
+            :queryParams="GLOBAL.queryField"
+            :highlight-current-row="false"
+            :show-pagination="false"
+            max-height="320px"
+          />
         </template>
-        <template v-slot:form-shoukuanfangshi>
-          <el-radio-group v-model="resource">
-            <el-radio label="扫码支付"></el-radio>
-            <el-radio label="现金支付"></el-radio>
+        <template v-slot:form-isCashPay>
+          <el-radio-group v-model="formData.data.isCashPay">
+            <el-radio :label="false">扫码支付</el-radio>
+            <el-radio :label="true">现金支付</el-radio>
           </el-radio-group>
         </template>
       </elm-form>
@@ -62,12 +53,19 @@
       <el-button type="primary" @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
+    <dialog-sporadic-add v-if="addVisible" v-model="addVisible" @selectRow="handleSelectRow"></dialog-sporadic-add>
+    <dialog-customer v-if="customerVisible" v-model="customerVisible" @selectRow="handleSelectCustomer"></dialog-customer>
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import { mapActions } from 'vuex';
+  import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
+  import DialogSporadicAdd from './DialogSporadicAdd.vue';
+  import { FIELD_DIALOG_LIST } from '../constant/searchFields';
+  import DialogCustomer from './DialogCustomer.vue';
+  import { createSporadicCollect } from '../service/interactors';
 
   export default {
     name: 'DialogNew',
@@ -77,77 +75,143 @@
         default: () => {},
       },
     },
+    components: {
+      DialogSporadicAdd,
+      DialogCustomer,
+    },
     data() {
       return {
         dialogVisible: true,
+        addVisible: false,
+        customerVisible: false,
         listTypeInfo: [],
         formData: {
           ref: null,
-          data: {},
+          data: {
+            customerName: '',
+            customerId: '', // 客户id
+            customerType: '', // 客户类型
+            chargeObjectType: '',
+            chargeObjectId: '', // 收费对象ID
+            chargeObjectName: '', // 收费对象名称
+            isCashPay: false, // 是否现金支付
+            projectId: useProject().projectId,
+            details: undefined,
+            amountTotal: 0, // 收款总金额
+          },
           rules: {},
-          fieldList: [
-            {
-              label: '客户名称',
-              value: 'customerName',
-              type: 'slot',
-              required: true,
-            },
-            {
-              label: '收费对象',
-              value: 'chargeObject',
-              type: 'input',
-              required: true,
-              el: {
-                disabled: true,
-              },
-            },
-            {
-              label: '计价方案',
-              value: 'jijiafangan',
-              type: 'slot',
-              required: true,
-            },
-            {
-              label: '收款金额',
-              value: 'shoukuanjine',
-              type: 'input',
-              required: true,
-              el: {
-                disabled: true,
-              },
-            },
-            {
-              label: '收款方式',
-              value: 'shoukuanfangshi',
-              type: 'slot',
-              required: true,
-            },
-          ],
+          fieldList: FIELD_DIALOG_LIST,
         },
         projectName: '',
         resource: '扫码支付',
-        tableData: [
+        columns: [
           {
-            date: '2016-05-02',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1518 弄',
+            label: '序号',
+            width: 50,
+            render: (h, { row }) => {
+              return <span>{row.index}</span>;
+            },
           },
           {
-            date: '2016-05-04',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1517 弄',
+            label: '计价方案',
+            render: (h, { row }) => {
+              return <span>{row.productRuleName || '-'}</span>;
+            },
+            showOverflowTooltip: true,
           },
           {
-            date: '2016-05-01',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1519 弄',
+            label: '收费类别',
+            render: (h, { row }) => {
+              return <span>{row.categoryName || '-'}</span>;
+            },
+            showOverflowTooltip: true,
           },
           {
-            date: '2016-05-03',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1516 弄',
+            label: '收费项',
+            render: (h, { row }) => {
+              return <span>{row.productName || '-'}</span>;
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '计价方式',
+            render: (h, { row }) => {
+              return <span>{row.valuationTypeText || '-'}</span>;
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '单价',
+            render: (h, { row }) => {
+              return <span>{row.price || '-'}</span>;
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '最低收费',
+            render: (h, { row }) => {
+              return <span>{row.minAmount || '-'}</span>;
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '数量',
+            render: (h, { row }) => {
+              return (
+                <span>
+                  <el-input type="number" v-model={row.quantity} on-change={() => this.changeQty()}></el-input>
+                </span>
+              );
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '参考金额',
+            render: (h, { row }) => {
+              return <span>{row.referenceAmount || '-'}</span>;
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '实收金额',
+            render: (h, { row }) => {
+              return (
+                <span>
+                  <el-input type="number" v-model={row.amount} on-change={() => this.changeAmount()}></el-input>
+                </span>
+              );
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '备注',
+            render: (h, { row }) => {
+              return (
+                <span>
+                  <el-input v-model={row.remark}></el-input>
+                </span>
+              );
+            },
+            showOverflowTooltip: true,
+          },
+          {
+            label: '操作',
+            render: (h, { row, $index }) => {
+              return (
+                <div>
+                  <ElmPopover message="确认删除该行？" uniqueId={$index} on-confirm={() => this.handleDelete(row)} />
+                </div>
+                // <i
+                //   class="el-icon-error"
+                //   style={{ color: 'red', 'font-size': '20px', cursor: 'pointer' }}
+                //   on-click={() => this.handleDelete(row)}
+                // ></i>
+              );
+            },
+            showOverflowTooltip: true,
           },
         ],
+        tableData: [],
       };
     },
     computed: {},
@@ -162,6 +226,67 @@
         this.projectName = useProject().projectName;
       },
 
+      // 添加过来的数据
+      handleSelectRow(rows) {
+        this.tableData = rows.map((el, index) => {
+          return {
+            ...el,
+            index: index + 1,
+            amount: 0,
+            remark: '',
+            quantity: 0,
+            referenceAmount: 0,
+          };
+        });
+      },
+      handleDelete(row) {
+        this.removeByValue(this.tableData, 'id', row.id);
+      },
+
+      // 根据指定属性删除数组中对象
+      removeByValue(arr, attr, value) {
+        let index = 0;
+        for (const i in arr) {
+          if (arr[i][attr] === value) {
+            index = i;
+            break;
+          }
+        }
+        arr.splice(index, 1);
+      },
+
+      // 添加客户
+      handleSelectCustomer(row) {
+        this.formData.data = {
+          ...this.formData.data,
+          customerName: row.customerName,
+          customerId: row.customerId,
+          chargeObjectType: row.type,
+          chargeObjectId: row.id,
+          chargeObjectName: row.fullName,
+        };
+        if (this.formData.data.chargeObjectId) {
+          // 去除警告提示
+          this.formData.ref.clearValidate();
+        }
+      },
+
+      // 修改金额时
+      changeAmount() {
+        this.formData.data.amountTotal = 0;
+        this.tableData.forEach((el) => {
+          this.formData.data.amountTotal += el.amount * 1;
+        });
+      },
+
+      // 修改数量时
+      changeQty() {
+        this.tableData.map((el) => {
+          el.referenceAmount = el.price * el.quantity;
+          return el;
+        });
+      },
+
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -171,13 +296,37 @@
             break;
           case 'save':
             this.formData.ref.validate(async (valid) => {
-              if (valid) {
-                await this.handleUpdate({
-                  params: {
-                    deductionAmount: this.form.deductionAmount,
-                    ids: [this.form.id],
-                  },
+              let flag = false;
+              flag = this.tableData.every((el) => {
+                if (el.amount === '' || el.amount < 0) {
+                  this.$message.warning('请正确填写实收金额');
+                  return false;
+                }
+                if (el.quantity === '' || el.quantity < 0) {
+                  this.$message.warning('请正确填写实收数量');
+                  return false;
+                }
+                return true;
+              });
+              if (this.tableData.length === 0) {
+                this.$message.warning('请选择计价方案');
+                return false;
+              }
+              if (valid && flag) {
+                const details = this.tableData.map((el) => {
+                  return {
+                    amount: el.amount * 1,
+                    quantity: el.quantity * 1,
+                    remark: el.remark,
+                    productId: el.productId,
+                    productRuleId: el.productRuleId,
+                  };
                 });
+                const params = {
+                  ...this.formData.data,
+                  details,
+                };
+                await createSporadicCollect(params);
                 this.$emit('input', false);
               }
             });
@@ -190,4 +339,20 @@
   };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+  .sporadic-create {
+    &-title {
+      font-size: 16px;
+      color: #1b355a;
+      font-weight: 600;
+      margin-left: 48px;
+      margin-bottom: 15px;
+    }
+    .el-icon-error {
+      color: red;
+    }
+    .sporadic-way {
+      margin-bottom: 20px;
+    }
+  }
+</style>
