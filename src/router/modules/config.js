@@ -117,7 +117,7 @@ export default [
           },
           {
             path: '/config/charge/collection',
-            redirect: '/config/charge/collection/org',
+            redirect: '/config/charge/collection/merchant',
             component: () => import('@/layouts/horizontalLayout.vue'),
             meta: {
               isHidden: true,
