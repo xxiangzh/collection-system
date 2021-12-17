@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2021-12-08 16:07:38
+ * @LastEditTime: 2021-12-17 16:48:34
  * @LastEditors: Please set LastEditors
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -24,6 +24,23 @@ export async function getRandomCode(data) {
 export async function getProjectListByInput(data) {
   return request({
     url: `${core}/org/project/listByCurrentEmployee`,
+    method: 'post',
+    data,
+  });
+}
+
+// 审核
+export async function handleCheck(data) {
+  return request({
+    url: `${base}/chr/charge/check`,
+    method: 'post',
+    data,
+  });
+}
+// 反审核
+export async function handleReCheck(data) {
+  return request({
+    url: `${base}/chr/charge/cancelCheck`,
     method: 'post',
     data,
   });

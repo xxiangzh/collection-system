@@ -5,37 +5,35 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
-    <!-- <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log> -->
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
-    <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
+    <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
   </div>
 </template>
 
 <script>
+  import { COLUMNS_DETAIL } from './constant/columns';
+
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
-  // import DialogLog from './component/DialogLog.vue';
-  import DialogForm from './component/DialogForm.vue';
+  import DialogCheck from './component/DialogCheck.vue';
   import DialogDetail from './component/DialogDetail.vue';
-  import { COLUMNS_DETAIL } from './constant/columns';
 
   export default {
     components: {
       SearchForm,
       pageOperation,
       pageTable,
-      // DialogLog,
-      DialogForm,
+      DialogCheck,
       DialogDetail,
     },
     data() {
       return {
-        dialogFormData: {
+        dialogCheckData: {
           show: false,
           title: '',
-          data: {},
+          data: [],
         },
         dialogLogData: {
           show: false,
@@ -47,45 +45,48 @@
     },
     methods: {
       /**
+       * @examine 审核
        * @batchExamine 批量审核
+       * checked 选中的数据
        * @logs 日志
        * @detail 查看详情
        */
-      async handleEvent(type, row) {
+      async handleEvent(type, value) {
         switch (type) {
           case 'log':
             this.dialogLogData = {
               show: true,
               params: {
-                id: row.id,
+                id: value.id,
               },
               showPagination: false,
               typeName: 'charge-logs',
             };
             break;
           case 'examine':
-            this.dialogFormData = {
-              ...this.dialogFormData,
-              ...row,
+            this.dialogCheckData = {
+              ...this.dialogCheckData,
+              data: [value],
               show: true,
               title: '审核',
-              data: {},
             };
             break;
-          // case 'batchExamine':
-          //   this.dialogFormData = {
-          //     show: true,
-          //     title: '批量审核',
-          //     data: {},
-          //   };
-          //   break;
+          case 'batchExamine':
+            this.dialogCheckData = {
+              ...this.dialogCheckData,
+              show: true,
+              title: '批量审核',
+            };
+            break;
+          case 'checked':
+            this.dialogCheckData.data = value;
+            break;
           case 'detail':
-            console.log(row, 'row');
             this.dialogLogData = {
               show: true,
               title: '收费项明细',
               params: {
-                data: row.no,
+                data: value.no,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,

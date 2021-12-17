@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-12-16 15:48:57
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
--->
 <template>
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
@@ -36,7 +28,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -54,17 +46,10 @@
     data() {
       return {
         columns: columnsObj.COLUMNS,
-        tableData: [
-          {
-            projectName: 1,
-            no: 123,
-          },
-        ],
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },

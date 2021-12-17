@@ -1,19 +1,4 @@
-/*
- * @Author: your name
- * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-13 18:03:23
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\charge\refund\constant\columns.jsx
- */
-// import { OR_NUM } from '@/enums/commonEnum';
-
 export const COLUMNS = [
-  {
-    type: 'selection',
-    width: 60,
-    reserveSelection: true,
-  },
   {
     label: '物业项目',
     prop: 'projectName',

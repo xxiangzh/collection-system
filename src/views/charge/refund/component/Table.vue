@@ -1,17 +1,5 @@
-<!--
- * @Author: your name
- * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-13 18:14:12
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\charge\refund\component\Table.vue
--->
 <template>
   <div class="table" v-loading="isLoading">
-    <!-- <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      分摊方案 <span>{{ total }}</span> 条
-    </div> -->
     <elm-table
       border
       :columns="columns"
@@ -21,8 +9,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="shareRuleId"
-      @pageChange="getTableList"
-      @select="handleSelectRow"
+      @pageChange="getTableData"
     />
   </div>
 </template>
@@ -37,7 +24,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData,
         statistData: (state) => ({
           totalAdjustAmount: state.statistics.statistData?.totalAdjustAmount || 0,
         }),
@@ -54,19 +41,17 @@
     },
     data() {
       return {
-        tableData: [{ projectName: 100 }, { projectName: 1200 }],
-        totalNum: { projectName: 400 },
+        // tableData: [{ projectName: 100 }, { projectName: 1200 }],
+        // totalNum: { projectName: 400 },
         columns: [
           ...COLUMNS,
           {
             label: '操作',
-            // width: 230,
             prop: 'name',
-            // fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'examine', row)}>
                     审核
                   </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
@@ -82,30 +67,6 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
-      getTableList() {
-        this.getTableData();
-      },
-      // getSummaries(params) {
-      //   const { columns } = params;
-      //   const sums = [];
-      //   columns.forEach((column) => {
-      //     if (this.totalNum[column.property]) {
-      //       sums.push(this.totalNum[column.property]);
-      //     } else {
-      //       sums.push('-');
-      //     }
-      //   });
-      //   sums[0] = '合计';
-      //   return sums;
-      // },
-      handleSelectRow(selection) {
-        if (selection.length === 0) {
-          return;
-        }
-        console.log(selection, 'selection');
-        this.totalNum = [{ projectName: 600 }, { projectName: 1200 }, { projectName: 100 }];
-        this.getSummaries({ columns: this.columns, data: this.totalNum });
-      },
     },
   };
 </script>

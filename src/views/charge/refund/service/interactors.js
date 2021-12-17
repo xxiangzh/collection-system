@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-10-09 17:01:33
- * @LastEditTime: 2021-11-30 15:27:17
+ * @LastEditTime: 2021-12-17 15:33:16
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  */
@@ -11,38 +11,7 @@ import Api from './api';
 /**
  * 获取dialog中tableData
  */
-export async function getTableData(params, urlName) {
-  try {
-    const { data } = await Api.baseApi(params, urlName);
-    return data;
-  } catch (error) {
-    return { records: [], total: 0 };
-  }
-}
-
-/**
- * 保存新增分摊对象/分摊仪表
- */
-export async function saveAddRelation(params, urlName) {
-  const { data } = await Api.baseApi(params, urlName);
-  Message.success('添加成功');
-  return data;
-}
-
-/**
- * 删除关联分摊对象/仪表
- */
-export async function delRelateItem(params, urlName) {
-  const { data } = await Api.baseApi(params, urlName);
-  Message.success('删除成功');
-  return data;
-}
-
-/**
- * 删除关联分摊对象/仪表
- */
-export async function handleSetWeight(params) {
-  const { data } = await Api.baseApi(params, 'handleSetWeight');
-  Message.success('设置成功');
-  return data;
+export async function confirmRefundFn(params) {
+  await Api.baseApi(params, 'confirmRefund');
+  Message.success('操作成功');
 }

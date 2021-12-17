@@ -9,8 +9,8 @@
     <div class="table-content">
       <page-table @action="handleClick" />
     </div>
-    <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
-    <new-dialog v-if="newDialogShow" v-model="newDialogShow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
+    <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
   </div>
 </template>
 
@@ -21,35 +21,22 @@
   import { FIELD_LIST } from './constant/searchFields';
 
   import pageTable from './component/Table.vue';
-  import DialogLog from './component/DialogLog.vue';
-  import NewDialog from './component/newAddDialog.vue';
+  import DialogCheck from './component/DialogCheck.vue';
 
   export default {
     name: 'shareRule',
 
     components: {
       pageTable,
-      NewDialog,
-      DialogLog,
+      DialogCheck,
     },
 
     data() {
       return {
-        newDialogShow: false,
-        logVisible: false,
-        meterVisible: false,
-        meterAddVisible: false,
-        objectVisible: false,
-        rowData: {},
-
-        /* ---------------------- searchform data ---------------------*/
-        // #region
         listTypeInfo: {
-          // projectList: [], // 物业项目
           shareValueList: [], // 分摊值计入
           shareTypeList: [], // 分摊方式
           shareWayList: [], // 分摊基数类型
-          // shareRuleNameOrCode: '', // 分摊方案
         },
         formData: {
           ref: null,
@@ -61,13 +48,17 @@
             productId: '', // 分摊值计入
           },
           rules: {},
-          // btnList: [
-          //   { label: '查询', type: 'primary', event: 'search' },
-          //   { label: '重置', type: 'default', event: 'reset' },
-          // ],
           fieldList: FIELD_LIST,
         },
-        // #endregion
+        dialogCheckData: {
+          show: false,
+          title: '',
+          data: [],
+        },
+        dialogLogData: {
+          show: false,
+          data: {},
+        },
       };
     },
 
@@ -78,32 +69,30 @@
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('selects', ['getSelectData']),
-      handleClick(action, row) {
+
+      /**
+       * @examine 审核
+       * @logs 日志
+       */
+      handleClick(action, value) {
         switch (action) {
-          case 'create':
-            this.rowData = null;
-            this.newDialogShow = true;
-            break;
-          case 'edit':
-            this.rowData = { ...row, isEnable: row.isEnable ? 1 : 0, isEdit: true };
-            this.newDialogShow = true;
-            break;
           case 'log':
-            this.rowData = { ...row };
-            this.logVisible = true;
-            break;
-          case 'meter':
-            this.rowData = { shareRuleName: row.shareRuleName, projectId: row.projectId, shareRuleId: row.shareRuleId };
-            this.meterVisible = true;
-            break;
-          case 'object':
-            this.rowData = {
-              shareRuleName: row.shareRuleName,
-              projectId: row.projectId,
-              shareRuleId: row.shareRuleId,
-              shareRuleType: row.shareRuleType,
+            this.dialogLogData = {
+              show: true,
+              params: {
+                id: value.id,
+              },
+              showPagination: false,
+              typeName: 'charge-logs',
             };
-            this.objectVisible = true;
+            break;
+          case 'examine':
+            this.dialogCheckData = {
+              ...this.dialogCheckData,
+              ...value,
+              show: true,
+              title: '退款审核',
+            };
             break;
           default:
             break;
