@@ -172,12 +172,21 @@
         });
         // 收费项默认第一个
         const feeIds = Object.keys(this.listTypeList.feeList);
-        this.formData.data.productId = feeIds.length ? feeIds[0] : '';
-        sessionStorage.setItem('productId', this.formData.data.productId);
+
+        const productId = sessionStorage.getItem('productId');
+        if (productId) {
+          this.formData.data.productId = productId;
+        } else {
+          this.formData.data.productId = feeIds.length ? feeIds[0] : '';
+          sessionStorage.setItem('productId', this.formData.data.productId);
+        }
+
         if (!this.formData.data.productId) return false;
         if (key === 'immediate') useSearch(this.formData.data);
       },
       async handleClick(evName) {
+        if (!this.formData.data.productId)
+          return this.$message.error('该物业项目的收费对象暂无关联按户表走表计算的常规收费项，请您先关联！');
         switch (evName) {
           case 'search':
             // 查询并设置project
