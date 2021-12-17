@@ -52,15 +52,19 @@
           start: [
             {
               validator: (_, value, callback) => {
-                const index = _.field.split('.')[1] - 1;
+                const indexLast = _.field.split('.')[1] / 1 - 1;
+                const indexNext = _.field.split('.')[1] / 1 + 1;
                 if (!value) {
                   callback('此处不能为空');
                 }
                 if (value <= 0) {
                   callback('所填单价必填大于0');
                 }
-                if (value / 1 <= this.data[index].start / 1) {
+                if (value / 1 <= this.data[indexLast].start / 1) {
                   callback('应大于上一个用量');
+                }
+                if (this.data[indexNext]?.start && value / 1 >= this.data[indexNext]?.start / 1) {
+                  callback('应小于下一个用量');
                 }
                 callback();
               },

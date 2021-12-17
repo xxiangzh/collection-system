@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    @close="handleClick('cancel')"
+    @close="handleCancel"
     :title="dialogTitle"
     lock-scroll
     class="normal-dialog advanceConfig"
@@ -88,23 +88,22 @@
           >元</div
         >
         <div>
-          <el-button type="primary" @click="handleClick('isWxScan')">微信扫码支付</el-button>
-          <el-button type="primary" @click="handleClick('isAlipayScan')">支付宝扫码支付</el-button>
+          <el-button type="primary" @click="handleClick('isScan')">扫码支付</el-button>
           <el-button @click="handleClick('isCashPay')">现金支付</el-button>
         </div>
       </div>
     </span>
-    <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData"></pay>
+    <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  // import { getClientIP } from '@/utils/util';
   import Big from 'big.js';
+  import { ownerMobileUrl } from '@/configs/baseUrl';
   import Pay from './Pay.vue';
-  import { advanceDetails, advancePay } from '../service/interactors.js';
+  import { advanceDetails, advancePay, setPay } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -126,6 +125,7 @@
         checkboxActive: [],
         num: 0,
         data: [],
+        chargeDetails: [],
         remark: '',
         uData: {},
         amount: 0,
@@ -218,55 +218,83 @@
           this.checkboxActive.push(row.accountId);
         }
       },
-      // 预缴支付
-      async advancePay(type) {
+      // 处理表单点击事件
+      async handleClick(evName) {
         if (!this.checkboxActive.length) {
           return this.$message.error('请选择收费项');
         }
-        const chargeDetails = this.data.filter((i) => this.checkboxActive.includes(i.accountId));
+        this.chargeDetails = this.data.filter((i) => this.checkboxActive.includes(i.accountId));
         let flag = false;
-        chargeDetails.forEach((i) => {
+        this.chargeDetails.forEach((i) => {
           if (!i.amount) {
             flag = true;
           }
           i.monthNum ? (i.month = i.monthNum) : null;
         });
         if (flag) return this.$message.error('已选择的收费项,请填写完整！');
-        // 拉取账单
-        const { accountPayRequestParam, amount } = await advancePay({
+        // 支付金额
+        this.form.amount = this.amount;
+        switch (evName) {
+          case 'isScan': // 扫码支付
+            this.advancePay();
+            break;
+          case 'isCashPay': // 现金支付
+            this.uData = { ...this.form, isCashPay: true };
+            this.dialogPayShow = true;
+            break;
+          default:
+            break;
+        }
+      },
+      // 预缴支付
+      async advancePay() {
+        // 预缴费请求参数
+        const requestParam = await advancePay({
           chargeChannel: 'COMMUNITY_CODE_PLATE',
-          chargeDetails,
+          chargeDetails: this.chargeDetails,
           chargeObjectId: this.form.chargeObjectId,
           chargeObjectName: this.form.buildFloorRoom,
           chargeObjectType: this.form.chargeObjectType,
           projectId: this.form.projectId,
           remark: this.remark,
-          isCashPay: type === 'isCashPay',
+          isCashPay: false,
         });
-        // const data = await getClientIP();
-        // 处理支付凭证
-        const payRequestParam = {
-          ...accountPayRequestParam?.payRequestParam,
-          paySubChannel: type === 'isWxScan' ? 'wx_pub_qr' : 'alipay_qr',
-          openId: null,
-        };
-        this.uData = { ...this.form, type, payRequestParam, amount };
+        // 支付流水号
+        this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
+        // 支付二维码
+        this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+        // 存储支付参数-移动端使用
+        await setPay({
+          paySerialNo: this.form.serialNo,
+          payingContext: {
+            curProjectInfo: {
+              projectName: this.form.projectName,
+              chargeObjectName: this.form.buildFloorRoom,
+              ownerName: this.form.ownerName,
+            },
+            requestParam,
+            chargeType: '预缴费',
+          },
+        });
+        this.uData = { ...this.form, isCashPay: false };
         this.dialogPayShow = true;
       },
-      // 处理表单点击事件
-      async handleClick(evName) {
-        switch (evName) {
-          case 'isWxScan':
-          case 'isAlipayScan':
-          case 'isCashPay':
-            this.advancePay(evName);
-            break;
-          case 'cancel':
-            this.$emit('input', false);
-            break;
-          default:
-            break;
-        }
+      async handleCashPay() {
+        await advancePay({
+          chargeChannel: 'COMMUNITY_CODE_PLATE',
+          chargeDetails: this.chargeDetails,
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectName: this.form.buildFloorRoom,
+          chargeObjectType: this.form.chargeObjectType,
+          projectId: this.form.projectId,
+          remark: this.remark,
+          isCashPay: true,
+        });
+        this.$message.success('支付成功');
+        this.dialogPayShow = false;
+      },
+      handleCancel() {
+        this.$emit('input', false);
       },
     },
   };
