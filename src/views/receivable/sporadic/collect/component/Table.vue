@@ -24,7 +24,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        // tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -42,11 +42,6 @@
     data() {
       return {
         columns: columnsObj.columns,
-        tableData: [
-          {
-            projectName: 1,
-          },
-        ],
       };
     },
     methods: {

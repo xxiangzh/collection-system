@@ -78,7 +78,7 @@
       async getTableList() {
         const params = {
           ...this.params,
-          shareMonthId: 1638433986070 || this.updateRow.shareRuleId, // TODO: 测试，待删除1638433986070
+          shareMonthId: this.updateRow.shareMonthRecordId, // TODO: 测试，待删除1638433986070
         };
         this.isLoading = true;
         const { records, total, shareAmount, shareCount } = await getTableData(params, 'getObjPage');

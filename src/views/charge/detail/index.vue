@@ -6,7 +6,7 @@
       <page-table @action="handleEvent" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
-    <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
+    <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
   </div>
 </template>
@@ -16,8 +16,8 @@
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
-  import DialogForm from './component/DialogForm.vue';
   import DialogDetail from './component/DialogDetail.vue';
+  import DialogCheck from './component/DialogCheck.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { handleRed } from './service/interactors';
 
@@ -26,20 +26,20 @@
       SearchForm,
       pageOperation,
       pageTable,
-      DialogForm,
       DialogDetail,
       NoEditTable,
+      DialogCheck,
     },
     data() {
       return {
-        dialogFormData: {
-          show: false,
-          title: '',
-          data: {},
-        },
         dialogLogData: {
           show: false,
           data: {},
+        },
+        dialogCheckData: {
+          show: false,
+          title: '',
+          data: [],
         },
         detailVisible: false,
       };
@@ -50,13 +50,13 @@
        * @log 日志
        * @detail 详情
        */
-      async handleEvent(type, row) {
+      async handleEvent(type, value) {
         switch (type) {
           case 'log':
             this.dialogLogData = {
               show: true,
               params: {
-                id: row.id,
+                id: value.id,
               },
               showPagination: false,
               typeName: 'charge-logs',
@@ -67,7 +67,7 @@
               show: true,
               title: '收费项明细',
               params: {
-                data: row.no,
+                data: value.no,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
@@ -80,25 +80,37 @@
               center: true,
             }).then(async () => {
               await handleRed({
-                serialNo: row.no,
+                serialNo: value.no,
               });
             });
             break;
-          // case 'examine':
-          //   this.dialogFormData = {
-          //     ...this.dialogFormData,
-          //     show: true,
-          //     title: '审核',
-          //     data: {},
-          //   };
-          //   break;
-          // case 'batchExamine':
-          //   this.dialogFormData = {
-          //     show: true,
-          //     title: '批量审核',
-          //     data: {},
-          //   };
-          //   break;
+          case 'examine':
+            if (this.dialogCheckData.data?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            this.dialogCheckData = {
+              ...this.dialogCheckData,
+              show: true,
+              title: '批量审核',
+            };
+            break;
+          case 'checked':
+            this.dialogCheckData.data = value;
+            break;
+          case 'reExamine':
+            if (this.dialogCheckData.data?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            this.dialogCheckData = {
+              ...this.dialogCheckData,
+              show: true,
+              title: '批量审核',
+              formItemLabel: '反核条数',
+              type: 'reExamine',
+            };
+            break;
           default:
             break;
         }

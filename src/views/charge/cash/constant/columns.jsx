@@ -11,6 +11,7 @@ export default {
     {
       type: 'selection',
       width: '50px',
+      selectable: (row) => row.checkStatus === 'NOAPPROVE',
     },
     {
       label: '物业项目',
@@ -69,7 +70,12 @@ export default {
     {
       label: '审核状态',
       showOverflowTooltip: true,
-      render: (h, { row }) => <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />,
+      render: (h, { row }) => (
+        <ElmBadge
+          status={row.checkStatus === 'APPROVED' ? 'success' : row.checkStatus === 'REJECTED' ? 'error' : ''}
+          text={row.checkStatusText}
+        />
+      ),
     },
     {
       label: '收款时间',
@@ -89,7 +95,12 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" disabled={false} on-click={() => vm.$emit('action', 'examine', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'NOAPPROVE'}
+              on-click={() => vm.$emit('action', 'examine', row)}
+            >
               审核
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
