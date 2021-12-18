@@ -1,8 +1,8 @@
 <template>
   <div class="charge-link-batch">
     <el-tabs v-model="active" class="tabs-normal">
-      <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house"></el-tab-pane>
-      <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport"></el-tab-pane>
+      <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house" :disabled="loadingLeft"></el-tab-pane>
+      <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport" :disabled="loadingLeft"></el-tab-pane>
     </el-tabs>
     <el-row type="flex" :gutter="45">
       <el-col class="batch-left">
