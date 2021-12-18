@@ -241,6 +241,13 @@
         this.checkedKeysLength = rows.length;
         if (this.pageType === 'building') {
           this.query.buildingIds = rows.map((i) => i.id);
+        } else if (this.pageType === 'carport') {
+          this.query.chargeObjects = rows.map((i) => {
+            return {
+              chargeObjectId: i.id,
+              chargeObjectType: 'EXCLUSIVELOT',
+            };
+          });
         } else {
           this.query.chargeObjects = [...rows];
         }
