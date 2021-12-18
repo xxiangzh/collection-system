@@ -2,13 +2,14 @@
   <div class="table" v-loading="isLoading">
     <elm-table
       border
-      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      @pageChange="getTableData"
+      @selection-change="(val) => this.$emit('action', 'checked', val)"
     />
   </div>
 </template>

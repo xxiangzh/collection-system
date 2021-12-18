@@ -48,9 +48,9 @@ const urls = {
   'charge-receipt-seal': 'chr/receipt/seal/page',
   'charge-receipt-list': 'chr/receipt/page',
   'charge-cash-manage': 'chr/charge/pageCash',
-  'charge-refund-management': 'chr​/charge​/pageRefund',
   'receivable-sporadic-collect': 'chr/charge/pageOdd',
   'receivable-sporadic-refund': 'chr/charge/pageOddRefund',
+  'charge-refund-management': 'chr/charge/pageRefund',
 };
 
 export default {
