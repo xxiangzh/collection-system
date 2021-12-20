@@ -55,17 +55,25 @@
     </span>
     <dialog-sporadic-add v-if="addVisible" v-model="addVisible" @selectRow="handleSelectRow"></dialog-sporadic-add>
     <dialog-customer v-if="customerVisible" v-model="customerVisible" @selectRow="handleSelectCustomer"></dialog-customer>
+    <dialog-pay
+      v-if="dialogPayData.show"
+      v-model="dialogPayData.show"
+      :update-row="dialogPayData"
+      @pay="handleCashPay"
+    ></dialog-pay>
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { ownerMobileUrl } from '@/configs/baseUrl';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import DialogSporadicAdd from './DialogSporadicAdd.vue';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
   import DialogCustomer from './DialogCustomer.vue';
-  import { createSporadicCollect } from '../service/interactors';
+  import DialogPay from './DialogPay.vue';
+  import { createSporadicCollect, setPay } from '../service/interactors';
 
   export default {
     name: 'DialogNew',
@@ -78,12 +86,16 @@
     components: {
       DialogSporadicAdd,
       DialogCustomer,
+      DialogPay,
     },
     data() {
       return {
         dialogVisible: true,
         addVisible: false,
         customerVisible: false,
+        dialogPayData: {
+          show: false,
+        },
         listTypeInfo: [],
         formData: {
           ref: null,
@@ -97,7 +109,7 @@
             isCashPay: false, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,
-            amountTotal: 0, // 收款总金额
+            chargeAmount: 0, // 收款总金额
           },
           rules: {},
           fieldList: FIELD_DIALOG_LIST,
@@ -273,9 +285,9 @@
 
       // 修改金额时
       changeAmount() {
-        this.formData.data.amountTotal = 0;
+        this.formData.data.chargeAmount = 0;
         this.tableData.forEach((el) => {
-          this.formData.data.amountTotal += el.amount * 1;
+          this.formData.data.chargeAmount += el.amount * 1;
         });
       },
 
@@ -313,27 +325,70 @@
                 return false;
               }
               if (valid && flag) {
-                const details = this.tableData.map((el) => {
-                  return {
-                    amount: el.amount * 1,
-                    quantity: el.quantity * 1,
-                    remark: el.remark,
-                    productId: el.productId,
-                    productRuleId: el.productRuleId,
-                  };
-                });
-                const params = {
-                  ...this.formData.data,
-                  details,
-                };
-                await createSporadicCollect(params);
-                this.$emit('input', false);
+                this.handlePay();
               }
             });
             break;
           default:
             break;
         }
+      },
+
+      // 保存并获取支付参数
+      async savePay() {
+        const details = this.tableData.map((el) => {
+          return {
+            amount: el.amount * 1,
+            quantity: el.quantity * 1,
+            remark: el.remark,
+            productId: el.productId,
+            productRuleId: el.productRuleId,
+          };
+        });
+        const payParams = await createSporadicCollect({
+          ...this.formData.data,
+          details,
+        });
+        return payParams;
+      },
+
+      // 支付
+      async handlePay() {
+        const payParams = await this.savePay();
+        const { serialNo } = payParams.accountPayRequestParam.payRequestParam;
+        const payData = {
+          projectName: this.projectName,
+          customerName: this.formData.data.customerName,
+          chargeObjectName: this.formData.data.chargeObjectName,
+          chargeAmount: payParams.amount,
+          serialNo,
+          isCashPay: this.formData.data.isCashPay,
+          qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${this.formData.data.projectId}`,
+        };
+        // 存储支付参数-移动端使用
+        await setPay({
+          paySerialNo: serialNo,
+          payingContext: {
+            curProjectInfo: {
+              projectName: this.projectName,
+              chargeObjectName: this.formData.data.chargeObjectName,
+              ownerName: this.formData.data.customerName,
+            },
+            payParams,
+            chargeType: '预缴费',
+          },
+        });
+        this.dialogPayData = {
+          show: true,
+          ...payData,
+        };
+        // this.$emit('input', false);
+      },
+
+      async handleCashPay() {
+        await this.savePay();
+        this.$message.success('支付成功');
+        this.dialogPayData.data = false;
       },
     },
   };
