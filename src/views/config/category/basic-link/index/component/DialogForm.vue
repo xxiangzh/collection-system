@@ -109,7 +109,7 @@
               return row.editStatus ? (
                 <el-input size="mini" v-model={row.penaltyRatio} disabled />
               ) : (
-                <span>{row.penaltyRatio}</span>
+                <span>{row.penaltyRatio}%</span>
               );
             },
           },
