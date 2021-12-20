@@ -7,6 +7,7 @@ const urls = {
   getSporadicValuation: 'cal/fee/odd/product/relation/page',
   getCustomerList: 'spc/space/page',
   createSporadicCollect: 'chr/charge/chargeOdd',
+  setPay: 'chr/charge/setPaying',
 };
 
 export default {

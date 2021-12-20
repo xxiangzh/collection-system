@@ -23,7 +23,7 @@
           >元</li
         >
         <li v-if="!form.isCashPay"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
-        <div class="pay-scan-img" v-if="!form.isCashPay"><vue-qr :text="form.qrcode" :size="180"></vue-qr></div>
+        <div class="pay-scan-img" v-if="!form.isCashPay"><vue-qr :text="form.qrCode" :size="160" :margin="10"></vue-qr></div>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -51,7 +51,7 @@
       return {
         dialogVisible: true,
         form: {
-          qrcode: '暂无数据',
+          qrCode: '暂无数据',
         },
       };
     },
