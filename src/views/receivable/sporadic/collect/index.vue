@@ -7,12 +7,14 @@
       @handleEvent="handleEvent"
     />
     <div class="table-content">
+      <el-button type="primary" @click="dialogPayData.show = true">小狐仙</el-button>
       <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
-    <dialog-new v-if="dialogNewShow" v-model="dialogNewShow"></dialog-new>
+    <dialog-new v-if="dialogNewShow" v-model="dialogNewShow" @showPayDialog="showPayDialog"></dialog-new>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
+    <dialog-pay v-if="dialogPayData.show" v-model="dialogPayData.show" :update-row="dialogPayData"></dialog-pay>
   </div>
 </template>
 
@@ -28,6 +30,7 @@
   import pageOperation from './component/Operation.vue';
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
+  import DialogPay from './component/DialogPay.vue';
 
   export default {
     components: {
@@ -35,6 +38,7 @@
       DialogNew,
       DialogRefund,
       pageOperation,
+      DialogPay,
     },
     data() {
       return {
@@ -45,6 +49,9 @@
         dialogLogData: {
           show: false,
           data: {},
+        },
+        dialogPayData: {
+          show: false,
         },
 
         // ----------------------searchForm-data-------------------------------
@@ -105,6 +112,15 @@
           default:
             break;
         }
+      },
+
+      // 打开支付弹窗
+      showPayDialog(data) {
+        console.log(data, 'data');
+        this.dialogPayData = {
+          show: true,
+          ...data,
+        };
       },
 
       // ------------------searchForm-methods--------------

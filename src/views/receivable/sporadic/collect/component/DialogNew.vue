@@ -97,7 +97,7 @@
             isCashPay: false, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,
-            amountTotal: 0, // 收款总金额
+            chargeAmount: 0, // 收款总金额
           },
           rules: {},
           fieldList: FIELD_DIALOG_LIST,
@@ -273,9 +273,9 @@
 
       // 修改金额时
       changeAmount() {
-        this.formData.data.amountTotal = 0;
+        this.formData.data.chargeAmount = 0;
         this.tableData.forEach((el) => {
-          this.formData.data.amountTotal += el.amount * 1;
+          this.formData.data.chargeAmount += el.amount * 1;
         });
       },
 
@@ -327,6 +327,13 @@
                   details,
                 };
                 await createSporadicCollect(params);
+                const payData = {
+                  projectName: this.projectName,
+                  customerName: this.formData.data.customerName,
+                  chargeObjectName: this.formData.data.chargeObjectName,
+                  chargeAmount: this.formData.data.chargeAmount,
+                };
+                this.$emit('showPayDialog', payData);
                 this.$emit('input', false);
               }
             });
