@@ -173,7 +173,7 @@
           case 'save':
             await this.formData.ref.validate();
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
-            await saveChild({ ...this.form, orderBuzCode: '01' });
+            await saveChild({ ...this.form, orderBuzCode: '01', penaltyRatio: this.form.penaltyRatio / 100 });
             this.$emit('input', false);
             break;
           case 'cancel':
