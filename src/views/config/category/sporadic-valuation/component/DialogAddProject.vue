@@ -30,6 +30,7 @@
           row-key="id"
           :showPagination="false"
           @selection-change="handleSelectionChange"
+          max-height="550"
         />
         <!-- :total="total" -->
         <!-- @pageChange="getTableList"

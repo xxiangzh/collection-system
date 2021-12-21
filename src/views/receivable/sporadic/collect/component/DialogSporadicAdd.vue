@@ -66,7 +66,7 @@
           ref: null,
           data: {
             ruleName: '',
-            productRuleId: 224, // TODO:只有这个id有数据，暂保留
+            // productRuleId: 224, // TODO:只有这个id有数据，暂保留
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
