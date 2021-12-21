@@ -374,7 +374,7 @@
               chargeObjectName: this.formData.data.chargeObjectName,
               ownerName: this.formData.data.customerName,
             },
-            payParams,
+            requestParam: payParams,
             chargeType: '预缴费',
           },
         });

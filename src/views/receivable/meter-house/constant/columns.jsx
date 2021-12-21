@@ -171,4 +171,19 @@ export const COLUMNS_IMPORT = [
     prop: 'amount',
     showOverflowTooltip: true,
   },
+  {
+    label: '应收金额',
+    prop: 'receivableAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '抄表时间',
+    prop: 'readingTime',
+    showOverflowTooltip: true,
+  },
 ];
