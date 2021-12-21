@@ -43,7 +43,7 @@
       <!-- <template v-slot:form-price>
         <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
       </template> -->
-      <template v-slot:form-penaltyRatio>
+      <!-- <template v-slot:form-penaltyRatio>
         <div class="percent-input">
           <el-input-number
             v-model="form.penaltyRatio"
@@ -57,7 +57,7 @@
           />
           <div class="percent-input-num">%</div>
         </div>
-      </template>
+      </template> -->
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
@@ -173,7 +173,7 @@
           case 'save':
             await this.formData.ref.validate();
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
-            await saveChild({ ...this.form, orderBuzCode: '01', penaltyRatio: this.form.penaltyRatio / 100 });
+            await saveChild({ ...this.form, orderBuzCode: '01' });
             this.$emit('input', false);
             break;
           case 'cancel':
@@ -225,12 +225,13 @@
 </script>
 
 <style lang="scss" scoped>
-  .percent-input {
-    display: flex;
-    justify-self: start;
-    &-num {
-      margin-left: -20px;
-      z-index: 100;
-    }
-  }
+  // .percent-input {
+  //   display: flex;
+  //   justify-self: start;
+  //   &-num {
+  //     padding: 0 10px;
+  //     margin-left: -20px;
+  //     z-index: 100;
+  //   }
+  // }
 </style>

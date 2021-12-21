@@ -105,16 +105,16 @@ export const FIELD_LIST = [
   {
     label: '违约金比例',
     value: 'penaltyRatio',
-    type: 'slot',
+    type: 'inputNumber',
     required: true,
-    // el: {
-    //   placeholder: '请输入违约金比例',
-    //   precision: 2,
-    //   min: 0,
-    //   max: 100,
-    //   controls: false,
-    //   clearable: true,
-    // },
+    el: {
+      placeholder: '请输入违约金比例(输入0-1)',
+      precision: 2,
+      min: 0,
+      max: 1,
+      controls: false,
+      clearable: true,
+    },
   },
   {
     label: '备注说明',

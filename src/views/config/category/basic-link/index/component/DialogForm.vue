@@ -107,9 +107,9 @@
             prop: 'penaltyRatio',
             render: (h, { row }) => {
               return row.editStatus ? (
-                <el-input size="mini" value={`${row.penaltyRatio * 100}%`} disabled />
+                <el-input size="mini" value={row.penaltyRatio} disabled />
               ) : (
-                <span>{row.penaltyRatio * 100}%</span>
+                <span>{row.penaltyRatio}</span>
               );
             },
           },
