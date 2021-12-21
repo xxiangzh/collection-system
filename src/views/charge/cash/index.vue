@@ -86,11 +86,12 @@
               show: true,
               title: '收费项明细',
               params: {
-                data: value.no,
+                serialNo: value.no,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
               typeName: 'charge-detail',
+              type,
             };
             break;
           default:

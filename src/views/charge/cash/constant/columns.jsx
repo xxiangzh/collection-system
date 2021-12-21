@@ -148,25 +148,25 @@ export const COLUMNS_LOG = [
 export const COLUMNS_DETAIL = [
   {
     label: '收费项',
-    prop: 'operation',
+    prop: 'productName',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '基本费',
-    prop: 'description',
+    prop: 'amount',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '违约金',
-    prop: 'operator',
+    prop: 'penal',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '应收小计',
-    prop: 'createTime',
+    prop: 'totalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
   },

@@ -22,8 +22,8 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { handleCheck } from '@/api/common';
   import { formatTime } from '@/utils/util';
+  import { handleConfirm } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -63,12 +63,10 @@
         switch (evName) {
           case 'save':
             const params = {
-              checkStatus: 'NOAPPROVE',
+              confirmResult: 'NOAPPROVE',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
-            await handleCheck(params);
-            this.$message.success('操作成功');
-            this.getTableData();
+            await handleConfirm(params);
             this.$emit('input', false);
             break;
           case 'cancel':

@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-03 15:23:19
+ * @LastEditTime: 2021-12-20 18:19:19
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -39,7 +39,7 @@
       }}</span>
       ㎡
       <div v-if="updateRow.shareRuleType === 'SHTYPE02'">
-        | 总系数：<span class="dialog-header-num">{{ totalWeight || 0 }}</span>
+        | 总系数：<span class="dialog-header-num">{{ totalShareRatioBase || 0 }}</span>
       </div>
     </div>
     <elm-table
@@ -125,7 +125,7 @@
         tableData: [],
         total: 0,
         totalAreas: 0,
-        totalWeight: 0,
+        totalShareRatioBase: 0,
         isLoading: false,
         params: QUERY_DATA,
         columns: [],
@@ -184,12 +184,12 @@
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total, totalAreas, totalWeight } = await getTableData(params, 'getRelatedObjPage');
+        const { records, total, totalAreas, totalShareRatioBase } = await getTableData(params, 'getRelatedObjPage');
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
         this.totalAreas = totalAreas;
-        this.totalWeight = totalWeight;
+        this.totalShareRatioBase = totalShareRatioBase;
       },
 
       // 勾选框
