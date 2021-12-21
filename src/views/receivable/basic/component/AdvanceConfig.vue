@@ -205,6 +205,7 @@
         // 计算小计
         row.receivableAmount = Big(val || 0).times(row.price);
         row.amount = Big(row.receivableAmount || 0).add(row.arrears || 0);
+        row.amount = row.amount.toFixed(2);
         // 计算总金额
         this.countAmount();
         // 与input联动

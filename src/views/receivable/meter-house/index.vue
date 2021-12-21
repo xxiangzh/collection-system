@@ -36,7 +36,7 @@
         meterState: '0',
         meterStatusData: [
           {
-            label: '待锁定',
+            label: '未锁定',
             value: '0',
             num: 0,
           },
