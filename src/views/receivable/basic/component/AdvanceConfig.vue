@@ -7,6 +7,7 @@
     :visible.sync="dialogVisible"
     width="548px"
     top="20px"
+    height="300px"
   >
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -173,6 +174,7 @@
         this.amount = this.data.reduce((pre, cur) => {
           return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
         }, Big(0));
+        this.amount = this.amount.toFixed(2);
       },
       handleFocus(row) {
         // 选中子级，父级也选中
@@ -190,6 +192,7 @@
         // 计算小计
         row.receivableAmount = Big(val || 0).times(row.price);
         row.amount = Big(row.receivableAmount || 0).add(row.arrears || 0);
+        row.amount = row.amount.toFixed(2);
         // 计算总金额
         this.countAmount();
       },
