@@ -90,9 +90,9 @@ const actions = {
       const res = await uploadApi.exportTemplate(payload, typeName);
       loadingInstance.close();
       downloadFile(res);
-      Message.success('导出成功');
+      Message.success('下载成功');
     } catch (error) {
-      Message.error('导出模板失败');
+      Message.error('下载模板失败');
       loadingInstance.close();
     }
   },

@@ -19,7 +19,7 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
-  import { getLockNumSum, cancelLock } from './service/interactors';
+  // import { getLockNumSum, cancelLock } from './service/interactors';
 
   export default {
     components: {
@@ -32,16 +32,11 @@
         dialogShow: false,
         uData: null,
         dialogTipShow: false,
-        meterState: '0',
+        meterState: '4',
         meterStatusData: [
           {
-            label: '待锁定',
-            value: '0',
-            num: 0,
-          },
-          {
-            label: '已锁定',
-            value: '1',
+            label: '待生成应收',
+            value: '4',
             num: 0,
           },
           {
@@ -64,12 +59,12 @@
             this.uData = { ...row };
             this.dialogShow = true;
             break;
-          case 'lock':
-            await getLockNumSum([row.meterReadingId]);
-            break;
-          case 'unlock':
-            await cancelLock([row.meterReadingId]);
-            break;
+          // case 'lock':
+          //   await getLockNumSum([row.meterReadingId]);
+          //   break;
+          // case 'unlock':
+          //   await cancelLock([row.meterReadingId]);
+          //   break;
           case 'log':
             this.uData = { ...row };
             break;

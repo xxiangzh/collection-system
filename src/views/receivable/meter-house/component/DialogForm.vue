@@ -94,6 +94,7 @@
             // 计算金额
             if (this.form.priorPeriodReading && this.form.currentPeriodReading) {
               this.form.amount = await calProductAmount(this.form);
+              this.form.receivableAmount = this.form.amount;
             }
             break;
           default:
