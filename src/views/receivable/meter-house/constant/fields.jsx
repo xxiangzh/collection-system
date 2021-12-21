@@ -41,6 +41,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       precision: 2,
+      min: 0,
       controls: false,
       placeholder: '请输入上期读数',
     },
@@ -53,6 +54,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       precision: 2,
+      min: 0,
       controls: false,
       placeholder: '请输入本期读数',
     },
@@ -72,6 +74,7 @@ export const FIELD_LIST = [
     el: {
       precision: 2,
       controls: false,
+      min: 0,
       placeholder: '请输入本期读数',
     },
   },

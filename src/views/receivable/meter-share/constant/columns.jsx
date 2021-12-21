@@ -1,9 +1,9 @@
 export const COLUMNS = [
-  {
-    type: 'selection',
-    width: 50,
-    reserveSelection: true,
-  },
+  // {
+  //   type: 'selection',
+  //   width: 50,
+  //   reserveSelection: true,
+  // },
   {
     label: '物业项目',
     prop: 'projectName',

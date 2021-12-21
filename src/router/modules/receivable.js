@@ -78,17 +78,18 @@ export default [
         meta: {
           title: '户表抄表',
           typeName: 'receivable-meter-house',
+          // keepAlive: true,
         },
       },
-      {
-        path: '/receivable/meter/house/import',
-        component: () => import('@/views/receivable/meter-house/import.vue'),
-        meta: {
-          title: '导入',
-          isHidden: true,
-          activeMenu: '/receivable/meter/house',
-        },
-      },
+      // {
+      //   path: '/receivable/meter/house/import',
+      //   component: () => import('@/views/receivable/meter-house/import.vue'),
+      //   meta: {
+      //     title: '导入',
+      //     isHidden: true,
+      //     activeMenu: '/receivable/meter/house',
+      //   },
+      // },
       {
         path: '/receivable/meter/share',
         component: () => import('@/views/receivable/meter-share/index.vue'),

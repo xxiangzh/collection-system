@@ -20,7 +20,7 @@
   import { mapActions } from 'vuex';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
   import dayjs from 'dayjs';
 
@@ -129,8 +129,16 @@
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeList.projectList = projectList;
         this.formData.data.projectId = projectId;
-        await this.getFeeList('immediate');
+
+        // 收费项
+        await this.getFeeList();
+        if (this.formData.data.productId) {
+          useSearch(this.formData.data);
+        }
+
+        // 楼栋
         this.getBuildingsList();
+
         // 城市列表
         this.listTypeList.cityList = await this.getSelectData({
           apiName: 'listCitiesByCurrentEmployee',
@@ -145,6 +153,8 @@
             const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeList.projectList = projectList;
             this.formData.data.projectId = projectId;
+            await this.getFeeList();
+            this.getBuildingsList();
             break;
           case 'projectId':
             await this.getFeeList();
@@ -164,31 +174,24 @@
         });
       },
       // 收费项
-      async getFeeList(key) {
-        this.listTypeList.feeList = await this.getSelectData({
-          apiName: 'meterfeeList',
-          params: { projectId: this.formData.data.projectId },
-          alias: { label: 'productName', value: 'productId' },
-        });
-        // 收费项默认第一个
-        const feeIds = Object.keys(this.listTypeList.feeList);
-
-        const productId = sessionStorage.getItem('productId');
-        if (productId) {
-          this.formData.data.productId = productId;
-        } else {
+      async getFeeList() {
+        return new Promise(async (resolve) => {
+          this.listTypeList.feeList = await this.getSelectData({
+            apiName: 'meterfeeList',
+            params: { projectId: this.formData.data.projectId },
+            alias: { label: 'productName', value: 'productId' },
+          });
+          // 收费项默认第一个
+          const feeIds = Object.keys(this.listTypeList.feeList);
           this.formData.data.productId = feeIds.length ? feeIds[0] : '';
-          sessionStorage.setItem('productId', this.formData.data.productId);
-        }
-
-        if (!this.formData.data.productId) return false;
-        if (key === 'immediate') useSearch(this.formData.data);
+          resolve(true);
+        });
       },
       async handleClick(evName) {
-        if (!this.formData.data.productId)
-          return this.$message.error('该物业项目的收费对象暂无关联按户表走表计算的常规收费项，请您先关联！');
         switch (evName) {
           case 'search':
+            if (!this.formData.data.productId)
+              return this.$message.error('该物业项目的收费对象暂无关联按户表走表计算的常规收费项，请您先关联！');
             // 查询并设置project
             useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);
@@ -196,11 +199,9 @@
             break;
           case 'reset':
             // 重置
-            await this.formData.ref.resetFields();
-            this.formData.data.readingStatus = this.status;
-            this.formData.data.productId = sessionStorage.getItem('productId');
-            resetSearch(this.formData.data);
-            this.$emit('reset', this.formData.data);
+            this.formData.data.cityCode = '';
+            this.formData.data.buildingId = '';
+            this.formData.data.roomNo = '';
             break;
           default:
             break;
