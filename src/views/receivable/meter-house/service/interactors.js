@@ -14,7 +14,7 @@ export async function importSave(rows) {
         'importSave'
       );
       Message.success('保存成功');
-      window.history.back();
+      // window.history.back();
       resolve(true);
     } catch (error) {
       reject(error);

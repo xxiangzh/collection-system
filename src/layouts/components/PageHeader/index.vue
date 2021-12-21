@@ -1,7 +1,7 @@
 <template>
   <el-header>
     <breadcrumb v-if="showBreadcrumb"></breadcrumb>
-    <h1 class="page-title" v-if="!isHiddenTitle">{{ pageTitle }}</h1>
+    <h1 class="page-title" v-if="!isHiddenTitle">{{ pageTitle.meta.title }}</h1>
   </el-header>
 </template>
 
@@ -18,20 +18,24 @@
     data() {
       return {
         showBreadcrumb: true,
-        pageTitle: '',
+        pageTitle: {
+          meta: {
+            title: '',
+          },
+        },
         isHiddenTitle: false,
       };
     },
     watch: {
       $route: {
         handler(route) {
-          this.pageTitle = route.meta.title;
+          this.pageTitle = this.$route.matched[this.$route.matched.length - 1];
           this.isHiddenTitle = route.meta.isHiddenTitle;
         },
       },
     },
     created() {
-      this.pageTitle = this.$route.meta.title;
+      this.pageTitle = this.$route.matched[this.$route.matched.length - 1];
       this.isHiddenTitle = this.$route.meta.isHiddenTitle;
     },
   };

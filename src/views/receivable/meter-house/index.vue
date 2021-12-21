@@ -1,17 +1,20 @@
 <template>
   <div>
-    <search-form :status="meterState" ref="search" />
-    <div class="table-content">
-      <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
-        <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
-          <span slot="label"
-            >{{ i.label }}<span class="badge ml-5" v-if="i.num">{{ i.num }}</span></span
-          >
-        </el-tab-pane>
-      </el-tabs>
-      <page-table @action="handleTable" @behavior="handleClick" :status="meterState" />
+    <div v-show="isPage">
+      <search-form :status="meterState" ref="search" />
+      <div class="table-content">
+        <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
+          <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
+            <span slot="label"
+              >{{ i.label }}<span class="badge ml-5" v-if="i.num">{{ i.num }}</span></span
+            >
+          </el-tab-pane>
+        </el-tabs>
+        <page-table @action="handleTable" @behavior="handleClick" :status="meterState" />
+      </div>
+      <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+    <import v-if="!isPage" @cancel="handleCancel" :data="importDataList" />
   </div>
 </template>
 
@@ -20,6 +23,7 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
+  import Import from './import.vue';
   import { getLockNumSum, cancelLock } from './service/interactors';
 
   export default {
@@ -27,22 +31,18 @@
       pageTable,
       SearchForm,
       DialogForm,
+      Import,
     },
     data() {
       return {
         dialogShow: false,
         uData: null,
         dialogTipShow: false,
-        meterState: '0',
+        meterState: '4',
         meterStatusData: [
           {
-            label: '未锁定',
-            value: '0',
-            num: 0,
-          },
-          {
-            label: '已锁定',
-            value: '1',
+            label: '待生成应收',
+            value: '4',
             num: 0,
           },
           {
@@ -51,6 +51,8 @@
             num: 0,
           },
         ],
+        isPage: true,
+        importDataList: [],
       };
     },
     methods: {
@@ -64,8 +66,11 @@
 
         switch (action) {
           case 'import':
+            this.$route.meta.title = '导入';
             const { dataList } = await this.upload({ ...params, file: data });
-            this.$router.push({ path: '/receivable/meter/house/import', query: { tableData: JSON.stringify(dataList) } });
+            this.importDataList = dataList;
+            this.isPage = false;
+            // this.$router.push({ path: '/receivable/meter/house/import', query: { tableData: JSON.stringify(dataList) } });
             break;
           case 'exportTemplate':
             this.exportTemplate(params);
@@ -104,6 +109,10 @@
           default:
             break;
         }
+      },
+      handleCancel() {
+        this.isPage = true;
+        this.$route.meta.title = '户表抄表';
       },
     },
   };
