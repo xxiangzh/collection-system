@@ -14,7 +14,7 @@
       <div class="examine-dialog-item">合计金额：{{ sum }} 元</div>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">确 认</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>
       <el-button @click="$set(dialogData, 'show', false)">取 消</el-button>
     </span>
   </el-dialog>
