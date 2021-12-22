@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-12-21 18:33:21
+ * @LastEditTime: 2021-12-22 17:30:51
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
@@ -78,7 +78,7 @@
       async getTableList() {
         const params = {
           ...this.params,
-          shareMonthId: this.updateRow.shareMonthRecordId,
+          shareMonthId: this.updateRow?.shareMonthId,
         };
         this.isLoading = true;
         const { records, total, shareAmount, shareCount } = await getTableData(params, 'getObjPage');

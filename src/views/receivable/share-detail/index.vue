@@ -6,6 +6,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       labelWidth="90px"
+      @handleEvent="handleEvent"
       @handleResult="getTableRestData"
     />
     <!-- :initSearch="false" -->
@@ -131,7 +132,7 @@
       },
 
       selectRow(rows) {
-        this.shareMonthIdList = rows.map((item) => item.shareMonthRecordId);
+        this.shareMonthIdList = rows.map((item) => item.shareMonthId);
       },
 
       handleComputed() {
@@ -165,6 +166,15 @@
         const { shareCompleteTotal, shareStayTotal } = data;
         this.shareCompleteTotal = shareCompleteTotal;
         this.shareStayTotal = shareStayTotal;
+      },
+
+      async handleEvent(ev, val) {
+        if (ev === 'projectId') {
+          this.listTypeInfo.shareRuleList = await this.getSelectData({
+            apiName: 'getShareRuleList',
+            params: { projectId: val },
+          });
+        }
       },
 
       tabClick(tab) {

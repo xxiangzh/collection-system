@@ -13,7 +13,6 @@
     <dialog-new v-if="dialogNewShow" v-model="dialogNewShow"></dialog-new>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
-    <!-- <dialog-pay v-if="dialogPayData.show" v-model="dialogPayData.show" :update-row="dialogPayData"></dialog-pay> -->
   </div>
 </template>
 
@@ -29,7 +28,6 @@
   import pageOperation from './component/Operation.vue';
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
-  // import DialogPay from './component/DialogPay.vue';
 
   export default {
     components: {
@@ -37,7 +35,6 @@
       DialogNew,
       DialogRefund,
       pageOperation,
-      // DialogPay,
     },
     data() {
       return {
@@ -89,7 +86,7 @@
             this.dialogLogData = {
               show: true,
               params: {
-                id: row.id,
+                serialNo: row.no,
               },
               showPagination: false,
               typeName: 'charge-logs',
@@ -113,15 +110,6 @@
             break;
         }
       },
-
-      // 打开支付弹窗
-      // showPayDialog(data) {
-      //   console.log(data, 'data');
-      //   this.dialogPayData = {
-      //     show: true,
-      //     ...data,
-      //   };
-      // },
 
       // ------------------searchForm-methods--------------
 

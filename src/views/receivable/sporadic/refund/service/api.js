@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'charge-confirm': '/chr/charge/confirm',
+  'charge-confirm': 'chr/charge/confirm',
 };
 
 export default {

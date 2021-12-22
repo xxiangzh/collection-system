@@ -32,7 +32,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="500"
+      max-height="550"
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
     />
