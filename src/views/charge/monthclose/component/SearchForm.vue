@@ -16,7 +16,7 @@
               label: '月结月份',
               value: 'closeMonth',
               type: 'date',
-              hidden: true,
+              hidden: false,
               el: {
                 clearable: true,
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
