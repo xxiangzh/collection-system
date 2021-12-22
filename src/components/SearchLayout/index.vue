@@ -25,7 +25,10 @@
       };
     },
     created() {
-      this.loadHidden();
+      this.loadMore();
+      this.$nextTick(() => {
+        this.loadHidden();
+      });
     },
     methods: {
       loadMore() {
