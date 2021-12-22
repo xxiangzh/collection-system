@@ -15,7 +15,15 @@
           label-width="110px"
           :rules="[{ required: true, message: `月结模板名称不能为空` }]"
         >
-          <el-input v-model="formData.data.templateName" placeholder="请输入月结模板名称" style="width: 300px" />
+          <el-input
+            type="textarea"
+            autosize
+            v-model="formData.data.templateName"
+            :maxlength="20"
+            show-word-limit
+            placeholder="请输入月结模板名称"
+            style="width: 300px"
+          />
         </el-form-item>
         <div style="padding: 25px 15px; background: #f3f4f6">
           <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold"
@@ -225,5 +233,8 @@
         }
       }
     }
+  }
+  ::v-deep .el-textarea .el-input__count {
+    background-color: transparent;
   }
 </style>

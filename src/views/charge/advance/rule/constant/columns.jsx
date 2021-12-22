@@ -31,6 +31,7 @@ export const COLUMNS = [
             value={row[column.property]}
             placeholder="请输入排序"
             onInput={(val) => {
+              val = val.slice(0, 5)
               row[column.property] = val
             }}
           />
