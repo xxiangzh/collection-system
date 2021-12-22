@@ -219,8 +219,5 @@
         immediate: true,
       },
     },
-    destroyed() {
-      sessionStorage.removeItem('productId');
-    },
   };
 </script>

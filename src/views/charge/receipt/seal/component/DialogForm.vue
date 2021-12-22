@@ -120,7 +120,8 @@
       async handleEvent(ev) {
         switch (ev) {
           case 'cityList':
-            const { projectList } = await useProjectList(this.formData.data);
+            const { cityCode, cityCodes } = this.formData.data;
+            const { projectList } = await useProjectList({ cityCode, cityCodes });
             this.listTypeInfo.projectList = projectList;
             this.$set(this.formData.data, 'projectId', '');
             break;
