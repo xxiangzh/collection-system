@@ -192,4 +192,11 @@ export const FIELD_LIST = [
       disabled: true,
     },
   },
+  {
+    label: '是否启用',
+    value: 'isEnabled',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+  },
 ];
