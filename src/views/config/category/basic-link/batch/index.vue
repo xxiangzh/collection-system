@@ -26,18 +26,20 @@
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
           @pageChange="getTableList"
-          row-key="id"
+          row-key="chargeObjectId"
           :background="false"
           :pager-count="5"
           :max-height="pageType === 'room' ? 330 : 500"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"
-          @select-all="handleSelectAll"
+          @select-all="handleSelectionAll"
+          :reserve-selection="true"
+          @select="handleSelect"
         />
         <div class="flex-between batch-left-operate">
           <div
-            >已选楼栋数: <span>{{ checkedKeysLength }}</span></div
+            >已选{{ pageTypeLabel }}数: <span>{{ checkedKeysLength }}</span></div
           >
           <el-button type="text" @click="handleClear">清空</el-button>
         </div>
@@ -160,6 +162,7 @@
           productIds: [],
           productList: [],
         },
+        isSelectAll: 0,
       };
     },
     computed: {
@@ -170,6 +173,16 @@
           return 'building';
         } else {
           return 'carport';
+        }
+      },
+      pageTypeLabel() {
+        switch (this.pageType) {
+          case 'building':
+            return '楼栋';
+          case 'room':
+            return '房间';
+          default:
+            return '车位';
         }
       },
       columns() {
@@ -221,6 +234,14 @@
         this.total = total;
         this.tableData = records;
         this.loadingLeft = false;
+        this.$nextTick(() => {
+          // 全选中
+          // if (this.isSelectAll === 1) {
+          //   this.tableData.forEach((row) => {
+          //     this.$refs.multipleTable.toggleRowSelection(row, true);
+          //   });
+          // }
+        });
       },
       // 获取收费类别数据
       async getCheckedKeys(productIds) {
@@ -258,13 +279,25 @@
         this.query.productIds = this.linkObjectTableData.map((i) => i.productId);
         this.loadingRight = false;
       },
+      // 点击多选框
+      handleSelect() {
+        // 即无全选,也无取消
+        this.isSelectAll = 2;
+      },
+      // 点击全选
+      handleSelectionAll() {
+        if (this.isSelectAll === 0) {
+          // 全选
+          this.isSelectAll = 1;
+        } else {
+          // 取消
+          this.handleClear();
+        }
+      },
       // 清空
       handleClear() {
+        this.isSelectAll = 0;
         this.$refs.multipleTable.clearSelection();
-      },
-      // 全选
-      handleSelectAll(value) {
-        console.log(value, 'ddd');
       },
       /**
        * 收费类别表格操作

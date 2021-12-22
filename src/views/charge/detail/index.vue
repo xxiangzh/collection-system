@@ -37,9 +37,9 @@
           data: {},
         },
         dialogCheckData: {
-          // show: false,
-          // title: '',
-          // data: [],
+          show: false,
+          title: '',
+          data: [],
         },
         detailVisible: false,
       };

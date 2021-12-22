@@ -25,11 +25,13 @@
   import { QUERY_DATA } from '@/store/Enums';
   import DialogForm from './component/DialogForm.vue';
   import { importSave } from './service/interactors';
+  import PriceDetail from './component/PriceDetail.vue';
 
   export default {
     name: 'PageTable',
     components: {
       DialogForm,
+      PriceDetail,
     },
     data() {
       return {
