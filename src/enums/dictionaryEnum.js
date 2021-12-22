@@ -31,6 +31,7 @@
  *  IDCTTP 证件类型
  *  INVCTP 开票类型
  *  RNTTP 租客类型
+ *  MTOPTP 反月结类型
  */
 export default {
   CHRGTP: {
@@ -166,6 +167,11 @@ export default {
   RNTTP: {
     commit: 'SET_TENANT_TYPE',
     state: 'tenantType',
+    option: {},
+  },
+  MTOPTP: {
+    commit: 'SET_MTOPTP_TYPE',
+    state: 'antiMonthCloseType',
     option: {},
   },
 };
