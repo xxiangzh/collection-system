@@ -147,7 +147,7 @@ export const FIELD_LIST_DISABLE = [
     value: 'closeMonth',
     type: 'date',
     el: {
-      type: 'datetime',
+      type: 'month',
       clearable: true,
       disabled: true,
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
@@ -155,9 +155,9 @@ export const FIELD_LIST_DISABLE = [
   },
   {
     label: '反月结类型',
-    value: '',
+    value: 'openType',
     type: 'select',
-    list: '',
+    list: 'antiMonthCloseList',
     required: true,
     defaultProps: {
       label: 'label',
