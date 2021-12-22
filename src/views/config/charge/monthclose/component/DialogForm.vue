@@ -90,17 +90,28 @@
     },
     computed: {
       ...mapState('project', ['projectList']),
+      ...mapState({
+        tableData: (state) => state.table.tableData,
+      }),
     },
     watch: {
       'dialogData.show': {
         handler(val) {
           if (val) {
-            this.transferData = Object.values(this.projectList).map((item) => {
-              return {
-                key: item.value,
-                label: item.label,
-              };
-            });
+            const usedProject = this.tableData
+              .reduce((acc, cur) => {
+                const arr = acc.concat(cur.projectInfos ?? []);
+                return arr;
+              }, [])
+              .map((item) => item?.projectId);
+            this.transferData = Object.values(this.projectList)
+              .filter((project) => !usedProject.includes(project.value))
+              .map((item) => {
+                return {
+                  key: item.value,
+                  label: item.label,
+                };
+              });
             if (this.dialogData.type === 'update') {
               this.formData.data = deepClone(this.dialogData.data);
               if (this.dialogData.data.projectInfos) {
