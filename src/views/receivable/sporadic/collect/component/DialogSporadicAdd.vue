@@ -46,6 +46,7 @@
 
 <script>
   import { QUERY_DATA } from '@/store/Enums';
+  import { useProject } from '@/hooks/event/useProject';
   import { COLUMNS_SPORADIC_LIST } from '../constant/columns';
   import { getTableData } from '../service/interactors';
 
@@ -66,7 +67,8 @@
           ref: null,
           data: {
             ruleName: '',
-            productRuleId: 224, // TODO:只有这个id有数据，暂保留
+            projectId: useProject().projectId,
+            // productRuleId: 224, // TODO:只有这个id有数据，暂保留
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -95,17 +97,9 @@
       };
     },
     mounted() {
-      this.init();
+      this.getTableList();
     },
     methods: {
-      async init() {
-        this.formData.data = {
-          ...this.formData.data,
-          projectId: this.updateRow.projectId,
-          shareRuleId: this.updateRow.shareRuleId,
-        };
-        await this.getTableList();
-      },
       async getTableList() {
         const params = {
           ...this.params,

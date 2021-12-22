@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-12-13 14:43:42
- * @LastEditTime: 2021-12-16 16:36:33
+ * @LastEditTime: 2021-12-20 18:09:48
  * @LastEditors: Please set LastEditors
  * @Description: 适用于弹窗table（无需编辑，纯展示table）
 -->
@@ -77,6 +77,11 @@
             params: { ...this.params, ...this.combineData.params },
             typeName: this.combineData.typeName,
           });
+          if (this.dialogData.type === 'detail') {
+            this.tableData = logsData?.productDetails || [];
+            console.log(this.tableData, 'this.tableData');
+            return;
+          }
           this.tableData = logsData?.records || logsData;
         } finally {
           this.isLoading = false;

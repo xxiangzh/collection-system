@@ -79,8 +79,9 @@
               show: true,
               title: '查看收费详情',
               params: {
-                data: row.no,
+                serialNo: row.no,
               },
+              type: action,
               columns: COLUMNS_DETAIL,
               showPagination: false,
               typeName: 'view-charge-odd-detail',

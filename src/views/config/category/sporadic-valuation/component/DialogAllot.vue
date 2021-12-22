@@ -32,6 +32,7 @@
         :total="total"
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
+        max-height="550"
         @pageChange="getTableList"
         @handleRow="handleRow"
         @handleSelectionChange="handleSelectionChange"

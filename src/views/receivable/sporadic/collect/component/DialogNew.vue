@@ -345,22 +345,22 @@
             productRuleId: el.productRuleId,
           };
         });
-        const payParams = await createSporadicCollect({
+        const requestParam = await createSporadicCollect({
           ...this.formData.data,
           details,
         });
-        return payParams;
+        return requestParam;
       },
 
       // 支付
       async handlePay() {
-        const payParams = await this.savePay();
-        const { serialNo } = payParams.accountPayRequestParam.payRequestParam;
+        const requestParam = await this.savePay();
+        const { serialNo } = requestParam.accountPayRequestParam.payRequestParam;
         const payData = {
           projectName: this.projectName,
           customerName: this.formData.data.customerName,
           chargeObjectName: this.formData.data.chargeObjectName,
-          chargeAmount: payParams.amount,
+          chargeAmount: requestParam.amount,
           serialNo,
           isCashPay: this.formData.data.isCashPay,
           qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${this.formData.data.projectId}`,
@@ -374,7 +374,7 @@
               chargeObjectName: this.formData.data.chargeObjectName,
               ownerName: this.formData.data.customerName,
             },
-            requestParam: payParams,
+            requestParam,
             chargeType: '预缴费',
           },
         });
