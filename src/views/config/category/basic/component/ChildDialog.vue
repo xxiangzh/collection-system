@@ -58,6 +58,11 @@
           <div class="percent-input-num">%</div>
         </div>
       </template> -->
+      <template v-slot:form-isEnabled>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
@@ -126,6 +131,7 @@
           taxCode: '',
           taxRate: '',
           unit: '',
+          isEnabled: true,
         },
         formData: {
           ref: 'form',
