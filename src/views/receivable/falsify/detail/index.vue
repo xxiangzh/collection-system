@@ -12,14 +12,12 @@
 <script>
   // js
   import { mapActions } from 'vuex';
-  // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST, DEDUCTION_LIST } from './constant/searchFields';
 
   // 组件
   import pageTable from './component/Table.vue';
-  // import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
 
@@ -90,28 +88,10 @@
 
       // 获取下拉框数据
       async getSelect() {
-        // const { projectId, projectList } = await useProjectList(this.formData.data);
-        // this.listTypeInfo.projectList = projectList;
-        // this.formData.data.projectId = projectId;
-        // await useSearch(this.formData.data);
-        // this.listTypeInfo.companyList = await this.getSelectData({ apiName: 'companyList' });
-        // this.listTypeInfo.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
-        // this.listTypeInfo.buildingsList = await this.getSelectData({
-        //   apiName: 'buildingsList',
-        //   params: { projectId: useProject().projectId },
-        //   keepRest: true,
-        //   alias: {
-        //     value: 'id',
-        //     label: ['name', 'unitName'],
-        //   },
-        // });
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'normalProductList',
           params: { projectId: useProject().projectId },
         });
-        // TODO: 关联对象数据字段只要规划房间/专有产权车位数据
-        // const chargeObjectList = await useDictionary('SPTPE');
-        // this.listTypeInfo.linkObjectList = chargeObjectList;
       },
       handleChange(val) {
         this.formData.data.cityCode = val.cityCode;
@@ -123,7 +103,6 @@
           case 'cityList':
           case 'projectManageList':
             const { projectId, projectList } = await useProjectList(this.formData.data);
-            console.log(this.formData.data, 'daddd');
             this.listTypeInfo.projectList = projectList;
             this.formData.data.projectId = projectId;
             break;

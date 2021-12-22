@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-12-06 11:21:48
+ * @LastEditTime: 2021-12-22 17:30:41
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -20,7 +20,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      row-key="shareMonthRecordId"
+      row-key="shareMonthId"
       @pageChange="getTableList"
       @selection-change="handleSelect"
     />

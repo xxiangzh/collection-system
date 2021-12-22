@@ -37,9 +37,9 @@
           data: {},
         },
         dialogCheckData: {
-          show: false,
-          title: '',
-          data: [],
+          // show: false,
+          // title: '',
+          // data: [],
         },
         detailVisible: false,
       };
@@ -56,7 +56,7 @@
             this.dialogLogData = {
               show: true,
               params: {
-                id: value.id,
+                serialNo: value.no,
               },
               showPagination: false,
               typeName: 'charge-logs',
@@ -92,7 +92,7 @@
               return;
             }
             this.dialogCheckData = {
-              ...this.dialogCheckData,
+              data: this.dialogCheckData.data,
               show: true,
               title: '批量审核',
             };
@@ -106,7 +106,7 @@
               return;
             }
             this.dialogCheckData = {
-              ...this.dialogCheckData,
+              data: this.dialogCheckData.data,
               show: true,
               title: '批量审核',
               formItemLabel: '反核条数',
