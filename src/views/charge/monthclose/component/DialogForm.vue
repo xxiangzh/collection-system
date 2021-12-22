@@ -23,6 +23,7 @@
 
 <script lang="jsx">
   import { mapState, mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProjectList } from '@/hooks/event/useProject';
   import { deepClone } from '@/utils/util';
   import { RULES, BTN_LIST } from '../constant/fields';
@@ -55,6 +56,7 @@
               apiName: 'listCitiesByCurrentEmployee',
               alias: { label: 'text', value: 'code' },
             });
+            this.listTypeInfo.antiMonthCloseList = await useDictionary('MTOPTP');
             this.formData.data = deepClone(this.dialogData.data);
           }
         },
