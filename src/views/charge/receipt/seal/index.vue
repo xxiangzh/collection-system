@@ -5,7 +5,7 @@
       <page-table @action="handleEvent" />
     </div>
     <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
-    <el-dialog title="印章详情" :visible.sync="dialogDetailData.show" lock-scroll>
+    <el-dialog width="350px" title="印章详情" :visible.sync="dialogDetailData.show" lock-scroll>
       <el-image
         :preview-src-list="[dialogDetailData.data.attachmentUrl ? dialogDetailData.data.attachmentUrl.split('+++++')[1] : '']"
         :src="dialogDetailData.data.attachmentUrl ? dialogDetailData.data.attachmentUrl.split('+++++')[1] : ''"
