@@ -76,7 +76,7 @@
               type,
               show: true,
               title: '生成月结',
-              data: value,
+              data: { ...value, closeMonth: new Date() },
               fieldList: FIELD_LIST_ENABLE,
             };
             break;
