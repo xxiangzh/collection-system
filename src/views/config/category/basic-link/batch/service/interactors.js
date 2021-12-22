@@ -7,23 +7,29 @@ import Api from './api';
  * 关联对象 房屋/楼栋/车位数据请求
  */
 export async function getTableList(type, params) {
-  let res = {};
-  const Query = {
-    ...params,
-    projectId: useProject().projectId,
-  };
-  switch (type) {
-    case 'building':
-      res = await Api.baseApi(Query, 'buildingTable');
-      break;
-    case 'room':
-      res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
-      break;
-    default:
-      res = await Api.baseApi(Query, 'parkIotTable');
-      break;
-  }
-  return res.data;
+  return new Promise(async (resolve, reject) => {
+    try {
+      let res = {};
+      const Query = {
+        ...params,
+        projectId: useProject().projectId,
+      };
+      switch (type) {
+        case 'building':
+          res = await Api.baseApi(Query, 'buildingTable');
+          break;
+        case 'room':
+          res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
+          break;
+        default:
+          res = await Api.baseApi(Query, 'parkIotTable');
+          break;
+      }
+      resolve(res.data);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
 /**
