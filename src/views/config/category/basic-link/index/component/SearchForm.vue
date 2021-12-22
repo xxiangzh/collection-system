@@ -20,9 +20,9 @@
         formData: {
           ref: null,
           data: {
-            chargeObjectNameNo: '',
             chargeObjectType: '',
             customerName: '',
+            chargeObjectNo: '',
           },
           fieldList: [
             {
