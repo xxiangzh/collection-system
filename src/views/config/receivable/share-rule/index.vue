@@ -5,6 +5,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       labelWidth="100px"
+      @handleEvent="handleEvent"
     />
     <div class="table-content">
       <page-operation @action="handleClick" />
@@ -152,6 +153,29 @@
             value: 'id',
           },
         });
+      },
+
+      async handleEvent(ev) {
+        if (ev === 'projectId') {
+          this.listTypeInfo.shareValueList = await this.getSelectData({
+            apiName: 'getProductList',
+            params: { projectId: useProject().projectId },
+            alias: {
+              label: 'productName',
+              value: 'productId',
+            },
+          });
+
+          // 指定项目收费项
+          this.listTypeInfo.productChargeList = await this.getSelectData({
+            apiName: 'getProductChargeList',
+            params: { projectId: useProject().projectId },
+            alias: {
+              label: 'name',
+              value: 'id',
+            },
+          });
+        }
       },
 
       // #endregion

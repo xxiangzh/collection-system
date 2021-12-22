@@ -71,7 +71,7 @@ export const COLUMNS_HOME = Object.freeze([
   },
   {
     label: '分摊系数',
-    prop: 'weight',
+    prop: 'shareRatioBase',
     // width: 220,
     showOverflowTooltip: true,
   },

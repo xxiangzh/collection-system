@@ -44,7 +44,7 @@
         const params = {
           confirmResult: type,
           remark: this.dialogData.remark,
-          serialNo: this.dialogData.no,
+          serialNos: [this.dialogData.no],
         };
         await confirmRefundFn(params);
         this.getTableData();

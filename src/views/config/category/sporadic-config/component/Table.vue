@@ -76,7 +76,6 @@
       getTableList() {
         this.getTableData();
       },
-      // TODO: 表格懒加载实现重载
       toggleRowExpansion(row) {
         for (const i of this.tableData) {
           if (i.id !== row.id) {

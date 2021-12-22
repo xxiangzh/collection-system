@@ -57,7 +57,7 @@
             this.dialogLogData = {
               show: true,
               params: {
-                id: value.id,
+                serialNo: value.no,
               },
               showPagination: false,
               typeName: 'charge-logs',

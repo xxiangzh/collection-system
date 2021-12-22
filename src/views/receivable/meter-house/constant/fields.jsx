@@ -75,7 +75,7 @@ export const FIELD_LIST = [
       precision: 2,
       controls: false,
       min: 0,
-      placeholder: '请输入本期读数',
+      placeholder: '请输入应收金额',
     },
   },
   {

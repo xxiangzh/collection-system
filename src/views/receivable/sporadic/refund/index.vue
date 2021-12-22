@@ -68,7 +68,7 @@
             this.dialogLogData = {
               show: true,
               params: {
-                id: row.id,
+                serialNo: row.no,
               },
               showPagination: false,
               typeName: 'charge-logs',
@@ -95,7 +95,7 @@
             }).then(async () => {
               await handleRefund({
                 confirmResult: 'REJECTED',
-                serialNo: row.no,
+                serialNos: [row.no],
               });
             });
             break;

@@ -156,7 +156,6 @@
 
       // 处理表单选择
       async handleEvent(ev, value) {
-        console.log(ev, 'ev');
         if (ev === 'shareRuleType') {
           this.handleItemShow(value);
         }

@@ -1,11 +1,3 @@
-<!--
- * @Author: wyf
- * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-20 18:19:19
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
--->
 <template>
   <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="objectVisible" @close="handleClick('cancel')">
     <div class="dialog-header">
@@ -51,6 +43,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="550"
       @pageChange="getTableList"
       @handleClick="handleClick"
       @selection-change="handleSelectRow"
@@ -178,9 +171,10 @@
       this.getTableList();
     },
     methods: {
-      async getTableList() {
+      async getTableList(pageParams = {}) {
         const params = {
           ...this.params,
+          ...pageParams,
           ...this.formData.data,
         };
         this.isLoading = true;
