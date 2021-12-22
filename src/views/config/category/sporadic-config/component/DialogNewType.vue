@@ -18,7 +18,7 @@
       <!-- class="form-col-2" -->
     </elm-form>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提 交</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>提 交</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>
