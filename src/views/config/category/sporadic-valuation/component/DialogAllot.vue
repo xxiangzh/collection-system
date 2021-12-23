@@ -28,11 +28,13 @@
         </div>
       </div>
       <edit-table
+        v-loading="isLoading"
         :tableData="tableData"
         :total="total"
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         max-height="550"
+        :showPagination="showPagination"
         @pageChange="getTableList"
         @handleRow="handleRow"
         @handleSelectionChange="handleSelectionChange"
@@ -117,9 +119,14 @@
         total: 0,
         params: QUERY_DATA,
         selectRows: [],
+        isLoading: false,
       };
     },
-    computed: {},
+    computed: {
+      showPagination() {
+        return this.total === 0;
+      },
+    },
 
     mounted() {
       this.init();
@@ -132,7 +139,7 @@
         this.getTableList();
       },
       async getTableList() {
-        console.log('ref');
+        this.isLoading = true;
         const data = await getAddProjectList({
           ...this.formData.data,
           ...this.params,
@@ -143,10 +150,11 @@
         });
         this.tableData = data.records;
         this.total = data.total;
+        this.isLoading = false;
       },
 
       // 表格操作
-      handleRow(row, flag) {
+      async handleRow(row, flag) {
         switch (flag) {
           case 'edit':
             row.isSave = true;
@@ -156,7 +164,7 @@
             handleUpdateProject(row);
             break;
           case 'delete':
-            handleDeleteProject({ ids: [row.id] });
+            await handleDeleteProject({ ids: [row.id] });
             this.getTableList();
             break;
           default:

@@ -1,14 +1,14 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-19 16:56:04
- * @LastEditTime: 2021-12-22 15:49:03
+ * @LastEditTime: 2021-12-23 18:21:00
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\config\category\sporadic-valuation\component\EditTable.vue
 -->
 <template>
   <div>
-    <el-table :data="tableData" max-height="550" border style="width: 100%" @selection-change="handleSelectionChange">
+    <el-table v-loading :data="tableData" max-height="550" border style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50"> </el-table-column>
       <el-table-column prop="projectName" label="物业项目" show-overflow-tooltip></el-table-column>
 
@@ -148,6 +148,7 @@
       :total="total"
       :query="listQuery"
       v-on="$listeners"
+      :hidden="showPagination"
       style="padding-top: 15px"
       :defaultQuery="queryParams"
       @pagination="getListData"
@@ -175,6 +176,10 @@
       queryParams: {
         type: Object,
         default: () => ({}),
+      },
+      showPagination: {
+        type: Boolean,
+        default: false,
       },
     },
     data() {
