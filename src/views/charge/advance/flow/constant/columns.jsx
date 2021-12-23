@@ -23,7 +23,7 @@ export const COLUMNS = [
   },
   {
     label: '发生账户',
-    prop: 'accountName',
+    prop: 'productNames',
     showOverflowTooltip: true,
   },
   {

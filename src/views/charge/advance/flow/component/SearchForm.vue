@@ -39,6 +39,7 @@
                 clearable: true,
                 type: 'daterange',
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
               },
             },
             {
@@ -67,8 +68,9 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
-            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            const [chargeTimeStart, chargeTimeEnd] = val || [];
+            this.$set(this.formData.data, 'chargeTimeStart', chargeTimeStart);
+            this.$set(this.formData.data, 'chargeTimeEnd', chargeTimeEnd);
             break;
           default:
             break;

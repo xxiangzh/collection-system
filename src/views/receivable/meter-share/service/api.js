@@ -16,7 +16,7 @@ const urls = {
   // receivableDetail: 'meter/reading/generate/receivable/details',
   // receivable: 'meter/reading/generate/receivable',
   unlock: 'meter/share/reading/unlock',
-  // calProductAmount: 'meter/house/reading/calProductAmount',
+  calProductAmount: 'meter/share/reading/calProductAmount',
 };
 
 export default {

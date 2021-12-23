@@ -51,16 +51,21 @@
     created() {
       this.getTableList();
     },
-    methods: {
-      ...mapActions('table', ['getTableData']),
-      async getTableList() {
-        await this.getTableData();
-        if (this.tableData && this.tableData.length) {
+    watch: {
+      tableData: {
+        handler() {
           this.uData = {
             ...this.uData,
             ...this.tableData[0],
           };
-        }
+        },
+        deep: true,
+      },
+    },
+    methods: {
+      ...mapActions('table', ['getTableData']),
+      async getTableList() {
+        await this.getTableData();
       },
       /**
        * @create 新增

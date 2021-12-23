@@ -74,7 +74,7 @@
     },
     computed: {
       dialogTitle() {
-        return '收款设置';
+        return '收费设置';
       },
     },
     async created() {
