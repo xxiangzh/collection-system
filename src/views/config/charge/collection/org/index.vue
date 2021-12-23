@@ -7,7 +7,8 @@
           <ul class="collection-org-header">
             <li>广州银联</li>
             <li
-              >优先<el-switch v-model="uData.isPrior" class="ml-10" @change="handleSwitchChange(0)" :disabled="!uData.id">
+              >{{ uData.isEnabledName
+              }}<el-switch v-model="uData.isEnabled" class="ml-10" @change="handleSwitchChange(0)" :disabled="!uData.id">
               </el-switch
             ></li>
           </ul>
@@ -27,10 +28,10 @@
             <li>托收时间：</li>
             <li>{{ uData.id ? uData.collectionTime : '' }}</li>
           </ul>
-          <ul>
+          <!-- <ul>
             <li>状态：</li>
             <li>{{ uData.isEnabledName }}</li>
-          </ul>
+          </ul> -->
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
           </div>
@@ -41,8 +42,8 @@
           <ul class="collection-org-header">
             <li>金融联</li>
             <li
-              >优先
-              <el-switch v-model="bankData.isPrior" class="ml-10" @change="handleSwitchChange(1)" :disabled="!bankData.id">
+              >{{ bankData.isEnabledName }}
+              <el-switch v-model="bankData.isEnabled" class="ml-10" @change="handleSwitchChange(1)" :disabled="!bankData.id">
               </el-switch
             ></li>
           </ul>
@@ -74,10 +75,10 @@
             <li>托收时间：</li>
             <li>{{ bankData.id ? bankData.collectionTime : '' }}</li>
           </ul>
-          <ul>
+          <!-- <ul>
             <li>状态：</li>
             <li>{{ bankData.isEnabledName }}</li>
-          </ul>
+          </ul> -->
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
           </div>
@@ -142,28 +143,28 @@
     async created() {
       this.selectList.citysList = await this.getSelectData({
         apiName: 'listCitiesByBank',
-        alias: { label: 'name', value: 'code' },
+        alias: { label: 'city', value: 'code' },
       });
       const data = await getByProject();
       this.uData = {
         ...this.uData,
-        collectionDate: data.payDate,
+        collectionDate: data.billDate,
         periodType: data.period,
         collectionTime: !data.periodText
           ? ''
           : data.period === 'MONTH'
-          ? `每${data.periodText}${data.payDate}日`
-          : `每${data.periodText}首月${data.payDate}日`,
+          ? `每${data.periodText}${data.billDate}日`
+          : `每${data.periodText}首月${data.billDate}日`,
       };
       this.bankData = {
         ...this.bankData,
-        collectionDate: data.payDate,
+        collectionDate: data.billDate,
         periodType: data.period,
         collectionTime: !data.periodText
           ? ''
           : data.period === 'MONTH'
-          ? `每${data.periodText}${data.payDate}日`
-          : `每${data.periodText}首月${data.payDate}日`,
+          ? `每${data.periodText}${data.billDate}日`
+          : `每${data.periodText}首月${data.billDate}日`,
       };
       this.selectList.banksList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
     },
@@ -200,14 +201,15 @@
       async handleSwitchChange(val) {
         if (this.bankData.id && this.uData.id) {
           if (val === 0) {
-            this.bankData.isPrior = !this.uData.isPrior;
+            this.bankData.isEnabled = !this.uData.isEnabled;
           } else {
-            this.uData.isPrior = !this.bankData.isPrior;
+            this.uData.isEnabled = !this.bankData.isEnabled;
           }
         }
         await this.handleSave({
           params: this.uData,
           text: '设置成功',
+          isNoTooltip: true,
         });
         await this.handleSave({
           params: this.bankData,

@@ -18,11 +18,11 @@
         label-width="110px"
         @handleClick="handleClick"
       >
-        <template v-slot:form-isEnabled>
+        <!-- <template v-slot:form-isEnabled>
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
             >{{ i.label }}
           </el-radio>
-        </template>
+        </template> -->
       </elm-form>
     </div>
   </el-dialog>
