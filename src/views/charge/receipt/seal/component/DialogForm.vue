@@ -42,7 +42,7 @@
 </template>
 
 <script lang="jsx">
-  import { mapState, mapActions } from 'vuex';
+  import { mapActions } from 'vuex';
   import { useProjectList } from '@/hooks/event/useProject';
   import { deepClone } from '@/utils/util';
   import UploadFile from '@/components/UploadFile/index.vue';
@@ -66,15 +66,14 @@
         },
       };
     },
-    computed: {
-      ...mapState('project', ['projectList']),
-    },
     watch: {
       'dialogData.show': {
         async handler(val) {
           if (val) {
             this.$nextTick(() => this.formData.ref.clearValidate());
-            this.listTypeInfo.projectList = this.projectList;
+            // warning: 默认所有项目，以防切换了城市项目但**没有点击查询**，此时打开旧数据就会出现项目id匹配不上的情况
+            const { projectList } = await useProjectList({});
+            this.listTypeInfo.projectList = projectList;
             this.listTypeInfo.cityList = await this.getSelectData({
               apiName: 'listCitiesByCurrentEmployee',
               alias: { label: 'text', value: 'code' },
