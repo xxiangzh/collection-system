@@ -8,11 +8,15 @@
 </template>
 
 <script>
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          approveList: [],
+        },
         formData: {
           ref: null,
           data: {},
@@ -22,6 +26,7 @@
               value: 'closeMonth',
               type: 'date',
               hidden: true,
+              event: 'closeMonth',
               el: {
                 clearable: true,
                 style: { width: '440px' },
@@ -34,9 +39,9 @@
             },
             {
               label: '审核状态',
-              value: 'shareRuleWay',
+              value: 'checkStatus',
               type: 'select',
-              list: 'shareWayList',
+              list: 'approveList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -47,10 +52,18 @@
         },
       };
     },
+    created() {
+      this.init();
+    },
     methods: {
       handleEvent(ev, val) {
         switch (ev) {
-          case 'collectionTime':
+          case 'closeMonth':
+            if (!val) {
+              this.$set(this.formData.data, 'chargeTimeStart', undefined);
+              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+              return;
+            }
             this.$set(this.formData.data, 'chargeTimeStart', val[0]);
             this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
@@ -58,9 +71,9 @@
             break;
         }
       },
-      // async init() {
-      //   this.selectList.payingChannelList = await await useDictionary('PAYCHL');
-      // },
+      async init() {
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
+      },
     },
   };
 </script>
