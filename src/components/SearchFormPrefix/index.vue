@@ -150,6 +150,8 @@
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
+            const { projectList } = await useProjectList({});
+            this.listTypeInfoList.projectList = projectList;
             const result = await resetSearch(this.formData.data);
             this.$emit('handleResult', result); // 获取查询结果
             break;
