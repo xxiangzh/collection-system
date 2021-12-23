@@ -7,6 +7,7 @@
     </div>
     <dialog-check @action="handleEvent" :dialogData="dialogCheckData" />
     <dialog-log @action="handleEvent" :dialogData="dialogLogData" />
+    <dialog-product @action="handleEvent" :dialogData="dialogProductData" />
   </div>
 </template>
 
@@ -16,6 +17,7 @@
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogLog from './component/DialogLog.vue';
+  import DialogProduct from './component/DialogProduct.vue';
   import { handleSave } from './service/interactors';
 
   export default {
@@ -25,6 +27,7 @@
       pageTable,
       DialogCheck,
       DialogLog,
+      DialogProduct,
     },
     data() {
       return {
@@ -36,6 +39,10 @@
           data: [],
         },
         dialogLogData: {
+          show: false,
+          data: {},
+        },
+        dialogProductData: {
           show: false,
           data: {},
         },
@@ -87,6 +94,10 @@
             );
             this.$refs.flowTable.$refs.elTable.clearSelection();
             this.dialogCheckData.show = false;
+            break;
+          case 'product':
+            this.dialogProductData.data = value;
+            this.dialogProductData.show = true;
             break;
           default:
             break;

@@ -44,7 +44,20 @@
     data() {
       return {
         columns: [
-          ...COLUMNS,
+          ...COLUMNS.slice(0, 3),
+          {
+            label: '发生账户',
+            prop: 'productNames',
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return (
+                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'product', row)}>
+                  {row.productNames}
+                </el-button>
+              );
+            },
+          },
+          ...COLUMNS.slice(3),
           {
             label: '操作',
             width: 100,
@@ -52,9 +65,6 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" disabled={false} on-click={() => this.$emit('action', 'redHedge', row.id)}>
-                    红冲
-                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'logs', row)}>
                     日志
                   </el-button>

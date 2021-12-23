@@ -66,9 +66,9 @@ export const METER_LIST = [
       label: 'label',
       value: 'value',
     },
-    // el: {
-    //   clearable: true,
-    // },
+    el: {
+      clearable: true,
+    },
   },
   {
     type: 'button',
@@ -101,9 +101,9 @@ export const METER_ADD_LIST = [
       label: 'label',
       value: 'value',
     },
-    // el: {
-    //   clearable: true,
-    // },
+    el: {
+      clearable: true,
+    },
   },
   {
     type: 'button',

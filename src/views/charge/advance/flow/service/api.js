@@ -7,6 +7,7 @@ const urls = {
   cancelCheck: 'chr/charge/cancelCheck',
   check: 'chr/charge/check',
   redHedge: 'chr/charge/redHedge',
+  advanceDetails: 'chr/charge/getAdvanceDetails',
 };
 
 export default {
