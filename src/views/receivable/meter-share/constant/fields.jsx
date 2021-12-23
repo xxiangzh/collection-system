@@ -60,6 +60,14 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '金额',
+    value: 'amount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
     label: '应收金额',
     value: 'receivableAmount',
     type: 'inputNumber',
