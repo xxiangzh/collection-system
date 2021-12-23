@@ -47,14 +47,14 @@ export const COLUMNS = [
     },
     showOverflowTooltip: true,
   },
-  {
-    label: '收费标签',
-    // prop: 'label',
-    render: (h, params) => {
-      return h('span', {}, params.row.label ?? '-');
-    },
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '收费标签',
+  //   // prop: 'label',
+  //   render: (h, params) => {
+  //     return h('span', {}, params.row.label ?? '-');
+  //   },
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '计量单位',
     // prop: 'unit',

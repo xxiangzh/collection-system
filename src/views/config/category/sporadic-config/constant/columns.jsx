@@ -51,5 +51,6 @@ export const COLUMNS = [
     label: '备注',
     minWidth: 200,
     render: (h, { row }) => <span>{row.description ?? '-'}</span>,
+    showOverflowTooltip: true
   },
 ];
