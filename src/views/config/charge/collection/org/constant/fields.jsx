@@ -45,12 +45,12 @@ export const FIELD_LIST = [
       disabled: true,
     },
   },
-  {
-    label: '状态',
-    value: 'isEnabled',
-    type: 'slot',
-    required: true,
-  },
+  // {
+  //   label: '状态',
+  //   value: 'isEnabled',
+  //   type: 'slot',
+  //   required: true,
+  // },
   {
     type: 'button',
     className: 'form-item--btns',
@@ -126,12 +126,12 @@ export const FIELD_LIST_BANKING = [
       disabled: true,
     },
   },
-  {
-    label: '状态',
-    value: 'isEnabled',
-    type: 'slot',
-    required: true,
-  },
+  // {
+  //   label: '状态',
+  //   value: 'isEnabled',
+  //   type: 'slot',
+  //   required: true,
+  // },
   {
     type: 'button',
     className: 'form-item--btns',
