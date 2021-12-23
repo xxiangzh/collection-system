@@ -121,7 +121,7 @@
         switch (ev) {
           case 'cityList':
             const { cityCode, cityCodes } = this.formData.data;
-            const { projectList } = await useProjectList({ cityCode, cityCodes });
+            const { projectList } = await useProjectList({ cityCodes: cityCode ?? cityCodes });
             this.listTypeInfo.projectList = projectList;
             this.$set(this.formData.data, 'projectId', '');
             break;
