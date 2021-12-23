@@ -39,7 +39,7 @@
     methods: {
       ...mapActions('logs', ['getlogsData']),
       async getTableList() {
-        const logsData = await this.getlogsData({ params: { ...this.params, id: this.dialogData.data.id || 0 } });
+        const logsData = await this.getlogsData({ params: { serialNo: this.dialogData?.data?.orderId } });
         this.tableData = logsData ? logsData.records : [];
         this.total = logsData ? logsData.total : 0;
       },
