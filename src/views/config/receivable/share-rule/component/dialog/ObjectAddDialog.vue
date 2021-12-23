@@ -136,6 +136,10 @@
         this.selectRows = selection;
       },
       async handleAdd() {
+        if (!this.selectRows?.length) {
+          this.$message.warning('请先勾选分摊对象！');
+          return;
+        }
         const list = this.selectRows.map((item) => {
           return {
             chargeObjectId: item.objId,
@@ -147,6 +151,8 @@
           list,
         };
         await saveAddRelation(params, 'addRelation');
+        this.$emit('input', false);
+        this.$emit('refreshTable');
       },
       async handleClick(evName) {
         switch (evName) {
@@ -159,8 +165,6 @@
             break;
           case 'save':
             await this.handleAdd();
-            this.$emit('input', false);
-            this.$emit('refreshTable');
             break;
           case 'cancel':
             this.formData.ref.resetFields();

@@ -22,7 +22,7 @@
           data: {},
           fieldList: [
             {
-              label: '月结月份',
+              label: '收款时间',
               value: 'closeMonth',
               type: 'date',
               hidden: true,

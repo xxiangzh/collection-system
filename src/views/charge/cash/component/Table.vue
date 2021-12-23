@@ -8,6 +8,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="540px"
       @pageChange="getTableData"
       @selection-change="(val) => this.$emit('action', 'checked', val)"
     />
