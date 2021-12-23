@@ -46,7 +46,8 @@
       </el-col>
       <el-col :style="{ flex: 1 }">
         <div class="flex-between pt-15 pb-15">
-          <div>请选择收费项：</div>
+          <div v-if="isCancel">请选择要取消关联的收费项：</div>
+          <div v-else>请选择收费项：</div>
           <div class="batch-des" v-if="isCancel"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
           <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费类别</el-button>
         </div>
@@ -59,6 +60,8 @@
           max-height="550"
           class="mb-15"
           v-loading="loadingRight"
+          @selection-change="handleSelectLinkObject"
+          row-key="productId"
       /></el-col>
     </el-row>
     <div class="foot-operation">
@@ -77,7 +80,7 @@
 
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
-  import ElmPopover from '@/components/Elm-popover/index.vue';
+  // import ElmPopover from '@/components/Elm-popover/index.vue';
   import DialogForm from './component/DialogForm.vue';
   import SearchForm from './component/SearchForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
@@ -101,56 +104,6 @@
         loadingLeft: false,
         // 右侧
         linkObjectTableData: [],
-        linkObjectColumn: [
-          ...LINK_OBJECT_COLUMN,
-          {
-            label: '倍率',
-            prop: 'magnification',
-            width: 120,
-            render: (h, { row }) => {
-              return row.isEnergy ? (
-                <el-input-number
-                  size="mini"
-                  controls={false}
-                  v-model={row.magnification}
-                  style={{ width: '95px' }}
-                ></el-input-number>
-              ) : (
-                <span>{row.magnification || '-'}</span>
-              );
-            },
-          },
-          {
-            label: '操作',
-            width: 80,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  {this.isCancel ? (
-                    <ElmPopover
-                      message="此操作将批量清除所选楼栋或房号已关联的收费项,确定是否删除？"
-                      buttonText=""
-                      buttonType="text"
-                      icon="el-icon-error"
-                      class="delete-icon"
-                      on-confirm={() => this.handleTable('delete', row)}
-                    />
-                  ) : (
-                    <el-button
-                      type="text"
-                      size="medium"
-                      icon="el-icon-error"
-                      on-click={() => this.handleTable('delete', row)}
-                      style={{ color: '#EA525A', fontSize: '16px' }}
-                    ></el-button>
-                  )}
-                </div>
-              );
-            },
-          },
-        ],
         loadingRight: false,
         // 弹窗
         dialogShow: false,
@@ -163,9 +116,79 @@
           productList: [],
         },
         isSelectAll: 0,
+        linkObjectmultipleTable: [],
       };
     },
     computed: {
+      linkObjectColumn() {
+        if (this.isCancel) {
+          return [
+            {
+              type: 'selection',
+              width: 50,
+              reserveSelection: true,
+            },
+            ...LINK_OBJECT_COLUMN,
+            {
+              label: '倍率',
+              prop: 'magnification',
+              width: 120,
+              render: (h, { row }) => {
+                return row.isEnergy ? (
+                  <el-input-number
+                    size="mini"
+                    controls={false}
+                    v-model={row.magnification}
+                    style={{ width: '95px' }}
+                  ></el-input-number>
+                ) : (
+                  <span>{row.magnification || '-'}</span>
+                );
+              },
+            },
+          ];
+        } else {
+          return [
+            ...LINK_OBJECT_COLUMN,
+            {
+              label: '倍率',
+              prop: 'magnification',
+              width: 120,
+              render: (h, { row }) => {
+                return row.isEnergy ? (
+                  <el-input-number
+                    size="mini"
+                    controls={false}
+                    v-model={row.magnification}
+                    style={{ width: '95px' }}
+                  ></el-input-number>
+                ) : (
+                  <span>{row.magnification || '-'}</span>
+                );
+              },
+            },
+            {
+              label: '操作',
+              width: 80,
+              prop: 'name',
+              fixed: 'right',
+              render: (h, { row }) => {
+                return (
+                  <div>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      icon="el-icon-error"
+                      on-click={() => this.handleTable('delete', row)}
+                      style={{ color: '#EA525A', fontSize: '16px' }}
+                    ></el-button>
+                  </div>
+                );
+              },
+            },
+          ];
+        }
+      },
       pageType() {
         if (this.active === 'house' && this.active2 === 'room') {
           return 'room';
@@ -276,6 +299,12 @@
         if (!this.isCancel) return false;
         this.loadingRight = true;
         this.linkObjectTableData = await isRelationProductList(this.query);
+        this.linkObjectTableData = this.linkObjectTableData.map((i) => {
+          if (i.isEnergy) {
+            i.magnification = 1;
+          }
+          return i;
+        });
         this.query.productIds = this.linkObjectTableData.map((i) => i.productId);
         this.loadingRight = false;
       },
@@ -298,6 +327,10 @@
       handleClear() {
         this.isSelectAll = 0;
         this.$refs.multipleTable.clearSelection();
+      },
+      // 取消关联是选择多选框
+      handleSelectLinkObject(rows) {
+        this.linkObjectmultipleTable = rows;
       },
       /**
        * 收费类别表格操作
@@ -322,8 +355,12 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            console.log(this.linkObjectTableData);
-            this.query.productList = this.linkObjectTableData;
+            if (this.isCancel) {
+              this.query.productList = this.linkObjectmultipleTable;
+              this.query.productIds = this.query.productList.map((i) => i.productId);
+            } else {
+              this.query.productList = this.linkObjectTableData;
+            }
             await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/config/category/basic-link' });
             break;
