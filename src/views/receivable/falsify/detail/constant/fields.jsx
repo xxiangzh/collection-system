@@ -11,7 +11,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收费对象',
-    value: 'buildFloorRoom',
+    value: 'chargeObjectName',
     type: 'input',
     el: {
       disabled: true,
@@ -19,7 +19,7 @@ export const FIELD_LIST = [
   },
   {
     label: '违约明细单号',
-    value: 'id',
+    value: 'penalSourceNo',
     type: 'input',
     el: {
       disabled: true,
@@ -27,7 +27,7 @@ export const FIELD_LIST = [
   },
   {
     label: '违约时段',
-    value: 'penalDate',
+    value: 'penalPeriod',
     type: 'input',
     el: {
       disabled: true,
@@ -43,7 +43,7 @@ export const FIELD_LIST = [
   },
   {
     label: '违约金额',
-    value: 'penalMoney',
+    value: 'penalAmount',
     type: 'input',
     el: {
       disabled: true,

@@ -151,6 +151,9 @@
             // 重置
             await this.formData.ref.resetFields();
             const result = await resetSearch(this.formData.data);
+            const { projectId, projectList } = await useProjectList(this.formData.data);
+            this.listTypeInfoList.projectList = projectList;
+            this.formData.data.projectId = this.initProjectId ? '' : projectId;
             this.$emit('handleResult', result); // 获取查询结果
             break;
           default:
