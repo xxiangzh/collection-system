@@ -9,15 +9,21 @@ import Api from './api';
  * @projectId 项目id
  */
 export async function isRelationProductTable(params) {
-  const { data } = await Api.baseApi(
-    {
-      chargeObjectId: params.chargeObjectId,
-      chargeObjectType: params.chargeObjectType,
-      projectId: useProject().projectId,
-    },
-    'isRelationProductTable'
-  );
-  return data;
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi(
+        {
+          chargeObjectId: params.chargeObjectId,
+          chargeObjectType: params.chargeObjectType,
+          projectId: useProject().projectId,
+        },
+        'isRelationProductTable'
+      );
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
 /**

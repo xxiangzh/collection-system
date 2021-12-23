@@ -68,7 +68,7 @@
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
     /></div>
     <span slot="footer" class="flex-center" v-if="!disabled">
-      <el-button type="primary" @click="handleClick('save')">提 交</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>提 交</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>

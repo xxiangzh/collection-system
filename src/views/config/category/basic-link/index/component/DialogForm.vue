@@ -28,6 +28,7 @@
         v-loading="loading"
         :max-height="500"
         ref="table"
+        @cell-dblclick="handleDblclick"
       />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
     </div>
@@ -137,7 +138,7 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return row.editStatus && row.isEnergy ? (
+              return (row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy) ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -158,7 +159,7 @@
             render: (h, { $index, row }) => {
               return (
                 <div>
-                  {row.editStatus ? (
+                  {row.editStatus || row.editMagnificationStatus ? (
                     <div>
                       <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
                         保存
@@ -217,10 +218,18 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      // 双击修改倍率
+      handleDblclick(row) {
+        this.$set(row, 'editMagnificationStatus', true);
+      },
       async isRelationProductTable() {
         this.loading = true;
         const data = await isRelationProductTable(this.form);
         this.tableData = data;
+        this.tableData = this.tableData.map((i) => {
+          i.copyMagnification = i.magnification;
+          return i;
+        });
         this.loading = false;
       },
       async handleChange(row) {
@@ -249,12 +258,23 @@
           chargeObjects: [this.form],
           productList: [row],
         });
-        row.editStatus = false;
-        this.isRelationProductTable();
+        // 编辑倍率
+        if (row.editMagnificationStatus) {
+          row.editMagnificationStatus = false;
+        } else {
+          row.editStatus = false;
+          this.isRelationProductTable();
+        }
       },
       // 取消行
       cancelRow(row) {
-        this.tableData = this.tableData.filter((i) => i.productId !== row.productId);
+        // 编辑倍率
+        if (row.editMagnificationStatus) {
+          row.editMagnificationStatus = false;
+          row.magnification = row.copyMagnification;
+        } else {
+          this.tableData = this.tableData.filter((i) => !i.editStatus);
+        }
       },
       // 删除行
       async delRow(row) {

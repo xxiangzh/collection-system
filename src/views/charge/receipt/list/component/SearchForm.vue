@@ -9,11 +9,15 @@
 </template>
 
 <script>
+  import { RECEIPT_STATUS } from '../constant/index';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          receiptList: RECEIPT_STATUS,
+        },
         formData: {
           ref: null,
           data: {},
@@ -50,9 +54,14 @@
             },
             {
               label: '收据状态',
-              value: '',
+              value: 'isEnabled',
               type: 'select',
+              list: 'receiptList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
                 filtable: true,
