@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  // import { calProductAmount } from '../service/interactors';
+  import { calProductAmount } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -89,13 +89,12 @@
       }),
       async handleEvent(ev) {
         switch (ev) {
-          // case 'priorPeriodReading':
-          // case 'currentPeriodReading':
-          //   // 计算金额
-          //   if (this.form.priorPeriodReading && this.form.currentPeriodReading) {
-          //     this.form.amount = await calProductAmount(this.form);
-          //   }
-          //   break;
+          case 'priorPeriodReading':
+          case 'currentPeriodReading':
+            // 计算金额
+            this.form.amount = await calProductAmount(this.form);
+            this.form.receivableAmount = this.form.amount;
+            break;
           default:
             break;
         }
