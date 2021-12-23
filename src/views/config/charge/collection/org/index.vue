@@ -206,15 +206,19 @@
             this.uData.isEnabled = !this.bankData.isEnabled;
           }
         }
-        await this.handleSave({
-          params: this.uData,
-          text: '设置成功',
-          isNoTooltip: true,
-        });
-        await this.handleSave({
-          params: this.bankData,
-          text: '设置成功',
-        });
+        if (this.uData.id) {
+          await this.handleSave({
+            params: this.uData,
+            isNoTooltip: true,
+          });
+        }
+        if (this.bankData.id) {
+          await this.handleSave({
+            params: this.bankData,
+            isNoTooltip: true,
+          });
+        }
+        this.$message.success('设置成功');
       },
       /**
        * @create 新增

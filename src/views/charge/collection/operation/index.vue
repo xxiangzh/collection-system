@@ -68,6 +68,11 @@
       async handleChange(evName, value) {
         console.log(value);
         switch (evName) {
+          case 'cityList':
+            const { projectList } = await useProjectList(this.form);
+            this.form.projectId = '';
+            this.listTypeInfo.projectList = projectList;
+            break;
           case 'projectId':
           case 'collectionOrg':
             this.form.shopperName = await getShopName(this.form);
@@ -83,7 +88,7 @@
           apiName: 'listCitiesByCurrentEmployee',
           alias: { label: 'text', value: 'code' },
         });
-        const { projectList } = await useProjectList(this.form.data);
+        const { projectList } = await useProjectList(this.form);
         this.listTypeInfo.projectList = projectList;
       },
       // 处理表单点击事件
