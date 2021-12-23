@@ -89,7 +89,7 @@
                   params: {
                     ...this.form,
                   },
-                  text: this.updateRow.id ? '修改成功' : '新增成功',
+                  text: this.updateRow.id ? '修改成功' : '新建成功',
                 });
                 this.$emit('input', false);
               }

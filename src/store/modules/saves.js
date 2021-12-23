@@ -32,7 +32,9 @@ const actions = {
     return new Promise(async (resolve, reject) => {
       try {
         await sApi.save({ ...params }, typeName);
-        Message.success(TEXT);
+        if (!payload?.isNoTooltip) {
+          Message.success(TEXT);
+        }
         dispatch('table/getTableData', { typeName }, { root: true });
         resolve(true);
       } catch (error) {
