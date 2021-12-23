@@ -79,6 +79,7 @@
         this.tableData = this.tableData.map((item) => {
           return { ...item, isEdit: false };
         });
+        this.getTableData();
         this.isEdit = false;
       },
     },
