@@ -67,6 +67,12 @@
           });
         }
       },
+      '$store.state.common.tableQuery': {
+        handler() {
+          this.isEdit = false;
+        },
+        deep: true,
+      },
     },
     methods: {
       ...mapActions('table', ['getTableData']),
