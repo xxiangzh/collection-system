@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 17:57:32
- * @LastEditTime: 2021-12-13 10:58:24
+ * @LastEditTime: 2021-12-23 14:10:50
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\columns.jsx
@@ -100,7 +100,7 @@ export const COLUMNS = [
     prop: '',
     width: '200',
     render: (h, { row }) => (
-      <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}至${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>
+      <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}~${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>
     ),
     showOverflowTooltip: true,
   },

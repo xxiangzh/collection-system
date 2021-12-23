@@ -153,6 +153,9 @@
             const { projectList } = await useProjectList({});
             this.listTypeInfoList.projectList = projectList;
             const result = await resetSearch(this.formData.data);
+            const { projectList: list } = await useProjectList(this.formData.data);
+            this.listTypeInfoList.projectList = list;
+            // this.formData.data.projectId = this.initProjectId ? '' : projectId;
             this.$emit('handleResult', result); // 获取查询结果
             break;
           default:
