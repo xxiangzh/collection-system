@@ -9,6 +9,7 @@
     </div>
     <elm-table
       border
+      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
