@@ -55,6 +55,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '金额',
+    prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '应收金额',
     prop: 'receivableAmount',
     showOverflowTooltip: true,
