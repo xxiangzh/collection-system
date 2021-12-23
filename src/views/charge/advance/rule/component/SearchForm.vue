@@ -14,7 +14,7 @@
           fieldList: [
             {
               label: '收费项',
-              value: 'chargeObjectName',
+              value: 'productName',
               type: 'input',
               el: {
                 clearable: true,

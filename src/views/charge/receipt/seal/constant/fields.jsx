@@ -35,6 +35,9 @@ export const FIELD_LIST = [
     value: 'name',
     type: 'input',
     required: true,
+    el: {
+      maxlength: 50,
+    }
   },
   {
     label: '上传印章',
