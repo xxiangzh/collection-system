@@ -2,6 +2,7 @@
   <div class="table" v-loading="isLoading">
     <elm-table
       border
+      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"

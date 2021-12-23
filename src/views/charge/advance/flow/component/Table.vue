@@ -3,6 +3,7 @@
     <elm-table
       ref="elTable"
       border
+      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
