@@ -9,6 +9,7 @@
     </div>
     <elm-table
       border
+      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
@@ -67,6 +68,12 @@
           });
         }
       },
+      '$store.state.common.tableQuery': {
+        handler() {
+          this.isEdit = false;
+        },
+        deep: true,
+      },
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -79,6 +86,7 @@
         this.tableData = this.tableData.map((item) => {
           return { ...item, isEdit: false };
         });
+        this.getTableData();
         this.isEdit = false;
       },
     },

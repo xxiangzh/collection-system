@@ -15,7 +15,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import { FIELD_LIST } from './constant/fields';
@@ -41,6 +41,9 @@
         },
       };
     },
+    computed: {
+      ...mapState('common', ['keywords']),
+    },
     methods: {
       ...mapActions('saves', ['saveData']),
       ...mapActions('updates', ['updateData']),
@@ -60,7 +63,9 @@
               type,
               show: true,
               title: '新建印章',
-              data: {},
+              data: {
+                projectId: this.keywords?.projectId,
+              },
             };
             break;
           case 'update':
