@@ -75,8 +75,9 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'createTime':
-            this.$set(this.formData.data, 'createdTimeStart', val[0]);
-            this.$set(this.formData.data, 'createdTimeEnd', val[1]);
+            const [createStartTime, createEndTime] = val || [];
+            this.$set(this.formData.data, 'createStartTime', createStartTime);
+            this.$set(this.formData.data, 'createEndTime', createEndTime);
             break;
           default:
             break;
