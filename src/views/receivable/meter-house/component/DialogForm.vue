@@ -35,20 +35,20 @@
       },
     },
     data() {
-      const priorPeriodReading = (rule, value, callback) => {
-        if (value > this.form.currentPeriodReading) {
-          callback(new Error('上期读数要小于本期读数!'));
-        } else {
-          callback();
-        }
-      };
-      const currentPeriodReading = (rule, value, callback) => {
-        if (value < this.form.priorPeriodReading) {
-          callback(new Error('本期读数要大于上期读数!'));
-        } else {
-          callback();
-        }
-      };
+      // const priorPeriodReading = (rule, value, callback) => {
+      //   if (value > this.form.currentPeriodReading) {
+      //     callback(new Error('上期读数要小于本期读数!'));
+      //   } else {
+      //     callback();
+      //   }
+      // };
+      // const currentPeriodReading = (rule, value, callback) => {
+      //   if (value < this.form.priorPeriodReading) {
+      //     callback(new Error('本期读数要大于上期读数!'));
+      //   } else {
+      //     callback();
+      //   }
+      // };
       return {
         dialogVisible: true,
         listTypeInfo: {},
@@ -67,8 +67,8 @@
           ref: null,
           rules: {
             ...RULES,
-            priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
-            currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
+            // priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
+            // currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
           },
           btnList: BTN_LIST,
           fieldList: FIELD_LIST,
@@ -103,6 +103,9 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.form.priorPeriodReading > this.form.currentPeriodReading) {
+              return this.$message.error('本期读数要大于上期读数!');
+            }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 if (this.form.source === 'import') {

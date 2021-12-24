@@ -13,7 +13,9 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)">提交</el-button>
       </template>
-      <el-button @click="$router.push($route.meta.activeMenu)">返回</el-button>
+      <el-button @click="$router.push($route.meta.activeMenu)">{{
+        $route.path.includes('/detail/detail') ? '返回' : '取消'
+      }}</el-button>
     </div>
 
     <el-dialog

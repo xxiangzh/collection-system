@@ -17,7 +17,7 @@ export const COLUMNS = [
     minWidth: 180,
   },
   {
-    label: '收费对象',
+    label: '仪表位置',
     prop: 'spaceName',
     minWidth: 180,
     showOverflowTooltip: true,
@@ -54,11 +54,11 @@ export const COLUMNS = [
     prop: 'meterMagnification',
     showOverflowTooltip: true,
   },
-  {
-    label: '金额',
-    prop: 'amount',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '金额',
+  //   prop: 'amount',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '应收金额',
     prop: 'receivableAmount',
