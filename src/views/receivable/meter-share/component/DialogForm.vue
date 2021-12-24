@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  import { calProductAmount } from '../service/interactors';
+  // import { calProductAmount } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -35,20 +35,20 @@
       },
     },
     data() {
-      const priorPeriodReading = (rule, value, callback) => {
-        if (value > this.form.currentPeriodReading) {
-          callback(new Error('上期读数要小于本期读数!'));
-        } else {
-          callback();
-        }
-      };
-      const currentPeriodReading = (rule, value, callback) => {
-        if (value < this.form.priorPeriodReading) {
-          callback(new Error('本期读数要大于上期读数!'));
-        } else {
-          callback();
-        }
-      };
+      // const priorPeriodReading = (rule, value, callback) => {
+      //   if (value > this.form.currentPeriodReading) {
+      //     callback(new Error('上期读数要小于本期读数!'));
+      //   } else {
+      //     callback();
+      //   }
+      // };
+      // const currentPeriodReading = (rule, value, callback) => {
+      //   if (value < this.form.priorPeriodReading) {
+      //     callback(new Error('本期读数要大于上期读数!'));
+      //   } else {
+      //     callback();
+      //   }
+      // };
       return {
         dialogVisible: true,
         listTypeInfo: {},
@@ -59,7 +59,6 @@
           productName: '',
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
-          amount: '',
           receivableAmount: undefined,
           currentPeriodUsage: '',
         },
@@ -67,8 +66,7 @@
           ref: null,
           rules: {
             ...RULES,
-            priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
-            currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
+            // currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
           },
           btnList: BTN_LIST,
           fieldList: FIELD_LIST,
@@ -92,8 +90,8 @@
           case 'priorPeriodReading':
           case 'currentPeriodReading':
             // 计算金额
-            this.form.amount = await calProductAmount(this.form);
-            this.form.receivableAmount = this.form.amount;
+            // this.form.amount = await calProductAmount(this.form);
+            // this.form.receivableAmount = this.form.amount;
             break;
           default:
             break;
@@ -103,6 +101,9 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.form.priorPeriodReading > this.form.currentPeriodReading) {
+              return this.$message.error('本期读数要大于上期读数!');
+            }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 if (this.form.source === 'import') {

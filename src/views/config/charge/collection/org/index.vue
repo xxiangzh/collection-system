@@ -178,17 +178,26 @@
           }
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
-          this.uData = {
-            ...this.uData,
-            ...uData,
-            isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
-          };
-          this.bankData = {
-            ...this.bankData,
-            ...bankData,
-            bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
-            isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
-          };
+          if (!uData?.id) {
+            this.uData = { collectionTime: this.uData.collectionTime };
+          } else {
+            this.uData = {
+              ...this.uData,
+              ...uData,
+              isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
+            };
+          }
+
+          if (!bankData?.id) {
+            this.bankData = { collectionTime: this.bankData.collectionTime };
+          } else {
+            this.bankData = {
+              ...this.bankData,
+              ...bankData,
+              bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
+              isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
+            };
+          }
         },
         deep: true,
       },
