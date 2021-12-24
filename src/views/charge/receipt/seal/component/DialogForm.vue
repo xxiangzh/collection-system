@@ -57,7 +57,10 @@
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          cityList: [],
+          projectList: [],
+        },
         formData: {
           ref: null,
           data: {},
@@ -116,14 +119,12 @@
             break;
         }
       },
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'cityList':
-            const { cityCode, cityCodes } = this.formData.data;
-            const { projectList } = await useProjectList({ cityCodes: cityCode ?? cityCodes });
-            this.$set(this.listTypeInfo, 'projectList', projectList);
-            console.log(this.listTypeInfo.projectList);
             this.$set(this.formData.data, 'projectId', '');
+            const { projectList } = await useProjectList({ cityCodes: val });
+            this.listTypeInfo.projectList = projectList;
             break;
           default:
             break;

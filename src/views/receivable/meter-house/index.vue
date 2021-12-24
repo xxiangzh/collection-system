@@ -10,7 +10,7 @@
             >
           </el-tab-pane>
         </el-tabs>
-        <page-table @action="handleTable" @behavior="handleClick" :status="meterState" />
+        <page-table @action="handleTable" @behavior="handleClick" :status="meterState" ref="table" />
       </div>
       <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     </div>
@@ -113,6 +113,7 @@
       handleCancel() {
         this.isPage = true;
         this.$route.meta.title = '户表抄表';
+        this.$refs.table.getTableList();
       },
     },
   };

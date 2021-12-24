@@ -2,7 +2,7 @@ import { DATE } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
   },
