@@ -1,14 +1,14 @@
 <!--
  * @Author: your name
  * @Date: 2021-10-12 10:57:24
- * @LastEditTime: 2021-12-03 09:17:24
+ * @LastEditTime: 2021-12-24 11:13:55
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Operation.vue
 -->
 <template>
   <div class="operate-button">
-    <el-button v-show="completedShare === '0'" @click="handleAction('computed')">分摊计算</el-button>
+    <!-- <el-button v-show="completedShare === '0'" @click="handleAction('computed')">分摊计算</el-button> -->
     <el-button @click="() => exportFile()">导出</el-button>
   </div>
 </template>

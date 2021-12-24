@@ -74,6 +74,7 @@
           ],
           fieldList: [],
         },
+        tableData: {},
       };
     },
     created() {
@@ -114,8 +115,10 @@
           return item;
         });
         this.formData.data.projectId = this.initProjectId ? '' : projectId;
-        if (this.initSearch) await useSearch(this.formData.data);
-        this.$emit('init');
+        if (this.initSearch) {
+          this.tableData = await useSearch(this.formData.data);
+        }
+        this.$emit('init', this.tableData);
         // 城市列表
         this.listTypeInfoList.cityList = await this.getSelectData({
           apiName: 'listCitiesByCurrentEmployee',

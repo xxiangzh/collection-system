@@ -355,29 +355,31 @@
       // 支付
       async handlePay() {
         const requestParam = await this.savePay();
-        const { serialNo } = requestParam.accountPayRequestParam.payRequestParam;
+        const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
         const payData = {
           projectName: this.projectName,
           customerName: this.formData.data.customerName,
           chargeObjectName: this.formData.data.chargeObjectName,
           chargeAmount: requestParam.amount,
-          serialNo,
           isCashPay: this.formData.data.isCashPay,
+          serialNo,
           qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${this.formData.data.projectId}`,
         };
-        // 存储支付参数-移动端使用
-        await setPay({
-          paySerialNo: serialNo,
-          payingContext: {
-            curProjectInfo: {
-              projectName: this.projectName,
-              chargeObjectName: this.formData.data.chargeObjectName,
-              ownerName: this.formData.data.customerName,
+        if (!this.formData.data.isCashPay) {
+          // 存储支付参数-移动端使用
+          await setPay({
+            paySerialNo: serialNo,
+            payingContext: {
+              curProjectInfo: {
+                projectName: this.projectName,
+                chargeObjectName: this.formData.data.chargeObjectName,
+                ownerName: this.formData.data.customerName,
+              },
+              requestParam,
+              chargeType: '预缴费',
             },
-            requestParam,
-            chargeType: '预缴费',
-          },
-        });
+          });
+        }
         this.dialogPayData = {
           show: true,
           ...payData,

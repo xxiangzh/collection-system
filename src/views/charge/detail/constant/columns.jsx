@@ -77,6 +77,12 @@ export default {
       render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
     },
     {
+      label: '付款方式',
+      width: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
+    },
+    {
       label: '收款人员',
       width: '120px',
       showOverflowTooltip: true,
@@ -86,7 +92,12 @@ export default {
       label: '审核状态',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />,
+      render: (h, { row }) => {
+        if (row.checkStatus) {
+          return <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />;
+        }
+        return <span>-</span>;
+      },
     },
     {
       label: '收费项',

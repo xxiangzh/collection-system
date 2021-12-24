@@ -8,6 +8,7 @@
       labelWidth="90px"
       @handleEvent="handleEvent"
       @handleResult="getTableRestData"
+      @init="getTableRestData"
     />
     <!-- :initSearch="false" -->
     <div class="table-content">
@@ -118,10 +119,6 @@
             this.shareNumVisible = true;
             this.rowData = rowData;
             break;
-          case 'source':
-            this.shareAccountVisible = true;
-            this.rowData = rowData;
-            break;
           case 'account':
             this.rowData = { ...rowData };
             this.shareAccountVisible = true;
@@ -179,6 +176,7 @@
 
       tabClick(tab) {
         this.keywords.state = tab.name;
+        this.formData.data = { ...this.formData.data, state: tab.name };
         this.getTableData(this.keywords);
       },
       // #endregion

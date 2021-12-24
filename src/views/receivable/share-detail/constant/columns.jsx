@@ -27,6 +27,16 @@ export const COLUMNS = Object.freeze([
     showOverflowTooltip: true,
   },
   {
+    label: '分摊基数类型',
+    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊值计入',
+    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
     label: '分摊方式',
     render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
     showOverflowTooltip: true,
@@ -54,8 +64,14 @@ export const COLUMNS_DIALOG = Object.freeze([
     showOverflowTooltip: true,
   },
   {
-    label: '分摊比例',
+    label: '分摊系数',
     prop: 'shareRatio',
+    // width: 170,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '分摊比例',
+    prop: 'shareRatioBase',
     // width: 170,
     showOverflowTooltip: true,
   },
@@ -75,7 +91,7 @@ export const COLUMNS_PROJECT = Object.freeze([
   },
   {
     label: '楼层',
-    prop: 'buildFloorRoom',
+    prop: 'floorNo',
     showOverflowTooltip: true,
   },
   {
@@ -110,7 +126,7 @@ export const COLUMNS_PROJECT = Object.freeze([
   },
   {
     label: '分摊比例',
-    prop: 'shareRatio',
+    prop: 'shareRatioBase',
     showOverflowTooltip: true,
   },
   {
