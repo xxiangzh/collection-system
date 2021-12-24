@@ -24,6 +24,7 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { formatTime } from '@/utils/util.js';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -54,6 +55,10 @@
     },
     computed: {},
     async created() {
+      this.formData.data.penalPeriod = `${formatTime(this.updateRow.startDate, '{y}-{m}-{d}')}~${formatTime(
+        this.updateRow.endDate,
+        '{y}-{m}-{d}'
+      )}`;
       this.formData.data = { ...this.formData.data, ...this.updateRow };
     },
     methods: {

@@ -89,7 +89,6 @@ server.interceptors.response.use(
   async (response) => {
     // 在请求结束后，移除本次请求
     removePending(response.config);
-
     switch (response.status) {
       case 200:
         const res = response.data;
@@ -114,7 +113,7 @@ server.interceptors.response.use(
               Message.error({
                 message: res.message,
               });
-              return Promise.reject(res);
+              return Promise.reject(res.message);
           }
           return false;
         }

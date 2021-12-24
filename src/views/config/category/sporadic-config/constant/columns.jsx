@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2021-12-13 16:14:50
+ * @LastEditTime: 2021-12-23 17:24:17
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\columns.jsx
@@ -28,6 +28,7 @@ export const COLUMNS = [
   // },
   {
     label: '是否提成',
+    width: 180,
     render: (h, { row }) => <span>{OR[row.isDeduct]?.label ?? '-'}</span>,
   },
   {
@@ -49,7 +50,9 @@ export const COLUMNS = [
   },
   {
     label: '备注',
-    minWidth: 200,
+    width: 200,
+    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.description ?? '-'}</span>,
+    showOverflowTooltip: true
   },
 ];

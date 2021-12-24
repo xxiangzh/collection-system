@@ -77,7 +77,7 @@ export const FIELD_LIST = [
       type: 'textarea',
       rows: 3,
       'show-word-limit': true,
-      maxlength: '200',
+      maxlength: '255',
     },
   },
   {
@@ -129,8 +129,8 @@ export const FIELD_NEW_TYPE = [
       type: 'textarea',
       rows: 4,
       clearable: true,
-      maxlength: 200,
-      showWordLimit: true,
+      // maxlength: 50,
+      // showWordLimit: true,
     },
   },
 ];
