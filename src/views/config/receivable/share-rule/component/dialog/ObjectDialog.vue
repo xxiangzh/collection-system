@@ -193,7 +193,7 @@
 
       setRadio() {
         if (this.selectRows.length === 0) {
-          this.$message.warning('请勾选需要设置的行');
+          this.$message.warning('请先勾选需要设置的分摊对象！');
           return;
         }
         this.radioVisible = true;

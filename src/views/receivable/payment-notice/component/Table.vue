@@ -12,6 +12,7 @@
       :columns="columns"
       :data="tableData"
       :total="total"
+      max-height="540px"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"

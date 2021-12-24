@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-22 15:32:48
+ * @LastEditTime: 2021-12-24 11:01:10
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -57,6 +57,7 @@
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import ElmPopover from '@/components/Elm-popover/index.vue';
   import { getTableData, delRelateItem } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
   import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
@@ -104,12 +105,10 @@
           ...COLUMNS_METER_LIST,
           {
             label: '操作',
-            render: (h, { row }) => {
+            render: (h, { row, $index }) => {
               return (
                 <div>
-                  <el-button type="delete" size="medium" on-click={() => this.handleDeleteRow([row])}>
-                    删除
-                  </el-button>
+                  <ElmPopover uniqueId={$index} on-confirm={() => this.handleDeleteRow([row])} />
                 </div>
               );
             },
@@ -151,6 +150,10 @@
       // 删除和批量删除
       async handleDeleteRow(row = []) {
         const rows = row.length ? row : this.selectRows;
+        if (!rows.length) {
+          this.$message.warning('请选择要删除的数据');
+          return;
+        }
         console.log(rows, 'rows');
         const ids = rows.map((item) => {
           return item.id;

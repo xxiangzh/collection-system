@@ -121,7 +121,8 @@
           case 'cityList':
             const { cityCode, cityCodes } = this.formData.data;
             const { projectList } = await useProjectList({ cityCodes: cityCode ?? cityCodes });
-            this.listTypeInfo.projectList = projectList;
+            this.$set(this.listTypeInfo, 'projectList', projectList);
+            console.log(this.listTypeInfo.projectList);
             this.$set(this.formData.data, 'projectId', '');
             break;
           default:

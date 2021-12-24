@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-12-22 17:30:41
+ * @LastEditTime: 2021-12-24 11:22:26
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -29,7 +29,7 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import ElmBadge from '@/components/Elm-badge/index.vue';
+  // import ElmBadge from '@/components/Elm-badge/index.vue';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
 
@@ -68,28 +68,6 @@
             },
           },
           {
-            label: '分摊来源',
-            width: 150,
-            render: (h, { row }) => {
-              return (
-                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'source', row)}>
-                  查看详情
-                </el-button>
-              );
-            },
-          },
-          {
-            label: '来源状态',
-            width: 150,
-            prop: 'source',
-            render: (h, { row }) => (
-              <ElmBadge
-                status={`${row.sourceState}` === '1' ? 'success' : ''}
-                text={`${row.sourceState}` === '1' ? '已完成' : '未完成'}
-              />
-            ),
-          },
-          {
             label: '分摊对象',
             width: 150,
             render: (h, { row }) => {
@@ -102,6 +80,19 @@
               );
             },
           },
+          // {
+          //   label: '操作',
+          //   width: 150,
+          //   render: (h, { row }) => {
+          //     return (
+          //       <div>
+          //         <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createReceive', row)}>
+          //           手动生成应收
+          //         </el-button>
+          //       </div>
+          //     );
+          //   },
+          // },
         ],
       };
     },

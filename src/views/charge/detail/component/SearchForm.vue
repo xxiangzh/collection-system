@@ -23,7 +23,7 @@
           data: {},
           fieldList: [
             {
-              label: '收款',
+              label: '收款时间',
               value: 'chargeTime',
               type: 'date',
               hidden: true,
@@ -59,12 +59,18 @@
                 label: 'label',
                 value: 'value',
               },
+              el: {
+                clearable: true,
+              },
             },
             {
               label: '关键字',
               value: 'keyword',
               type: 'input',
               hidden: true,
+              el: {
+                clearable: true,
+              },
             },
             {
               label: '付款方式',
@@ -75,6 +81,9 @@
               defaultProps: {
                 label: 'label',
                 value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],

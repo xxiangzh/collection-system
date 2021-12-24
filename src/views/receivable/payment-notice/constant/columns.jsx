@@ -2,16 +2,18 @@ import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     width: 120,
     fixed: 'left',
     showOverflowTooltip: true,
   },
   {
-    label: '楼栋单元房间号',
+    label: '收费对象',
     width: 120,
-    prop: 'buildFloorRoom',
+    fixed: 'left',
+    prop: 'chargeObjectName',
+    showOverflowTooltip: true,
   },
   {
     label: '客户名称',
@@ -91,9 +93,6 @@ export const COLUMNS = [
     prop: 'payStatusText',
     width: 160,
     showOverflowTooltip: true,
-    // render: (h, { row }) => (
-    //   <span>{row.payStatus ? (row.payStatus === 0 ? '未缴清' : row.payStatus === 1 ? '已缴清' : '部分缴清') : '-'}</span>
-    // ),
   },
   {
     label: '应缴合计',

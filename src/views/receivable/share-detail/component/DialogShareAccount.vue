@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-12-22 17:34:40
+ * @LastEditTime: 2021-12-24 11:23:52
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
@@ -21,7 +21,7 @@
         分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 | 分摊来源：<span class="dialog-header-num">{{
           shareCount
         }}</span>
-        户
+        个
       </span>
     </div>
     <div class="sub-descript">
