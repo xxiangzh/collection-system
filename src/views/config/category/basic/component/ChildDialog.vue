@@ -26,7 +26,7 @@
           :key="index"
           v-model="form.isInvoice"
           :label="i.value"
-          @change="(val) => invoiceToggleStatus(val)"
+          @change="handleChange"
           >{{ i.label }}</el-radio
         >
       </template>
@@ -43,7 +43,7 @@
       <!-- <template v-slot:form-price>
         <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
       </template> -->
-      <!-- <template v-slot:form-penaltyRatio>
+      <template v-slot:form-penaltyRatio>
         <div class="percent-input">
           <el-input-number
             v-model="form.penaltyRatio"
@@ -57,7 +57,7 @@
           />
           <div class="percent-input-num">%</div>
         </div>
-      </template> -->
+      </template>
       <template v-slot:form-isEnabled>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value">{{
           i.label
@@ -79,7 +79,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { OR, TAXRATE } from '@/enums/commonEnum';
-  import { deepClone } from '@/utils/util';
+  import { deepClone, divideByHundred, multipliedByHundred } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
   import { feesRulesListTranslators } from '../service/translators.js';
@@ -142,6 +142,7 @@
     },
     async created() {
       this.form = deepClone({ ...this.form, ...this.updateRow });
+      this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
       this.form.projectName = projectName;
@@ -178,6 +179,7 @@
         switch (evName) {
           case 'save':
             await this.formData.ref.validate();
+            this.form.penaltyRatio = divideByHundred(this.form.penaltyRatio);
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
             await saveChild({ ...this.form, orderBuzCode: '01' });
             this.$emit('input', false);
@@ -194,6 +196,15 @@
         }
       },
 
+      // 切换是否开具发票
+      handleChange(val) {
+        if (!val) {
+          this.form.taxCode = '';
+          this.form.taxRate = '';
+          this.form.unit = '';
+        }
+        this.invoiceToggleStatus(val);
+      },
       /**
        * @feeToggleStatus 按走表计费方式切换状态
        * @invoiceToggleStatus 是否开具发票切换状态
@@ -231,13 +242,13 @@
 </script>
 
 <style lang="scss" scoped>
-  // .percent-input {
-  //   display: flex;
-  //   justify-self: start;
-  //   &-num {
-  //     padding: 0 10px;
-  //     margin-left: -20px;
-  //     z-index: 100;
-  //   }
-  // }
+  .percent-input {
+    display: flex;
+    justify-self: start;
+    &-num {
+      padding: 0 10px;
+      margin-left: -40px;
+      z-index: 100;
+    }
+  }
 </style>

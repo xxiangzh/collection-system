@@ -79,6 +79,11 @@
         this.form.projectName = useProject().projectName;
       }
       this.listTypeInfo.periodList = await useDictionary('SETPRD');
+      // 只显示月
+      this.listTypeInfo.periodList = {
+        // eslint-disable-next-line dot-notation
+        MONTH: this.listTypeInfo.periodList['MONTH'],
+      };
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
