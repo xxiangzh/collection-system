@@ -25,7 +25,6 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     value: 'renterIndustry',
     type: 'select',
     list: 'industryList',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -102,6 +101,9 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     type: 'input',
     className: 'flex-grow',
     el: {
+      type: 'textarea',
+      'show-word-limit': true,
+      maxlength: '288',
       clearable: true,
     },
   },
