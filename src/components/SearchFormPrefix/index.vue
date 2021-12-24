@@ -153,6 +153,8 @@
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
+            // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
+            this.formData.data = this.$options.data().formData.data;
             const result = await resetSearch(this.formData.data);
             // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});
