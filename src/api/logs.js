@@ -10,6 +10,7 @@ const urls = {
   'charge-monthclose': 'chr/monthclose/logs',
   'charge-logs': 'chr/charge/logs',
   'charge-detail': 'chr/charge/getChargeDetails', // 收款流水明细（非日志）
+  'charge-cash-detail': 'chr/charge/getCashChargeDetails ', // 收款流水明细（非日志）
   'view-charge-odd-detail': 'chr/charge/getOddDetails', // 查看零星收款收费详情（非日志）
 };
 

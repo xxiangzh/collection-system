@@ -90,7 +90,7 @@
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
-              typeName: 'charge-detail',
+              typeName: 'charge-cash-detail',
               type,
             };
             break;
