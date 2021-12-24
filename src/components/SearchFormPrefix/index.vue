@@ -110,15 +110,21 @@
         // 项目列表
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
+
+        // initProjectId 项目需要清除图标并无默认值
         this.fieldAllList = this.fieldAllList.map((item) => {
           if (item.value === 'projectId') item.el.clearable = this.initProjectId;
           return item;
         });
         this.formData.data.projectId = this.initProjectId ? '' : projectId;
+
         if (this.initSearch) {
           this.tableData = await useSearch(this.formData.data);
+          this.$emit('init', this.tableData);
+        } else {
+          // 不在组件里进行搜索
+          await this.$store.commit(`common/SET_SEARCH_KEYS`, this.formData.data);
         }
-        this.$emit('init', this.tableData);
         // 城市列表
         this.listTypeInfoList.cityList = await this.getSelectData({
           apiName: 'listCitiesByCurrentEmployee',

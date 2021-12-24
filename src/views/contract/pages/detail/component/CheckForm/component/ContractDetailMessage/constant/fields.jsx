@@ -10,7 +10,7 @@ export const FIELD_PUBLIC_LIST = [
     },
     el: {
       clearable: true,
-      filterable: true
+      filterable: true,
     },
   },
   {
@@ -22,7 +22,7 @@ export const FIELD_PUBLIC_LIST = [
     type: 'button',
     className: 'form-item--btns',
   },
-]
+];
 export const FIELD_BUSINESS_LIST = [
   {
     label: '楼栋单元',
@@ -35,7 +35,7 @@ export const FIELD_BUSINESS_LIST = [
     },
     el: {
       clearable: true,
-      filterable: true
+      filterable: true,
     },
   },
   {
@@ -49,7 +49,7 @@ export const FIELD_BUSINESS_LIST = [
     },
     el: {
       clearable: true,
-      filterable: true
+      filterable: true,
     },
   },
   {
@@ -61,7 +61,7 @@ export const FIELD_BUSINESS_LIST = [
     type: 'button',
     className: 'form-item--btns',
   },
-]
+];
 export const FIELD_PLAN_LIST = [
   {
     label: '楼栋单元',
@@ -74,7 +74,7 @@ export const FIELD_PLAN_LIST = [
     },
     el: {
       clearable: true,
-      filterable: true
+      filterable: true,
     },
   },
   {
@@ -83,14 +83,14 @@ export const FIELD_PLAN_LIST = [
     type: 'input',
     el: {
       clearable: true,
-      filterable: true
+      filterable: true,
     },
   },
   {
     type: 'button',
     className: 'form-item--btns',
   },
-]
+];
 export const TAB_ARR = {
   '/contract/rent': [
     {
@@ -125,5 +125,5 @@ export const TAB_ARR = {
       value: '3',
       valueType: 'PLANHOUSE',
     },
-  ]
-}
+  ],
+};
