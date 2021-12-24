@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2021-12-21 09:11:53
+ * @LastEditTime: 2021-12-23 16:36:19
+ * @LastEditors: your name
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\charge\cash\component\DialogCheck.vue
+-->
 <template>
   <el-dialog
     @close="handleClick('cancel')"
@@ -63,7 +71,7 @@
         switch (evName) {
           case 'save':
             const params = {
-              confirmResult: 'NOAPPROVE',
+              confirmResult: 'APPROVED',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
             await handleConfirm(params);

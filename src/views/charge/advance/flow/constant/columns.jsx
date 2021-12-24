@@ -22,11 +22,6 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '发生账户',
-    prop: 'productNames',
-    showOverflowTooltip: true,
-  },
-  {
     label: '发生金额',
     prop: 'amount',
     showOverflowTooltip: true,
@@ -103,6 +98,32 @@ export const COLUMNS_LOG = [
   {
     label: '操作时间',
     prop: 'createTime',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+]
+
+export const COLUMNS_PRODUCT = [
+  {
+    prop: 'accountName',
+    label: '预收账户',
+    minWidth: 150,
+  },
+  {
+    label: '单价',
+    prop: 'price',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收月数',
+    prop: 'month',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收小计',
+    prop: 'amount',
     minWidth: 150,
     showOverflowTooltip: true,
   },

@@ -29,7 +29,7 @@ export async function getChildTable({ categoryId, categoryName }, resolve) {
     'childrenList'
   );
   if (data?.length === 0) {
-    Message.warning('当前收费类型暂无收费项');
+    Message.warning('该收费类别暂无收费项！');
   }
   if (resolve) {
     resolve(childTableTranslators(data, { categoryName, resolve }));

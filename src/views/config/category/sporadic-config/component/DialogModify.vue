@@ -34,7 +34,7 @@
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isEnabled" :label="i.value">{{
           i.label
         }}</el-radio>
-        <div class="form-text">如选否，零星收费类别选取不到该项目</div>
+        <div class="form-text">如选否，零星计价方案将不可选该项目</div>
       </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
@@ -83,7 +83,7 @@
             calPrecision: undefined,
             isMobile: false,
             isDeduct: false,
-            isEnabled: false,
+            isEnabled: true,
             isTemp: false,
             name: '',
             orderBuzCode: '03',
