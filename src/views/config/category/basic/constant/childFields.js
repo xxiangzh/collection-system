@@ -5,8 +5,16 @@ const price = (rule, value, callback) => {
   callback();
 };
 
+// const penaltyRatio = (rule, value, callback) => {
+//   if (value < 0 || value > 1) {
+//     return callback(new Error('请输入0-1'));
+//   }
+//   callback();
+// };
+
 export const RULES = {
   price: [{ validator: price, trigger: 'blur' }],
+  // penaltyRatio: [{ validator: penaltyRatio, trigger: 'blur' }],
 };
 
 // export const FEERULES = {
@@ -105,15 +113,14 @@ export const FIELD_LIST = [
   {
     label: '违约金比例',
     value: 'penaltyRatio',
-    type: 'inputNumber',
+    type: 'slot',
     required: true,
     el: {
-      placeholder: '请输入违约金比例(输入0-1)',
-      precision: 2,
-      min: 0,
-      max: 1,
-      controls: false,
-      clearable: true,
+      // placeholder: '请输入违约金比例(输入0-1)',
+      // precision: 2,
+      // min: 0,
+      // controls: false,
+      // clearable: true,
     },
   },
   {
