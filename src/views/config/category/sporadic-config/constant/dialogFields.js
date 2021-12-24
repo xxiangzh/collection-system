@@ -76,8 +76,8 @@ export const FIELD_LIST = [
     el: {
       type: 'textarea',
       rows: 3,
-      // 'show-word-limit': true,
-      // maxlength: '50',
+      'show-word-limit': true,
+      maxlength: '255',
     },
   },
   {

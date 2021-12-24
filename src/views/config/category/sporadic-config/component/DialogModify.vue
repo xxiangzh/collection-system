@@ -83,7 +83,7 @@
             calPrecision: undefined,
             isMobile: false,
             isDeduct: false,
-            isEnabled: false,
+            isEnabled: true,
             isTemp: false,
             name: '',
             orderBuzCode: '03',

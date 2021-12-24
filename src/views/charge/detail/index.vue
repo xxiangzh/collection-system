@@ -108,7 +108,7 @@
             this.dialogCheckData = {
               data: this.dialogCheckData.data,
               show: true,
-              title: '批量审核',
+              title: '批量反审',
               formItemLabel: '反核条数',
               type: 'reExamine',
             };

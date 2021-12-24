@@ -53,5 +53,6 @@ export const COLUMNS = [
     width: 200,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.description ?? '-'}</span>,
+    showOverflowTooltip: true
   },
 ];
