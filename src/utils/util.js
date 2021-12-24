@@ -342,3 +342,43 @@ export async function getClientIP() {
   const IP = await userApi.getClientIP();
   console.log(IP);
 }
+
+// 除以100保留两位小数点
+export function divideByHundred(str) {
+  let floatVal = parseFloat(str);
+  // eslint-disable-next-line no-restricted-globals
+  if (isNaN(floatVal)) {
+    return 0;
+  }
+  floatVal = Math.round(str * 100) / 10000;
+  let strVal = floatVal.toString();
+  let searchVal = strVal.indexOf('.');
+  if (searchVal < 0) {
+    searchVal = strVal.length;
+    strVal += '.';
+  }
+  while (strVal.length <= searchVal + 4) {
+    strVal += '0';
+  }
+  return parseFloat(strVal);
+}
+
+// 乘以100保留两位小数点
+export function multipliedByHundred(str) {
+  let floatVal = parseFloat(str);
+  // eslint-disable-next-line no-restricted-globals
+  if (isNaN(floatVal)) {
+    return 0;
+  }
+  floatVal = Math.round(str * 10000) / 100;
+  let strVal = floatVal.toString();
+  let searchVal = strVal.indexOf('.');
+  if (searchVal < 0) {
+    searchVal = strVal.length;
+    strVal += '.';
+  }
+  while (strVal.length <= searchVal + 2) {
+    strVal += '0';
+  }
+  return parseFloat(strVal);
+}

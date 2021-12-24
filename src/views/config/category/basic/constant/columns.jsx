@@ -1,4 +1,5 @@
 import { OR } from '@/enums/commonEnum';
+import { multipliedByHundred } from '@/utils/util';
 
 export const COLUMNS = [
   {
@@ -27,7 +28,7 @@ export const COLUMNS = [
     label: '违约金比例',
     width: 180,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.penaltyRatio ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.penaltyRatio !== undefined ? `${multipliedByHundred(row.penaltyRatio)}%` : '-'}</span>,
   },
   {
     label: '计费单价',
