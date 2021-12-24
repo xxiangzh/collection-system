@@ -27,7 +27,7 @@ export const FIELD_LIST = [
   },
   {
     label: '倍率',
-    value: 'magnification',
+    value: 'meterMagnification',
     type: 'input',
     el: {
       disabled: true,
@@ -59,14 +59,14 @@ export const FIELD_LIST = [
       placeholder: '请输入本期读数',
     },
   },
-  {
-    label: '金额',
-    value: 'amount',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
+  // {
+  //   label: '金额',
+  //   value: 'amount',
+  //   type: 'input',
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     label: '应收金额',
     value: 'receivableAmount',

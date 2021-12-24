@@ -25,26 +25,30 @@
       };
     },
     created() {
-      this.loadMore();
-      this.$nextTick(() => {
-        this.loadHidden();
-      });
+      this.loadHidden();
     },
     methods: {
       loadMore() {
         this.isHidden = false;
+        for (const i of this.data) {
+          if (i.hidden) {
+            i.className = '';
+          }
+        }
         this.$emit('getFormFields', [...this.data]);
       },
       loadHidden() {
         this.isHidden = true;
-        const formData = [];
         const hiddens = [];
+
         for (const i of this.data) {
-          if (!i.hidden) formData.push(i);
-          if (i.hidden) hiddens.push(i.hidden);
+          if (i.hidden) {
+            hiddens.push(i.hidden);
+            i.className = 'isShow';
+          }
         }
         this.disabled = !hiddens.length;
-        this.$emit('getFormFields', [...formData]);
+        this.$emit('getFormFields', [...this.data]);
       },
     },
   };
@@ -53,5 +57,8 @@
 <style>
   .search-form-up .el-form {
     display: inline;
+  }
+  .search-form .isShow {
+    display: none;
   }
 </style>
