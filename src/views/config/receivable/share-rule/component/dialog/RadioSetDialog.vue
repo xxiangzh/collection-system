@@ -64,9 +64,9 @@
           data: {
             startFloor: '',
             endFloor: '',
-            startWeight: '',
+            startWeight: undefined,
             increasingFloorQuantity: '',
-            increasingWeight: '',
+            increasingWeight: undefined,
           },
         },
       };

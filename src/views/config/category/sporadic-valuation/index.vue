@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:54:31
- * @LastEditTime: 2021-12-08 19:42:31
+ * @LastEditTime: 2021-12-24 16:11:41
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\index.vue
@@ -74,7 +74,7 @@
         this.listTypeInfo.valuationTypeList = await useDictionary('CALPMT');
         console.log(this.listTypeInfo.valuationTypeList);
         // 单价列表
-        this.listTypeInfo.unitList = await useDictionary('CSTUT');
+        this.listTypeInfo.unitList = await useDictionary('ODPCUT');
       },
 
       async getRandomCode() {

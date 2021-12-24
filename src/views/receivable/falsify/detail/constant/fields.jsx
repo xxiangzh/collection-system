@@ -1,4 +1,12 @@
-export const RULES = {};
+const deductionAmount = (rule, value, callback) => {
+  if (value <= 0) {
+    return callback(new Error('计费单价必须大于0'));
+  }
+  callback();
+};
+export const RULES = {
+  deductionAmount: [{ validator: deductionAmount, trigger: 'blur' }],
+};
 
 export const FIELD_LIST = [
   {
@@ -52,11 +60,13 @@ export const FIELD_LIST = [
   {
     label: '减免金额',
     value: 'deductionAmount',
-    type: 'input',
+    type: 'inputNumber',
     event: 'deductionAmount',
     required: true,
     el: {
-      type: 'number',
+      controls: false,
+      precision: 2,
+      placeholder: '请输入减免金额',
     },
   },
   {
