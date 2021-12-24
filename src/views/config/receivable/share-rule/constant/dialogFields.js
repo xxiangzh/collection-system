@@ -56,7 +56,7 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    // required: true,
+    required: true,
     el: {
       clearable: true,
     },
@@ -108,10 +108,12 @@ export const RADIO_FIELD_LIST = [
   {
     label: '起始系数',
     value: 'startWeight',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入起始系数',
     },
   },
   {
@@ -126,10 +128,12 @@ export const RADIO_FIELD_LIST = [
   {
     label: '递增系数',
     value: 'increasingWeight',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入递增系数',
     },
   },
 ];

@@ -90,10 +90,12 @@
         switch (action) {
           case 'create':
             this.rowData = null;
+            await this.getSelect();
             this.newDialogshow = true;
             break;
           case 'edit':
             this.rowData = { ...row, isEnable: row.isEnable ? 1 : 0, isEdit: true };
+            await this.getSelect();
             this.newDialogshow = true;
             break;
           case 'log':

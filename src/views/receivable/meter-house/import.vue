@@ -1,5 +1,5 @@
 <template>
-  <div class="table-content">
+  <div class="table-content" v-loading="isLoading">
     <div class="table">
       <elm-table
         border
@@ -149,6 +149,7 @@
         params: QUERY_DATA,
         dialogShow: false,
         uData: null,
+        isLoading: false,
       };
     },
     created() {
@@ -187,7 +188,9 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            this.isLoading = true;
             await importSave(this.tableData);
+            this.isLoading = false;
             this.$emit('cancel');
             break;
           case 'cancel':

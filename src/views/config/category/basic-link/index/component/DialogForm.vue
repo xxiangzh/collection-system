@@ -40,6 +40,7 @@
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { OR } from '@/enums/commonEnum';
+  import { multipliedByHundred } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
 
@@ -108,9 +109,9 @@
             prop: 'penaltyRatio',
             render: (h, { row }) => {
               return row.editStatus ? (
-                <el-input size="mini" value={row.penaltyRatio} disabled />
+                <el-input size="mini" value={`${multipliedByHundred(row.penaltyRatio)}%`} disabled />
               ) : (
-                <span>{row.penaltyRatio}</span>
+                <span>{multipliedByHundred(row.penaltyRatio)}%</span>
               );
             },
           },
@@ -128,10 +129,14 @@
           },
           {
             label: '计费单价',
-            prop: 'price',
+            prop: 'priceString',
             showOverflowTooltip: true,
             render: (h, { row }) => {
-              return row.editStatus ? <el-input size="mini" v-model={row.price} disabled /> : <span>{row.price}</span>;
+              return row.editStatus ? (
+                <el-input size="mini" v-model={row.priceString} disabled />
+              ) : (
+                <span>{row.priceString}</span>
+              );
             },
           },
           {

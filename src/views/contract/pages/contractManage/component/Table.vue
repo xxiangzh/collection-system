@@ -114,7 +114,7 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={row.checkStatus === 'NOAPPROVE'}
+                    disabled={row.contractStatus !== 'TERMINATED'}
                     size="medium"
                     on-click={() => this.detailRoute('renew', row.id)}
                   >

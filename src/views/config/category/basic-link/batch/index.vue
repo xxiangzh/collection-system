@@ -254,7 +254,7 @@
           ...this.params,
           isCancel: this.isCancel,
         });
-        this.total = total;
+        this.total = total || 0;
         this.tableData = records;
         this.loadingLeft = false;
         this.$nextTick(() => {

@@ -48,7 +48,7 @@
           fieldList: FIELD_LIST,
           btnList: BTN_LIST,
           data: {
-            deductionAmount: '',
+            deductionAmount: undefined,
           },
         },
       };
