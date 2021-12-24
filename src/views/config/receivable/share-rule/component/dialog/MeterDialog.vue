@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-24 15:10:39
+ * @LastEditTime: 2021-12-24 17:56:04
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -149,7 +149,7 @@
 
       // 批量删除
       handleBatchDelete() {
-        if (!this.selectRows) {
+        if (!this.selectRows.length) {
           this.$message.warning('请选择要删除的数据');
           return;
         }

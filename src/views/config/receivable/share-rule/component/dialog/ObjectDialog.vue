@@ -22,7 +22,7 @@
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加</el-button>
       <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="setRadio">设置系数</el-button>
-      <el-button type="default" @click="handleDeleteRow">删除</el-button>
+      <el-button type="default" @click="handleBatchDelete">删除</el-button>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -199,10 +199,20 @@
         this.radioVisible = true;
       },
 
+      // 批量删除
+      handleBatchDelete() {
+        console.log(this.selectRows, 'this.selectRows');
+        if (!this.selectRows.length) {
+          console.log(1);
+          this.$message.warning('请选择要删除的数据');
+          return;
+        }
+        this.handleDeleteRow(this.selectRows);
+      },
+
       // 删除和批量删除
       async handleDeleteRow(row = []) {
-        const rows = row.length ? row : this.selectRows;
-        const ids = rows.map((item) => {
+        const ids = row.map((item) => {
           return item.id;
         });
         await delRelateItem({ ids }, 'deleteRelatedObj');
