@@ -64,6 +64,11 @@ export const CARPORT_COLUMNS = [
     width: 50,
   },
   {
+    label: '车场',
+    prop: 'parkName',
+    showOverflowTooltip: true,
+  },
+  {
     label: '车位号',
     prop: 'no',
     showOverflowTooltip: true,
