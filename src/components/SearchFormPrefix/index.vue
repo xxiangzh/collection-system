@@ -110,15 +110,21 @@
         // 项目列表
         const { projectId, projectList } = await useProjectList(this.formData.data);
         this.listTypeInfoList.projectList = projectList;
+
+        // initProjectId 项目需要清除图标并无默认值
         this.fieldAllList = this.fieldAllList.map((item) => {
           if (item.value === 'projectId') item.el.clearable = this.initProjectId;
           return item;
         });
         this.formData.data.projectId = this.initProjectId ? '' : projectId;
+
         if (this.initSearch) {
           this.tableData = await useSearch(this.formData.data);
+          this.$emit('init', this.tableData);
+        } else {
+          // 不在组件里进行搜索
+          await this.$store.commit(`common/SET_SEARCH_KEYS`, this.formData.data);
         }
-        this.$emit('init', this.tableData);
         // 城市列表
         this.listTypeInfoList.cityList = await this.getSelectData({
           apiName: 'listCitiesByCurrentEmployee',
@@ -153,14 +159,10 @@
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
-            // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
-            this.formData.data = this.$options.data().formData.data;
+            const result = await resetSearch(this.formData.data);
+            // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});
             this.listTypeInfoList.projectList = projectList;
-            const result = await resetSearch(this.formData.data);
-            const { projectList: list } = await useProjectList(this.formData.data);
-            this.listTypeInfoList.projectList = list;
-            // this.formData.data.projectId = this.initProjectId ? '' : projectId;
             this.$emit('handleResult', result); // 获取查询结果
             break;
           default:

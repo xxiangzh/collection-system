@@ -198,6 +198,8 @@
             this.$emit('search', this.formData.data);
             break;
           case 'reset':
+            const { projectList } = await useProjectList({});
+            this.listTypeInfoList.projectList = projectList;
             // 重置
             this.formData.data.cityCode = '';
             this.formData.data.buildingId = '';
