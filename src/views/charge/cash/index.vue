@@ -72,6 +72,10 @@
             };
             break;
           case 'batchExamine':
+            if (this.dialogCheckData.data?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
             this.dialogCheckData = {
               ...this.dialogCheckData,
               show: true,
