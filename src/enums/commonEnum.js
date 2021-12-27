@@ -9,6 +9,17 @@ export const OR = {
   },
 };
 
+export const OR_BOOLEAN = {
+  true: {
+    label: '启用',
+    value: true,
+  },
+  false: {
+    label: '禁用',
+    value: false,
+  },
+};
+
 export const OR_NUM = {
   1: {
     label: '启用',

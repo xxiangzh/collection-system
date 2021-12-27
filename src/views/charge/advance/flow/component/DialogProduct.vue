@@ -26,7 +26,7 @@
     },
     methods: {
       async getTableList() {
-        const { data } = await Api.baseApi({ serialNo: this.dialogData?.data?.orderId }, 'advanceDetails');
+        const { data } = await Api.baseApi({ serialNo: this.dialogData?.data?.no }, 'advanceDetails');
         this.tableData = data ?? [];
       },
     },
