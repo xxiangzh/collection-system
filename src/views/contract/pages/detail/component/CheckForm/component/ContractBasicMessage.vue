@@ -246,6 +246,8 @@
                   ...this.formData.data.tenantList,
                   [value]: this.listTypeInfoList.tenantList[value],
                 });
+                this.$set(this.formData.data, 'renterId', value);
+                this.handleEvent('renterId', value);
                 this.handleClick('cancel');
               }
             });

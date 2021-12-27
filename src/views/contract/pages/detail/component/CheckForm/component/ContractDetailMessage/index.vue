@@ -115,8 +115,11 @@
                       this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
-                      disabledDate(time) {
-                        return row.endDate && time.getTime() > new Date(row.endDate).getTime();
+                      disabledDate: (time) => {
+                        return (
+                          time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                          (row.endDate && time.getTime() > new Date(row.endDate).getTime())
+                        );
                       },
                     }}
                   />
@@ -160,8 +163,11 @@
                       this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
                     picker-options={{
-                      disabledDate(time) {
-                        return row.startDate && time.getTime() < new Date(row.startDate).getTime();
+                      disabledDate: (time) => {
+                        return (
+                          time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                          (row.startDate && time.getTime() < new Date(row.startDate).getTime())
+                        );
                       },
                     }}
                   />

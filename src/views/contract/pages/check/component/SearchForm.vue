@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" :initSearch="false" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    :initSearch="false"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -30,6 +36,16 @@
     methods: {
       async getSelect() {
         this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
+      },
+      handleEvent(type, val) {
+        switch (type) {
+          case 'agreeDate':
+            this.$set(this.formData.data, 'agreeDateStart', val[0]);
+            this.$set(this.formData.data, 'agreeDateEnd', val[1]);
+            break;
+          default:
+            break;
+        }
       },
     },
   };

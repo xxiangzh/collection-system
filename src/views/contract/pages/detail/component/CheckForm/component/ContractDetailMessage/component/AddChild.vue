@@ -216,7 +216,17 @@
           this.selectArr[index].ownerName = data ? data.name : null;
         });
         if (val.length !== 0) {
-          Api.baseApi(val, 'checkItems');
+          Api.baseApi(
+            val.map((it) => {
+              return {
+                ...it,
+                planHouseId: this.curTab === '3' ? it.id : null,
+                manageHouseId: this.curTab === '2' ? it.id : null,
+                publicAreaId: this.curTab === '1' ? it.id : null,
+              };
+            }),
+            'checkItems'
+          );
         }
       },
     },
