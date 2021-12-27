@@ -5,6 +5,7 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     @init="init"
+    ref="search"
   />
 </template>
 
@@ -72,6 +73,7 @@
           params: { projectId: useProject().projectId },
           alias: { label: ['name', 'unitName'], value: 'id' },
         });
+        this.$refs.search.formData.data.buildingId = '';
       },
     },
   };

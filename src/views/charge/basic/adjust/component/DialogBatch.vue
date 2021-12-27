@@ -143,6 +143,7 @@
         this.amount = await batchTotal(this.form);
       },
       async getBuildingsList() {
+        this.form.buildingId = '';
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.form.projectId },

@@ -166,6 +166,7 @@
       },
       // 房屋楼栋
       async getBuildingsList() {
+        this.formData.data.buildingId = '';
         this.listTypeList.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.formData.data.projectId },
