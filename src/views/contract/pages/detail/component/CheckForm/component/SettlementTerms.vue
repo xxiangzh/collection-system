@@ -74,6 +74,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import { deepClone } from '@/utils/util';
   import { FIELD_LIST_DETAIL_MESSAGE } from '../constant/fields';
   import Api from '../service/api';
@@ -96,6 +97,9 @@
         },
       };
     },
+    computed: {
+      ...mapState('user', ['userData']),
+    },
     watch: {
       'formData.data.projectId': {
         async handler(id) {
@@ -109,6 +113,7 @@
               ...this.formData.data,
               partaCompanyId: partaDetailsData.data.parentId,
               partaCompanyName: partaDetailsData.data.parentName,
+              businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile).id,
             });
           } else {
             this.listTypeInfoList.employeeList = [];

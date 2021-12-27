@@ -110,7 +110,7 @@
           },
           {
             label: '收费对象类型',
-            prop: 'roomNo',
+            prop: 'chargeObjectTypeText',
             fixed: 'left',
             width: 140,
           },

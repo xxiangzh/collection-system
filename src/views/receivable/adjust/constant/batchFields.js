@@ -33,7 +33,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费类别',
+    label: '收费项',
     value: 'productId',
     type: 'select',
     list: 'feeList',
