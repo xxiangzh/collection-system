@@ -95,21 +95,22 @@
       ...mapActions('selects', ['getSelectData']),
       async init() {
         this.listTypeInfo.sourceList = await useDictionary('DUESRC');
-        this.getBuildingsList();
+        this.getBuildingsList(useProject().projectId);
       },
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
-            this.getBuildingsList();
+            this.getBuildingsList(val);
             break;
           default:
             break;
         }
       },
-      async getBuildingsList() {
+      async getBuildingsList(val) {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
-          params: { projectId: useProject().projectId },
+          params: { projectId: val },
+          alias: { label: ['name', 'unitName'], value: 'id' },
         });
       },
     },

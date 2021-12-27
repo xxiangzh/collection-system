@@ -3,8 +3,14 @@ import { Message } from 'element-ui';
 import Api from './api';
 
 export async function batchTableList(params) {
-  const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTableList');
-  return data;
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTableList');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 export async function batchSave(params) {
   const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchSave');

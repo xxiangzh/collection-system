@@ -7,8 +7,14 @@ import Api from './api';
 
 // 预收-收费项查询
 export async function advanceDetails(params) {
-  const { data } = await Api.baseApi({ ...params }, 'advanceDetails');
-  return data;
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi({ ...params }, 'advanceDetails');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
 // 预收-流水
