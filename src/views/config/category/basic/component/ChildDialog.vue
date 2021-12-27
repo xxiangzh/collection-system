@@ -242,6 +242,11 @@
 </script>
 
 <style lang="scss" scoped>
+  ::v-deep .el-textarea__inner {
+    min-height: 150px !important;
+    // height: 200px;
+    padding-bottom: 26px;
+  }
   .percent-input {
     display: flex;
     justify-self: start;
