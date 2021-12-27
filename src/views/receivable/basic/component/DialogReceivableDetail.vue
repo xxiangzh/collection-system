@@ -245,7 +245,6 @@
         if (this.tableData.length) {
           // eslint-disable-next-line prefer-destructuring
           if (init) this.activeRow = this.tableData[0];
-          console.log(this.activeRow, 'this.activeRow');
           this.setCurrent(this.activeRow);
           this.handleSelectionChange(this.tableData);
           // debugger;
@@ -253,7 +252,6 @@
         }
       },
       setCurrent(row) {
-        console.log(row, 'rowrowrow');
         this.$refs.singleTable.setCurrentRow(row);
       },
       // 单选选择
@@ -266,7 +264,6 @@
       },
       async getReceivableMonthDetail(val) {
         // debugger;
-        console.log(val, 'val.receivableMonth');
         this.loadingDetail = true;
         this.tableDetailData = await getReceivableMonthDetail({
           ...val,
@@ -288,7 +285,6 @@
         switch (evName) {
           case 'scan':
             this.uData = { isScan: true };
-            console.log(this.uData, 'dihfoiwfe');
             this.dialogPayShow = true;
             break;
           case 'cash':
