@@ -258,7 +258,7 @@
       },
       // 每行保存
       async saveRow(row) {
-        if (!row.productId) return this.$message.error('请选择收费类别');
+        if (!row.productId) return this.$message.error('请选择收费项');
         await relationAppend({
           chargeObjects: [this.form],
           productList: [row],
