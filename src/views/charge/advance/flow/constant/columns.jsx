@@ -1,11 +1,11 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 
 export const COLUMNS = [
-  {
-    type: 'selection',
-    width: 60,
-    selectable: (row) => (row.checkStatus === 'NOAPPROVE' ? true : false),
-  },
+  // {
+  //   type: 'selection',
+  //   width: 60,
+  //   selectable: (row) => (row.checkStatus === 'NOAPPROVE' ? true : false),
+  // },
   {
     label: '物业项目',
     prop: 'projectName',
