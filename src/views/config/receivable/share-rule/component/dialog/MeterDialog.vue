@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-24 11:01:10
+ * @LastEditTime: 2021-12-24 17:56:04
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -28,7 +28,7 @@
     <div class="table-content">
       <div class="operate-button">
         <el-button type="primary" @click="meterAddVisible = true">添加</el-button>
-        <el-button type="default" @click="handleDeleteRow">删除</el-button>
+        <el-button type="default" @click="handleBatchDelete">删除</el-button>
       </div>
       <div class="table" v-loading="isLoading">
         <elm-table
@@ -147,15 +147,18 @@
         this.selectRows = selection;
       },
 
-      // 删除和批量删除
-      async handleDeleteRow(row = []) {
-        const rows = row.length ? row : this.selectRows;
-        if (!rows.length) {
+      // 批量删除
+      handleBatchDelete() {
+        if (!this.selectRows.length) {
           this.$message.warning('请选择要删除的数据');
           return;
         }
-        console.log(rows, 'rows');
-        const ids = rows.map((item) => {
+        this.handleDeleteRow(this.selectRows);
+      },
+
+      // 删除和批量删除
+      async handleDeleteRow(row = []) {
+        const ids = row.map((item) => {
           return item.id;
         });
         await delRelateItem({ ids }, 'delRelatedMeter');

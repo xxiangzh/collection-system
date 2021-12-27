@@ -106,7 +106,7 @@
                           // 当调整值 + 应缴 小于0， 调整值设为0
                           if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
                             VALUE = 0 - row.receivableAmount;
-                          } else if (val.length < 7) {
+                          } else if (val.length < 9) {
                             VALUE = val;
                           }
                           this.$set(row, column.property, VALUE);

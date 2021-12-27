@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2021-12-01 16:20:16
+ * @LastEditTime: 2021-12-24 16:11:38
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
@@ -172,6 +172,11 @@ export default {
   MTOPTP: {
     commit: 'SET_MTOPTP_TYPE',
     state: 'antiMonthCloseType',
+    option: {},
+  },
+  ODPCUT: {
+    commit: 'SET_ODPCUT_TYPE',
+    state: 'sporadicUnit',
     option: {},
   },
 };

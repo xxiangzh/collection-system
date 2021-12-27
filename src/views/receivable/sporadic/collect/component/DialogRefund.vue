@@ -37,17 +37,32 @@
       },
     },
     data() {
+      const refundAmountRules = (rule, value, callback) => {
+        if (value === undefined) {
+          callback(new Error('请输入退款金额'));
+        } else if (value === '') {
+          callback(new Error('请输入退款金额'));
+        } else if (value < 0) {
+          callback(new Error('退款金额不能小于0'));
+        } else if (value > this.updateRow.amount) {
+          callback(new Error('退款金额不能大于实收金额'));
+        } else {
+          callback();
+        }
+      };
       return {
         dialogRefundShow: true,
         listTypeInfo: {},
 
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            refundAmount: [{ validator: refundAmountRules, trigger: 'blur' }],
+          },
           data: {
             chargeSerialNo: '', // 收款流水号
             projectId: '', // 项目id
-            refundAmount: '', // 退款金额
+            refundAmount: undefined, // 退款金额
             remark: '', // 备注
           },
           fieldList: [
@@ -63,8 +78,14 @@
             {
               label: '退款金额',
               value: 'refundAmount',
-              type: 'input',
+              type: 'inputNumber',
               required: true,
+              el: {
+                clearable: true,
+                precision: 2,
+                controls: false,
+                placeholder: '请输入退款金额',
+              },
             },
             {
               label: '备注',
@@ -76,7 +97,7 @@
                 rows: 4,
                 clearable: true,
                 maxlength: 250,
-                showWordLimit: true,
+                // showWordLimit: true,
               },
             },
           ],

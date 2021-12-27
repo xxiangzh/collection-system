@@ -106,6 +106,9 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     type: 'input',
     className: 'flex-grow',
     el: {
+      type: 'textarea',
+      'show-word-limit': true,
+      maxlength: '288',
       clearable: true,
     },
   },

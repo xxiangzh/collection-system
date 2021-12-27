@@ -58,20 +58,20 @@ export const COLUMNS_DIALOG = Object.freeze([
     showOverflowTooltip: true,
   },
   {
-    label: '建筑面积/抄表读数',
+    label: '建筑面积',
     prop: 'shareRatioBase',
     // width: 80,
     showOverflowTooltip: true,
   },
   {
     label: '分摊系数',
-    prop: 'shareRatio',
+    prop: 'shareRatioBase',
     // width: 170,
     showOverflowTooltip: true,
   },
   {
     label: '分摊比例',
-    prop: 'shareRatioBase',
+    prop: 'shareRatio',
     // width: 170,
     showOverflowTooltip: true,
   },
