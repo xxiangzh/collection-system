@@ -49,7 +49,7 @@
           <div v-if="isCancel">请选择要取消关联的收费项：</div>
           <div v-else>请选择收费项：</div>
           <div class="batch-des" v-if="isCancel"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
-          <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费类别</el-button>
+          <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费项</el-button>
         </div>
         <elm-table
           border

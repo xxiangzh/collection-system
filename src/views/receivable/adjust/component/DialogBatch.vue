@@ -8,7 +8,7 @@
     @close="handleClick('cancel')"
     top="20px"
   >
-    <div class="pb-10 pl-30 pr-30">
+    <div class="pb-10 pl-30 pr-30" v-loading="isLoading">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -123,6 +123,7 @@
         total: 0,
         params: QUERY_DATA,
         amount: 0,
+        isLoading: false,
       };
     },
     async created() {
@@ -140,15 +141,18 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getTableList() {
+        this.isLoading = true;
         const data = await batchTableList({ ...this.form, ...this.params });
         this.total = data.total;
         this.tableData = data.records;
+        this.isLoading = false;
         this.amount = await batchTotal(this.form);
       },
       async getBuildingsList() {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.form.projectId },
+          alias: { label: ['name', 'unitName'], value: 'id' },
         });
       },
       handleCount(ev) {
