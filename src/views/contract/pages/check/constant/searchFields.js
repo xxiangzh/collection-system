@@ -35,8 +35,10 @@ export const FIELD_LIST = [
     label: '签订日期',
     value: 'agreeDate',
     type: 'date',
+    event: 'agreeDate',
     hidden: true,
     el: {
+      type: 'daterange',
       clearable: true,
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
     },
