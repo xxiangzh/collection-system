@@ -23,6 +23,7 @@
       @handleClick="handleClick"
     />
     <elm-table
+      v-loading="isLoading"
       border
       max-height="400px"
       ref="tableRef"

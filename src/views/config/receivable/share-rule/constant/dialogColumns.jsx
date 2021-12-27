@@ -181,12 +181,6 @@ export const COLUMNS_METER_LIST = Object.freeze([
     type: 'selection',
   },
   {
-    label: '仪表号',
-    prop: 'meterNo',
-    // width: 50,
-    showOverflowTooltip: true,
-  },
-  {
     label: '空间名称',
     prop: 'spaceName',
     // width: 120,
@@ -196,6 +190,12 @@ export const COLUMNS_METER_LIST = Object.freeze([
     label: '空间类型',
     prop: 'spaceTypeText',
     // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    // width: 50,
     showOverflowTooltip: true,
   },
   {
@@ -223,12 +223,6 @@ export const COLUMNS_METER_ADD_LIST = Object.freeze([
     type: 'selection',
   },
   {
-    label: '仪表号',
-    prop: 'meterNo',
-    // width: 50,
-    showOverflowTooltip: true,
-  },
-  {
     label: '空间名称',
     prop: 'spaceName',
     // width: 120,
@@ -238,6 +232,12 @@ export const COLUMNS_METER_ADD_LIST = Object.freeze([
     label: '空间类型',
     prop: 'spaceTypeText',
     // width: 300,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表号',
+    prop: 'meterNo',
+    // width: 50,
     showOverflowTooltip: true,
   },
   {
