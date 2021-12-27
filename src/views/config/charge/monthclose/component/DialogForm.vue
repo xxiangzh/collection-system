@@ -88,7 +88,6 @@
         COLUMNS,
         transferSelectData: [],
         transferData: [],
-        dialogVisible: true,
         listTypeInfo: {},
         formData: {
           ref: 'autoMonthRef',
@@ -123,6 +122,16 @@
             if (this.dialogData.type === 'update') {
               this.formData.data = deepClone(this.dialogData.data);
               if (this.dialogData.data.projectInfos) {
+                this.transferData = [
+                  ...this.transferData,
+                  ...this.dialogData.data.projectInfos.map((item) => {
+                    return {
+                      key: item.projectId,
+                      label: item.projectName,
+                      disabled: !this.projectList[item.projectId],
+                    };
+                  }),
+                ];
                 this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
               }
             }

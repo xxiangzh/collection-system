@@ -88,6 +88,11 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     el: {
       type: 'daterange',
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
+     'picker-options': {
+        disabledDate(time) {
+          return time.getTime() < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime()
+        },
+      }
     }
   },
   {
