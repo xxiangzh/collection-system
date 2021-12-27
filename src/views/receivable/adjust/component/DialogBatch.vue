@@ -166,6 +166,7 @@
       async handleEvent(ev) {
         switch (ev) {
           case 'projectId':
+            this.form.buildingId = '';
             this.getBuildingsList();
             break;
           default:
