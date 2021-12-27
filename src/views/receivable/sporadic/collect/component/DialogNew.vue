@@ -240,6 +240,7 @@
 
       // 添加过来的数据
       handleSelectRow(rows) {
+        this.formData.data.chargeAmount = 0;
         this.tableData = rows.map((el, index) => {
           return {
             ...el,

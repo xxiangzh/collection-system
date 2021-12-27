@@ -15,6 +15,12 @@
     "lint": "eslint ./src --ext .js,.vue",
     "lint:fix": "eslint --fix ./src --ext .vue,.js"
   },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    }
+  },
   "lint-staged": {
     "*.{vue,js}": "eslint --fix"
   },

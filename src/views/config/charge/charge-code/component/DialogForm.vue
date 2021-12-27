@@ -55,7 +55,7 @@
       </div>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提交</el-button>
+      <el-button type="primary" v-preventReClick @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -64,7 +64,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { OR } from '@/enums/commonEnum';
+  import { OR_BOOLEAN } from '@/enums/commonEnum';
   import vueQr from 'vue-qr';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
@@ -91,7 +91,7 @@
         dialogVisible: true,
         curQrCode: '', // 当前二维码
         listTypeInfo: {
-          orList: OR,
+          orList: OR_BOOLEAN,
           precisionList: [],
         },
         formData: {

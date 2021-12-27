@@ -11,17 +11,17 @@ export const COLUMNS = [
   },
   {
     label: '业务类型',
-    render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.businessCode ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '收费项',
-    render: (h, { row }) => <span>{row.shareRuleTypeText ?? '详情？？'}</span>,
+    render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '收费对象',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
@@ -51,27 +51,27 @@ export const COLUMNS = [
   },
   {
     label: '收款人员',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.payeeUser ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '退款状态',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
-    label: '收款时间',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    label: '创建时间',
+    render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '月结月份',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
-    label: '备份',
-    render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
+    label: '备注',
+    render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     showOverflowTooltip: true,
   },
 ];
