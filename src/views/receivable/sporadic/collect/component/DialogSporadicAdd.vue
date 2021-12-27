@@ -5,6 +5,7 @@
     custom-class="reset-style"
     lock-scroll
     append-to-body
+    top="5vh"
     width="1200px"
     :visible.sync="addVisible"
     @close="handleClick('cancel')"
@@ -33,12 +34,13 @@
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
+      max-height="550"
       @pageChange="getTableList"
       @row-click="handleRowClick"
       @selection-change="handleSelectRow"
     />
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">确 定</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 定</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
     </span>
   </el-dialog>

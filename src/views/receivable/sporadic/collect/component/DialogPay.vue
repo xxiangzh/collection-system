@@ -27,7 +27,7 @@
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">返回</el-button>
     </span>
   </el-dialog>
@@ -72,6 +72,7 @@
         switch (evName) {
           case 'save':
             this.$emit('pay');
+            this.$emit('input', false);
             break;
           case 'cancel':
             this.$emit('input', false);

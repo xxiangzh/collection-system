@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-16 17:42:15
- * @LastEditTime: 2021-12-23 16:47:44
+ * @LastEditTime: 2021-12-27 14:20:55
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\sporadic\collect\constant\searchFields.js
@@ -65,7 +65,7 @@ export const FIELD_DIALOG_LIST = [
     label: '客户名称',
     value: 'customerName',
     type: 'slot',
-    required: true,
+    // required: true,
   },
   {
     label: '收费对象',
