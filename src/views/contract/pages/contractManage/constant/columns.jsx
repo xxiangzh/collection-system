@@ -61,6 +61,7 @@ export const COLUMNS = [
     prop: 'checkStatusText',
     width: 140,
     showOverflowTooltip: true,
+    render: (h, { row }) => <div>{ row.recheckStatus === 'NOAPPROVE' ? row.checkStatusText : row.recheckStatusText }</div>,
   },
   {
     label: '起止日期',
