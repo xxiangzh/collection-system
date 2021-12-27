@@ -50,7 +50,7 @@
       </elm-form>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提交</el-button>
+      <el-button type="primary" v-preventReClick @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
     <dialog-sporadic-add v-if="addVisible" v-model="addVisible" @selectRow="handleSelectRow"></dialog-sporadic-add>
@@ -253,6 +253,7 @@
       },
       handleDelete(row) {
         this.removeByValue(this.tableData, 'id', row.id);
+        this.changeAmount();
       },
 
       // 根据指定属性删除数组中对象

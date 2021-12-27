@@ -130,10 +130,13 @@ export const FIELD_LIST = [
     className: 'charge-textarea',
     el: {
       type: 'textarea',
-      rows: 4,
+      // rows: 40,
       clearable: true,
       maxlength: 250,
       showWordLimit: true,
+      autosize: {
+        minRows: 10,
+      },
     },
   },
   {

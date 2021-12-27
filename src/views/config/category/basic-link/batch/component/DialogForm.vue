@@ -18,8 +18,8 @@
       </div>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button @click="handleClick('cancel')">取 消</el-button>
       <el-button type="primary" @click="handleClick('save')">确 定</el-button>
+      <el-button @click="handleClick('cancel')">取 消</el-button>
     </span>
   </el-dialog>
 </template>

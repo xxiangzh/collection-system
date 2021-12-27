@@ -55,13 +55,7 @@ export default {
                   <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
                   <el-table-column width="120" property="phone" label="手机号"></el-table-column>
                 </el-table>
-                <i
-                  class="el-icon-tickets pointer"
-                  slot="reference"
-                  onClick={() => {
-                    vm.$emit('action', 'detail', row);
-                  }}
-                ></i>
+                <i class="el-icon-tickets pointer" slot="reference"></i>
               </el-popover>
             </div>
           );
@@ -94,7 +88,7 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.checkStatus) {
-          return <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />;
+          return <ElmBadge status={row.checkStatus === 'APPROVED' ? 'success' : ''} text={row.checkStatusText} />;
         }
         return <span>-</span>;
       },

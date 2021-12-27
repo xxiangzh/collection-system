@@ -15,8 +15,8 @@
     </div>
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
     <div>
-      <el-form :model="ruleForm" label-width="70px">
-        <el-checkbox-group v-model="checkboxActive" @change="handleCheckboxChange">
+      <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
+        <el-checkbox-group v-model="checkboxActive" @change="handleCheckboxChange" v-if="data && data.length">
           <el-collapse v-model="collapseActive" class="collapse">
             <el-collapse-item :name="index" v-for="(i, index) of data" :key="index">
               <template slot="title">
@@ -130,6 +130,7 @@
         remark: '',
         uData: {},
         amount: 0,
+        isLoading: false,
       };
     },
     computed: {
@@ -143,13 +144,17 @@
         ...this.updateRow,
         projectName: useProject().projectName,
       };
-      const { advanceAccounts } = await advanceDetails({
+      this.isLoading = true;
+      const res = await advanceDetails({
         chargeObjectId: this.form.chargeObjectId,
         chargeObjectName: this.form.buildFloorRoom,
         chargeObjectType: this.form.chargeObjectType,
         projectId: this.form.projectId,
       });
-      this.data = advanceAccounts;
+      this.data = res?.advanceAccounts || [];
+      this.$nextTick(() => {
+        this.isLoading = false;
+      });
       this.collapseActive = this.data.map((_, index) => index);
     },
     methods: {
