@@ -73,7 +73,7 @@
         switch (evName) {
           case 'save':
             const keys = this.$refs.tree.getCheckedKeys();
-            if (!keys.length) return this.$message.error('请选择收费类别');
+            if (!keys.length) return this.$message.error('请选择收费项');
             this.$emit('getCheckedKeys', keys);
             this.$emit('input', false);
             break;

@@ -199,7 +199,7 @@
             break;
           case 'reset':
             const { projectList } = await useProjectList({});
-            this.listTypeInfoList.projectList = projectList;
+            this.listTypeList.projectList = projectList;
             // 重置
             this.formData.data.cityCode = '';
             this.formData.data.buildingId = '';

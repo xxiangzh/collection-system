@@ -103,11 +103,16 @@
                       onInput={(val) => {
                         if (isNum(val) || val === '') {
                           let VALUE = row[column.property];
+                          const [intNum, decNum] = val.split('.');
                           // 当调整值 + 应缴 小于0， 调整值设为0
                           if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
                             VALUE = 0 - row.receivableAmount;
-                          } else if (val.length < 7) {
-                            VALUE = val;
+                          } else if (intNum.length < 9) {
+                            if (decNum && decNum.length > 2) {
+                              VALUE = `${intNum}.${decNum.slice(0, 2)}`;
+                            } else {
+                              VALUE = val;
+                            }
                           }
                           this.$set(row, column.property, VALUE);
                           if (VALUE !== '-') {
@@ -151,6 +156,7 @@
         if (this.formData.data.previews.length === 0) {
           const nextObj = {
             // type: 'edit',
+            adjustAmount: 0,
             issueNo: 1,
             startDate: this.formData.data.startDate,
             endDate: formatTime(
@@ -174,6 +180,7 @@
           };
           const nextObj = {
             // type: 'edit',
+            adjustAmount: 0,
             issueNo: parseInt(lastObj.issueNo, 10) + 1,
             // 追加起始日期
             startDate: formatTime(new Date(lastObj.startDate.getFullYear(), lastObj.startDate.getMonth() + 1, 1)),
@@ -198,6 +205,7 @@
             'previews',
             this.formData.data.previews.filter((item) => item.realPayDate)
           );
+          this.$set(this.formData.data, 'disabledAddOne', this.formData.data.previews.length !== 0);
         } catch (error) {
           console.log(error);
         }

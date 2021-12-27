@@ -34,7 +34,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '子收费类别',
+    label: '收费项',
     value: 'productName',
     type: 'input',
     el: {

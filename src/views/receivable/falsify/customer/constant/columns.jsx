@@ -32,7 +32,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '子收费类别',
+    label: '收费项',
     prop: 'productName',
     render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
     showOverflowTooltip: true,
