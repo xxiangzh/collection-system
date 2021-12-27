@@ -11,7 +11,7 @@
       </el-select>
     </el-form-item>
     <el-form-item label="收费项">
-      <el-select v-model="form.productId" placeholder="请选择收费类别" clearable filterable :style="{ width: '100%' }">
+      <el-select v-model="form.productId" placeholder="请选择收费项" clearable filterable :style="{ width: '100%' }">
         <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.feeTypeList" :key="item.value"></el-option>
       </el-select>
     </el-form-item>

@@ -54,7 +54,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '子收费类别',
+    label: '收费项',
     prop: 'productName',
     width: 120,
     showOverflowTooltip: true,

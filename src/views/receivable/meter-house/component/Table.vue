@@ -16,11 +16,11 @@
       <el-button @click="() => handleAction('export')">导出</el-button>
     </div>
     <div class="table" v-loading="isLoading">
-      <div class="sub-descript">
+      <!-- <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         已抄表读数 <span>{{ statistData.readCount }}</span> 条，未抄表读数<span> {{ statistData.unReadCount }}</span>
         条
-      </div>
+      </div> -->
       <elm-table
         border
         @pageChange="getTableList"

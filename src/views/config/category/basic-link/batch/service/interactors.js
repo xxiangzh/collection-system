@@ -102,7 +102,7 @@ export async function relation(isCancel, params, pageType) {
     throw new Error('不能为空');
   }
   if (!isCancel && !params.productIds.length) {
-    Message.error('请选择收费类别');
+    Message.error('请选择收费项');
     throw new Error('不能为空');
   }
   return new Promise(async (resolve, reject) => {

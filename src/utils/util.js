@@ -332,7 +332,8 @@ export function getSummaries(param, propArr, sumText = '总计') {
     if (!propArr.includes(column.property)) return;
     const values = data.map((item) => Number(item[column.property] === '-' ? 0 : item[column.property]));
     if (values.length === 0) return;
-    sums[index] = values.reduce((pv, cv) => pv + cv).toFixed(2);
+    sums[index] = values.reduce((pv, cv) => pv + cv);
+    sums[index] = Number.isNaN(sums[index]) ? Number(0).toFixed(2) : sums[index].toFixed(2);
   });
   return sums;
 }

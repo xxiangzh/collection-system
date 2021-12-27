@@ -156,6 +156,7 @@
         if (this.formData.data.previews.length === 0) {
           const nextObj = {
             // type: 'edit',
+            adjustAmount: 0,
             issueNo: 1,
             startDate: this.formData.data.startDate,
             endDate: formatTime(
@@ -179,6 +180,7 @@
           };
           const nextObj = {
             // type: 'edit',
+            adjustAmount: 0,
             issueNo: parseInt(lastObj.issueNo, 10) + 1,
             // 追加起始日期
             startDate: formatTime(new Date(lastObj.startDate.getFullYear(), lastObj.startDate.getMonth() + 1, 1)),
@@ -203,6 +205,7 @@
             'previews',
             this.formData.data.previews.filter((item) => item.realPayDate)
           );
+          this.$set(this.formData.data, 'disabledAddOne', this.formData.data.previews.length !== 0);
         } catch (error) {
           console.log(error);
         }
