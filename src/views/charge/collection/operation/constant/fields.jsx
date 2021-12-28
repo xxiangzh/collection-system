@@ -51,7 +51,7 @@ export const FIELD_LIST = [
     label: '商户名称',
     value: 'shopperName',
     type: 'input',
-    required: true,
+    // required: true,
     el: {
       disabled: true,
     },
