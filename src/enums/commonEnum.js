@@ -78,7 +78,7 @@ export const ISENABLEDLIST = {
     value: true,
   },
   false: {
-    label: '停用',
+    label: '禁用',
     value: false,
   },
 };

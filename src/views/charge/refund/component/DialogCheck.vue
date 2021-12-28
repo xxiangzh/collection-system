@@ -10,8 +10,8 @@
     <div class="examine-dialog-content">
       <div class="examine-dialog-item">业务单据号：{{ dialogData.no || '-' }}</div>
       <div class="examine-dialog-item">退款类型：{{ dialogData.businessTypeText || '-' }}</div>
-      <div class="examine-dialog-item">实收金额：{{ dialogData.data.length || '-' }}</div>
-      <div class="examine-dialog-item">退款金额：{{ dialogData.collectAmount || '-' }}</div>
+      <div class="examine-dialog-item">实收金额：{{ dialogData.collectAmount || '-' }}</div>
+      <div class="examine-dialog-item">退款金额：{{ dialogData.amount || '-' }}</div>
       <div class="examine-dialog-item">备注：{{ dialogData.remark || '-' }}</div>
     </div>
     <span slot="footer" class="flex-center">

@@ -127,7 +127,7 @@
           {
             label: '计价方案',
             render: (h, { row }) => {
-              return <span>{row.productRuleName || '-'}</span>;
+              return <span>{row.name || '-'}</span>;
             },
             showOverflowTooltip: true,
           },

@@ -43,6 +43,7 @@
     data() {
       return {
         dialogVisible: true,
+        // logoSrc: new URL('../../../../../assets/head.png', import.meta.url),
         logoSrc: logo,
       };
     },
@@ -74,7 +75,7 @@
   .dialog_body {
     width: 500px;
     height: 450px;
-    background: #fff url('assets/img/code_bg.png') no-repeat center center;
+    background: #fff url('../../../../../assets/img/code_bg.png') no-repeat center center;
     text-align: center;
     .dialog_body_firstTitle {
       color: #ec6d36;
