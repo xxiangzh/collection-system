@@ -97,7 +97,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      on-click={() => this.detailRoute('check', row.id)}
+                      on-click={() => this.detailRoute('check', row)}
                       disabled={row.contractStatus === 'TERMINATED'}
                     >
                       审核
@@ -115,9 +115,12 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      detailRoute(type, id) {
+      detailRoute(type, row) {
         this.$router.push({
-          path: `${this.$route.path}/detail/${type}/${id}`,
+          path: `${this.$route.path}/detail/${type}/${row.id}`,
+          query: {
+            contractType: row.contractType,
+          },
         });
       },
       // 打开弹窗，日志
