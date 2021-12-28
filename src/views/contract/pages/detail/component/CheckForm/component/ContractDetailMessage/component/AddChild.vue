@@ -113,7 +113,18 @@
       },
     },
     async created() {
-      this.tabArr = TAB_ARR[this.$route.meta.activeMenu];
+      let curType = null;
+      switch (this.$route.query.contractType) {
+        case 'MULTI':
+          curType = '/contract/multi';
+          break;
+        case 'RENT':
+          curType = '/contract/rent';
+          break;
+        default:
+          break;
+      }
+      this.tabArr = TAB_ARR[curType ?? this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
       this.formData.data.projectId = this.projectId;
       this.searchFunc(this.formData.data);

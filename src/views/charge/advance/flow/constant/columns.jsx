@@ -50,13 +50,13 @@ export const COLUMNS = [
     render: (h, { row }) => {
       switch (row.checkStatus) {
         case 'NOAPPROVE':
-          row.checkStatus = '';
+          row.collectionStatusText = '';
           break;
         case 'APPROVED':
-          row.checkStatus = 'success';
+          row.collectionStatusText = 'success';
           break;
         case 'REJECTED':
-          row.checkStatus = 'error';
+          row.collectionStatusText = 'error';
           break;
         default:
           break;
