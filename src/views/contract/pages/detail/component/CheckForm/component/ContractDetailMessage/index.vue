@@ -233,7 +233,34 @@
           {
             label: '租金总价',
             prop: 'totalPrice',
-            render: (h, { row, column }) => <div>{row[column.property] ? row[column.property].toFixed(2) : ''}</div>,
+            render: (h, { $index, row, column }) => {
+              return (
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
+                  <el-input
+                    disabled={this.$route.meta.typeName === 'detail'}
+                    type="number"
+                    value={row[column.property]}
+                    placeholder="请输入租金总价"
+                    onInput={(val) => {
+                      if (val.length < 9) {
+                        this.$set(row, column.property, val);
+                      }
+                    }}
+                  />
+                </el-form-item>
+              );
+            },
+            renderHeader: (h, { column }) => {
+              return (
+                <div>
+                  <span style="color: red">* </span>
+                  <span>{column.label}</span>
+                </div>
+              );
+            },
           },
         ],
       };
