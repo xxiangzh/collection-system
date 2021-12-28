@@ -2,7 +2,7 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @action="handleEvent" :btnDisabled="btnDisabled" />
+      <!-- <page-operation @action="handleEvent" :btnDisabled="btnDisabled" /> -->
       <page-table @action="handleEvent" ref="flowTable" />
     </div>
     <dialog-check @action="handleEvent" :dialogData="dialogCheckData" />
@@ -13,7 +13,7 @@
 
 <script>
   import SearchForm from './component/SearchForm.vue';
-  import pageOperation from './component/Operation.vue';
+  // import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogLog from './component/DialogLog.vue';
@@ -23,7 +23,7 @@
   export default {
     components: {
       SearchForm,
-      pageOperation,
+      // pageOperation,
       pageTable,
       DialogCheck,
       DialogLog,
