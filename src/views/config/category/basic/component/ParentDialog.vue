@@ -77,7 +77,10 @@
       } else {
         this.formData.btnList = BTN_LIST;
       }
-      this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({ apiName: 'feeCategoriesTypeList' });
+      this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({
+        apiName: 'feeCategoriesTypeList',
+        alias: { label: 'name', value: 'code' },
+      });
     },
     mounted() {
       if (this.updateRow?.isEdit) {
