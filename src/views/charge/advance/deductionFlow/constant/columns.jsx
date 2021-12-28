@@ -16,7 +16,7 @@ export const COLUMNS = [
   },
   {
     label: '发生账户',
-    prop: 'accountName',
+    prop: 'productNames',
     showOverflowTooltip: true,
   },
   {
@@ -26,22 +26,22 @@ export const COLUMNS = [
   },
   {
     label: '收费项',
-    prop: 'advanceTypeText',
+    prop: 'businessTypeText',
     showOverflowTooltip: true,
   },
   {
     label: '收款时间',
-    prop: 'businessTime',
+    prop: 'chargeTime',
     showOverflowTooltip: true,
   },
   {
     label: '业务单据号',
-    prop: 'businessNo',
+    prop: 'no',
     showOverflowTooltip: true,
   },
   {
     label: '月结月份',
-    prop: '',
+    prop: 'closeMonth',
     showOverflowTooltip: true,
   },
 ];
