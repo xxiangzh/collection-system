@@ -80,14 +80,14 @@
                 <div>
                   {this.params.checkStatus === 'APPROVED' && (
                     <span>
-                      <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.id)}>
+                      <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                         查看
                       </el-button>
                       <el-button
                         type="text"
                         size="medium"
                         style="margin-right: 10px"
-                        on-click={() => this.detailRoute('recheck', row.id)}
+                        on-click={() => this.detailRoute('recheck', row)}
                       >
                         复审
                       </el-button>
