@@ -93,7 +93,7 @@
               return;
             }
             // 判读选中的数据是否都是待审核状态
-            if (this.dialogCheckData.data.every((item) => item.checkStatus === 'APPROVED')) {
+            if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'NOAPPROVE')) {
               this.$message.warning('只可以审核未审核的数据');
               return;
             }
@@ -112,7 +112,7 @@
               return;
             }
             // 判读选中的数据是否都是审核通过状态
-            if (this.dialogCheckData.data.every((item) => item.checkStatus === 'NOAPPROVE')) {
+            if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'APPROVED')) {
               this.$message.warning('只能反审审核通过的数据');
               return;
             }
