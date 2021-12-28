@@ -6,7 +6,7 @@
     lock-scroll
     append-to-body
     top="10vh"
-    width="540px"
+    width="680px"
     :visible.sync="customerVisible"
     @close="handleClick('cancel')"
   >
@@ -23,6 +23,7 @@
       @handleClick="handleClick"
     />
     <elm-table
+      v-loading="isLoading"
       border
       max-height="400px"
       ref="tableRef"
@@ -32,6 +33,8 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :pager-count="5"
+      header-cell-class-name="headSelectCell"
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
       @select="handleSelectChange"
@@ -166,4 +169,10 @@
     },
   };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  ::v-deep .headSelectCell {
+    .cell .el-checkbox .el-checkbox__input {
+      display: none;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-12-22 17:30:51
+ * @LastEditTime: 2021-12-28 15:26:34
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
@@ -24,6 +24,7 @@
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
+      max-height="500"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
     />

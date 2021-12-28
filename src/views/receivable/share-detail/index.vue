@@ -19,9 +19,9 @@
           >
         </el-tab-pane>
         <el-tab-pane name="1">
-          <span slot="label"
-            >已分摊<span class="badge ml-5">{{ shareCompleteTotal || 0 }}</span></span
-          >
+          <span slot="label">已分摊</span>
+          <!-- 要求去掉已分摊角标，暂保留chargeOdd -->
+          <!-- <span class="badge ml-5">{{ shareCompleteTotal || 0 }}</span> -->
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />

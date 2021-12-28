@@ -201,8 +201,13 @@
                     type="number"
                     value={row[column.property]}
                     placeholder="请输入租金单价"
-                    onInput={(val) => {
-                      if (val.length < 9) {
+                    onInput={(value) => {
+                      let val = value;
+                      const [intNum, decNum] = val.split('.');
+                      if (intNum.length < 9) {
+                        if (decNum && decNum.length > 2) {
+                          val = `${intNum}.${decNum.slice(0, 2)}`;
+                        }
                         this.$set(row, column.property, val);
                         this.$set(
                           row,

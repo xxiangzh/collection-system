@@ -24,6 +24,7 @@
 
 <script>
   import vueQr from 'vue-qr';
+  import logo from '../../../../../assets/head.png';
 
   export default {
     name: 'DialogCodeDownload',
@@ -42,7 +43,8 @@
     data() {
       return {
         dialogVisible: true,
-        logoSrc: 'src/assets/head.png',
+        // logoSrc: new URL('../../../../../assets/head.png', import.meta.url),
+        logoSrc: logo,
       };
     },
     computed: {
@@ -73,7 +75,7 @@
   .dialog_body {
     width: 500px;
     height: 450px;
-    background: #fff url('src/assets/img/code_bg.png') no-repeat center center;
+    background: #fff url('../../../../../assets/img/code_bg.png') no-repeat center center;
     text-align: center;
     .dialog_body_firstTitle {
       color: #ec6d36;

@@ -103,11 +103,16 @@
                       onInput={(val) => {
                         if (isNum(val) || val === '') {
                           let VALUE = row[column.property];
+                          const [intNum, decNum] = val.split('.');
                           // 当调整值 + 应缴 小于0， 调整值设为0
                           if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
                             VALUE = 0 - row.receivableAmount;
-                          } else if (val.length < 9) {
-                            VALUE = val;
+                          } else if (intNum.length < 9) {
+                            if (decNum && decNum.length > 2) {
+                              VALUE = `${intNum}.${decNum.slice(0, 2)}`;
+                            } else {
+                              VALUE = val;
+                            }
                           }
                           this.$set(row, column.property, VALUE);
                           if (VALUE !== '-') {
