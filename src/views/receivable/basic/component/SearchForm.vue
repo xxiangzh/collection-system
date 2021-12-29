@@ -4,34 +4,45 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    ref="search"
   />
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          spaceList: [],
+        },
         formData: {
           ref: null,
           data: {
             customerName: '',
-            roomName: '',
+            chargeObjectId: '',
+            chargeObjectType: '',
           },
           fieldList: [
             {
               label: '收费对象',
-              value: 'roomName',
-              type: 'input',
+              value: 'chargeObjectId',
+              type: 'select',
+              list: 'spaceList',
+              event: 'chargeObjectId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
             },
             {
-              label: '业主名称',
+              label: '客户名称',
               value: 'customerName',
               type: 'input',
               el: {
@@ -42,13 +53,34 @@
         },
       };
     },
+    async created() {
+      this.getSpaceList(useProject().projectId);
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
+          case 'projectId':
+            this.getSpaceList(val);
+            break;
+          case 'chargeObjectId':
+            const data = this.listTypeInfo.spaceList[val];
+            this.$refs.search.formData.data.chargeObjectType = data?.type;
+            break;
           default:
             break;
         }
+      },
+
+      async getSpaceList(val) {
+        this.listTypeInfo.spaceList = await this.getSelectData({
+          apiName: 'spaceList',
+          params: { projectId: val, isOnlyHouse: false },
+          keepRest: true,
+          alias: { label: 'fullName', value: 'customerId' },
+        });
+        this.$refs.search.formData.data.chargeObjectId = '';
+        this.$refs.search.formData.data.chargeObjectType = '';
       },
     },
   };
