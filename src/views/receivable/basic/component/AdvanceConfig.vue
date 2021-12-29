@@ -24,7 +24,7 @@
                   <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
                   <div v-if="!i.isGeneral"
                     >小计：<span class="primary-color mr-5">{{ i.amount }}</span
-                    >元</div
+                    >s元</div
                   >
                 </div>
               </template>
@@ -152,6 +152,10 @@
         projectId: this.form.projectId,
       });
       this.data = res?.advanceAccounts || [];
+      this.data = this.data.map((i) => {
+        i.amount = i.arrears;
+        return i;
+      });
       this.$nextTick(() => {
         this.isLoading = false;
       });

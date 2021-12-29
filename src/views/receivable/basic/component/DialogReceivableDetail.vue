@@ -6,7 +6,7 @@
     lock-scroll
     class="normal-dialog dialogReceivableDetail"
     :visible.sync="dialogVisible"
-    width="1200px"
+    width="1230px"
     top="30px"
   >
     <div>
@@ -17,7 +17,7 @@
         元
       </div>
       <el-row class="dialogReceivableDetail-table">
-        <el-col :span="12">
+        <el-col :span="11">
           <elm-table
             :columns="columns"
             :data="tableData"
@@ -32,7 +32,7 @@
             @selection-change="handleSelectionChange"
           />
         </el-col>
-        <el-col :span="12">
+        <el-col :span="13">
           <elm-table
             :columns="columnsDetail"
             :data="tableDetailData"
@@ -136,7 +136,7 @@
             label: '收费类别',
             prop: 'feeProductName',
             showOverflowTooltip: true,
-            minWidth: '100',
+            minWidth: '120',
           },
           {
             label: '基本费',

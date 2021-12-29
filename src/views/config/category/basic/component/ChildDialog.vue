@@ -146,6 +146,9 @@
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
       this.form.projectName = projectName;
+      if (!this.form.isInvoice) {
+        this.form.taxRate = '';
+      }
       this.listTypeInfo.feesRulesList = feesRulesListTranslators(
         await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
         this.form.isEnergy
