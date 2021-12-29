@@ -1,10 +1,11 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import dayjs from 'dayjs';
 
 export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
-    minWidth: '180px',
+    minWidth: '200px',
     showOverflowTooltip: true,
   },
   {
@@ -16,7 +17,7 @@ export const COLUMNS = [
   {
     label: '收费对象',
     prop: 'chargeObjectName',
-    minWidth: '150px',
+    minWidth: '200px',
     showOverflowTooltip: true,
   },
   {
@@ -24,6 +25,9 @@ export const COLUMNS = [
     prop: 'collectionMonth',
     minWidth: '150px',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{dayjs(row.collectionMonth).format('YYYY-MM') || '-'}</span>;
+    },
   },
   {
     label: '托收状态',
