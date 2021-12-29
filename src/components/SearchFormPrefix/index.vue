@@ -58,7 +58,7 @@
       return {
         fieldAllList: [],
         listTypeInfoList: {
-          cityList: [],
+          cityList: {},
           projectList: [],
         },
         formData: {
@@ -126,10 +126,11 @@
           await this.$store.commit(`common/SET_SEARCH_KEYS`, this.formData.data);
         }
         // 城市列表
-        this.listTypeInfoList.cityList = await this.getSelectData({
+        const cityList = await this.getSelectData({
           apiName: 'listCitiesByCurrentEmployee',
           alias: { label: 'text', value: 'code' },
         });
+        this.listTypeInfoList.cityList = cityList;
         // 公司列表-项管中心-暂时注掉
         // this.listTypeInfoList.companyList = await this.getSelectData({ apiName: 'companyList' });
         // this.listTypeInfoList.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
