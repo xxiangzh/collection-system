@@ -29,7 +29,8 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { diffDate, isEmpty, getMonthDays } from '@/utils/util';
+  import { diffDate, isEmpty, getMonthDays, numberToFixed, formatDecimal } from '@/utils/util';
+  import { isNum } from '@/utils/validate';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
 
@@ -198,21 +199,26 @@
                 >
                   <el-input
                     disabled={this.$route.meta.typeName === 'detail'}
-                    type="number"
+                    type="text"
                     value={row[column.property]}
                     placeholder="请输入租金单价"
-                    onInput={(value) => {
-                      let val = value;
-                      const [intNum, decNum] = val.split('.');
-                      if (intNum.length < 9) {
-                        if (decNum && decNum.length > 2) {
-                          val = `${intNum}.${decNum.slice(0, 2)}`;
-                        }
-                        this.$set(row, column.property, val);
+                    onBlur={(e) =>
+                      this.$set(
+                        row,
+                        column.property,
+                        !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value)
+                      )
+                    }
+                    onInput={(val) => {
+                      if ((isNum(val) || val === '') && val.length < 9) {
+                        const matchVal = formatDecimal(val, 2, '+');
+                        this.$set(row, column.property, matchVal);
                         this.$set(
                           row,
                           'totalPrice',
-                          row.startDate && row.endDate && val ? val * this.getPriceMonth(row.startDate, row.endDate) : 0
+                          row.startDate && row.endDate && matchVal && matchVal !== '-'
+                            ? matchVal * this.getPriceMonth(row.startDate, row.endDate)
+                            : 0
                         );
                         this.$route.meta.typeName !== 'add' && this.updateFee();
                       }
@@ -241,12 +247,20 @@
                 >
                   <el-input
                     disabled={this.$route.meta.typeName === 'detail'}
-                    type="number"
+                    type="text"
                     value={row[column.property]}
                     placeholder="请输入租金总价"
+                    onBlur={(e) =>
+                      this.$set(
+                        row,
+                        column.property,
+                        !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value)
+                      )
+                    }
                     onInput={(val) => {
-                      if (val.length < 9) {
-                        this.$set(row, column.property, val);
+                      if ((isNum(val) || val === '') && val.length < 9) {
+                        const matchVal = formatDecimal(val, 2, '+');
+                        this.$set(row, column.property, matchVal);
                       }
                     }}
                   />
@@ -276,19 +290,9 @@
       ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
-        const newArr = val.filter(
-          (vItem) =>
-            !this.formData.data.items.find(
-              (it) =>
-                it.spaceId === vItem.spaceId ||
-                it.planHouseId === vItem.spaceId ||
-                it.manageHouseId === vItem.spaceId ||
-                it.planHouseId === vItem.spaceId
-            )
-        );
         this.$set(this.formData.data, 'items', [
           ...this.formData.data.items,
-          ...newArr.map((i, index) => {
+          ...val.map((i, index) => {
             return {
               ...i,
               startDate: this.formData.data.startDate,
@@ -345,8 +349,8 @@
           const finalAmount = this.countAmount(item.startDate, item.endDate);
           return {
             ...item,
-            receivableAmount: parseFloat(finalAmount).toFixed(2),
-            adjustedReceivableAmount: parseFloat(finalAmount + item.adjustAmount).toFixed(2),
+            receivableAmount: numberToFixed(finalAmount, 2),
+            adjustedReceivableAmount: numberToFixed(parseFloat(finalAmount + item.adjustAmount), 2),
           };
         });
         this.$set(this.formData.data, 'previews', previews);
