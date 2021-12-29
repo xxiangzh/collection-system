@@ -24,7 +24,7 @@
                   <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
                   <div v-if="!i.isGeneral"
                     >小计：<span class="primary-color mr-5">{{ i.amount }}</span
-                    >s元</div
+                    >元</div
                   >
                 </div>
               </template>
