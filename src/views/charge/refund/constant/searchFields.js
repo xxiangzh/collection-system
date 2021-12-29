@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-13 18:04:27
+ * @LastEditTime: 2021-12-29 14:59:23
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\constant\searchFields.js
@@ -15,6 +15,8 @@ export const FIELD_LIST = [
     el: {
       style: { width: '400px' },
       type: 'daterange',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'default-time': ['00:00:00', '23:59:59'],
       rangeSeparator: '至',
       startPlaceholder: '开始日期',
       endPlaceholder: '结束日期',
@@ -22,9 +24,8 @@ export const FIELD_LIST = [
   },
   {
     label: '月结月份',
-    value: 'shareRuleType',
+    value: 'closeMonth',
     type: 'date',
-    list: 'shareTypeList',
     hidden: true,
     el: {
       clearable: true,
@@ -32,10 +33,10 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '退款状态',
-    value: 'shareRuleWay',
+    label: '审核状态',
+    value: 'checkStatus',
     type: 'select',
-    list: 'shareWayList',
+    list: 'approveList',
     hidden: true,
     defaultProps: {
       label: 'label',
@@ -45,17 +46,4 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '关键字',
-    value: 'meterNo',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  // {
-  //   type: 'button',
-  //   className: 'form-item--btns',
-  // },
 ];

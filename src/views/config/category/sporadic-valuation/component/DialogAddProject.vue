@@ -53,7 +53,7 @@
 
     props: {
       productRuleId: {
-        type: Number,
+        type: [Number, String],
       },
     },
 

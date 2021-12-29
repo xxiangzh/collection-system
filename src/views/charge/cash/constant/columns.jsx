@@ -1,4 +1,4 @@
-import ElmBadge from '@/components/Elm-badge/index.vue';
+// import ElmBadge from '@/components/Elm-badge/index.vue';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -67,16 +67,16 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeEmployeeName || '-'}</span>,
     },
-    {
-      label: '审核状态',
-      showOverflowTooltip: true,
-      render: (h, { row }) => (
-        <ElmBadge
-          status={row.checkStatus === 'APPROVED' ? 'success' : row.checkStatus === 'REJECTED' ? 'error' : ''}
-          text={row.checkStatusText}
-        />
-      ),
-    },
+    // {
+    //   label: '审核状态',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => (
+    //     <ElmBadge
+    //       status={row.checkStatus === 'APPROVED' ? 'success' : row.checkStatus === 'REJECTED' ? 'error' : ''}
+    //       text={row.checkStatusText}
+    //     />
+    //   ),
+    // },
     {
       label: '收款时间',
       prop: 'chargeTime',

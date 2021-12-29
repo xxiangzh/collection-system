@@ -6,10 +6,10 @@
 
       <el-table-column label="是否浮动" width="90">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ scope.row.isFloat ? '是' : '否' }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <el-select v-model="scope.row.isFloat" placeholder="请选择" @change="(e) => changeFloat(e, scope.row)">
               <el-option label="是" :value="true"> </el-option>
               <el-option label="否" :value="false"> </el-option>
@@ -20,10 +20,10 @@
 
       <el-table-column label="浮动方式" width="120">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ scope.row.floatTypeText ? scope.row.floatTypeText : '-' }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <el-select
               v-model="scope.row.floatType"
               placeholder="请选择"
@@ -38,10 +38,10 @@
 
       <el-table-column label="浮动下限数值" width="140">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ floatLowLimitFn(scope.row) }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <div class="adjust-form-item__unit">
               <el-input-number
                 v-model="scope.row.floatLowLimit"
@@ -53,7 +53,7 @@
                 placeholder="请输入数值"
               >
               </el-input-number>
-              <span v-show="scope.row.floatType === 'PERCENT'">%</span>
+              <span v-if="scope.row.floatType === 'PERCENT'">%</span>
             </div>
           </span>
         </template>
@@ -61,10 +61,10 @@
 
       <el-table-column label="浮动上限数值" width="140">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ floatUpLimitFn(scope.row) }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <div class="adjust-form-item__unit">
               <el-input-number
                 v-model="scope.row.floatUpLimit"
@@ -76,7 +76,7 @@
                 placeholder="请输入数值"
               >
               </el-input-number>
-              <span v-show="scope.row.floatType === 'PERCENT'">%</span>
+              <span v-if="scope.row.floatType === 'PERCENT'">%</span>
             </div>
           </span>
         </template>
@@ -84,10 +84,10 @@
 
       <el-table-column label="是否开票" width="90">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ scope.row.isOpenInvoice ? '是' : '否' }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <el-select v-model="scope.row.isOpenInvoice" placeholder="请选择" @change="(e) => changeOpenInvoice(e, scope.row)">
               <el-option label="是" :value="true"> </el-option>
               <el-option label="否" :value="false"> </el-option>
@@ -98,11 +98,10 @@
 
       <el-table-column label="税率" width="120">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ scope.row.taxRate ? scope.row.taxRate + '%' : '-' }}
           </span>
-          <span v-show="scope.row.isSave">
-            <!-- <el-input v-model="scope.row.taxRate" :disabled="!scope.row.isOpenInvoice"></el-input> -->
+          <span v-if="scope.row.isSave">
             <el-input-number
               v-model="scope.row.taxRate"
               :controls="false"
@@ -121,18 +120,18 @@
 
       <el-table-column label="税收分类编码">
         <template slot-scope="scope">
-          <span v-show="!scope.row.isSave">
+          <span v-if="!scope.row.isSave">
             {{ scope.row.taxClassCode ? scope.row.taxClassCode : '-' }}
           </span>
-          <span v-show="scope.row.isSave">
+          <span v-if="scope.row.isSave">
             <el-input v-model="scope.row.taxClassCode" :disabled="!scope.row.isOpenInvoice"></el-input>
           </span>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="120">
         <template slot-scope="scope">
-          <el-button v-show="scope.row.isSave" size="small" type="text" @click="saveRow(scope.row)"> 保存 </el-button>
-          <el-button v-show="!scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'edit')"
+          <el-button v-if="scope.row.isSave" size="small" type="text" @click="saveRow(scope.row)"> 保存 </el-button>
+          <el-button v-if="!scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'edit')"
             >编辑</el-button
           >
           <ElmPopover message="此操作将删除该项目, 是否继续?" @confirm="$emit('handleRow', scope.row, 'delete')" />
