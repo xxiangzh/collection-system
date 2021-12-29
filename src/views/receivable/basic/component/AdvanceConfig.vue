@@ -152,6 +152,10 @@
         projectId: this.form.projectId,
       });
       this.data = res?.advanceAccounts || [];
+      this.data = this.data.map((i) => {
+        i.amount = i.arrears;
+        return i;
+      });
       this.$nextTick(() => {
         this.isLoading = false;
       });
