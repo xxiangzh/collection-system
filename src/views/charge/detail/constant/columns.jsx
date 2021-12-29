@@ -134,7 +134,12 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'red', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus === 'APPROVED' || row.isRed === false || row.isRedHedged === false}
+              on-click={() => vm.$emit('action', 'red', row)}
+            >
               红冲
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>

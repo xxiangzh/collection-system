@@ -1,7 +1,7 @@
 <!--
  * @Author: your name
  * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-12-24 11:23:52
+ * @LastEditTime: 2021-12-28 17:39:17
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
@@ -16,7 +16,7 @@
     @close="$emit('input', false)"
   >
     <div class="dialog-header">
-      <span class="dialog-header-title"> {{ updateRow.projectName }}</span>
+      <span class="dialog-header-title"> {{ tableTitle }}</span>
       <span class="dialog-header-account">
         分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 | 分摊来源：<span class="dialog-header-num">{{
           shareCount
@@ -70,6 +70,11 @@
     },
     mounted() {
       this.getTableList();
+    },
+    computed: {
+      tableTitle() {
+        return `${this.updateRow?.projectName} - ${this.updateRow?.receivableMonth.split('-')[1]}月份分摊金额明细`;
+      },
     },
     methods: {
       async getTableList() {

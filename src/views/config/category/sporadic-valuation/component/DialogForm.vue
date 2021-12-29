@@ -37,7 +37,11 @@
       </template>
       <template v-slot:form-ladderPrice>
         <div class="ladder-price" :style="{ padding: '0 30px' }"
-          ><ladder v-model="formData.data.ladderPrice" ref="ladder" :note="note"
+          ><ladder
+            v-model="formData.data.ladderPrice"
+            ref="ladder"
+            @getPrices="(val) => (formData.ladderPriceNum = val)"
+            :note="note"
         /></div>
       </template>
     </elm-form>
@@ -73,7 +77,7 @@
         },
 
         formData: {
-          ref: null,
+          ref: 'form',
           fieldList: FORM_FIELD_LIST,
           rules: RULES,
 
@@ -87,6 +91,7 @@
             unit: undefined, // 单位
             isEnabled: true, // 是否启用
             ladderPrice: [], // 阶梯价格
+            ladderPriceNum: 0, // 阶梯价格数量
           },
         },
         note: {
@@ -100,7 +105,15 @@
         return this.updateRow?.isEdit ? '编辑零星计价方案' : '新增零星计价方案';
       },
     },
-    watch: {},
+    watch: {
+      'formData.data.valuationType': {
+        handler(val) {
+          if (val !== 'LADDER') {
+            this.formData.data.ladderPrice = [];
+          }
+        },
+      },
+    },
     mounted() {
       this.init();
     },
@@ -114,16 +127,17 @@
       }),
 
       async init() {
-        this.formData.data = { ...this.formData.data, ...this.updateRow };
+        // 返回的ladderPrice未字符串格式
+        if (this.updateRow?.isEdit && this.updateRow.valuationType === 'LADDER') {
+          this.formData.data = { ...this.formData.data, ...this.updateRow, ladderPrice: JSON.parse(this.updateRow.ladderPrice) };
+        } else {
+          this.formData.data = { ...this.formData.data, ...this.updateRow };
+        }
         this.selectList.productList = await getProductList({
           categoryId: this.formData.data.categoryId,
           isEnabled: true,
         });
 
-        // 返回的ladderPrice未字符串格式
-        if (this.updateRow?.isEdit && this.updateRow.valuationType === 'LADDER') {
-          this.formData.data.ladderPrice = JSON.parse(this.updateRow.ladderPrice);
-        }
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
         // 解决重新进入显示阶梯图bug
         this.changeItemShow(this.formData.data.valuationType, FORM_FIELD_LIST);
@@ -152,37 +166,28 @@
       },
 
       // 处理表单点击事件
-      handleClick(evName) {
+      async handleClick(evName) {
         switch (evName) {
           case 'save':
-            this.formData.ref.validate(async (valid) => {
-              if (valid) {
-                const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
-                await this.handleSave({
-                  params: {
-                    ...this.formData.data,
-                    ladderPrice,
-                  },
-                  typeName: 'config-sporadic-valuation',
-                });
-                this.$emit('input', false);
-              }
-            });
-            break;
-          case 'update':
-            this.formData.ref.validate(async (valid) => {
-              if (valid) {
-                const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
-                await this.handleUpdate({
-                  params: {
-                    ...this.formData.data,
-                    ladderPrice,
-                  },
-                  typeName: 'config-sporadic-valuation',
-                });
-                this.$emit('input', false);
-              }
-            });
+            await this.formData.ref.validate();
+            // if (valid) {
+            this.$refs.ladder ? await this.$refs.ladder.validate() : '';
+            const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
+            const paramData = {
+              params: {
+                ...this.formData.data,
+                ladderPrice,
+              },
+              typeName: 'config-sporadic-valuation',
+            };
+            if (this.updateRow?.isEdit) {
+              await this.handleUpdate(paramData);
+            } else {
+              await this.handleSave(paramData);
+            }
+            this.$emit('input', false);
+            // }
+            // });
             break;
           case 'cancel':
             this.formData.ref.resetFields();

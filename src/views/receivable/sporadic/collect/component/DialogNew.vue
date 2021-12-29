@@ -189,7 +189,7 @@
             render: (h, { row }) => {
               return (
                 <span>
-                  <el-input type="number" v-model={row.amount} on-change={() => this.changeAmount()}></el-input>
+                  <el-input type="number" v-model={row.amount} on-change={() => this.changeAmount(row)}></el-input>
                 </span>
               );
             },
@@ -318,6 +318,10 @@
                 }
                 if (el.quantity === '' || el.quantity < 0) {
                   this.$message.warning('请正确填写实收数量');
+                  return false;
+                }
+                if (el.amount < el.minAmount) {
+                  this.$message.error('实收金额不能小于最低收费');
                   return false;
                 }
                 return true;
