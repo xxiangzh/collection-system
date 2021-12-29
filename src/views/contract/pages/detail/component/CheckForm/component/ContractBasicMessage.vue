@@ -54,6 +54,23 @@
           <el-button size="small" type="primary" :disabled="$route.meta.typeName === 'detail'">点击上传</el-button>
         </UploadFile>
       </template>
+      <template v-slot:form-startEndDate>
+        <el-date-picker
+          :value="formData.data.startEndDate"
+          valueFormat="yyyy-MM-dd HH:mm:ss"
+          :picker-options="{
+            disabledDate(time) {
+              return (
+                time.getTime() < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime() &&
+                time.getTime() !== new Date(curStartEndData.startDate).getTime() &&
+                time.getTime() !== new Date(curStartEndData.endDate).getTime()
+              );
+            },
+          }"
+          type="daterange"
+          @input="(val) => $set(formData.data, 'startEndDate', val)"
+        />
+      </template>
     </elm-form>
     <el-dialog
       @close="handleClick('cancel')"
@@ -123,13 +140,19 @@
           },
           fieldList: FIELD_LIST_RENTER,
         },
+        curStartEndData: {
+          startDate: 0,
+          endDate: 0,
+        },
       };
     },
     watch: {
       'formData.data.startEndDate': {
         handler(val) {
-          this.$set(this.formData.data, 'startDate', formatTime(val[0]));
-          this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+          if (val) {
+            this.$set(this.formData.data, 'startDate', formatTime(val[0]));
+            this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+          }
         },
       },
       'formData.data.projectId': {
@@ -182,6 +205,11 @@
             keepRest: true,
           });
         }
+
+        if (this.formData.data.startEndDate) {
+          const { startDate, endDate } = this.formData.data;
+          this.curStartEndData = { startDate, endDate };
+        }
       });
     },
 
@@ -206,7 +234,6 @@
             break;
           case 'renterId':
             if (val) {
-              console.log(this.listTypeInfoList.tenantList[val]);
               const { certNo, certType, mobile, name, renterCertAddress } = this.listTypeInfoList.tenantList[val];
               this.$set(this.formData, 'data', {
                 ...this.formData.data,
