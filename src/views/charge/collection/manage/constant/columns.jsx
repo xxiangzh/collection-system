@@ -1,43 +1,52 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import dayjs from 'dayjs';
 
 export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
+    minWidth: '200px',
     showOverflowTooltip: true,
   },
   {
     label: '客户名称',
     prop: 'customerName',
+    minWidth: '100px',
     showOverflowTooltip: true,
   },
   {
     label: '收费对象',
-    prop: 'objectName',
+    prop: 'chargeObjectName',
+    minWidth: '200px',
     showOverflowTooltip: true,
   },
   {
     label: '托收月份',
     prop: 'collectionMonth',
+    minWidth: '150px',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{dayjs(row.collectionMonth).format('YYYY-MM') || '-'}</span>;
+    },
   },
   {
     label: '托收状态',
     prop: 'collectionStatusText',
     showOverflowTooltip: true,
+    minWidth: '150px',
     render: (h, { row }) => {
       switch (row.collectionStatus) {
         case 'NO_COLLECT':
-          row.collectionStatusText = '';
+          row.collectionStatusBadge = '';
           break;
         case 'COLLECTING':
-          row.collectionStatusText = 'warning';
+          row.collectionStatusBadge = 'warning';
           break;
         case 'SUCCESS':
-          row.collectionStatusText = 'success';
+          row.collectionStatusBadge = 'success';
           break;
         case 'FAILED':
-          row.collectionStatusText = 'error';
+          row.collectionStatusBadge = 'error';
           break;
         default:
           break;
@@ -49,40 +58,57 @@ export const COLUMNS = [
     label: '托收机构',
     prop: 'collectionOrgText',
     showOverflowTooltip: true,
+    minWidth: '150px',
   },
   {
     label: '银行卡号',
     prop: 'bankAccount',
+    minWidth: '180px',
     showOverflowTooltip: true,
   },
   {
     label: '开户银行',
     prop: 'bankName',
     showOverflowTooltip: true,
+    minWidth: '150px',
   },
   {
     label: '收费项',
     prop: 'productNames',
+    minWidth: '180px',
     showOverflowTooltip: true,
   },
   {
     label: '托收金额',
     prop: 'collectionAmount',
     showOverflowTooltip: true,
+    minWidth: '100px',
   },
   {
     label: '报盘时间',
     prop: 'offerTime',
     showOverflowTooltip: true,
+    minWidth: '180px',
+    render: (h, { row }) => {
+      return <span>{row.offerTime || '-'}</span>;
+    },
   },
   {
     label: '回盘时间',
     prop: 'counterofferTime',
     showOverflowTooltip: true,
+    minWidth: '180px',
+    render: (h, { row }) => {
+      return <span>{row.counterofferTime || '-'}</span>;
+    },
   },
   {
     label: '失败原因',
-    prop: 'counterofferStatusText',
+    prop: 'failReason',
     showOverflowTooltip: true,
+    minWidth: '180px',
+    render: (h, { row }) => {
+      return <span>{row.failReason || '-'}</span>;
+    },
   },
 ];

@@ -20,7 +20,7 @@ const urls = {
   'receivable-meter-share': 'meter/share/reading/page',
   'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
-  'receivable-detail-basic': 'receivable/overview/page',
+  'receivable-detail-basic': 'receivable/overview/normal/page',
   'share-rule': 'shareRule/page',
   'meter-dialog-list': 'shareRule/getRelatedMeterPage',
   'receivable-share-detail': 'shareMonth/page',
