@@ -16,7 +16,7 @@ export const COLUMNS = [
   },
   {
     label: '发生账户',
-    prop: 'productNames',
+    prop: 'accountNames',
     showOverflowTooltip: true,
   },
   {
@@ -26,7 +26,7 @@ export const COLUMNS = [
   },
   {
     label: '收费项',
-    prop: 'businessTypeText',
+    prop: 'productNames',
     showOverflowTooltip: true,
   },
   {
