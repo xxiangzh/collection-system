@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2021-11-19 16:56:04
- * @LastEditTime: 2021-12-24 17:08:32
- * @LastEditors: Please set LastEditors
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\config\category\sporadic-valuation\component\EditTable.vue
--->
 <template>
   <div>
     <el-table v-loading :data="tableData" max-height="550" border style="width: 100%" @selection-change="handleSelectionChange">
@@ -47,7 +39,7 @@
       <el-table-column label="浮动下限数值" width="140">
         <template slot-scope="scope">
           <span v-show="!scope.row.isSave">
-            {{ scope.row.floatLowLimit ? scope.row.floatLowLimit : '-' }}
+            {{ floatLowLimitFn(scope.row) }}
           </span>
           <span v-show="scope.row.isSave">
             <div class="adjust-form-item__unit">
@@ -70,7 +62,7 @@
       <el-table-column label="浮动上限数值" width="140">
         <template slot-scope="scope">
           <span v-show="!scope.row.isSave">
-            {{ scope.row.floatUpLimit ? scope.row.floatUpLimit : '-' }}
+            {{ floatUpLimitFn(scope.row) }}
           </span>
           <span v-show="scope.row.isSave">
             <div class="adjust-form-item__unit">
@@ -107,7 +99,7 @@
       <el-table-column label="税率" width="120">
         <template slot-scope="scope">
           <span v-show="!scope.row.isSave">
-            {{ scope.row.taxRate ? scope.row.taxRate : '-' }}
+            {{ scope.row.taxRate ? scope.row.taxRate + '%' : '-' }}
           </span>
           <span v-show="scope.row.isSave">
             <!-- <el-input v-model="scope.row.taxRate" :disabled="!scope.row.isOpenInvoice"></el-input> -->
@@ -139,9 +131,7 @@
       </el-table-column>
       <el-table-column label="操作" width="120">
         <template slot-scope="scope">
-          <el-button v-show="scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'save')">
-            保存
-          </el-button>
+          <el-button v-show="scope.row.isSave" size="small" type="text" @click="saveRow(scope.row)"> 保存 </el-button>
           <el-button v-show="!scope.row.isSave" size="small" type="text" @click="$emit('handleRow', scope.row, 'edit')"
             >编辑</el-button
           >
@@ -220,6 +210,39 @@
         }
       },
 
+      saveRow(row) {
+        // 判断税率和编码是否有空值
+        if (row.isOpenInvoice) {
+          if (!row.taxRate) {
+            this.$message.error('请输入税率');
+            return;
+          }
+          if (!row.taxClassCode) {
+            this.$message.error('请输入税收分类编码');
+            return;
+          }
+        }
+        if (row.isFloat) {
+          if (!row.floatType) {
+            this.$message.error('请选择浮动方式');
+            return;
+          }
+          if (!row.floatLowLimit && row.floatLowLimit !== 0) {
+            this.$message.error('请输入下限');
+            return;
+          }
+          if (!row.floatUpLimit && row.floatUpLimit !== 0) {
+            this.$message.error('请输入上限');
+            return;
+          }
+          if (row.floatUpLimit < row.floatLowLimit) {
+            this.$message.error('上限不能小于下限');
+            return;
+          }
+        }
+        this.$emit('handleRow', row, 'save');
+      },
+
       handleSelectionChange(row) {
         this.$emit('handleSelectionChange', row);
       },
@@ -227,6 +250,15 @@
       getListData(value) {
         console.log(value, 'value');
         this.$emit('update:listQuery', { ...this.listQuery, ...value }).$emit('pageChange');
+      },
+
+      floatLowLimitFn(row) {
+        const percent = row.floatType === 'PERCENT' ? '%' : '';
+        return row.floatLowLimit ? row.floatLowLimit + percent : '-';
+      },
+      floatUpLimitFn(row) {
+        const percent = row.floatType === 'PERCENT' ? '%' : '';
+        return row.floatUpLimit ? row.floatUpLimit + percent : '-';
       },
     },
   };
