@@ -255,4 +255,15 @@ export default {
       data,
     });
   },
+
+  // 收费对象列表
+  spaceList(data) {
+    return request({
+      url: `${core}/spc/space/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
+  // 获取业主详情
 };
