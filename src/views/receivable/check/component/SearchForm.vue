@@ -33,6 +33,7 @@
                 clearable: true,
                 filterable: true,
                 type: 'month',
+                valueFormat: 'yyyy-MM',
               },
             },
             {
