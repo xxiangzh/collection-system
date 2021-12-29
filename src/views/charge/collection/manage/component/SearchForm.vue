@@ -33,14 +33,14 @@
                 placeholder: '请输入楼栋单元/房间号',
               },
             },
-            {
-              label: '客户名称',
-              value: 'customerName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
+            // {
+            //   label: '客户名称',
+            //   value: 'customerName',
+            //   type: 'input',
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
             {
               label: '托收月份',
               value: 'collectionMonth',
@@ -64,20 +64,20 @@
                 filterable: true,
               },
             },
-            {
-              label: '托收机构',
-              value: 'collectionOrg',
-              type: 'select',
-              list: 'collectionOrgList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
-            },
+            // {
+            //   label: '托收机构',
+            //   value: 'collectionOrg',
+            //   type: 'select',
+            //   list: 'collectionOrgList',
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //     filterable: true,
+            //   },
+            // },
           ],
         },
       };
@@ -88,7 +88,7 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
+        // this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
         this.listTypeInfo.collectionStatusList = await useDictionary('CLLTST');
       },
     },
