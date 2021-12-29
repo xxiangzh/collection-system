@@ -72,10 +72,20 @@ export default {
       width: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (row.checkStatus) {
-          return <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />;
+        switch (row.checkStatus) {
+          case 'NOAPPROVE':
+            row.collectionStatusText = '';
+            break;
+          case 'APPROVED':
+            row.collectionStatusText = 'success';
+            break;
+          case 'REJECTED':
+            row.collectionStatusText = 'error';
+            break;
+          default:
+            break;
         }
-        return <span>-</span>;
+        return <ElmBadge status={row.collectionStatusText} text={row.checkStatusText} />;
       },
     },
     {

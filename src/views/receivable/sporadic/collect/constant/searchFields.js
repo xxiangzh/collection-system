@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-16 17:42:15
- * @LastEditTime: 2021-12-27 14:20:55
+ * @LastEditTime: 2021-12-29 19:40:03
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\sporadic\collect\constant\searchFields.js
@@ -17,7 +17,8 @@ export const FIELD_LIST = [
       clearable: true,
       style: { width: '400px' },
       type: 'daterange',
-      valueFormat: 'yyyy-MM-dd',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'default-time': ['00:00:00', '23:59:59'],
       rangeSeparator: '至',
       startPlaceholder: '开始日期',
       endPlaceholder: '结束日期',
