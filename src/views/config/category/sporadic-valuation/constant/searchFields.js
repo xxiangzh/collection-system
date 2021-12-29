@@ -212,7 +212,16 @@ export const FORM_FIELD_LIST = [
   //   className: 'form-item--btns',
   // },
 ];
-export const RULES = {};
+
+const price = (rule, value, callback) => {
+  if (value <= 0) {
+    return callback(new Error('计费单价必须大于0'));
+  }
+  callback();
+};
+export const RULES = {
+  price: [{ validator: price, trigger: 'blur' }],
+};
 export const BTN_LIST = [
   { label: '提 交', type: 'primary', event: 'save' },
   { label: '取 消', event: 'cancel' },

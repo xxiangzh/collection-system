@@ -26,6 +26,7 @@
 </template>
 <script>
   export default {
+    name: 'Ladder',
     props: {
       value: {
         type: Array,
@@ -123,8 +124,10 @@
         this.$emit('getPrices', this.prices);
       },
       async validate() {
+        console.log(1);
         return new Promise(async (resolve, reject) => {
           try {
+            console.log(2);
             await this.$refs.ladder.validate();
             resolve(true);
           } catch (error) {
