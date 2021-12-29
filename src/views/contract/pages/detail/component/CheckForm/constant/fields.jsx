@@ -83,17 +83,8 @@ export const FIELD_LIST_BASIC_MESSAGE = [
   {
     label: '合同起止日期',
     value: 'startEndDate',
-    type: 'date',
+    type: 'slot',
     required: true,
-    el: {
-      type: 'daterange',
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
-     'picker-options': {
-        disabledDate(time) {
-          return time.getTime() < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime()
-        },
-      }
-    }
   },
   {
     label: '相关附件',
