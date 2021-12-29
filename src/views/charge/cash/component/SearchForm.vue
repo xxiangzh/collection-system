@@ -12,6 +12,11 @@
 
   export default {
     name: 'SearchForm',
+    props: {
+      checkStatus: {
+        type: String,
+      },
+    },
     data() {
       return {
         listTypeInfo: {
@@ -54,6 +59,15 @@
     },
     created() {
       this.init();
+    },
+
+    watch: {
+      checkStatus: {
+        handler(val) {
+          this.formData.data.checkStatus = val;
+        },
+        immediate: true,
+      },
     },
     methods: {
       handleEvent(ev, val) {

@@ -1,9 +1,14 @@
 <template>
   <div>
-    <search-form />
+    <search-form :checkStatus="checkStatus" />
     <div class="table-content">
-      <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" />
+      <!-- <page-operation @action="handleEvent" /> -->
+      <el-tabs type="card" v-model="checkStatus" class="tabs-card mb-15">
+        <el-tab-pane :name="i.value" v-for="i in checkStatusData" :key="i.value">
+          <span slot="label">{{ i.label }}</span>
+        </el-tab-pane>
+      </el-tabs>
+      <page-table :checkStatus="checkStatus" @action="handleEvent" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
@@ -15,7 +20,7 @@
   import { COLUMNS_DETAIL } from './constant/columns';
 
   import SearchForm from './component/SearchForm.vue';
-  import pageOperation from './component/Operation.vue';
+  // import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogDetail from './component/DialogDetail.vue';
@@ -23,7 +28,7 @@
   export default {
     components: {
       SearchForm,
-      pageOperation,
+      // pageOperation,
       pageTable,
       DialogCheck,
       DialogDetail,
@@ -41,6 +46,21 @@
         },
         logVisible: false,
         detailVisible: false,
+        checkStatus: 'NOAPPROVE',
+        checkStatusData: [
+          {
+            label: '待审核',
+            value: 'NOAPPROVE',
+          },
+          {
+            label: '已审核',
+            value: 'APPROVED',
+          },
+          {
+            label: '已驳回',
+            value: 'REJECTED',
+          },
+        ],
       };
     },
     methods: {

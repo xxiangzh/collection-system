@@ -215,12 +215,14 @@ export const FORM_FIELD_LIST = [
 
 const price = (rule, value, callback) => {
   if (value <= 0) {
-    return callback(new Error('计费单价必须大于0'));
+    return callback(new Error('最低价格不能小于0'));
   }
   callback();
 };
+
 export const RULES = {
   price: [{ validator: price, trigger: 'blur' }],
+  minAmount: [{ validator: price, trigger: 'blur' }],
 };
 export const BTN_LIST = [
   { label: '提 交', type: 'primary', event: 'save' },

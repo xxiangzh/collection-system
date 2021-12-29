@@ -51,7 +51,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'examine', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.checkStatus !== 'NOAPPROVE'}
+                    on-click={() => this.$emit('action', 'examine', row)}
+                  >
                     审核
                   </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>

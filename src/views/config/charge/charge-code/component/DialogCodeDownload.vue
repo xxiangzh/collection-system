@@ -7,7 +7,7 @@
     width="550px"
     @close="handleClick('cancel')"
   >
-    <div class="dialog_body">
+    <div class="dialog_body" ref="codeRef">
       <div class="dialog_body_firstTitle">扫码查询账单缴费</div>
       <div class="dialog_body_secondTitle">{{ updateRow.projectName }}</div>
       <div class="dialog_body_code">
@@ -23,6 +23,7 @@
 </template>
 
 <script>
+  import html2canvas from 'html2canvas';
   import vueQr from 'vue-qr';
   import logo from '../../../../../assets/head.png';
 
@@ -43,7 +44,6 @@
     data() {
       return {
         dialogVisible: true,
-        // logoSrc: new URL('../../../../../assets/head.png', import.meta.url),
         logoSrc: logo,
       };
     },
@@ -59,6 +59,19 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            html2canvas(this.$refs.codeRef, {
+              useCORS: true,
+            }).then((canvas) => {
+              const imgData = canvas.toDataURL('image/png');
+              const img = new Image();
+              img.src = imgData;
+              img.onload = () => {
+                const a = document.createElement('a');
+                a.href = imgData;
+                a.download = '二维码.png';
+                a.click();
+              };
+            });
             break;
           case 'cancel':
             this.$emit('input', false);

@@ -101,7 +101,7 @@ export const COLUMNS_LIST_USAGE = Object.freeze([
   },
   {
     label: '收费项',
-    prop: 'chargeObjectTypeText',
+    prop: 'productChargeName',
     // width: 220,
     showOverflowTooltip: true,
   },

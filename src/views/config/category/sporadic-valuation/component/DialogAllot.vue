@@ -177,6 +177,10 @@
       },
       // 批量删除
       handleBatchDelete() {
+        if (this.selectRows.length === 0) {
+          this.$message.warning('请选择需要删除的项目');
+          return;
+        }
         MessageBox.confirm('确定删除吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',

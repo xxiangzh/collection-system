@@ -4,7 +4,7 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
-      labelWidth="100px"
+      @handleEvent="handleEvent"
     />
     <div class="table-content">
       <page-table @action="handleClick" />
@@ -16,7 +16,6 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
 
@@ -34,19 +33,11 @@
     data() {
       return {
         listTypeInfo: {
-          shareValueList: [], // 分摊值计入
-          shareTypeList: [], // 分摊方式
-          shareWayList: [], // 分摊基数类型
+          approveList: [], // 审核状态
         },
         formData: {
           ref: null,
-          data: {
-            projectId: '', // 物业项目
-            shareRuleType: '', // 分摊方式
-            shareRuleWay: '', // 分摊基数类型
-            shareRuleNameOrCode: '', // 分摊方案
-            productId: '', // 分摊值计入
-          },
+          data: {},
           rules: {},
           fieldList: FIELD_LIST,
         },
@@ -100,27 +91,25 @@
       },
 
       /* ---------------------- searchform 方法 ---------------------*/
-      // #region
       async getSelect() {
-        // 物业项目
-        const { projectId } = await useProject();
-        this.formData.data.projectId = projectId;
-        // 分摊值计入
-        this.listTypeInfo.shareValueList = await this.getSelectData({
-          apiName: 'getProductList',
-          params: { projectId },
-          alias: {
-            label: 'productName',
-            value: 'productId',
-          },
-        });
-        // 分摊方式
-        this.listTypeInfo.shareTypeList = await useDictionary('SHTYPE');
-        // 分摊基数类型
-        this.listTypeInfo.shareWayList = await useDictionary('SHBASE');
+        // 审核状态
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
       },
-
-      // #endregion
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'collectionTime':
+            if (!val) {
+              this.$set(this.formData.data, 'chargeTimeStart', undefined);
+              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+              return;
+            }
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
