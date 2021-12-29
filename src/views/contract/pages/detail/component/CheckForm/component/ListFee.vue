@@ -32,7 +32,7 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, getMonthDays, getSummaries } from '@/utils/util';
+  import { formatTime, getMonthDays, getSummaries, numberToFixed, formatDecimal } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import Api from '../service/api';
 
@@ -83,7 +83,7 @@
               //     </el-form-item>
               //   );
               // } else {
-              return <div>{parseFloat(row[column.property]).toFixed(2)}</div>;
+              return <div>{numberToFixed(row[column.property], 2)}</div>;
               // }
             },
           },
@@ -101,27 +101,23 @@
                         this.$set(row, column.property, !e.target.value || Number(e.target.value) === 0 ? 0 : e.target.value)
                       }
                       onInput={(val) => {
-                        if (isNum(val) || val === '') {
+                        if (isNum(val) || val === '' || val === '-') {
                           let VALUE = row[column.property];
-                          const [intNum, decNum] = val.split('.');
                           // 当调整值 + 应缴 小于0， 调整值设为0
                           if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
                             VALUE = 0 - row.receivableAmount;
-                          } else if (intNum.length < 9) {
-                            if (decNum && decNum.length > 2) {
-                              VALUE = `${intNum}.${decNum.slice(0, 2)}`;
-                            } else {
-                              VALUE = val;
-                            }
+                          } else if (val.length < 9) {
+                            VALUE = val === '-' ? val : formatDecimal(val, 2, '+-');
                           }
                           this.$set(row, column.property, VALUE);
                           if (VALUE !== '-') {
                             this.$set(
                               row,
                               'adjustedReceivableAmount',
-                              (
-                                (VALUE ? parseFloat(VALUE) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0)
-                              ).toFixed(2)
+                              numberToFixed(
+                                (VALUE ? parseFloat(VALUE) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0),
+                                2
+                              )
                             );
                           }
                         }
@@ -137,7 +133,7 @@
           {
             label: '实际应缴',
             prop: 'adjustedReceivableAmount',
-            render: (h, { row, column }) => <div>{parseFloat(row[column.property]).toFixed(2)}</div>,
+            render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
           {
             label: '实际交款日',
@@ -168,8 +164,8 @@
             ),
           };
           const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
-          nextObj.receivableAmount = parseFloat(finalAmount).toFixed(2);
-          nextObj.adjustedReceivableAmount = parseFloat(finalAmount).toFixed(2);
+          nextObj.receivableAmount = numberToFixed(finalAmount, 2);
+          nextObj.adjustedReceivableAmount = numberToFixed(finalAmount, 2);
           this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
         } else {
           let lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
@@ -191,8 +187,8 @@
           };
 
           const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
-          nextObj.receivableAmount = parseFloat(finalAmount).toFixed(2);
-          nextObj.adjustedReceivableAmount = parseFloat(finalAmount).toFixed(2);
+          nextObj.receivableAmount = numberToFixed(finalAmount, 2);
+          nextObj.adjustedReceivableAmount = numberToFixed(finalAmount, 2);
           this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
           this.$set(this.formData.data, 'disabledAddOne', this.isOverEndDate(nextObj.endDate));
         }

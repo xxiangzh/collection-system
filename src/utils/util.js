@@ -383,3 +383,70 @@ export function multipliedByHundred(str) {
   }
   return parseFloat(strVal);
 }
+
+/**
+ * 保留小数点后 d 位，并四舍五入后返回
+ * @param num 需要改变的值
+ * @param D 位数
+ *
+ * @return 返回值，String，计算时需自行转换
+ */
+export function numberToFixed(num, D) {
+  let s = `${num}`;
+  let d = D;
+  if (!d) d = 0;
+  if (s.indexOf('.') === -1) s += '.';
+  s += new Array(d + 1).join('0');
+  if (new RegExp(`^(-|\\+)?(\\d+(\\.\\d{0,${d + 1}})?)\\d*$`).test(s)) {
+    s = `0${RegExp.$2}`;
+    const pm = RegExp.$1;
+    let a = RegExp.$3.length;
+    let b = true;
+    if (a === d + 2) {
+      a = s.match(/\d/g);
+      if (parseInt(a[a.length - 1], 10) > 4) {
+        for (let i = a.length - 2; i >= 0; i--) {
+          a[i] = parseInt(a[i], 10) + 1;
+          if (a[i] === 10) {
+            a[i] = 0;
+            b = i !== 1;
+          } else break;
+        }
+      }
+      s = a.join('').replace(new RegExp(`(\\d+)(\\d{${d}})\\d$`), '$1.$2');
+    }
+    if (b) s = s.substr(1);
+    let final = (pm + s).replace(/\.$/, '');
+    if (d > final.split('.')[1].length) {
+      const times = d - final.split('.')[1].length;
+      for (let i = 0; i < times; i++) {
+        final += '0';
+      }
+    }
+    return final;
+  }
+  return num;
+}
+
+/**
+ * 保留小数点后 d 位返回
+ * @param num 需要改变的值
+ * @param d 位数
+ * @param type 类型：+ 只支持正数， +- 支持正负数
+ *
+ * @return 返回值，String，计算时需自行转换
+ */
+export function formatDecimal(num, d, type) {
+  let reg;
+  switch (type) {
+    case '+':
+      reg = new RegExp(`^\\d*(\\.?\\d{0,${d}})`, 'g');
+      break;
+    case '+-':
+      reg = new RegExp(`^(-\\d|\\d)*(\\.?\\d{0,${d}})`, 'g');
+      break;
+    default:
+      break;
+  }
+  return num.match(reg)[0];
+}
