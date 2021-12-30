@@ -101,12 +101,16 @@
                         this.$set(row, column.property, !e.target.value || Number(e.target.value) === 0 ? 0 : e.target.value)
                       }
                       onInput={(val) => {
-                        if (isNum(val) || val === '' || val === '-') {
-                          let VALUE = row[column.property];
+                        if (
+                          (isNum(val) && parseFloat(val) < 100000000 && parseFloat(val) > -100000000) ||
+                          val === '' ||
+                          val === '-'
+                        ) {
+                          let VALUE = val;
                           // 当调整值 + 应缴 小于0， 调整值设为0
                           if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
                             VALUE = 0 - row.receivableAmount;
-                          } else if (val.length < 9) {
+                          } else if (isNum(val)) {
                             VALUE = val === '-' ? val : formatDecimal(val, 2, '+-');
                           }
                           this.$set(row, column.property, VALUE);
