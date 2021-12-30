@@ -5,7 +5,7 @@ export const COLUMNS_AREA = Object.freeze([
   },
   {
     label: '楼栋单元',
-    prop: 'chargeObjectName',
+    prop: 'buildUnitName',
     // width: 220,
     showOverflowTooltip: true,
   },
@@ -47,7 +47,7 @@ export const COLUMNS_HOME = Object.freeze([
   },
   {
     label: '楼栋单元',
-    prop: 'chargeObjectName',
+    prop: 'buildUnitName',
     // width: 220,
     showOverflowTooltip: true,
   },
@@ -89,7 +89,7 @@ export const COLUMNS_LIST_USAGE = Object.freeze([
   },
   {
     label: '楼栋单元',
-    prop: 'chargeObjectName',
+    prop: 'buildUnitName',
     // width: 220,
     showOverflowTooltip: true,
   },
@@ -120,7 +120,7 @@ export const COLUMNS_USAGE_ADD = Object.freeze([
   },
   {
     label: '楼栋单元',
-    prop: 'chargeObjectName',
+    prop: 'buildUnitName',
     // width: 220,
     showOverflowTooltip: true,
   },
@@ -145,7 +145,7 @@ export const COLUMNS_OTHER_ADD = Object.freeze([
   },
   {
     label: '楼栋单元',
-    prop: 'chargeObjectName',
+    prop: 'buildUnitName',
     // width: 220,
     showOverflowTooltip: true,
   },

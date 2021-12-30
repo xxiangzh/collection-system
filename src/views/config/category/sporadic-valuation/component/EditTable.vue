@@ -138,15 +138,16 @@
         </template>
       </el-table-column>
     </el-table>
-    <elm-pagination
-      :total="total"
-      :query="listQuery"
-      v-on="$listeners"
-      :hidden="showPagination"
-      style="padding-top: 15px"
-      :defaultQuery="queryParams"
-      @pagination="getListData"
-    ></elm-pagination>
+    <div class="pagination" :class="{ hidden: showPagination }">
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        :page-sizes="[10, 20, 30, 40]"
+        layout="total, sizes, prev, pager, next, jumper"
+        :total="total"
+      >
+      </el-pagination>
+    </div>
   </div>
 </template>
 <script>
@@ -160,16 +161,8 @@
         default: () => [],
       },
       total: {
-        type: Number,
-        default: 0,
-      },
-      listQuery: {
-        type: Object,
-        default: () => ({}),
-      },
-      queryParams: {
-        type: Object,
-        default: () => ({}),
+        type: [String, Number],
+        default: 1,
       },
       showPagination: {
         type: Boolean,
@@ -246,8 +239,13 @@
         this.$emit('handleSelectionChange', row);
       },
 
-      getListData(value) {
-        this.$emit('update:listQuery', { ...this.listQuery, ...value }).$emit('pageChange');
+      handleSizeChange(val) {
+        // 设置每页多少条
+        this.$emit('handleSizeChange', val);
+      },
+      handleCurrentChange(val) {
+        // 跳转第几页
+        this.$emit('handleCurrentChange', val);
       },
 
       floatLowLimitFn(row) {
@@ -261,3 +259,12 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .pagination {
+    margin-top: 20px;
+    text-align: right;
+  }
+  .hidden {
+    display: none;
+  }
+</style>

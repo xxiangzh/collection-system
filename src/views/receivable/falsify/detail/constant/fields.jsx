@@ -25,14 +25,14 @@ export const FIELD_LIST = [
       disabled: true,
     },
   },
-  {
-    label: '违约明细单号',
-    value: 'penalSourceNo',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
+  // {
+  //   label: '违约明细单号',
+  //   value: 'penalSourceNo',
+  //   type: 'input',
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     label: '违约时段',
     value: 'penalPeriod',

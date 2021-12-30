@@ -31,13 +31,13 @@
         v-loading="isLoading"
         :tableData="tableData"
         :total="total"
-        :listQuery.sync="params"
-        :queryParams="queryField"
         max-height="550"
         :showPagination="showPagination"
         @pageChange="getTableList"
         @handleRow="handleRow"
         @handleSelectionChange="handleSelectionChange"
+        @handleSizeChange="handleSizeChange"
+        @handleCurrentChange="handleCurrentChange"
       ></edit-table>
     </el-dialog>
     <dialog-add-project
@@ -50,7 +50,7 @@
 </template>
 
 <script>
-  import { QUERY_DATA } from '@/store/Enums';
+  // import { QUERY_DATA } from '@/store/Enums';
   import { MessageBox } from 'element-ui';
   import dialogAddProject from './DialogAddProject.vue';
   import { getAddProjectList, handleUpdateProject, handleDeleteProject } from '../service/interactors';
@@ -86,13 +86,6 @@
           projectList: {}, // 物业项目
           shareRuleList: {}, // 分摊方案
         },
-        // queryField: {
-        queryField: {
-          page: 'pageNo',
-          limit: 'pageSize',
-        },
-        pageSizes: [10, 200, 300, 400, 500],
-        // },
 
         formData: {
           ref: null,
@@ -124,7 +117,10 @@
         /* ---------------------- table ---------------------*/
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
+        params: {
+          pageNo: 1,
+          pageSize: 10,
+        },
         selectRows: [],
         isLoading: false,
       };
@@ -158,6 +154,14 @@
         this.tableData = data.records;
         this.total = data.total;
         this.isLoading = false;
+      },
+      handleSizeChange(val) {
+        this.params.pageSize = val;
+        this.getTableList();
+      },
+      handleCurrentChange(val) {
+        this.params.pageNo = val;
+        this.getTableList();
       },
 
       // 表格操作
