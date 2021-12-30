@@ -362,6 +362,7 @@
       async handlePay() {
         const requestParam = await this.savePay();
         const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
+        const patTitle = '零星收费支付';
         const payData = {
           projectName: this.projectName,
           customerName: this.formData.data.customerName,
@@ -369,7 +370,9 @@
           chargeAmount: requestParam.amount,
           isCashPay: this.formData.data.isCashPay,
           serialNo,
-          qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${this.formData.data.projectId}`,
+          qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
+            this.formData.data.projectId
+          }&payTitle=${patTitle}`,
         };
         if (!this.formData.data.isCashPay) {
           // 存储支付参数-移动端使用
@@ -382,7 +385,7 @@
                 ownerName: this.formData.data.customerName,
               },
               requestParam,
-              chargeType: '预缴费',
+              chargeType: '零星收款',
             },
           });
         }

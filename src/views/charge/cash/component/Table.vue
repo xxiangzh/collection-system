@@ -57,13 +57,10 @@
           useSearch({ ...this.keywords, checkStatus: this.checkStatus });
           this.clearSelection();
         },
-        // immediate: true,
       },
     },
     mounted() {
       columnsObj.sendThis(this);
-      console.log(this.keywords, 'this.keywords');
-      // useSearch({ ...this.keywords, checkStatus: this.checkStatus });
     },
     data() {
       return {
