@@ -254,6 +254,7 @@
               isFullExport: this.isSelectAll,
               meterReadingIdList: this.ids,
             };
+            // console.log(params)
             this.$emit('behavior', evName, params);
             break;
           default:

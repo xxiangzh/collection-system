@@ -10,7 +10,7 @@
     top="30px"
   >
     <div>
-      <div class="project mb-25">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         应收明细 <span>{{ 1 }}</span> 条， 应收金额<span> {{ 100 }}</span>
@@ -73,6 +73,7 @@
   import { mapActions } from 'vuex';
   import Big from 'big.js';
   import ElmBadge from '@/components/Elm-badge/index.vue';
+  import { useProject } from '@/hooks/event/useProject';
   import AdjustAmount from './AdjustAmount.vue';
   import Pay from './Pay.vue';
   import { getReceivableMonthTotal } from '../service/interactors';
@@ -104,12 +105,12 @@
           },
           {
             label: '基本费',
-            prop: 'baseAmount',
+            prop: 'totalProductPayableAmount',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
-            prop: 'penaltyAmount',
+            prop: 'totalPenalPayableAmount',
             showOverflowTooltip: true,
           },
           {
@@ -220,6 +221,7 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        projectName: useProject().projectName,
       };
       if (this.form.type === 'uncollected') {
         this.columns.unshift({
@@ -241,28 +243,28 @@
       async getTableList(init) {
         this.loading = true;
 
-        let receivablePageType = '';
+        let queryTypeEnum = '';
         switch (this.form.type) {
           case 'receivable':
-            receivablePageType = 'RECEIVABLE_TOTAL_AMOUNT';
+            queryTypeEnum = 'RECEIVABLE_TOTAL_AMOUNT';
             break;
           case 'receipts':
-            receivablePageType = 'RECEIVED_TOTAL_AMOUNT';
+            queryTypeEnum = 'RECEIVED_TOTAL_AMOUNT';
             break;
           case 'uncollected':
-            receivablePageType = 'TOTAL_OWING_AMOUNT';
+            queryTypeEnum = 'TOTAL_OWING_AMOUNT';
             break;
           default:
             break;
         }
 
-        this.tableData = await getReceivableMonthTotal({
+        const { billDetails } = await getReceivableMonthTotal({
           chargeObjectId: this.form.chargeObjectId,
           chargeObjectType: this.form.chargeObjectType,
           projectId: this.form.projectId,
-          receivablePageType,
+          queryTypeEnum,
         });
-
+        this.tableData = billDetails;
         if (this.tableData.length) {
           // eslint-disable-next-line prefer-destructuring
           if (init) this.activeRow = this.tableData[0];

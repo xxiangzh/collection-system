@@ -18,7 +18,7 @@ const urls = {
   advancePay: 'chr/advanceaccount/charge',
   omsReq: 'open/pay/request',
   getLiquidated: '',
-  getReceivableMonthTotal: 'receivable/overview/normal/innerPage',
+  getReceivableMonthTotal: 'receivable/overview/bill',
   // getReceivableMonthDetail: 'receivable/overview/listByChargeObjectAndMonth',
   adjustReceivable: 'receivable/adjust/one',
   adjustLiquidated: 'penal/reductionByReceivableId',
