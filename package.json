@@ -62,7 +62,7 @@
     "vite-plugin-components": "^0.8.4",
     "vite-plugin-compression": "^0.2.5",
     "vite-plugin-mock": "^2.9.1",
-    "vite-plugin-style-import": "^1.4.1",
+    "vite-plugin-style-import": "1.0.1",
     "vite-plugin-svg-icons": "0.4.3",
     "vite-plugin-vue2": "^1.4.0",
     "vue-qr": "^3.2.2",
