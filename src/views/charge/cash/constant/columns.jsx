@@ -93,21 +93,24 @@ export default {
       width: 120,
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
-            <el-button
-              type="text"
-              size="medium"
-              disabled={row.checkStatus !== 'NOAPPROVE'}
-              on-click={() => vm.$emit('action', 'examine', row)}
-            >
-              审核
-            </el-button>
+        if (row.checkStatus !== 'NOAPPROVE') {
+          return (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          </div>
-        );
+          );
+        } else {
+          return (
+            <div>
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
+                审核
+              </el-button>
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+                日志
+              </el-button>
+            </div>
+          );
+        }
       },
     },
   ],
