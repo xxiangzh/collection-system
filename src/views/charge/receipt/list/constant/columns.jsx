@@ -1,3 +1,5 @@
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
 export const COLUMNS = [
   {
     label: '物业项目',
@@ -13,8 +15,11 @@ export const COLUMNS = [
   },
   {
     label: '收据状态',
-    prop: '',
+    prop: 'isEnabled',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <ElmBadge status={row.isEnabled ? 'success' : 'error'} text={row.isEnabled ? '已生效' : '已作废'} />;
+    },
   },
   {
     label: '业务单据号',

@@ -111,7 +111,9 @@
                       this.$set(
                         row,
                         'totalPrice',
-                        val && row.endDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(val, row.endDate) : 0
+                        val && row.endDate && !isEmpty(row.price)
+                          ? numberToFixed(row.price * this.getPriceMonth(val, row.endDate), 2)
+                          : 0
                       );
                       this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
@@ -159,7 +161,9 @@
                       this.$set(
                         row,
                         'totalPrice',
-                        val && row.startDate && !isEmpty(row.price) ? row.price * this.getPriceMonth(row.startDate, val) : 0
+                        val && row.startDate && !isEmpty(row.price)
+                          ? numberToFixed(row.price * this.getPriceMonth(row.startDate, val), 2)
+                          : 0
                       );
                       this.$route.meta.typeName !== 'add' && this.updateFee();
                     }}
@@ -210,14 +214,14 @@
                       )
                     }
                     onInput={(val) => {
-                      if ((isNum(val) || val === '') && val.length < 9) {
+                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
                         const matchVal = formatDecimal(val, 2, '+');
                         this.$set(row, column.property, matchVal);
                         this.$set(
                           row,
                           'totalPrice',
                           row.startDate && row.endDate && matchVal && matchVal !== '-'
-                            ? matchVal * this.getPriceMonth(row.startDate, row.endDate)
+                            ? numberToFixed(matchVal * this.getPriceMonth(row.startDate, row.endDate), 2)
                             : 0
                         );
                         this.$route.meta.typeName !== 'add' && this.updateFee();
@@ -258,7 +262,10 @@
                       )
                     }
                     onInput={(val) => {
-                      if ((isNum(val) || val === '') && val.length < 9) {
+                      if (
+                        (isNum(val) && parseFloat(val) < 100000000 * this.getPriceMonth(row.startDate, row.endDate)) ||
+                        val === ''
+                      ) {
                         const matchVal = formatDecimal(val, 2, '+');
                         this.$set(row, column.property, matchVal);
                       }
@@ -350,7 +357,12 @@
           return {
             ...item,
             receivableAmount: numberToFixed(finalAmount, 2),
-            adjustedReceivableAmount: numberToFixed(parseFloat(finalAmount + item.adjustAmount), 2),
+            adjustAmount:
+              parseFloat(item.adjustAmount) + parseFloat(finalAmount) < 0 ? 0 - parseFloat(finalAmount) : item.adjustAmount,
+            adjustedReceivableAmount:
+              parseFloat(item.adjustAmount) + parseFloat(finalAmount) < 0
+                ? 0
+                : numberToFixed(parseFloat(finalAmount) + parseFloat(item.adjustAmount), 2),
           };
         });
         this.$set(this.formData.data, 'previews', previews);
