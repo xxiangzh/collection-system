@@ -46,7 +46,7 @@ export async function saveChild(params) {
     await Api.baseApi({ ...params }, 'updateProduct');
     Message.success('修改成功');
   } else {
-    await Api.baseApi(params, 'saveProduct');
+    await Api.baseApi({ ...params }, 'saveProduct');
     Message.success('新增成功');
   }
   await getChildTable(params, params.resolve);

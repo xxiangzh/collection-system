@@ -14,7 +14,7 @@
       :data="tableData"
       :total="total"
       :highlight-current-row="false"
-      row-key="id"
+      :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
       :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       :showPagination="false"
       :load="load"

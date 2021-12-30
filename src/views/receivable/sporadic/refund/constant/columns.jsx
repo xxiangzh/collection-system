@@ -84,7 +84,22 @@ export default {
       label: '审核状态',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <ElmBadge status={row.checkStatus === 'CHECKED' ? 'success' : ''} text={row.checkStatusText} />,
+      render: (h, { row }) => {
+        switch (row.checkStatus) {
+          case 'NOAPPROVE':
+            row.collectionStatusText = '';
+            break;
+          case 'APPROVED':
+            row.collectionStatusText = 'success';
+            break;
+          case 'REJECTED':
+            row.collectionStatusText = 'error';
+            break;
+          default:
+            break;
+        }
+        return <ElmBadge status={row.collectionStatusText} text={row.checkStatusText} />;
+      },
     },
     {
       label: '收款时间',

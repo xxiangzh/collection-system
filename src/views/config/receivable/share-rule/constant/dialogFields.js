@@ -1,4 +1,42 @@
-export const RULES = {};
+const lessValidator = (rule, value, callback) => {
+  if (value > 10000) {
+    return callback(new Error('请输入小于10000的数值'));
+  }
+  callback();
+};
+
+export const RULES = {
+  startFloor: [
+    {
+      required: true,
+      validator: lessValidator,
+    },
+  ],
+  endFloor: [
+    {
+      required: true,
+      validator: lessValidator,
+    },
+  ],
+  startWeight: [
+    {
+      required: true,
+      validator: lessValidator,
+    },
+  ],
+  increasingFloorQuantity: [
+    {
+      required: true,
+      validator: lessValidator,
+    },
+  ],
+  increasingWeight: [
+    {
+      required: true,
+      validator: lessValidator,
+    },
+  ],
+};
 
 export const FIELD_LIST = [
   {
@@ -90,19 +128,23 @@ export const RADIO_FIELD_LIST = [
   {
     label: '起始楼层',
     value: 'startFloor',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入起始楼层',
     },
   },
   {
     label: '结束楼层',
     value: 'endFloor',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入结束楼层',
     },
   },
   {
@@ -112,6 +154,7 @@ export const RADIO_FIELD_LIST = [
     required: true,
     el: {
       controls: false,
+      precision: 2,
       clearable: true,
       placeholder: '请输入起始系数',
     },
@@ -119,10 +162,12 @@ export const RADIO_FIELD_LIST = [
   {
     label: '每递增楼层数',
     value: 'increasingFloorQuantity',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入每递增楼层数',
     },
   },
   {
@@ -132,6 +177,7 @@ export const RADIO_FIELD_LIST = [
     required: true,
     el: {
       controls: false,
+      precision: 2,
       clearable: true,
       placeholder: '请输入递增系数',
     },

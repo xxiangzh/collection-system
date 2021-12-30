@@ -59,7 +59,7 @@ export const COLUMNS_DIALOG = Object.freeze([
   },
   {
     label: '建筑面积',
-    prop: 'shareRatioBase',
+    prop: 'buildArea',
     // width: 80,
     showOverflowTooltip: true,
   },

@@ -25,7 +25,7 @@ const urls = {
   'meter-dialog-list': 'shareRule/getRelatedMeterPage',
   'receivable-share-detail': 'shareMonth/page',
   'falsify-detail': 'penal/page',
-  'falsify-customer': 'penal/customerPenalPage',
+  // 'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
   'config-collection-org': 'config/collection/config/listForProject',
   'config-collection-merchant': 'config/collection/config/listForTenant',
