@@ -72,16 +72,16 @@ export async function getReceivableMonthTotal(params) {
 }
 
 // 应收月份明细
-export async function getReceivableMonthDetail(params) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      const { data } = await Api.baseApi(params, 'getReceivableMonthDetail');
-      resolve(data);
-    } catch (error) {
-      reject(error);
-    }
-  });
-}
+// export async function getReceivableMonthDetail(params) {
+//   return new Promise(async (resolve, reject) => {
+//     try {
+//       const { data } = await Api.baseApi(params, 'getReceivableMonthDetail');
+//       resolve(data);
+//     } catch (error) {
+//       reject(error);
+//     }
+//   });
+// }
 
 // 获取违约金
 export async function getLiquidated(params) {
