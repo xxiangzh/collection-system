@@ -35,7 +35,6 @@
         :reserve-selection="true"
         row-key="id"
         @selection-change="handleSelectionChange"
-        @select-all="handleSelectionAll"
         key="meterReadingId"
       />
     </div>
@@ -251,7 +250,7 @@
           //   break;
           case 'export':
             const params = {
-              isFullExport: this.isSelectAll,
+              isFullExport: this.ids.length ? false : true,
               meterReadingIdList: this.ids,
             };
             this.$emit('behavior', evName, params);
@@ -263,15 +262,6 @@
       },
       async getTableList() {
         await this.getTableData();
-        this.$nextTick(() => {
-          if (this.isSelectAll) {
-            this.tableData.forEach((row) => {
-              this.$refs.multipleTable.toggleRowSelection(row, true);
-            });
-          } else {
-            this.$refs.multipleTable.clearSelection();
-          }
-        });
       },
 
       // 处理多选全选
@@ -283,9 +273,6 @@
       },
       handleSelectionChange(rows) {
         this.ids = rows.map((i) => i.meterReadingId);
-      },
-      handleSelectionAll() {
-        this.isSelectAll = !this.isSelectAll;
       },
       // 阶梯计价
       handlePriceDetail(row) {

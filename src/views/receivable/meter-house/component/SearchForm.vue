@@ -18,11 +18,11 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import dayjs from 'dayjs';
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
-  import dayjs from 'dayjs';
 
   export default {
     name: 'SearchForm',
