@@ -15,6 +15,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogLog from './component/DialogLog.vue';
+  import Api from './service/api';
 
   export default {
     components: {
@@ -46,11 +47,12 @@
        * @edit 修改
        * @delete 删除
        */
-      handleTable(action, row) {
+      async handleTable(action, row) {
         console.log(action, row);
         switch (action) {
           case 'edit':
-            this.uData = { ...row, isEdit: true };
+            const data = await Api.baseApi({ id: row.id }, 'details');
+            this.uData = { ...data, isEdit: true };
             this.dialogShow = true;
             break;
           case 'log':
