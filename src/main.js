@@ -12,6 +12,7 @@ import store from './store';
 // 全局注册element常用组件
 import './plugins/elem-ui';
 import '@poly/elm-ui/lib/elm-ui.css';
+
 // 全局样式
 import './styles/index.scss';
 

@@ -10,7 +10,7 @@
     top="30px"
   >
     <div>
-      <div class="project mb-25">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         应收明细 <span>{{ 1 }}</span> 条， 应收金额<span> {{ 100 }}</span>
@@ -73,9 +73,10 @@
   import { mapActions } from 'vuex';
   import Big from 'big.js';
   import ElmBadge from '@/components/Elm-badge/index.vue';
+  import { useProject } from '@/hooks/event/useProject';
   import AdjustAmount from './AdjustAmount.vue';
   import Pay from './Pay.vue';
-  import { getReceivableMonthTotal, getReceivableMonthDetail } from '../service/interactors';
+  import { getReceivableMonthTotal } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -98,18 +99,18 @@
         columns: [
           {
             label: '应收月份',
-            prop: 'receivablePeriod',
+            prop: 'receivableMonth',
             minWidth: '90',
             showOverflowTooltip: true,
           },
           {
             label: '基本费',
-            prop: 'receivableAmount',
+            prop: 'totalProductPayableAmount',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
-            prop: 'penalAmount',
+            prop: 'totalPenalPayableAmount',
             showOverflowTooltip: true,
           },
           {
@@ -119,38 +120,38 @@
           },
           {
             label: '已收金额',
-            prop: 'chargeAmount',
+            prop: 'receivedTotalAmount',
             showOverflowTooltip: true,
           },
           {
             label: '欠款',
-            prop: 'owingAmount',
+            prop: 'totalOwingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
-              return <span class={row.owingAmount ? 'waring-color' : ''}>{row.owingAmount}</span>;
+              return <span class={row.totalOwingAmount ? 'waring-color' : ''}>{row.totalOwingAmount}</span>;
             },
           },
         ],
         columnsDetail: [
           {
-            label: '收费类别',
-            prop: 'feeProductName',
+            label: '收费项',
+            prop: 'productName',
             showOverflowTooltip: true,
             minWidth: '120',
           },
           {
             label: '基本费',
-            prop: 'receivableAmount',
+            prop: 'baseAmount',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
-            prop: 'penalAmount',
+            prop: 'penaltyAmount',
             showOverflowTooltip: true,
           },
           {
             label: '应收小计',
-            prop: 'receivableAmountAndPenalAmount',
+            prop: 'receivableTotalAmount',
             showOverflowTooltip: true,
           },
           {
@@ -220,6 +221,7 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        projectName: useProject().projectName,
       };
       if (this.form.type === 'uncollected') {
         this.columns.unshift({
@@ -240,37 +242,55 @@
       },
       async getTableList(init) {
         this.loading = true;
-        this.tableData = await getReceivableMonthTotal(this.form);
-        this.loading = false;
+
+        let queryTypeEnum = '';
+        switch (this.form.type) {
+          case 'receivable':
+            queryTypeEnum = 'RECEIVABLE_TOTAL_AMOUNT';
+            break;
+          case 'receipts':
+            queryTypeEnum = 'RECEIVED_TOTAL_AMOUNT';
+            break;
+          case 'uncollected':
+            queryTypeEnum = 'TOTAL_OWING_AMOUNT';
+            break;
+          default:
+            break;
+        }
+
+        const { billDetails } = await getReceivableMonthTotal({
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectType: this.form.chargeObjectType,
+          projectId: this.form.projectId,
+          queryTypeEnum,
+        });
+        this.tableData = billDetails;
         if (this.tableData.length) {
           // eslint-disable-next-line prefer-destructuring
           if (init) this.activeRow = this.tableData[0];
+          // 设置单选
           this.setCurrent(this.activeRow);
+          // 计算总金额
           this.handleSelectionChange(this.tableData);
-          // debugger;
-          // await this.getReceivableMonthDetail(this.activeRow);
+          // 获取第一个详情table数据
+          this.handleCurrentChange(this.activeRow);
         }
+        this.loading = false;
       },
+
+      // 设置行状态
       setCurrent(row) {
         this.$refs.singleTable.setCurrentRow(row);
       },
+
       // 单选选择
       async handleCurrentChange(val) {
         // to do...val调了一次为null的情况
         if (!val) return false;
         this.activeRow = val;
-        // debugger;
-        this.getReceivableMonthDetail(val);
+        this.tableDetailData = val.receivableDetailsList;
       },
-      async getReceivableMonthDetail(val) {
-        // debugger;
-        this.loadingDetail = true;
-        this.tableDetailData = await getReceivableMonthDetail({
-          ...val,
-          receivableDate: val.receivableMonth,
-        });
-        this.loadingDetail = false;
-      },
+
       // 多选计算总额
       handleSelectionChange(rows) {
         this.amountTotal = rows.reduce((pre, cur) => {
@@ -280,6 +300,7 @@
           return pre.plus(cur.penalAmount || 0);
         }, Big(0));
       },
+
       // 处理表单点击事件
       handleClick(evName, row) {
         switch (evName) {

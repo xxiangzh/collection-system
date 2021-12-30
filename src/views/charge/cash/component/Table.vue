@@ -23,8 +23,8 @@
 </template>
 
 <script lang="jsx">
-  import { useSearch } from '@/hooks/event/useSearch';
   import { mapActions, mapState } from 'vuex';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import columnsObj from '../constant/columns';
 

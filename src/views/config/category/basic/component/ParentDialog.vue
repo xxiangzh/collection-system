@@ -79,7 +79,7 @@
       }
       this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({
         apiName: 'feeCategoriesTypeList',
-        alias: { label: 'name', value: 'code' },
+        alias: { label: 'name', value: 'type' },
       });
     },
     mounted() {
