@@ -1,5 +1,5 @@
 <template>
-  <div class="table" v-loading="isLoading">
+  <div class="detail-table" v-loading="isLoading">
     <elm-table
       border
       :columns="columns"
@@ -9,6 +9,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       max-height="540px"
+      :row-class-name="tableRowClassName"
       @pageChange="getTableData"
       @selection-change="(val) => this.$emit('action', 'checked', val)"
     />
@@ -52,6 +53,19 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      tableRowClassName({ row }) {
+        if (row.isRed) {
+          return 'table-row-red';
+        }
+        return '';
+      },
     },
   };
 </script>
+<style lang="scss">
+  .detail-table {
+    .el-table .table-row-red {
+      background-color: #fff1f4;
+    }
+  }
+</style>
