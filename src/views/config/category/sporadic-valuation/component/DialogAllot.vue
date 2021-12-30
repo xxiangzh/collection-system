@@ -32,7 +32,7 @@
         :tableData="tableData"
         :total="total"
         :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
+        :queryParams="queryField"
         max-height="550"
         :showPagination="showPagination"
         @pageChange="getTableList"
@@ -86,6 +86,13 @@
           projectList: {}, // 物业项目
           shareRuleList: {}, // 分摊方案
         },
+        // queryField: {
+        queryField: {
+          page: 'pageNo',
+          limit: 'pageSize',
+        },
+        pageSizes: [10, 200, 300, 400, 500],
+        // },
 
         formData: {
           ref: null,

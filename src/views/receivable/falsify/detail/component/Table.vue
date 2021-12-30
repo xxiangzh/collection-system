@@ -1,21 +1,13 @@
-<!--
- * @Author: your name
- * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-12-09 10:48:55
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
--->
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       违约金数量 <span>{{ statistData.penalSum }}</span> 条，金额<span> {{ statistData.penalAmount }}</span> 元；违约减免数<span>
         {{ statistData.reductionSum }}</span
       >
       条，金额<span> {{ statistData.reductionAmount }}</span>
       元
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -40,12 +32,12 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          penalAmount: state.statistics.statistData?.penalAmount || 0,
-          penalSum: state.statistics.statistData?.penalSum || 0,
-          reductionAmount: state.statistics.statistData?.reductionAmount || 0,
-          reductionSum: state.statistics.statistData?.reductionSum || 0,
-        }),
+        // statistData: (state) => ({
+        //   penalAmount: state.statistics.statistData?.penalAmount || 0,
+        //   penalSum: state.statistics.statistData?.penalSum || 0,
+        //   reductionAmount: state.statistics.statistData?.reductionAmount || 0,
+        //   reductionSum: state.statistics.statistData?.reductionSum || 0,
+        // }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -72,7 +64,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.canReduce === 0}
+                    disabled={`${row.canReduce}` === '1'}
                     on-click={() => this.$emit('action', 'reduction', row)}
                   >
                     减免

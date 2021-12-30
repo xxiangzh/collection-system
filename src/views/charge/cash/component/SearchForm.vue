@@ -43,17 +43,17 @@
                 endPlaceholder: '结束日期',
               },
             },
-            {
-              label: '审核状态',
-              value: 'checkStatus',
-              type: 'select',
-              list: 'approveList',
-              hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-            },
+            // {
+            //   label: '审核状态',
+            //   value: 'checkStatus',
+            //   type: 'select',
+            //   list: 'approveList',
+            //   hidden: true,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            // },
           ],
         },
       };

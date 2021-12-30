@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 17:57:32
- * @LastEditTime: 2021-12-23 14:10:50
+ * @LastEditTime: 2021-12-30 09:32:33
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\columns.jsx
@@ -10,7 +10,7 @@ import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     fixed: 'left',
     width: '130',
@@ -23,18 +23,18 @@ export const COLUMNS = [
     width: '130',
     showOverflowTooltip: true,
   },
-  {
-    label: '来源单据',
-    prop: 'penalSourceTypeText',
-    width: '100',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '来源单据号',
-    prop: 'penalSourceNo',
-    width: '130',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '来源单据',
+  //   prop: 'penalSourceTypeText',
+  //   width: '100',
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '来源单据号',
+  //   prop: 'penalSourceNo',
+  //   width: '130',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '业主名称',
     prop: 'ownerName',
@@ -60,10 +60,30 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '违约基数',
-    prop: 'amount',
+    label: '基本费',
+    prop: 'productName',
+    width: '100',
+    showOverflowTooltip: true,
+  },
+  // {
+  //   label: '违约基数',
+  //   prop: 'amount',
+  //   width: '90',
+  //   showOverflowTooltip: true,
+  // },
+  {
+    label: '开始时间',
+    // prop: 'penalDayNumber',
     width: '90',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}`}</span>,
+  },
+  {
+    label: '终止时间',
+    prop: 'penalDayNumber',
+    width: '90',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{`${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>,
   },
   {
     label: '违约天数',
@@ -95,13 +115,13 @@ export const COLUMNS = [
     width: '90',
     showOverflowTooltip: true,
   },
-  {
-    label: '违约时段',
-    prop: '',
-    width: '200',
-    render: (h, { row }) => (
-      <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}~${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>
-    ),
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '违约时段',
+  //   prop: '',
+  //   width: '200',
+  //   render: (h, { row }) => (
+  //     <span>{`${formatTime(row.startDate, '{y}-{m}-{d}')}~${formatTime(row.endDate, '{y}-{m}-{d}')}`}</span>
+  //   ),
+  //   showOverflowTooltip: true,
+  // },
 ];

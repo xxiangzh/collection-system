@@ -247,7 +247,6 @@
       },
 
       getListData(value) {
-        console.log(value, 'value');
         this.$emit('update:listQuery', { ...this.listQuery, ...value }).$emit('pageChange');
       },
 
