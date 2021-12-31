@@ -4,38 +4,40 @@
     <div class="table-content">
       <page-table @action="handleEvent" />
     </div>
-    <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
+    <dialog-product @action="handleEvent" :dialogData="dialogProductData" />
   </div>
 </template>
 
 <script>
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
-  import DialogForm from './component/DialogForm.vue';
-  // import Api from './service/api'
+  import DialogProduct from './component/DialogProduct.vue';
 
   export default {
     components: {
       SearchForm,
       pageTable,
-      DialogForm,
+      DialogProduct,
     },
     data() {
       return {
-        dialogFormData: {
+        dialogProductData: {
           show: false,
-          title: '',
-          type: '',
           data: {},
         },
       };
     },
     methods: {
       /**
+       * @productNamesDetail 收费项明细
        *
        */
       async handleEvent(type, value) {
         switch (type) {
+          case 'productNamesDetail':
+            this.dialogProductData.data = value;
+            this.dialogProductData.show = true;
+            break;
           default:
             console.log(value);
             break;

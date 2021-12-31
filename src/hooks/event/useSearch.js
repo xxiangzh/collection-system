@@ -24,11 +24,13 @@ export async function useSearch(keywords) {
     }
   });
 }
-export async function resetSearch(keywords) {
+export async function resetSearch(keywords, initProjectId = false) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { projectId } = useProject();
-      Object.assign(keywords, { projectId });
+      if (!initProjectId) {
+        const { projectId } = useProject();
+        Object.assign(keywords, { projectId });
+      }
       store.commit(`common/${SET_SEARCH_KEYS}`, keywords);
       /* 重置表格分页参数 */
       store.dispatch(`common/defaultQuery`, QUERY_DATA);
