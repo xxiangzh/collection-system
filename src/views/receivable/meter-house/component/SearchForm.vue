@@ -205,6 +205,7 @@
             this.formData.data.cityCode = '';
             this.formData.data.buildingId = '';
             this.formData.data.roomNo = '';
+            useSearch(this.formData.data);
             break;
           default:
             break;
