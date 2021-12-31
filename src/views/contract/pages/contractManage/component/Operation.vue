@@ -21,7 +21,7 @@
   import { mapState, mapActions } from 'vuex';
   import { SET_QUERY, SET_SEARCH_KEYS } from '@/store/mutation-types/common';
   import { QUERY_DATA } from '@/store/Enums';
-  import { useProject } from '@/hooks/event/useProject';
+  // import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
@@ -83,8 +83,8 @@
       async init() {
         // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
         this.params = QUERY_DATA;
-        const { projectId } = await useProject();
-        this.keywords.projectId = projectId;
+        // const { projectId } = await useProject();
+        // this.keywords.projectId = projectId;
         await this.getStatisticData();
         this.getTable();
         this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
