@@ -51,7 +51,7 @@
         console.log(action, row);
         switch (action) {
           case 'edit':
-            const data = await Api.baseApi({ id: row.id }, 'details');
+            const { data } = await Api.baseApi({ id: row.id }, 'details');
             this.uData = { ...data, isEdit: true };
             this.dialogShow = true;
             break;
