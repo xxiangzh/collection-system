@@ -265,5 +265,14 @@ export default {
     });
   },
 
+  // 获取楼层列表
+  floorList(data) {
+    return request({
+      url: `${core}/spc/building/listfloor`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
   // 获取业主详情
 };

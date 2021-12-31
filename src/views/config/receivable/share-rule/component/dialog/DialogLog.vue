@@ -22,9 +22,8 @@
         columns: [
           {
             label: '序号',
-            prop: 'id',
+            type: 'index',
             width: 50,
-            showOverflowTooltip: true,
           },
           {
             label: '操作摘要',

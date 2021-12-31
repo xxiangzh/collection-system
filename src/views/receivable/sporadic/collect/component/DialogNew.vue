@@ -120,9 +120,7 @@
           {
             label: '序号',
             width: 50,
-            render: (h, { row }) => {
-              return <span>{row.index}</span>;
-            },
+            type: 'index',
           },
           {
             label: '计价方案',
@@ -171,25 +169,35 @@
             render: (h, { row }) => {
               return (
                 <span>
-                  <el-input type="number" v-model={row.quantity} on-change={() => this.changeQty()}></el-input>
+                  <el-InputNumber
+                    style={'width: 67px;'}
+                    min={0}
+                    controls={false}
+                    v-model={row.quantity}
+                    on-blur={() => this.changeQty()}
+                  ></el-InputNumber>
                 </span>
               );
             },
-            showOverflowTooltip: true,
           },
           {
             label: '参考金额',
             render: (h, { row }) => {
               return <span>{row.referenceAmount || '-'}</span>;
             },
-            showOverflowTooltip: true,
           },
           {
             label: '实收金额',
             render: (h, { row }) => {
               return (
                 <span>
-                  <el-input type="number" v-model={row.amount} on-change={() => this.changeAmount(row)}></el-input>
+                  <el-InputNumber
+                    style={'width: 67px;'}
+                    min={0}
+                    controls={false}
+                    v-model={row.amount}
+                    on-blur={() => this.changeAmount(row)}
+                  ></el-InputNumber>
                 </span>
               );
             },
@@ -241,7 +249,13 @@
       // 添加过来的数据
       handleSelectRow(rows) {
         this.formData.data.chargeAmount = 0;
-        this.tableData = rows.map((el, index) => {
+        const list = [...this.tableData, ...rows];
+        const obj = {};
+        this.tableData = list.reduce((pre, cur) => {
+          obj[cur.id] ? '' : (obj[cur.id] = true && pre.push(cur));
+          return pre;
+        }, []);
+        this.tableData = this.tableData.map((el, index) => {
           return {
             ...el,
             index: index + 1,
@@ -340,7 +354,7 @@
         }
       },
 
-      // 保存并获取支付参数
+      // 支付并获取支付参数
       async savePay() {
         const details = this.tableData.map((el) => {
           return {
@@ -360,21 +374,22 @@
 
       // 支付
       async handlePay() {
-        const requestParam = await this.savePay();
-        const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
-        const patTitle = '零星收费支付';
-        const payData = {
-          projectName: this.projectName,
-          customerName: this.formData.data.customerName,
-          chargeObjectName: this.formData.data.chargeObjectName,
-          chargeAmount: requestParam.amount,
-          isCashPay: this.formData.data.isCashPay,
-          serialNo,
-          qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
-            this.formData.data.projectId
-          }&payTitle=${patTitle}`,
-        };
         if (!this.formData.data.isCashPay) {
+          const requestParam = await this.savePay();
+          const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
+          const patTitle = '零星收费支付';
+          const payData = {
+            projectName: this.projectName,
+            customerName: this.formData.data.customerName,
+            chargeObjectName: this.formData.data.chargeObjectName,
+            chargeAmount: this.formData.data.chargeAmount,
+            isCashPay: this.formData.data.isCashPay,
+            serialNo,
+            qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
+              this.formData.data.projectId
+            }&payTitle=${patTitle}`,
+          };
+          // 二维码支付
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: serialNo,
@@ -388,11 +403,23 @@
               chargeType: '零星收款',
             },
           });
+          this.dialogPayData = {
+            show: true,
+            ...payData,
+          };
+        } else {
+          const payData = {
+            projectName: this.projectName,
+            customerName: this.formData.data.customerName,
+            chargeObjectName: this.formData.data.chargeObjectName,
+            chargeAmount: this.formData.data.chargeAmount,
+            isCashPay: this.formData.data.isCashPay,
+          };
+          this.dialogPayData = {
+            show: true,
+            ...payData,
+          };
         }
-        this.dialogPayData = {
-          show: true,
-          ...payData,
-        };
         // this.$emit('input', false);
       },
 

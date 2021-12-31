@@ -54,10 +54,10 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus !== 'NOAPPROVE'}
+                    disabled={row.checkStatus !== 'NOCONFIRM'}
                     on-click={() => this.$emit('action', 'examine', row)}
                   >
-                    审核
+                    确认
                   </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     日志

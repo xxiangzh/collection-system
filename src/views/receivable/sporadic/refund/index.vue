@@ -94,7 +94,7 @@
               center: true,
             }).then(async () => {
               await handleRefund({
-                confirmResult: 'REJECTED',
+                confirmResult: 'CANCELED',
                 serialNos: [row.no],
               });
             });
@@ -108,7 +108,7 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        this.listTypeInfo.approveList = await useDictionary('COFMST');
       },
       handleEvent(ev, val) {
         switch (ev) {

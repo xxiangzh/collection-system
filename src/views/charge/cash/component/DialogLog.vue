@@ -19,9 +19,8 @@
         columns: [
           {
             label: '序号',
-            prop: 'projectName',
+            type: 'index',
             width: 50,
-            showOverflowTooltip: true,
           },
           {
             label: '操作摘要',

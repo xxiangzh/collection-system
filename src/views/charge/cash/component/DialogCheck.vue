@@ -10,7 +10,7 @@
     <div class="examine-dialog-content">
       <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
-      <div class="examine-dialog-item">审核条数：{{ dialogData.data.length }}</div>
+      <div class="examine-dialog-item">确认条数：{{ dialogData.data.length }}</div>
       <div class="examine-dialog-item">合计金额：{{ sum }}</div>
     </div>
     <span slot="footer" class="flex-center">
@@ -63,7 +63,7 @@
         switch (evName) {
           case 'save':
             const params = {
-              confirmResult: 'APPROVED',
+              confirmResult: 'CONFIRMED',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
             await handleConfirm(params);
@@ -71,7 +71,7 @@
             break;
           case 'reject':
             const data = {
-              confirmResult: 'REJECTED',
+              confirmResult: 'CANCELED',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
             await handleConfirm(data);

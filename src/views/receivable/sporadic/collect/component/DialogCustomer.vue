@@ -65,6 +65,7 @@
           data: {
             name: '',
             projectId: useProject().projectId,
+            isOnlyHouse: true,
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],

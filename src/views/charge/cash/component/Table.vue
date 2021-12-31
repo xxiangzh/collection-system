@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" @click="$emit('action', 'batchExamine')" v-if="checkStatus === 'NOAPPROVE'">批量审核</el-button>
+      <el-button type="primary" @click="$emit('action', 'batchExamine')" v-if="checkStatus === 'NOCONFIRM'">批量确认</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <elm-table

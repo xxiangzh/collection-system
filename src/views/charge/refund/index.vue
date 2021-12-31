@@ -62,7 +62,7 @@
       ...mapActions('selects', ['getSelectData']),
 
       /**
-       * @examine 审核
+       * @examine 确认
        * @logs 日志
        */
       handleClick(action, value) {
@@ -82,7 +82,7 @@
               ...this.dialogCheckData,
               ...value,
               show: true,
-              title: '退款审核',
+              title: '退款确认',
             };
             break;
           default:
@@ -92,8 +92,8 @@
 
       /* ---------------------- searchform 方法 ---------------------*/
       async getSelect() {
-        // 审核状态
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        // 确认状态
+        this.listTypeInfo.approveList = await useDictionary('COFMST');
       },
       handleEvent(ev, val) {
         switch (ev) {

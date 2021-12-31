@@ -27,7 +27,6 @@
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
     </div>
-    <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
     <dialog-share-obj v-if="shareNumVisible" v-model="shareNumVisible" :update-row="rowData"></dialog-share-obj>
     <dialog-share-account v-if="shareAccountVisible" v-model="shareAccountVisible" :update-row="rowData"></dialog-share-account>
   </div>
@@ -38,12 +37,10 @@
   import { MessageBox, Message } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
-  // import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from './constant/searchFields';
   import { getDefaultDate, handleCalculate } from './service/interactors';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import DialogLog from './component/DialogLog.vue';
   import DialogShareObj from './component/DialogShareObj.vue';
   import DialogShareAccount from './component/DialogShareAccount.vue';
 
@@ -52,14 +49,12 @@
       pageTable,
       // SearchForm,
       pageOperation,
-      DialogLog,
       DialogShareObj,
       DialogShareAccount,
     },
     data() {
       return {
         confirmVisible: false,
-        logVisible: false,
         shareNumVisible: false,
         shareAccountVisible: false,
         rowData: {},
@@ -111,9 +106,6 @@
         switch (action) {
           case 'computed':
             this.handleComputed();
-            break;
-          case 'log':
-            this.logVisible = true;
             break;
           case 'object':
             this.shareNumVisible = true;

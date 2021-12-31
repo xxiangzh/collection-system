@@ -15,8 +15,8 @@
       <div class="examine-dialog-item">备注：{{ dialogData.remark || '-' }}</div>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('APPROVED')">确认退款</el-button>
-      <el-button @click="handleClick('REJECTED')">驳回退款</el-button>
+      <el-button type="primary" @click="handleClick('CONFIRMED')">确认退款</el-button>
+      <el-button @click="handleClick('CANCELED')">驳回退款</el-button>
     </span>
   </el-dialog>
 </template>
