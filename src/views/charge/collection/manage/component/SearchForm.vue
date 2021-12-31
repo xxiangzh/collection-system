@@ -48,6 +48,7 @@
               el: {
                 clearable: true,
                 type: 'month',
+                valueFormat: 'yyyy-MM',
               },
             },
             {
