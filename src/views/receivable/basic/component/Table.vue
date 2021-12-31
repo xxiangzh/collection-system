@@ -64,11 +64,11 @@
             prop: 'customerName',
             render: (h, { row }) => {
               return (
-                <el-popover placement="right" width="400" trigger="hover">
+                <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
                   <el-table data={[row]} class="table">
                     <el-table-column property="customerName" label="客户名称"></el-table-column>
-                    <el-table-column property="ownerMobile" label="联系电话"></el-table-column>
-                    <el-table-column property="ownerWeChatNo" label="微信号"></el-table-column>
+                    <el-table-column property="mobile" label="联系电话"></el-table-column>
+                    <el-table-column property="wechatNo" label="微信号"></el-table-column>
                   </el-table>
                   <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
                     {row.customerName}
@@ -171,14 +171,11 @@
           },
           {
             label: '操作',
-            width: 170,
+            width: 80,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                    欠费明细
-                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
                     收预收款
                   </el-button>
@@ -187,6 +184,9 @@
             },
           },
         ],
+        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+        //     欠费明细
+        // </el-button>
         // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
         //   打印通知单
         // </el-button>
@@ -209,11 +209,21 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
+      ...mapActions('selects', ['getSelectData']),
       getTableList() {
         this.getTableData();
       },
       handleCommand({ row, clickKey }) {
         this.$emit('action', clickKey, row);
+      },
+      async getCustomerDetail(row) {
+        const data = await this.getSelectData({
+          apiName: 'customerDetail',
+          format: false,
+          params: { id: row.customerId, type: row.customerType },
+        });
+        this.$set(row, 'mobile', data.mobile);
+        this.$set(row, 'wechatNo', data.wechatNo);
       },
       // handleCellClick(row, column) {
       //   this.$emit('cell-click', row, column);

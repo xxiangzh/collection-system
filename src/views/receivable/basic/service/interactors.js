@@ -1,8 +1,8 @@
 // import store from '@/store';
 // import { Message, MessageBox } from 'element-ui';
-import { useProject } from '@/hooks/event/useProject';
 import { Message } from 'element-ui';
 import * as dayjs from 'dayjs';
+import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
 // 预收-收费项查询
@@ -35,29 +35,29 @@ export async function advancePay(params) {
   });
 }
 
-// oms支付
-export async function omsReq(params) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      const { data } = await Api.omsReq(params, 'omsReq');
-      resolve(data);
-    } catch (error) {
-      reject(error);
-    }
-  });
-}
+// // 常规现金收款
+// export async function cashPay(params) {
+//   return new Promise(async (resolve, reject) => {
+//     try {
+//       const { data } = await requestPayBill(params);
+//       resolve(data);
+//     } catch (error) {
+//       reject(error);
+//     }
+//   });
+// }
 
-// serPay 存储参数
-export async function setPay(params) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      const { data } = await Api.baseApi(params, 'setPay');
-      resolve(data);
-    } catch (error) {
-      reject(error);
-    }
-  });
-}
+// // serPay 存储参数
+// export async function setPay(params) {
+//   return new Promise(async (resolve, reject) => {
+//     try {
+//       const { data } = await setPaying(params);
+//       resolve(data);
+//     } catch (error) {
+//       reject(error);
+//     }
+//   });
+// }
 
 // 应收月份汇总
 export async function getReceivableMonthTotal(params) {
@@ -70,18 +70,6 @@ export async function getReceivableMonthTotal(params) {
     }
   });
 }
-
-// 应收月份明细
-// export async function getReceivableMonthDetail(params) {
-//   return new Promise(async (resolve, reject) => {
-//     try {
-//       const { data } = await Api.baseApi(params, 'getReceivableMonthDetail');
-//       resolve(data);
-//     } catch (error) {
-//       reject(error);
-//     }
-//   });
-// }
 
 // 获取违约金
 export async function getLiquidated(params) {

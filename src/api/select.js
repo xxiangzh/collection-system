@@ -265,5 +265,21 @@ export default {
     });
   },
 
-  // 获取业主详情
+  // 获取客户列表
+  customerList(data) {
+    return request({
+      url: `${core}/psn/customer/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
+  // 获取客户信息详情
+  customerDetail(data) {
+    return request({
+      url: `${core}/psn/customer/details`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };
