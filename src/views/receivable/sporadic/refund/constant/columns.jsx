@@ -129,7 +129,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'NOAPPROVE'}
+              disabled={row.checkStatus !== 'NOCONFIRM'}
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
