@@ -11,7 +11,7 @@ export default {
     {
       type: 'selection',
       width: '50px',
-      selectable: (row) => row.checkStatus === 'NOAPPROVE',
+      selectable: (row) => row.checkStatus === 'NOCONFIRM',
     },
     {
       label: '物业项目',
@@ -93,7 +93,7 @@ export default {
       width: 120,
       fixed: 'right',
       render: (h, { row }) => {
-        if (row.checkStatus !== 'NOAPPROVE') {
+        if (row.checkStatus !== 'NOCONFIRM') {
           return (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
@@ -103,7 +103,7 @@ export default {
           return (
             <div>
               <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
-                审核
+                确认
               </el-button>
               <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
                 日志

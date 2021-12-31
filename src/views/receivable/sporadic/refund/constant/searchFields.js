@@ -28,7 +28,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '审核状态',
+    label: '确认状态',
     value: 'checkStatus',
     type: 'select',
     list: 'approveList',

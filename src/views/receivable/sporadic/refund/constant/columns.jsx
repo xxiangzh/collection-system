@@ -78,21 +78,21 @@ export default {
       label: '收款人员',
       width: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.penalMoney || '-'}</span>,
+      render: (h, { row }) => <span>{row.payeeUser || '-'}</span>,
     },
     {
-      label: '审核状态',
+      label: '确认状态',
       width: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         switch (row.checkStatus) {
-          case 'NOAPPROVE':
+          case 'NOCONFIRM':
             row.collectionStatusText = '';
             break;
-          case 'APPROVED':
+          case 'CONFIRMED':
             row.collectionStatusText = 'success';
             break;
-          case 'REJECTED':
+          case 'CANCELED':
             row.collectionStatusText = 'error';
             break;
           default:
@@ -105,7 +105,7 @@ export default {
       label: '收款时间',
       width: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.refundTime || '-'}</span>,
+      render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     {
       label: '月结月份',
@@ -129,7 +129,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'NOAPPROVE'}
+              disabled={row.checkStatus !== 'NOCONFIRM'}
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
@@ -146,8 +146,7 @@ export default {
 export const COLUMNS_DETAIL = [
   {
     label: '序号',
-    prop: 'operation',
-    showOverflowTooltip: true,
+    type: 'index',
   },
   {
     label: '计价方案',

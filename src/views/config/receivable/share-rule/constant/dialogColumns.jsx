@@ -221,6 +221,7 @@ export const COLUMNS_METER_LIST = Object.freeze([
 export const COLUMNS_METER_ADD_LIST = Object.freeze([
   {
     type: 'selection',
+    selectable: (row) => !row.relationResult,
   },
   {
     label: '空间名称',

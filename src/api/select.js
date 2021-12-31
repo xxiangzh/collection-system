@@ -256,6 +256,15 @@ export default {
     });
   },
 
+  // 获取楼层列表
+  floorList(data) {
+    return request({
+      url: `${core}/spc/building/listfloor`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
   // 收费对象列表
   spaceList(data) {
     return request({

@@ -113,18 +113,31 @@ export const METER_ADD_LIST = [
 export const OBJECT_LIST = [
   {
     label: '楼栋单元',
-    value: 'buildingName',
-    type: 'input',
+    value: 'buildingId',
+    type: 'select',
+    list: 'buildingsList',
+    event: 'buildingId',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {
     label: '楼层',
     value: 'floorNo',
-    type: 'input',
+    type: 'select',
+    list: 'floorList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {

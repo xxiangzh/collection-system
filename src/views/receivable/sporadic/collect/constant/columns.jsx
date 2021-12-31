@@ -132,10 +132,8 @@ export default {
   sporadicColumns: [
     {
       label: '序号',
+      type: 'index',
       width: 50,
-      render: (h, { $index }) => {
-        return <span>{$index + 1}</span>;
-      },
     },
     {
       label: '计价方案',
@@ -318,8 +316,8 @@ export const COLUMNS_SPORADIC_LIST = [
 export const COLUMNS_DETAIL = [
   {
     label: '序号',
-    prop: 'operation',
-    showOverflowTooltip: true,
+    width: 50,
+    type: 'index',
   },
   {
     label: '计价方案',

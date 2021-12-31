@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-29 14:59:23
+ * @LastEditTime: 2021-12-31 15:32:18
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\constant\searchFields.js
@@ -33,7 +33,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '审核状态',
+    label: '确认状态',
     value: 'checkStatus',
     type: 'select',
     list: 'approveList',

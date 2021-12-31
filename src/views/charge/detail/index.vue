@@ -12,6 +12,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import NoEditTable from '@/components/NoEditTable/index.vue';
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
@@ -46,6 +47,7 @@
       };
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       /**
        * @red 红冲
        * @log 日志
@@ -85,6 +87,7 @@
               await handleRed({
                 serialNo: value.no,
               });
+              this.getTableData();
             });
             break;
           case 'examine':

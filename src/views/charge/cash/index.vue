@@ -46,27 +46,27 @@
         },
         logVisible: false,
         detailVisible: false,
-        checkStatus: 'NOAPPROVE',
+        checkStatus: 'NOCONFIRM',
         checkStatusData: [
           {
-            label: '待审核',
-            value: 'NOAPPROVE',
+            label: '未确认',
+            value: 'NOCONFIRM',
           },
           {
-            label: '已审核',
-            value: 'APPROVED',
+            label: '已确认',
+            value: 'CONFIRMED',
           },
           {
             label: '已驳回',
-            value: 'REJECTED',
+            value: 'CANCELED',
           },
         ],
       };
     },
     methods: {
       /**
-       * @examine 审核
-       * @batchExamine 批量审核
+       * @examine 确认
+       * @batchExamine 批量确认
        * checked 选中的数据
        * @logs 日志
        * @detail 查看详情
@@ -88,7 +88,7 @@
               ...this.dialogCheckData,
               data: [value],
               show: true,
-              title: '审核',
+              title: '确认',
             };
             break;
           case 'batchExamine':
@@ -99,7 +99,7 @@
             this.dialogCheckData = {
               ...this.dialogCheckData,
               show: true,
-              title: '批量审核',
+              title: '批量确认',
             };
             break;
           case 'checked':
