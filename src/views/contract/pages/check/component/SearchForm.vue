@@ -3,7 +3,7 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
-    :initSearch="false"
+    :initProjectId="true"
     @handleEvent="handleEvent"
   />
 </template>

@@ -256,15 +256,6 @@ export default {
     });
   },
 
-  // 收费对象列表
-  spaceList(data) {
-    return request({
-      url: `${core}/spc/space/list`,
-      method: 'post',
-      data: data || null,
-    });
-  },
-
   // 获取楼层列表
   floorList(data) {
     return request({
@@ -274,5 +265,30 @@ export default {
     });
   },
 
-  // 获取业主详情
+  // 收费对象列表
+  spaceList(data) {
+    return request({
+      url: `${core}/spc/space/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
+  // 获取客户列表
+  customerList(data) {
+    return request({
+      url: `${core}/psn/customer/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+
+  // 获取客户信息详情
+  customerDetail(data) {
+    return request({
+      url: `${core}/psn/customer/details`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };
