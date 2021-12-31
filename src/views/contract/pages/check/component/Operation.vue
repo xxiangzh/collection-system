@@ -60,7 +60,7 @@
       const { projectId } = await useProject();
       this.curTab = Object.values(this.tabArr)[0].value;
       this.params = { ...QUERY_DATA, checkStatus: this.curTab, projectId };
-      useSearch(this.params);
+      // useSearch(this.params);
     },
     methods: { useSearch },
   };
