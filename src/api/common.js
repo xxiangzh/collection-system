@@ -45,3 +45,21 @@ export async function handleReCheck(data) {
     data,
   });
 }
+
+// 常规现金收款
+export async function cashPay(data) {
+  return request({
+    url: `${base}/chr/charge/requestPayBill`,
+    method: 'post',
+    data,
+  });
+}
+
+// 存储支付参数
+export async function setPay(data) {
+  return request({
+    url: `${base}/chr/charge/setPaying`,
+    method: 'post',
+    data,
+  });
+}
