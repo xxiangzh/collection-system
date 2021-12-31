@@ -18,6 +18,7 @@
       return {
         listTypeInfo: {
           spaceList: [],
+          customerList: [],
         },
         formData: {
           ref: null,
@@ -25,6 +26,8 @@
             customerName: '',
             chargeObjectId: '',
             chargeObjectType: '',
+            customerId: '',
+            customerType: '',
           },
           fieldList: [
             {
@@ -43,8 +46,14 @@
             },
             {
               label: '客户名称',
-              value: 'customerName',
-              type: 'input',
+              value: 'customerId',
+              type: 'select',
+              list: 'customerList',
+              event: 'customerId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
@@ -55,6 +64,7 @@
     },
     async created() {
       this.getSpaceList(useProject().projectId);
+      this.getCustomerList(useProject().projectId);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -66,6 +76,9 @@
           case 'chargeObjectId':
             const data = this.listTypeInfo.spaceList[val];
             this.$refs.search.formData.data.chargeObjectType = data?.type;
+            break;
+          case 'customerId':
+            this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
             break;
           default:
             break;
@@ -81,6 +94,17 @@
         });
         this.$refs.search.formData.data.chargeObjectId = '';
         this.$refs.search.formData.data.chargeObjectType = '';
+      },
+
+      async getCustomerList(val) {
+        this.listTypeInfo.customerList = await this.getSelectData({
+          apiName: 'customerList',
+          params: { projectId: val },
+          keepRest: true,
+          alias: { label: 'name', value: 'id' },
+        });
+        this.$refs.search.formData.data.customerId = '';
+        this.$refs.search.formData.data.customerType = '';
       },
     },
   };

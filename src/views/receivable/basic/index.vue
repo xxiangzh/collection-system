@@ -90,21 +90,12 @@
             break;
           // 应收
           case 'receivable-total':
-            console.log('receivable-total');
-            this.uData = { ...row, type: 'receivable' };
-            this.dialogReceivableShow = true;
-            break;
-          // 已收
           case 'receipts-total':
-            console.log('receipts-total');
-            this.uData = { ...row, type: 'receipts' };
-            this.dialogReceivableShow = true;
-            break;
-          // 未收
           case 'uncollected':
           case 'arrearage-current':
           case 'arrearage-previous':
-            this.uData = { ...row, type: 'uncollected' };
+            console.log('receivable-total');
+            this.uData = { ...row, type: action };
             this.dialogReceivableShow = true;
             break;
           // 预收配置
