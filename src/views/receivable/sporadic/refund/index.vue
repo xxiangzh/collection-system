@@ -57,6 +57,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       /**
        * @withdraw 撤回
        * @log 日志
@@ -97,6 +98,7 @@
                 confirmResult: 'CANCELED',
                 serialNos: [row.no],
               });
+              await this.getTableData();
             });
             break;
           default:
