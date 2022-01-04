@@ -251,10 +251,6 @@
 
         // 支付金额
         this.form.amount = this.amount;
-        // 操作人
-        if (this.accountPayRequestParam) {
-          this.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-        }
 
         // 扫码支付
         if (evName === 'isScan') {
@@ -269,6 +265,8 @@
             remark: this.remark,
             isCashPay: false,
           });
+          // 操作人
+          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
           // 支付流水号
           this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
           // 支付二维码

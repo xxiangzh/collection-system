@@ -10,6 +10,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "build:test": "vite build --mode test",
+    "build:uat": "vite build --mode uat",
     "build:prod": "vite build --mode production",
     "serve": "vite preview",
     "lint": "eslint ./src --ext .js,.vue",
