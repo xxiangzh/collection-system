@@ -8,6 +8,7 @@ const baseUrl = () => {
     case 'mock':
       return '';
     default:
+      // return 'https://gateway-test.itianding.com';
       return 'http://192.168.18.108:8004';
   }
 };
