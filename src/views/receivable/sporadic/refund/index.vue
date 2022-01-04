@@ -80,7 +80,7 @@
               show: true,
               title: '查看收费详情',
               params: {
-                serialNo: row.no,
+                serialNo: row.chargeSerialNo,
               },
               type: action,
               columns: COLUMNS_DETAIL,
