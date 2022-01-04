@@ -12,7 +12,7 @@
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
-        <el-button @click="handleBatchMinus" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
+        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
       </div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
