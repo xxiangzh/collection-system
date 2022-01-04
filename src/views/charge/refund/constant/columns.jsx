@@ -1,77 +1,120 @@
-export const COLUMNS = [
-  {
-    label: '物业项目',
-    prop: 'projectName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务单据号',
-    prop: 'no',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务类型',
-    render: (h, { row }) => <span>{row.businessCode ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
+let vm = null;
+const sendThis = (_this) => {
+  vm = _this;
+};
+
+export default {
+  sendThis,
+  COLUMNS: [
+    {
+      label: '物业项目',
+      prop: 'projectName',
+      showOverflowTooltip: true,
+    },
+    {
+      label: '业务单据号',
+      prop: 'no',
+      showOverflowTooltip: true,
+    },
+    {
+      label: '业务类型',
+      render: (h, { row }) => <span>{row.businessCode ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '收费项',
+      width: 130,
+      render: (h, { row }) => {
+        return (
+          <div>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              查看详情
+            </el-button>
+          </div>
+        );
+      },
+    },
+    {
+      label: '收费对象',
+      render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '客户名称',
+      render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '手机号',
+      render: (h, { row }) => <span>{row.customerMobile ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '实收金额',
+      render: (h, { row }) => <span>{row.collectAmount ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '退款金额',
+      render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '付款方式',
+      render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '收款人员',
+      render: (h, { row }) => <span>{row.payeeUser ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '退款状态',
+      render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '创建时间',
+      render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '月结月份',
+      render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '备注',
+      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+  ],
+};
+
+export const COLUMNS_DETAIL = [
   {
     label: '收费项',
-    render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+    prop: 'projectName',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '收费对象',
-    render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+    label: '基本费',
+    prop: 'amount',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '客户名称',
-    render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
+    label: '违约金',
+    prop: 'penal',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '手机号',
-    render: (h, { row }) => <span>{row.customerMobile ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '实收金额',
-    render: (h, { row }) => <span>{row.collectAmount ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '退款金额',
-    render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '付款方式',
-    render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收款人员',
-    render: (h, { row }) => <span>{row.payeeUser ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '退款状态',
-    render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '创建时间',
-    render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '月结月份',
-    render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '备注',
-    render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+    label: '应收小计',
+    prop: 'totalAmount',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
 ];

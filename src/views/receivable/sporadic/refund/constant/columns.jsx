@@ -24,7 +24,6 @@ export default {
     },
     {
       label: '收费详情',
-      prop: 'businessTypeText',
       width: 130,
       render: (h, { row }) => {
         return (

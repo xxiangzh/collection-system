@@ -5,7 +5,6 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
-      labelWidth="90px"
       @handleEvent="handleEvent"
       @handleResult="getTableRestData"
       @init="getTableRestData"
@@ -36,7 +35,9 @@
   import { mapActions } from 'vuex';
   import { MessageBox, Message } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
-  import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
+  import { useSearch } from '@/hooks/event/useSearch';
+  import { QUERY_DATA } from '@/store/Enums';
+  import { SET_QUERY } from '@/store/mutation-types/common';
   import { FIELD_LIST } from './constant/searchFields';
   import { getDefaultDate, handleCalculate } from './service/interactors';
   import pageTable from './component/Table.vue';
@@ -45,6 +46,7 @@
   import DialogShareAccount from './component/DialogShareAccount.vue';
 
   export default {
+    name: 'ShareDetail',
     components: {
       pageTable,
       // SearchForm,
@@ -82,17 +84,27 @@
         // #endregion
       };
     },
-    created() {
-      this.getSelect();
+    async created() {
+      await this.getSelect();
+      const { projectId } = await useProject();
+      this.params = { ...QUERY_DATA, state: this.curTab, projectId };
     },
     computed: {
-      keywords: {
+      params: {
         get() {
-          return this.$store.state.common.keywords;
+          return this.$store.state.common.tableQuery;
         },
         set(value) {
-          this.$store.commit(`common/${SET_SEARCH_KEYS}`, value);
+          this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+    },
+    watch: {
+      curTab: {
+        handler(val) {
+          this.formData.data.state = val;
+        },
+        immediate: true,
       },
     },
     methods: {
@@ -166,10 +178,9 @@
         }
       },
 
-      tabClick(tab) {
-        this.keywords.state = tab.name;
-        this.formData.data = { ...this.formData.data, state: tab.name };
-        this.getTableData(this.keywords);
+      tabClick() {
+        this.params = { ...this.params, state: this.curTab };
+        useSearch(this.params);
       },
       // #endregion
     },
