@@ -85,7 +85,7 @@
       .el-submenu {
         // 一级父级
         margin: 0 15px;
-        border-bottom: 1px solid #d6dade;
+        border-bottom: 1px solid #eeeeee;
         // 一级title
         .el-submenu__title {
           padding-left: 0px !important;
@@ -101,13 +101,13 @@
             border-bottom: 0px;
             margin: 0 0px;
             &.is-opened {
-              border-bottom: 1px solid #d6dade;
+              border-bottom: 1px solid #eeeeee;
             }
             // 二级title
             .el-submenu__title {
               font-weight: 400;
               font-size: 14px;
-              padding-left: 20px !important;
+              padding-left: 28px !important;
               &:hover,
               &:focus {
                 background: #fff !important;
@@ -138,7 +138,7 @@
 
       &:last-child {
         .is-opened {
-          border-bottom: 0px solid #d6dade;
+          border-bottom: 0px solid #eeeeee;
         }
       }
 
@@ -173,6 +173,7 @@
       }
       .el-menu-item.is-active {
         background: $menuActiveBg !important;
+        font-weight: bolder;
       }
 
       // .el-submenu:hover,
@@ -223,7 +224,7 @@
   }
 
   .el-scrollbar {
-    height: 100%;
+    height: calc(100% - 60px);
   }
 
   // 收缩菜单样式
