@@ -5,6 +5,7 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     ref="search"
+    @init="init"
   />
 </template>
 
@@ -62,12 +63,12 @@
         },
       };
     },
-    async created() {
-      this.getSpaceList(useProject().projectId);
-      this.getCustomerList(useProject().projectId);
-    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async init() {
+        this.getSpaceList(useProject().projectId);
+        this.getCustomerList(useProject().projectId);
+      },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
