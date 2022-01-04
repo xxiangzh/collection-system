@@ -42,11 +42,11 @@
 </script>
 <style lang="scss" scoped>
   .page-title {
-    font-size: 18px;
+    font-size: 16px;
     font-family: PingFangSC-Medium, PingFang SC;
     font-weight: 600;
     color: #1b355a;
-    line-height: 28px;
+    line-height: 21px;
     margin-top: 8px;
   }
 </style>
