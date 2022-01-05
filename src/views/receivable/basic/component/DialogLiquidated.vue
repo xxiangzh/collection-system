@@ -106,6 +106,7 @@
         ...this.form,
         ...this.updateRow,
         projectName: useProject().projectName,
+        projectId: useProject().projectId,
       };
     },
     methods: {

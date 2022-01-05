@@ -81,27 +81,27 @@
           {
             label: '应收总额',
             showOverflowTooltip: true,
-            prop: 'receivableTotalAmount',
+            prop: 'totalPayableAmount',
             render: (h, { row }) =>
-              row.sum.receivableTotalAmount !== 0 ? (
+              row.totalPayableAmount !== 0 ? (
                 <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
-                  {row.sum.receivableTotalAmount}
+                  {row.totalPayableAmount}
                 </el-button>
               ) : (
-                <span>{row.sum.receivableTotalAmount}</span>
+                <span>{row.totalPayableAmount}</span>
               ),
           },
           {
             label: '实收总额',
-            prop: 'receivedTotalAmount',
+            prop: 'totalPaidAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.receivedTotalAmount !== 0 ? (
+              row.totalPaidAmount !== 0 ? (
                 <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
-                  {row.sum.receivedTotalAmount}
+                  {row.totalPaidAmount}
                 </el-button>
               ) : (
-                <span>{row.sum.receivedTotalAmount}</span>
+                <span>{row.totalPaidAmount}</span>
               ),
           },
           {
@@ -109,64 +109,64 @@
             prop: 'advanceBalanceAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.advanceBalanceAmount !== 0 ? (
+              row.advanceBalanceAmount !== 0 ? (
                 <el-button type="text" on-click={() => this.$emit('action', 'advance-balance', row)}>
-                  {row.sum.advanceBalanceAmount}
+                  {row.advanceBalanceAmount}
                 </el-button>
               ) : (
-                <span>{row.sum.advanceBalanceAmount}</span>
+                <span>{row.advanceBalanceAmount}</span>
               ),
           },
           {
             label: '本月欠费',
-            prop: 'currentOwingAmount',
+            prop: 'currentMonthPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.currentOwingAmount !== 0 ? (
+              row.currentMonthPendingAmount !== 0 ? (
                 <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
-                  {row.sum.currentOwingAmount}
+                  {row.currentMonthPendingAmount}
                 </span>
               ) : (
-                <span>{row.sum.currentOwingAmount}</span>
+                <span>{row.currentMonthPendingAmount}</span>
               ),
           },
           {
             label: '往月欠费',
-            prop: 'previousOwingAmount',
+            prop: 'previousMonthPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.previousOwingAmount !== 0 ? (
+              row.previousMonthPendingAmount !== 0 ? (
                 <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
-                  {row.sum.previousOwingAmount}
+                  {row.previousMonthPendingAmount}
                 </span>
               ) : (
-                <span>{row.sum.previousOwingAmount}</span>
+                <span>{row.previousMonthPendingAmount}</span>
               ),
           },
           {
             label: '违约金',
-            prop: 'penaltyAmount',
+            prop: 'penaltyPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.penaltyAmount !== 0 ? (
+              row.penaltyPendingAmount !== 0 ? (
                 <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
-                  {row.sum.penaltyAmount}
+                  {row.penaltyPendingAmount}
                 </span>
               ) : (
-                <span>{row.sum.penaltyAmount}</span>
+                <span>{row.penaltyPendingAmount}</span>
               ),
           },
           {
             label: '未收合计',
-            prop: 'totalOwingAmount',
+            prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.sum.totalOwingAmount !== 0 ? (
+              row.totalPendingAmount !== 0 ? (
                 <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
-                  {row.sum.totalOwingAmount}
+                  {row.totalPendingAmount}
                 </span>
               ) : (
-                <span>{row.sum.totalOwingAmount}</span>
+                <span>{row.totalPendingAmount}</span>
               ),
           },
           {
