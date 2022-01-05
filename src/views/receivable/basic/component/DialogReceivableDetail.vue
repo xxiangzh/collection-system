@@ -12,7 +12,7 @@
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
-        <el-button @click="handleBatchMinus" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
+        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
       </div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
@@ -254,6 +254,7 @@
         ...this.form,
         ...this.updateRow,
         projectName: useProject().projectName,
+        projectId: useProject().projectId,
       };
 
       switch (this.form.type) {
@@ -317,19 +318,19 @@
 
         switch (this.form.type) {
           case 'receivable-total':
-            this.statistics = `应收明细${this.total}条，应收金额${this.form.sum.receivableTotalAmount}元`;
+            this.statistics = `应收明细${this.total}条，应收金额${this.form.totalPayableAmount}元`;
             break;
           case 'receipts-total':
-            this.statistics = `已收明细${this.total}条，已收金额${this.form.sum.receivedTotalAmount}元`;
+            this.statistics = `已收明细${this.total}条，已收金额${this.form.totalPaidAmount}元`;
             break;
           case 'uncollected':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.sum.totalOwingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.totalPendingAmount}元`;
             break;
           case 'arrearage-current':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.sum.currentOwingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.currentMonthPendingAmount}元`;
             break;
           case 'arrearage-previous':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.sum.previousOwingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.previousMonthPendingAmount}元`;
             break;
           default:
             break;
@@ -396,7 +397,7 @@
               curProjectInfo: {
                 projectName: this.form.projectName, // 项目名称
                 chargeObjectName: this.form.chargeObjectFullName, // 楼栋房屋
-                ownerName: this.form.customerName, // 客户名称
+                customerName: this.form.customerName, // 客户名称
               },
               requestParam: {
                 isPayPenal: true, // 是否勾选总违约金

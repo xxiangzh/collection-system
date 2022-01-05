@@ -32,7 +32,7 @@ export const FIELD_LIST = [
   },
   {
     label: '上次月结时间',
-    value: 'lastCloseTime',
+    value: 'periodStartTime',
     type: 'input',
     el: {
       disabled: true,
@@ -40,7 +40,7 @@ export const FIELD_LIST = [
   },
   {
     label: '当前月结时间',
-    value: 'closeMonth',
+    value: 'periodEndTime',
     type: 'date',
     required: true,
     el: {
@@ -89,7 +89,7 @@ export const FIELD_LIST_ENABLE = [
   },
   {
     label: '上次月结时间',
-    value: 'lastCloseTime',
+    value: 'periodStartTime',
     type: 'input',
     el: {
       disabled: true,
@@ -97,7 +97,7 @@ export const FIELD_LIST_ENABLE = [
   },
   {
     label: '当前月结时间',
-    value: 'closeMonth',
+    value: 'periodEndTime',
     type: 'date',
     required: true,
     el: {

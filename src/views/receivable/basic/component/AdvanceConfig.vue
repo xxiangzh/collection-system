@@ -145,6 +145,7 @@
         ...this.form,
         ...this.updateRow,
         projectName: useProject().projectName,
+        projectId: useProject().projectId,
       };
       this.isLoading = true;
       const res = await advanceDetails({
@@ -251,10 +252,6 @@
 
         // 支付金额
         this.form.amount = this.amount;
-        // 操作人
-        if (this.accountPayRequestParam) {
-          this.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-        }
 
         // 扫码支付
         if (evName === 'isScan') {
@@ -269,6 +266,8 @@
             remark: this.remark,
             isCashPay: false,
           });
+          // 操作人
+          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
           // 支付流水号
           this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
           // 支付二维码
@@ -281,7 +280,7 @@
               curProjectInfo: {
                 projectName: this.form.projectName, // 项目名称
                 chargeObjectName: this.form.chargeObjectFullName, // 楼栋房屋
-                ownerName: this.form.customerName, // 客户名称
+                customerName: this.form.customerName, // 客户名称
               },
               requestParam,
               chargeType: '预缴费',

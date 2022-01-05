@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-16 17:42:15
- * @LastEditTime: 2021-12-29 19:40:03
+ * @LastEditTime: 2022-01-04 14:10:42
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\sporadic\collect\constant\searchFields.js
@@ -86,10 +86,11 @@ export const FIELD_DIALOG_LIST = [
   {
     label: '收款金额',
     value: 'chargeAmount',
-    type: 'input',
-    // required: true,
+    type: 'inputNumber',
     el: {
       disabled: true,
+      precision: 2,
+      controls: false,
     },
   },
   {

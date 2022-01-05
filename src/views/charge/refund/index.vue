@@ -18,6 +18,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
+  import { COLUMNS_DETAIL } from './constant/columns';
 
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
@@ -75,6 +76,19 @@
               },
               showPagination: false,
               typeName: 'charge-logs',
+            };
+            break;
+          case 'detail':
+            this.dialogLogData = {
+              show: true,
+              title: '收费项明细',
+              params: {
+                serialNo: value.chargeSerialNo,
+              },
+              columns: COLUMNS_DETAIL,
+              showPagination: false,
+              typeName: 'charge-detail',
+              type: action,
             };
             break;
           case 'examine':
