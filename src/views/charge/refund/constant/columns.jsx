@@ -95,7 +95,7 @@ export default {
 export const COLUMNS_DETAIL = [
   {
     label: '收费项',
-    prop: 'projectName',
+    prop: 'productName',
     minWidth: 150,
     showOverflowTooltip: true,
   },
