@@ -6,6 +6,7 @@
     class="normal-dialog arrearage"
     :visible.sync="dialogVisible"
     width="800px"
+    top="30px"
   >
     <elm-table
       border
@@ -16,6 +17,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      maxHeight="600px"
     />
   </el-dialog>
 </template>
@@ -53,9 +55,9 @@
     methods: {
       ...mapActions('logs', ['getlogsData']),
       async getTableList() {
-        const { records, total } = await this.getlogsData({ params: { ...this.params, id: this.updateRow.id || 0 } });
-        this.tableData = records;
-        this.total = total;
+        const data = await this.getlogsData({ params: { ...this.params, id: this.updateRow.id || 0 } });
+        this.tableData = data;
+        this.total = 0;
       },
       handleClick(evName) {
         switch (evName) {
