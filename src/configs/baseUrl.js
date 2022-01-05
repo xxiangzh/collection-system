@@ -61,7 +61,7 @@ export const ownerMobileUrl = () => {
     case 'localhost':
       return 'http://192.168.18.108:6008/';
     default:
-      return 'http://192.168.18.108:6008/';
+      return 'https://owner-test.itianding.com/';
   }
 };
 

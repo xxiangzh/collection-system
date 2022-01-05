@@ -396,7 +396,7 @@
               curProjectInfo: {
                 projectName: this.form.projectName, // 项目名称
                 chargeObjectName: this.form.chargeObjectFullName, // 楼栋房屋
-                ownerName: this.form.customerName, // 客户名称
+                customerName: this.form.customerName, // 客户名称
               },
               requestParam: {
                 isPayPenal: true, // 是否勾选总违约金
