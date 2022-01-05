@@ -12,7 +12,6 @@
 
 <script>
   import { mapState } from 'vuex';
-  import { formatTime } from '@/utils/util';
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
@@ -77,7 +76,7 @@
               type,
               show: true,
               title: '生成月结',
-              data: { ...value, closeMonth: formatTime(new Date()) },
+              data: value,
               fieldList: FIELD_LIST_ENABLE,
             };
             break;
@@ -92,9 +91,11 @@
             };
             break;
           case 'save':
-            const { id, openType, isEnabled, closeMonth, projectId } = value;
+            const { id, openType, isEnabled, periodStartTime, periodEndTime, closeMonth, projectId } = value;
             await handleSave(
-              isEnabled ? { id, openType } : { id, closeMonth, projectId, tenantId: this.userData.tenantId },
+              isEnabled
+                ? { id, openType }
+                : { id, periodStartTime, periodEndTime, closeMonth, projectId, tenantId: this.userData.tenantId },
               this.dialogFormData.type
             );
             this.dialogFormData.show = false;
