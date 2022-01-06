@@ -55,6 +55,10 @@ const urls = {
 
 export default {
   pageList(data, type) {
+    if (type === 'config-basic-config') {
+      data.orderBuzCode = '01';
+    }
+
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
