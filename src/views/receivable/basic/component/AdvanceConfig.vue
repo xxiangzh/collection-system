@@ -13,7 +13,7 @@
       <svg-icon name="warning"></svg-icon>
       收款金额不能低于欠款金额
     </div>
-    <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
+    <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
     <div>
       <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
         <el-checkbox-group v-model="checkboxActive" @change="handleCheckboxChange" v-if="data && data.length">
@@ -150,7 +150,7 @@
       this.isLoading = true;
       const res = await advanceDetails({
         chargeObjectId: this.form.chargeObjectId,
-        chargeObjectName: this.form.chargeObjectFullName,
+        chargeObjectName: this.form.chargeObjectName,
         chargeObjectType: this.form.chargeObjectType,
         projectId: this.form.projectId,
       });
@@ -279,7 +279,7 @@
             payingContext: {
               curProjectInfo: {
                 projectName: this.form.projectName, // 项目名称
-                chargeObjectName: this.form.chargeObjectFullName, // 楼栋房屋
+                chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
                 customerName: this.form.customerName, // 客户名称
               },
               requestParam,

@@ -11,7 +11,7 @@
   >
     <div>
       <div class="project mb-15 flex-between">
-        <div>{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
+        <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
         <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
       </div>
       <div class="sub-descript">
@@ -214,7 +214,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.penalPayableAmount}
+                    disabled={!row.penalPayableAmount || (!row.productPendingAmount && !row.penalPendingAmount)}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -260,23 +260,23 @@
       switch (this.form.type) {
         case 'receivable-total':
           this.dialogTitle = '应收合计';
-          this.queryTypeEnum = 'RECEIVABLE_TOTAL_AMOUNT';
+          this.queryTypeEnum = 'TOTAL_PAYABLE';
           break;
         case 'receipts-total':
           this.dialogTitle = '实收合计';
-          this.queryTypeEnum = 'RECEIVED_TOTAL_AMOUNT';
+          this.queryTypeEnum = 'TOTAL_PAID';
           break;
         case 'uncollected':
           this.dialogTitle = '未收合计';
-          this.queryTypeEnum = 'TOTAL_OWING_AMOUNT';
+          this.queryTypeEnum = 'TOTAL_PENDING';
           break;
         case 'arrearage-current':
           this.dialogTitle = '本月欠费';
-          this.queryTypeEnum = 'CURRENT_OWING_AMOUNT';
+          this.queryTypeEnum = 'CURRENT_MONTH_PENDING';
           break;
         case 'arrearage-previous':
           this.dialogTitle = '往月欠费';
-          this.queryTypeEnum = 'PREVIOUS_OWING_AMOUNT';
+          this.queryTypeEnum = 'PREVIOUS_MONTH_PENDING';
           break;
         default:
           break;
@@ -396,7 +396,8 @@
               // 用于显示在支付页
               curProjectInfo: {
                 projectName: this.form.projectName, // 项目名称
-                chargeObjectName: this.form.chargeObjectFullName, // 楼栋房屋
+                projectId: this.form.projectId, // 项目ID
+                chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
                 customerName: this.form.customerName, // 客户名称
               },
               requestParam: {

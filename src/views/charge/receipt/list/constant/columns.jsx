@@ -71,11 +71,11 @@ export const COLUMNS = [
     prop: 'createTime',
     showOverflowTooltip: true,
   },
-  {
-    label: '备注',
-    prop: 'remark',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '备注',
+  //   prop: 'remark',
+  //   showOverflowTooltip: true,
+  // },
 ];
 
 export const COLUMNS_PRODUCT = [

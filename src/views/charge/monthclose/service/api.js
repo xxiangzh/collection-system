@@ -7,6 +7,7 @@ const urls = {
   add: 'chr/monthclose/save',
   enable: 'chr/monthclose/enable',
   disable: 'chr/monthclose/disable',
+  getLast: 'chr/monthclose/getLast',
 };
 
 export default {

@@ -1,20 +1,20 @@
 export const RULES = {};
 
 export const FIELD_LIST = [
-  {
-    label: '所在城市',
-    value: 'cityCode',
-    type: 'select',
-    event: 'cityList',
-    list: 'cityList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '所在城市',
+  //   value: 'cityCode',
+  //   type: 'select',
+  //   event: 'cityList',
+  //   list: 'cityList',
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '物业项目',
     value: 'projectId',
