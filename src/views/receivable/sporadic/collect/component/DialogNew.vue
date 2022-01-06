@@ -153,6 +153,15 @@
           {
             label: '单价',
             render: (h, { row }) => {
+              if (row.valuationType === 'LADDER') {
+                return (
+                  <span>
+                    {JSON.parse(row?.ladderPrice || '[]')
+                      .map((item) => item.price)
+                      .join(',') || '-'}
+                  </span>
+                );
+              }
               return <span>{row.price || '-'}</span>;
             },
             showOverflowTooltip: true,
@@ -194,6 +203,7 @@
                   <el-InputNumber
                     style={'width: 67px;'}
                     min={0}
+                    precision={2}
                     controls={false}
                     v-model={row.amount}
                     on-blur={() => this.changeAmount(row)}
@@ -301,10 +311,11 @@
 
       // 修改金额时
       changeAmount() {
-        this.formData.data.chargeAmount = 0;
+        let total = 0;
         this.tableData.forEach((el) => {
-          this.formData.data.chargeAmount += el.amount * 1;
+          total += el.amount * 1;
         });
+        this.formData.data.chargeAmount = total;
       },
 
       // 修改数量时

@@ -9,6 +9,9 @@
 
 <script>
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { QUERY_DATA } from '@/store/Enums';
+  import { useProject } from '@/hooks/event/useProject';
+  import { SET_QUERY } from '@/store/mutation-types/common';
 
   export default {
     name: 'SearchForm',
@@ -43,31 +46,32 @@
                 endPlaceholder: '结束日期',
               },
             },
-            // {
-            //   label: '审核状态',
-            //   value: 'checkStatus',
-            //   type: 'select',
-            //   list: 'approveList',
-            //   hidden: true,
-            //   defaultProps: {
-            //     label: 'label',
-            //     value: 'value',
-            //   },
-            // },
           ],
         },
       };
     },
-    created() {
+    async created() {
       this.init();
+      const { projectId } = await useProject();
+      this.params = { ...QUERY_DATA, checkStatus: this.checkStatus, projectId };
     },
 
     watch: {
       checkStatus: {
         handler(val) {
-          this.formData.data.checkStatus = val;
+          this.params = { ...this.params, checkStatus: val };
         },
         immediate: true,
+      },
+    },
+    computed: {
+      params: {
+        get() {
+          return this.$store.state.common.tableQuery;
+        },
+        set(value) {
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
       },
     },
     methods: {

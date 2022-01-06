@@ -90,6 +90,14 @@ export default [
               typeName: 'share-rule',
             },
           },
+          {
+            path: '/config/receivable/template',
+            component: () => import('@/views/config/receivable/template/index.vue'),
+            meta: {
+              title: '模板配置',
+              typeName: 'config-receivable-template',
+            },
+          },
         ],
       },
       {

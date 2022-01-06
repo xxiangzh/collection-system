@@ -57,7 +57,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
                     打印
                   </el-button>
                 </div>

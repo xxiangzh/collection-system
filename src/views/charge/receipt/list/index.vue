@@ -30,6 +30,7 @@
     methods: {
       /**
        * @productNamesDetail 收费项明细
+       * @print 打印
        *
        */
       async handleEvent(type, value) {
@@ -37,6 +38,15 @@
           case 'productNamesDetail':
             this.dialogProductData.data = value;
             this.dialogProductData.show = true;
+            break;
+          case 'print':
+            const url = this.$router.resolve({
+              name: 'template',
+              query: {
+                no: value.no,
+              },
+            });
+            window.open(url.href, '_blank');
             break;
           default:
             console.log(value);

@@ -57,6 +57,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       /**
        * @withdraw 撤回
        * @log 日志
@@ -79,7 +80,7 @@
               show: true,
               title: '查看收费详情',
               params: {
-                serialNo: row.no,
+                serialNo: row.chargeSerialNo,
               },
               type: action,
               columns: COLUMNS_DETAIL,
@@ -97,6 +98,7 @@
                 confirmResult: 'CANCELED',
                 serialNos: [row.no],
               });
+              await this.getTableData();
             });
             break;
           default:
