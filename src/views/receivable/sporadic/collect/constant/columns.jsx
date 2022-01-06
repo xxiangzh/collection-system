@@ -252,6 +252,15 @@ export const COLUMNS_SPORADIC_LIST = [
     label: '单价',
     showOverflowTooltip: true,
     render: (h, params) => {
+      if (params.row.valuationType === 'LADDER') {
+        return h(
+          'span',
+          {},
+          JSON.parse(params.row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',') ?? '-'
+        );
+      }
       return h('span', {}, params.row.price ?? '-');
     },
   },
