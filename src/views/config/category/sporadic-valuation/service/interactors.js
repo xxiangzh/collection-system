@@ -47,7 +47,11 @@ export async function getProjectList(params) {
  */
 export async function addProjectBatch(params) {
   const { data } = await Api.baseApi(params, 'handleAddProject');
-  Message.success('添加成功');
+  if (data) {
+    Message.error(data);
+  } else {
+    Message.success('添加成功');
+  }
   return data;
 }
 

@@ -1,6 +1,7 @@
 <template>
   <div class="print-template-dom">
     <div v-html="htmlContent"></div>
+    <el-empty v-if="!htmlContent" description="暂无数据"></el-empty>
     <!-- <div class="printArea" style="margin-top: 10px; height: auto">
       <div class="container-fluid receipt-box">
         <div class="TopHead">
@@ -322,28 +323,19 @@
     data() {
       return {
         htmlContent: '',
-        no: '',
       };
     },
     mounted() {
       this.init();
-      // console.log(this.no, 'no');
     },
-    watch: {
-      // $route: {
-      //   handler(route) {
-      //     console.log(route, 'route');
-      //     this.no = route.query?.no;
-      //   },
-      //   immediate: true,
-      // },
-    },
+    watch: {},
     methods: {
       async init() {
         const { no } = this.$route.query;
-        console.log(no);
-        const { data } = await receiptPreview({ no });
-        this.htmlContent = data.contentHtml;
+        const {
+          data: { contentHtml },
+        } = await receiptPreview({ no });
+        this.htmlContent = contentHtml;
         this.$nextTick(() => {
           window.print();
         });
