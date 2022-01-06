@@ -25,8 +25,9 @@
   import { mapState, mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProjectList } from '@/hooks/event/useProject';
-  import { deepClone } from '@/utils/util';
+  import { deepClone, formatTime } from '@/utils/util';
   import { RULES, BTN_LIST } from '../constant/fields';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -82,12 +83,22 @@
             break;
         }
       },
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'cityList':
             const { projectList } = await useProjectList(this.formData.data);
             this.listTypeInfo.projectList = projectList;
             this.$set(this.formData.data, 'projectId', '');
+            break;
+          case 'projectId':
+            if (this.dialogData.type === 'add') {
+              const { data } = await Api.baseApi({ projectId: val }, 'getLast');
+              this.$set(this.formData.data, 'periodStartTime', data?.periodStartTime);
+              const curCloseMonth = !data?.closeMonth
+                ? new Date()
+                : new Date(new Date(data?.closeMonth).getFullYear(), new Date(data?.closeMonth).getMonth() + 1, 1);
+              this.$set(this.formData.data, 'closeMonth', formatTime(curCloseMonth, '{y}-{m}'));
+            }
             break;
           default:
             break;
