@@ -153,6 +153,15 @@
           {
             label: '单价',
             render: (h, { row }) => {
+              if (row.valuationType === 'LADDER') {
+                return (
+                  <span>
+                    {JSON.parse(row?.ladderPrice || '[]')
+                      .map((item) => item.price)
+                      .join(',') || '-'}
+                  </span>
+                );
+              }
               return <span>{row.price || '-'}</span>;
             },
             showOverflowTooltip: true,

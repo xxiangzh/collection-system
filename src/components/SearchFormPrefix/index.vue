@@ -74,6 +74,7 @@
           ],
           fieldList: [],
         },
+        initParams: {}, // 初始化查询参数
         tableData: {},
       };
     },
@@ -88,6 +89,7 @@
       ];
       this.formData.data = { ...this.formData.data, ...this.data };
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
+      this.initParams = JSON.parse(JSON.stringify(this.formData.data));
       this.init();
     },
     watch: {
@@ -161,7 +163,8 @@
             // 重置
             await this.formData.ref.resetFields();
             // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
-            this.formData.data = this.$options.data().formData.data;
+            this.formData.data = this.initParams;
+            console.log(this.formData.data, 'reset');
             const result = await resetSearch(this.formData.data, this.initProjectId);
             // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});
