@@ -9,7 +9,7 @@
     top="30px"
   >
     <div>
-      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectFullName }}</div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
       <el-row class="dialogReceivableDetail-table">
         <el-col :span="7">
           <elm-table

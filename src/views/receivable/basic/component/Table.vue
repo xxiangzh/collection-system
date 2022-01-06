@@ -53,7 +53,7 @@
           },
           {
             label: '收费对象',
-            prop: 'chargeObjectFullName',
+            prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,
           },
