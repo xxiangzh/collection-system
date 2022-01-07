@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2021-10-26 10:58:13
- * @LastEditTime: 2021-11-10 13:47:36
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\falsify\detail\component\Table.vue
--->
 <template>
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
@@ -29,7 +21,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import columnsObj from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -48,34 +40,16 @@
         },
       },
     },
+    mounted() {
+      columnsObj.sendThis(this);
+    },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '操作',
-            width: 100,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'refund', row)}>
-                    确认退款
-                  </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'red', row)}>
-                    红冲
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: columnsObj.COLUMNS,
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },
