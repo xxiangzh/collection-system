@@ -193,15 +193,15 @@ export const COLUMNS_METER = Object.freeze([
     showOverflowTooltip: true,
   },
   {
-    label: '金额',
+    label: '应收金额',
     prop: 'receivableAmount',
     // width: 170,
     showOverflowTooltip: true,
   },
-  {
-    label: '状态',
-    prop: 'isLock',
-    // width: 170,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '状态',
+  //   prop: 'isLock',
+  //   // width: 170,
+  //   showOverflowTooltip: true,
+  // },
 ]);

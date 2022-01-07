@@ -6,17 +6,17 @@
     lock-scroll
     class="normal-dialog dialogReceivableDetail"
     :visible.sync="dialogVisible"
-    width="1300px"
+    width="1400px"
     top="30px"
   >
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-        <el-button @click="handleBatchMinus" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
+        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
       </div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
-        欠费明细{{ total }}条，欠费金额{{ form.totalPayableAmount }}元
+        {{ statistics }}
       </div>
       <el-row class="dialogReceivableDetail-table">
         <el-col :span="12">
@@ -47,18 +47,26 @@
           />
         </el-col>
       </el-row>
-      <div class="dialogReceivableDetail-foot">
+      <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
         <div>
-          <div
-            >缴费总额：<div class="amount mt-10">
-              <span>{{ amountTotal }}</span
-              >元</div
-            ></div
-          >
+          <div class="amount mb-10">
+            <ul class="dialogReceivableDetail-amount">
+              <li>缴费总额：{{ amountTotal }}元</li>
+              <li v-if="amountTotalPayinging"
+                >支付中：<span :style="{ color: '#2D73DA' }">{{ amountTotalPayinging }}</span
+                >元</li
+              >
+              <li v-if="amountTotalPayinging"
+                >待支付：<span>{{ amountTotalPending }}</span
+                >元</li
+              >
+            </ul>
+          </div>
+          <div class="liquidated">违约金：{{ liquidatedTotal }} 元</div>
         </div>
         <div>
-          <el-button type="primary" @click="handlePay('scan')" :disabled="amountTotal <= 0">扫码支付</el-button>
-          <el-button type="primary" @click="handlePay('cash')" :disabled="amountTotal <= 0">现金支付</el-button>
+          <el-button type="primary" @click="handlePay('scan')" :disabled="amountTotalPending <= 0">扫码支付</el-button>
+          <el-button type="primary" @click="handlePay('cash')" :disabled="amountTotalPending <= 0">现金支付</el-button>
         </div>
       </div>
     </div>
@@ -99,6 +107,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import Big from 'big.js';
+  import ElmBadge from '@/components/Elm-badge/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { cashPay, setPay } from '@/api/common';
@@ -127,11 +136,6 @@
         uData: {},
         columns: [
           {
-            type: 'selection',
-            width: 50,
-            reserveSelection: true,
-          },
-          {
             label: '应收月份',
             prop: 'receivableMonth',
             minWidth: '90',
@@ -148,12 +152,22 @@
             showOverflowTooltip: true,
           },
           {
+            label: '应收小计',
+            prop: 'totalPayableAmount',
+            showOverflowTooltip: true,
+          },
+          {
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
           },
           {
-            label: '欠款',
+            label: '支付中',
+            prop: 'totalPayingAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '未缴费',
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
@@ -179,14 +193,19 @@
             showOverflowTooltip: true,
           },
           {
-            label: '已收金额',
-            prop: 'paidAmount',
+            label: '应收小计',
+            prop: 'payableAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => <span>{row.productPayableAmount + row.penalPayableAmount}</span>,
           },
           {
-            label: '欠费金额',
-            prop: 'pendingAmount',
+            label: '状态',
+            prop: 'feeStatusStr',
             showOverflowTooltip: true,
+            render: (h, { row }) => (
+              // row.productPendingAmount || row.penalPendingAmount ? 'error' : 'success'
+              <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
+            ),
           },
           {
             label: '操作',
@@ -199,7 +218,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.productPendingAmount}
+                    disabled={row.payingAmount || !row.productPendingAmount}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -207,7 +226,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.penalPendingAmount}
+                    disabled={row.payingAmount || !row.penalPendingAmount}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -221,14 +240,14 @@
         tableDetailData: [],
         loading: false,
         loadingDetail: false,
-        // 总金额
-        amountTotal: 0,
-        // 违约金总金额
+        amountTotal: 0, // 总金额（包括支付中和待支付）
         liquidatedTotal: 0,
-        // 选中数据
+        amountTotalPending: 0, // 待支付
+        amountTotalPayinging: 0, // 支付中
         activeRow: {},
-        dialogTitle: '欠费明细',
-        // 支付参数
+        dialogTitle: '',
+        statistics: '',
+        queryTypeEnum: '',
         accountPayRequestParam: null,
         multipleTable: [],
       };
@@ -237,6 +256,11 @@
       ...mapState('user', ['userData']),
       total() {
         return this.tableData.length;
+      },
+      isShowAmount() {
+        return (
+          this.form.type === 'uncollected' || this.form.type === 'arrearage-current' || this.form.type === 'arrearage-previous'
+        );
       },
     },
     async created() {
@@ -247,6 +271,43 @@
         projectId: useProject().projectId,
       };
 
+      switch (this.form.type) {
+        case 'receivable-total':
+          this.dialogTitle = '应收合计';
+          this.queryTypeEnum = 'TOTAL_PAYABLE';
+          break;
+        case 'receipts-total':
+          this.dialogTitle = '实收合计';
+          this.queryTypeEnum = 'TOTAL_PAID';
+          break;
+        case 'uncollected':
+          this.dialogTitle = '未收合计';
+          this.queryTypeEnum = 'TOTAL_PENDING';
+          break;
+        case 'arrearage-current':
+          this.dialogTitle = '本月欠费';
+          this.queryTypeEnum = 'CURRENT_MONTH_PENDING';
+          break;
+        case 'arrearage-previous':
+          this.dialogTitle = '往月欠费';
+          this.queryTypeEnum = 'PREVIOUS_MONTH_PENDING';
+          break;
+        default:
+          break;
+      }
+
+      if (this.form.type === 'receipts-total') {
+        this.columnsDetail.pop();
+      }
+
+      if (this.isShowAmount) {
+        this.columns.unshift({
+          type: 'selection',
+          width: 50,
+          reserveSelection: true,
+        });
+      }
+
       this.getTableList('init');
     },
     methods: {
@@ -254,6 +315,21 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      getFeeStatusStr(row, key) {
+        let status = '';
+        let text = '';
+        if (row.payingAmount) {
+          status = 'success';
+          text = '支付中';
+        } else if (!row.payingAmount && !row.pendingAmount) {
+          status = 'success';
+          text = '已缴';
+        } else {
+          status = 'error';
+          text = '待缴';
+        }
+        return key === 'text' ? text : status;
+      },
       // 调整后进行更新
       handleAfresh() {
         this.getTableList();
@@ -268,6 +344,26 @@
         });
         this.tableData = billDetails;
         this.accountPayRequestParam = accountPayRequestParam;
+
+        switch (this.form.type) {
+          case 'receivable-total':
+            this.statistics = `应收明细${this.total}条，应收金额${this.form.totalPayableAmount}元`;
+            break;
+          case 'receipts-total':
+            this.statistics = `已收明细${this.total}条，已收金额${this.form.totalPaidAmount}元`;
+            break;
+          case 'uncollected':
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.totalPendingAmount}元`;
+            break;
+          case 'arrearage-current':
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.currentMonthPendingAmount}元`;
+            break;
+          case 'arrearage-previous':
+            this.statistics = `未收明细${this.total}条，未收金额${this.form.previousMonthPendingAmount}元`;
+            break;
+          default:
+            break;
+        }
 
         if (this.tableData.length) {
           if (init) {
@@ -298,22 +394,41 @@
       // 多选计算总额
       handleSelectionChange(rows) {
         this.multipleTable = rows;
-        this.amountTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.totalPendingAmount || 0);
-        }, Big(0));
-        this.liquidatedTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.totalPenalPendingAmount || 0);
-        }, Big(0));
+        // 缴费总额
+        this.amountTotal = rows
+          .reduce((pre, cur) => {
+            const amount = Big(cur.totalPayingAmount).add(cur.totalPendingAmount).toNumber();
+            return pre.plus(amount || 0);
+          }, Big(0))
+          .toNumber();
+        // 支付中
+        this.amountTotalPayinging = rows
+          .reduce((pre, cur) => {
+            return pre.plus(cur.totalPayingAmount || 0);
+          }, Big(0))
+          .toNumber();
+        // 未支付
+        this.amountTotalPending = rows
+          .reduce((pre, cur) => {
+            // const amount = Big().minus(cur.totalPayingAmount).toNumber();
+            return pre.plus(cur.totalPendingAmount || 0);
+          }, Big(0))
+          .toNumber();
+        // 违约金
+        this.liquidatedTotal = rows
+          .reduce((pre, cur) => {
+            return pre.plus(cur.totalPenalPendingAmount || 0);
+          }, Big(0))
+          .toNumber();
       },
       // 支付
       async handlePay(evName) {
         // 支付金额
-        this.form.amount = this.amountTotal;
+        this.form.amount = this.amountTotalPending;
         // 操作人
         if (this.accountPayRequestParam) {
           this.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
         }
-
         if (evName === 'scan') {
           // 支付流水号
           this.form.serialNo = this.accountPayRequestParam?.payRequestParam?.serialNo;
@@ -384,7 +499,6 @@
       handleBatchMinus(key) {
         if (key === 'save') {
           console.log(222);
-          this.getTableList();
         } else {
           this.dialogLiquidatedVisible = true;
         }
@@ -395,6 +509,16 @@
 
 <style lang="scss">
   .dialogReceivableDetail {
+    &-amount {
+      display: flex;
+      justify-self: start;
+      align-items: center;
+      li {
+        margin-right: 10px;
+        // border-right: 1px solid #666;
+        // padding-right: 5px;
+      }
+    }
     &-table {
       background: #f9f9f9;
       border: 1px solid #dddddd;

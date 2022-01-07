@@ -1,113 +1,102 @@
+/*
+ * @Author: your name
+ * @Date: 2021-12-16 17:42:15
+ * @LastEditTime: 2022-01-04 14:10:42
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\sporadic\collect\constant\searchFields.js
+ */
 export const FIELD_LIST = [
   {
-    label: '楼栋单元房间号',
-    value: 'roomNo',
-    type: 'input',
+    label: '收款时间',
+    value: 'chargeTime',
+    type: 'date',
     hidden: true,
+    event: 'chargeTime',
     el: {
       clearable: true,
+      style: { width: '400px' },
+      type: 'daterange',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'default-time': ['00:00:00', '23:59:59'],
+      rangeSeparator: '至',
+      startPlaceholder: '开始日期',
+      endPlaceholder: '结束日期',
     },
   },
   {
-    label: '客户名称',
-    value: 'customerName',
-    type: 'input',
+    label: '支付方式',
+    value: 'payChannel',
+    type: 'select',
+    list: 'payingChannelList',
     hidden: true,
-    el: {
-      clearable: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
     },
-  },
-  {
-    label: '收款单号',
-    value: 'receivableId',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收据号',
-    value: 'receivableId',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '发票代码',
-    value: 'receivableId',
-    type: 'input',
-    hidden: true,
     el: {
       clearable: true,
     },
   },
   {
     label: '月结月份',
-    value: 'receivableDate',
+    value: 'closeMonth',
     type: 'date',
     hidden: true,
     el: {
       clearable: true,
-      filterable: true,
       type: 'month',
+      valueFormat: 'yyyy-MM',
     },
   },
   {
-    label: '收费渠道',
-    value: 'productId',
+    label: '审核状态',
+    value: 'checkStatus',
     type: 'select',
-    list: 'feeList',
+    list: 'approveList',
     hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
-    el: {
-      clearable: true,
-    },
   },
+];
+export const FIELD_DIALOG_LIST = [
   {
-    label: '资金管理方式',
-    value: 'isDeduction',
-    type: 'select',
-    list: 'deductionList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '收款账号',
+    label: '客户名称',
     value: 'customerName',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '收费对象',
+    value: 'chargeObjectName',
     type: 'input',
-    hidden: true,
+    required: true,
     el: {
-      clearable: true,
+      disabled: true,
     },
   },
   {
-    label: '支付机构',
-    value: 'isDeduction',
-    type: 'select',
-    list: 'deductionList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '计价方案',
+    value: 'details',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '收款金额',
+    value: 'chargeAmount',
+    type: 'inputNumber',
     el: {
-      clearable: true,
+      disabled: true,
+      precision: 2,
+      controls: false,
     },
   },
-  // {
-  //   type: 'button',
-  //   className: 'form-item--btns',
-  // },
+  {
+    label: '收款方式',
+    value: 'isCashPay',
+    type: 'slot',
+    required: true,
+  },
 ];

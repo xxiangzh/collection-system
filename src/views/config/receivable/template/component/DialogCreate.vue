@@ -110,10 +110,6 @@
         }
       },
     },
-    beforeDestroy() {
-      console.log(this.dialogData);
-      // this.dialogData = {};
-    },
   };
 </script>
 <style lang="scss" scoped>

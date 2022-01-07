@@ -1,10 +1,10 @@
 <template>
   <el-dialog
-    :title="dialogTitle"
+    title="退款"
     @close="handleClick('cancel')"
     lock-scroll
     class="normal-dialog"
-    :visible.sync="dialogVisible"
+    :visible.sync="dialogRefundShow"
     width="420px"
   >
     <div>
@@ -14,21 +14,19 @@
         :field-list="formData.fieldList"
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
-        label-width="135px"
+        label-width="100px"
         @handleClick="handleClick"
       />
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提交</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
 </template>
 
-<script lang="jsx">
+<script>
   import { mapActions } from 'vuex';
-  import { useProject } from '@/hooks/event/useProject';
-  import { FIELD_LIST_REFUND } from '../constant/dialogFields.jsx';
 
   export default {
     name: 'DialogRefund',
@@ -39,67 +37,87 @@
       },
     },
     data() {
+      const refundAmountRules = (rule, value, callback) => {
+        if (value === undefined) {
+          callback(new Error('请输入退款金额'));
+        } else if (value === '') {
+          callback(new Error('请输入退款金额'));
+        } else if (value < 0) {
+          callback(new Error('退款金额不能小于0'));
+        } else if (value > this.updateRow.amount) {
+          callback(new Error('退款金额不能大于实收金额'));
+        } else {
+          callback();
+        }
+      };
       return {
-        dialogVisible: true,
-        listTypeInfo: {
-          // chargeObjectList: [],
-        },
-        // form: {
-        //   projectId: '',
-        //   projectName: '',
-        // },
+        dialogRefundShow: true,
+        listTypeInfo: {},
+
         formData: {
           ref: null,
-          rules: {},
-          data: {},
-          fieldList: FIELD_LIST_REFUND,
-        },
-        addFieldList: [
-          {
-            label: `可${this.updateRow.dialogTitle.charAt(0)}金额`,
-            value: 'receivableDate',
-            type: 'input',
-            required: true,
-            el: { disabled: true },
+          rules: {
+            refundAmount: [{ validator: refundAmountRules, trigger: 'blur' }],
           },
-          {
-            label: `${this.updateRow.dialogTitle}金额`,
-            value: 'receivableDate',
-            type: 'input',
-            required: true,
+          data: {
+            chargeSerialNo: '', // 收款流水号
+            projectId: '', // 项目id
+            refundAmount: undefined, // 退款金额
+            remark: '', // 备注
           },
-          {
-            label: '备注',
-            value: 'receivableDate',
-            type: 'input',
-            el: {
-              type: 'textarea',
+          fieldList: [
+            {
+              label: '实收金额',
+              value: 'amount',
+              type: 'input',
+              required: true,
+              el: {
+                disabled: true,
+              },
             },
-          },
-        ],
+            {
+              label: '退款金额',
+              value: 'refundAmount',
+              type: 'inputNumber',
+              required: true,
+              el: {
+                clearable: true,
+                precision: 2,
+                controls: false,
+                placeholder: '请输入退款金额',
+              },
+            },
+            {
+              label: '备注',
+              value: 'remark',
+              type: 'input',
+              required: false,
+              el: {
+                type: 'textarea',
+                rows: 4,
+                clearable: true,
+                maxlength: 250,
+                // showWordLimit: true,
+              },
+            },
+          ],
+        },
       };
     },
-    computed: {
-      dialogTitle() {
-        return this.updateRow.dialogTitle;
-      },
+    mounted() {
+      this.formData.data = {
+        ...this.formData.data,
+        amount: this.updateRow.amount,
+        projectId: this.updateRow.projectId,
+        chargeSerialNo: this.updateRow.no,
+        remark: this.updateRow.remark,
+      };
     },
-    created() {
-      this.formData.fieldList = [...FIELD_LIST_REFUND, ...this.addFieldList];
-      this.getSelectList();
-    },
+
     methods: {
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      async getSelectList() {
-        const { projectId, projectName } = await useProject();
-        this.form = {
-          ...this.form,
-          projectId,
-          projectName,
-        };
-      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -112,9 +130,10 @@
               if (valid) {
                 await this.handleUpdate({
                   params: {
-                    deductionAmount: this.form.deductionAmount,
-                    ids: [this.form.id],
+                    ...this.formData.data,
                   },
+                  // typeName: 'charge-sporadic-collect-refund',
+                  text: '退款成功',
                 });
                 this.$emit('input', false);
               }

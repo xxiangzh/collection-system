@@ -59,23 +59,50 @@
           },
           {
             label: '客户名称',
+            showOverflowTooltip: true,
+            width: 100,
             prop: 'customerName',
-            showOverflowTooltip: true,
-            minWidth: 100,
+            render: (h, { row }) => {
+              return (
+                <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
+                  <el-table data={[row]} class="table">
+                    <el-table-column property="customerName" label="客户名称"></el-table-column>
+                    <el-table-column property="mobile" label="联系电话"></el-table-column>
+                    <el-table-column property="wechatNo" label="微信号"></el-table-column>
+                  </el-table>
+                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+                    {row.customerName}
+                    {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
+                  </el-button>
+                </el-popover>
+              );
+            },
           },
           {
-            label: '联系电话',
-            prop: 'customerMobile',
-            minWidth: 100,
+            label: '应收总额',
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
+            prop: 'totalPayableAmount',
+            render: (h, { row }) =>
+              row.totalPayableAmount !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
+                  {row.totalPayableAmount}
+                </el-button>
+              ) : (
+                <span>{row.totalPayableAmount}</span>
+              ),
           },
           {
-            label: '微信号',
-            prop: 'customerWeChat',
-            minWidth: 100,
+            label: '实收总额',
+            prop: 'totalPaidAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{row.customerWeChat || '-'}</span>,
+            render: (h, { row }) =>
+              row.totalPaidAmount !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
+                  {row.totalPaidAmount}
+                </el-button>
+              ) : (
+                <span>{row.totalPaidAmount}</span>
+              ),
           },
           {
             label: '预收余额',
@@ -91,38 +118,64 @@
               ),
           },
           {
-            label: '基本欠费',
-            prop: 'productPendingAmount',
-            minWidth: 100,
+            label: '本月欠费',
+            prop: 'currentMonthPendingAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.currentMonthPendingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
+                  {row.currentMonthPendingAmount}
+                </span>
+              ) : (
+                <span>{row.currentMonthPendingAmount}</span>
+              ),
+          },
+          {
+            label: '往月欠费',
+            prop: 'previousMonthPendingAmount',
+            showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.previousMonthPendingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
+                  {row.previousMonthPendingAmount}
+                </span>
+              ) : (
+                <span>{row.previousMonthPendingAmount}</span>
+              ),
           },
           {
             label: '违约金',
             prop: 'penaltyPendingAmount',
-            minWidth: 100,
             showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.penaltyPendingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
+                  {row.penaltyPendingAmount}
+                </span>
+              ) : (
+                <span>{row.penaltyPendingAmount}</span>
+              ),
           },
           {
-            label: '欠费合计',
+            label: '未收合计',
             prop: 'totalPendingAmount',
-            minWidth: 100,
             showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.totalPendingAmount !== 0 ? (
+                <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
+                  {row.totalPendingAmount}
+                </span>
+              ) : (
+                <span>{row.totalPendingAmount}</span>
+              ),
           },
           {
             label: '操作',
-            width: 180,
+            width: 80,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={row.totalPendingAmount === 0}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
-                    欠费明细
-                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
                     收预收款
                   </el-button>
@@ -131,6 +184,22 @@
             },
           },
         ],
+        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+        //     欠费明细
+        // </el-button>
+        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
+        //   打印通知单
+        // </el-button>
+        // <el-dropdown on-command={this.handleCommand}>
+        //   <el-button type="text" size="medium" class="el-dropdown-link ml-10">
+        //     更多<i class="el-icon-arrow-down el-icon--right"></i>
+        //   </el-button>
+        //   <el-dropdown-menu slot="dropdown">
+        //     <el-dropdown-item command={{ row, clickKey: 'wxPush' }}>公众号推送</el-dropdown-item>
+        //     <el-dropdown-item command={{ row, clickKey: 'smsPush' }}>短信推送</el-dropdown-item>
+        //     <el-dropdown-item command={{ row, clickKey: 'advance' }}>收预收款</el-dropdown-item>
+        //   </el-dropdown-menu>
+        // </el-dropdown>
         totalSummary: {
           amount: 900,
         },

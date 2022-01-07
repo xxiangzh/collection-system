@@ -16,6 +16,46 @@ export default [
           typeName: 'charge-detail',
         },
       },
+      // 零星收款
+      {
+        path: '/charge/sporadic/layout',
+        redirect: '/charge/sporadic',
+        meta: {
+          title: '零星收款',
+        },
+      },
+      {
+        path: '/charge/sporadic',
+        redirect: '/charge/sporadic/collect',
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/sporadic/layout',
+          tabsEnum: tabsEnum.sporadic,
+        },
+        children: [
+          {
+            path: '/charge/sporadic/collect',
+            component: () => import('@/views/charge/sporadic/collect/index.vue'),
+            meta: {
+              title: '收款列表',
+              typeName: 'charge-sporadic-collect',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/sporadic/refund',
+            component: () => import('@/views/charge/sporadic/refund/index.vue'),
+            meta: {
+              title: '退款列表',
+              typeName: 'charge-sporadic-refund',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
+      },
       {
         path: '/charge/cash-manage',
         component: () => import('@/views/charge/cash/index.vue'),
