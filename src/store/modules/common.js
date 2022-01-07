@@ -24,10 +24,13 @@ const getters = {};
 
 // actions
 const actions = {
-  // 重置表格参数
+  // 重置表格参数（可能会将一些参数存入其中，避免重置的时候缺失）
   defaultQuery({ state, commit }, value) {
-    state.tableQuery = { ...state.tableQuery, ...value };
     commit('SET_QUERY', { ...state.tableQuery, ...value });
+  },
+  // 重置表格参数（完全重置，切换路由时使用）
+  resetQuery({ commit }) {
+    commit('SET_QUERY', QUERY_DATA);
   },
   // 清空表格参数 无分页的情况
   clearQuery({ commit }) {
