@@ -218,7 +218,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.productPendingAmount}
+                    disabled={row.payingAmount || !row.productPendingAmount}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -226,7 +226,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.penalPendingAmount}
+                    disabled={row.payingAmount || !row.penalPendingAmount}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -321,7 +321,7 @@
         if (row.payingAmount) {
           status = 'success';
           text = '支付中';
-        } else if (!row.payingAmount && !row.productPendingAmount) {
+        } else if (!row.payingAmount && !row.pendingAmount) {
           status = 'success';
           text = '已缴';
         } else {
