@@ -183,9 +183,11 @@
       },
       // 计算总金额
       countAmount() {
-        this.amount = this.data.reduce((pre, cur) => {
-          return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
-        }, Big(0));
+        this.amount = this.data
+          .reduce((pre, cur) => {
+            return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
+          }, Big(0))
+          .toNumber();
         this.amount = this.amount.toFixed(2);
       },
       handleFocus(row) {
