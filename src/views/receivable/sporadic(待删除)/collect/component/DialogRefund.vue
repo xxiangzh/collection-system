@@ -132,7 +132,7 @@
                   params: {
                     ...this.formData.data,
                   },
-                  // typeName: 'receivable-sporadic-collect-refund',
+                  // typeName: 'charge-sporadic-collect-refund',
                   text: '退款成功',
                 });
                 this.$emit('input', false);

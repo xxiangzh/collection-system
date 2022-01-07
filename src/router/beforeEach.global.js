@@ -1,8 +1,8 @@
+import { Loading, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId } from '@/utils/auth';
-import { Loading, MessageBox } from 'element-ui';
 import { clearPending } from '@/utils/pending';
 import defaultSettings from '@/configs/defaultSettings.js';
 
@@ -13,7 +13,7 @@ router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
   await clearPending();
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
-  store.dispatch(`common/defaultQuery`);
+  store.dispatch(`common/resetQuery`);
   store.commit(`table/SET_TABLE_DATA`, []);
 
   /* 本地设置 */
