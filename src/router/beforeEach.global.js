@@ -13,7 +13,7 @@ router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
   await clearPending();
   store.commit(`common/${SET_SEARCH_KEYS}`, {});
-  store.dispatch(`common/defaultQuery`);
+  store.dispatch(`common/resetQuery`);
   store.commit(`table/SET_TABLE_DATA`, []);
 
   /* 本地设置 */
