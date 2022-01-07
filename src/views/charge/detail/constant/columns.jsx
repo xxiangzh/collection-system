@@ -11,7 +11,7 @@ export default {
     {
       type: 'selection',
       width: '50px',
-      // selectable: (row) => row.checkStatus !== 'NOAPPROVE',
+      selectable: (row) => !row.closeMonth,
     },
     {
       label: '物业项目',
