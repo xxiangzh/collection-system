@@ -93,7 +93,7 @@
           case 'projectId':
             if (this.dialogData.type === 'add') {
               const { data } = await Api.baseApi({ projectId: val }, 'getLast');
-              this.$set(this.formData.data, 'periodStartTime', data?.periodStartTime);
+              this.$set(this.formData.data, 'periodStartTime', data?.periodEndTime);
               const curCloseMonth = !data?.closeMonth
                 ? new Date()
                 : new Date(new Date(data?.closeMonth).getFullYear(), new Date(data?.closeMonth).getMonth() + 1, 1);
