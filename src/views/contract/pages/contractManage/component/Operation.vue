@@ -72,7 +72,7 @@
       tabClick(tab) {
         this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? null : tab.name });
         this.getTable();
-        delete this.keywords.contractStatus;
+        // delete this.keywords.contractStatus;
         this.getStatisticData();
       },
       getTable() {
