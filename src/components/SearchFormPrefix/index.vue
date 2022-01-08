@@ -87,7 +87,7 @@
           className: 'form-item--btns',
         },
       ];
-      this.formData.data = { ...this.formData.data, ...this.data };
+      // this.formData.data = { ...this.formData.data, ...this.data };
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
       this.initParams = JSON.parse(JSON.stringify(this.formData.data));
       this.init();
@@ -101,9 +101,10 @@
       },
       data: {
         handler(val) {
-          this.formData.data = { ...this.formData.data, ...val };
+          this.formData.data = val;
         },
         deep: true,
+        immediate: true,
       },
     },
     methods: {
