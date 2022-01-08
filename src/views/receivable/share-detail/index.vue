@@ -19,8 +19,6 @@
         </el-tab-pane>
         <el-tab-pane name="1">
           <span slot="label">已分摊</span>
-          <!-- 要求去掉已分摊角标，暂保留chargeOdd -->
-          <!-- <span class="badge ml-5">{{ shareCompleteTotal || 0 }}</span> -->
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />
@@ -32,7 +30,7 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { MessageBox, Message } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -75,7 +73,6 @@
           data: {
             shareRuleId: '',
             receivableMonth: '', // 分摊月份
-            state: '2',
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -85,11 +82,11 @@
       };
     },
     async created() {
+      this.params = { ...QUERY_DATA, state: this.curTab };
       await this.getSelect();
-      const { projectId } = await useProject();
-      this.params = { ...QUERY_DATA, state: this.curTab, projectId };
     },
     computed: {
+      ...mapState('common', ['keywords']),
       params: {
         get() {
           return this.$store.state.common.tableQuery;
@@ -104,7 +101,6 @@
         handler(val) {
           this.formData.data.state = val;
         },
-        immediate: true,
       },
     },
     methods: {
@@ -179,8 +175,8 @@
       },
 
       tabClick() {
-        this.params = { ...this.params, state: this.curTab };
-        useSearch(this.params);
+        this.params.state = this.curTab;
+        useSearch({ ...this.$refs.searchForm.formData.data });
       },
       // #endregion
     },
