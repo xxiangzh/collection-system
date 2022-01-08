@@ -87,7 +87,7 @@
           className: 'form-item--btns',
         },
       ];
-      // this.formData.data = { ...this.formData.data, ...this.data };
+
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
       this.initParams = JSON.parse(JSON.stringify(this.formData.data));
       this.init();
@@ -101,10 +101,9 @@
       },
       data: {
         handler(val) {
-          // Object.keys(val).forEach((key) => {
-          //   this.formData.data[key] = val[key];
-          // });
-          this.formData.data = { ...this.formData.data, ...val };
+          this.$set(val, 'cityCode', this.formData.data.cityCode);
+          this.$set(val, 'projectId', this.formData.data.projectId);
+          this.formData.data = val;
         },
         deep: true,
         immediate: true,
