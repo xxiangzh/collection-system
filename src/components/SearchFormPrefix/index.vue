@@ -101,9 +101,10 @@
       },
       data: {
         handler(val) {
-          Object.keys(val).forEach((key) => {
-            this.formData.data[key] = val[key];
-          });
+          // Object.keys(val).forEach((key) => {
+          //   this.formData.data[key] = val[key];
+          // });
+          this.formData.data = { ...this.formData.data, ...val };
         },
         deep: true,
         immediate: true,
