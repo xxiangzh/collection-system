@@ -40,6 +40,7 @@ const routes = [
     component: () => import('@/layouts/BlankLayout.vue'),
     children: [
       {
+        name: 'templatePrint',
         path: '/template/index',
         component: () => import('@/components/PrintTemplate/index.vue'),
         meta: {
