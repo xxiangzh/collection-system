@@ -101,9 +101,11 @@
       },
       data: {
         handler(val) {
-          this.$set(val, 'cityCode', this.formData.data.cityCode);
-          this.$set(val, 'projectId', this.formData.data.projectId);
-          this.formData.data = val;
+          if (val) {
+            this.$set(val, 'cityCode', this.formData.data.cityCode);
+            this.$set(val, 'projectId', this.formData.data.projectId);
+            this.formData.data = val;
+          }
         },
         deep: true,
         immediate: true,
