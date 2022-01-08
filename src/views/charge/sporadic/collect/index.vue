@@ -4,29 +4,30 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
-      labelWidth="110px"
+      @handleEvent="handleEvent"
     />
     <div class="table-content">
       <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-new v-if="dialogNewShow" v-model="dialogNewShow"></dialog-new>
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
-    <dialog-red v-if="dialogRedShow" v-model="dialogRedShow" :update-row="rowData"></dialog-red>
   </div>
 </template>
 
 <script>
   // js
   import { mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
+  import { COLUMNS_DETAIL } from './constant/columns';
 
   // 组件
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
-  import DialogRed from './component/DialogRed.vue';
 
   export default {
     components: {
@@ -34,7 +35,6 @@
       DialogNew,
       DialogRefund,
       pageOperation,
-      DialogRed,
     },
     data() {
       return {
@@ -42,41 +42,36 @@
         dialogRefundShow: false,
         dialogRedShow: false,
         rowData: null,
+        dialogLogData: {
+          show: false,
+          data: {},
+        },
+        dialogPayData: {
+          show: false,
+        },
 
         // ----------------------searchForm-data-------------------------------
-        fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          companyList: [], // 公司名称
-          cityList: [],
-          projectManageList: [], // 项管中心
-          buildingsList: [], // 楼栋单元
-          feeList: [], // 收费类别
-          projectList: [],
+          payingChannelList: [], // 支付渠道
+          approveList: [], // 审批状态
         },
         formData: {
           ref: null,
-          data: {
-            buildingId: '',
-            roomNo: '',
-            receivableId: '',
-            productId: '',
-            isDeduction: '',
-            customerName: '',
-            projectId: '',
-          },
+          data: {},
           rules: {},
           fieldList: FIELD_LIST,
         },
       };
     },
+    created() {
+      this.init();
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       /**
-       * @new 新增
+       * @new 新增收款
        * @refund 退款
-       * @reduction 调账
-       * @reduction 红冲
-       * @reduction 开票
+       * @log 日志
        */
       handleTable(action, row) {
         switch (action) {
@@ -84,20 +79,55 @@
             this.dialogNewShow = true;
             break;
           case 'refund':
-            this.rowData = { ...row, dialogTitle: '退款' };
+            this.rowData = { ...row };
             this.dialogRefundShow = true;
             break;
-          case 'adjust':
-            this.rowData = { ...row, dialogTitle: '调账' };
-            this.dialogRefundShow = true;
+          case 'log':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                serialNo: row.no,
+              },
+              showPagination: false,
+              typeName: 'charge-logs',
+            };
             break;
-          case 'red':
-            this.rowData = row;
-            this.dialogRedShow = true;
+          case 'detail':
+            this.dialogLogData = {
+              show: true,
+              title: '查看收费详情',
+              params: {
+                serialNo: row.no,
+              },
+              type: action,
+              columns: COLUMNS_DETAIL,
+              showPagination: false,
+              typeName: 'view-charge-odd-detail',
+              width: '1200px',
+            };
             break;
-          case 'invoice':
-            this.rowData = row;
-            this.dialogRefundShow = true;
+          default:
+            break;
+        }
+      },
+
+      // ------------------searchForm-methods--------------
+
+      // 获取下拉框数据
+      async init() {
+        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            if (!val) {
+              this.$set(this.formData.data, 'chargeTimeStart', undefined);
+              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+              return;
+            }
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
           default:
             break;

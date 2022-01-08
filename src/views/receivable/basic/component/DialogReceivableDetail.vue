@@ -6,7 +6,7 @@
     lock-scroll
     class="normal-dialog dialogReceivableDetail"
     :visible.sync="dialogVisible"
-    width="1300px"
+    width="1400px"
     top="30px"
   >
     <div>
@@ -49,15 +49,24 @@
       </el-row>
       <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
         <div>
-          <div class="amount mb-10"
-            >缴费总额：<span>{{ amountTotal }}</span
-            >元</div
-          >
+          <div class="amount mb-10">
+            <ul class="dialogReceivableDetail-amount">
+              <li>缴费总额：{{ amountTotal }}元</li>
+              <li v-if="amountTotalPayinging"
+                >支付中：<span :style="{ color: '#2D73DA' }">{{ amountTotalPayinging }}</span
+                >元</li
+              >
+              <li v-if="amountTotalPayinging"
+                >待支付：<span>{{ amountTotalPending }}</span
+                >元</li
+              >
+            </ul>
+          </div>
           <div class="liquidated">违约金：{{ liquidatedTotal }} 元</div>
         </div>
         <div>
-          <el-button type="primary" @click="handlePay('scan')" :disabled="amountTotal <= 0">扫码支付</el-button>
-          <el-button type="primary" @click="handlePay('cash')" :disabled="amountTotal <= 0">现金支付</el-button>
+          <el-button type="primary" @click="handlePay('scan')" :disabled="amountTotalPending <= 0">扫码支付</el-button>
+          <el-button type="primary" @click="handlePay('cash')" :disabled="amountTotalPending <= 0">现金支付</el-button>
         </div>
       </div>
     </div>
@@ -153,7 +162,12 @@
             showOverflowTooltip: true,
           },
           {
-            label: '欠款',
+            label: '支付中',
+            prop: 'totalPayingAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '未缴费',
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
@@ -189,10 +203,8 @@
             prop: 'feeStatusStr',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <ElmBadge
-                status={row.productPendingAmount || row.penalPendingAmount ? 'error' : 'success'}
-                text={row.productPendingAmount || row.penalPendingAmount ? '待缴' : '已缴'}
-              />
+              // row.productPendingAmount || row.penalPendingAmount ? 'error' : 'success'
+              <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
             ),
           },
           {
@@ -206,7 +218,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.productPendingAmount && !row.penalPendingAmount}
+                    disabled={row.payingAmount || !row.productPendingAmount}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -214,7 +226,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.penalPayableAmount || (!row.productPendingAmount && !row.penalPendingAmount)}
+                    disabled={row.payingAmount || !row.penalPendingAmount}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -228,8 +240,10 @@
         tableDetailData: [],
         loading: false,
         loadingDetail: false,
-        amountTotal: 0,
+        amountTotal: 0, // 总金额（包括支付中和待支付）
         liquidatedTotal: 0,
+        amountTotalPending: 0, // 待支付
+        amountTotalPayinging: 0, // 支付中
         activeRow: {},
         dialogTitle: '',
         statistics: '',
@@ -301,6 +315,21 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      getFeeStatusStr(row, key) {
+        let status = '';
+        let text = '';
+        if (row.payingAmount) {
+          status = 'success';
+          text = '支付中';
+        } else if (!row.payingAmount && !row.pendingAmount) {
+          status = 'success';
+          text = '已缴';
+        } else {
+          status = 'error';
+          text = '待缴';
+        }
+        return key === 'text' ? text : status;
+      },
       // 调整后进行更新
       handleAfresh() {
         this.getTableList();
@@ -365,25 +394,41 @@
       // 多选计算总额
       handleSelectionChange(rows) {
         this.multipleTable = rows;
-        this.amountTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.totalPendingAmount || 0);
-        }, Big(0));
-        this.liquidatedTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.totalPenalPayableAmount || 0);
-        }, Big(0));
+        // 缴费总额
+        this.amountTotal = rows
+          .reduce((pre, cur) => {
+            const amount = Big(cur.totalPayingAmount).add(cur.totalPendingAmount).toNumber();
+            return pre.plus(amount || 0);
+          }, Big(0))
+          .toNumber();
+        // 支付中
+        this.amountTotalPayinging = rows
+          .reduce((pre, cur) => {
+            return pre.plus(cur.totalPayingAmount || 0);
+          }, Big(0))
+          .toNumber();
+        // 未支付
+        this.amountTotalPending = rows
+          .reduce((pre, cur) => {
+            // const amount = Big().minus(cur.totalPayingAmount).toNumber();
+            return pre.plus(cur.totalPendingAmount || 0);
+          }, Big(0))
+          .toNumber();
+        // 违约金
+        this.liquidatedTotal = rows
+          .reduce((pre, cur) => {
+            return pre.plus(cur.totalPenalPendingAmount || 0);
+          }, Big(0))
+          .toNumber();
       },
       // 支付
       async handlePay(evName) {
-        // if (this.amountTotal <= 0) {
-        //   return this.$message.error('请选择账单');
-        // }
         // 支付金额
-        this.form.amount = this.amountTotal;
+        this.form.amount = this.amountTotalPending;
         // 操作人
         if (this.accountPayRequestParam) {
           this.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
         }
-
         if (evName === 'scan') {
           // 支付流水号
           this.form.serialNo = this.accountPayRequestParam?.payRequestParam?.serialNo;
@@ -452,9 +497,6 @@
       },
       // 批量减免违约金
       handleBatchMinus(key) {
-        // if (this.liquidatedTotal <= 0) {
-        //   return this.$message.error('请选择减免明细');
-        // }
         if (key === 'save') {
           console.log(222);
         } else {
@@ -467,6 +509,16 @@
 
 <style lang="scss">
   .dialogReceivableDetail {
+    &-amount {
+      display: flex;
+      justify-self: start;
+      align-items: center;
+      li {
+        margin-right: 10px;
+        // border-right: 1px solid #666;
+        // padding-right: 5px;
+      }
+    }
     &-table {
       background: #f9f9f9;
       border: 1px solid #dddddd;

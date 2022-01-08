@@ -4,9 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  batchTableList: '/penal/batchReductionCalculation',
-  batchSave: 'penal/batchReductionSave',
-  batchTotal: 'penal/statistics',
+  'set-red': 'chr/charge/redHedge',
 };
 
 export default {

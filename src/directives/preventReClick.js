@@ -11,7 +11,7 @@ const preventReClick = Vue.directive('preventReClick', {
           el.disabled = false;
           el.style.cursor = '';
           el.style.opacity = 1;
-        }, binding.value || 5000);
+        }, binding.value || 2000);
       }
     });
   },

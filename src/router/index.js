@@ -34,6 +34,23 @@ const defaultRoute = {
 const routes = [
   defaultRoute,
   {
+    name: 'template',
+    path: '/template',
+    redirect: '/template/index',
+    component: () => import('@/layouts/BlankLayout.vue'),
+    children: [
+      {
+        name: 'templatePrint',
+        path: '/template/index',
+        component: () => import('@/components/PrintTemplate/index.vue'),
+        meta: {
+          isHidden: true,
+          title: '打印模板',
+        },
+      },
+    ],
+  },
+  {
     path: '*',
     redirect: '/error-page/404',
     meta: {

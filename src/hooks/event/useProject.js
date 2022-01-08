@@ -19,7 +19,7 @@ export async function useProjectList(params) {
 export function useProject(key, projectId) {
   if (key === 'set') {
     store.commit(`project/SET_PROJECT_ID`, projectId);
-    store.commit(`project/SET_PROJECT_NAME`, store.state.project.projectList[projectId].label);
+    store.commit(`project/SET_PROJECT_NAME`, store.state.project.projectList[projectId]?.label);
   }
   return {
     projectId: sessionStorage.getItem('projectId') ? sessionStorage.getItem('projectId') / 1 : store.state.project.projectId,

@@ -17,7 +17,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import columnsObj from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -44,7 +44,7 @@
         // tableData: [{ projectName: 100 }, { projectName: 1200 }],
         // totalNum: { projectName: 400 },
         columns: [
-          ...COLUMNS,
+          ...columnsObj.COLUMNS,
           {
             label: '操作',
             prop: 'name',
@@ -68,6 +68,9 @@
           },
         ],
       };
+    },
+    mounted() {
+      columnsObj.sendThis(this);
     },
     methods: {
       ...mapActions('table', ['getTableData']),
