@@ -1,13 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-tabs
-      v-model="curTab"
-      type="card"
-      @tab-click="
-        params = { ...params, checkStatus: curTab };
-        useSearch(params);
-      "
-    >
+    <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
       <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
         <div slot="label">
           {{ label }}<span class="tabTotalCount" v-if="value === 'NOAPPROVE'">{{ total || 0 }}</span>
@@ -20,9 +13,7 @@
 <script>
   import { mapState } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
-  import { SET_QUERY } from '@/store/mutation-types/common';
-  import { QUERY_DATA } from '@/store/Enums';
-  import { useProject } from '@/hooks/event/useProject';
+  import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
   import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
@@ -37,12 +28,12 @@
       ...mapState({
         statistData: (state) => state.statistics.statistData,
       }),
-      params: {
+      keywords: {
         get() {
-          return this.$store.state.common.tableQuery;
+          return this.$store.state.common.keywords;
         },
         set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
+          this.$store.commit(`common/${SET_SEARCH_KEYS}`, value);
         },
       },
     },
@@ -57,12 +48,14 @@
     },
     async created() {
       this.tabArr = await useDictionary('APPRST');
-      const { projectId } = await useProject();
       this.curTab = Object.values(this.tabArr)[0].value;
-      this.params = { ...QUERY_DATA, checkStatus: this.curTab, projectId };
-      // useSearch(this.params);
     },
-    methods: { useSearch },
+    methods: {
+      tabClick() {
+        this.$emit('changeForm', { checkStatus: this.curTab });
+        useSearch({ ...this.keywords, checkStatus: this.curTab });
+      },
+    },
   };
 </script>
 

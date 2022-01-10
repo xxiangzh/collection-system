@@ -73,6 +73,7 @@
         switch (ev) {
           case 'projectId':
             this.getSpaceList(val);
+            this.getCustomerList(val);
             break;
           case 'chargeObjectId':
             const data = this.listTypeInfo.spaceList[val];
@@ -91,7 +92,7 @@
           apiName: 'spaceList',
           params: { projectId: val, isOnlyHouse: false },
           keepRest: true,
-          alias: { label: 'fullName', value: 'customerId' },
+          alias: { label: 'fullName', value: 'id' },
         });
         this.$refs.search.formData.data.chargeObjectId = '';
         this.$refs.search.formData.data.chargeObjectType = '';

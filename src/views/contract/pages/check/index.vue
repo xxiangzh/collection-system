@@ -1,8 +1,8 @@
 <template>
   <div>
-    <search-form />
+    <search-form :fData="fData" />
     <div class="table-content">
-      <page-operation />
+      <page-operation @changeForm="(form) => (fData = form)" />
       <page-table />
     </div>
   </div>
@@ -18,6 +18,11 @@
       SearchForm,
       pageTable,
       pageOperation,
+    },
+    data() {
+      return {
+        fData: {},
+      };
     },
   };
 </script>
