@@ -253,7 +253,18 @@
       top: 18px;
     }
     &__body {
-      padding: 25px 40px 40px 25px;
+      padding: 25px 40px;
+      .el-form {
+        .dialog-form-save-cancel {
+          border-top: 1px solid #eee;
+          width: 100%;
+          margin-left: -25px;
+          box-sizing: content-box;
+          margin-bottom: -10px;
+          padding: 0 25px;
+          padding-top: 15px;
+        }
+      }
     }
     &__footer {
       margin: 0 15px;
@@ -337,9 +348,9 @@
     color: #1b355a;
     font-weight: bolder;
   }
-  .el-tabs__header .el-tabs__nav {
-    border-bottom: 1px solid #e4e7ed !important;
-  }
+  // .el-tabs__header .el-tabs__nav {
+  //   border-bottom: 1px solid #e4e7ed !important;
+  // }
 }
 
 // 页面底部操作样式

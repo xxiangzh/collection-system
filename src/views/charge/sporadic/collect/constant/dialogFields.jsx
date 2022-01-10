@@ -66,7 +66,7 @@ export const RULES = {};
 //   },
 //   // {
 //   //   type: 'button',
-//   //   className: 'form-item--btns',
+//   //   className: 'form-item--btns dialog-form-save-cancel',
 //   // },
 // ];
 export const FIELD_LIST_REFUND = [
@@ -127,7 +127,7 @@ export const FIELD_LIST_REFUND = [
   },
   // {
   //   type: 'button',
-  //   className: 'form-item--btns',
+  //   className: 'form-item--btns dialog-form-save-cancel',
   // },
 ];
 export const FIELD_LIST_RED = [
@@ -237,7 +237,7 @@ export const FIELD_LIST_RED = [
   },
   // {
   //   type: 'button',
-  //   className: 'form-item--btns',
+  //   className: 'form-item--btns dialog-form-save-cancel',
   // },
 ];
 export const BTN_LIST = [
