@@ -51,6 +51,7 @@ const urls = {
   'charge-sporadic-collect': 'chr/charge/pageOdd',
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
+  'config-receivable-template': 'tpl/queryPage',
 };
 
 export default {

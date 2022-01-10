@@ -20,6 +20,7 @@ const urls = {
   'contract-rent': 'contract/common/delete',
   'config-charge-monthclose': 'config/charge/monthclose/delete',
   'charge-receipt-seal': 'chr/receipt/seal/delete',
+  'config-receivable-template': 'tpl/delete',
 };
 
 export default {

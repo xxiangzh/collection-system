@@ -22,6 +22,7 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import columnsObj from '../constant/columns';
+  import { handleTemplate } from '../service/interactors';
 
   export default {
     name: 'PageTable',
@@ -50,7 +51,21 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      handleUse() {},
+      ...mapActions('deletes', ['deleteData']),
+      async handleEnable(row) {
+        const params = {
+          id: row.id,
+          disableCode: row.status === 'enabled' ? 'disabled' : 'enabled',
+        };
+        await handleTemplate(params);
+        this.getTableData();
+      },
+      async handleUse(id, type) {
+        await handleTemplate({
+          id,
+          type,
+        });
+      },
     },
   };
 </script>
