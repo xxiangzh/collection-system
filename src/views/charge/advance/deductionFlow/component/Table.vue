@@ -2,7 +2,6 @@
   <div class="table" v-loading="isLoading">
     <elm-table
       border
-      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
@@ -10,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="630px"
       show-summary
       :summary-method="(param) => getSummaries(param, ['amount'])"
     />

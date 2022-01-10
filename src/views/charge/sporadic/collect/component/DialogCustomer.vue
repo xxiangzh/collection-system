@@ -24,7 +24,6 @@
     />
     <elm-table
       v-loading="isLoading"
-      border
       max-height="400px"
       ref="tableRef"
       :columns="columns"
@@ -35,6 +34,7 @@
       :highlight-current-row="false"
       :pager-count="5"
       header-cell-class-name="headSelectCell"
+      cell-class-name="selectCell"
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
       @select="handleSelectChange"
@@ -174,6 +174,11 @@
   ::v-deep .headSelectCell {
     .cell .el-checkbox .el-checkbox__input {
       display: none;
+    }
+  }
+  ::v-deep .selectCell {
+    .cell .el-checkbox .el-checkbox__input .el-checkbox__inner {
+      border-radius: 50%;
     }
   }
 </style>

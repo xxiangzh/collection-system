@@ -51,7 +51,7 @@ export const FIELD_LIST = [
   },
   {
     type: 'button',
-    className: 'form-item--btns',
+    className: 'form-item--btns dialog-form-save-cancel',
   },
 ];
 
@@ -108,7 +108,7 @@ export const FIELD_LIST_ENABLE = [
   },
   {
     type: 'button',
-    className: 'form-item--btns',
+    className: 'form-item--btns dialog-form-save-cancel',
   },
 ];
 
@@ -166,7 +166,7 @@ export const FIELD_LIST_DISABLE = [
   },
   {
     type: 'button',
-    className: 'form-item--btns',
+    className: 'form-item--btns dialog-form-save-cancel',
   },
 ];
 

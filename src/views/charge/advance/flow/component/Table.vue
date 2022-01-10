@@ -3,7 +3,6 @@
     <elm-table
       ref="elTable"
       border
-      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
@@ -11,6 +10,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="630px"
       show-summary
       :summary-method="(param) => getSummaries(param, ['amount'])"
       @selection-change="(val) => this.$emit('action', 'selectTable', val)"

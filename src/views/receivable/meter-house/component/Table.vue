@@ -6,7 +6,7 @@
       <el-button @click="handleAction('exportTemplate')" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
-        class="el-button el-button--default el-button--small is-plain"
+        class="el-button el-button--default el-button--small"
         :http-request="({ file }) => handleAction('import', file)"
         :show-file-list="false"
         v-if="status === '4'"
@@ -189,11 +189,11 @@
             label: '抄表人',
             prop: 'readingBy',
             showOverflowTooltip: true,
-            width: 140,
+            width: 100,
           },
           {
             label: '操作',
-            width: 80,
+            width: 120,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
