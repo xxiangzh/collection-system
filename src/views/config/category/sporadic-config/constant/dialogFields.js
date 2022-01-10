@@ -52,7 +52,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '临时收费',
+    label: '是否押金',
     value: 'isTemp',
     type: 'slot',
     className: 'form-col-start-1',
