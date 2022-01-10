@@ -79,7 +79,12 @@
       },
     },
     async created() {
-      this.form = { ...this.form, ...this.updateRow };
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        receivableAmount:
+          this.updateRow.receivableAmount || this.updateRow.receivableAmount === 0 ? this.updateRow.receivableAmount : undefined,
+      };
     },
     methods: {
       ...mapActions('updates', {
