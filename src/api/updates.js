@@ -30,6 +30,7 @@ const urls = {
   'config-charge-monthclose': 'config/charge/monthclose/update',
   'charge-receipt-seal': 'chr/receipt/seal/update',
   'charge-sporadic-collect': 'chr/charge/refundOdd',
+  'config-receivable-template': 'tpl/edit',
 };
 
 export default {

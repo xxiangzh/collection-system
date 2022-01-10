@@ -14,11 +14,20 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
       :btnList="formData.btnList"
-      @handleClick="handleClick"
+      @handleClick="getTableDataFn"
       inline
       labelWidth="auto"
     />
-    <elm-table border :columns="columns" :data="tableData" style="width: 100%" :highlight-current-row="false" />
+    <elm-table
+      v-loading="isLoading"
+      ref="tableRef"
+      border
+      :columns="columns"
+      :data="tableData"
+      style="width: 100%"
+      :highlight-current-row="false"
+      @selection-change="handleSelectionChange"
+    />
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>
       <el-button @click="$emit('input', false)">取 消</el-button>
@@ -27,17 +36,21 @@
 </template>
 
 <script>
+  import { getProjectList, handleDistribution } from '../service/interactors';
+
   export default {
     name: 'DialogForm',
     props: {
-      tableData: {
-        type: Array,
-        default: () => [],
+      id: {
+        type: [String, Number],
+        default: '',
       },
     },
     data() {
       return {
         visible: true,
+        isLoading: false,
+        selection: [],
         listTypeInfoList: {},
         formData: {
           ref: null,
@@ -49,7 +62,7 @@
           fieldList: [
             {
               label: '物业项目',
-              value: 'projectName',
+              value: 'name',
               type: 'input',
               el: {
                 clearable: true,
@@ -61,22 +74,49 @@
             },
           ],
         },
+        tableData: [],
         columns: [
           {
             type: 'selection',
+            selectable: (row) => !row.isRelationOther,
           },
           {
             label: '物业项目',
-            prop: 'projectName',
+            prop: 'name',
             showOverflowTooltip: true,
           },
         ],
       };
     },
+    mounted() {
+      this.formData.data = { ...this.formData.data, id: this.id };
+      this.getTableDataFn();
+    },
     methods: {
+      async getTableDataFn() {
+        this.isLoading = true;
+        this.tableData = await getProjectList(this.formData.data);
+        this.$nextTick(() => {
+          this.tableData.forEach((item) => {
+            this.$refs.tableRef.toggleRowSelection(item, item.isRelation);
+          });
+        });
+        this.isLoading = false;
+      },
+
+      handleSelectionChange(selection) {
+        this.selection = selection;
+      },
+
       async handleClick(evName) {
         switch (evName) {
-          case 'search':
+          case 'save':
+            const params = {
+              id: this.id,
+              projectIds: this.selection.map((item) => item.id),
+            };
+            await handleDistribution(params);
+            this.$emit('input', false);
             break;
           default:
             break;

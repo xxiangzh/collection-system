@@ -4,7 +4,9 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  'set-red': 'chr/charge/redHedge',
+  'enabled-template': 'tpl/disable',
+  getProjectList: 'tpl/project/list',
+  distributionTpl: 'tpl/distribution',
 };
 
 export default {
