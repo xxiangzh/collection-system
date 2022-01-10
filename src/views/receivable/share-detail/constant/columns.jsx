@@ -121,12 +121,12 @@ export const COLUMNS_PROJECT = Object.freeze([
   },
   {
     label: '分摊系数',
-    prop: 'shareRatio',
+    prop: 'shareRatioBase',
     showOverflowTooltip: true,
   },
   {
     label: '分摊比例',
-    prop: 'shareRatioBase',
+    prop: 'shareRatio',
     showOverflowTooltip: true,
   },
   {
