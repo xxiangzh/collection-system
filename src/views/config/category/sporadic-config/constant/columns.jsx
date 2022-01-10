@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2021-12-23 17:24:17
+ * @LastEditTime: 2022-01-08 18:18:06
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\columns.jsx
@@ -32,7 +32,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{OR[row.isDeduct]?.label ?? '-'}</span>,
   },
   {
-    label: '临时收费',
+    label: '是否押金',
     width: 180,
     render: (h, { row }) => <span>{OR[row.isTemp]?.label ?? '-'}</span>,
     showOverflowTooltip: true,
@@ -53,6 +53,5 @@ export const COLUMNS = [
     width: 200,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.description ?? '-'}</span>,
-    showOverflowTooltip: true
   },
 ];
