@@ -20,6 +20,7 @@
         inline
         label-position="left"
         label-width="auto"
+        @handleEvent="handleEvent"
         @handleClick="handleClick"
       />
     </div>
@@ -45,6 +46,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { QUERY_DATA } from '@/store/Enums';
   import { getTableData, saveAddRelation } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
@@ -66,11 +68,8 @@
         objectAddVisible: true,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
-          companyList: [],
-          cityList: [],
-          projectManageList: [],
-          projectList: [],
           buildingsList: [],
+          floorList: [],
         },
         formData: {
           ref: null,
@@ -78,7 +77,6 @@
             buildingName: '',
             floorNo: '',
             projectId: '',
-            roomNo: '',
             shareRuleId: '',
           },
           rules: {},
@@ -118,8 +116,10 @@
         projectId: this.updateRow.projectId,
       };
       this.getTableList();
+      this.getBuildingList();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       async getTableList() {
         const params = {
           ...this.params,
@@ -154,6 +154,39 @@
         this.$emit('input', false);
         this.$emit('refreshTable');
       },
+
+      // 获取楼栋列表
+      async getBuildingList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.updateRow?.projectId },
+          alias: { label: ['name', 'unitName'], value: 'id' },
+        });
+      },
+
+      // 获取楼层列表
+      async getFloorList() {
+        this.listTypeInfo.floorList = await this.getSelectData({
+          apiName: 'floorList',
+          params: { id: this.formData.data.buildingId },
+        });
+      },
+      handleEvent(ev) {
+        switch (ev) {
+          case 'buildingId':
+            if (this.formData.data.buildingId) {
+              this.getFloorList();
+            } else {
+              this.listTypeInfo.floorList = [];
+              this.formData.data.floorNo = '';
+            }
+            break;
+
+          default:
+            break;
+        }
+      },
+
       async handleClick(evName) {
         switch (evName) {
           case 'search':

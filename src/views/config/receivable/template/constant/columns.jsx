@@ -55,7 +55,7 @@ export default {
       label: '创建时间',
       width: '170px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
     },
     {
       label: '启用时间',
