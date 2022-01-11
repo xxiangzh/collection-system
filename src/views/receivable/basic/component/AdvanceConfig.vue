@@ -77,7 +77,7 @@
         </el-checkbox-group>
         <div class="advanceConfig-des">
           <el-form-item label="备注">
-            <el-input type="textarea" v-model="remark" placeholder="请输入备注"></el-input>
+            <el-input type="textarea" v-model="remark" placeholder="请输入备注" maxlength="100" show-word-limit></el-input>
           </el-form-item>
         </div>
       </el-form>
@@ -300,6 +300,11 @@
       left: 0px;
       margin: 0px;
       width: 100%;
+    }
+    .el-textarea {
+      .el-textarea__inner {
+        min-height: 82px !important;
+      }
     }
     .collapse {
       border: 1px solid #dddddd;
