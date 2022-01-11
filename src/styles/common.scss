@@ -122,6 +122,14 @@ $dimensions: (
   }
 }
 
+.el-table__fixed {
+  .el-table__fixed-body-wrapper {
+    min-height: 60px;
+    background: #fff;
+  }
+}
+
+
 // 表单布局
 .elm-form {
   .form-item--btns {

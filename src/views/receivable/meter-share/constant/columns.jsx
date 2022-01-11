@@ -9,12 +9,14 @@ export const COLUMNS = [
     prop: 'projectName',
     minWidth: 140,
     showOverflowTooltip: true,
+    fixed: 'left'
   },
   {
     label: '仪表号',
     prop: 'meterNo',
     showOverflowTooltip: true,
     minWidth: 180,
+    fixed: 'left'
   },
   {
     label: '仪表位置',
@@ -85,6 +87,6 @@ export const COLUMNS = [
     label: '抄表人',
     prop: 'readingBy',
     showOverflowTooltip: true,
-    minWidth: 140,
+    minWidth: 100,
   },
 ];
