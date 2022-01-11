@@ -60,7 +60,7 @@
           {
             label: '客户名称',
             showOverflowTooltip: true,
-            width: 100,
+            // width: 100,
             prop: 'customerName',
             render: (h, { row }) => {
               return (
