@@ -9,7 +9,6 @@
     </div>
     <elm-table
       border
-      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
@@ -17,6 +16,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="630px"
     />
   </div>
 </template>

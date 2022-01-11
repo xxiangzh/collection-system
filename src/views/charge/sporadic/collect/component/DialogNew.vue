@@ -4,7 +4,7 @@
     @close="handleClick('cancel')"
     lock-scroll
     top="5vh"
-    class="normal-dialog"
+    class="normal-dialog new-dialog"
     :visible.sync="dialogVisible"
     width="1220px"
   >
@@ -121,6 +121,7 @@
             label: '序号',
             width: 50,
             type: 'index',
+            fixed: 'left',
           },
           {
             label: '计价方案',
@@ -175,6 +176,7 @@
           },
           {
             label: '数量',
+            width: 100,
             render: (h, { row }) => {
               return (
                 <span>
@@ -197,6 +199,7 @@
           },
           {
             label: '实收金额',
+            width: 100,
             render: (h, { row }) => {
               return (
                 <span>
@@ -215,6 +218,7 @@
           },
           {
             label: '备注',
+            width: 120,
             render: (h, { row }) => {
               return (
                 <span>
@@ -457,6 +461,11 @@
     }
     .sporadic-way {
       margin-bottom: 20px;
+    }
+  }
+  .new-dialog {
+    ::v-deep .el-dialog__body {
+      padding: 25px 40px 4px 25px;
     }
   }
 </style>

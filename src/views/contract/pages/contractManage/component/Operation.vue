@@ -100,4 +100,7 @@
     border-radius: 20px;
     font-size: 12px;
   }
+  .operate-button {
+    margin-bottom: 0;
+  }
 </style>

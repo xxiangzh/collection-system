@@ -74,4 +74,7 @@
       background: #fff;
     }
   }
+  .operate-button {
+    margin-bottom: 0;
+  }
 </style>
