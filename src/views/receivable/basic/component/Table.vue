@@ -88,7 +88,7 @@
                   {row.totalPayableAmount}
                 </el-button>
               ) : (
-                <span>{row.totalPayableAmount}</span>
+                <span>{row.totalPayableAmount || 0}</span>
               ),
           },
           {
@@ -101,7 +101,7 @@
                   {row.totalPaidAmount}
                 </el-button>
               ) : (
-                <span>{row.totalPaidAmount}</span>
+                <span>{row.totalPaidAmount || 0}</span>
               ),
           },
           {
@@ -114,7 +114,7 @@
                   {row.advanceBalanceAmount}
                 </el-button>
               ) : (
-                <span>{row.advanceBalanceAmount}</span>
+                <span>{row.advanceBalanceAmount || 0}</span>
               ),
           },
           {
@@ -127,7 +127,7 @@
                   {row.currentMonthPendingAmount}
                 </span>
               ) : (
-                <span>{row.currentMonthPendingAmount}</span>
+                <span>{row.currentMonthPendingAmount || 0}</span>
               ),
           },
           {
@@ -140,7 +140,7 @@
                   {row.previousMonthPendingAmount}
                 </span>
               ) : (
-                <span>{row.previousMonthPendingAmount}</span>
+                <span>{row.previousMonthPendingAmount || 0}</span>
               ),
           },
           {
@@ -153,7 +153,7 @@
                   {row.penaltyPendingAmount}
                 </span>
               ) : (
-                <span>{row.penaltyPendingAmount}</span>
+                <span>{row.penaltyPendingAmount || 0}</span>
               ),
           },
           {
@@ -166,7 +166,7 @@
                   {row.totalPendingAmount}
                 </span>
               ) : (
-                <span>{row.totalPendingAmount}</span>
+                <span>{row.totalPendingAmount || 0}</span>
               ),
           },
           {
