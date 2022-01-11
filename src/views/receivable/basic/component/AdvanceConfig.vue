@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog advanceConfig"
     :visible.sync="dialogVisible"
-    width="548px"
+    width="570px"
     top="20px"
     height="300px"
   >
