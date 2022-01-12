@@ -4,7 +4,7 @@
       border
       @pageChange="getTableData"
       :columns="columns"
-      :data="tableData"
+      :data="tableDataCopy"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
@@ -30,6 +30,14 @@
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
+      tableDataCopy() {
+        return this.tableData.map((item) => {
+          return {
+            ...item,
+            amount: item.amount > 0 ? -item.amount : item.amount,
+          };
+        });
+      },
       params: {
         get() {
           return this.$store.state.common.tableQuery;

@@ -6,7 +6,7 @@ export const COLUMNS = [
   },
   {
     label: '月结月份',
-    prop: 'closeMonthPeriod',
+    prop: 'closeMonth',
     showOverflowTooltip: true,
   },
   {
@@ -21,8 +21,12 @@ export const COLUMNS = [
   },
   {
     label: '月结状态',
-    prop: 'status',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return (
+        <span>{row.isEnabled ? '已月结' : '已反月结'}</span>
+      )
+    }
   },
   {
     label: '月结时间',
