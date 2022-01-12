@@ -11,7 +11,7 @@ export default {
     {
       type: 'selection',
       width: '50px',
-      // selectable: (row) => row.checkStatus !== 'NOAPPROVE',
+      selectable: (row) => !row.closeMonth,
     },
     {
       label: '物业项目',
@@ -68,7 +68,7 @@ export default {
       label: '实收金额',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.payChannel === 'DEDUCT_BALANCE' ? `-${row.amount ?? '-'}` : row.amount ?? '-'}</span>,
     },
     {
       label: '付款方式',
@@ -121,12 +121,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
-    {
-      label: '备注',
-      width: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
-    },
+    // {
+    //   label: '备注',
+    //   width: '120px',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+    // },
     {
       label: '操作',
       width: 120,
@@ -137,7 +137,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus === 'APPROVED' || row.isRed === false || row.isRedHedged === false}
+              disabled={row.checkStatus !== 'APPROVED' || row.isRed !== false || row.isRedHedged !== false}
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲

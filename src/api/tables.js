@@ -25,7 +25,7 @@ const urls = {
   'meter-dialog-list': 'shareRule/getRelatedMeterPage',
   'receivable-share-detail': 'shareMonth/page',
   'falsify-detail': 'penal/page',
-  'falsify-customer': 'penal/customerPenalPage',
+  // 'falsify-customer': 'penal/customerPenalPage',
   'receivable-payment-notice': 'payment/notice/page',
   'config-collection-org': 'config/collection/config/listForProject',
   'config-collection-merchant': 'config/collection/config/listForTenant',
@@ -48,13 +48,18 @@ const urls = {
   'charge-receipt-seal': 'chr/receipt/seal/page',
   'charge-receipt-list': 'chr/receipt/page',
   'charge-cash-manage': 'chr/charge/pageCash',
-  'receivable-sporadic-collect': 'chr/charge/pageOdd',
-  'receivable-sporadic-refund': 'chr/charge/pageOddRefund',
+  'charge-sporadic-collect': 'chr/charge/pageOdd',
+  'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
+  'config-receivable-template': 'tpl/queryPage',
 };
 
 export default {
   pageList(data, type) {
+    if (type === 'config-basic-config') {
+      data.orderBuzCode = '01';
+    }
+
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',

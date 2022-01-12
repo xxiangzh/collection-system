@@ -8,7 +8,7 @@
     width="800px"
   >
     <div v-loading="isLoading">
-      <div class="project mb-25">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         违约明细 <span>{{ 1 }}</span> 条， 违约金额<span> {{ 100 }}</span>
@@ -106,6 +106,7 @@
         ...this.form,
         ...this.updateRow,
         projectName: useProject().projectName,
+        projectId: useProject().projectId,
       };
     },
     methods: {

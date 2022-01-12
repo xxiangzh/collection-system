@@ -2,8 +2,10 @@
   <div>
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <div class="table-content">
+      <page-operation :params="exportParams" />
       <page-table @action="handleTable" />
     </div>
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :listTypeInfo="listTypeInfo"></dialog-batch>
   </div>
@@ -12,11 +14,12 @@
 <script>
   // js
   import { mapActions } from 'vuex';
-  import { useProject, useProjectList } from '@/hooks/event/useProject';
-  import { useSearch, resetSearch } from '@/hooks/event/useSearch';
-  import { FIELD_LIST, DEDUCTION_LIST } from './constant/searchFields';
+  import { useProject } from '@/hooks/event/useProject';
+  import { FIELD_LIST } from './constant/searchFields';
+  import { COLUMNS_LOG, COLUMNS_DETAIL } from './constant/columns';
 
   // 组件
+  import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
@@ -24,34 +27,37 @@
   export default {
     components: {
       pageTable,
-      // SearchForm,
       DialogForm,
       DialogBatch,
+      pageOperation,
     },
     data() {
       return {
+        dialogLogData: {
+          show: false,
+          data: {},
+        },
         dialogShow: false,
         dialogBatchShow: false,
         uData: null,
 
         // ----------------------searchForm-data-------------------------------
-        fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          deductionList: DEDUCTION_LIST, // 违约类型
+          penalStatusList: [
+            {
+              value: 0,
+              label: '未缴清',
+            },
+            {
+              value: 1,
+              label: '已缴清',
+            },
+          ], // 状态
           feeList: [], // 收费项
-          projectList: [],
         },
         formData: {
           ref: null,
-          data: {
-            buildingId: '',
-            roomNo: '',
-            receivableId: '',
-            productId: '',
-            isDeduction: '',
-            customerName: '',
-            projectId: '',
-          },
+          data: {},
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
@@ -59,25 +65,51 @@
           ],
           fieldList: FIELD_LIST,
         },
+        exportParams: {},
       };
     },
-    created() {
+    mounted() {
       this.getSelect();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       /**
-       * @batch-reduction 批量减免
+       * @log 日志
+       * @detail 现金详情
        * @reduction 减免
+       * @checked 部分勾选
        */
       handleTable(action, row) {
         switch (action) {
+          case 'log':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                penalId: row.penalId,
+              },
+              columns: COLUMNS_LOG,
+              showPagination: false,
+              typeName: 'penal-log',
+            };
+            break;
+          case 'detail':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                penalId: row.penalId,
+              },
+              columns: COLUMNS_DETAIL,
+              showPagination: false,
+              typeName: 'penal-detail',
+              width: '1100px',
+            };
+            break;
           case 'reduction':
             this.uData = row;
             this.dialogShow = true;
             break;
-          case 'batch-reduction':
-            this.dialogBatchShow = true;
+          case 'checked':
+            this.exportParams = row;
             break;
           default:
             break;
@@ -92,40 +124,6 @@
           apiName: 'normalProductList',
           params: { projectId: useProject().projectId },
         });
-      },
-      handleChange(val) {
-        this.formData.data.cityCode = val.cityCode;
-        this.handleEvent('cityList');
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'companyList':
-          case 'cityList':
-          case 'projectManageList':
-            const { projectId, projectList } = await useProjectList(this.formData.data);
-            this.listTypeInfo.projectList = projectList;
-            this.formData.data.projectId = projectId;
-            break;
-          default:
-            break;
-        }
-      },
-      async handleClick(evName) {
-        console.log(evName, 'name');
-        switch (evName) {
-          case 'search':
-            useSearch(this.formData.data);
-            useProject('set', this.formData.data.projectId);
-            break;
-          case 'reset':
-            await this.formData.ref.resetFields();
-            this.$refs.searchform.$refs.cascader.cascaderVal = ''; // 手动清空城市列表选择框
-            await this.handleChange({ cityCode: '' }); // 清空后重新获取projectId
-            resetSearch(this.formData.data);
-            break;
-          default:
-            break;
-        }
       },
     },
   };

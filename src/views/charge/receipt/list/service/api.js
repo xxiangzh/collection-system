@@ -3,7 +3,9 @@ import { service } from 'configs/baseUrl';
 
 const { base } = service;
 
-const urls = {};
+const urls = {
+  productNamesDetail: 'chr/charge/getChargeDetails',
+};
 
 export default {
   baseApi(data, type) {

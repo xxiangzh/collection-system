@@ -4,12 +4,12 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
-      labelWidth="110px"
+      @handleEvent="handleEvent"
     />
     <div class="table-content">
-      <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogShow" v-model="dialogShow" :update-row="rowData"></dialog-refund>
   </div>
 </template>
@@ -17,69 +17,111 @@
 <script>
   // js
   import { mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
+  import { COLUMNS_DETAIL } from './constant/columns';
+  import { handleRefund } from './service/interactors';
 
   // 组件
   import pageTable from './component/Table.vue';
-  import pageOperation from './component/Operation.vue';
   import DialogRefund from './component/DialogRefund.vue';
 
   export default {
     components: {
       pageTable,
       DialogRefund,
-      pageOperation,
     },
     data() {
       return {
         dialogShow: false,
         rowData: null,
+        dialogLogData: {
+          show: false,
+          data: {},
+        },
 
         // ----------------------searchForm-data-------------------------------
-        // fieldAllList: FIELD_LIST,
         listTypeInfo: {
-          // deductionList: DEDUCTION_LIST, // 违约类型
-          companyList: [], // 公司名称
-          cityList: [],
-          projectManageList: [], // 项管中心
-          buildingsList: [], // 楼栋单元
-          feeList: [], // 收费类别
-          projectList: [],
+          approveList: [], // 审批状态
         },
         formData: {
           ref: null,
-          data: {
-            buildingId: '',
-            roomNo: '',
-            receivableId: '',
-            productId: '',
-            isDeduction: '',
-            customerName: '',
-            projectId: '',
-          },
+          data: {},
           rules: {},
           fieldList: FIELD_LIST,
         },
       };
     },
+    created() {
+      this.init();
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       /**
-       * @new 新增
-       * @refund 退款
-       * @reduction 调账
-       * @reduction 红冲
-       * @reduction 开票
+       * @withdraw 撤回
+       * @log 日志
+       * @detail 收费详情
        */
       handleTable(action, row) {
         switch (action) {
-          case 'refund':
-            this.rowData = { ...row, type: 'refund' };
-            this.dialogShow = true;
+          case 'log':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                serialNo: row.no,
+              },
+              showPagination: false,
+              typeName: 'charge-logs',
+            };
             break;
-          case 'red':
-            this.rowData = { ...row, type: 'red' };
-            this.dialogShow = true;
+          case 'detail':
+            this.dialogLogData = {
+              show: true,
+              title: '查看收费详情',
+              params: {
+                serialNo: row.chargeSerialNo,
+              },
+              type: action,
+              columns: COLUMNS_DETAIL,
+              showPagination: false,
+              typeName: 'view-charge-odd-detail',
+              width: '1200px',
+            };
+            break;
+          case 'withdraw':
+            this.$confirm('确定要撤回此数据退款请求？撤回之后，此数据将失效。', '撤回确认', {
+              customClass: 'danger-msg',
+              center: true,
+            }).then(async () => {
+              await handleRefund({
+                confirmResult: 'CANCELED',
+                serialNos: [row.no],
+              });
+              await this.getTableData();
+            });
+            break;
+          default:
+            break;
+        }
+      },
+
+      // ------------------searchForm-methods--------------
+
+      // 获取下拉框数据
+      async init() {
+        this.listTypeInfo.approveList = await useDictionary('COFMST');
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            if (!val) {
+              this.$set(this.formData.data, 'chargeTimeStart', undefined);
+              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+              return;
+            }
+            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
           default:
             break;

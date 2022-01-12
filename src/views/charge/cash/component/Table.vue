@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button @click="handleAction('exportTemplate')" v-if="checkStatus === '待审核'">批量审核</el-button>
+      <el-button type="primary" @click="$emit('action', 'batchExamine')" v-if="checkStatus === 'NOCONFIRM'">批量确认</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <elm-table
@@ -23,8 +23,8 @@
 </template>
 
 <script lang="jsx">
-  import { useSearch } from '@/hooks/event/useSearch';
   import { mapActions, mapState } from 'vuex';
+  import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import columnsObj from '../constant/columns';
 
@@ -57,13 +57,10 @@
           useSearch({ ...this.keywords, checkStatus: this.checkStatus });
           this.clearSelection();
         },
-        // immediate: true,
       },
     },
     mounted() {
       columnsObj.sendThis(this);
-      console.log(this.keywords, 'this.keywords');
-      // useSearch({ ...this.keywords, checkStatus: this.checkStatus });
     },
     data() {
       return {

@@ -1,3 +1,5 @@
+import { isNum } from '@/utils/validate';
+
 export const COLUMNS = [
   {
     label: '物业项目',
@@ -27,12 +29,14 @@ export const COLUMNS = [
       if(row?.isEdit) {
         return (
           <el-input
-            type="number"
+            type="text"
             value={row[column.property]}
             placeholder="请输入排序"
             onInput={(val) => {
-              val = val.slice(0, 5)
-              row[column.property] = val
+              if((val !== '-' && isNum(val) && val > 0) || val === '') {
+                val = val.slice(0, 5).replace(/\./, '')
+                row[column.property] = val !== '' ? parseFloat(val) : val
+              }
             }}
           />
         )

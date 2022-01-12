@@ -98,7 +98,7 @@ export const FIELD_DETAIL_LIST = [
 export const FIELD_LIST_ADJUST = [
   {
     label: '基本费',
-    value: 'receivableAmount',
+    value: 'productPendingAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -132,7 +132,7 @@ export const FIELD_LIST_ADJUST = [
 export const FIELD_LIST_LIQUIDATED = [
   {
     label: '违约金',
-    value: 'penalAmount',
+    value: 'penalPendingAmount',
     type: 'input',
     el: {
       disabled: true,

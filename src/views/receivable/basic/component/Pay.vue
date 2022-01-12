@@ -16,8 +16,8 @@
       </div>
       <ul class="pay-detail">
         <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
-        <li><span class="mr-20">客户名称</span>{{ form.ownerName }}</li>
-        <li><span class="mr-20">收费对象</span>{{ form.buildFloorRoom }}</li>
+        <li><span class="mr-20">客户名称</span>{{ form.customerName }}</li>
+        <li><span class="mr-20">收费对象</span>{{ form.chargeObjectName }}</li>
         <li
           ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.amount }}</span
           >元</li
@@ -27,7 +27,7 @@
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">返回</el-button>
     </span>
   </el-dialog>

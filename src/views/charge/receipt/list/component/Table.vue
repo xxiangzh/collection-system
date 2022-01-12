@@ -10,6 +10,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="630px"
     />
   </div>
 </template>
@@ -37,6 +38,15 @@
       },
     },
     data() {
+      const productNamesIndex = COLUMNS.findIndex((item) => item.prop === 'productNames');
+      COLUMNS.splice(productNamesIndex, 1, {
+        ...COLUMNS[productNamesIndex],
+        render: (h, { row }) => (
+          <el-button type="text" size="medium" on-click={() => this.$emit('action', 'productNamesDetail', row)}>
+            详情
+          </el-button>
+        ),
+      });
       return {
         columns: [
           ...COLUMNS,
@@ -48,7 +58,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
                     打印
                   </el-button>
                 </div>

@@ -15,6 +15,7 @@
         inline
         label-position="left"
         label-width="auto"
+        @handleEvent="handleEvent"
         @handleClick="handleClick"
       />
     </div>
@@ -64,6 +65,8 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import { QUERY_DATA } from '@/store/Enums';
   import { getTableData, delRelateItem } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
@@ -90,21 +93,14 @@
         radioVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
-          companyList: [],
-          cityList: [],
-          projectManageList: [],
-          projectList: [],
           buildingsList: [],
+          floorList: [],
         },
         formData: {
           ref: null,
           data: {
-            buildingName: '',
-            roomNo: '',
+            buildingId: '',
             floorNo: '',
-            shareRuleId: '',
-            projectId: '',
-            shareRuleType: '', // 分摊方式
           },
           rules: {},
           btnList: [
@@ -164,13 +160,20 @@
       },
     },
     mounted() {
-      this.formData.data = {
-        ...this.formData.data,
-        ...this.updateRow,
-      };
-      this.getTableList();
+      this.init();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async init() {
+        this.formData.data = {
+          ...this.formData.data,
+          ...this.updateRow,
+        };
+        this.getTableList();
+        await this.getBuildingList();
+        // await this.getFloorList();
+      },
+
       async getTableList(pageParams = {}) {
         const params = {
           ...this.params,
@@ -201,9 +204,7 @@
 
       // 批量删除
       handleBatchDelete() {
-        console.log(this.selectRows, 'this.selectRows');
         if (!this.selectRows.length) {
-          console.log(1);
           this.$message.warning('请选择要删除的数据');
           return;
         }
@@ -217,6 +218,38 @@
         });
         await delRelateItem({ ids }, 'deleteRelatedObj');
         await this.getTableList();
+      },
+
+      // 获取楼栋列表
+      async getBuildingList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.updateRow?.projectId || useProject().projectId },
+          alias: { label: ['name', 'unitName'], value: 'id' },
+        });
+      },
+
+      // 获取楼层列表
+      async getFloorList() {
+        this.listTypeInfo.floorList = await this.getSelectData({
+          apiName: 'floorList',
+          params: { id: this.formData.data.buildingId },
+        });
+      },
+      handleEvent(ev) {
+        switch (ev) {
+          case 'buildingId':
+            if (this.formData.data.buildingId) {
+              this.getFloorList();
+            } else {
+              this.listTypeInfo.floorList = [];
+              this.formData.data.floorNo = '';
+            }
+            break;
+
+          default:
+            break;
+        }
       },
 
       // 统一事件

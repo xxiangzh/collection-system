@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="412px"
+    width="430px"
   >
     <div class="link-dialog">
       <elm-form
@@ -15,8 +15,8 @@
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
-        label-width="100px"
         @handleClick="handleClick"
+        label-width="auto"
       />
     </div>
   </el-dialog>
@@ -24,7 +24,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { formatTime } from '@/utils/util.js';
+  // import { formatTime } from '@/utils/util.js';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -55,10 +55,10 @@
     },
     computed: {},
     async created() {
-      this.formData.data.penalPeriod = `${formatTime(this.updateRow.startDate, '{y}-{m}-{d}')}~${formatTime(
-        this.updateRow.endDate,
-        '{y}-{m}-{d}'
-      )}`;
+      // this.formData.data.penalPeriod = `${formatTime(this.updateRow.startDate, '{y}-{m}-{d}')}~${formatTime(
+      //   this.updateRow.endDate,
+      //   '{y}-{m}-{d}'
+      // )}`;
       this.formData.data = { ...this.formData.data, ...this.updateRow };
     },
     methods: {
@@ -78,7 +78,7 @@
                 await this.handleUpdate({
                   params: {
                     deductionAmount: this.formData.data.deductionAmount,
-                    ids: [this.formData.data.id],
+                    penalId: this.updateRow?.penalId,
                   },
                 });
                 this.$emit('input', false);

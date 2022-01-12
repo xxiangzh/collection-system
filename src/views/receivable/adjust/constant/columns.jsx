@@ -69,4 +69,10 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     width: 140,
   },
+  {
+    label: '调整说明',
+    prop: 'description',
+    showOverflowTooltip: true,
+    width: 140,
+  },
 ];

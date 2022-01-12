@@ -43,9 +43,9 @@
         dialogVisible: true,
         listTypeInfo: {},
         form: {
-          amount: undefined,
+          amount: undefined, // 减免金额
           description: '',
-          deductionAmount: undefined,
+          deductionAmount: undefined, // 减免违约金
         },
         formData: {
           ref: null,
@@ -110,6 +110,7 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 switch (this.updateRow.type) {
+                  // 减免基本费
                   case 'adjust':
                     await adjustReceivable({
                       amount: this.form.amount,
@@ -119,6 +120,7 @@
                     });
                     this.$emit('afresh');
                     break;
+                  // 减免违约金
                   case 'liquidated':
                     await adjustLiquidated({
                       deductionAmount: this.form.deductionAmount,
@@ -149,8 +151,8 @@
 
 <style lang="scss" scoped>
   ::v-deep .el-input.is-disabled .el-input__inner {
-    background-color: #fff;
-    border-color: #fff;
+    // background-color: #fff;
+    // border-color: #fff;
     color: #1b355a;
   }
 </style>

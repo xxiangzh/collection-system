@@ -5,6 +5,7 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     ref="search"
+    @init="init"
   />
 </template>
 
@@ -18,6 +19,7 @@
       return {
         listTypeInfo: {
           spaceList: [],
+          customerList: [],
         },
         formData: {
           ref: null,
@@ -25,6 +27,8 @@
             customerName: '',
             chargeObjectId: '',
             chargeObjectType: '',
+            customerId: '',
+            customerType: '',
           },
           fieldList: [
             {
@@ -43,8 +47,14 @@
             },
             {
               label: '客户名称',
-              value: 'customerName',
-              type: 'input',
+              value: 'customerId',
+              type: 'select',
+              list: 'customerList',
+              event: 'customerId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
@@ -53,19 +63,24 @@
         },
       };
     },
-    async created() {
-      this.getSpaceList(useProject().projectId);
-    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async init() {
+        this.getSpaceList(useProject().projectId);
+        this.getCustomerList(useProject().projectId);
+      },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
             this.getSpaceList(val);
+            this.getCustomerList(val);
             break;
           case 'chargeObjectId':
             const data = this.listTypeInfo.spaceList[val];
             this.$refs.search.formData.data.chargeObjectType = data?.type;
+            break;
+          case 'customerId':
+            this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
             break;
           default:
             break;
@@ -77,10 +92,21 @@
           apiName: 'spaceList',
           params: { projectId: val, isOnlyHouse: false },
           keepRest: true,
-          alias: { label: 'fullName', value: 'customerId' },
+          alias: { label: 'fullName', value: 'id' },
         });
         this.$refs.search.formData.data.chargeObjectId = '';
         this.$refs.search.formData.data.chargeObjectType = '';
+      },
+
+      async getCustomerList(val) {
+        this.listTypeInfo.customerList = await this.getSelectData({
+          apiName: 'customerList',
+          params: { projectId: val },
+          keepRest: true,
+          alias: { label: 'name', value: 'id' },
+        });
+        this.$refs.search.formData.data.customerId = '';
+        this.$refs.search.formData.data.customerType = '';
       },
     },
   };

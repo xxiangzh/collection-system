@@ -42,6 +42,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import { FIELD_DETAIL_LIST } from '../constant/fields';
   import { arrearsDetailTable } from '../service/interactors';
 
@@ -84,6 +85,7 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        projectId: useProject().projectId,
       };
       console.log(this.form, '表单');
       this.getTableList();

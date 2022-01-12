@@ -1,74 +1,74 @@
 export const RULES = {};
 
-export const FIELD_LIST_NEW = [
-  {
-    label: '物业项目',
-    value: 'projectId',
-    type: 'select',
-    list: 'projectList',
-    event: 'projectId',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      filterable: true,
-    },
-  },
-  {
-    label: '楼栋单元号房间号',
-    value: 'buildFloorRoom',
-    type: 'input',
-    required: true,
-    el: {},
-  },
-  {
-    label: '客户名称',
-    value: 'id',
-    type: 'input',
-    required: true,
-    el: {},
-  },
-  {
-    label: '收费类别',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-      filterable: true,
-    },
-  },
-  {
-    label: '月结月份',
-    value: 'receivableDate',
-    type: 'date',
-    hidden: true,
-    required: true,
-    el: {
-      clearable: true,
-      filterable: true,
-      type: 'month',
-    },
-  },
-  {
-    label: '金额',
-    value: 'penalMoney',
-    type: 'input',
-    required: true,
-    el: {},
-  },
-  // {
-  //   type: 'button',
-  //   className: 'form-item--btns',
-  // },
-];
+// export const FIELD_LIST_NEW = [
+//   {
+//     label: '物业项目',
+//     value: 'projectId',
+//     type: 'select',
+//     list: 'projectList',
+//     event: 'projectId',
+//     required: true,
+//     defaultProps: {
+//       label: 'label',
+//       value: 'value',
+//     },
+//     el: {
+//       filterable: true,
+//     },
+//   },
+//   {
+//     label: '楼栋单元号房间号',
+//     value: 'buildFloorRoom',
+//     type: 'input',
+//     required: true,
+//     el: {},
+//   },
+//   {
+//     label: '客户名称',
+//     value: 'id',
+//     type: 'input',
+//     required: true,
+//     el: {},
+//   },
+//   {
+//     label: '收费类别',
+//     value: 'buildingId',
+//     type: 'select',
+//     list: 'buildingsList',
+//     required: true,
+//     defaultProps: {
+//       label: 'label',
+//       value: 'value',
+//     },
+//     el: {
+//       clearable: true,
+//       filterable: true,
+//     },
+//   },
+//   {
+//     label: '月结月份',
+//     value: 'receivableDate',
+//     type: 'date',
+//     hidden: true,
+//     required: true,
+//     el: {
+//       clearable: true,
+//       filterable: true,
+//       type: 'month',
+//     },
+//   },
+//   {
+//     label: '金额',
+//     value: 'penalMoney',
+//     type: 'input',
+//     required: true,
+//     el: {},
+//   },
+//   // {
+//   //   type: 'button',
+//   //   className: 'form-item--btns dialog-form-save-cancel',
+//   // },
+// ];
 export const FIELD_LIST_REFUND = [
   {
     label: '收款单号',
@@ -127,7 +127,7 @@ export const FIELD_LIST_REFUND = [
   },
   // {
   //   type: 'button',
-  //   className: 'form-item--btns',
+  //   className: 'form-item--btns dialog-form-save-cancel',
   // },
 ];
 export const FIELD_LIST_RED = [
@@ -237,7 +237,7 @@ export const FIELD_LIST_RED = [
   },
   // {
   //   type: 'button',
-  //   className: 'form-item--btns',
+  //   className: 'form-item--btns dialog-form-save-cancel',
   // },
 ];
 export const BTN_LIST = [

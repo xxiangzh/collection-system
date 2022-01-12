@@ -1,4 +1,4 @@
-import tabsEnum from '@/enums/tabsEnum';
+// import tabsEnum from '@/enums/tabsEnum';
 
 export default [
   {
@@ -24,46 +24,46 @@ export default [
           typeName: 'receivable-detail',
         },
       },
-      // 零星收款
-      {
-        path: '/receivable/sporadic/layout',
-        redirect: '/receivable/sporadic',
-        meta: {
-          title: '零星收款',
-        },
-      },
-      {
-        path: '/receivable/sporadic',
-        redirect: '/receivable/sporadic/collect',
-        component: () => import('@/layouts/horizontalLayout.vue'),
-        meta: {
-          isHidden: true,
-          activeMenu: '/receivable/sporadic/layout',
-          tabsEnum: tabsEnum.sporadic,
-        },
-        children: [
-          {
-            path: '/receivable/sporadic/collect',
-            component: () => import('@/views/receivable/sporadic/collect/index.vue'),
-            meta: {
-              title: '收款列表',
-              typeName: 'receivable-sporadic-collect',
-              activeMenu: '/receivable/sporadic/layout',
-              isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/receivable/sporadic/refund',
-            component: () => import('@/views/receivable/sporadic/refund/index.vue'),
-            meta: {
-              title: '退款列表',
-              typeName: 'receivable-sporadic-refund',
-              activeMenu: '/receivable/sporadic/layout',
-              isHiddenTitle: true,
-            },
-          },
-        ],
-      },
+      // 零星收款(移到收费管理中，暂保留，待删除)
+      // {
+      //   path: '/receivable/sporadic/layout',
+      //   redirect: '/receivable/sporadic',
+      //   meta: {
+      //     title: '零星收款',
+      //   },
+      // },
+      // {
+      //   path: '/receivable/sporadic',
+      //   redirect: '/receivable/sporadic/collect',
+      //   component: () => import('@/layouts/horizontalLayout.vue'),
+      //   meta: {
+      //     isHidden: true,
+      //     activeMenu: '/receivable/sporadic/layout',
+      //     tabsEnum: tabsEnum.sporadic,
+      //   },
+      //   children: [
+      //     {
+      //       path: '/receivable/sporadic/collect',
+      //       component: () => import('@/views/receivable/sporadic/collect/index.vue'),
+      //       meta: {
+      //         title: '收款列表',
+      //         typeName: 'receivable-sporadic-collect',
+      //         activeMenu: '/receivable/sporadic/layout',
+      //         isHiddenTitle: true,
+      //       },
+      //     },
+      //     {
+      //       path: '/receivable/sporadic/refund',
+      //       component: () => import('@/views/receivable/sporadic/refund/index.vue'),
+      //       meta: {
+      //         title: '退款列表',
+      //         typeName: 'receivable-sporadic-refund',
+      //         activeMenu: '/receivable/sporadic/layout',
+      //         isHiddenTitle: true,
+      //       },
+      //     },
+      //   ],
+      // },
       {
         path: '/receivable/falsify/detail',
         component: () => import('@/views/receivable/falsify/detail/index.vue'),

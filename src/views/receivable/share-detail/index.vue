@@ -5,7 +5,6 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
-      labelWidth="90px"
       @handleEvent="handleEvent"
       @handleResult="getTableRestData"
       @init="getTableRestData"
@@ -20,46 +19,42 @@
         </el-tab-pane>
         <el-tab-pane name="1">
           <span slot="label">已分摊</span>
-          <!-- 要求去掉已分摊角标，暂保留chargeOdd -->
-          <!-- <span class="badge ml-5">{{ shareCompleteTotal || 0 }}</span> -->
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
     </div>
-    <dialog-log v-if="logVisible" v-model="logVisible"></dialog-log>
     <dialog-share-obj v-if="shareNumVisible" v-model="shareNumVisible" :update-row="rowData"></dialog-share-obj>
     <dialog-share-account v-if="shareAccountVisible" v-model="shareAccountVisible" :update-row="rowData"></dialog-share-account>
   </div>
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { MessageBox, Message } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
-  import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
-  // import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { useSearch } from '@/hooks/event/useSearch';
+  import { QUERY_DATA } from '@/store/Enums';
+  import { SET_QUERY } from '@/store/mutation-types/common';
   import { FIELD_LIST } from './constant/searchFields';
   import { getDefaultDate, handleCalculate } from './service/interactors';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import DialogLog from './component/DialogLog.vue';
   import DialogShareObj from './component/DialogShareObj.vue';
   import DialogShareAccount from './component/DialogShareAccount.vue';
 
   export default {
+    name: 'ShareDetail',
     components: {
       pageTable,
       // SearchForm,
       pageOperation,
-      DialogLog,
       DialogShareObj,
       DialogShareAccount,
     },
     data() {
       return {
         confirmVisible: false,
-        logVisible: false,
         shareNumVisible: false,
         shareAccountVisible: false,
         rowData: {},
@@ -78,7 +73,6 @@
           data: {
             shareRuleId: '',
             receivableMonth: '', // 分摊月份
-            state: '2',
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -87,16 +81,25 @@
         // #endregion
       };
     },
-    created() {
-      this.getSelect();
+    async created() {
+      this.params = { ...QUERY_DATA, state: this.curTab };
+      await this.getSelect();
     },
     computed: {
-      keywords: {
+      ...mapState('common', ['keywords']),
+      params: {
         get() {
-          return this.$store.state.common.keywords;
+          return this.$store.state.common.tableQuery;
         },
         set(value) {
-          this.$store.commit(`common/${SET_SEARCH_KEYS}`, value);
+          this.$store.commit(`common/${SET_QUERY}`, value);
+        },
+      },
+    },
+    watch: {
+      curTab: {
+        handler(val) {
+          this.formData.data.state = val;
         },
       },
     },
@@ -111,9 +114,6 @@
         switch (action) {
           case 'computed':
             this.handleComputed();
-            break;
-          case 'log':
-            this.logVisible = true;
             break;
           case 'object':
             this.shareNumVisible = true;
@@ -174,10 +174,9 @@
         }
       },
 
-      tabClick(tab) {
-        this.keywords.state = tab.name;
-        this.formData.data = { ...this.formData.data, state: tab.name };
-        this.getTableData(this.keywords);
+      tabClick() {
+        this.params.state = this.curTab;
+        useSearch({ ...this.$refs.searchForm.formData.data });
       },
       // #endregion
     },

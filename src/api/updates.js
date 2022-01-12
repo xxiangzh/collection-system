@@ -18,7 +18,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/red',
   'receivable-detail': 'receivable/adjust/one',
   'share-rule': 'shareRule/update',
-  'falsify-detail': 'penal/batchReduction',
+  'falsify-detail': 'penal/reduction',
   'config-charge-set': 'config/charge/config/update',
   // 'config-sporadic-config': 'cal/fee/odd/category/update',
   'config-sporadic-config-category': 'fee/category/update',
@@ -29,7 +29,8 @@ const urls = {
   'config-charge-code': 'config/charge/code/update',
   'config-charge-monthclose': 'config/charge/monthclose/update',
   'charge-receipt-seal': 'chr/receipt/seal/update',
-  'receivable-sporadic-collect': 'chr/charge/refundOdd',
+  'charge-sporadic-collect': 'chr/charge/refundOdd',
+  'config-receivable-template': 'tpl/edit',
 };
 
 export default {

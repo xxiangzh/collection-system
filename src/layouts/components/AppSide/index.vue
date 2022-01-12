@@ -85,7 +85,7 @@
       .el-submenu {
         // 一级父级
         margin: 0 15px;
-        border-bottom: 1px solid #d6dade;
+        border-bottom: 1px solid #eeeeee;
         // 一级title
         .el-submenu__title {
           padding-left: 0px !important;
@@ -101,13 +101,13 @@
             border-bottom: 0px;
             margin: 0 0px;
             &.is-opened {
-              border-bottom: 1px solid #d6dade;
+              border-bottom: 1px solid #eeeeee;
             }
             // 二级title
             .el-submenu__title {
               font-weight: 400;
               font-size: 14px;
-              padding-left: 20px !important;
+              padding-left: 38px !important;
               &:hover,
               &:focus {
                 background: #fff !important;
@@ -116,7 +116,7 @@
           }
           // 二级链接
           .el-menu-item {
-            padding-left: 27px !important;
+            padding-left: 38px !important;
             &:hover,
             &:focus {
               background: $menuActiveBg !important;
@@ -126,7 +126,7 @@
           .el-menu {
             // 三级链接
             .el-menu-item {
-              padding-left: 39px !important;
+              padding-left: 50px !important;
               &:hover,
               &:focus {
                 background: $menuActiveBg !important;
@@ -138,7 +138,7 @@
 
       &:last-child {
         .is-opened {
-          border-bottom: 0px solid #d6dade;
+          border-bottom: 0px solid #eeeeee;
         }
       }
 
@@ -173,6 +173,7 @@
       }
       .el-menu-item.is-active {
         background: $menuActiveBg !important;
+        font-weight: bolder;
       }
 
       // .el-submenu:hover,
@@ -188,7 +189,7 @@
       img {
         width: 24px !important;
         height: 24px !important;
-        margin-right: 5px;
+        margin-right: 15px;
       }
     }
 
@@ -223,7 +224,7 @@
   }
 
   .el-scrollbar {
-    height: 100%;
+    height: calc(100% - 60px);
   }
 
   // 收缩菜单样式

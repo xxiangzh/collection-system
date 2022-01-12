@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2021-11-23 17:17:48
+ * @LastEditTime: 2022-01-06 09:20:20
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx
@@ -9,7 +9,6 @@
 export const COLUMNS = [
   {
     label: '编码',
-    // prop: 'code',
     render: (h, params) => {
       return h('span', {}, params.row.code ?? '-');
     },
@@ -17,7 +16,6 @@ export const COLUMNS = [
   },
   {
     label: '名称',
-    // prop: 'name',
     render: (h, params) => {
       return h('span', {}, params.row.name ?? '-');
     },
@@ -25,7 +23,6 @@ export const COLUMNS = [
   },
   {
     label: '收费类别',
-    // prop: 'categoryName',
     render: (h, params) => {
       return h('span', {}, params.row.categoryName ?? '-');
     },
@@ -33,7 +30,6 @@ export const COLUMNS = [
   },
   {
     label: '收费项',
-    // prop: 'productName',
     render: (h, params) => {
       return h('span', {}, params.row.productName ?? '-');
     },
@@ -41,23 +37,13 @@ export const COLUMNS = [
   },
   {
     label: '计价方式',
-    // prop: 'valuationType',
     render: (h, params) => {
       return h('span', {}, params.row.valuationTypeText ?? '-');
     },
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '收费标签',
-  //   // prop: 'label',
-  //   render: (h, params) => {
-  //     return h('span', {}, params.row.label ?? '-');
-  //   },
-  //   showOverflowTooltip: true,
-  // },
   {
     label: '计量单位',
-    // prop: 'unit',
     render: (h, params) => {
       return h('span', {}, params.row.unitText ?? '-');
     },
@@ -65,15 +51,22 @@ export const COLUMNS = [
   },
   {
     label: '单价',
-    // prop: 'price',
     render: (h, params) => {
+      if (params.row.valuationType === 'LADDER') {
+        return h(
+          'span',
+          {},
+          JSON.parse(params.row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',') ?? '-'
+        );
+      }
       return h('span', {}, params.row.price ?? '-');
     },
     showOverflowTooltip: true,
   },
   {
     label: '最低价格',
-    // prop: 'minAmount',
     render: (h, params) => {
       return h('span', {}, params.row.minAmount ?? '-');
     },
@@ -81,7 +74,6 @@ export const COLUMNS = [
   },
   {
     label: '是否启用',
-    // prop: 'isEnabled',
     render: (h, params) => {
       return h('span', {}, params.row.isEnabled ? '是' : '否');
     },
@@ -89,7 +81,6 @@ export const COLUMNS = [
   },
   {
     label: '备注',
-    // prop: 'description',
     render: (h, params) => {
       return h('span', {}, params.row.description);
     },

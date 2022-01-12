@@ -28,17 +28,17 @@ export const COLUMNS = Object.freeze([
   },
   {
     label: '分摊基数类型',
-    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.shareBaseText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊值计入',
-    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊方式',
-    render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.shareTypeText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
 ]);
@@ -59,7 +59,7 @@ export const COLUMNS_DIALOG = Object.freeze([
   },
   {
     label: '建筑面积',
-    prop: 'shareRatioBase',
+    prop: 'buildArea',
     // width: 80,
     showOverflowTooltip: true,
   },
@@ -121,12 +121,12 @@ export const COLUMNS_PROJECT = Object.freeze([
   },
   {
     label: '分摊系数',
-    prop: 'shareRatio',
+    prop: 'shareRatioBase',
     showOverflowTooltip: true,
   },
   {
     label: '分摊比例',
-    prop: 'shareRatioBase',
+    prop: 'shareRatio',
     showOverflowTooltip: true,
   },
   {
@@ -193,15 +193,15 @@ export const COLUMNS_METER = Object.freeze([
     showOverflowTooltip: true,
   },
   {
-    label: '金额',
+    label: '应收金额',
     prop: 'receivableAmount',
     // width: 170,
     showOverflowTooltip: true,
   },
-  {
-    label: '状态',
-    prop: 'isLock',
-    // width: 170,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '状态',
+  //   prop: 'isLock',
+  //   // width: 170,
+  //   showOverflowTooltip: true,
+  // },
 ]);

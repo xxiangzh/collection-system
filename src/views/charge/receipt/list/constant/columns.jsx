@@ -71,9 +71,32 @@ export const COLUMNS = [
     prop: 'createTime',
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '备注',
+  //   prop: 'remark',
+  //   showOverflowTooltip: true,
+  // },
+];
+
+export const COLUMNS_PRODUCT = [
   {
-    label: '备注',
-    prop: 'remark',
+    label: '收费项',
+    prop: 'productName',
     showOverflowTooltip: true,
   },
-];
+  {
+    label: '基本费',
+    prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金',
+    prop: 'penal',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收小计',
+    prop: 'totalAmount',
+    showOverflowTooltip: true,
+  },
+]

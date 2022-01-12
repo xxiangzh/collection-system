@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2021-12-17 16:48:34
+ * @LastEditTime: 2022-01-04 19:33:00
  * @LastEditors: Please set LastEditors
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -41,6 +41,33 @@ export async function handleCheck(data) {
 export async function handleReCheck(data) {
   return request({
     url: `${base}/chr/charge/cancelCheck`,
+    method: 'post',
+    data,
+  });
+}
+
+// 常规现金收款
+export async function cashPay(data) {
+  return request({
+    url: `${base}/chr/charge/requestPayBill`,
+    method: 'post',
+    data,
+  });
+}
+
+// 存储支付参数
+export async function setPay(data) {
+  return request({
+    url: `${base}/chr/charge/setPaying`,
+    method: 'post',
+    data,
+  });
+}
+
+// 打印
+export async function receiptPreview(data) {
+  return request({
+    url: `${base}/chr/receipt/preview`,
     method: 'post',
     data,
   });

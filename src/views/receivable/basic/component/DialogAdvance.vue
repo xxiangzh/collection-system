@@ -9,7 +9,7 @@
     top="30px"
   >
     <div>
-      <div class="project mb-25">{{ form.projectName }}-{{ form.buildFloorRoom }}</div>
+      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
       <el-row class="dialogReceivableDetail-table">
         <el-col :span="7">
           <elm-table
@@ -44,6 +44,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import { advanceDetails, advanceDetailsHistory } from '../service/interactors';
 
   export default {
@@ -80,16 +81,20 @@
           {
             label: '财务编号',
             prop: 'serialNo',
+            minWidth: '100',
             showOverflowTooltip: true,
           },
           {
             label: '发生金额',
             prop: 'amount',
             showOverflowTooltip: true,
+            render: (h, { row }) => (
+              <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
+            ),
           },
           {
             label: '收费项',
-            prop: 'accountName',
+            prop: 'productName',
             showOverflowTooltip: true,
           },
           {
@@ -113,6 +118,8 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        projectName: useProject().projectName,
+        projectId: useProject().projectId,
       };
       this.getTableList();
     },
@@ -130,7 +137,7 @@
         if (this.tableData.length) {
           this.setCurrent(this.tableData[0]);
           this.advanceDetailsHistory(this.tableData[0]);
-          this.handleSelectionChange(this.tableData);
+          // this.handleSelectionChange(this.tableData);
         }
       },
       setCurrent(row) {

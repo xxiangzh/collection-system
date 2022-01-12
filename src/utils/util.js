@@ -114,6 +114,13 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
           value: item[alias.value],
           ...rest,
         };
+      } else if (!(objType(item, 'Array') || objType(item, 'Object'))) {
+        // 当为纯数组时
+        newObj[item] = {
+          label: item,
+          value: item,
+          ...rest,
+        };
       } else {
         newObj[item[alias.value]] = {
           label: item[alias.label],

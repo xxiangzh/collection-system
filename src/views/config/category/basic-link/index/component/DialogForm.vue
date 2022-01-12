@@ -86,8 +86,8 @@
                   filterable
                   onChange={() => this.handleChange(row)}
                 >
-                  {(Object.values(this.feeList) || []).map((item) => {
-                    return <el-option key={item.value} label={item.label} value={item.value}></el-option>;
+                  {this.feeList.map((item) => {
+                    return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
                   })}
                 </el-select>
               ) : (
@@ -218,7 +218,7 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
       };
-      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: this.form.projectId } });
+      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: this.form.projectId }, format: false });
       this.isRelationProductTable();
     },
     methods: {
@@ -234,6 +234,10 @@
         this.tableData = this.tableData.map((i) => {
           i.copyMagnification = i.magnification;
           return i;
+        });
+        const projectIds = this.tableData.map((i) => i.productId);
+        this.feeList = this.feeList.filter((i) => {
+          return !projectIds.includes(i.id);
         });
         this.loading = false;
       },

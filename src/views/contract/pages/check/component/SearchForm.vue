@@ -3,7 +3,7 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
-    :initSearch="false"
+    :initProjectId="true"
     @handleEvent="handleEvent"
   />
 </template>
@@ -18,6 +18,7 @@
     components: {
       SearchFormPrefix,
     },
+    props: ['fData'],
     data() {
       return {
         listTypeInfo: {
@@ -30,6 +31,13 @@
         },
       };
     },
+    watch: {
+      fData: {
+        handler(v) {
+          this.formData.data = { ...this.formData.data, ...v };
+        },
+      },
+    },
     created() {
       this.getSelect();
     },
@@ -40,8 +48,13 @@
       handleEvent(type, val) {
         switch (type) {
           case 'agreeDate':
-            this.$set(this.formData.data, 'agreeDateStart', val[0]);
-            this.$set(this.formData.data, 'agreeDateEnd', val[1]);
+            if (!val) {
+              this.$set(this.formData.data, 'agreeDateStart', undefined);
+              this.$set(this.formData.data, 'agreeDateEnd', undefined);
+            } else {
+              this.$set(this.formData.data, 'agreeDateStart', val[0]);
+              this.$set(this.formData.data, 'agreeDateEnd', val[1]);
+            }
             break;
           default:
             break;

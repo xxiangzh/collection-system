@@ -3,11 +3,14 @@ const baseUrl = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
       return '';
+    case 'uat':
+      return 'https://bop-gateway-uat.itianding.com';
     case 'test':
       return 'https://gateway-test.itianding.com';
     case 'mock':
       return '';
     default:
+      // return 'https://gateway-test.itianding.com';
       return 'http://192.168.18.108:8004';
   }
 };
@@ -45,20 +48,20 @@ export const unifiedURI = () => {
   }
 };
 
-// 统一门户地址
+// 业主版url
 export const ownerMobileUrl = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
       return 'http://portal.itianding.com/';
     case 'uat':
-      return 'http://portal-uat.itianding.com/';
+      return 'https://ownerapp-uat.itianding.com/';
     case 'test':
       return 'https://owner-test.itianding.com/';
-    case 'development':
-    case 'localhost':
-      return 'http://192.168.18.108:6008/';
+    // case 'development':
+    // case 'localhost':
+    //   return 'http://192.168.18.108:6008/';
     default:
-      return 'http://192.168.18.108:6008/';
+      return 'https://owner-test.itianding.com/';
   }
 };
 

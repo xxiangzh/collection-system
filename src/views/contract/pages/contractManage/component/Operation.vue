@@ -19,9 +19,8 @@
 
 <script>
   import { mapState, mapActions } from 'vuex';
-  import { SET_QUERY, SET_SEARCH_KEYS } from '@/store/mutation-types/common';
-  import { QUERY_DATA } from '@/store/Enums';
-  import { useProject } from '@/hooks/event/useProject';
+  import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
+  // import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
@@ -39,14 +38,6 @@
       ...mapState({
         statistData: (state) => state.statistics.statistData,
       }),
-      params: {
-        get() {
-          return this.$store.state.common.tableQuery;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
-        },
-      },
       keywords: {
         get() {
           return this.$store.state.common.keywords;
@@ -72,7 +63,7 @@
       tabClick(tab) {
         this.$emit('changeForm', { contractStatus: tab.name === 'ALL' ? null : tab.name });
         this.getTable();
-        delete this.keywords.contractStatus;
+        // delete this.keywords.contractStatus;
         this.getStatisticData();
       },
       getTable() {
@@ -82,9 +73,8 @@
       },
       async init() {
         // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
-        this.params = QUERY_DATA;
-        const { projectId } = await useProject();
-        this.keywords.projectId = projectId;
+        // const { projectId } = await useProject();
+        // this.keywords.projectId = projectId;
         await this.getStatisticData();
         this.getTable();
         this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
@@ -109,5 +99,8 @@
     color: #fff;
     border-radius: 20px;
     font-size: 12px;
+  }
+  .operate-button {
+    margin-bottom: 0;
   }
 </style>
