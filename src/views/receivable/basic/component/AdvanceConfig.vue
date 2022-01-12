@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog advanceConfig"
     :visible.sync="dialogVisible"
-    width="548px"
+    width="570px"
     top="20px"
     height="300px"
   >
@@ -22,23 +22,30 @@
               <template slot="title">
                 <div class="collapse-header">
                   <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
-                  <div v-if="!i.isGeneral"
+                  <div
                     >小计：<span class="primary-color mr-5">{{ i.amount }}</span
                     >元</div
                   >
                 </div>
               </template>
               <div class="collapse-content">
-                <el-form-item label="预缴金额" class="advanceConfig-input pr-10" v-if="i.isGeneral">
-                  <el-input-number
-                    v-model="i.amount"
-                    :controls="false"
-                    placeholder="请输入预缴金额"
-                    @change="countTotalAmount"
-                    @focus="setCheckbox(i)"
-                    :min="1"
-                  ></el-input-number>
-                </el-form-item>
+                <div v-if="i.isGeneral">
+                  <div class="mb-20" v-if="i.arrears"
+                    ><span class="mr-20 collapse-content-label">欠款</span>
+                    <span class="waring-color">{{ i.arrears }} 元</span></div
+                  >
+                  <el-form-item label="预缴金额" class="advanceConfig-input pr-10">
+                    <el-input-number
+                      v-model="i.generalAmount"
+                      :controls="false"
+                      placeholder="请输入预缴金额"
+                      @change="(val) => handleInputGeneralChange(val, i)"
+                      @focus="setCheckbox(i)"
+                      :min="1"
+                    ></el-input-number>
+                  </el-form-item>
+                </div>
+
                 <div v-else>
                   <div class="mb-20" v-if="i.arrears"
                     ><span class="mr-20 collapse-content-label">欠款</span>
@@ -69,7 +76,7 @@
                       ></el-input-number>
                     </div>
                   </div>
-                  <div><span class="mr-20 collapse-content-label">本地预收</span> {{ i.receivableAmount }} 元</div>
+                  <div><span class="mr-20 collapse-content-label">本次预收</span> {{ i.receivableAmount }} 元</div>
                 </div>
               </div>
             </el-collapse-item>
@@ -77,7 +84,7 @@
         </el-checkbox-group>
         <div class="advanceConfig-des">
           <el-form-item label="备注">
-            <el-input type="textarea" v-model="remark" placeholder="请输入备注"></el-input>
+            <el-input type="textarea" v-model="remark" placeholder="请输入备注" maxlength="100" show-word-limit></el-input>
           </el-form-item>
         </div>
       </el-form>
@@ -194,6 +201,13 @@
           this.checkboxActive.push(row.accountId);
         }
       },
+      handleInputGeneralChange(val, row) {
+        row.amount = Big(val || 0)
+          .add(row.arrears || 0)
+          .toNumber()
+          .toFixed(2);
+        this.countTotalAmount();
+      },
       // 月份Input
       handleInputFocus(row) {
         this.setCheckbox(row);
@@ -300,6 +314,11 @@
       left: 0px;
       margin: 0px;
       width: 100%;
+    }
+    .el-textarea {
+      .el-textarea__inner {
+        min-height: 82px !important;
+      }
     }
     .collapse {
       border: 1px solid #dddddd;
