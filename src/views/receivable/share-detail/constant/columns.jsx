@@ -28,17 +28,17 @@ export const COLUMNS = Object.freeze([
   },
   {
     label: '分摊基数类型',
-    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.shareBaseText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊值计入',
-    render: (h, { row }) => <span>{row.shareRuleName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {
     label: '分摊方式',
-    render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.shareTypeText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
 ]);
