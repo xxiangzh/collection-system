@@ -53,7 +53,7 @@
         dialogArrearageShow: false,
         dialogPrintShow: false,
         dialogAdvanceShow: false,
-        dialogLiquidatedShow: true,
+        dialogLiquidatedShow: false,
         dialogReceivableShow: false,
         advanceConfigShow: false,
         uData: null,
