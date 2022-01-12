@@ -53,8 +53,12 @@ export const COLUMNS = [
   },
   {
     label: '实收金额',
-    prop: 'amount',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return (
+        <span>{ (row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0) ? -row.amount : row.amount }</span>
+      )
+    }
   },
   {
     label: '付款方式',
