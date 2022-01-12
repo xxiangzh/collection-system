@@ -68,7 +68,9 @@ export default {
       label: '实收金额',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.payChannel === 'DEDUCT_BALANCE' ? `-${row.amount ?? '-'}` : row.amount ?? '-'}</span>,
+      render: (h, { row }) => (
+        <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
+      ),
     },
     {
       label: '付款方式',

@@ -38,7 +38,7 @@ export const COLUMNS = Object.freeze([
   },
   {
     label: '分摊方式',
-    render: (h, { row }) => <span>{row.shareTypeText ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
     showOverflowTooltip: true,
   },
 ]);
