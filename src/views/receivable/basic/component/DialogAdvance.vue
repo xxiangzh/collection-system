@@ -88,6 +88,9 @@
             label: '发生金额',
             prop: 'amount',
             showOverflowTooltip: true,
+            render: (h, { row }) => (
+              <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
+            ),
           },
           {
             label: '收费项',
