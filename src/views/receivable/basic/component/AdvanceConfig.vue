@@ -112,7 +112,7 @@
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { setPay } from '@/api/common';
   import Pay from './Pay.vue';
-  import { advanceDetails, advancePay } from '../service/interactors.js';
+  import { fetch } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -154,13 +154,17 @@
         projectName: useProject().projectName,
         projectId: useProject().projectId,
       };
+
       this.isLoading = true;
-      const res = await advanceDetails({
-        chargeObjectId: this.form.chargeObjectId,
-        chargeObjectName: this.form.chargeObjectName,
-        chargeObjectType: this.form.chargeObjectType,
-        projectId: this.form.projectId,
-      });
+      const res = await fetch(
+        {
+          chargeObjectId: this.form.chargeObjectId,
+          chargeObjectName: this.form.chargeObjectName,
+          chargeObjectType: this.form.chargeObjectType,
+          projectId: this.form.projectId,
+        },
+        'advanceDetails'
+      );
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
         i.amount = i.arrears ? i.arrears : 0;
@@ -240,16 +244,19 @@
         // 扫码支付
         if (evName === 'isScan') {
           // 预缴费请求参数
-          const requestParam = await advancePay({
-            chargeChannel: 'COMMUNITY_CODE_PLATE',
-            chargeDetails: this.chargeDetails,
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectName: this.form.buildFloorRoom,
-            chargeObjectType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            remark: this.remark,
-            isCashPay: false,
-          });
+          const requestParam = await fetch(
+            {
+              chargeChannel: 'COMMUNITY_CODE_PLATE',
+              chargeDetails: this.chargeDetails,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectName: this.form.buildFloorRoom,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              remark: this.remark,
+              isCashPay: false,
+            },
+            'advancePay'
+          );
           // 操作人
           requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
           // 支付流水号
@@ -279,16 +286,19 @@
       },
       // 现金支付确认
       async handleCashPay() {
-        await advancePay({
-          chargeChannel: 'COMMUNITY_CODE_PLATE',
-          chargeDetails: this.chargeDetails,
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectName: this.form.buildFloorRoom,
-          chargeObjectType: this.form.chargeObjectType,
-          projectId: this.form.projectId,
-          remark: this.remark,
-          isCashPay: true,
-        });
+        await fetch(
+          {
+            chargeChannel: 'COMMUNITY_CODE_PLATE',
+            chargeDetails: this.chargeDetails,
+            chargeObjectId: this.form.chargeObjectId,
+            chargeObjectName: this.form.buildFloorRoom,
+            chargeObjectType: this.form.chargeObjectType,
+            projectId: this.form.projectId,
+            remark: this.remark,
+            isCashPay: true,
+          },
+          'advancePay'
+        );
         this.$message.success('支付成功');
         this.dialogPayShow = false;
       },

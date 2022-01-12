@@ -28,7 +28,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST_ADJUST, FIELD_LIST_LIQUIDATED, FIELD_LIST_REFUND, BTN_LIST } from '../constant/fields.jsx';
-  import { adjustReceivable, adjustLiquidated } from '../service/interactors';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -78,10 +78,6 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
-        // oldAmount: this.updateRow.amount,
-        // amount: -this.updateRow.amount,
-        // oldAdjustDate: formatTime(this.updateRow.adjustDate, '{y}-{m}'),
-        // adjustDate: formatTime(new Date(), '{y}-{m}'),
       };
       switch (this.updateRow.type) {
         case 'adjust':
@@ -112,20 +108,28 @@
                 switch (this.updateRow.type) {
                   // 减免基本费
                   case 'adjust':
-                    await adjustReceivable({
-                      amount: this.form.amount,
-                      description: this.form.description,
-                      projectId: this.form.projectId,
-                      receivableId: this.form.id,
-                    });
+                    await fetch(
+                      {
+                        amount: this.form.amount,
+                        description: this.form.description,
+                        productId: this.form.productId,
+                        relationOrderId: this.form.relationOrderId,
+                      },
+                      'adjustProductAmount'
+                    );
+                    this.$message.success('调整成功');
                     this.$emit('afresh');
                     break;
                   // 减免违约金
                   case 'liquidated':
-                    await adjustLiquidated({
-                      deductionAmount: this.form.deductionAmount,
-                      receivableId: this.form.id,
-                    });
+                    await fetch(
+                      {
+                        deductionAmount: this.form.deductionAmount,
+                        penalId: this.form.penalId,
+                      },
+                      'adjustLiquidated'
+                    );
+                    this.$message.success('减免违约金调整成功');
                     this.$emit('afresh');
                     break;
                   case 'refund':
