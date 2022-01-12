@@ -76,7 +76,7 @@
                       ></el-input-number>
                     </div>
                   </div>
-                  <div><span class="mr-20 collapse-content-label">本地预收</span> {{ i.receivableAmount }} 元</div>
+                  <div><span class="mr-20 collapse-content-label">本次预收</span> {{ i.receivableAmount }} 元</div>
                 </div>
               </div>
             </el-collapse-item>
