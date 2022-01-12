@@ -82,7 +82,7 @@
               required: true,
               el: {
                 clearable: true,
-                precision: 2,
+                // precision: 2,
                 controls: false,
                 placeholder: '请输入退款金额',
               },
