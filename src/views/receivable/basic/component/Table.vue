@@ -1,6 +1,4 @@
 <template>
-  <!-- :summary-method="getSummaries" -->
-  <!-- show-summary -->
   <div class="table receivable-basic">
     <elm-table
       border
@@ -12,7 +10,6 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="id"
-      @selection-change="handleSelectionChange"
       v-loading="isLoading"
       max-height="630px"
     />
@@ -29,9 +26,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          arrearsAmount: state.statistics.statistData?.arrearsAmount || 0,
-        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -60,7 +54,6 @@
           {
             label: '客户名称',
             showOverflowTooltip: true,
-            // width: 100,
             prop: 'customerName',
             render: (h, { row }) => {
               return (
@@ -184,9 +177,6 @@
             },
           },
         ],
-        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-        //     欠费明细
-        // </el-button>
         // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
         //   打印通知单
         // </el-button>
@@ -224,30 +214,6 @@
         });
         this.$set(row, 'mobile', data.mobile);
         this.$set(row, 'wechatNo', data.wechatNo);
-      },
-      // handleCellClick(row, column) {
-      //   this.$emit('cell-click', row, column);
-      // },
-      handleSelectionChange(selection) {
-        if (selection.length === 0) {
-          return;
-        }
-        this.totalSummary = { amount: 600 };
-        this.getSummaries({ columns: this.columns });
-      },
-      getSummaries(params) {
-        const { columns } = params;
-        const sums = [];
-        columns.forEach((column) => {
-          if (this.totalSummary[column.property]) {
-            sums.push(this.totalSummary[column.property]);
-          } else {
-            sums.push('-');
-          }
-        });
-        sums[0] = '';
-        sums[1] = '总计';
-        return sums;
       },
     },
   };

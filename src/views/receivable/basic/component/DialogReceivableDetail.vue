@@ -113,7 +113,7 @@
   import { cashPay, setPay } from '@/api/common';
   import AdjustAmount from './AdjustAmount.vue';
   import Pay from './Pay.vue';
-  import { getReceivableMonthTotal } from '../service/interactors';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -203,7 +203,6 @@
             prop: 'feeStatusStr',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              // row.productPendingAmount || row.penalPendingAmount ? 'error' : 'success'
               <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
             ),
           },
@@ -336,12 +335,15 @@
       },
       async getTableList(init) {
         this.loading = true;
-        const { billDetails, accountPayRequestParam } = await getReceivableMonthTotal({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          projectId: this.form.projectId,
-          queryTypeEnum: this.queryTypeEnum,
-        });
+        const { billDetails, accountPayRequestParam } = await fetch(
+          {
+            chargeObjectId: this.form.chargeObjectId,
+            chargeObjectType: this.form.chargeObjectType,
+            projectId: this.form.projectId,
+            queryTypeEnum: this.queryTypeEnum,
+          },
+          'getReceivableMonthTotal'
+        );
         this.tableData = billDetails;
         this.accountPayRequestParam = accountPayRequestParam;
 
@@ -373,7 +375,8 @@
           // 设置单选
           this.setCurrent(this.activeRow);
           // 获取第一个详情table数据
-          this.handleCurrentChange(this.activeRow);
+
+          this.handleCurrentChange(this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth));
         }
         this.loading = false;
       },
@@ -410,7 +413,6 @@
         // 未支付
         this.amountTotalPending = rows
           .reduce((pre, cur) => {
-            // const amount = Big().minus(cur.totalPayingAmount).toNumber();
             return pre.plus(cur.totalPendingAmount || 0);
           }, Big(0))
           .toNumber();
@@ -421,6 +423,7 @@
           }, Big(0))
           .toNumber();
       },
+
       // 支付
       async handlePay(evName) {
         // 支付金额
@@ -434,6 +437,7 @@
           this.form.serialNo = this.accountPayRequestParam?.payRequestParam?.serialNo;
           // 支付二维码
           this.form.qrcode = `${ownerMobileUrl()}#/billDetail?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: this.form.serialNo, // 支付流水号
@@ -496,9 +500,11 @@
         }
       },
       // 批量减免违约金
-      handleBatchMinus(key) {
+      async handleBatchMinus(key) {
         if (key === 'save') {
-          console.log(222);
+          const penalId = this.multipleTable.forEach((i) => i.billItems.map((j) => j.penalId));
+          console.log(penalId, 'penalId');
+          // await adjustBatchLiquidated()
         } else {
           this.dialogLiquidatedVisible = true;
         }
