@@ -3,7 +3,7 @@
     <search-form />
     <div class="table-content">
       <page-operation @behavior="handleTable" />
-      <page-table @action="handleTable" @cell-click="handleCellClick" />
+      <page-table @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
     <dialog-receivable-detail
@@ -17,8 +17,6 @@
     <dialog-advance v-if="dialogAdvanceShow" v-model="dialogAdvanceShow" :update-row="uData"></dialog-advance>
     <!-- 违约金 -->
     <dialog-liquidated v-if="dialogLiquidatedShow" v-model="dialogLiquidatedShow" :update-row="uData"></dialog-liquidated>
-    <!-- 欠费明细 -->
-    <dialog-arrearage v-if="dialogArrearageShow" v-model="dialogArrearageShow" :update-row="uData"></dialog-arrearage>
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
     <!-- 推送弹窗 -->
@@ -32,7 +30,6 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogReceivableDetail from './component/DialogReceivableDetail.vue';
   import AdvanceConfig from './component/AdvanceConfig.vue';
-  import DialogArrearage from './component/DialogArrearage.vue';
   import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvance from './component/DialogAdvance.vue';
   // import DialogForm from './component/DialogForm.vue';
@@ -44,7 +41,6 @@
       SearchForm,
       DialogReceivableDetail,
       AdvanceConfig,
-      DialogArrearage,
       DialogLiquidated,
       DialogAdvance,
       // DialogForm,
@@ -64,17 +60,6 @@
       };
     },
     methods: {
-      handleCellClick(row, column) {
-        console.log(row, column);
-        switch (column.property) {
-          case 'name':
-            this.uData = { ...row };
-            this.dialogReceivableShow = true;
-            break;
-          default:
-            break;
-        }
-      },
       /**
        * @create 新增
        * @edit 修改
@@ -83,18 +68,12 @@
       handleTable(action, row) {
         console.log(action, row);
         switch (action) {
-          // 欠费明细
-          case 'detail':
-            this.uData = { ...row };
-            this.dialogArrearageShow = true;
-            break;
           // 应收
           case 'receivable-total':
           case 'receipts-total':
           case 'uncollected':
           case 'arrearage-current':
           case 'arrearage-previous':
-            console.log('receivable-total');
             this.uData = { ...row, type: action };
             this.dialogReceivableShow = true;
             break;
@@ -111,7 +90,6 @@
           // 预收余额
           case 'advance-balance':
             this.uData = { ...row };
-            console.log(this.uData, 'this.uData');
             this.dialogAdvanceShow = true;
             break;
           // case 'SMSPush':

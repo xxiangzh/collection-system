@@ -16,13 +16,11 @@ const urls = {
   advanceDetails: 'chr/advanceaccount/details',
   advanceDetailsHistory: 'chr/advanceaccount/history',
   advancePay: 'chr/advanceaccount/charge',
-  // omsReq: 'open/pay/request',
-  getLiquidated: '',
+  getLiquidated: 'penal/queryByChargeObject',
+  getLiquidatedDetail: 'penal/amount/detail',
   getReceivableMonthTotal: 'receivable/overview/bill',
-  // getReceivableMonthDetail: 'receivable/overview/listByChargeObjectAndMonth',
-  adjustReceivable: 'receivable/adjust/one',
-  adjustLiquidated: 'penal/reductionByReceivableId',
-  // setPay: 'chr/charge/setPaying',
+  adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
+  adjustLiquidated: 'penal/reduction',
 };
 
 export default {
