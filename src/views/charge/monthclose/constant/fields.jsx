@@ -47,6 +47,11 @@ export const FIELD_LIST = [
       clearable: true,
       type: 'datetime',
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      }
     },
   },
   {
@@ -104,6 +109,11 @@ export const FIELD_LIST_ENABLE = [
       clearable: true,
       type: 'datetime',
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      }
     },
   },
   {
