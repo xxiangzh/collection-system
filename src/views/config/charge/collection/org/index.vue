@@ -166,7 +166,12 @@
           ? `每${data.periodText}${data.billDate}日`
           : `每${data.periodText}首月${data.billDate}日`,
       };
-      this.selectList.banksList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
+
+      this.selectList.banksList = await this.getSelectData({
+        apiName: 'bankList',
+        alias: { label: 'name', value: 'code' },
+        params: { collectionOrg: 'FINANCE_UNION' },
+      });
     },
     watch: {
       tableData: {
