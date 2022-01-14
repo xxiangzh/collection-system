@@ -23,11 +23,11 @@
 </template>
 
 <script lang="jsx">
+  import dayjs from 'dayjs';
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
-  import dayjs from 'dayjs';
   import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
   import { getShopName, manual } from './service/interactors';
 
