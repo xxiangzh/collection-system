@@ -25,25 +25,25 @@ export const FIELD_LIST = [
       disabled: true,
     },
   },
-  // {
-  //   label: '违约明细单号',
-  //   value: 'penalSourceNo',
-  //   type: 'input',
-  //   el: {
-  //     disabled: true,
-  //   },
-  // },
   {
-    label: '违约时段',
-    value: 'penalPeriod',
+    label: '应收月份',
+    value: 'receivableMonth',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '违约天数',
-    value: 'penalDayNumber',
+    label: '收费项',
+    value: 'productName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '基本费',
+    value: 'amount',
     type: 'input',
     el: {
       disabled: true,
@@ -61,7 +61,6 @@ export const FIELD_LIST = [
     label: '减免金额',
     value: 'deductionAmount',
     type: 'inputNumber',
-    event: 'deductionAmount',
     required: true,
     el: {
       controls: false,

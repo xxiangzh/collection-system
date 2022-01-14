@@ -1,22 +1,15 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <!-- <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      违约金数量 <span>{{ statistData.penalSum }}</span> 条，金额<span> {{ statistData.penalAmount }}</span> 元；违约减免数<span>
-        {{ statistData.reductionSum }}</span
-      >
-      条，金额<span> {{ statistData.reductionAmount }}</span>
-      元
-    </div> -->
     <elm-table
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      @pageChange="getTableList"
+      @selection-change="selectChange"
     />
   </div>
 </template>
@@ -24,7 +17,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import columnsObj from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -32,12 +25,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        // statistData: (state) => ({
-        //   penalAmount: state.statistics.statistData?.penalAmount || 0,
-        //   penalSum: state.statistics.statistData?.penalSum || 0,
-        //   reductionAmount: state.statistics.statistData?.reductionAmount || 0,
-        //   reductionSum: state.statistics.statistData?.reductionSum || 0,
-        // }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -51,39 +38,27 @@
     },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '操作',
-            width: 100,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={`${row.canReduce}` === '1'}
-                    on-click={() => this.$emit('action', 'reduction', row)}
-                  >
-                    减免
-                  </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-                    日志
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: columnsObj.COLUMNS,
       };
+    },
+    mounted() {
+      columnsObj.sendThis(this);
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
+      },
+      selectChange(selection) {
+        const params = {};
+        if (selection.length === 0 || selection.length === this.total) {
+          params.isFullExport = true;
+          params.exportSearchCondition = this.$store.state.common.keywords;
+        } else {
+          params.isFullExport = false;
+          params.penalIdList = selection.map((item) => item.penalId);
+        }
+        this.$emit('action', 'checked', params);
       },
     },
   };

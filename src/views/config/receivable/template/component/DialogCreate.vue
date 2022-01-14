@@ -26,6 +26,7 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { TEMPLATE_TYPE_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -38,11 +39,15 @@
     data() {
       return {
         listTypeInfo: {
-          meterTypeList: [],
+          templateTypeList: TEMPLATE_TYPE_LIST,
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            name: '',
+            type: '',
+            tplContentJson: '',
+          },
           rules: {},
           fieldList: [
             {
@@ -61,7 +66,7 @@
               value: 'type',
               type: 'select',
               placeholder: '请选择模板类型',
-              list: 'meterTypeList',
+              list: 'templateTypeList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -76,7 +81,7 @@
             },
             {
               label: '模板内容',
-              value: 'content',
+              value: 'tplContentHtml',
               type: 'input',
               el: {
                 type: 'textarea',
@@ -91,16 +96,41 @@
         },
       };
     },
-    computed: {},
+    mounted() {
+      if (this.dialogData?.isEdit) {
+        const { name, type, contentHtml: tplContentHtml } = this.dialogData.data;
+        this.formData.data = {
+          name,
+          type,
+          tplContentHtml,
+        };
+      }
+    },
 
     watch: {},
 
     methods: {
       ...mapActions('table', ['getTableData']),
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            console.log(this.formData.data, 'this.formData.data');
+            if (this.dialogData?.isEdit) {
+              const params = { ...this.formData.data, id: this.dialogData?.data?.id };
+              await this.handleUpdate({ params });
+            } else {
+              await this.handleSave({
+                params: this.formData.data,
+              });
+            }
+            this.$emit('input', false);
             break;
           case 'cancel':
             this.$emit('input', false);

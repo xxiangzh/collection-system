@@ -45,7 +45,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { advanceDetails, advanceDetailsHistory } from '../service/interactors';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -88,10 +88,13 @@
             label: '发生金额',
             prop: 'amount',
             showOverflowTooltip: true,
+            render: (h, { row }) => (
+              <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
+            ),
           },
           {
             label: '收费项',
-            prop: 'accountName',
+            prop: 'productName',
             showOverflowTooltip: true,
           },
           {
@@ -127,7 +130,7 @@
       ...mapActions('selects', ['getSelectData']),
       async getTableList() {
         this.loading = true;
-        const { advanceAccounts } = await advanceDetails(this.form);
+        const { advanceAccounts } = await fetch(this.form, 'advanceDetails');
         this.tableData = advanceAccounts || [];
         this.loading = false;
         // 显示默认收费项
@@ -145,10 +148,13 @@
       },
       async advanceDetailsHistory(val) {
         this.loadingDetail = true;
-        this.tableDetailData = await advanceDetailsHistory({
-          ...val,
-          ...this.form,
-        });
+        this.tableDetailData = await fetch(
+          {
+            ...val,
+            ...this.form,
+          },
+          'advanceDetailsHistory'
+        );
         this.loadingDetail = false;
       },
       // 处理表单点击事件

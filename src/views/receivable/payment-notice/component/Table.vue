@@ -50,7 +50,27 @@
     },
     data() {
       return {
-        columns: COLUMNS,
+        columns: [
+          ...COLUMNS,
+          // 操作
+          {
+            label: '操作',
+            width: 150,
+            fixed: 'right',
+            render: (h, { row }) => {
+              return (
+                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'preview', row)}>
+                //   预览
+                // </el-button>
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
+                    打印
+                  </el-button>
+                </div>
+              );
+            },
+          },
+        ],
       };
     },
     methods: {

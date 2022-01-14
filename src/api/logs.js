@@ -12,6 +12,8 @@ const urls = {
   'charge-detail': 'chr/charge/getChargeDetails', // 收款流水明细（非日志）
   'charge-cash-detail': 'chr/charge/getCashChargeDetails ', // 收款流水明细（非日志）
   'view-charge-odd-detail': 'chr/charge/getOddDetails', // 查看零星收款收费详情（非日志）
+  'penal-log': 'penal/log', // 违约金日志
+  'penal-detail': 'penal/amount/detail', // 违约金明细
 };
 
 export default {

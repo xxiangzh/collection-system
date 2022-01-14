@@ -2,14 +2,14 @@
   <div class="table" v-loading="isLoading">
     <elm-table
       border
-      max-height="540px"
       @pageChange="getTableData"
       :columns="columns"
-      :data="tableData"
+      :data="tableDataCopy"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="630px"
       show-summary
       :summary-method="(param) => getSummaries(param, ['amount'])"
     />
@@ -30,6 +30,14 @@
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
+      tableDataCopy() {
+        return this.tableData.map((item) => {
+          return {
+            ...item,
+            amount: item.amount > 0 ? -item.amount : item.amount,
+          };
+        });
+      },
       params: {
         get() {
           return this.$store.state.common.tableQuery;

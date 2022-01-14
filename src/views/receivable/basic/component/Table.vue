@@ -1,6 +1,4 @@
 <template>
-  <!-- :summary-method="getSummaries" -->
-  <!-- show-summary -->
   <div class="table receivable-basic">
     <elm-table
       border
@@ -12,7 +10,6 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="id"
-      @selection-change="handleSelectionChange"
       v-loading="isLoading"
       max-height="630px"
     />
@@ -29,9 +26,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          arrearsAmount: state.statistics.statistData?.arrearsAmount || 0,
-        }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -60,7 +54,6 @@
           {
             label: '客户名称',
             showOverflowTooltip: true,
-            width: 100,
             prop: 'customerName',
             render: (h, { row }) => {
               return (
@@ -83,12 +76,12 @@
             showOverflowTooltip: true,
             prop: 'totalPayableAmount',
             render: (h, { row }) =>
-              row.totalPayableAmount !== 0 ? (
+              !row.totalPayableAmount ? (
+                <span>{row.totalPayableAmount || 0}</span>
+              ) : (
                 <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
                   {row.totalPayableAmount}
                 </el-button>
-              ) : (
-                <span>{row.totalPayableAmount}</span>
               ),
           },
           {
@@ -96,12 +89,12 @@
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.totalPaidAmount !== 0 ? (
+              !row.totalPaidAmount ? (
+                <span>{row.totalPaidAmount || 0}</span>
+              ) : (
                 <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
                   {row.totalPaidAmount}
                 </el-button>
-              ) : (
-                <span>{row.totalPaidAmount}</span>
               ),
           },
           {
@@ -109,12 +102,12 @@
             prop: 'advanceBalanceAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.advanceBalanceAmount !== 0 ? (
+              !row.advanceBalanceAmount ? (
+                <span>{row.advanceBalanceAmount || 0}</span>
+              ) : (
                 <el-button type="text" on-click={() => this.$emit('action', 'advance-balance', row)}>
                   {row.advanceBalanceAmount}
                 </el-button>
-              ) : (
-                <span>{row.advanceBalanceAmount}</span>
               ),
           },
           {
@@ -122,12 +115,12 @@
             prop: 'currentMonthPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.currentMonthPendingAmount !== 0 ? (
+              !row.currentMonthPendingAmount ? (
+                <span>{row.currentMonthPendingAmount || 0}</span>
+              ) : (
                 <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
                   {row.currentMonthPendingAmount}
                 </span>
-              ) : (
-                <span>{row.currentMonthPendingAmount}</span>
               ),
           },
           {
@@ -135,12 +128,12 @@
             prop: 'previousMonthPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.previousMonthPendingAmount !== 0 ? (
+              !row.previousMonthPendingAmount ? (
+                <span>{row.previousMonthPendingAmount || 0}</span>
+              ) : (
                 <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
                   {row.previousMonthPendingAmount}
                 </span>
-              ) : (
-                <span>{row.previousMonthPendingAmount}</span>
               ),
           },
           {
@@ -148,12 +141,12 @@
             prop: 'penaltyPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.penaltyPendingAmount !== 0 ? (
+              !row.penaltyPendingAmount ? (
+                <span>{row.penaltyPendingAmount || 0}</span>
+              ) : (
                 <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
                   {row.penaltyPendingAmount}
                 </span>
-              ) : (
-                <span>{row.penaltyPendingAmount}</span>
               ),
           },
           {
@@ -161,12 +154,12 @@
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) =>
-              row.totalPendingAmount !== 0 ? (
+              !row.totalPendingAmount ? (
+                <span>{row.totalPendingAmount || 0}</span>
+              ) : (
                 <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
                   {row.totalPendingAmount}
                 </span>
-              ) : (
-                <span>{row.totalPendingAmount}</span>
               ),
           },
           {
@@ -184,9 +177,6 @@
             },
           },
         ],
-        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-        //     欠费明细
-        // </el-button>
         // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
         //   打印通知单
         // </el-button>
@@ -224,30 +214,6 @@
         });
         this.$set(row, 'mobile', data.mobile);
         this.$set(row, 'wechatNo', data.wechatNo);
-      },
-      // handleCellClick(row, column) {
-      //   this.$emit('cell-click', row, column);
-      // },
-      handleSelectionChange(selection) {
-        if (selection.length === 0) {
-          return;
-        }
-        this.totalSummary = { amount: 600 };
-        this.getSummaries({ columns: this.columns });
-      },
-      getSummaries(params) {
-        const { columns } = params;
-        const sums = [];
-        columns.forEach((column) => {
-          if (this.totalSummary[column.property]) {
-            sums.push(this.totalSummary[column.property]);
-          } else {
-            sums.push('-');
-          }
-        });
-        sums[0] = '';
-        sums[1] = '总计';
-        return sums;
       },
     },
   };
