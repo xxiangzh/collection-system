@@ -127,6 +127,9 @@
       color: #f55023;
       cursor: pointer;
     }
+    // .success-color {
+    //   color: rgb(38, 189, 183);
+    // }
     .amount {
       color: #1b355a;
       span {

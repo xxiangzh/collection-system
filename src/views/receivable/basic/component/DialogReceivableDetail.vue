@@ -160,6 +160,9 @@
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
+            },
           },
           {
             label: '支付中',
@@ -196,7 +199,6 @@
             label: '应收小计',
             prop: 'payableAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{row.productPayableAmount + row.penalPayableAmount}</span>,
           },
           {
             label: '状态',
