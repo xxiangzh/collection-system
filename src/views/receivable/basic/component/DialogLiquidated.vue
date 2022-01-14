@@ -26,6 +26,11 @@
         :showPagination="false"
       />
     </div>
+    <dialog-liquidated-detail
+      v-if="dialogLiquidatedShow"
+      v-model="dialogLiquidatedShow"
+      :update-row="uData"
+    ></dialog-liquidated-detail>
   </el-dialog>
 </template>
 
@@ -35,6 +40,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import ElmBadge from '@/components/Elm-badge/index.vue';
   import { fetch } from '../service/interactors.js';
+  import DialogLiquidatedDetail from './DialogLiquidatedDetail.vue';
 
   export default {
     name: 'DialogForm',
@@ -44,9 +50,14 @@
         default: () => {},
       },
     },
+    components: {
+      DialogLiquidatedDetail,
+    },
     data() {
       return {
         dialogVisible: true,
+        dialogLiquidatedShow: false,
+        uData: {},
         columns: [
           {
             label: '应收月份',
@@ -89,7 +100,13 @@
             prop: 'penalAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
-              return <span class={row.penalAmount ? 'primary-color' : ''}>{row.penalAmount}</span>;
+              return row.penalAmount ? (
+                <el-button type="text" onClick={() => this.handleTableClick(row)}>
+                  {row.penalAmount}
+                </el-button>
+              ) : (
+                <span>{row.penalAmount}</span>
+              );
             },
           },
           {
@@ -143,6 +160,10 @@
         );
         this.total = this.tableData?.length || 0;
         this.isLoading = false;
+      },
+      handleTableClick(row) {
+        this.dialogLiquidatedShow = true;
+        this.uData = row;
       },
       // 处理表单点击事件
       handleClick(evName) {
