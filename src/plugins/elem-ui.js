@@ -93,3 +93,4 @@ Vue.prototype.$confirm = MessageBox.confirm;
 
 Dialog.props.closeOnClickModal.default = false;
 Select.props.filterable.default = true;
+InputNumber.props.max.default = 99999999;

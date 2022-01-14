@@ -217,7 +217,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount || !row.productPendingAmount}
+                    disabled={row.payingAmount / 1 || !row.productPendingAmount}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -225,7 +225,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount || !row.penalPendingAmount}
+                    disabled={row.payingAmount / 1 || !row.penalPendingAmount}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
