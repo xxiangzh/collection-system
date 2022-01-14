@@ -59,14 +59,6 @@ export const FIELD_LIST = [
       placeholder: '请输入本期读数',
     },
   },
-  // {
-  //   label: '金额',
-  //   value: 'amount',
-  //   type: 'input',
-  //   el: {
-  //     disabled: true,
-  //   },
-  // },
   {
     label: '应收金额',
     value: 'receivableAmount',

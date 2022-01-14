@@ -148,6 +148,7 @@ export const FIELD_LIST_LIQUIDATED = [
       precision: 2,
       controls: false,
       placeholder: '请输入减免金额',
+      min: 0,
     },
   },
 ];
