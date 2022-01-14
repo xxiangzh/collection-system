@@ -1,7 +1,7 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" @click="handleAction('create')">新建收费类别</el-button>
-    <el-button @click="() => exportTemplate()">下载模板</el-button>
+    <!-- <el-button @click="() => exportTemplate()">下载模板</el-button> -->
     <!-- <el-upload
       action="#"
       class="el-button el-button--default el-button--small is-plain"
