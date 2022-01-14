@@ -1,6 +1,10 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" @click="() => exportFile(params)">导出</el-button>
+    <el-button
+      type="primary"
+      @click="() => exportFile({ exportSearchCondition: this.$store.state.common.keywords, isFullExport: true, ...this.params })"
+      >导出</el-button
+    >
   </div>
 </template>
 
