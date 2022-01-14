@@ -31,24 +31,17 @@
        * @delete 删除
        */
       handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
-          case 'create':
-            this.uData = null;
-            this.dialogShow = true;
-            break;
-          case 'edit':
-            this.uData = { ...row, isEdit: true };
-            this.dialogShow = true;
-            break;
-          case 'delete':
-            this.enableData({
-              params: { id: row.id },
+          case 'print':
+          case 'preview':
+            const url = this.$router.resolve({
+              name: 'template',
+              query: {
+                no: row.no,
+                // type: action,
+              },
             });
-            break;
-          case 'detail':
-            this.uData = { ...row, detail: true };
-            this.dialogShow = true;
+            window.open(url.href, '_blank');
             break;
           default:
             break;

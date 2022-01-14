@@ -2,9 +2,10 @@
   <div>
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <div class="table-content">
-      <page-operation />
+      <page-operation :params="exportParams" />
       <page-table @action="handleTable" />
     </div>
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :listTypeInfo="listTypeInfo"></dialog-batch>
   </div>
@@ -15,6 +16,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
+  import { COLUMNS_LOG, COLUMNS_DETAIL } from './constant/columns';
 
   // 组件
   import pageOperation from './component/Operation.vue';
@@ -31,12 +33,15 @@
     },
     data() {
       return {
+        dialogLogData: {
+          show: false,
+          data: {},
+        },
         dialogShow: false,
         dialogBatchShow: false,
         uData: null,
 
         // ----------------------searchForm-data-------------------------------
-        fieldAllList: FIELD_LIST,
         listTypeInfo: {
           penalStatusList: [
             {
@@ -49,7 +54,6 @@
             },
           ], // 状态
           feeList: [], // 收费项
-          projectList: [],
         },
         formData: {
           ref: null,
@@ -61,6 +65,7 @@
           ],
           fieldList: FIELD_LIST,
         },
+        exportParams: {},
       };
     },
     mounted() {
@@ -69,17 +74,42 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       /**
-       * @batch-reduction 批量减免
+       * @log 日志
+       * @detail 现金详情
        * @reduction 减免
+       * @checked 部分勾选
        */
       handleTable(action, row) {
         switch (action) {
+          case 'log':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                penalId: row.penalId,
+              },
+              columns: COLUMNS_LOG,
+              showPagination: false,
+              typeName: 'penal-log',
+            };
+            break;
+          case 'detail':
+            this.dialogLogData = {
+              show: true,
+              params: {
+                penalId: row.penalId,
+              },
+              columns: COLUMNS_DETAIL,
+              showPagination: false,
+              typeName: 'penal-detail',
+              width: '1100px',
+            };
+            break;
           case 'reduction':
             this.uData = row;
             this.dialogShow = true;
             break;
-          case 'batch-reduction':
-            this.dialogBatchShow = true;
+          case 'checked':
+            this.exportParams = row;
             break;
           default:
             break;

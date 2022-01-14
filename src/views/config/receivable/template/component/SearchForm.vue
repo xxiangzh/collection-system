@@ -3,27 +3,42 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    :initProjectId="true"
     @handleEvent="handleEvent"
-  />
+  >
+  </search-form-prefix>
 </template>
 
 <script>
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { TEMPLATE_TYPE_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          templateTypeList: TEMPLATE_TYPE_LIST,
+          statusList: [
+            {
+              label: '启用',
+              value: true,
+            },
+            {
+              label: '未启用',
+              value: false,
+            },
+          ],
+        },
         formData: {
           ref: null,
           data: {},
           fieldList: [
             {
               label: '启用状态',
-              value: 'checkStatus',
+              value: 'status',
               type: 'select',
-              list: 'approveList',
+              list: 'statusList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -35,9 +50,9 @@
             },
             {
               label: '模板类型',
-              value: 'payChannel',
+              value: 'type',
               type: 'select',
-              list: 'payingChannelList',
+              list: 'templateTypeList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -49,7 +64,7 @@
             },
             {
               label: '模板名称',
-              value: 'payChannel',
+              value: 'name',
               type: 'input',
               hidden: true,
               el: {

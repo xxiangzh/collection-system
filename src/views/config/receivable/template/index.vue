@@ -6,7 +6,7 @@
       <page-table @action="handleEvent" />
     </div>
     <dialog-create v-if="dialogCreateData.show" v-model="dialogCreateData.show" :dialogData="dialogCreateData" />
-    <dialog-allot v-if="dialogAllotData.show" v-model="dialogAllotData.show" :templateId="dialogAllotData.id"></dialog-allot>
+    <dialog-allot v-if="dialogAllotData.show" v-model="dialogAllotData.show" :id="dialogAllotData.id"></dialog-allot>
   </div>
 </template>
 
@@ -47,10 +47,15 @@
       async handleEvent(type, value) {
         switch (type) {
           case 'create':
-            this.dialogCreateData.show = true;
+            this.dialogCreateData = {
+              isEdit: false,
+              show: true,
+              data: {},
+            };
             break;
           case 'edit':
             this.dialogCreateData = {
+              isEdit: true,
               show: true,
               data: value,
             };
@@ -58,7 +63,7 @@
           case 'allot':
             this.dialogAllotData = {
               show: true,
-              data: value,
+              id: value?.id,
             };
             break;
           default:

@@ -24,6 +24,7 @@ const urls = {
   'config-charge-code': 'config/charge/code/save',
   'config-charge-monthclose': 'config/charge/monthclose/save',
   'charge-receipt-seal': 'chr/receipt/seal/save',
+  'config-receivable-template': 'tpl/add',
 };
 
 export default {
