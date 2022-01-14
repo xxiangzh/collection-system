@@ -47,6 +47,7 @@
         dialogVisible: true,
         listTypeInfo: {
           orList: ISENABLEDLIST,
+          banksList: [],
         },
         form: {
           projectId: '',
