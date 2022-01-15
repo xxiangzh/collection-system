@@ -15,7 +15,7 @@
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
       @handleClick="handleClick"
-      label-width="140px"
+      label-width="110px"
       :disabled="disabled"
     >
       <template v-slot:form-isEnergy>
