@@ -334,6 +334,7 @@
       // 调整后进行更新
       handleAfresh() {
         this.getTableList();
+        this.$store.dispatch(`table/getTableData`);
       },
       async getTableList(init) {
         this.loading = true;
@@ -351,19 +352,19 @@
 
         switch (this.form.type) {
           case 'receivable-total':
-            this.statistics = `应收明细${this.total}条，应收金额${this.form.totalPayableAmount}元`;
+            this.statistics = `应收明细${this.total}条，应收金额${this.countAmount('totalPayableAmount')}元`;
             break;
           case 'receipts-total':
-            this.statistics = `已收明细${this.total}条，已收金额${this.form.totalPaidAmount}元`;
+            this.statistics = `已收明细${this.total}条，已收金额${this.countAmount('totalPaidAmount')}元`;
             break;
           case 'uncollected':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.totalPendingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
             break;
           case 'arrearage-current':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.currentMonthPendingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
             break;
           case 'arrearage-previous':
-            this.statistics = `未收明细${this.total}条，未收金额${this.form.previousMonthPendingAmount}元`;
+            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
             break;
           default:
             break;
@@ -382,7 +383,14 @@
         }
         this.loading = false;
       },
-
+      // 计算统计
+      countAmount(key) {
+        return this.tableData
+          .reduce((pre, cur) => {
+            return pre.plus(cur[key] || 0);
+          }, Big(0))
+          .toNumber();
+      },
       // 单选选择
       async handleCurrentChange(row) {
         // to do...val调了一次为null的情况
