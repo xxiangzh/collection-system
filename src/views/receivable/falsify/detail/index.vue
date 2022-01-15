@@ -102,6 +102,7 @@
               showPagination: false,
               typeName: 'penal-detail',
               width: '1100px',
+              title: '违约金额明细',
             };
             break;
           case 'reduction':
