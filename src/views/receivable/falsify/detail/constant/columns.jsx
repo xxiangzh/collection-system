@@ -1,4 +1,5 @@
-import { formatTime } from '@/utils/util.js';
+import dayjs from 'dayjs';
+import { formatTime, multipliedByHundred } from '@/utils/util.js';
 import ElmBadge from '@/components/Elm-badge/index.vue';
 
 let vm = null;
@@ -151,22 +152,29 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '违约金计算方案',
+    label: '违约金比例',
     prop: 'penalRatio',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.penalRatio !== undefined ? `${multipliedByHundred(row.penalRatio)}%` : '-'}</span>,
   },
   {
     label: '开始时间',
     prop: 'startDate',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.startDate ? dayjs(row.startDate).format('YYYY-MM-DD') : '-'}</span>;
+    },
   },
   {
     label: '终止时间',
     prop: 'endDate',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.endDate ? dayjs(row.endDate).format('YYYY-MM-DD') : '-'}</span>;
+    },
   },
   {
     label: '违约天数',
