@@ -53,13 +53,13 @@
       v-if="objectAddVisible"
       v-model="objectAddVisible"
       :updateRow="updateRow"
-      @refreshTable="getTableList"
+      @refreshTable="refreshTable"
     ></object-add-dialog>
     <radio-set-dialog
       v-if="radioVisible"
       v-model="radioVisible"
       :selectRows="selectRows"
-      @refreshTable="getTableList"
+      @refreshTable="refreshTable"
     ></radio-set-dialog>
   </el-dialog>
 </template>
@@ -101,6 +101,7 @@
           data: {
             buildingId: '',
             floorNo: '',
+            roomNo: '',
           },
           rules: {},
           btnList: [
@@ -187,6 +188,17 @@
         this.total = total;
         this.totalAreas = totalAreas;
         this.totalShareRatioBase = totalShareRatioBase;
+      },
+
+      refreshTable() {
+        this.formData.data = {
+          ...this.formData.data,
+          buildingId: '',
+          floorNo: '',
+          roomNo: '',
+        };
+
+        this.getTableList();
       },
 
       // 勾选框

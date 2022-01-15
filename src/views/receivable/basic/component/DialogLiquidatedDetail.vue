@@ -6,6 +6,7 @@
     class="normal-dialog arrearage"
     :visible.sync="dialogVisible"
     width="800px"
+    append-to-body
   >
     <div v-loading="isLoading">
       <elm-table

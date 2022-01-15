@@ -59,7 +59,7 @@
       //   this.updateRow.endDate,
       //   '{y}-{m}-{d}'
       // )}`;
-      this.formData.data = { ...this.formData.data, ...this.updateRow };
+      this.formData.data = { ...this.formData.data, ...this.updateRow, deductionAmount: undefined };
     },
     methods: {
       ...mapActions('updates', {

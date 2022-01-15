@@ -139,7 +139,12 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'APPROVED' || row.isRed !== false || row.isRedHedged !== false}
+              disabled={
+                row.checkStatus !== 'APPROVED' ||
+                row.isRed !== false ||
+                row.isRedHedged !== false ||
+                row.payChannel === 'DEDUCT_BALANCE'
+              }
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲
