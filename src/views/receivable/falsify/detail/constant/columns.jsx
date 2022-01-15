@@ -152,9 +152,10 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '违约金计算方案',
+    label: '违约金比例',
     prop: 'penalRatio',
     minWidth: 150,
+    render: (h, { row }) => <span>{`${row.penalRatio}%` || '-'}</span>,
     showOverflowTooltip: true,
   },
   {
