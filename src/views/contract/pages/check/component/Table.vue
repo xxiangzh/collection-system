@@ -78,22 +78,15 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  {this.params.checkStatus === 'APPROVED' && (
-                    <span>
-                      <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
-                        查看
-                      </el-button>
-                      <el-button
-                        type="text"
-                        size="medium"
-                        style="margin-right: 10px"
-                        on-click={() => this.detailRoute('recheck', row)}
-                      >
-                        复审
-                      </el-button>
-                    </span>
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
+                    查看
+                  </el-button>
+                  {row.checkStatus === 'APPROVED' && (
+                    <el-button type="text" size="medium" on-click={() => this.detailRoute('recheck', row)}>
+                      复审
+                    </el-button>
                   )}
-                  {this.params.checkStatus !== 'APPROVED' && (
+                  {row.checkStatus !== 'APPROVED' && (
                     <el-button
                       type="text"
                       size="medium"
