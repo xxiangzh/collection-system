@@ -56,6 +56,7 @@
       </template>
       <template v-slot:form-startEndDate>
         <el-date-picker
+          :disabled="$route.meta.typeName === 'detail'"
           :value="formData.data.startEndDate"
           valueFormat="yyyy-MM-dd HH:mm:ss"
           :picker-options="{
