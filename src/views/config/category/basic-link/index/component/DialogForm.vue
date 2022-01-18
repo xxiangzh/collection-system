@@ -225,7 +225,7 @@
       ...mapActions('selects', ['getSelectData']),
       // 双击修改倍率
       handleDblclick(row) {
-        this.$set(row, 'editMagnificationStatus', true);
+        !this.form.detail && this.$set(row, 'editMagnificationStatus', true);
       },
       async isRelationProductTable() {
         this.loading = true;
