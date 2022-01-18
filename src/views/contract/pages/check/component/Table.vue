@@ -82,7 +82,16 @@
                     查看
                   </el-button>
                   {row.checkStatus === 'APPROVED' && (
-                    <el-button type="text" size="medium" on-click={() => this.detailRoute('recheck', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      on-click={() => this.detailRoute('recheck', row)}
+                      disabled={
+                        row.contractStatus === 'TERMINATED' ||
+                        row.recheckStatus === 'REJECTED' ||
+                        row.recheckStatus === 'APPROVED'
+                      }
+                    >
                       复审
                     </el-button>
                   )}
