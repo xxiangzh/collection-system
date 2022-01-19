@@ -13,11 +13,11 @@
 <script>
   import { mapState } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
-  import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
   import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
     name: 'Operation',
+    props: ['searchRef'],
     data() {
       return {
         curTab: '',
@@ -28,14 +28,6 @@
       ...mapState({
         statistData: (state) => state.statistics.statistData,
       }),
-      keywords: {
-        get() {
-          return this.$store.state.common.keywords;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_SEARCH_KEYS}`, value);
-        },
-      },
     },
     watch: {
       statistData(arr) {
@@ -49,11 +41,12 @@
     async created() {
       this.tabArr = await useDictionary('APPRST');
       this.curTab = Object.values(this.tabArr)[0].value;
+      this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
     },
     methods: {
       tabClick() {
-        this.$emit('changeForm', { checkStatus: this.curTab });
-        useSearch({ ...this.keywords, checkStatus: this.curTab });
+        this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
+        useSearch({ ...this.searchRef.formData.data, checkStatus: this.curTab });
       },
     },
   };
