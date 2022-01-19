@@ -1,8 +1,8 @@
 <template>
   <div>
-    <search-form :fData="fData" />
+    <search-form :ref.sync="searchRef" />
     <div class="table-content">
-      <page-operation @changeForm="(form) => (fData = form)" />
+      <page-operation :searchRef="searchRef" />
       <page-table />
     </div>
   </div>
@@ -21,7 +21,7 @@
     },
     data() {
       return {
-        fData: {},
+        searchRef: null,
       };
     },
   };

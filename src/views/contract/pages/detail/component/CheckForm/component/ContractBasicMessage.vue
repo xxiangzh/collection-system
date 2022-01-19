@@ -56,6 +56,7 @@
       </template>
       <template v-slot:form-startEndDate>
         <el-date-picker
+          :disabled="$route.meta.typeName === 'detail'"
           :value="formData.data.startEndDate"
           valueFormat="yyyy-MM-dd HH:mm:ss"
           :picker-options="{
@@ -117,6 +118,7 @@
     },
     data() {
       return {
+        isFirst: true,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
         listTypeInfoList: {
           projectList: {},
@@ -149,6 +151,11 @@
     watch: {
       'formData.data.startEndDate': {
         handler(val) {
+          if (this.isFirst) {
+            this.isFirst = false;
+            const { startDate, endDate } = this.formData.data;
+            this.curStartEndData = { startDate, endDate };
+          }
           if (val) {
             this.$set(this.formData.data, 'startDate', formatTime(val[0]));
             this.$set(this.formData.data, 'endDate', formatTime(val[1]));
@@ -204,11 +211,6 @@
             params: { projectId: this.formData.data.projectId },
             keepRest: true,
           });
-        }
-
-        if (this.formData.data.startEndDate) {
-          const { startDate, endDate } = this.formData.data;
-          this.curStartEndData = { startDate, endDate };
         }
       });
     },
