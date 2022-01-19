@@ -219,7 +219,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !row.productPendingAmount}
+                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1)}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -227,7 +227,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !row.penalPendingAmount}
+                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1)}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -319,10 +319,10 @@
       getFeeStatusStr(row, key) {
         let status = '';
         let text = '';
-        if (row.payingAmount) {
+        if (Big(row.payingAmount).toNumber()) {
           status = 'success';
           text = '支付中';
-        } else if (!row.payingAmount && !row.pendingAmount) {
+        } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
           status = 'success';
           text = '已缴';
         } else {
