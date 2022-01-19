@@ -41,8 +41,8 @@
             const url = this.$router.resolve({
               name: 'template',
               query: {
-                no: row.no,
-                // type: action,
+                no: row?.paymentNoticeNo,
+                type: 'PAYMENT_NOTICE',
               },
             });
             window.open(url.href, '_blank');
@@ -51,7 +51,7 @@
             this.dialogData = {
               show: true,
               params: {
-                id: row.id,
+                no: row?.paymentNoticeNo,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
