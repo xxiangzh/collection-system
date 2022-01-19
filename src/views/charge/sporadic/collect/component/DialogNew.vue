@@ -341,7 +341,7 @@
             this.formData.ref.validate(async (valid) => {
               let flag = false;
               flag = this.tableData.every((el) => {
-                if (el.amount === '' || el.amount < 0) {
+                if (el.amount === '' || el.amount <= 0) {
                   this.$message.warning('请正确填写实收金额');
                   return false;
                 }
