@@ -51,7 +51,7 @@
             this.dialogData = {
               show: true,
               params: {
-                id: row.id,
+                no: row?.paymentNoticeNo,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
