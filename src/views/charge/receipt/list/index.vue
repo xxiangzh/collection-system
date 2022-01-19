@@ -44,6 +44,7 @@
               name: 'template',
               query: {
                 no: value.no,
+                type: 'RECEIPT',
               },
             });
             window.open(url.href, '_blank');

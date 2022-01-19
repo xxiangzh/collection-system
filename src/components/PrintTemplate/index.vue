@@ -331,10 +331,10 @@
     watch: {},
     methods: {
       async init() {
-        const { no } = this.$route.query;
+        const { no, type } = this.$route.query;
         const {
           data: { contentHtml },
-        } = await receiptPreview({ no });
+        } = await receiptPreview({ no, type });
         this.htmlContent = contentHtml;
         // if (type === 'print') {
         this.$nextTick(() => {
