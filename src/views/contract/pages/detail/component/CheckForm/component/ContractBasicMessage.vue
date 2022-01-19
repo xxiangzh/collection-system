@@ -159,6 +159,8 @@
           if (val) {
             this.$set(this.formData.data, 'startDate', formatTime(val[0]));
             this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+          } else {
+            this.formData.ref.ContractBasicMessage.validateField('startEndDate');
           }
         },
       },
