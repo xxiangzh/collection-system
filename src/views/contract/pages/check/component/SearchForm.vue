@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     :initProjectId="true"
+    ref="search"
     @handleEvent="handleEvent"
   />
 </template>
@@ -18,7 +19,6 @@
     components: {
       SearchFormPrefix,
     },
-    props: ['fData'],
     data() {
       return {
         listTypeInfo: {
@@ -31,15 +31,11 @@
         },
       };
     },
-    watch: {
-      fData: {
-        handler(v) {
-          this.formData.data = { ...this.formData.data, ...v };
-        },
-      },
-    },
     created() {
       this.getSelect();
+    },
+    mounted() {
+      this.$emit('update:ref', this.$refs.search);
     },
     methods: {
       async getSelect() {
