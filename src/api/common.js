@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-01-04 19:33:00
+ * @LastEditTime: 2022-01-20 09:06:45
  * @LastEditors: Please set LastEditors
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -67,7 +67,7 @@ export async function setPay(data) {
 // 打印
 export async function receiptPreview(data) {
   return request({
-    url: `${base}/chr/receipt/preview`,
+    url: `${base}/open/electronicreceipt/preview`,
     method: 'post',
     data,
   });
