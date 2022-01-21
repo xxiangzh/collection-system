@@ -49,7 +49,14 @@
             label: '通用收款码',
             render: (h, { row }) => {
               return (
-                <el-button type="text" size="small" onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}>
+                <el-button
+                  type="text"
+                  disabled={
+                    !row.billCode && !row.parkMonthCardCode && !row.parkTempCode && !row.exclusiveLotCode && !row.meterReadingCode
+                  }
+                  size="small"
+                  onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}
+                >
                   点击查看
                 </el-button>
               );
