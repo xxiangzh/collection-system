@@ -156,7 +156,6 @@ export const COLUMNS_DETAIL = [
     label: '违约金比例',
     prop: 'penalRatio',
     minWidth: 150,
-    render: (h, { row }) => <span>{`${row.penalRatio}%` || '-'}</span>,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.penalRatio !== undefined ? `${multipliedByHundred(row.penalRatio)}%` : '-'}</span>,
   },
