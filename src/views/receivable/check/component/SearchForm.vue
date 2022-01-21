@@ -16,10 +16,15 @@
           },
           fieldList: [
             {
-              label: '业务对象号',
-              value: 'receivableObjectNo',
-              type: 'input',
+              label: '异常原因',
+              value: '1',
+              type: 'select',
+              list: 'exceptionList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
@@ -37,10 +42,15 @@
               },
             },
             {
-              label: '检验原因',
-              value: 'description',
-              type: 'input',
+              label: '处理状态',
+              value: 'handleStatusList',
+              type: 'select',
+              list: 'feeList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
