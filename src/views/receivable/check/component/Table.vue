@@ -21,7 +21,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import columns from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -42,8 +42,11 @@
     },
     data() {
       return {
-        columns: [...COLUMNS],
+        columns: columns.COLUMNS,
       };
+    },
+    mounted() {
+      columns.sendThis(this);
     },
     methods: {
       ...mapActions('table', ['getTableData']),

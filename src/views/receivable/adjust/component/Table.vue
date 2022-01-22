@@ -1,10 +1,10 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       应收调整数量 <span>{{ total }}</span> 条， 应收调整金额<span> {{ statistData.totalAdjustAmount }}</span>
       元
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -30,9 +30,9 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          totalAdjustAmount: state.statistics.statistData?.totalAdjustAmount || 0,
-        }),
+        // statistData: (state) => ({
+        //   totalAdjustAmount: state.statistics.statistData?.totalAdjustAmount || 0,
+        // }),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -73,7 +73,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },
