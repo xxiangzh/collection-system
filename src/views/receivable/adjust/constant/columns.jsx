@@ -77,7 +77,7 @@ export const COLUMNS = [
   },
   {
     label: '调整人',
-    prop: 'description',
+    prop: 'adjuster',
     showOverflowTooltip: true,
     width: 140,
   },
