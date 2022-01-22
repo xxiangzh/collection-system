@@ -27,7 +27,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  // import { formatTime } from '@/utils/util.js';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -42,17 +42,14 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          // chargeObjectList: [],
+          processModeList: [],
         },
-        form: {},
         formData: {
           ref: null,
           rules: RULES,
           fieldList: FIELD_LIST,
           btnList: BTN_LIST,
-          data: {
-            deductionAmount: undefined,
-          },
+          data: {},
         },
       };
     },
@@ -61,12 +58,11 @@
         handler(val) {
           console.log('updateRow.isEdit', val);
           this.formData.fieldList.map((item) => {
-            if (item.value === 'shareRuleId' || item.value === 'description') {
+            if (item.value === 'processMode' || item.value === 'description') {
               item.el.disabled = !val;
             }
             return item;
           });
-          console.log(this.formData.fieldList, 'this.formData.fieldList');
         },
         immediate: true,
         deep: true,
@@ -78,11 +74,8 @@
       },
     },
     async created() {
-      // this.formData.data.penalPeriod = `${formatTime(this.updateRow.startDate, '{y}-{m}-{d}')}~${formatTime(
-      //   this.updateRow.endDate,
-      //   '{y}-{m}-{d}'
-      // )}`;
-      this.formData.data = { ...this.formData.data, ...this.updateRow, deductionAmount: undefined };
+      this.formData.data = { ...this.formData.data, ...this.updateRow.row };
+      this.listTypeInfo.processModeList = await useDictionary('ERRPM');
     },
     methods: {
       ...mapActions('updates', {
@@ -98,11 +91,12 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                // console.log(this.formData.data, 'this.formData.data');
                 await this.handleUpdate({
                   params: {
-                    deductionAmount: this.formData.data.deductionAmount,
-                    penalId: this.updateRow?.penalId,
+                    ...this.formData.data,
                   },
+                  reqType: 'put',
                 });
                 this.$emit('input', false);
               }
