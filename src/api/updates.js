@@ -31,6 +31,8 @@ const urls = {
   'charge-receipt-seal': 'chr/receipt/seal/update',
   'charge-sporadic-collect': 'chr/charge/refundOdd',
   'config-receivable-template': 'tpl/edit',
+  'config-news-push-disable': 'noticePolicy/disable',
+  'config-news-push': 'noticePolicy/edit',
 };
 
 export default {

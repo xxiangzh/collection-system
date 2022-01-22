@@ -91,6 +91,14 @@ export default [
             },
           },
           {
+            path: '/config/receivable/news-push',
+            component: () => import('@/views/config/receivable/news-push/index.vue'),
+            meta: {
+              title: '消息推送配置',
+              typeName: 'config-news-push',
+            },
+          },
+          {
             path: '/config/receivable/template',
             component: () => import('@/views/config/receivable/template/index.vue'),
             meta: {
