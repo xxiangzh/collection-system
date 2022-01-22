@@ -33,13 +33,14 @@ const urls = {
   'config-receivable-template': 'tpl/edit',
   'config-news-push-disable': 'noticePolicy/disable',
   'config-news-push': 'noticePolicy/edit',
+  'receivable-check': 'receivable/error/process',
 };
 
 export default {
-  update(data, type) {
+  update(data, type, reqType = 'post') {
     return request({
       url: `${base}/${urls[type]}`,
-      method: 'post',
+      method: reqType,
       data,
     });
   },

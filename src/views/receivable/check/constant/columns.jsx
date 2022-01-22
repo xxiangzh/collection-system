@@ -25,20 +25,20 @@ export default {
     {
       label: '应收明细单号',
       width: '190px',
-      prop: 'no',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receivableNo ?? '-'}</span>,
     },
     {
       label: '校验明细单号',
       width: '190px',
-      prop: 'no',
       showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.errorRecordNo ?? '-'}</span>,
     },
     {
       label: '收费对象',
       width: '180px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.receivableObjectNo ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
     },
     {
       label: '收费项',
@@ -50,15 +50,20 @@ export default {
       label: '异常原因',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.description ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.errorReasonName ?? '-'}</span>,
     },
     {
       label: '处理状态',
       width: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (row.checkStatus) {
-          return <ElmBadge status={row.checkStatus === 'APPROVED' ? 'success' : 'error'} text={row.checkStatusText} />;
+        if (row.status || `${row.status}` === '0') {
+          return (
+            <ElmBadge
+              status={`${row.status}` === '1' ? 'success' : 'error'}
+              text={`${row.status}` === '1' ? '已处理' : '未处理'}
+            />
+          );
         }
         return <span>-</span>;
       },
@@ -67,13 +72,13 @@ export default {
       label: '处理人',
       width: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.updateBy ?? '-'}</span>,
     },
     {
       label: '处理时间',
       width: '150px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.updateTime ?? '-'}</span>,
     },
 
     {
@@ -96,10 +101,20 @@ export default {
             >
               红冲
             </el-button> */}
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'handle', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={`${row.status}` === '1'}
+              on-click={() => vm.$emit('action', 'handle', row)}
+            >
               处理异常
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={`${row.status}` === '0'}
+              on-click={() => vm.$emit('action', 'detail', row)}
+            >
               查看详情
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>

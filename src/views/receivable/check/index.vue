@@ -49,12 +49,13 @@
             this.dialogLogData = {
               show: true,
               params: {
-                penalId: row.penalId,
+                logType: 'receivable_check',
+                relativeId: row?.errorRecordNo,
+                projectId: row?.projectId,
               },
               columns: COLUMNS_LOG,
               showPagination: false,
               width: '600px',
-              typeName: 'penal-log',
             };
             break;
           case 'detail':

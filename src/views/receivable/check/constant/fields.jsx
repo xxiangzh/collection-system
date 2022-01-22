@@ -15,37 +15,41 @@ export const FIELD_LIST = [
     type: 'input',
     el: {
       disabled: true,
+      placeholder: '-',
     },
   },
   {
     label: '收费对象',
-    value: 'chargeObjectName',
+    value: 'chargeObjectNo',
     type: 'input',
     el: {
       disabled: true,
+      placeholder: '-',
     },
   },
   {
     label: '收费项',
-    value: 'productName',
+    value: 'receivableObjectText',
     type: 'input',
     el: {
       disabled: true,
+      placeholder: '-',
     },
   },
   {
     label: '异常原因',
-    value: 'amount',
+    value: 'errorReasonName',
     type: 'input',
     el: {
       disabled: true,
+      placeholder: '-',
     },
   },
   {
     label: '处理方式',
-    value: 'shareRuleId',
+    value: 'processMode',
     type: 'select',
-    list: 'shareRuleList',
+    list: 'processModeList',
     defaultProps: {
       label: 'label',
       value: 'value',
