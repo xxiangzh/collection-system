@@ -23,7 +23,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import columnsObj from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -50,28 +50,11 @@
     },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          // 操作
-          {
-            label: '操作',
-            width: 150,
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'preview', row)}>
-                //   预览
-                // </el-button>
-                <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
-                    打印
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: columnsObj.COLUMNS,
       };
+    },
+    mounted() {
+      columnsObj.sendThis(this);
     },
     methods: {
       ...mapActions('table', ['getTableData']),

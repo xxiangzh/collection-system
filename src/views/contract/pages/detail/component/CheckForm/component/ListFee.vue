@@ -37,7 +37,7 @@
   import Api from '../service/api';
 
   export default {
-    // 合同详细信息
+    // 费用清单
     props: {
       formData: {
         default: {},
@@ -98,7 +98,11 @@
                       type="text"
                       value={row[column.property]}
                       onBlur={(e) =>
-                        this.$set(row, column.property, !e.target.value || Number(e.target.value) === 0 ? 0 : e.target.value)
+                        this.$set(
+                          row,
+                          column.property,
+                          numberToFixed(!e.target.value || Number(e.target.value) === 0 ? 0.0 : e.target.value, 2)
+                        )
                       }
                       onInput={(val) => {
                         if (

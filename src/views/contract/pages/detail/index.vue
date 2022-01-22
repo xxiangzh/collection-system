@@ -99,6 +99,16 @@
           val === 'add' ? this.getAddForm() : this.getDetailForm();
         },
       },
+      'formData.data': {
+        handler() {
+          if (this.$route.meta.typeName === 'detail') {
+            Object.values(this.formData.ref).forEach((item) => {
+              item.clearValidate();
+            });
+          }
+        },
+        deep: true,
+      },
     },
     async created() {
       this.$route.meta.typeName === 'add' ? this.getAddForm() : this.getDetailForm();
@@ -122,6 +132,7 @@
         const { data } = await CommonApi.baseApi({ id }, 'contractDetail');
         this.$set(this.formData, 'data', {
           ...data,
+          startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
                 return {
@@ -138,7 +149,6 @@
                 };
               })
             : [],
-          startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           items: data.items.map((i, index) => {
             return {
               ...i,

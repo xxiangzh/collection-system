@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-11-05 10:00:33
- * @LastEditTime: 2021-12-31 10:45:19
+ * @LastEditTime: 2022-01-13 10:39:30
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
@@ -140,6 +140,15 @@
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
+      },
+      refreshTable() {
+        this.formData.data = {
+          ...this.formData.data,
+          shareRuleId: '1',
+          meterNo: '',
+          meterType: '',
+        };
+        this.getTableList();
       },
 
       // 勾选框

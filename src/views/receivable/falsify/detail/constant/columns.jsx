@@ -44,7 +44,8 @@ export default {
       label: '应收月份',
       width: '100',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
+      render: (h, { row }) => <span>{row.receivableMonth}</span>,
+      // render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
     },
     {
       label: '收费项',
@@ -155,6 +156,7 @@ export const COLUMNS_DETAIL = [
     label: '违约金比例',
     prop: 'penalRatio',
     minWidth: 150,
+    render: (h, { row }) => <span>{`${row.penalRatio}%` || '-'}</span>,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.penalRatio !== undefined ? `${multipliedByHundred(row.penalRatio)}%` : '-'}</span>,
   },

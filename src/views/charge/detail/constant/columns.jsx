@@ -136,14 +136,19 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button
+            {/* <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'APPROVED' || row.isRed !== false || row.isRedHedged !== false}
+              disabled={
+                row.checkStatus !== 'APPROVED' ||
+                row.isRed !== false ||
+                row.isRedHedged !== false ||
+                row.payChannel === 'DEDUCT_BALANCE'
+              }
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲
-            </el-button>
+            </el-button> */}
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
