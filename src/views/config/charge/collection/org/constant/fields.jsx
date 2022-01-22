@@ -119,7 +119,7 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
-    label: '签约链接地址',
+    label: '官方签约地址',
     value: 'signWebUrl',
     type: 'input',
     required: true,
