@@ -85,6 +85,15 @@
       dialogTitle() {
         return this.updateRow?.isEdit ? '编辑' : `新建`;
       },
+      codeAllDisabled() {
+        return (
+          !this.formData.data.billCode &&
+          !this.formData.data.parkMonthCardCode &&
+          !this.formData.data.parkTempCode &&
+          !this.formData.data.exclusiveLotCode &&
+          !this.formData.data.meterReadingCode
+        );
+      },
     },
     data() {
       return {
@@ -141,6 +150,10 @@
             if (this.updateRow?.isEdit) {
               await this.handleUpdate({ params: this.formData.data });
             } else {
+              if (this.codeAllDisabled) {
+                this.$message.warning('请至少开启一项收款类别');
+                return;
+              }
               await this.handleSave({ params: this.formData.data });
             }
             this.$emit('input', false);
