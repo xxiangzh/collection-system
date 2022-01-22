@@ -52,6 +52,8 @@ const urls = {
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
   'config-receivable-template': 'tpl/queryPage',
+  'config-news-push': 'noticePolicy/queryPage',
+  'config-news-push-disable': 'noticePolicy/queryPage',
 };
 
 export default {

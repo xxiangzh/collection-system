@@ -119,6 +119,12 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
+    label: '签约链接地址',
+    value: 'signWebUrl',
+    type: 'input',
+    required: true,
+  },
+  {
     label: '托收时间',
     value: 'collectionTime',
     type: 'input',
