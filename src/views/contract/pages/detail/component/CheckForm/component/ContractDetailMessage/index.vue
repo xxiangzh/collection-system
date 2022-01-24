@@ -61,7 +61,7 @@
           },
           {
             label: '物业信息',
-            prop: 'spaceName',
+            prop: 'spaceFullName',
           },
           {
             label: '收费项目',

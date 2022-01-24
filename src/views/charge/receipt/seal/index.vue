@@ -6,10 +6,7 @@
     </div>
     <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
     <el-dialog width="350px" title="印章详情" :visible.sync="dialogDetailData.show" lock-scroll>
-      <el-image
-        :preview-src-list="[dialogDetailData.data.attachmentUrl ? dialogDetailData.data.attachmentUrl.split('+++++')[1] : '']"
-        :src="dialogDetailData.data.attachmentUrl ? dialogDetailData.data.attachmentUrl.split('+++++')[1] : ''"
-      />
+      <el-image :preview-src-list="[dialogDetailData.data.attachmentUrl]" :src="dialogDetailData.data.attachmentUrl" />
     </el-dialog>
   </div>
 </template>

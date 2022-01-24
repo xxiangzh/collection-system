@@ -176,16 +176,16 @@
             this.$emit(
               'action',
               this.selectArr.map((item) => {
-                let spaceName;
+                let spaceFullName;
                 switch (this.curTab) {
                   case '1':
-                    spaceName = item.name;
+                    spaceFullName = item.name;
                     break;
                   case '2':
-                    spaceName = `${item.buildingName}-${item.floorNo}-${item.no}`;
+                    spaceFullName = `${item.buildingName}-${item.floorNo}-${item.no}`;
                     break;
                   case '3':
-                    spaceName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
+                    spaceFullName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
                     break;
                   default:
                     break;
@@ -193,12 +193,9 @@
                 return {
                   ...item,
                   id: null,
-                  spaceName,
+                  spaceFullName,
                   spaceId: item.id,
                   spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
-                  planHouseId: this.curTab === '3' ? item.id : null,
-                  manageHouseId: this.curTab === '2' ? item.id : null,
-                  publicAreaId: this.curTab === '1' ? item.id : null,
                 };
               })
             );
@@ -226,14 +223,29 @@
           const index = this.selectArr.findIndex((it) => it.id === item.id);
           this.selectArr[index].ownerName = data ? data.name : null;
         });
+
         if (val.length !== 0) {
           Api.baseApi(
-            val.map((it) => {
+            val.map((item) => {
+              let spaceFullName;
+              switch (this.curTab) {
+                case '1':
+                  spaceFullName = item.name;
+                  break;
+                case '2':
+                  spaceFullName = `${item.buildingName}-${item.floorNo}-${item.no}`;
+                  break;
+                case '3':
+                  spaceFullName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
+                  break;
+                default:
+                  break;
+              }
               return {
-                ...it,
-                planHouseId: this.curTab === '3' ? it.id : null,
-                manageHouseId: this.curTab === '2' ? it.id : null,
-                publicAreaId: this.curTab === '1' ? it.id : null,
+                ...item,
+                spaceFullName,
+                spaceId: item.id,
+                spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
               };
             }),
             'checkItems'
