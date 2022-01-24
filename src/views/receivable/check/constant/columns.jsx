@@ -10,51 +10,51 @@ export default {
   COLUMNS: [
     {
       label: '物业项目',
-      width: '150px',
+      minWidth: '150px',
       fixed: 'left',
       prop: 'projectName',
       showOverflowTooltip: true,
     },
     {
       label: '应收月份',
-      width: '120px',
+      minWidth: '120px',
       fixed: 'left',
       prop: 'receivableDate',
       showOverflowTooltip: true,
     },
     {
       label: '应收明细单号',
-      width: '190px',
+      minWidth: '190px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receivableNo ?? '-'}</span>,
     },
     {
       label: '校验明细单号',
-      width: '190px',
+      minWidth: '190px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.errorRecordNo ?? '-'}</span>,
     },
     {
       label: '收费对象',
-      width: '180px',
+      minWidth: '180px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
     },
     {
       label: '收费项',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receivableObjectText ?? '-'}</span>,
     },
     {
       label: '异常原因',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.errorReasonName ?? '-'}</span>,
     },
     {
       label: '处理状态',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.status || `${row.status}` === '0') {
@@ -70,20 +70,20 @@ export default {
     },
     {
       label: '处理人',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateBy ?? '-'}</span>,
     },
     {
       label: '处理时间',
-      width: '150px',
+      minWidth: '150px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateTime ?? '-'}</span>,
     },
 
     {
       label: '操作',
-      width: '200px',
+      minWidth: '200px',
       fixed: 'right',
       render: (h, { row }) => {
         return (
