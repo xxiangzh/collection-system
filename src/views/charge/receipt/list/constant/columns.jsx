@@ -75,6 +75,11 @@ export const COLUMNS = [
     prop: 'createTime',
     showOverflowTooltip: true,
   },
+  {
+    label: '打印次数',
+    prop: 'printCount',
+    showOverflowTooltip: true,
+  },
   // {
   //   label: '备注',
   //   prop: 'remark',
