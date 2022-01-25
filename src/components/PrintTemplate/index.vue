@@ -320,6 +320,18 @@
 
   export default {
     name: 'PrintTemplate',
+    props: {
+      isPrint: {
+        type: Boolean,
+        default: true,
+      },
+      htmlData: {
+        type: String,
+        default: () => {
+          return '';
+        },
+      },
+    },
     data() {
       return {
         htmlContent: '',
@@ -331,6 +343,11 @@
     watch: {},
     methods: {
       async init() {
+        if (!this.isPrint) {
+          // 预览模式
+          this.htmlContent = this.htmlData;
+          return;
+        }
         const { no, type } = this.$route.query;
         const {
           data: { contentHtml },

@@ -83,7 +83,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: '200px',
+      minWidth: '220px',
       fixed: 'right',
       render: (h, { row, $index }) => {
         return (
@@ -97,6 +97,9 @@ export default {
             />
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'allot', row)}>
               分配
+            </el-button>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+              预览
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'edit', row)}>
               修改
