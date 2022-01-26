@@ -135,19 +135,19 @@ export const COLUMNS_LOG = [
   // },
   {
     label: '操作时间',
-    prop: 'operation',
+    prop: 'createTime',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '状态',
-    prop: 'description',
+    prop: 'content',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '处理人',
-    prop: 'description',
+    prop: 'createBy',
     minWidth: 150,
     showOverflowTooltip: true,
   },

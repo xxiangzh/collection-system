@@ -24,7 +24,7 @@ export default {
     },
     {
       label: '客户名称',
-      prop: 'userName',
+      prop: 'customerName',
       width: 120,
       showOverflowTooltip: true,
     },
@@ -49,14 +49,13 @@ export default {
     },
     {
       label: '账单日',
-      prop: 'orderDate',
       width: 120,
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{formatTime(row.orderDate, '{y}-{m}-{d}')}</span>,
     },
     {
       label: '应收月份',
-      prop: 'receivableMonths',
+      prop: 'receivableMonth',
       width: 100,
       showOverflowTooltip: true,
     },
@@ -110,7 +109,7 @@ export default {
     // },
     {
       label: '本期应缴',
-      prop: 'totalPayable',
+      prop: 'curPeriodPayableAmount',
       width: 120,
       showOverflowTooltip: true,
     },
