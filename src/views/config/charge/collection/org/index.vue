@@ -111,7 +111,9 @@
       return {
         listTypeInfo: {},
         formData: {
-          data: {},
+          data: {
+            isEnabled: false,
+          },
           fieldList: [],
         },
         ISENABLEDLIST,
