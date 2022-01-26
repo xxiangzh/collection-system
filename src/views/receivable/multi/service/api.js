@@ -11,9 +11,6 @@ import { service } from 'configs/baseUrl';
 const { base, oms } = service;
 
 const urls = {
-  advanceDetails: 'chr/advanceaccount/details',
-  advanceDetailsHistory: 'chr/advanceaccount/history',
-
   // 实收总额
   chargeAmount: 'contract​/common​/overView​/chargeAmount​/list',
   // 合同总额
@@ -29,7 +26,13 @@ const urls = {
   // 未收合计
   uncollected: 'contract/common/overView/totalOwingAmountList/list',
   // 合同多经收款-账单支付请求
-  requestContractPayBill: 'chr/charge/requestContractPayBill',
+  requestPayContractBill: 'chr/charge/requestPayContractBill',
+  // 查询合同预收账户详细信息
+  advanceContractDetails: 'chr/advanceaccount/details/contract',
+  // 查询预收账户流水
+  advanceDetailsHistory: 'chr/advanceaccount/history',
+  // 合同预缴请求
+  advanceCharge: 'chr/advanceaccount/charge/contract',
 };
 
 export default {

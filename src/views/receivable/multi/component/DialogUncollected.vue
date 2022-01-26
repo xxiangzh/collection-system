@@ -8,7 +8,7 @@
     top="30px"
   >
     <div>
-      <el-row class="dialogReceivableDetail-table">
+      <el-row class="dialogUncollected-table">
         <elm-table
           :columns="columns"
           :data="tableData"
@@ -20,7 +20,7 @@
           @selection-change="handleSelectionChange"
         />
       </el-row>
-      <div class="dialogReceivableDetail-foot">
+      <div class="dialogUncollected-foot">
         <div>
           <div class="amount mb-10">
             缴费总额: <span>{{ amountTotal }}</span
@@ -151,14 +151,14 @@
             {
               chargeObjectId,
               chargeObjectType,
-              contractId,
+              contractNo: contractId,
               projectId,
               customerType,
               isCashPay: Boolean(evName === 'cash'),
               isPayPenal: true,
               contractPreviewIds: this.multipleTable.map((item) => item.contractPreviewId),
             },
-            'requestContractPayBill'
+            'requestPayContractBill'
           );
           return evName === 'cash' ? 'success' : evName === 'scan' ? data : 'fail';
         } catch (error) {
@@ -210,7 +210,7 @@
 </script>
 
 <style lang="scss">
-  .dialogReceivableDetail {
+  .dialogUncollected {
     &-table {
       background: #f9f9f9;
       border: 1px solid #dddddd;
