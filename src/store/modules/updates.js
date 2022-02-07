@@ -6,9 +6,9 @@
  * @Description: （表单）更新模块
  */
 
+import { Message } from 'element-ui';
 import uApi from '@/api/updates';
 import router from '@/router';
-import { Message } from 'element-ui';
 import { UPDATE_TEXT } from '../Enums';
 
 const state = () => ({});
