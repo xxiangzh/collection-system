@@ -381,6 +381,7 @@
 
           this.handleCurrentChange(this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth));
         }
+        this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
       // 计算统计

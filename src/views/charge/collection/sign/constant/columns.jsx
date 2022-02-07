@@ -34,6 +34,15 @@ export const COLUMNS = [
   {
     label: '托收机构',
     prop: 'collectionOrgText',
+<<<<<<< Updated upstream
+=======
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '签约协议号',
+    prop: 'signCode',
+>>>>>>> Stashed changes
     minWidth: 120,
     showOverflowTooltip: true,
   },
