@@ -176,7 +176,7 @@
 
       tabClick() {
         this.params.state = this.curTab;
-        useSearch({ ...this.$refs.searchForm.formData.data });
+        useSearch({ ...this.$refs.searchForm.formData.data, state: this.curTab });
       },
       // #endregion
     },

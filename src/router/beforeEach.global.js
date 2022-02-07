@@ -75,3 +75,17 @@ router.beforeEach(async (to, from, next) => {
     }
   }
 });
+
+router.onError((error) => {
+  console.log('routerError', error);
+  MessageBox.confirm('信息已变更，点击确定刷新页面', '提示', {
+    confirmButtonText: '确定',
+    type: 'warning',
+  })
+    .then(() => {
+      window.location.reload();
+    })
+    .catch(() => {
+      window.location.reload();
+    });
+});

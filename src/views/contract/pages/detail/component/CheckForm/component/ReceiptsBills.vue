@@ -112,15 +112,26 @@
           this.watchIsCollection(val);
         },
       },
+      'formData.data.projectId': {
+        async handler(val) {
+          this.listTypeInfoList.bankList = val
+            ? await this.getSelectData({
+                apiName: 'bankList',
+                keepRest: true,
+                params: { projectId: this.formData.data.projectId },
+              })
+            : {};
+          this.$set(this.formData, 'data', {
+            ...this.formData.data,
+            collectionBankId: '',
+            collectionBankCode: '',
+          });
+        },
+      },
     },
     async created() {
       this.invoiceTypeList = await useDictionary('INVCTP');
       this.$set(this.formData.data, 'invoiceType', this.formData.data.invoiceType || 'NONE');
-      this.listTypeInfoList.bankList = await this.getSelectData({
-        apiName: 'bankList',
-        keepRest: true,
-      });
-
       if (this.formData.data.projectId) {
         this.watchInvoiceType(this.formData.data.invoiceType);
         this.watchIsCollection(this.formData.data.isCollection);

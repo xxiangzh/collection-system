@@ -61,7 +61,7 @@
           },
           {
             label: '物业信息',
-            prop: 'spaceName',
+            prop: 'spaceFullName',
           },
           {
             label: '收费项目',
@@ -210,7 +210,10 @@
                       this.$set(
                         row,
                         column.property,
-                        !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value)
+                        numberToFixed(
+                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
+                          2
+                        )
                       )
                     }
                     onInput={(val) => {
@@ -258,7 +261,10 @@
                       this.$set(
                         row,
                         column.property,
-                        !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value)
+                        numberToFixed(
+                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
+                          2
+                        )
                       )
                     }
                     onInput={(val) => {

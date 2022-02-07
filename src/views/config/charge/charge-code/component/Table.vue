@@ -49,7 +49,19 @@
             label: '通用收款码',
             render: (h, { row }) => {
               return (
-                <el-button type="text" size="small" onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}>
+                <el-button
+                  type="text"
+                  disabled={
+                    (!row.billCode &&
+                      !row.parkMonthCardCode &&
+                      !row.parkTempCode &&
+                      !row.exclusiveLotCode &&
+                      !row.meterReadingCode) ||
+                    !row.isEnabled
+                  }
+                  size="small"
+                  onClick={() => this.$emit('action', 'code', { ...row, flag: 'general' })}
+                >
                   点击查看
                 </el-button>
               );
@@ -60,12 +72,16 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.billCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
+                  <el-switch
+                    v-model={row.billCode}
+                    disabled={!row.isEnabled}
+                    onChange={(v) => this.handleUpdateRow(v, row)}
+                  ></el-switch>
                   <el-button
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
-                    disabled={!row.billCode}
+                    disabled={!row.billCode || !row.isEnabled}
                     onClick={() => {
                       this.$emit('action', 'code', { ...row, flag: 'billCode' });
                     }}
@@ -81,12 +97,16 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.parkMonthCardCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
+                  <el-switch
+                    v-model={row.parkMonthCardCode}
+                    disabled={!row.isEnabled}
+                    onChange={(v) => this.handleUpdateRow(v, row)}
+                  ></el-switch>
                   <el-button
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
-                    disabled={!row.parkMonthCardCode}
+                    disabled={!row.parkMonthCardCode || !row.isEnabled}
                     onClick={() => {
                       this.$emit('action', 'code', { ...row, flag: 'parkMonthCardCode' });
                     }}
@@ -102,12 +122,16 @@
             render: (h, { row, column }) => {
               return (
                 <div>
-                  <el-switch v-model={row.parkTempCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
+                  <el-switch
+                    v-model={row.parkTempCode}
+                    disabled={!row.isEnabled}
+                    onChange={(v) => this.handleUpdateRow(v, row)}
+                  ></el-switch>
                   <el-button
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
-                    disabled={!row.parkTempCode}
+                    disabled={!row.parkTempCode || !row.isEnabled}
                     onClick={() => {
                       console.log(column, 'column');
                       this.$emit('action', 'code', { ...row, flag: 'parkTempCode' });
@@ -124,12 +148,16 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.exclusiveLotCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
+                  <el-switch
+                    v-model={row.exclusiveLotCode}
+                    disabled={!row.isEnabled}
+                    onChange={(v) => this.handleUpdateRow(v, row)}
+                  ></el-switch>
                   <el-button
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
-                    disabled={!row.exclusiveLotCode}
+                    disabled={!row.exclusiveLotCode || !row.isEnabled}
                     onClick={() => {
                       this.$emit('action', 'code', { ...row, flag: 'exclusiveLotCode' });
                     }}
@@ -145,12 +173,16 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-switch v-model={row.meterReadingCode} onChange={(v) => this.handleUpdateRow(v, row)}></el-switch>
+                  <el-switch
+                    v-model={row.meterReadingCode}
+                    disabled={!row.isEnabled}
+                    onChange={(v) => this.handleUpdateRow(v, row)}
+                  ></el-switch>
                   <el-button
                     type="text"
                     size="small"
                     style="margin-left: 15px;"
-                    disabled={!row.meterReadingCode}
+                    disabled={!row.meterReadingCode || !row.isEnabled}
                     onClick={() => {
                       this.$emit('action', 'code', { ...row, flag: 'meterReadingCode' });
                     }}

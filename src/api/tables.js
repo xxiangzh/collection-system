@@ -18,7 +18,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter-house': 'meter/house/reading/page',
   'receivable-meter-share': 'meter/share/reading/page',
-  'receivable-check': 'receivable/error/page',
+  'receivable-check': 'receivable/error/pages',
   'receivable-arrearage': 'arrears/page',
   'receivable-detail-basic': 'receivable/overview/normal/page',
   'share-rule': 'shareRule/page',
@@ -52,6 +52,9 @@ const urls = {
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
   'config-receivable-template': 'tpl/queryPage',
+  'config-news-push': 'noticePolicy/queryPage',
+  'config-news-push-disable': 'noticePolicy/queryPage',
+  'receivable-detail-multi': 'contract/common/overView/contractOverViewPages',
 };
 
 export default {

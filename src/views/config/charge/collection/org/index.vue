@@ -1,6 +1,6 @@
 <template>
   <div class="collection-org">
-    <search-form />
+    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
     <el-row :gutter="15" v-loading="isLoading">
       <el-col :span="12">
         <div class="bg-purple">
@@ -99,18 +99,21 @@
   import { mapState, mapActions } from 'vuex';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { getByProject } from './service/interactors';
-  import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
 
   export default {
     components: {
-      SearchForm,
       DialogForm,
       DialogFormBank,
     },
     data() {
       return {
+        listTypeInfo: {},
+        formData: {
+          data: {},
+          fieldList: [],
+        },
         ISENABLEDLIST,
         dialogShow: false,
         dialogBankShow: false,
@@ -145,27 +148,6 @@
         apiName: 'listCitiesByBank',
         alias: { label: 'city', value: 'code' },
       });
-      const data = await getByProject();
-      this.uData = {
-        ...this.uData,
-        collectionDate: data.billDate,
-        periodType: data.period,
-        collectionTime: !data.periodText
-          ? ''
-          : data.period === 'MONTH'
-          ? `每${data.periodText}${data.billDate}日`
-          : `每${data.periodText}首月${data.billDate}日`,
-      };
-      this.bankData = {
-        ...this.bankData,
-        collectionDate: data.billDate,
-        periodType: data.period,
-        collectionTime: !data.periodText
-          ? ''
-          : data.period === 'MONTH'
-          ? `每${data.periodText}${data.billDate}日`
-          : `每${data.periodText}首月${data.billDate}日`,
-      };
 
       this.selectList.banksList = await this.getSelectData({
         apiName: 'bankList',
@@ -173,6 +155,7 @@
         params: { collectionOrg: 'FINANCE_UNION' },
       });
     },
+
     watch: {
       tableData: {
         async handler() {
@@ -212,6 +195,29 @@
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
+      async init() {
+        const data = await getByProject();
+        this.uData = {
+          ...this.uData,
+          collectionDate: data.billDate,
+          periodType: data.period,
+          collectionTime: !data.periodText
+            ? ''
+            : data.period === 'MONTH'
+            ? `每${data.periodText}${data.billDate}日`
+            : `每${data.periodText}首月${data.billDate}日`,
+        };
+        this.bankData = {
+          ...this.bankData,
+          collectionDate: data.billDate,
+          periodType: data.period,
+          collectionTime: !data.periodText
+            ? ''
+            : data.period === 'MONTH'
+            ? `每${data.periodText}${data.billDate}日`
+            : `每${data.periodText}首月${data.billDate}日`,
+        };
+      },
       async handleSwitchChange(val) {
         if (this.bankData.id && this.uData.id) {
           if (val === 0) {

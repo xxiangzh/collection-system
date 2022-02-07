@@ -6,9 +6,9 @@
  * @Description: （表单）更新模块
  */
 
+import { Message } from 'element-ui';
 import uApi from '@/api/updates';
 import router from '@/router';
-import { Message } from 'element-ui';
 import { UPDATE_TEXT } from '../Enums';
 
 const state = () => ({});
@@ -28,10 +28,11 @@ const actions = {
   updateData({ dispatch }, payload, text = UPDATE_TEXT) {
     const { params = {} } = payload;
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const reqType = payload?.reqType || 'post';
     const TEXT = payload?.text || text;
     return new Promise(async (resolve, reject) => {
       try {
-        await uApi.update({ ...params }, typeName);
+        await uApi.update({ ...params }, typeName, reqType);
         Message.success(TEXT);
         dispatch('table/getTableData', { typeName }, { root: true });
         dispatch('statistics/getStatisticData', { typeName }, { root: true });

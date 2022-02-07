@@ -26,6 +26,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '签约协议号',
+    prop: 'signCode',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '托收机构',
     prop: 'collectionOrgText',
 <<<<<<< Updated upstream

@@ -17,6 +17,14 @@ export default [
         },
       },
       {
+        path: '/receivable/multi',
+        component: () => import('@/views/receivable/multi/index.vue'),
+        meta: {
+          title: '应收总览-多经',
+          typeName: 'receivable-detail-multi',
+        },
+      },
+      {
         path: '/receivable/detail',
         component: () => import('@/views/receivable/detail/index.vue'),
         meta: {

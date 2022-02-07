@@ -37,7 +37,7 @@
   import Api from '../service/api';
 
   export default {
-    // 合同详细信息
+    // 费用清单
     props: {
       formData: {
         default: {},
@@ -98,7 +98,11 @@
                       type="text"
                       value={row[column.property]}
                       onBlur={(e) =>
-                        this.$set(row, column.property, !e.target.value || Number(e.target.value) === 0 ? 0 : e.target.value)
+                        this.$set(
+                          row,
+                          column.property,
+                          numberToFixed(!e.target.value || Number(e.target.value) === 0 ? 0.0 : e.target.value, 2)
+                        )
                       }
                       onInput={(val) => {
                         if (
@@ -203,7 +207,7 @@
           this.$set(
             this.formData.data,
             'previews',
-            this.formData.data.previews.filter((item) => item.realPayDate)
+            this.formData.data.previews.filter((item) => item.isValid)
           );
           this.$set(this.formData.data, 'disabledAddOne', this.formData.data.previews.length !== 0);
         } catch (error) {
@@ -212,7 +216,7 @@
       },
       async delLastOne() {
         const lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
-        if (!lastObj.realPayDate) {
+        if (!lastObj.isValid) {
           // if (lastObj.type !== 'edit') {
           await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
           // }

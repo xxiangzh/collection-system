@@ -14,6 +14,8 @@ const urls = {
   'view-charge-odd-detail': 'chr/charge/getOddDetails', // 查看零星收款收费详情（非日志）
   'penal-log': 'penal/log', // 违约金日志
   'penal-detail': 'penal/amount/detail', // 违约金明细
+  'receivable-payment-notice': 'payment/notice/detailed/list', // 收款通知单明细
+  'receivable-check': 'receivable/log/list', // 应收校验日志
 };
 
 export default {

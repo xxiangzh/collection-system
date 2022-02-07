@@ -3,23 +3,39 @@
 </template>
 
 <script>
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          exceptionList: [],
+          statusList: [
+            {
+              value: '0',
+              label: '未处理',
+            },
+            {
+              value: '1',
+              label: '已处理',
+            },
+          ],
+        },
         formData: {
           ref: null,
-          data: {
-            receivableObjectNo: '',
-            receivableDate: '',
-          },
+          data: {},
           fieldList: [
             {
-              label: '业务对象号',
-              value: 'receivableObjectNo',
-              type: 'input',
+              label: '异常原因',
+              value: 'errorReasonCode',
+              type: 'select',
+              list: 'exceptionList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
@@ -37,10 +53,15 @@
               },
             },
             {
-              label: '检验原因',
-              value: 'description',
-              type: 'input',
+              label: '处理状态',
+              value: 'status',
+              type: 'select',
+              list: 'statusList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },
@@ -48,6 +69,15 @@
           ],
         },
       };
+    },
+    mounted() {
+      this.init();
+    },
+    methods: {
+      async init() {
+        this.listTypeInfo.exceptionList = await useDictionary('ERRRC');
+        console.log(this.listTypeInfo.exceptionList, 'this.listTypeInfo.exceptionList');
+      },
     },
   };
 </script>

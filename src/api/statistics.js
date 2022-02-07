@@ -14,7 +14,7 @@ const { base } = service;
 const urls = {
   'config-basic-link': 'fee/product/relation/statistics',
   'receivable-detail': 'receivable/statistics',
-  'receivable-adjust': 'receivable/adjust/statistics',
+  // 'receivable-adjust': 'receivable/adjust/statistics',
   // 'receivable-meter-house': 'meter/house/reading/statistics',
   'receivable-meter-share': 'meter/share/reading/statistics',
   // 'falsify-detail': 'penal/statistics',

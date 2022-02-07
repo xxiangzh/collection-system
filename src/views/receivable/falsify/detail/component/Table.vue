@@ -8,6 +8,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="540px"
       @pageChange="getTableList"
       @selection-change="selectChange"
     />

@@ -53,6 +53,16 @@
               },
             },
             {
+              label: '收费对象',
+              value: 'chargeObjectName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+                placeholder: '请输入收费对象',
+              },
+            },
+            {
               label: '收据状态',
               value: 'isEnabled',
               type: 'select',
