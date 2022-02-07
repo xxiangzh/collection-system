@@ -207,7 +207,7 @@
           this.$set(
             this.formData.data,
             'previews',
-            this.formData.data.previews.filter((item) => item.realPayDate)
+            this.formData.data.previews.filter((item) => item.isValid)
           );
           this.$set(this.formData.data, 'disabledAddOne', this.formData.data.previews.length !== 0);
         } catch (error) {
@@ -216,7 +216,7 @@
       },
       async delLastOne() {
         const lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
-        if (!lastObj.realPayDate) {
+        if (!lastObj.isValid) {
           // if (lastObj.type !== 'edit') {
           await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
           // }

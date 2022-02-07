@@ -69,7 +69,7 @@
             showOverflowTooltip: true,
           },
           {
-            label: '开启日期',
+            label: '开始日期',
             prop: 'startDate',
             showOverflowTooltip: true,
             render: (h, { row }) => <div>{formatTime(row.startDate, '{y}-{m}-{d}')}</div>,

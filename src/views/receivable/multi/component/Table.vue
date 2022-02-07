@@ -58,7 +58,7 @@
           },
           {
             label: '收费对象',
-            prop: 'buildFloorRoom',
+            prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,
           },
