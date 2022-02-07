@@ -7,7 +7,7 @@ export const COLUMNS_TABLE = [
     showOverflowTooltip: true,
   },
   {
-    label: '开启日期',
+    label: '开始日期',
     prop: 'startDate',
     showOverflowTooltip: true,
     render: (h, { row }) => <div>{formatTime(row.startDate, '{y}-{m}-{d}')}</div>
@@ -52,7 +52,7 @@ export const COLUMNS_TABLE_AMOUNT = [
     showOverflowTooltip: true,
   },
   {
-    label: '开启日期',
+    label: '开始日期',
     prop: 'startDate',
     showOverflowTooltip: true,
     render: (h, { row }) => <div>{formatTime(row.startDate, '{y}-{m}-{d}')}</div>
