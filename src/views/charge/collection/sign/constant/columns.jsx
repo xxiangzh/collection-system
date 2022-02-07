@@ -60,7 +60,7 @@ export const COLUMNS = [
     prop: 'cancelTime',
     minWidth: 180,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.cancelTime || '-'}</span>
+    render: (h, { row }) => <span>{row.cancelTime || '-'}</span>,
   },
   {
     label: '签约状态',
