@@ -29,6 +29,11 @@ export const COLUMNS_TABLE = [
     showOverflowTooltip: true,
   },
   {
+    label: '违约金',
+    prop: 'penaltyAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '实际应缴',
     prop: 'adjustedReceivableAmount',
     showOverflowTooltip: true,
