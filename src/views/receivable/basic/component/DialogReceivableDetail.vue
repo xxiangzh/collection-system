@@ -376,10 +376,12 @@
             this.activeRow = this.tableData[0];
           }
           // 设置单选
-          this.setCurrent(this.activeRow);
+          // this.setCurrent(this.activeRow);
           // 获取第一个详情table数据
-
-          this.handleCurrentChange(this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth));
+          const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
+          this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
+        } else {
+          this.handleCurrentChange({});
         }
         this.$refs.singleTable.clearSelection();
         this.loading = false;
@@ -397,7 +399,8 @@
         // to do...val调了一次为null的情况
         if (!row) return false;
         this.activeRow = row;
-        this.tableDetailData = row.billItems;
+        this.setCurrent(this.activeRow);
+        this.tableDetailData = row?.billItems || [];
       },
 
       // 设置行状态
