@@ -54,6 +54,7 @@
               label: '模板名称',
               value: 'name',
               type: 'input',
+              required: true,
               el: {
                 clearable: true,
                 style: {
@@ -65,6 +66,7 @@
               label: '模板类型',
               value: 'type',
               type: 'select',
+              required: true,
               placeholder: '请选择模板类型',
               list: 'templateTypeList',
               defaultProps: {
@@ -82,6 +84,7 @@
             {
               label: '模板内容',
               value: 'tplContentHtml',
+              required: true,
               type: 'input',
               el: {
                 type: 'textarea',
@@ -121,16 +124,19 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            console.log(this.formData.data, 'this.formData.data');
-            if (this.dialogData?.isEdit) {
-              const params = { ...this.formData.data, id: this.dialogData?.data?.id };
-              await this.handleUpdate({ params });
-            } else {
-              await this.handleSave({
-                params: this.formData.data,
-              });
-            }
-            this.$emit('input', false);
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                if (this.dialogData?.isEdit) {
+                  const params = { ...this.formData.data, id: this.dialogData?.data?.id };
+                  await this.handleUpdate({ params });
+                } else {
+                  await this.handleSave({
+                    params: this.formData.data,
+                  });
+                }
+                this.$emit('input', false);
+              }
+            });
             break;
           case 'cancel':
             this.$emit('input', false);
