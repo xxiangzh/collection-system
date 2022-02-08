@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "license": "ISC",
   "scripts": {
-    "prepare": "husky install",
     "dev": "vite",
     "dev:local": "vite --mode localhost",
     "dev:mock": "vite --mode mock",

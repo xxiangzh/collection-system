@@ -326,6 +326,7 @@
       changeQty() {
         this.tableData.map((el) => {
           el.referenceAmount = el.price * el.quantity;
+          el.amount = el.referenceAmount;
           return el;
         });
       },
