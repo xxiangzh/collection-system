@@ -82,8 +82,8 @@ export default {
       url: `${base}/fee/product/listByProjectId`,
       method: 'post',
       data: {
-        ...data,
         orderBuzCode: '01',
+        ...data,
       },
     });
   },
