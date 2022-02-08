@@ -58,7 +58,6 @@
           feeCategoriesTypeList: [],
         },
         form: {
-          code: '',
           isEnergy: false,
           name: '',
           type: '',
