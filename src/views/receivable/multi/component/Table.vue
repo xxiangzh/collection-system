@@ -58,7 +58,7 @@
           },
           {
             label: '收费对象',
-            prop: 'buildFloorRoom',
+            prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,
           },
@@ -147,19 +147,19 @@
                 <span>{row.chargeAmount}</span>
               ),
           },
-          // {
-          //   label: '预收余额',
-          //   prop: 'advanceBalanceAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) =>
-          //     Number(row.advanceBalanceAmount) !== 0 ? (
-          //       <el-button type="text" on-click={() => this.$emit('action', 'balance', row)}>
-          //         {row.advanceBalanceAmount}
-          //       </el-button>
-          //     ) : (
-          //       <span>{row.advanceBalanceAmount}</span>
-          //     ),
-          // },
+          {
+            label: '预收余额',
+            prop: 'advanceBalanceAmount',
+            showOverflowTooltip: true,
+            render: (h, { row }) =>
+              Number(row.advanceBalanceAmount) !== 0 ? (
+                <el-button type="text" on-click={() => this.$emit('action', 'advanceBalance', row)}>
+                  {row.advanceBalanceAmount}
+                </el-button>
+              ) : (
+                <span>{row.advanceBalanceAmount}</span>
+              ),
+          },
           {
             label: '本月应收',
             prop: 'currentMonthReceiveAmount',
@@ -224,20 +224,20 @@
                 <span>{row.totalOwingAmount}</span>
               ),
           },
-          // {
-          //   label: '操作',
-          //   width: 80,
-          //   fixed: 'right',
-          //   render: (h, { row }) => {
-          //     return (
-          //       <div>
-          //         <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
-          //           收预收款
-          //         </el-button>
-          //       </div>
-          //     );
-          //   },
-          // },
+          {
+            label: '操作',
+            width: 80,
+            fixed: 'right',
+            render: (h, { row }) => {
+              return (
+                <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
+                    收预收款
+                  </el-button>
+                </div>
+              );
+            },
+          },
         ],
       };
     },

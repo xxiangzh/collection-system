@@ -9,9 +9,11 @@
     <!-- 违约金 -->
     <dialog-liquidated :dialogData="dialogLiquidatedData" />
     <!-- 预收余额 -->
-    <!-- <dialog-advance :dialogData="dialogBalanceData" /> -->
+    <dialog-advance-balance :dialogData="dialogAdvanceBalanceData" />
     <!-- 未收合计 -->
-    <dialog-receivable-detail :dialogData="dialogUncollectedData" />
+    <dialog-uncollected :dialogData="dialogUncollectedData" />
+    <!-- 收预收款 -->
+    <dialog-advance-pay :dialogData="dialogAdvancePayData" />
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
   </div>
@@ -22,9 +24,10 @@
   // import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogTable from './component/DialogTable.vue';
-  import DialogReceivableDetail from './component/DialogReceivableDetail.vue';
+  import DialogUncollected from './component/DialogUncollected.vue';
   import DialogLiquidated from './component/DialogLiquidated.vue';
-  // import DialogAdvance from './component/DialogAdvance.vue';
+  import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
+  import DialogAdvancePay from './component/DialogAdvancePay.vue';
   // import DialogPrint from './component/DialogPrint.vue';
 
   export default {
@@ -33,14 +36,21 @@
       // pageOperation,
       SearchForm,
       DialogTable,
-      DialogReceivableDetail,
+      DialogUncollected,
       DialogLiquidated,
-      // DialogAdvance,
+      DialogAdvanceBalance,
+      DialogAdvancePay,
       // DialogPrint,
     },
     data() {
       const dialogOBJ = {};
-      ['dialogTableData', 'dialogLiquidatedData', 'dialogBalanceData', 'dialogUncollectedData'].forEach((item) => {
+      [
+        'dialogTableData',
+        'dialogLiquidatedData',
+        'dialogAdvanceBalanceData',
+        'dialogUncollectedData',
+        'dialogAdvancePayData',
+      ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -79,8 +89,8 @@
             };
             break;
           // 预收余额
-          case 'balance':
-            this.dialogBalanceData = {
+          case 'advanceBalance':
+            this.dialogAdvanceBalanceData = {
               type,
               show: true,
               data: value,
@@ -94,6 +104,15 @@
               show: true,
               data: value,
               title: '未收合计',
+            };
+            break;
+          // 收预收款
+          case 'advancePay':
+            this.dialogAdvancePayData = {
+              type,
+              show: true,
+              data: value,
+              title: '收预收款',
             };
             break;
           // case 'print':

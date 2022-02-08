@@ -26,14 +26,14 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '签约协议号',
-    prop: 'signCode',
+    label: '托收机构',
+    prop: 'collectionOrgText',
     minWidth: 120,
     showOverflowTooltip: true,
   },
   {
-    label: '托收机构',
-    prop: 'collectionOrgText',
+    label: '签约协议号',
+    prop: 'signCode',
     minWidth: 120,
     showOverflowTooltip: true,
   },
@@ -60,7 +60,7 @@ export const COLUMNS = [
     prop: 'cancelTime',
     minWidth: 180,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.cancelTime || '-'}</span>
+    render: (h, { row }) => <span>{row.cancelTime || '-'}</span>,
   },
   {
     label: '签约状态',
