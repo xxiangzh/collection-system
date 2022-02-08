@@ -98,7 +98,7 @@
         return this.updateRow?.isEdit ? '修改收费项' : `新建收费项`;
       },
       isLadderShow() {
-        return this.formData.fieldList[12].show && this.form.isLadderPrice;
+        return this.formData.fieldList[11].show && this.form.isLadderPrice;
       },
       disabled() {
         return this.updateRow?.detail;
@@ -217,12 +217,12 @@
       feeToggleStatus(val) {
         // 走表和按面积才显示计费单价
         if ([1, 4, 5, 6, 7].includes(val / 1)) {
-          this.formData.fieldList[13].show = true;
+          this.formData.fieldList[12].show = true;
         } else {
-          this.formData.fieldList[13].show = false;
+          this.formData.fieldList[12].show = false;
         }
         // 走表才显示阶梯计价
-        this.formData.fieldList[12].show = val === 4;
+        this.formData.fieldList[11].show = val === 4;
       },
       async invoiceToggleStatus(val) {
         const arr = ['taxCode', 'taxRate', 'unit'];
@@ -237,8 +237,8 @@
         });
       },
       ladderToggleStatus(val) {
-        this.formData.fieldList[13].show = !val;
-        this.formData.fieldList[14].show = val;
+        this.formData.fieldList[12].show = !val;
+        this.formData.fieldList[13].show = val;
       },
     },
   };
