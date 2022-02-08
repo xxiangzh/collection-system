@@ -104,7 +104,12 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'edit', row)}>
               修改
             </el-button>
-            <el-button type="delete" size="medium" on-click={() => vm.deleteData({ id: row.id, text: '确认删除该模板？' })}>
+            <el-button
+              type="delete"
+              size="medium"
+              disabled={row.status === 'enabled'}
+              on-click={() => vm.deleteData({ id: row.id, text: '确认删除该模板？' })}
+            >
               删除
             </el-button>
           </div>

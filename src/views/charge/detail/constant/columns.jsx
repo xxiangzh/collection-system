@@ -193,6 +193,12 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
+    label: '收费月份',
+    prop: 'receivableMonth',
+    minWidth: 140,
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费项',
     prop: 'productName',
     minWidth: 150,
@@ -201,13 +207,13 @@ export const COLUMNS_DETAIL = [
   {
     label: '基本费',
     prop: 'amount',
-    minWidth: 150,
+    minWidth: 140,
     showOverflowTooltip: true,
   },
   {
     label: '违约金',
     prop: 'penal',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
   },
   {
