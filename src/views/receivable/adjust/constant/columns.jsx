@@ -29,7 +29,7 @@ export const COLUMNS = [
   },
   {
     label: '收费对象类型',
-    prop: 'chargeObjectType',
+    prop: 'chargeObjectTypeText',
     showOverflowTooltip: true,
     minWidth: 170,
   },
