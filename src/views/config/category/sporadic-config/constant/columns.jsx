@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-11-10 14:00:11
- * @LastEditTime: 2022-01-08 18:18:06
+ * @LastEditTime: 2022-02-09 13:45:16
  * @LastEditors: Please set LastEditors
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\rule\sporadic-collect\constant\columns.jsx
@@ -15,12 +15,12 @@ export const COLUMNS = [
     width: 180,
     showOverflowTooltip: true,
   },
-  {
-    label: '编码',
-    prop: 'code',
-    showOverflowTooltip: true,
-    width: 180,
-  },
+  // {
+  //   label: '编码',
+  //   prop: 'code',
+  //   showOverflowTooltip: true,
+  //   width: 180,
+  // },
   // {
   //   label: '计算精度',
   //   render: (h, { row }) => <span>{row.caLPrecision ?? '-'}</span>,

@@ -20,15 +20,15 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '编码',
-    value: 'code',
-    type: 'input',
-    required: true,
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '编码',
+  //   value: 'code',
+  //   type: 'input',
+  //   required: true,
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   // {
   //   label: '计算精度',
   //   value: 'calPrecision',
@@ -112,15 +112,15 @@ export const FIELD_NEW_TYPE = [
       clearable: true,
     },
   },
-  {
-    label: '编码',
-    value: 'code',
-    type: 'input',
-    required: true,
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '编码',
+  //   value: 'code',
+  //   type: 'input',
+  //   required: true,
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '备注',
     value: 'description',
