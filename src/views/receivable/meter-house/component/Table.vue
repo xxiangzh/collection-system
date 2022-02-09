@@ -114,12 +114,6 @@
             width: 140,
           },
           {
-            label: '收费项编码',
-            prop: 'productCode',
-            width: 140,
-            showOverflowTooltip: true,
-          },
-          {
             label: '收费项',
             prop: 'productName',
             showOverflowTooltip: true,
