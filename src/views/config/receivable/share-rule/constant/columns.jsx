@@ -18,11 +18,11 @@ export const COLUMNS = [
     // width: 170,
     showOverflowTooltip: true,
   },
-  {
-    label: '方案编码',
-    render: (h, { row }) => <span>{row.shareRuleCode ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '方案编码',
+  //   render: (h, { row }) => <span>{row.shareRuleCode ?? '-'}</span>,
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '分摊方式',
     render: (h, { row }) => <span>{row.shareRuleTypeText ?? '-'}</span>,
