@@ -12,7 +12,7 @@ export default {
     Vue.directive('permission', {
       inserted: (el, binding) => {
         const buttonData = store.state.menu?.buttonData;
-        const btnArr = buttonData[router.currentRoute.path] || [];
+        const btnArr = buttonData[router.currentRoute.path]?.button || [];
         const btnCode = binding.value;
         if (btnArr && btnArr.length && btnArr.includes(btnCode)) {
           return false;
