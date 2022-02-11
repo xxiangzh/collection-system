@@ -1,6 +1,6 @@
+import defaultSettings from 'configs/defaultSettings';
 import Api from '@/api/user';
 import router from '@/router';
-import defaultSettings from 'configs/defaultSettings';
 import { getSystemId } from '@/utils/auth';
 
 function getMenuPath(tree) {

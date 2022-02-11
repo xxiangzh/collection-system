@@ -45,6 +45,11 @@
               query: {
                 no: value.no,
                 type: 'RECEIPT',
+                title:
+                  (value?.customerName || '') +
+                  (`+${value?.projectName}` || '') +
+                  (`+${value?.no}` || '') +
+                  (`+${value?.createTime}` || ''),
               },
             });
             window.open(url.href, '_blank');
