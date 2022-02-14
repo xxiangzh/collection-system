@@ -308,7 +308,7 @@
         async handler(id) {
           this.feeList = await this.getSelectData({
             apiName: 'feeList',
-            params: { projectId: id, feeRuleId: 3, orderBuzCode: '02' },
+            params: { projectId: id, feeRuleId: 3 },
           });
         },
       },
