@@ -33,3 +33,5 @@ A simple start for using vue2 with vite, using [underfin's vite-plugin-vue2](htt
 6.vite 不支持动态引入 import,esm 更不支持 require,采用 vite 官方的解决方案 import.meta.glob，按需注册 store 里有用到
 
 7.vite-plugin-style-import 版本1.4已上样式丢失，暂时锁定版本1.0.1
+
+8. vue-qr 版本2.5.0，新版本下载速度慢

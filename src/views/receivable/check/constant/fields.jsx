@@ -50,6 +50,7 @@ export const FIELD_LIST = [
     value: 'processMode',
     type: 'select',
     list: 'processModeList',
+    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',

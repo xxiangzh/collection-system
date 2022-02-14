@@ -348,7 +348,8 @@
           this.htmlContent = this.htmlData;
           return;
         }
-        const { no, type } = this.$route.query;
+        const { no, type, title } = this.$route.query;
+        document.title = title || '未命名';
         const {
           data: { contentHtml },
         } = await receiptPreview({ no, type });

@@ -43,8 +43,8 @@
         </template>
         <template v-slot:form-isCashPay>
           <el-radio-group v-model="formData.data.isCashPay">
-            <el-radio :label="false">扫码支付</el-radio>
-            <el-radio :label="true">现金支付</el-radio>
+            <el-radio v-permission="'CodeScanningCollection'" :label="false">扫码支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" :label="true">现金支付</el-radio>
           </el-radio-group>
         </template>
       </elm-form>

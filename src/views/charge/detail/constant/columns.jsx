@@ -10,40 +10,40 @@ export default {
   COLUMNS: [
     {
       type: 'selection',
-      width: '50px',
+      minWidth: '50px',
       selectable: (row) => !row.closeMonth,
     },
     {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      width: '150px',
+      minWidth: '150px',
       showOverflowTooltip: true,
     },
     {
       label: '业务单据号',
-      width: '150px',
+      minWidth: '150px',
       render: (h, { row }) => <span>{row.no ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
       label: '收款类型',
       prop: 'businessTypeText',
-      width: '120px',
+      minWidth: '120px',
       render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
       label: '收费对象',
       prop: 'chargeObjectName',
-      width: '120px',
+      minWidth: '120px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
       label: '客户名称',
       prop: 'customerName',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.customerName) {
@@ -66,7 +66,7 @@ export default {
     },
     {
       label: '实收金额',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => (
         <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
@@ -74,19 +74,19 @@ export default {
     },
     {
       label: '付款方式',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
     },
     {
       label: '收款人员',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeEmployeeName ?? '-'}</span>,
     },
     {
       label: '审核状态',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.checkStatus) {
@@ -97,7 +97,7 @@ export default {
     },
     {
       label: '收费项',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => (
         <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
@@ -107,36 +107,36 @@ export default {
     },
     {
       label: '收款时间',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
       label: '月结月份',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
     },
     {
       label: '开票状态',
-      width: '120px',
+      minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
     // {
     //   label: '备注',
-    //   width: '120px',
+    //   minWidth: '120px',
     //   showOverflowTooltip: true,
     //   render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     // },
     {
       label: '操作',
-      width: 120,
+      minWidth: 120,
       fixed: 'right',
       render: (h, { row }) => {
         return (
           <div>
-            {/* <el-button
+            <el-button
               type="text"
               size="medium"
               disabled={
@@ -148,7 +148,7 @@ export default {
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲
-            </el-button> */}
+            </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
