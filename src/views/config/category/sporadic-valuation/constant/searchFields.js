@@ -53,15 +53,15 @@ export const FORM_FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '编码',
-    value: 'code',
-    type: 'input',
-    required: true,
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '编码',
+  //   value: 'code',
+  //   type: 'input',
+  //   required: true,
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '收费类别',
     value: 'categoryId',
