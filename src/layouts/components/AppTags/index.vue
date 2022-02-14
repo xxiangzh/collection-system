@@ -10,7 +10,8 @@
     </ul>
     <div class="tags-close-box">
       <el-dropdown @command="handleTags">
-        <el-button class="mbtn" type="primary"> 标签选项<i class="el-icon-arrow-down el-icon--right"></i> </el-button>
+        <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
+        <el-button icon="el-icon-arrow-down el-icon--right"></el-button>
         <el-dropdown-menu size="small" slot="dropdown">
           <el-dropdown-item command="other">关闭其他</el-dropdown-item>
           <el-dropdown-item command="all">关闭所有</el-dropdown-item>
@@ -110,11 +111,11 @@
 <style>
   .tags {
     position: relative;
-    height: 40px;
+    height: 35px;
     overflow: hidden;
     background: #fff;
     padding-right: 120px;
-    box-shadow: 0 5px 10px #ddd;
+    box-shadow: 0 5px 5px #ddd;
   }
 
   .tags ul {
@@ -147,8 +148,8 @@
   }
 
   .tags-li.active {
-    background-color: #009688 !important;
-    color: #fff;
+    background-color: #fff !important;
+    color: rgb(45, 115, 218);
   }
 
   .tags-li-title {
@@ -163,20 +164,22 @@
   }
 
   .tags-li.active .tags-li-title {
-    color: #fff;
+    color: rgb(45, 115, 218);
   }
   .mbtn {
     height: 35px;
   }
   .tags-close-box {
+    cursor: pointer;
     position: absolute;
     right: 0;
     top: 0;
     box-sizing: border-box;
     padding-top: 1px;
     text-align: center;
-    width: 110px;
-    height: 40px;
+    width: 50px;
+    height: 35px;
+    line-height: 35px;
     background: #fff;
     box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
     z-index: 10;

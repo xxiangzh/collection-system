@@ -47,7 +47,7 @@
     },
     computed: {
       contentMinHeight() {
-        return this.isHiddenTitle ? `calc(100vh - 89px)` : `calc(100vh - 140px)`;
+        return this.isHiddenTitle ? `calc(100vh - 134px)` : `calc(100vh - 175px)`;
       },
     },
     watch: {
@@ -97,7 +97,7 @@
         padding: 15px;
       }
       &-main {
-        // min-height: calc(100vh - 140px);
+        // min-height: calc(100vh);
         background-color: #f0f2f5;
       }
     }
