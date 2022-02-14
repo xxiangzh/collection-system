@@ -130,8 +130,8 @@
       ...mapActions('selects', ['getSelectData']),
       async getTableList() {
         this.loading = true;
-        const { advanceAccounts } = await fetch(this.form, 'advanceDetails');
-        this.tableData = advanceAccounts || [];
+        const res = await fetch(this.form, 'advanceDetails');
+        this.tableData = res?.advanceAccounts || [];
         this.loading = false;
         // 显示默认收费项
         if (this.tableData.length) {
