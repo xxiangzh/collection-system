@@ -146,12 +146,12 @@
       // 生成账单
       async createBill(evName) {
         try {
-          const { chargeObjectId, chargeObjectType, contractId, projectId, customerType } = this.dData;
+          const { chargeObjectId, chargeObjectType, contractNo, projectId, customerType } = this.dData;
           const { data } = await Api.baseApi(
             {
               chargeObjectId,
               chargeObjectType,
-              contractNo: contractId,
+              contractNo,
               projectId,
               customerType,
               isCashPay: Boolean(evName === 'cash'),
