@@ -10,6 +10,7 @@
     <div>
       <el-row class="dialogUncollected-table">
         <elm-table
+          ref="multipleTable"
           :columns="columns"
           :data="tableData"
           highlight-current-row
@@ -119,6 +120,7 @@
             // 关闭时初始化
             this.dData = {};
             this.tableData = [];
+            this.$refs.multipleTable.clearSelection();
           }
         },
       },

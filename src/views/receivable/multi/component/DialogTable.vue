@@ -110,6 +110,6 @@
 </script>
 <style lang="scss" scoped>
   ::v-deep .highlight-row {
-    background: #f3f6fb;
+    background: #f3f6fb !important;
   }
 </style>
