@@ -13,7 +13,7 @@
       <div class="dialog_body_code">
         <vue-qr :logoSrc="logoSrc" :text="updateRow.code_url || '暂无信息'" :size="200" :margin="10"></vue-qr>
       </div>
-      <div class="dialog_body_tip"> 请使用微信、支付宝或田丁APP扫码支付 </div>
+      <div class="dialog_body_tip"> 请使用微信扫码支付 </div>
     </div>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">下 载</el-button>

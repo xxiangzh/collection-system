@@ -106,7 +106,7 @@
             chargeObjectType: '',
             chargeObjectId: '', // 收费对象ID
             chargeObjectName: '', // 收费对象名称
-            isCashPay: false, // 是否现金支付
+            isCashPay: undefined, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,
             chargeAmount: 0, // 收款总金额
@@ -176,10 +176,10 @@
           },
           {
             label: '数量',
-            width: 100,
+            width: 90,
             render: (h, { row }) => {
               return (
-                <span>
+                <span title={row.quantity}>
                   <el-InputNumber
                     style={'width: 67px;'}
                     min={0}
@@ -199,12 +199,13 @@
           },
           {
             label: '实收金额',
-            width: 100,
+            minWidth: 135,
             render: (h, { row }) => {
               return (
                 <span>
                   <el-InputNumber
-                    style={'width: 67px;'}
+                    title={row.amount}
+                    style={'width: 100%'}
                     min={0}
                     precision={2}
                     controls={false}
@@ -218,10 +219,10 @@
           },
           {
             label: '备注',
-            width: 120,
+            width: 115,
             render: (h, { row }) => {
               return (
-                <span>
+                <span title={row.remark}>
                   <el-input v-model={row.remark}></el-input>
                 </span>
               );
@@ -329,6 +330,7 @@
           el.amount = el.referenceAmount;
           return el;
         });
+        this.changeAmount();
       },
 
       // 处理表单点击事件
