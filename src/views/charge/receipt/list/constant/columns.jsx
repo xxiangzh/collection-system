@@ -55,10 +55,8 @@ export const COLUMNS = [
     label: '实收金额',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return (
-        <span>{ (row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0) ? -row.amount : row.amount }</span>
-      )
-    }
+      return <span>{row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0 ? -row.amount : row.amount}</span>;
+    },
   },
   {
     label: '付款方式',
@@ -99,6 +97,11 @@ export const COLUMNS_PRODUCT = [
     showOverflowTooltip: true,
   },
   {
+    label: '收费月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
     label: '违约金',
     prop: 'penal',
     showOverflowTooltip: true,
@@ -108,4 +111,4 @@ export const COLUMNS_PRODUCT = [
     prop: 'totalAmount',
     showOverflowTooltip: true,
   },
-]
+];
