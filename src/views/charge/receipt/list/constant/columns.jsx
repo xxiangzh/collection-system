@@ -55,10 +55,8 @@ export const COLUMNS = [
     label: '实收金额',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return (
-        <span>{ (row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0) ? -row.amount : row.amount }</span>
-      )
-    }
+      return <span>{row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0 ? -row.amount : row.amount}</span>;
+    },
   },
   {
     label: '付款方式',
@@ -108,4 +106,4 @@ export const COLUMNS_PRODUCT = [
     prop: 'totalAmount',
     showOverflowTooltip: true,
   },
-]
+];

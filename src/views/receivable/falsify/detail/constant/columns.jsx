@@ -110,7 +110,10 @@ export default {
       minWidth: '90',
       render: (h, { row }) => {
         return (
-          <ElmBadge status={row.penalStatus === '1' ? 'success' : 'error'} text={row.penalStatus === '1' ? '已缴' : '未缴'} />
+          <ElmBadge
+            status={`${row.penalStatus}` === '1' ? 'success' : 'error'}
+            text={`${row.penalStatus}` === '1' ? '已缴' : '未缴'}
+          />
         );
       },
     },

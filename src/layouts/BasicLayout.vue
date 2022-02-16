@@ -15,7 +15,7 @@
 <script>
   import { Container, Main, Table, TableColumn } from 'element-ui';
   import { AppSide, AppMain, AppHeader, PageHeader, AppTags } from './components';
-  import bus from './components/bus';
+  import bus from './components/AppTags/bus';
 
   export default {
     components: {
