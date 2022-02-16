@@ -12,7 +12,7 @@ const { base, oms } = service;
 
 const urls = {
   // 实收总额
-  chargeAmount: 'contract​/common​/overView​/chargeAmount​/list',
+  chargeAmount: 'contract/common/overView/chargeAmount/list',
   // 合同总额
   contractAmount: 'contract/common/overView/contractAmount/list',
   // 本月欠费
