@@ -1,17 +1,23 @@
 <template>
   <div class="tags" v-if="showTags">
     <ul>
-      <li class="tags-li" v-for="(item, index) in tagsList" :class="{ active: isActive(item.path) }" :key="index">
+      <li
+        class="tags-li"
+        v-for="(item, index) in tagsList"
+        :class="{ active: isActive(item.path) }"
+        :key="index"
+        @click.middle="closeTags(index)"
+      >
         <router-link :to="item.path" class="tags-li-title">
           {{ item.title }}
         </router-link>
-        <span class="tags-li-icon" @click="closeTags(index)"><i class="el-icon-close"></i></span>
+        <span v-show="!showIcon" class="tags-li-icon" @click="closeTags(index)"><i class="el-icon-close"></i></span>
       </li>
     </ul>
     <div class="tags-close-box">
       <el-dropdown @command="handleTags">
         <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
-        <el-button icon="el-icon-arrow-down el-icon--right"></el-button>
+        <el-button type="text" icon="el-icon-arrow-down"></el-button>
         <el-dropdown-menu size="small" slot="dropdown">
           <el-dropdown-item command="other">关闭其他</el-dropdown-item>
           <el-dropdown-item command="all">关闭所有</el-dropdown-item>
@@ -24,6 +30,7 @@
   import bus from './bus';
 
   export default {
+    name: 'AppTags',
     data() {
       return {
         tagsList: [],
@@ -80,6 +87,9 @@
       showTags() {
         return this.tagsList.length > 0;
       },
+      showIcon() {
+        return this.tagsList.length === 1 && this.tagsList[0].title === '首页';
+      },
     },
     watch: {
       $route(newValue) {
@@ -89,26 +99,26 @@
     created() {
       this.setTags(this.$route);
       // 监听关闭当前页面的标签页
-      bus.$on('close_current_tags', () => {
-        for (let i = 0, len = this.tagsList.length; i < len; i++) {
-          const item = this.tagsList[i];
-          if (item.path === this.$route.fullPath) {
-            if (i < len - 1) {
-              this.$router.push(this.tagsList[i + 1].path);
-            } else if (i > 0) {
-              this.$router.push(this.tagsList[i - 1].path);
-            } else {
-              this.$router.push('/');
-            }
-            this.tagsList.splice(i, 1);
-          }
-        }
-      });
+      // bus.$on('close_current_tags', () => {
+      //   for (let i = 0, len = this.tagsList.length; i < len; i++) {
+      //     const item = this.tagsList[i];
+      //     if (item.path === this.$route.fullPath) {
+      //       if (i < len - 1) {
+      //         this.$router.push(this.tagsList[i + 1].path);
+      //       } else if (i > 0) {
+      //         this.$router.push(this.tagsList[i - 1].path);
+      //       } else {
+      //         this.$router.push('/');
+      //       }
+      //       this.tagsList.splice(i, 1);
+      //     }
+      //   }
+      // });
     },
   };
 </script>
 
-<style>
+<style scoped>
   .tags {
     position: relative;
     height: 35px;
@@ -142,6 +152,15 @@
     -moz-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in;
   }
+  .tags-li:hover .tags-li-icon {
+    display: inline-block;
+  }
+  .tags-li-icon {
+    /* display: none; */
+  }
+  .tags-li-icon:hover {
+    color: rgb(45, 115, 218);
+  }
 
   .tags-li:not(.active):hover {
     background: #f8f8f8;
@@ -165,9 +184,6 @@
 
   .tags-li.active .tags-li-title {
     color: rgb(45, 115, 218);
-  }
-  .mbtn {
-    height: 35px;
   }
   .tags-close-box {
     cursor: pointer;
