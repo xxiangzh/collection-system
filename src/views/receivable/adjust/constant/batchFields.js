@@ -106,10 +106,28 @@ export const COLUMNS = [
     prop: 'productName',
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '应收金额',
+  //   prop: 'amount',
+  //   showOverflowTooltip: true,
+  // },
   {
-    label: '应收金额',
-    prop: 'amount',
+    label: '调整前应收金额',
+    prop: 'receivableAmountBefore',
     showOverflowTooltip: true,
+    minWidth: 140,
+  },
+  {
+    label: '调整金额',
+    prop: 'adjustAmount',
+    showOverflowTooltip: true,
+    minWidth: 140,
+  },
+  {
+    label: '调整后应收金额',
+    prop: 'receivableAmountAfter',
+    showOverflowTooltip: true,
+    minWidth: 140,
   },
   // {
   //   label: '调整金额',

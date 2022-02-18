@@ -7,7 +7,7 @@
     :visible.sync="visible"
     @close="$emit('input', false)"
   >
-    <print-template :htmlData="htmlContent" :isPrint="false"></print-template>
+    <print-template :htmlData="htmlContent" isPreview></print-template>
   </el-dialog>
 </template>
 
@@ -28,12 +28,9 @@
     data() {
       return {
         visible: true,
-        // htmlContent: '',
       };
     },
-    mounted() {
-      // this.htmlContent = htmlContent;
-    },
+    mounted() {},
     methods: {},
   };
 </script>

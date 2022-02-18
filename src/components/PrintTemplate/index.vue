@@ -321,15 +321,13 @@
   export default {
     name: 'PrintTemplate',
     props: {
-      isPrint: {
+      isPreview: {
         type: Boolean,
-        default: true,
+        default: false,
       },
       htmlData: {
         type: String,
-        default: () => {
-          return '';
-        },
+        default: '',
       },
     },
     data() {
@@ -340,10 +338,14 @@
     mounted() {
       this.init();
     },
-    watch: {},
+    watch: {
+      htmlData(val) {
+        this.htmlContent = val;
+      },
+    },
     methods: {
       async init() {
-        if (!this.isPrint) {
+        if (this.isPreview) {
           // 预览模式
           this.htmlContent = this.htmlData;
           return;
