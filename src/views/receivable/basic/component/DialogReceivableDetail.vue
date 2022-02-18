@@ -189,21 +189,37 @@
             label: '基本费',
             prop: 'productPayableAmount',
             showOverflowTooltip: true,
+            maxWidth: '100',
           },
           {
             label: '违约金',
             prop: 'penalPayableAmount',
             showOverflowTooltip: true,
+            minWidth: '100',
           },
           {
             label: '应收小计',
             prop: 'payableAmount',
             showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '已收金额',
+            prop: 'productPaidAmount',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '未缴费',
+            prop: 'productPendingAmount',
+            showOverflowTooltip: true,
+            minWidth: '100',
           },
           {
             label: '状态',
             prop: 'feeStatusStr',
             showOverflowTooltip: true,
+            fixed: 'right',
             render: (h, { row }) => (
               <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
             ),

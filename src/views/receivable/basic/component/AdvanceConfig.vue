@@ -41,7 +41,7 @@
                       placeholder="请输入预缴金额"
                       @change="(val) => handleInputGeneralChange(val, i)"
                       @focus="setCheckbox(i)"
-                      :min="1"
+                      :min="0"
                     ></el-input-number>
                   </el-form-item>
                 </div>
