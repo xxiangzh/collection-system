@@ -99,7 +99,10 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    disabled={
+                      !(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW') ||
+                      !(row.recheckStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')
+                    }
                     on-click={() => this.detailRoute('update', row.id)}
                   >
                     编辑
