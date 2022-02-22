@@ -51,10 +51,7 @@
           this.sum =
             this.dialogData.data.length === 0
               ? 0
-              : this.dialogData.data
-                  .map((item) => item.amount)
-                  .reduce((a, b) => a * 1 + b * 1)
-                  .toFixed(2);
+              : this.dialogData.data.map((item) => item.amount).reduce((a, b) => a * 1 + b * 1) * (1).toFixed(2);
           console.log(this.sum, 'sum');
         },
         immediate: true,
