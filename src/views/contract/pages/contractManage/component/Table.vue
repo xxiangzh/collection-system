@@ -99,7 +99,10 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    disabled={
+                      !(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW') ||
+                      !(row.recheckStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')
+                    }
                     on-click={() => this.detailRoute('update', row.id)}
                   >
                     编辑
@@ -114,7 +117,11 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={row.contractStatus !== 'TERMINATED'}
+                    disabled={
+                      row.contractStatus !== 'TERMINATED' &&
+                      (!(row.recheckStatus === 'APPROVED' && row.contractStatus === 'RENEWING') ||
+                        !(row.checkStatus === 'APPROVED' && row.contractStatus === 'RENEWING'))
+                    }
                     size="medium"
                     on-click={() => this.detailRoute('renew', row.id)}
                   >
