@@ -128,7 +128,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={`${row.canReduce}` === '1'}
+              disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
               on-click={() => vm.$emit('action', 'reduction', row)}
             >
               减免

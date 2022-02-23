@@ -86,6 +86,19 @@
             }).then(async () => {
               await handleRed({
                 serialNo: value.no,
+                type: 'REDHEDGE',
+              });
+              this.getTableData();
+            });
+            break;
+          case 'blue':
+            this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
+              customClass: 'danger-msg',
+              center: true,
+            }).then(async () => {
+              await handleRed({
+                serialNo: value.no,
+                type: 'BLUEHEDGE',
               });
               this.getTableData();
             });
