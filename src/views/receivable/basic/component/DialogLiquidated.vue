@@ -11,7 +11,7 @@
       <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
-        违约明细 <span>{{ total }}</span> 条， 违约金额<span> {{ form.penaltyPendingAmount }}</span>
+        违约明细 <span>{{ total }}</span> 条， 实际应缴<span> {{ form.penaltyPendingAmount }}</span>
         元
       </div>
       <elm-table
