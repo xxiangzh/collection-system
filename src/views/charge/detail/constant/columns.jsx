@@ -141,15 +141,21 @@ export default {
               size="medium"
               disabled={
                 row.checkStatus !== 'APPROVED' ||
-                row.isRed !== false ||
-                row.isRedHedged !== false ||
+                row.isRed ||
+                row.isBlue ||
+                row.isRedHedged ||
                 row.payChannel === 'DEDUCT_BALANCE'
               }
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲
             </el-button>
-            <el-button type="text" size="medium" disabled={!row.isRed} on-click={() => vm.$emit('action', 'blue', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isRed || row.isBlue}
+              on-click={() => vm.$emit('action', 'blue', row)}
+            >
               蓝冲
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
