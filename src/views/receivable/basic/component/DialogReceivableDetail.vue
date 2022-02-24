@@ -211,9 +211,9 @@
           },
           {
             label: '未缴费',
-            prop: 'productPendingAmount',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPendingAmount).add(row.penalPendingAmount).toNumber()}</span>,
           },
           {
             label: '状态',
