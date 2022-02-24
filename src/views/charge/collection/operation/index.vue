@@ -55,6 +55,7 @@
           btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
+        disabled: false,
       };
     },
     created() {
@@ -76,6 +77,7 @@
           case 'projectId':
           case 'collectionOrg':
             this.form.shopperName = await getShopName(this.form);
+            this.disabled = this.form.shopperName ? false : true;
             break;
           default:
             break;
@@ -95,6 +97,11 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.disabled)
+              return this.$message({
+                message: '此项目未配置该托收机构！',
+                type: 'warning',
+              });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 await manual(this.form);
