@@ -153,7 +153,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={!row.isRed || row.isBlue}
+              disabled={!row.isRed || row.isBlue || row.isBlueHedged}
               on-click={() => vm.$emit('action', 'blue', row)}
             >
               蓝冲
