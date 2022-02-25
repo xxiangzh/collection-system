@@ -11,7 +11,6 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    required: true,
     el: {
       clearable: true,
       filterable: true,
@@ -34,7 +33,7 @@ export const FIELD_LIST = [
   },
   {
     label: '托收银行',
-    value: 'collectionOrg',
+    value: 'bank',
     type: 'select',
     list: 'banksList',
     defaultProps: {
@@ -48,7 +47,7 @@ export const FIELD_LIST = [
   },
   {
     label: '扣款月份',
-    value: 'collectionMonth',
+    value: 'month',
     type: 'date',
     required: true,
     el: {
@@ -58,17 +57,15 @@ export const FIELD_LIST = [
   },
   {
     label: '回盘文件',
-    value: 'attachmentUrl',
+    value: 'file',
     type: 'slot',
     required: true,
   },
   {
-    type: 'button',
-    className: 'form-item--btns',
+    label: '',
+    value: 'button',
+    type: 'slot',
   },
 ];
 
-export const BTN_LIST = [
-  { label: '确 定', type: 'primary', event: 'save' },
-  // { label: '取 消', event: 'cancel' },
-];
+export const BTN_LIST = [];

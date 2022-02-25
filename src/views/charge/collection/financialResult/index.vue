@@ -12,10 +12,13 @@
         @handleClick="handleClick"
         @handleEvent="handleChange"
       >
-        <template v-slot:form-attachmentUrl>
-          <UploadFile :limit="1">
+        <template v-slot:form-file>
+          <el-upload action="#" :http-request="handleFileSuccess" :limit="1">
             <el-button size="small">选取文件</el-button>
-          </UploadFile>
+          </el-upload>
+        </template>
+        <template v-slot:form-button>
+          <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确定 </el-button>
         </template>
       </elm-form>
     </div>
@@ -26,8 +29,8 @@
   import dayjs from 'dayjs';
   import { mapActions } from 'vuex';
   import { useProjectList } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
-  import { manual } from './service/interactors';
+  import { RULES, FIELD_LIST } from './constant/fields.jsx';
+  import { financialCallback } from './service/interactors';
 
   export default {
     data() {
@@ -39,17 +42,16 @@
           projectList: [],
         },
         form: {
-          collectionOrg: '',
           cityCode: '',
           projectId: '',
-          shopperName: '',
-          collectionMonth: dayjs(new Date()).format('YYYY-MM'),
-          isCollectPenal: false,
+          bank: '',
+          month: dayjs(new Date()).format('YYYY-MM'),
+          file: null,
         },
         formData: {
           ref: null,
           rules: RULES,
-          btnList: BTN_LIST,
+          btnList: [],
           fieldList: FIELD_LIST,
         },
       };
@@ -58,22 +60,8 @@
       this.init();
     },
     methods: {
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
+      ...mapActions('upload', ['upload']),
       ...mapActions('selects', ['getSelectData']),
-      async handleChange(evName, value) {
-        console.log(value);
-        switch (evName) {
-          case 'cityList':
-            const { projectList } = await useProjectList(this.form);
-            this.form.projectId = '';
-            this.listTypeInfo.projectList = projectList;
-            break;
-          default:
-            break;
-        }
-      },
       async init() {
         this.listTypeInfo.banksList = await this.getSelectData({
           apiName: 'bankList',
@@ -88,18 +76,29 @@
         const { projectList } = await useProjectList(this.form);
         this.listTypeInfo.projectList = projectList;
       },
+      async handleChange(evName) {
+        switch (evName) {
+          case 'cityList':
+            const { projectList } = await useProjectList(this.form);
+            this.form.projectId = '';
+            this.listTypeInfo.projectList = projectList;
+            break;
+          default:
+            break;
+        }
+      },
+      handleFileSuccess({ file }) {
+        this.form.file = file;
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await manual(this.form);
+                await financialCallback(this.form);
               }
             });
-            break;
-          case 'cancel':
-            this.formData.ref.resetFields();
             break;
           default:
             break;

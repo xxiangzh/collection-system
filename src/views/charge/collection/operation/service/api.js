@@ -17,4 +17,12 @@ export default {
       data,
     });
   },
+  exportApi(data, type) {
+    return request({
+      url: `${base}/${urls[type]}`,
+      method: 'post',
+      data,
+      responseType: 'blob',
+    });
+  },
 };
