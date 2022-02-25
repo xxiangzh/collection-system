@@ -17,6 +17,9 @@
             >{{ i.label }}
           </el-radio>
         </template>
+        <template v-slot:form-button>
+          <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确定 </el-button>
+        </template>
       </elm-form>
     </div>
   </div>
@@ -28,8 +31,8 @@
   import { OR } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
-  import { getShopName, manual } from './service/interactors';
+  import { RULES, FIELD_LIST } from './constant/fields.jsx';
+  import { getShopName, manual, financialManual } from './service/interactors';
 
   export default {
     data() {
@@ -52,7 +55,7 @@
         formData: {
           ref: null,
           rules: RULES,
-          btnList: BTN_LIST,
+          btnList: [],
           fieldList: FIELD_LIST,
         },
       };
@@ -65,8 +68,7 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
-      async handleChange(evName, value) {
-        console.log(value);
+      async handleChange(evName) {
         switch (evName) {
           case 'cityList':
             const { projectList } = await useProjectList(this.form);
@@ -97,7 +99,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await manual(this.form);
+                this.form.collectionOrg === 'FINANCE_UNION' ? await financialManual(this.form) : await manual(this.form);
               }
             });
             break;

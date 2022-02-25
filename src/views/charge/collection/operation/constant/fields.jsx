@@ -73,12 +73,17 @@ export const FIELD_LIST = [
     required: true,
   },
   {
-    type: 'button',
-    className: 'form-item--btns',
+    label: '',
+    value: 'button',
+    type: 'slot',
   },
+  // {
+  //   type: 'button',
+  //   className: 'form-item--btns',
+  // },
 ];
 
-export const BTN_LIST = [
-  { label: '确 定', type: 'primary', event: 'save' },
-  // { label: '取 消', event: 'cancel' },
-];
+// export const BTN_LIST = [
+//   { label: '确 定', type: 'primary', event: 'save' },
+//   // { label: '取 消', event: 'cancel' },
+// ];
