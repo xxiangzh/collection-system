@@ -26,7 +26,7 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    required: true,
+    // required: true,
     el: {
       clearable: true,
       filterable: true,

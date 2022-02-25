@@ -20,8 +20,12 @@ export function exportTxt(name, data) {
 }
 
 export async function manual(params) {
-  const { data } = await Api.baseApi({ ...params }, 'manual');
-  Message.success('手动托收成功');
+  const { data } = await Api.baseApi({ ...params }, params.collectionOrg === 'FINANCE_UNION' ? 'manualElink' : 'manual');
+  if (data?.message) {
+    Message.warning(data.message);
+  } else {
+    Message.success('手动托收成功');
+  }
   console.log(data);
   if (data.needDownload) {
     exportTxt('报文.txt', data.txt);
