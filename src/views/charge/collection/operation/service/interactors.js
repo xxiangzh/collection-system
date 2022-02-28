@@ -9,21 +9,20 @@ export async function getShopName(params) {
 }
 
 export async function manual(params) {
-  const { data } = await Api.baseApi({ ...params }, 'manual');
-  if (data.needDownload) {
-    downloadFile({ data: data.txt }, '报文.txt');
+  try {
+    await Api.baseApi({ ...params }, 'manual');
     Message.success('手动托收成功');
-  } else {
-    Message.waring('手动托收失败');
+  } catch (error) {
+    Message.error('手动托收失败');
   }
 }
 
 export async function financialManual(params) {
   try {
     const res = await Api.exportApi({ ...params }, 'manualElink');
-    Message.success('手动托收成功');
+    Message.success('下载成功，详见下载文件');
     downloadFile(res);
   } catch (error) {
-    Message.waring('手动托收失败');
+    Message.error('下载失败');
   }
 }
