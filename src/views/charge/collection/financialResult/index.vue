@@ -13,7 +13,7 @@
         @handleEvent="handleChange"
       >
         <template v-slot:form-file>
-          <el-upload action="#" :http-request="handleFileSuccess" :limit="1">
+          <el-upload action="#" :http-request="handleFileSuccess" :limit="1" :style="{ width: '200px' }">
             <el-button size="small">选取文件</el-button>
           </el-upload>
         </template>
