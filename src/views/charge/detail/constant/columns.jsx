@@ -144,7 +144,8 @@ export default {
                 row.isRed ||
                 row.isBlue ||
                 row.isRedHedged ||
-                row.payChannel === 'DEDUCT_BALANCE'
+                row.payChannel === 'DEDUCT_BALANCE' ||
+                row.disabledRed // 请求返回之前禁用按钮
               }
               on-click={() => vm.$emit('action', 'red', row)}
             >
@@ -153,7 +154,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={!row.isRed || row.isBlue || row.isBlueHedged}
+              disabled={!row.isRed || row.isBlue || row.isBlueHedged || row.disabledBlue}
               on-click={() => vm.$emit('action', 'blue', row)}
             >
               蓝冲
