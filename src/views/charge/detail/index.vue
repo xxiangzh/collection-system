@@ -83,25 +83,35 @@
             this.$confirm('确定将该数据红冲处理？', '红冲确认', {
               customClass: 'danger-msg',
               center: true,
-            }).then(async () => {
-              await handleRed({
-                serialNo: value.no,
-                type: 'REDHEDGE',
+            })
+              .then(async () => {
+                this.$set(value, 'disabledRed', true);
+                await handleRed({
+                  serialNo: value.no,
+                  type: 'REDHEDGE',
+                });
+                this.getTableData();
+              })
+              .finally(() => {
+                this.$set(value, 'disabledRed', undefined);
               });
-              this.getTableData();
-            });
             break;
           case 'blue':
             this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
               customClass: 'danger-msg',
               center: true,
-            }).then(async () => {
-              await handleRed({
-                serialNo: value.no,
-                type: 'BLUEHEDGE',
+            })
+              .then(async () => {
+                this.$set(value, 'disabledBlue', true);
+                await handleRed({
+                  serialNo: value.no,
+                  type: 'BLUEHEDGE',
+                });
+                this.getTableData();
+              })
+              .finally(() => {
+                this.$set(value, 'disabledBlue', undefined);
               });
-              this.getTableData();
-            });
             break;
           case 'examine':
             if (this.dialogCheckData.data?.length === 0) {
