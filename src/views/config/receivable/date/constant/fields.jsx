@@ -30,7 +30,7 @@ export const FIELD_LIST = [
     type: 'slot',
   },
   {
-    label: '账单日',
+    label: '缴费通知单推送日',
     value: 'billDate',
     type: 'select',
     list: 'dateList',

@@ -5,10 +5,11 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="390px"
+    width="590px"
     append-to-body
   >
     <elm-form
+      v-if="this.updateRow.type !== 'adjust'"
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
@@ -18,6 +19,56 @@
       label-width="80px"
       @handleClick="handleClick"
     />
+    <el-form v-else :model="formModel" :rules="formRules" ref="formModel" class="formTwo_content" label-width="80px">
+      <el-row>
+        <el-form-item label="基本费" prop="productPendingAmount">
+          <el-input
+            v-model="formModel.productPendingAmount"
+            disabled
+            placeholder="请输入调整原因"
+            style="width: 200px"
+          ></el-input>
+        </el-form-item>
+      </el-row>
+      <el-row :gutter="10">
+        <el-col :span="10">
+          <el-form-item label="调整方案" prop="adjustType">
+            <el-select v-model="formModel.adjustType" placeholder="请选择方案">
+              <el-option label="按比例" value="0"></el-option>
+              <el-option label="按金额" value="1"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="7">
+          <el-form-item label-width="auto" prop="increase">
+            <el-select v-model="formModel.increase" :disabled="!formModel.adjustType" placeholder="请选择范围">
+              <el-option label="上调" value="true"></el-option>
+              <el-option label="下调" value="false"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="7">
+          <el-form-item v-if="`${formModel.adjustType}` === '0'" label-width="auto" prop="adjustRatio">
+            <el-input
+              v-model="formModel.adjustRatio"
+              type="number"
+              :disabled="!formModel.adjustType || !formModel.increase"
+              class="formTwo_item_select"
+            >
+              <i slot="suffix">%</i>
+            </el-input>
+          </el-form-item>
+          <el-form-item v-else label-width="auto" prop="adjustAmount">
+            <el-input v-model="formModel.adjustAmount" :disabled="!formModel.adjustType || !formModel.increase"> </el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-form-item label="调整原因" prop="description">
+          <el-input v-model="formModel.description" placeholder="请输入调整原因"></el-input>
+        </el-form-item>
+      </el-row>
+    </el-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -27,7 +78,15 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { RULES, FIELD_LIST_ADJUST, FIELD_LIST_LIQUIDATED, FIELD_LIST_REFUND, BTN_LIST } from '../constant/fields.jsx';
+  import {
+    RULES,
+    FIELD_LIST_ADJUST,
+    FIELD_LIST_LIQUIDATED,
+    FIELD_LIST_REFUND,
+    BTN_LIST,
+    FORM_MODEL_RULES,
+  } from '../constant/fields.jsx';
+
   import { fetch } from '../service/interactors';
 
   export default {
@@ -47,11 +106,20 @@
           description: '',
           deductionAmount: undefined, // 减免违约金
         },
+        formRules: FORM_MODEL_RULES,
         formData: {
           ref: null,
           rules: RULES,
           btnList: BTN_LIST,
           fieldList: [],
+        },
+
+        formModel: {
+          adjustType: '',
+          increase: '',
+          adjustAmount: undefined,
+          adjustRatio: undefined,
+          description: undefined,
         },
       };
     },
@@ -81,6 +149,10 @@
       };
       switch (this.updateRow.type) {
         case 'adjust':
+          this.formModel = {
+            ...this.formModel,
+            ...this.updateRow,
+          };
           this.formData.fieldList = FIELD_LIST_ADJUST;
           break;
         case 'liquidated':
@@ -142,8 +214,17 @@
             });
             break;
           case 'cancel':
-            this.formData.ref.resetFields();
-            this.$emit('input', false);
+            switch (this.updateRow.type) {
+              case 'adjust':
+                this.$refs.formModel.resetFields();
+                this.$emit('input', false);
+                break;
+
+              default:
+                this.formData.ref.resetFields();
+                this.$emit('input', false);
+                break;
+            }
             break;
           default:
             break;

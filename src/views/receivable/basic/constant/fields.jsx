@@ -128,6 +128,27 @@ export const FIELD_LIST_ADJUST = [
   },
 ];
 
+const validateRules = (rule, value, callback) => {
+  if (value < 0) {
+    callback(new Error('输入值不能小于0'));
+  } else {
+    callback();
+  }
+};
+export const FORM_MODEL_RULES = {
+  adjustType: [{ required: true, message: '请选择调整方案', trigger: 'change' }],
+  increase: [{ required: true, message: '请选择调整范围', trigger: 'change' }],
+  description: [{ max: 100, message: '长度不可超过100字符', trigger: 'blur' }],
+  adjustAmount: [
+    { required: true, message: '请输入调整金额', trigger: 'blur' },
+    { validator: validateRules, trigger: 'blur' },
+  ],
+  adjustRatio: [
+    { required: true, message: '请输入调整比例', trigger: 'blur' },
+    { validator: validateRules, trigger: 'blur' },
+  ],
+};
+
 // 减免违约金
 export const FIELD_LIST_LIQUIDATED = [
   {
