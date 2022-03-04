@@ -51,7 +51,7 @@ export const FIELD_LIST = [
     type: 'date',
     required: true,
     el: {
-      disabled: true,
+      valueFormat: 'yyyy-MM',
       type: 'month',
     },
   },
