@@ -207,9 +207,9 @@
           },
           {
             label: '已收金额',
-            prop: 'productPaidAmount',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPaidAmount).add(row.penalPaidAmount).toNumber()}</span>,
           },
           {
             label: '未缴费',
