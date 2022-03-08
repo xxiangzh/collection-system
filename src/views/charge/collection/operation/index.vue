@@ -50,7 +50,7 @@
           projectId: '',
           shopperName: '',
           collectionMonth: dayjs(new Date()).format('YYYY-MM'),
-          isCollectPenal: false,
+          isCollectPenal: true,
         },
         formData: {
           ref: null,

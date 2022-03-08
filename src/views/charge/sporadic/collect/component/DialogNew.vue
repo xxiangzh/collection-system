@@ -439,7 +439,6 @@
             ...payData,
           };
         }
-        // this.$emit('input', false);
       },
 
       async handleCashPay() {

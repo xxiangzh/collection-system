@@ -7,6 +7,8 @@ const baseUrl = () => {
       return 'https://bop-gateway-uat.itianding.com';
     case 'test':
       return 'https://gateway-test.itianding.com';
+    case 'integration':
+      return 'http://192.168.18.106:8004';
     case 'mock':
       return '';
     default:
@@ -40,6 +42,8 @@ export const unifiedURI = () => {
       return 'http://portal-uat.itianding.com/';
     case 'test':
       return 'http://portal-test.itianding.com/';
+    case 'integration':
+      return 'http://192.168.18.106:6006/';
     case 'development':
     case 'localhost':
       return 'http://192.168.18.108:6006/';
