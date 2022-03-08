@@ -48,6 +48,10 @@
               query: {
                 no: row?.paymentNoticeNo,
                 type: 'PAYMENT_NOTICE',
+                // title: '收费通知单打印',
+                title: `收费通知单${`+${row?.projectName}` || ''}${`${row?.customerName}` || ''}${`+${row?.no}` || ''}${
+                  `+${row?.createTime}` || ''
+                }`,
               },
             });
             window.open(url.href, '_blank');

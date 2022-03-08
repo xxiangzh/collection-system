@@ -45,11 +45,10 @@
               query: {
                 no: value.no,
                 type: 'RECEIPT',
-                title:
-                  (value?.customerName || '') +
-                  (`+${value?.projectName}` || '') +
-                  (`+${value?.no}` || '') +
-                  (`+${value?.createTime}` || ''),
+                // title: '电子收据打印',
+                title: `电子收据${`+${value?.projectName}` || ''}${`${value?.customerName}` || ''}${`+${value?.no}` || ''}${
+                  `+${value?.createTime}` || ''
+                }`,
               },
             });
             window.open(url.href, '_blank');
