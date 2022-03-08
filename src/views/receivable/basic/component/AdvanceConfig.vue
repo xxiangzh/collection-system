@@ -55,13 +55,13 @@
                   <div class="flex-center mb-20">
                     <span class="mr-15 collapse-content-label">选择月份</span>
                     <div class="flex-center tag-radio">
-                      <el-radio v-model="i.month" :label="3" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                      <el-radio v-model="i.month" :label="3" border size="medium" @change="() => handleRadioChange(i.month, i)"
                         >3个月</el-radio
                       >
-                      <el-radio v-model="i.month" :label="6" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                      <el-radio v-model="i.month" :label="6" border size="medium" @change="() => handleRadioChange(i.month, i)"
                         >6个月</el-radio
                       >
-                      <el-radio v-model="i.month" :label="12" border size="medium" @change="(val) => handleRadioChange(val, i)"
+                      <el-radio v-model="i.month" :label="12" border size="medium" @change="() => handleRadioChange(i.month, i)"
                         >12个月</el-radio
                       >
                       <el-input-number
@@ -194,6 +194,7 @@
         row.receivableAmount = Big(val || 0)
           .times(row.price)
           .toNumber();
+        console.log(val, row.price, row.receivableAmount);
         // 小计
         row.amount = Big(row.receivableAmount || 0)
           .add(row.arrears || 0)
@@ -216,7 +217,7 @@
       handleInputFocus(row) {
         this.setCheckbox(row);
         row.month = 0;
-        this.countRowAmount(0, row);
+        this.countRowAmount(row.monthNum, row);
         this.countTotalAmount();
       },
       handleInputChange(val, row) {
@@ -225,6 +226,7 @@
       },
       // 月份单选
       handleRadioChange(val, row) {
+        console.log(val, row);
         this.setCheckbox(row);
         this.countRowAmount(val, row);
         this.countTotalAmount();

@@ -3,7 +3,7 @@
     <div class="operate-button">
       <el-button type="primary" @click="$emit('action', 'batchExamine')" v-if="checkStatus === 'NOCONFIRM'">批量确认</el-button>
     </div>
-    <div class="table" v-loading="isLoading">
+    <div class="cash-table" v-loading="isLoading">
       <elm-table
         ref="tableRef"
         border
@@ -14,6 +14,7 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         max-height="540px"
+        :header-cell-class-name="cellClass"
         @pageChange="getTableList"
         @select-all="handleSelectionAll"
         @selection-change="(val) => this.$emit('action', 'checked', val)"
@@ -93,6 +94,28 @@
       handleSelectionAll() {
         this.isSelectAll = !this.isSelectAll;
       },
+
+      // 头部全选框禁用
+      cellClass(row) {
+        if (row.columnIndex === 0 && this.checkStatus !== 'NOCONFIRM') {
+          return 'disable-header-selection';
+        } else {
+          return '';
+        }
+      },
     },
   };
 </script>
+
+<style lang="scss">
+  .cash-table {
+    .el-table .disable-header-selection .cell .el-checkbox__inner {
+      display: none;
+      position: relative;
+    }
+    .el-table .disable-header-selection .cell:before {
+      content: '';
+      position: absolute;
+    }
+  }
+</style>

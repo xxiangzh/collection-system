@@ -35,6 +35,12 @@ export default {
       },
     },
     {
+      path: '/charge/collection/financialResult',
+      meta: {
+        title: '导入回盘(金融联)',
+      },
+    },
+    {
       path: '/charge/collection/operation',
       meta: {
         title: '手动托收',

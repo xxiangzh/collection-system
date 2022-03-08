@@ -185,7 +185,7 @@
                     min={0}
                     controls={false}
                     v-model={row.quantity}
-                    on-blur={() => this.changeQty()}
+                    on-blur={() => this.changeQty(row)}
                   ></el-InputNumber>
                 </span>
               );
@@ -204,7 +204,6 @@
               return (
                 <span>
                   <el-InputNumber
-                    title={row.amount}
                     style={'width: 100%'}
                     min={0}
                     precision={2}
@@ -324,10 +323,12 @@
       },
 
       // 修改数量时
-      changeQty() {
+      changeQty(row) {
         this.tableData.map((el) => {
-          el.referenceAmount = el.price * el.quantity;
-          el.amount = el.referenceAmount;
+          if (row.id === el.id) {
+            el.referenceAmount = (el.price * el.quantity).toFixed(2);
+            el.amount = el.referenceAmount;
+          }
           return el;
         });
         this.changeAmount();
@@ -348,7 +349,7 @@
                   this.$message.warning('请正确填写实收金额');
                   return false;
                 }
-                if (el.quantity === '' || el.quantity < 0) {
+                if (el.quantity === '' || el.quantity <= 0) {
                   this.$message.warning('请正确填写实收数量');
                   return false;
                 }

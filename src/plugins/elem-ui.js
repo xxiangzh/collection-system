@@ -18,6 +18,7 @@ import {
   Dialog,
   Row,
   Radio,
+  RadioButton,
   Col,
   DatePicker,
   TimePicker,
@@ -61,6 +62,7 @@ Vue.use(Link);
 Vue.use(Dialog);
 Vue.use(Row);
 Vue.use(Radio);
+Vue.use(RadioButton);
 Vue.use(Col);
 Vue.use(DatePicker);
 Vue.use(TimePicker);
