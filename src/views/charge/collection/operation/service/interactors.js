@@ -9,12 +9,8 @@ export async function getShopName(params) {
 }
 
 export async function manual(params) {
-  try {
-    await Api.baseApi({ ...params }, 'manual');
-    Message.success('手动托收成功');
-  } catch (error) {
-    Message.error('手动托收失败');
-  }
+  await Api.baseApi({ ...params }, 'manual');
+  Message.success('手动托收成功');
 }
 
 export async function financialManual(params) {
