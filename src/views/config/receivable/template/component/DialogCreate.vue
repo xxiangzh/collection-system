@@ -16,7 +16,12 @@
       label-position="left"
       label-width="auto"
       @handleClick="handleClick"
-    />
+    >
+      <template v-slot:form-file>
+        <input ref="upfile" name="upfile" type="file" multiple="multiple" @change="change" />
+      </template>
+    </elm-form>
+    <!-- <el-input v-model="formData.data.file" /> -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>提 交</el-button>
       <el-button @click="$set(dialogData, 'show', false)">取 消</el-button>
@@ -41,11 +46,13 @@
         listTypeInfo: {
           templateTypeList: TEMPLATE_TYPE_LIST,
         },
+        file: '', // 上传的文件（从文件中获取tplContentJson）
         formData: {
           ref: null,
           data: {
             name: '',
             type: '',
+            tplContentHtml: '',
             tplContentJson: '',
           },
           rules: {},
@@ -82,10 +89,17 @@
               },
             },
             {
+              label: '模板文件上传',
+              value: 'file',
+              type: 'slot',
+              // required: true,
+            },
+            {
               label: '模板内容',
               value: 'tplContentHtml',
               required: true,
               type: 'input',
+              show: false,
               el: {
                 type: 'textarea',
                 clearable: true,
@@ -103,6 +117,7 @@
       if (this.dialogData?.isEdit) {
         const { name, type, contentHtml: tplContentHtml } = this.dialogData.data;
         this.formData.data = {
+          ...this.formData.data,
           name,
           type,
           tplContentHtml,
@@ -113,6 +128,17 @@
     watch: {},
 
     methods: {
+      change() {
+        const file = this.$refs.upfile.files[0];
+        const reader = new FileReader();
+        reader.readAsText(file, 'utf-8');
+        reader.onload = () => {
+          this.$nextTick(() => {
+            this.formData.data.file = reader.result;
+            this.formData.data.tplContentHtml = reader.result;
+          });
+        };
+      },
       ...mapActions('table', ['getTableData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
@@ -126,6 +152,10 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                if (!this.formData.data.file) {
+                  this.$message.error('请先上传文件');
+                  return;
+                }
                 if (this.dialogData?.isEdit) {
                   const params = { ...this.formData.data, id: this.dialogData?.data?.id };
                   await this.handleUpdate({ params });
