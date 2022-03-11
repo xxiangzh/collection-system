@@ -1,11 +1,11 @@
 export const PUBLIC_COLUMNS = [
   {
     label: '公共区域',
-    prop: 'name',
+    prop: 'chargeObjectName',
   },
   {
     label: '具体位置',
-    render: (h, { row }) => <div>{ row.locationType === 'OUTBUILDING' ? row.location : row.floorNo ? `${row.buildingName}${row.floorNo}` : row.buildingName }</div>
+    prop: 'location',
   },
 ]
 export const BUSINESS_COLUMNS = [
@@ -19,7 +19,7 @@ export const BUSINESS_COLUMNS = [
   },
   {
     label: '经营房号',
-    prop: 'no',
+    prop: 'chargeObjectName',
   },
 ]
 export const PLAN_COLUMNS = [
@@ -29,6 +29,6 @@ export const PLAN_COLUMNS = [
   },
   {
     label: '规划房号',
-    prop: 'roomNo',
+    prop: 'chargeObjectName',
   },
 ]

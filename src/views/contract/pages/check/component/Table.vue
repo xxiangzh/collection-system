@@ -86,11 +86,7 @@
                       type="text"
                       size="medium"
                       on-click={() => this.detailRoute('recheck', row)}
-                      disabled={
-                        row.contractStatus === 'TERMINATED' ||
-                        row.recheckStatus === 'REJECTED' ||
-                        row.recheckStatus === 'APPROVED'
-                      }
+                      disabled={row.contractStatus === 'TERMINATED'}
                     >
                       复审
                     </el-button>
@@ -100,16 +96,12 @@
                       type="text"
                       size="medium"
                       on-click={() => this.detailRoute('check', row)}
-                      disabled={
-                        row.contractStatus === 'TERMINATED' ||
-                        row.recheckStatus === 'REJECTED' ||
-                        row.recheckStatus === 'APPROVED'
-                      }
+                      disabled={row.contractStatus === 'TERMINATED' || row.checkStatus === 'RECHECK_APPROVED'}
                     >
                       审核
                     </el-button>
                   )}
-                  <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row.id)}>
+                  <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row.contractId)}>
                     日志
                   </el-button>
                 </div>
@@ -123,21 +115,22 @@
       ...mapActions('table', ['getTableData']),
       detailRoute(type, row) {
         this.$router.push({
-          path: `${this.$route.path}/detail/${type}/${row.id}`,
+          path: `${this.$route.path}/detail/${type}/${row.contractId}`,
           query: {
             contractType: row.contractType,
+            checkStatus: row.checkStatus,
           },
         });
       },
       // 打开弹窗，日志
-      async openDialog(type, id) {
+      async openDialog(type, contractId) {
         const typeData = {
           logs: {
             curDialogTitle: '操作日志',
             columns: LOGS_COLUMNS,
           },
         };
-        const { data } = await CommonApi.baseApi({ id }, type);
+        const { data } = await CommonApi.baseApi({ contractId }, type);
         this.dialogData = {
           tableData: data,
           ...typeData[type],
@@ -145,8 +138,8 @@
         this.$set(this.dialogData, 'dialogVisible', true);
       },
       // 反审核
-      async handleCheck(type, id) {
-        await CommonApi.baseApi({ checkStatus: 'NOAPPROVE', contract: { id } }, type);
+      async handleCheck(type, contractId) {
+        await CommonApi.baseApi({ checkStatus: 'NOAPPROVE', contract: { contractId } }, type);
         useSearch();
       },
     },
