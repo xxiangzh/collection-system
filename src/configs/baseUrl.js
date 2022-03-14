@@ -8,13 +8,13 @@ const baseUrl = () => {
     case 'test':
       return 'https://gateway-test.itianding.com';
     case 'integration':
-      return 'http://192.168.18.106:8004';
+      return 'http://120.79.150.108:3100';
+    case 'development':
+      return 'http://120.79.150.108:8040';
     case 'mock':
       return '';
     default:
       return 'http://120.79.150.108:8040';
-      // return 'https://gateway-test.itianding.com';
-    //   return 'http://192.168.18.108:8004';
   }
 };
 

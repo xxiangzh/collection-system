@@ -18,7 +18,7 @@ export function getToken() {
 
 export function setToken(token) {
   return Cookies.set(TokenKey, token || TokenValue, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106'].includes(document.domain)
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
       ? document.domain
       : '.itianding.com',
   });
@@ -26,7 +26,7 @@ export function setToken(token) {
 
 export function removeToken() {
   Cookies.remove(TokenKey, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106'].includes(document.domain)
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
       ? document.domain
       : '.itianding.com',
   });
