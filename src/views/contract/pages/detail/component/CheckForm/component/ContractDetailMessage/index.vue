@@ -349,10 +349,10 @@
       },
       async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
-        await Api.baseApi(
-          this.selectArr.map((item) => item.id),
-          'deleteItemId'
-        );
+        // await Api.baseApi(
+        //   this.selectArr.map((item) => item.id),
+        //   'deleteItemId'
+        // );
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
