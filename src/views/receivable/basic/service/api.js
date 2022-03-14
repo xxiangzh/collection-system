@@ -21,6 +21,7 @@ const urls = {
   getReceivableMonthTotal: 'receivable/overview/bill',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
+  getInitAmount: 'receivable/getOne',
 };
 
 export default {

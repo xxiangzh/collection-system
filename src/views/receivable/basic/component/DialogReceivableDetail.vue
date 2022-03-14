@@ -188,6 +188,12 @@
             minWidth: '120',
           },
           {
+            label: '初始基本费',
+            prop: 'initAmount',
+            showOverflowTooltip: true,
+            minWidth: '110',
+          },
+          {
             label: '基本费',
             prop: 'productPayableAmount',
             showOverflowTooltip: true,
@@ -419,7 +425,42 @@
         this.activeRow = row;
         this.setCurrent(this.activeRow);
         this.tableDetailData = row?.billItems || [];
+        this.handleTableDetailData();
       },
+
+      // 获取每行的初始基本费并塞入到tableDetailData中
+      handleTableDetailData() {
+        this.tableDetailData.map(async (row) => {
+          const data = await await fetch(
+            {
+              productId: row.productId,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              receivableMonth: this.activeRow.receivableMonth,
+            },
+            'getInitAmount'
+          );
+          row.initAmount = data;
+          return row;
+        });
+      },
+
+      // // 点击单行获取初始基本费
+      // async getInitAmountFn(row) {
+      //   const { billDetails } = await fetch(
+      //     {
+      //       productId: row.productId,
+      //       chargeObjectId: this.form.chargeObjectId,
+      //       chargeObjectType: this.form.chargeObjectType,
+      //       projectId: this.form.projectId,
+      //       receivableMonth: this.activeRow.receivableMonth,
+      //     },
+      //     'getInitAmount'
+      //   );
+      //   // this.tableDetailData = billDetails;
+      //   // this.setCurrent(this.activeRow);
+      // },
 
       // 设置行状态
       setCurrent(row) {
