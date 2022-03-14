@@ -2,13 +2,13 @@
   <div class="operate-button">
     <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
       <el-tab-pane
-        v-for="({ queryStatusText, queryStatus, total }, index) in statistData"
+        v-for="({ contractStatusText, contractStatus, total }, index) in statistData"
         :key="index"
-        :label="queryStatusText"
-        :name="queryStatus"
+        :label="contractStatusText"
+        :name="contractStatus"
       >
         <div slot="label">
-          {{ queryStatusText }}<span class="tabTotalCount" v-if="queryStatus === 'RENEWING'">{{ total }}</span>
+          {{ contractStatusText }}<span class="tabTotalCount" v-if="contractStatus === 'RENEWING'">{{ total }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -49,11 +49,11 @@
     },
     watch: {
       statistData(val) {
-        if (this.curTab === '0') this.curTab = Object.values(val)[0].queryStatus;
+        if (this.curTab === '0') this.curTab = Object.values(val)[0].contractStatus;
       },
       'keywords.contractStatus': {
         handler(val) {
-          this.curTab = this.statistData.map((i) => i.queryStatus).includes(val) ? val : 'ALL';
+          this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
         },
       },
     },
