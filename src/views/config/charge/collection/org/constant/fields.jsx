@@ -132,12 +132,60 @@ export const FIELD_LIST_BANKING = [
       disabled: true,
     },
   },
-  // {
-  //   label: '状态',
-  //   value: 'isEnabled',
-  //   type: 'slot',
-  //   required: true,
-  // },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
+export const FIELD_TL_LIST = [
+  {
+    label: '商户名称',
+    value: 'shopperName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '商户号',
+    value: 'shopperNo',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '用户名',
+    value: 'shopperAccount',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '公钥文件',
+    value: 'rsaPubUrl',
+    type: 'slot',
+    required: true,
+  },
+  {
+    label: '私钥文件',
+    value: 'rsaPfxUrl',
+    type: 'slot',
+    required: true,
+  },
+  {
+    label: '私钥密码',
+    value: 'rsaPfxPass',
+    type: 'input',
+    required: true,
+    el: {
+      type: 'password',
+    },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
   {
     type: 'button',
     className: 'form-item--btns',

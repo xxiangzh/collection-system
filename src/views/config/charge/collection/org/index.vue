@@ -2,7 +2,7 @@
   <div class="collection-org">
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
     <el-row :gutter="15" v-loading="isLoading">
-      <el-col :span="12">
+      <el-col :span="8">
         <div class="bg-purple">
           <ul class="collection-org-header">
             <li>广州银联</li>
@@ -26,18 +26,14 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.id ? uData.collectionTime : '' }}</li>
+            <li>{{ uData.collectionTime }}</li>
           </ul>
-          <!-- <ul>
-            <li>状态：</li>
-            <li>{{ uData.isEnabledName }}</li>
-          </ul> -->
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
           </div>
         </div>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="8">
         <div class="bg-purple w-85">
           <ul class="collection-org-header">
             <li>金融联</li>
@@ -73,14 +69,41 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ bankData.id ? bankData.collectionTime : '' }}</li>
+            <li>{{ bankData.collectionTime }}</li>
           </ul>
-          <!-- <ul>
-            <li>状态：</li>
-            <li>{{ bankData.isEnabledName }}</li>
-          </ul> -->
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
+          </div>
+        </div>
+      </el-col>
+      <el-col :span="8">
+        <div class="bg-purple w-85">
+          <ul class="collection-org-header">
+            <li>通联</li>
+            <li
+              >{{ TLData.isEnabledName }}
+              <el-switch v-model="bankData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!bankData.id">
+              </el-switch
+            ></li>
+          </ul>
+          <ul>
+            <li>商户名称：</li>
+            <li>{{ TLData.shopperName }}</li>
+          </ul>
+          <ul>
+            <li>商户号：</li>
+            <li>{{ TLData.shopperNo }}</li>
+          </ul>
+          <ul>
+            <li>用户名：</li>
+            <li>{{ TLData.shopperAccount }}</li>
+          </ul>
+          <ul>
+            <li>托收时间：</li>
+            <li>{{ TLData.collectionTime }}</li>
+          </ul>
+          <div class="collection-org-footer">
+            <el-button type="primary" @click="handleClick('tl-edit')">{{ TLData.id ? '编辑' : '新建' }}</el-button>
           </div>
         </div>
       </el-col>
@@ -92,6 +115,7 @@
       :update-row="bankData"
       :select-list="selectList"
     ></dialog-form-bank>
+    <dialog-form-tl v-if="dialogTlShow" v-model="dialogTlShow" :update-row="TLData" :select-list="selectList"></dialog-form-tl>
   </div>
 </template>
 
@@ -101,11 +125,13 @@
   import { getByProject } from './service/interactors';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
+  import DialogFormTl from './component/DialogFormTl.vue';
 
   export default {
     components: {
       DialogForm,
       DialogFormBank,
+      DialogFormTl,
     },
     data() {
       return {
@@ -119,20 +145,10 @@
         ISENABLEDLIST,
         dialogShow: false,
         dialogBankShow: false,
-        uData: {
-          isEnabledName: '',
-          isPrior: false,
-          collectionTime: '',
-          periodType: '',
-          collectionDate: '',
-        },
-        bankData: {
-          isEnabledName: '',
-          isPrior: false,
-          collectionTime: '',
-          periodType: '',
-          collectionDate: '',
-        },
+        dialogTlShow: false,
+        uData: {},
+        bankData: {},
+        TLData: {},
         selectList: {
           citysList: [],
           banksList: [],
@@ -161,33 +177,28 @@
     watch: {
       tableData: {
         async handler() {
-          if (!this.tableData || !this.tableData.length) {
-            this.uData = { collectionTime: this.uData.collectionTime };
-            this.bankData = { collectionTime: this.bankData.collectionTime };
-            return false;
-          }
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
-          if (!uData?.id) {
-            this.uData = { collectionTime: this.uData.collectionTime };
-          } else {
-            this.uData = {
-              ...this.uData,
-              ...uData,
-              isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
-            };
-          }
+          const TLData = this.tableData.find((i) => i.collectionOrg === 'COMMON_UNION');
 
-          if (!bankData?.id) {
-            this.bankData = { collectionTime: this.bankData.collectionTime };
-          } else {
-            this.bankData = {
-              ...this.bankData,
-              ...bankData,
-              bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
-              isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
-            };
-          }
+          this.uData = {
+            ...this.uData,
+            ...uData,
+            isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
+          };
+
+          this.bankData = {
+            ...this.bankData,
+            ...bankData,
+            bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
+            isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
+          };
+
+          this.TLData = {
+            ...this.TLData,
+            ...TLData,
+            isEnabledName: ISENABLEDLIST[TLData?.isEnabled]?.label,
+          };
         },
         deep: true,
       },
@@ -197,29 +208,23 @@
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
+      // 获取托收时间
       async init() {
         const data = await getByProject();
-        this.uData = {
-          ...this.uData,
-          collectionDate: data.billDate,
-          periodType: data.period,
+        const collectionTime = {
+          collectionDate: data.payDate, // 托收日
+          periodType: data.period, // 托收结算周期
           collectionTime: !data.periodText
             ? ''
             : data.period === 'MONTH'
-            ? `每${data.periodText}${data.billDate}日`
-            : `每${data.periodText}首月${data.billDate}日`,
+            ? `每${data.periodText}${data.payDate}日`
+            : `每${data.periodText}首月${data.payDate}日`,
         };
-        this.bankData = {
-          ...this.bankData,
-          collectionDate: data.billDate,
-          periodType: data.period,
-          collectionTime: !data.periodText
-            ? ''
-            : data.period === 'MONTH'
-            ? `每${data.periodText}${data.billDate}日`
-            : `每${data.periodText}首月${data.billDate}日`,
-        };
+        this.uData = { ...this.uData, ...collectionTime };
+        this.bankData = { ...this.bankData, ...collectionTime };
+        this.TLData = { ...this.TLData, ...collectionTime };
       },
+      // 启动禁用
       async handleSwitchChange(val) {
         if (this.bankData.id && this.uData.id) {
           if (val === 0) {
@@ -256,6 +261,7 @@
             this.dialogBankShow = true;
             break;
           default:
+            this.dialogTlShow = true;
             break;
         }
       },
@@ -269,7 +275,7 @@
     padding: 15px;
     font-size: 14px;
     color: #1b355a;
-    height: calc(100vh - 170px);
+    min-height: calc(100vh - 170px);
     .search-form {
       padding: 0px !important;
     }
@@ -293,7 +299,6 @@
         &:last-child {
           text-align: right;
           font-weight: bolder;
-          padding-left: 24px;
         }
       }
     }
