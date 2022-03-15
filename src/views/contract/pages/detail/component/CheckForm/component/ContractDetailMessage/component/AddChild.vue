@@ -42,6 +42,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
+  import { deepClone } from '@/utils/util';
+  import CommonApi from '@/views/contract/service/api';
   import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
   import { PUBLIC_COLUMNS, BUSINESS_COLUMNS, PLAN_COLUMNS } from '../constant/columns';
   import Api from '../../../service/api';
@@ -49,6 +51,9 @@
   export default {
     props: {
       projectId: {
+        default: '',
+      },
+      contractId: {
         default: '',
       },
     },
@@ -59,6 +64,8 @@
         curTab: '',
         tabArr: [],
         selectArr: [],
+        selectionLock: true,
+        selectConfirmArr: [],
         tableData: [{}],
         columns: [],
         basicColumns: [
@@ -72,7 +79,7 @@
           },
           {
             label: '楼栋单元',
-            prop: 'buildingName',
+            prop: 'buildUnitName',
           },
         ],
         formData: {
@@ -108,7 +115,7 @@
           default:
             break;
         }
-        this.formData.data = { projectId: this.projectId };
+        this.formData.data = { projectId: this.projectId, contractId: this.contractId };
         this.searchFunc(this.formData.data);
       },
     },
@@ -126,8 +133,6 @@
       }
       this.tabArr = TAB_ARR[curType ?? this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
-      this.formData.data.projectId = this.projectId;
-      this.searchFunc(this.formData.data);
       this.getList();
       const chargeObjectList = await useDictionary('SPTPE');
       this.tabArr = this.tabArr.map((item) => {
@@ -146,10 +151,9 @@
       },
       async searchFunc(params) {
         this.loading = true;
-        if (this.curTab === '1') params.manageAttribute = 'MANAGED';
-        const { data } = await Api.coreApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
-        this.loading = false;
+        const { data } = await Api.baseApi(params, this.tabArr.find((item) => item.value === this.curTab).list);
         this.tableData = data;
+        this.loading = false;
       },
       async getList() {
         const PromiseBuilding = this.getSelectData({
@@ -170,32 +174,16 @@
             this.searchFunc(this.formData.data);
             break;
           case 'reset':
-            this.formData.data = { projectId: this.projectId };
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId };
             break;
           case 'save':
+            const { data } = await CommonApi.baseApi(this.selectArr, 'listByChargeObjectList');
             this.$emit(
               'action',
-              this.selectArr.map((item) => {
-                let spaceFullName;
-                switch (this.curTab) {
-                  case '1':
-                    spaceFullName = item.name;
-                    break;
-                  case '2':
-                    spaceFullName = `${item.buildingName}-${item.floorNo}-${item.no}`;
-                    break;
-                  case '3':
-                    spaceFullName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
-                    break;
-                  default:
-                    break;
-                }
+              this.selectArr.map((item, index) => {
                 return {
                   ...item,
-                  id: null,
-                  spaceFullName,
-                  spaceId: item.id,
-                  spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
+                  chargeList: data[index],
                 };
               })
             );
@@ -209,47 +197,56 @@
         }
       },
       selectTable(val) {
-        this.selectArr = val;
-        const filterArr = val.filter((i) => !Object.prototype.hasOwnProperty.call(i, 'ownerName'));
-        filterArr.forEach(async (item) => {
-          const { data } = await Api.coreApi(
-            {
-              projectId: this.formData.data.projectId,
-              spaceId: item.id,
-              spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
-            },
-            'getOwnerName'
-          );
-          const index = this.selectArr.findIndex((it) => it.id === item.id);
-          this.selectArr[index].ownerName = data ? data.name : null;
-        });
-
-        if (val.length !== 0) {
-          Api.baseApi(
-            val.map((item) => {
-              let spaceFullName;
-              switch (this.curTab) {
-                case '1':
-                  spaceFullName = item.name;
-                  break;
-                case '2':
-                  spaceFullName = `${item.buildingName}-${item.floorNo}-${item.no}`;
-                  break;
-                case '3':
-                  spaceFullName = `${item.buildingName}-${item.floorNo}-${item.roomNo}`;
-                  break;
-                default:
-                  break;
-              }
-              return {
-                ...item,
-                spaceFullName,
-                spaceId: item.id,
+        if (this.selectionLock) {
+          this.selectionLock = false;
+          this.selectArr = deepClone(val);
+          const filterArr = val.filter((i) => !Object.prototype.hasOwnProperty.call(i, 'ownerName'));
+          filterArr.forEach(async (item) => {
+            const { data } = await Api.coreApi(
+              {
+                projectId: this.formData.data.projectId,
+                spaceId: item.chargeObjectId,
                 spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
-              };
-            }),
-            'checkItems'
+              },
+              'getOwnerName'
+            );
+            const index = this.selectArr.findIndex((it) => it.id === item.id);
+            this.selectArr[index].ownerName = data ? data.name : null;
+          });
+          // 筛选出已关联其它合同未确认(isOnOtherContractArr)与已关联其它合同已确认过(selectConfirmArr)的子项
+          this.selectConfirmArr = this.selectConfirmArr.filter((it) => this.selectArr.find((i) => i.chargeObjectId === it));
+          const isOnOtherContractArr = this.selectArr.filter(
+            (it) => it.isOnOtherContract === true && !new Set(this.selectConfirmArr).has(it.chargeObjectId)
           );
+          if (isOnOtherContractArr.length > 0) {
+            const tips = `${isOnOtherContractArr
+              .map((i) => i.chargeObjectName)
+              .join('、')}已关联其它合同，确认需要关联新的合同吗？`;
+            this.$confirm(tips, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+              roundButton: true,
+              beforeClose: (act, instance, done) => {
+                if (act === 'cancel') {
+                  this.selectArr = val.filter((it) => {
+                    const item = isOnOtherContractArr.find((i) => i.chargeObjectName === it.chargeObjectName);
+                    if (item) this.$refs.tableRef.toggleRowSelection(it, false);
+                    return !item;
+                  });
+                } else {
+                  this.selectConfirmArr = [
+                    ...new Set([...this.selectConfirmArr, ...isOnOtherContractArr.map((i) => i.chargeObjectId)]),
+                  ];
+                }
+                this.selectionLock = true;
+                done();
+              },
+            });
+          } else {
+            this.selectionLock = true;
+          }
         }
       },
     },

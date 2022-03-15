@@ -4,10 +4,10 @@
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
         <template v-if="$route.meta.activeMenu === '/contract/check'">
-          <el-button type="primary" @click="validateForm(() => beforeSubmit('APPROVED'))"
+          <el-button type="primary" @click="validateForm(() => beforeSubmit(true))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
           >
-          <el-button type="danger" @click="validateForm(() => beforeSubmit('REJECTED'))"
+          <el-button type="danger" @click="validateForm(() => beforeSubmit(false))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
@@ -30,11 +30,9 @@
       :visible.sync="dialogVisible"
     >
       <div style="padding: 25px 40px 0 40px">
-        <div style="color: #1b355a">{{
-          `您已经看完全部合同，确认审核${formData.data.checkStatus === 'REJECTED' ? '不' : ''}通过？`
-        }}</div>
+        <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
-          <el-form-item prop="comment" :rules="{ required: formData.data.checkStatus === 'REJECTED', message: `请输入审核意见` }">
+          <el-form-item prop="comment" :rules="{ required: formData.data.checkResult, message: `请输入审核意见` }">
             <el-input type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
           </el-form-item>
         </el-form>
@@ -51,7 +49,6 @@
   import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { diffDate, formatTime } from '@/utils/util';
-  import Api from './service/api';
   import checkForm from './component/CheckForm/index.vue';
 
   export default {
@@ -110,7 +107,7 @@
         deep: true,
       },
     },
-    async created() {
+    created() {
       this.$route.meta.typeName === 'add' ? this.getAddForm() : this.getDetailForm();
     },
     methods: {
@@ -127,9 +124,17 @@
         });
       },
       async getDetailForm() {
-        this.formList = [1, 2, 3, 4, 5];
-        const { id } = this.$route.params;
-        const { data } = await CommonApi.baseApi({ id }, 'contractDetail');
+        this.formList =
+          this.$route.meta.typeName === 'detail' && this.$route.query.checkStatus === 'RECHECK_APPROVED'
+            ? [1, 2, 3, 4, 5]
+            : [1, 2, 3, 4];
+        const { data } = await CommonApi.baseApi({ contractId: this.$route.params.id }, 'contractDetail');
+        const chargeListsObj = await CommonApi.baseApi(
+          data.items.map((i) => {
+            return { ...i, projectId: data.projectId };
+          }),
+          'listByChargeObjectList'
+        );
         this.$set(this.formData, 'data', {
           ...data,
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
@@ -155,15 +160,13 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
+              chargeList: chargeListsObj.data[index],
             };
           }),
-          disabledAddOne:
-            data.previews.length > 0 &&
-            !(new Date(data.previews[data.previews.length - 1].endDate).getTime() < new Date(data.endDate).getTime()),
         });
       },
-      beforeSubmit(checkStatus) {
-        this.formData.data.checkStatus = checkStatus;
+      beforeSubmit(checkResult) {
+        this.formData.data.checkResult = checkResult;
         this.dialogVisible = true;
       },
       validateForm(func) {
@@ -221,7 +224,7 @@
               };
             }),
           };
-          const { data } = await Api.coreApi(rentForm, 'renterSave');
+          const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
           this.formData.data.renterId = data.id;
         }
 
@@ -231,7 +234,7 @@
           case '/contract/check':
             params = {
               contract: this.formData.data,
-              checkStatus: this.formData.data.checkStatus,
+              checkResult: this.formData.data.checkResult,
               comment: this.formData.data.comment,
             };
             megStr = '审核成功';

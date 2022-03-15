@@ -8,14 +8,16 @@ const urls = {
   'get-rent-no': 'contract/rent/getNo',
   partaDetails: 'org/project/details',
   employeeList: 'org/employee/list',
-  publicareaList: 'spc/publicarea/list',
-  managehouseList: 'spc/managehouse/list',
-  planhouseList: 'spc/planhouse/list',
+  publicareaList: 'contract/space/publicarea/list',
+  managehouseList: 'contract/space/managehouse/list',
+  planhouseList: 'contract/space/planhouse/list',
   deleteByContractId: 'contract/common/deleteByContractId',
   deleteByPreviewId: 'contract/common/deleteByPreviewId',
   deleteItemId: 'contract/common/deleteItemId',
   getOwnerName: 'psn/owner/getBySpace',
-  checkItems: 'contract/common/checkItems',
+  calPrice: 'contract/common/calContractItemTotalPrice',
+  calFeePrice: 'contract/common/calContractPreviewLineTotalPrice',
+  feeUpdate: 'contract/common/preview/update',
 };
 
 export default {

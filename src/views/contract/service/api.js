@@ -1,11 +1,11 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base } = service;
+const { base, core } = service;
 
 const urls = {
-  'contract-multi-save': 'contract/multi/save',
-  'contract-rent-save': 'contract/rent/save',
+  'contract-multi-save': 'contract/multi/add',
+  'contract-rent-save': 'contract/rent/add',
   logs: 'contract/common/logs',
   revisions: 'contract/common/revisions',
   terminate: 'contract/common/terminate',
@@ -15,6 +15,8 @@ const urls = {
   modify: 'contract/common/modify',
   check: 'contract/check/check',
   recheck: 'contract/check/recheck',
+  renterSave: 'psn/renter/save',
+  listByChargeObjectList: 'contract/common/product/listByChargeObjectList',
 };
 
 export default {
@@ -22,6 +24,13 @@ export default {
   baseApi(data, type) {
     return request({
       url: `${base}/${urls[type]}`,
+      method: 'post',
+      data,
+    });
+  },
+  coreApi(data, type) {
+    return request({
+      url: `${core}/${urls[type]}`,
       method: 'post',
       data,
     });

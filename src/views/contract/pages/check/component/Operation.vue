@@ -41,12 +41,12 @@
     async created() {
       this.tabArr = await useDictionary('APPRST');
       this.curTab = Object.values(this.tabArr)[0].value;
-      this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
+      this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
     },
     methods: {
       tabClick() {
-        this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
-        useSearch({ ...this.searchRef.formData.data, checkStatus: this.curTab });
+        this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
+        useSearch({ ...this.searchRef.formData.data, checkStatusTag: this.curTab });
       },
     },
   };

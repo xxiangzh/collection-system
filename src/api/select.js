@@ -87,6 +87,14 @@ export default {
       },
     });
   },
+  // 合同收费项子类
+  contractFeeList(data) {
+    return request({
+      url: `${base}/contract/common/product/listByChargeObject`,
+      method: 'post',
+      data,
+    });
+  },
   // 户表子类别
   meterfeeList(data) {
     return request({
