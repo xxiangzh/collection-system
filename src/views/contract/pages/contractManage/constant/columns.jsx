@@ -27,7 +27,7 @@ export const COLUMNS = [
   },
   {
     label: '物业信息',
-    prop: 'spaceNames',
+    prop: 'chargeObjectNames',
     width: 200,
     showOverflowTooltip: true,
   },

@@ -43,6 +43,10 @@
               },
               el: {
                 clearable: true,
+                filterable: true,
+                remote: true,
+                loading: false,
+                'remote-method': (name) => this.getSpaceList(name),
               },
             },
             {
@@ -57,6 +61,10 @@
               },
               el: {
                 clearable: true,
+                filterable: true,
+                remote: true,
+                loading: false,
+                'remote-method': (name) => this.getCustomerList(name),
               },
             },
           ],
@@ -66,8 +74,8 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.getSpaceList(useProject().projectId);
-        this.getCustomerList(useProject().projectId);
+        // this.getSpaceList(useProject().projectId);
+        // this.getCustomerList(useProject().projectId);
       },
       async handleEvent(ev, val) {
         switch (ev) {
@@ -86,24 +94,32 @@
         }
       },
 
-      async getSpaceList(val) {
-        this.listTypeInfo.spaceList = await this.getSelectData({
-          apiName: 'spaceList',
-          params: { projectId: val, isOnlyHouse: false },
-          keepRest: true,
-          alias: { label: 'fullName', value: 'customerId' },
-        });
+      async getSpaceList(name) {
+        if (name !== '') {
+          this.listTypeInfo.spaceList = await this.getSelectData({
+            apiName: 'spaceList',
+            params: { projectId: useProject().projectId, name, isOnlyHouse: false },
+            keepRest: true,
+            alias: { label: 'fullName', value: 'customerId' },
+          });
+        } else {
+          this.listTypeInfo.spaceList = [];
+        }
         this.$refs.search.formData.data.chargeObjectId = '';
         this.$refs.search.formData.data.chargeObjectType = '';
       },
 
-      async getCustomerList(val) {
-        this.listTypeInfo.customerList = await this.getSelectData({
-          apiName: 'customerList',
-          params: { projectId: val },
-          keepRest: true,
-          alias: { label: 'name', value: 'id' },
-        });
+      async getCustomerList(name) {
+        if (name !== '') {
+          this.listTypeInfo.customerList = await this.getSelectData({
+            apiName: 'customerList',
+            params: { projectId: useProject().projectId, name },
+            keepRest: true,
+            alias: { label: 'name', value: 'id' },
+          });
+        } else {
+          this.listTypeInfo.customerList = [];
+        }
         this.$refs.search.formData.data.customerId = '';
         this.$refs.search.formData.data.customerType = '';
       },

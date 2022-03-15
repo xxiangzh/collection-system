@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-14 14:18:03
- * @LastEditTime: 2022-02-22 09:58:59
+ * @LastEditTime: 2022-03-04 16:21:20
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\utils\auth.js
@@ -18,13 +18,17 @@ export function getToken() {
 
 export function setToken(token) {
   return Cookies.set(TokenKey, token || TokenValue, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108'].includes(document.domain) ? document.domain : '.itianding.com',
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
+      ? document.domain
+      : '.itianding.com',
   });
 }
 
 export function removeToken() {
   Cookies.remove(TokenKey, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108'].includes(document.domain) ? document.domain : '.itianding.com',
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
+      ? document.domain
+      : '.itianding.com',
   });
 }
 

@@ -26,7 +26,7 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.collectionTime }}</li>
+            <li>{{ uData.id ? uData.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
@@ -69,7 +69,7 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ bankData.collectionTime }}</li>
+            <li>{{ bankData.id ? bankData.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
@@ -82,7 +82,7 @@
             <li>通联</li>
             <li
               >{{ TLData.isEnabledName }}
-              <el-switch v-model="bankData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!bankData.id">
+              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!bankData.id">
               </el-switch
             ></li>
           </ul>
@@ -100,7 +100,7 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ TLData.collectionTime }}</li>
+            <li>{{ TLData.id ? TLData.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('tl-edit')">{{ TLData.id ? '编辑' : '新建' }}</el-button>
@@ -184,20 +184,20 @@
           this.uData = {
             ...this.uData,
             ...uData,
-            isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label,
+            isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label || '',
           };
 
           this.bankData = {
             ...this.bankData,
             ...bankData,
             bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
-            isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label,
+            isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label || '',
           };
 
           this.TLData = {
             ...this.TLData,
             ...TLData,
-            isEnabledName: ISENABLEDLIST[TLData?.isEnabled]?.label,
+            isEnabledName: ISENABLEDLIST[TLData?.isEnabled]?.label || '',
           };
         },
         deep: true,
@@ -225,23 +225,32 @@
         this.TLData = { ...this.TLData, ...collectionTime };
       },
       // 启动禁用
-      async handleSwitchChange(val) {
-        if (this.bankData.id && this.uData.id) {
-          if (val === 0) {
-            this.bankData.isEnabled = !this.uData.isEnabled;
-          } else {
-            this.uData.isEnabled = !this.bankData.isEnabled;
-          }
+      handleSwitchChange(val) {
+        if (val === 0) {
+          if (this.bankData?.id) this.bankData.isEnabled = !this.uData.isEnabled;
+          if (this.TLData?.id) this.TLData.isEnabled = !this.uData.isEnabled;
+        } else if (val === 1) {
+          if (this.uData?.id) this.uData.isEnabled = !this.bankData.isEnabled;
+          if (this.TLData?.id) this.TLData.isEnabled = !this.bankData.isEnabled;
+        } else {
+          if (this.uData?.id) this.uData.isEnabled = !this.TLData.isEnabled;
+          if (this.bankData?.id) this.bankData.isEnabled = !this.TLData.isEnabled;
         }
         if (this.uData.id) {
-          await this.handleSave({
+          this.handleSave({
             params: this.uData,
             isNoTooltip: true,
           });
         }
         if (this.bankData.id) {
-          await this.handleSave({
+          this.handleSave({
             params: this.bankData,
+            isNoTooltip: true,
+          });
+        }
+        if (this.TLData.id) {
+          this.handleSave({
+            params: this.TLData,
             isNoTooltip: true,
           });
         }

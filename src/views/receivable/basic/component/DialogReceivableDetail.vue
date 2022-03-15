@@ -12,7 +12,9 @@
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
+        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0 || amountTotalPending === 0"
+          >批量减免违约金</el-button
+        >
       </div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
@@ -205,15 +207,15 @@
           },
           {
             label: '已收金额',
-            prop: 'productPaidAmount',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPaidAmount).add(row.penalPaidAmount).toNumber()}</span>,
           },
           {
             label: '未缴费',
-            prop: 'productPendingAmount',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPendingAmount).add(row.penalPendingAmount).toNumber()}</span>,
           },
           {
             label: '状态',
@@ -235,7 +237,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1)}
+                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1) ? true : false}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -243,7 +245,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1)}
+                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1) ? true : false}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金

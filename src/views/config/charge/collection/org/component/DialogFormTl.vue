@@ -14,7 +14,6 @@
         :field-list="formData.fieldList"
         :rules="formData.rules"
         :btnList="formData.btnList"
-        :list-type-info="listTypeInfo"
         label-width="110px"
         @handleClick="handleClick"
       >
@@ -22,8 +21,8 @@
           <UploadFile
             :limit="1"
             accept=""
-            :acceptList="['']"
-            :maxSize="200 / 1024"
+            :acceptList="[]"
+            :fileList="rsaPubUrl"
             @getFileList="
               (val) => {
                 $set(form, 'rsaPubUrl', val[0].url);
@@ -34,7 +33,19 @@
           </UploadFile>
         </template>
         <template v-slot:form-rsaPfxUrl>
-          <el-upload action="#" :http-request="({ file }) => upload({ file })" :show-file-list="false"> 导入 </el-upload>
+          <UploadFile
+            :limit="1"
+            accept=""
+            :acceptList="[]"
+            :fileList="rsaPfxUrl"
+            @getFileList="
+              (val) => {
+                $set(form, 'rsaPfxUrl', val[0].url);
+              }
+            "
+          >
+            <el-button size="small" type="primary">点击上传</el-button>
+          </UploadFile>
         </template>
       </elm-form>
     </div>
@@ -67,6 +78,7 @@
           shopperNo: '',
           shopperName: '',
           shopperAccount: '',
+          shopperPassword: '',
           rsaPfxPass: '',
           rsaPubUrl: '',
           rsaPfxUrl: '',
@@ -80,6 +92,8 @@
           btnList: BTN_LIST,
           fieldList: FIELD_TL_LIST,
         },
+        rsaPubUrl: [],
+        rsaPfxUrl: [],
       };
     },
     computed: {
@@ -94,6 +108,10 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
       };
+      let arr = this.form.rsaPubUrl.split('/');
+      this.rsaPubUrl = [{ name: arr[arr.length - 1], url: this.form.rsaPubUrl }];
+      arr = this.form.rsaPfxUrl.split('/');
+      this.rsaPfxUrl = [{ name: arr[arr.length - 1], url: this.form.rsaPfxUrl }];
     },
     methods: {
       ...mapActions('upload', ['upload']),
@@ -105,6 +123,7 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            console.log(this.form, 'this.form');
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 await this.handleSave({

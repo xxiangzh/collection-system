@@ -158,7 +158,16 @@ export const FIELD_TL_LIST = [
     required: true,
   },
   {
-    label: '公钥文件',
+    label: '密码',
+    value: 'shopperPassword',
+    type: 'input',
+    required: true,
+    el: {
+      type: 'password',
+    },
+  },
+  {
+    label: '公钥证书',
     value: 'rsaPubUrl',
     type: 'slot',
     required: true,

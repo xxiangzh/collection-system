@@ -74,7 +74,7 @@
             render: (h, { $index, row, column }) => (
               <el-form-item
                 prop={`items.${$index}.${column.property}`}
-                rules={{ required: true, message: `${column.label}不能为空` }}
+                rules={{ required: true, message: `请选择${column.label}` }}
               >
                 <el-select
                   disabled={this.$route.meta.typeName === 'detail'}
@@ -185,7 +185,7 @@
             render: (h, { $index, row, column }) => (
               <el-form-item
                 prop={`items.${$index}.${column.property}`}
-                rules={{ required: true, message: `${column.label}不能为空` }}
+                rules={{ required: true, message: `请选择${column.label}` }}
               >
                 <el-select
                   value={row[column.property]}
@@ -349,10 +349,10 @@
       },
       async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
-        await Api.baseApi(
-          this.selectArr.map((item) => item.id),
-          'deleteItemId'
-        );
+        // await Api.baseApi(
+        //   this.selectArr.map((item) => item.id),
+        //   'deleteItemId'
+        // );
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
