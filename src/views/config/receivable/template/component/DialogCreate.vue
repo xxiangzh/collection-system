@@ -126,7 +126,7 @@
     },
     computed: {
       title() {
-        return this.dialogData?.isEdit ? '修改模板': '修改模板';
+        return this.dialogData?.isEdit ? '修改模板' : '修改模板';
       },
     },
 
