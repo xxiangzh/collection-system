@@ -71,6 +71,7 @@
       ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
+        console.log(this.tableData, 'tableData');
       },
     },
   };
