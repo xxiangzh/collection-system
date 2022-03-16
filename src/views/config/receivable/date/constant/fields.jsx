@@ -31,7 +31,7 @@ export const FIELD_LIST = [
   },
   {
     label: '缴费通知单推送日',
-    value: 'billDate',
+    value: 'paymentNoticeDate',
     type: 'select',
     list: 'dateList',
     required: true,

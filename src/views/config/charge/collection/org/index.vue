@@ -82,7 +82,7 @@
             <li>通联</li>
             <li
               >{{ TLData.isEnabledName }}
-              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!bankData.id">
+              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!TLData.id">
               </el-switch
             ></li>
           </ul>

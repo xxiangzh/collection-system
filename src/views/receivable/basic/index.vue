@@ -122,12 +122,11 @@
                       businessCode: 100101,
                       chargeObjectList: [row],
                       projectId: useProject().projectId,
-                      // receivableMonth: formatTime(new Date()),
-                      receivableMonth: '2022-02-01',
+                      receivableMonth: formatTime(new Date(), '{y}-{m}-{d}'),
                     },
                     'recoil'
                   );
-                  this.uData = { ...row, dialogAction: action, receivableMonth: '2022-02-01', projectId: useProject().projectId };
+                  this.uData = { ...row, dialogAction: action, receivableMonth: formatTime(new Date(), '{y}-{m}-{d}'), projectId: useProject().projectId };
                   this.dialogGenRecShow = true;
                 }
                 done();
