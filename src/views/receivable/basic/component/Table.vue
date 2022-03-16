@@ -58,11 +58,14 @@
             render: (h, { row }) => {
               return (
                 <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
-                  <el-table data={[row]} class="table">
-                    <el-table-column property="customerName" label="客户名称"></el-table-column>
-                    <el-table-column property="mobile" label="联系电话"></el-table-column>
-                    <el-table-column property="wechatNo" label="微信号"></el-table-column>
-                  </el-table>
+                  {row.show ? (
+                    <el-table data={[row]} class="table">
+                      <el-table-column property="customerName" label="客户名称"></el-table-column>
+                      <el-table-column property="mobile" label="联系电话"></el-table-column>
+                      <el-table-column property="wechatNo" label="微信号"></el-table-column>
+                    </el-table>
+                  ) : null}
+
                   <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
                     {row.customerName}
                     {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
@@ -199,6 +202,7 @@
         });
         this.$set(row, 'mobile', data.mobile);
         this.$set(row, 'wechatNo', data.wechatNo);
+        this.$set(row, 'show', true);
       },
     },
   };

@@ -361,6 +361,11 @@
             } else {
               this.query.productList = this.linkObjectTableData;
             }
+            if (!this.query.productList.length)
+              return this.$message({
+                message: this.isCancel ? '请选择要取消的收费项' : '请选择要关联的收费项',
+                type: 'warning',
+              });
             await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/config/category/basic-link' });
             break;

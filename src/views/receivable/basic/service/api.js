@@ -24,6 +24,9 @@ const urls = {
   detailFeeList: 'fee/product/relation/detailForRec',
   recoil: 'recoil',
   chargeObjList: 'fee/product/relation/room/list',
+  calProductAmount: 'meter/house/reading/calProductAmount',
+  sectionCreate: 'receivable/section/create',
+  wholeCreate: 'receivable/whole/create',
 };
 
 export default {

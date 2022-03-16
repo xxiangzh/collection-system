@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       @close="handleClick('cancel')"
-      :title="`${dialogTitle}读数更新`"
+      :title="`${updateRow.name}读数更新`"
       lock-scroll
       class="normal-dialog"
       :visible.sync="dialogVisible"
@@ -17,7 +17,15 @@
         :list-type-info="listTypeInfo"
         @handleClick="handleClick"
         label-width="80px"
-      />
+      >
+        <template v-slot:form-currentPeriodReadingNew>
+          <el-input
+            type="text"
+            :value="form.currentPeriodReadingNew"
+            @input="curReadingInput"
+          />
+        </template>
+      </elm-form>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="handleClick('save')">确认</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
@@ -27,6 +35,10 @@
 </template>
 
 <script lang="jsx">
+  import { fetch } from '../service/interactors';
+  import { numberToFixed, formatDecimal, debounce } from '@/utils/util';
+  import { isNum } from '@/utils/validate';
+
   export default {
     name: 'DialogForm',
     props: {
@@ -42,11 +54,22 @@
         form: {},
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            currentPeriodReadingNew: [{
+              validator: (rule, value, callback) => {
+                if(value < this.form.priorPeriodReading) {
+                  callback(new Error('本期读数不能小于上期读数'))
+                } else {
+                  callback()
+                }
+              },
+              trigger: ['blur', 'change']
+            }]
+          },
           fieldList: [
             {
               label: '上期读数',
-              value: 'aa',
+              value: 'priorPeriodReading',
               type: 'input',
               el: {
                 disabled: true,
@@ -54,13 +77,13 @@
             },
             {
               label: '本期读数',
-              value: 'bb',
-              type: 'input',
+              value: 'currentPeriodReadingNew',
+              type: 'slot',
               required: true,
             },
             {
               label: '用量',
-              value: 'cc',
+              value: 'usageNew',
               type: 'input',
               el: {
                 disabled: true,
@@ -68,8 +91,9 @@
             },
             {
               label: '金额',
-              value: 'dd',
+              value: 'amountNew',
               type: 'input',
+              required: true,
               el: {
                 disabled: true,
               },
@@ -78,29 +102,39 @@
         },
       };
     },
-    computed: {
-      dialogTitle() {
-        let title = '';
-        switch (this.updateRow.dialogAction) {
-          case '电费':
-            title = '电表';
-            break;
-          case '水费':
-            title = '水表';
-            break;
-          default:
-            break;
-        }
-        return title;
-      },
+    watch: {
+      'form.currentPeriodReadingNew': {
+        // el-input的input事件无法加防抖，只能进行监控
+        handler: debounce(async function(val) {
+          if(val) {
+            this.form.amountNew = ''
+            this.formData.ref.clearValidate('amountNew')
+            const data = await fetch({
+              ...this.form,
+              currentPeriodReading: this.form.currentPeriodReadingNew
+            }, 'calProductAmount');
+            this.form.amountNew = numberToFixed(data, 2)
+          }
+        }, 150)
+      }
     },
-    async created() {
+    created() {
       this.form = {
         ...this.form,
         ...this.updateRow,
-      };
+      }
     },
     methods: {
+      async curReadingInput(val) {
+        if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
+          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+')
+          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0) ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2) : numberToFixed(0, 2)
+        } else if(val === '') {
+          this.form.currentPeriodReadingNew = ''
+          this.form.amountNew = ''
+          this.form.usageNew = ''
+        } 
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

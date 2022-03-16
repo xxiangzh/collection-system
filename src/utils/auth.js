@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-14 14:18:03
- * @LastEditTime: 2022-02-22 09:58:59
+ * @LastEditTime: 2022-03-04 16:21:20
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\utils\auth.js
@@ -11,20 +11,24 @@ import defaultSettings from '@/configs/defaultSettings';
 
 const TokenKey = '@data_access_token';
 const TokenValue =
-  'eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRzIjoiIiwidXNlckFnZW50IjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV09XNjQpIEFwcGxlV2ViS2l0LzUzNy4zNiAoS0hUTUwsIGxpa2UgR2Vja28pIENocm9tZS85OC4wLjQ3NTguODIgU2FmYXJpLzUzNy4zNiIsInRva2VuIjoiIiwiaGFzU2V0UGFzc3dvcmQiOiIiLCJzZXJpYWxWZXJzaW9uVUlEIjoiIiwic3RhZ2UiOjIsInVzZXJDYWNoZVBPSk8iOnsiaWQiOjIwMDI4MywidGVuYW50SWQiOjcyLCJuYW1lIjoi5p2O6I65IiwiYWNjb3VudCI6ImJpZC15aGlZeWtscWJCemtRTXZoMTgxMzI0IiwiZ2VuZGVyIjpudWxsLCJpc0VuYWJsZWQiOjEsImlzVmlzaWJsZSI6bnVsbH0sIm9ubHlMb2dpbiI6IiIsImFjY291bnRPYmoiOnsiYWNjb3VudCI6ImJpZC15aGlZeWtscWJCemtRTXZoMTgxMzI0Iiwibmlja05hbWUiOiLmnY7ojrkiLCJtb2JpbGUiOiIxNzYxMjQ3NjY5MCIsImVtYWlsIjoiIiwid2VjaGF0IjpudWxsLCJkaW5nZGluZyI6IiIsInVzZXJJZCI6MjAwMjgzLCJ0ZW5hbnRJZCI6NzIsImVtcGxveWVlSWQiOjY0OTgsIm93bmVySWQiOjk5LCJyZXNpZGVudElkIjowLCJyZW50ZXJJZCI6MH0sInRlbmFudElkIjo3MiwiY2xpZW50IjoiV0VCIiwiZXhwIjoxNjQ1MjA2MjEyLCJhY2NvdW50IjoiYmlkLXloaVl5a2xxYkJ6a1FNdmgxODEzMjQifQ.HpWmjph8NLV8CYpLA3WwJlP1x0r6CzP2abdEAKAYqgSOVgS-aawVZyH5fz5MibCTkmgPjVUwlydnzxLlQ250uw';
+  'eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRzIjoiIiwidXNlckFnZW50IjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzk5LjAuNDg0NC41MSBTYWZhcmkvNTM3LjM2IiwidG9rZW4iOiIiLCJoYXNTZXRQYXNzd29yZCI6IiIsInNlcmlhbFZlcnNpb25VSUQiOiIiLCJzdGFnZSI6MiwidXNlckNhY2hlUE9KTyI6eyJpZCI6MjAwMjgzLCJ0ZW5hbnRJZCI6NzIsIm5hbWUiOiLmnY7ojrkiLCJhY2NvdW50IjoiYmlkLXloaVl5a2xxYkJ6a1FNdmgxODEzMjQiLCJnZW5kZXIiOm51bGwsImlzRW5hYmxlZCI6MSwiaXNWaXNpYmxlIjpudWxsfSwib25seUxvZ2luIjoiIiwiYWNjb3VudE9iaiI6eyJhY2NvdW50IjoiYmlkLXloaVl5a2xxYkJ6a1FNdmgxODEzMjQiLCJzdGF0ZSI6MCwibmlja05hbWUiOiLmnY7ojrkiLCJtb2JpbGUiOiIxNzYxMjQ3NjY5MCIsImVtYWlsIjoiIiwid2VjaGF0IjpudWxsLCJkaW5nZGluZyI6IiIsImFwcGxlVXNlcklkIjoiIiwidXNlcklkIjoyMDAyODMsInRlbmFudElkIjo3MiwiZW1wbG95ZWVJZCI6NjQ5OCwib3duZXJJZCI6OTksInJlc2lkZW50SWQiOjAsInJlbnRlcklkIjowfSwidGVuYW50SWQiOjcyLCJjbGllbnQiOiJXRUIiLCJleHAiOjE2NDczMzc1MTAsImFjY291bnQiOiJiaWQteWhpWXlrbHFiQnprUU12aDE4MTMyNCJ9.2OiE7NBbl4oWfe2dlirGLtEPvYFOgOBYkVJ3A9VKXnU-Bk5qWHHdvHO9TH6ijbdEqww1vFjvp--GlT1dpELNKw';
 export function getToken() {
   return Cookies.get(TokenKey);
 }
 
 export function setToken(token) {
   return Cookies.set(TokenKey, token || TokenValue, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108'].includes(document.domain) ? document.domain : '.itianding.com',
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
+      ? document.domain
+      : '.itianding.com',
   });
 }
 
 export function removeToken() {
   Cookies.remove(TokenKey, {
-    domain: ['localhost', '127.0.0.1', '192.168.18.108'].includes(document.domain) ? document.domain : '.itianding.com',
+    domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
+      ? document.domain
+      : '.itianding.com',
   });
 }
 

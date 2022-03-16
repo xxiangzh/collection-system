@@ -15,4 +15,8 @@ export const TEMPLATE_TYPE_LIST = [
     label: '律师函模版',
     value: 'lawyer_letter',
   },
+  {
+    label: '零星收款模板',
+    value: 'sporadic',
+  },
 ];
