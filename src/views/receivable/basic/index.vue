@@ -40,6 +40,7 @@
   import DialogGenRec from './component/DialogGenRec.vue';
   import DialogBatch from './component/DialogBatch.vue';
   import { fetch } from './service/interactors.js';
+  import { formatTime } from '@/utils/util';
 
   // import DialogForm from './component/DialogForm.vue';
   // import DialogPrint from './component/DialogPrint.vue';
@@ -118,14 +119,15 @@
                 if (act === 'confirm') {
                   await fetch(
                     {
-                      businessCode: 0,
+                      businessCode: 100101,
                       chargeObjectList: [row],
                       projectId: useProject().projectId,
-                      receivableMonth: row.receivableMonth,
+                      // receivableMonth: formatTime(new Date()),
+                      receivableMonth: '2022-02-01',
                     },
                     'recoil'
                   );
-                  this.uData = { ...row, dialogAction: action };
+                  this.uData = { ...row, dialogAction: action, receivableMonth: '2022-02-01', projectId: useProject().projectId };
                   this.dialogGenRecShow = true;
                 }
                 done();
