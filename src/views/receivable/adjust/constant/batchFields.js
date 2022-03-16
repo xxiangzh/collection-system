@@ -32,6 +32,19 @@ export const FIELD_LIST = [
       disabled: true,
     },
   },
+  {
+    label: '收费项',
+    value: 'productId',
+    type: 'select',
+    list: 'feeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   label: '楼栋单元',
   //   value: 'buildingId',
@@ -54,6 +67,18 @@ export const FIELD_LIST = [
   //   },
   // },
   {
+    label: '应收月份',
+    value: 'receivableMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: true,
+      filterable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+    },
+  },
+  {
     label: '收费对象',
     value: 'chargeObjectName',
     type: 'input',
@@ -61,19 +86,7 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '收费项',
-    value: 'productId',
-    type: 'select',
-    list: 'feeList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+
   {
     type: 'button',
     className: 'form-item--btns',
@@ -106,32 +119,14 @@ export const COLUMNS = [
     prop: 'productName',
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '应收金额',
-  //   prop: 'amount',
-  //   showOverflowTooltip: true,
-  // },
   {
-    label: '调整前应收金额',
-    prop: 'receivableAmountBefore',
+    label: '应收金额',
+    prop: 'amount',
     showOverflowTooltip: true,
-    minWidth: 140,
   },
   {
-    label: '调整金额',
-    prop: 'adjustAmount',
+    label: '欠费金额',
+    prop: 'balanceAmount',
     showOverflowTooltip: true,
-    minWidth: 140,
   },
-  {
-    label: '调整后应收金额',
-    prop: 'receivableAmountAfter',
-    showOverflowTooltip: true,
-    minWidth: 140,
-  },
-  // {
-  //   label: '调整金额',
-  //   prop: 'adjustAmount',
-  //   showOverflowTooltip: true,
-  // },
 ];

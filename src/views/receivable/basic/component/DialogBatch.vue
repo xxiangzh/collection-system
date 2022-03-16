@@ -114,14 +114,24 @@
       ...mapActions('selects', ['getSelectData']),
 
       handleCheckChange(data, checked, indeterminate) {
-        console.log(data, checked, indeterminate);
-        console.log(this.$refs.chargeObjTree.getCheckedNodes(true));
-        console.log(this.$refs.chargeObjTree.store);
-        this.loadNode({ level: 1, id: 1, data });
-        this.$refs.chargeObjTree.store.nodesMap[data.id].expanded = true;
+        if(checked) {
+          if(this.$refs.chargeObjTree.store.nodesMap[data.id].level === 1) {
+            this.$refs.chargeObjTree.store.nodesMap[data.id].loadData(() => {
+              this.$refs.chargeObjTree.store.nodesMap[data.id].expanded = true;
+              let { childNodes } = this.$refs.chargeObjTree.store.nodesMap[data.id]
+              this.$refs.chargeObjTree.setCheckedNodes([ 
+                ...this.$refs.chargeObjTree.getCheckedNodes(true),
+                ...childNodes.map(item => {
+                  return {...item.data};
+                })
+              ])
+            })
+          } else {
+            console.log('ddd', data);
+          }
+        }
       },
       async loadNode(node, resolve) {
-        console.log(node);
         switch (node.level) {
           // 楼栋
           case 0:
@@ -198,6 +208,8 @@
 
       // 处理表单点击事件
       handleClick(evName) {
+        console.log(111, this.$refs.chargeObjTree.getCheckedNodes(true));
+
         switch (evName) {
           case 'save':
             this.formData.ref.validate((valid) => {
