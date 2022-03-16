@@ -48,10 +48,6 @@
                 </template>
               </template>
             </template>
-            <!-- <el-form-item>
-              <template slot="label"> <el-checkbox style="margin-right: 10px" />垃圾处理费 </template>
-              <el-input type="text" />
-            </el-form-item> -->
         </el-form>
       </template>
       <span slot="footer" class="dialog-footer">
@@ -86,8 +82,7 @@
         dialogVisible: true,
         listTypeInfo: {},
         form: {
-          // startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-          startTime: '2022-02-01',
+          startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
           chargeProducts: []
         },
         formData: {
@@ -176,8 +171,7 @@
       switch (this.updateRow.dialogAction) {
         case 'generate-receivables':
           this.form = {
-            // startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-            startTime: '2022-02-01',
+            startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
             chargeProducts: [],
             ...this.updateRow,
           }
