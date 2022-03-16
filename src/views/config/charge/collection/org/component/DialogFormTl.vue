@@ -109,9 +109,9 @@
         projectName: useProject().projectName,
       };
       let arr = this.form.rsaPubUrl.split('/');
-      this.rsaPubUrl = [{ name: arr[arr.length - 1], url: this.form.rsaPubUrl }];
+      this.rsaPubUrl = arr.length ? [{ name: arr[arr.length - 1], url: this.form.rsaPubUrl }] : [];
       arr = this.form.rsaPfxUrl.split('/');
-      this.rsaPfxUrl = [{ name: arr[arr.length - 1], url: this.form.rsaPfxUrl }];
+      this.rsaPfxUrl = arr.length ? [{ name: arr[arr.length - 1], url: this.form.rsaPfxUrl }] : [];
     },
     methods: {
       ...mapActions('upload', ['upload']),
