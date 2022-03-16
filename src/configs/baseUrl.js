@@ -14,8 +14,8 @@ const baseUrl = () => {
     case 'mock':
       return '';
     default:
-      return 'https://gateway-test.itianding.com';
-    // return 'http://120.79.150.108:8040';
+      // return 'https://gateway-test.itianding.com';
+      return 'http://120.79.150.108:8040';
   }
 };
 
