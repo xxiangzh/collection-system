@@ -4,8 +4,8 @@
     <el-button @click="handleAction('WXPushBatch')">公众号推送</el-button>
     <el-button @click="handleAction('SMSPushBatch')">短信推送</el-button> -->
     <!-- <el-button @click="handleAction('SMSPushBatch')">导出</el-button> -->
-    <!-- <el-button @click="handleAction('batchRecoil')" type="primary">批量反冲</el-button>
-    <el-button @click="handleAction('batchGenRec')" type="primary">批量生成应收</el-button> -->
+    <el-button @click="handleAction('batchRecoil')" type="primary">批量反冲</el-button>
+    <el-button @click="handleAction('batchGenRec')" type="primary">批量生成应收</el-button>
   </div>
 </template>
 
