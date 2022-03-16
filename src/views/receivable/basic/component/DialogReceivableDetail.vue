@@ -188,6 +188,12 @@
             minWidth: '120',
           },
           {
+            label: '初始基本费',
+            prop: 'initAmount',
+            showOverflowTooltip: true,
+            minWidth: '110',
+          },
+          {
             label: '基本费',
             prop: 'productPayableAmount',
             showOverflowTooltip: true,
@@ -419,6 +425,26 @@
         this.activeRow = row;
         this.setCurrent(this.activeRow);
         this.tableDetailData = row?.billItems || [];
+        this.handleTableDetailData();
+      },
+
+      // 获取每行的初始基本费并塞入到tableDetailData中
+      // TODO: initAmount 初始基本费后端让使用单独接口 逐个获取。个人感觉不合理，待后续优化
+      handleTableDetailData() {
+        this.tableDetailData.map(async (row) => {
+          const data = await fetch(
+            {
+              productId: row.productId,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              receivableMonth: this.activeRow.receivableMonth,
+            },
+            'getInitAmount'
+          );
+          this.$set(row, 'initAmount', data?.amount || '-');
+          return row;
+        });
       },
 
       // 设置行状态
