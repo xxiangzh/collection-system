@@ -26,12 +26,12 @@
             <template v-for="(item, index) in form.chargeProducts">
               <template v-if="item.feeRuleId !== '5'">
                 <template v-if="item.isEnergy">
-                  <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amount`">
+                  <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
                     <template slot="label">
                       <el-checkbox style="margin-right: 10px" @change="val => checkFeeItem(val, item)" v-if="!isDisabled"/>
                         {{ item.name }}
                     </template>
-                    <el-input type="text" disabled v-model="form.chargeProducts[index].amount" />
+                    <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
                     <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
                   </el-form-item>
                 </template>
@@ -41,7 +41,7 @@
                       <el-checkbox style="margin-right: 10px" @change="val => checkFeeItem(val, item)" v-if="!isDisabled"/>
                         {{ item.name }}
                     </template>
-                    <el-input type="text" v-model="form.chargeProducts[index].amount" :disabled="isDisabled"/>
+                    <el-input type="text" v-model="form.chargeProducts[index].amountNew" :disabled="isDisabled"/>
                     <el-checkbox v-if="!isDisabled" style="margin-left: 8px" v-model="form.chargeProducts[index].autoRatio">按比例生成</el-checkbox>
                     <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.price }}元 / 月</span></div>
                   </el-form-item>
@@ -212,24 +212,13 @@
                 await fetch({
                   projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth,
                   chargeProducts: this.isDisabled
-                  ? this.form.chargeProducts.map(item => {
-                      const { amount, currentPeriodReading, usage } = item
-                      return {
-                        ...item,
-                        amountNew: amount,
-                        currentPeriodReadingNew: currentPeriodReading,
-                        usageNew: usage,
-                      }
-                    })
+                  ? this.form.chargeProducts
                   : this.checkList.map(item => {
                       const { 
-                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName
+                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName, amountNew, currentPeriodReadingNew, usageNew
                       } = this.form.chargeProducts.find(i => i.id === item)
                       return {
-                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName,
-                        amountNew: amount,
-                        currentPeriodReadingNew: currentPeriodReading,
-                        usageNew: usage,
+                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName, amountNew, currentPeriodReadingNew, usageNew
                       }
                   }),
                 }, this.isDisabled ? 'wholeCreate' : 'sectionCreate');
@@ -251,9 +240,13 @@
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
             this.form.chargeProducts = data.map(item => {
+              const { amount, currentPeriodReading, usage } = item
               return {
                 ...item,
-                autoRatio: item?.autoRatio || false
+                autoRatio: item?.autoRatio || false,
+                amountNew: amount,
+                currentPeriodReadingNew: currentPeriodReading,
+                usageNew: usage,
               }
             })
             break;

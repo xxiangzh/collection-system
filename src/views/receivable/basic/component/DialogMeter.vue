@@ -18,10 +18,10 @@
         @handleClick="handleClick"
         label-width="80px"
       >
-        <template v-slot:form-currentPeriodReading>
+        <template v-slot:form-currentPeriodReadingNew>
           <el-input
             type="text"
-            :value="form.currentPeriodReading"
+            :value="form.currentPeriodReadingNew"
             @input="curReadingInput"
           />
         </template>
@@ -55,7 +55,7 @@
         formData: {
           ref: null,
           rules: {
-            currentPeriodReading: [{
+            currentPeriodReadingNew: [{
               validator: (rule, value, callback) => {
                 if(value < this.form.priorPeriodReading) {
                   callback(new Error('本期读数不能小于上期读数'))
@@ -77,13 +77,13 @@
             },
             {
               label: '本期读数',
-              value: 'currentPeriodReading',
+              value: 'currentPeriodReadingNew',
               type: 'slot',
               required: true,
             },
             {
               label: '用量',
-              value: 'usage',
+              value: 'usageNew',
               type: 'input',
               el: {
                 disabled: true,
@@ -91,7 +91,7 @@
             },
             {
               label: '金额',
-              value: 'amount',
+              value: 'amountNew',
               type: 'input',
               required: true,
               el: {
@@ -103,17 +103,17 @@
       };
     },
     watch: {
-      'form.currentPeriodReading': {
+      'form.currentPeriodReadingNew': {
         // el-input的input事件无法加防抖，只能进行监控
         handler: debounce(async function(val) {
           if(val) {
-            this.form.amount = ''
-            this.formData.ref.clearValidate('amount')
+            this.form.amountNew = ''
+            this.formData.ref.clearValidate('amountNew')
             const data = await fetch({
               ...this.form,
-              currentPeriodReading: this.form.currentPeriodReading
+              currentPeriodReading: this.form.currentPeriodReadingNew
             }, 'calProductAmount');
-            this.form.amount = numberToFixed(data, 2)
+            this.form.amountNew = numberToFixed(data, 2)
           }
         }, 150)
       }
@@ -127,12 +127,12 @@
     methods: {
       async curReadingInput(val) {
         if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
-          this.form.currentPeriodReading = formatDecimal(val, 2, '+')
-          this.form.usage = !(this.form.currentPeriodReading - this.form.priorPeriodReading < 0) ? numberToFixed(this.form.currentPeriodReading - this.form.priorPeriodReading, 2) : numberToFixed(0, 2)
+          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+')
+          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0) ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2) : numberToFixed(0, 2)
         } else if(val === '') {
-          this.form.currentPeriodReading = ''
-          this.form.amount = ''
-          this.form.usage = ''
+          this.form.currentPeriodReadingNew = ''
+          this.form.amountNew = ''
+          this.form.usageNew = ''
         } 
       },
       // 处理表单点击事件
