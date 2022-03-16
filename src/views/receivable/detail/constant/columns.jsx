@@ -40,15 +40,19 @@ export const COLUMNS = [
     prop: 'price',
     width: 150,
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>
-        {Array.isArray(JSON.parse(row.price))
-          ? JSON.parse(row.price)
-              .map((el) => el.price)
-              .join(',')
-          : row.price ?? '-'}
-      </span>
-    ),
+    render: (h, { row }) => {
+      if (row.price.indexOf(',') > -1) {
+        return h(
+          'span',
+          {},
+          JSON.parse(row.price)
+            .map((el) => el.price)
+            .join(',')
+        );
+      } else {
+        return h('span', {}, row.price);
+      }
+    },
   },
   {
     label: '客户身份',

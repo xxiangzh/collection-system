@@ -17,6 +17,10 @@
     <dialog-advance v-if="dialogAdvanceShow" v-model="dialogAdvanceShow" :update-row="uData"></dialog-advance>
     <!-- 违约金 -->
     <dialog-liquidated v-if="dialogLiquidatedShow" v-model="dialogLiquidatedShow" :update-row="uData"></dialog-liquidated>
+    <!-- 生成应收 -->
+    <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
+    <!-- 批量反冲与批量生成应收 -->
+    <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
     <!-- 推送弹窗 -->
@@ -25,6 +29,7 @@
 </template>
 
 <script>
+  import { useProject } from '@/hooks/event/useProject';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -32,6 +37,10 @@
   import AdvanceConfig from './component/AdvanceConfig.vue';
   import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvance from './component/DialogAdvance.vue';
+  import DialogGenRec from './component/DialogGenRec.vue';
+  import DialogBatch from './component/DialogBatch.vue';
+  import { fetch } from './service/interactors.js';
+
   // import DialogForm from './component/DialogForm.vue';
   // import DialogPrint from './component/DialogPrint.vue';
 
@@ -43,6 +52,8 @@
       AdvanceConfig,
       DialogLiquidated,
       DialogAdvance,
+      DialogGenRec,
+      DialogBatch,
       // DialogForm,
       // DialogPrint,
       pageOperation,
@@ -56,6 +67,8 @@
         dialogLiquidatedShow: false,
         dialogReceivableShow: false,
         advanceConfigShow: false,
+        dialogGenRecShow: false,
+        dialogBatchShow: false,
         uData: null,
       };
     },
@@ -91,6 +104,42 @@
           case 'advance-balance':
             this.uData = { ...row };
             this.dialogAdvanceShow = true;
+            break;
+          case 'recoil': // 反冲
+            const tips =
+              '执行反冲后，此账单将作废，实收金额将冻结，并在新账单生成后转入并结算；为避免应收遗漏，请在反冲后立即重新生成应收，确认此操作吗？';
+            this.$confirm(tips, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+              roundButton: true,
+              beforeClose: async (act, instance, done) => {
+                if (act === 'confirm') {
+                  await fetch(
+                    {
+                      businessCode: 0,
+                      chargeObjectList: [row],
+                      projectId: useProject().projectId,
+                      receivableMonth: row.receivableMonth,
+                    },
+                    'recoil'
+                  );
+                  this.uData = { ...row, dialogAction: action };
+                  this.dialogGenRecShow = true;
+                }
+                done();
+              },
+            });
+            break;
+          case 'generate-receivables': // 生成应收
+            this.uData = { ...row, dialogAction: action, projectId: useProject().projectId };
+            this.dialogGenRecShow = true;
+            break;
+          case 'batchRecoil': // 批量反冲
+          case 'batchGenRec': // 批量生成应收
+            this.uData = { ...row, dialogAction: action, projectId: useProject().projectId };
+            this.dialogBatchShow = true;
             break;
           // case 'SMSPush':
           // case 'WXPush':

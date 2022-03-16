@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-15 10:16:12
- * @LastEditTime: 2022-02-14 14:01:11
+ * @LastEditTime: 2022-03-16 10:07:08
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\constant\columns.jsx

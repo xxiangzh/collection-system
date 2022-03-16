@@ -105,8 +105,7 @@
     methods: {
       // 文件上传前校验
       handleBeforUpload(file) {
-        if (!this.acceptList.includes(file.type)) {
-          console.log(file.type);
+        if (this.acceptList.length > 0 && !this.acceptList.includes(file.type)) {
           this.$message.error(this.acceptListMessage);
           return false;
         }

@@ -107,7 +107,7 @@ export const FIELD_LIST_BASIC_MESSAGE = [
 export const FIELD_LIST_DETAIL_MESSAGE = [
   {
     label: '合同编号',
-    value: 'no',
+    value: 'contractNo',
     type: 'input',
     required: true,
     el: {
@@ -361,5 +361,19 @@ export const FIELD_LIST_RENTER = [
     el: {
       clearable: true,
     },
+  },
+]
+export const CALCULATE_WAY = [
+  {
+    label: '总价',
+    value: 1
+  },
+  {
+    label: '按面积',
+    value: 2
+  },
+  {
+    label: '按用量',
+    value: 3
   },
 ]

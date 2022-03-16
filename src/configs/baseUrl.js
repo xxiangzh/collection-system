@@ -7,11 +7,15 @@ const baseUrl = () => {
       return 'https://bop-gateway-uat.itianding.com';
     case 'test':
       return 'https://gateway-test.itianding.com';
+    case 'integration':
+      return 'http://120.79.150.108:3100';
+    case 'development':
+      return 'http://120.79.150.108:8040';
     case 'mock':
       return '';
     default:
-      // return 'https://gateway-test.itianding.com';
-      return 'http://192.168.18.108:8004';
+      return 'https://gateway-test.itianding.com';
+    // return 'http://120.79.150.108:8040';
   }
 };
 
@@ -40,6 +44,8 @@ export const unifiedURI = () => {
       return 'http://portal-uat.itianding.com/';
     case 'test':
       return 'http://portal-test.itianding.com/';
+    case 'integration':
+      return 'http://192.168.18.106:6006/';
     case 'development':
     case 'localhost':
       return 'http://192.168.18.108:6006/';

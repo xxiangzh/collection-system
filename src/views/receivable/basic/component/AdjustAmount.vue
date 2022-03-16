@@ -28,6 +28,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST_ADJUST, FIELD_LIST_LIQUIDATED, FIELD_LIST_REFUND, BTN_LIST } from '../constant/fields.jsx';
+
   import { fetch } from '../service/interactors';
 
   export default {
@@ -81,6 +82,10 @@
       };
       switch (this.updateRow.type) {
         case 'adjust':
+          this.formModel = {
+            ...this.formModel,
+            ...this.updateRow,
+          };
           this.formData.fieldList = FIELD_LIST_ADJUST;
           break;
         case 'liquidated':

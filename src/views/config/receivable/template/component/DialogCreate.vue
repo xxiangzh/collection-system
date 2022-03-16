@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleClick('cancel')"
-    title="新建模板"
+    :title="title"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogData.show"
@@ -123,6 +123,11 @@
           tplContentHtml,
         };
       }
+    },
+    computed: {
+      title() {
+        return this.dialogData?.isEdit ? '修改模板' : '修改模板';
+      },
     },
 
     watch: {},

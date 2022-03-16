@@ -429,6 +429,7 @@
       },
 
       // 获取每行的初始基本费并塞入到tableDetailData中
+      // TODO: initAmount 初始基本费后端让使用单独接口 逐个获取。个人感觉不合理，待后续优化
       handleTableDetailData() {
         this.tableDetailData.map(async (row) => {
           const data = await await fetch(
@@ -445,22 +446,6 @@
           return row;
         });
       },
-
-      // // 点击单行获取初始基本费
-      // async getInitAmountFn(row) {
-      //   const { billDetails } = await fetch(
-      //     {
-      //       productId: row.productId,
-      //       chargeObjectId: this.form.chargeObjectId,
-      //       chargeObjectType: this.form.chargeObjectType,
-      //       projectId: this.form.projectId,
-      //       receivableMonth: this.activeRow.receivableMonth,
-      //     },
-      //     'getInitAmount'
-      //   );
-      //   // this.tableDetailData = billDetails;
-      //   // this.setCurrent(this.activeRow);
-      // },
 
       // 设置行状态
       setCurrent(row) {

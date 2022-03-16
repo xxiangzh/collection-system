@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="470px"
   >
     <div class="link-dialog">
       <elm-form
@@ -15,7 +15,7 @@
         :rules="formData.rules"
         :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
-        label-width="120px"
+        label-width="140px"
         @handleClick="handleClick"
       >
         <template v-slot:form-generateTime>
