@@ -432,7 +432,7 @@
       // TODO: initAmount 初始基本费后端让使用单独接口 逐个获取。个人感觉不合理，待后续优化
       handleTableDetailData() {
         this.tableDetailData.map(async (row) => {
-          const data = await await fetch(
+          const data = await fetch(
             {
               productId: row.productId,
               chargeObjectId: this.form.chargeObjectId,
@@ -442,7 +442,7 @@
             },
             'getInitAmount'
           );
-          row.initAmount = data;
+          this.$set(row, 'initAmount', data?.amount || '-');
           return row;
         });
       },
