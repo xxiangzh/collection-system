@@ -71,7 +71,7 @@
         dialogGenRecShow: false,
         dialogBatchShow: false,
         uData: null,
-        projectId: '',
+        projectId: useProject().projectId,
       };
     },
     methods: {
