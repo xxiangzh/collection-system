@@ -144,6 +144,18 @@
             showOverflowTooltip: true,
           },
           {
+            label: '应收开始日期',
+            prop: 'startTime',
+            minWidth: '90',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收截止日期',
+            prop: 'endTime',
+            minWidth: '90',
+            showOverflowTooltip: true,
+          },
+          {
             label: '基本费',
             prop: 'totalProductPayableAmount',
             showOverflowTooltip: true,
