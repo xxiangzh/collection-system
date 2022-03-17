@@ -174,7 +174,6 @@
                   ...item,
                   name: `${item.buildingUnitName}-${item.roomNo}`,
                   chargeObjectName: `${item.buildingUnitName}-${item.roomNo}`,
-                  chargeObjectId: item.id,
                   leaf: true,
                 };
               })
