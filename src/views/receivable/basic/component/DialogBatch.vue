@@ -134,18 +134,18 @@
           children: cList.map((item) => {
             return {
               ...item,
-              name: `${item.buildingUnitName}-${item.roomNo}`,
-              chargeObjectName: `${item.buildingUnitName}-${item.roomNo}`,
+              name: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
+              chargeObjectName: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
               leaf: true,
             };
           })
         }
       }))
-      this.treeData = [{ name: '全部', id: 1, children: finalBuildList }]
+      this.treeData = [{ name: '全部', id: '全部', children: finalBuildList.filter(i => i.children.length > 0) }]
       this.$nextTick(() => {
         this.treeLoading = false
         this.treeShow = finalBuildList.length !== 0
-        this.$refs.chargeObjTree.store.nodesMap[1].expanded = true
+        this.$refs.chargeObjTree.store.nodesMap['全部'].expanded = true
       })
     },
     methods: {
