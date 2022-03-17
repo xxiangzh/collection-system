@@ -85,6 +85,7 @@
             this.formData.data.customerType = '';
             this.listTypeInfo.spaceList = [];
             this.listTypeInfo.customerList = [];
+            this.$emit('update:projectId', val)
             break;
           case 'chargeObjectId':
             const data = this.listTypeInfo.spaceList[val];
