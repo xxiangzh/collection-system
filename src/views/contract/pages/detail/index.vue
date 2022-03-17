@@ -220,6 +220,8 @@
                 validEndTime: item.endDate,
                 type: this.formData.data.tenantList[this.formData.data.renterId].type,
                 name: item.ownerName,
+                spaceId: item.chargeObjectId,
+                spaceType: item.chargeObjectType,
                 ...item,
               };
             }),
