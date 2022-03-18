@@ -32,7 +32,7 @@
       <div style="padding: 25px 40px 0 40px">
         <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
-          <el-form-item prop="comment" :rules="{ required: formData.data.checkResult, message: `请输入审核意见` }">
+          <el-form-item prop="comment">
             <el-input type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
           </el-form-item>
         </el-form>
@@ -48,7 +48,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
-  import { diffDate, formatTime } from '@/utils/util';
+  import { diffDate, formatTime, deepClone } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
 
   export default {
@@ -164,6 +164,11 @@
             };
           }),
         });
+        const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data
+        this.$set(this.formData, 'data', {
+          ...this.formData.data,
+          _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId }
+        })
       },
       beforeSubmit(checkResult) {
         this.formData.data.checkResult = checkResult;

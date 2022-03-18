@@ -119,14 +119,6 @@
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
                   }}
-                  picker-options={{
-                    disabledDate: (time) => {
-                      return (
-                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
-                        (row.endDate && time.getTime() > new Date(row.endDate).getTime())
-                      );
-                    },
-                  }}
                 />
               </el-form-item>
             ),
@@ -155,14 +147,6 @@
                   onInput={(val) => {
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
-                  }}
-                  picker-options={{
-                    disabledDate: (time) => {
-                      return (
-                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
-                        (row.startDate && time.getTime() < new Date(row.startDate).getTime())
-                      );
-                    },
                   }}
                 />
               </el-form-item>
@@ -264,12 +248,23 @@
                   <el-input
                     disabled={this.$route.meta.typeName === 'detail'}
                     value={row[column.property]}
+                    onBlur={(e) =>
+                      this.$set(
+                        row,
+                        column.property,
+                        numberToFixed(
+                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
+                          2
+                        )
+                      )
+                    }
                     onInput={(val) => {
-                      if ((val !== '-' && isNum(val)) || val === '') {
-                        this.$set(this.formData.data.items[$index], column.property, val !== '' ? Number(val) : val);
+                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
+                        this.$set(this.formData.data.items[$index], column.property, formatDecimal(val, 2, '+'));
                         this.calPrice(row, $index);
                       }
                     }}
+                    
                   />
                 </el-form-item>
               ) : (
@@ -375,9 +370,6 @@
     },
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
-      if (this.formData.data.projectId) {
-        console.log(this.formData);
-      }
     },
   };
 </script>
