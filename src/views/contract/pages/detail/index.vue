@@ -137,6 +137,7 @@
         );
         this.$set(this.formData, 'data', {
           ...data,
+          penalRatePercent: Number((data.penalRate * 100).toPrecision(12)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {

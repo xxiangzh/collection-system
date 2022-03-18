@@ -53,7 +53,7 @@
           placeholder="请输入违约金比例"
           type="number"
           :value="formData.data.penalRatePercent"
-          @input="(val) => val.length < 9 && $set(formData.data, 'penalRate', val / 100)"
+          @input="(val) => val.length < 9 && ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))"
         >
           <template slot="append">%</template>
         </el-input>
@@ -139,11 +139,6 @@
       'formData.data.isAutoRenew': {
         handler(val) {
           this.showAutoRenewTerm(val);
-        },
-      },
-      'formData.data.penalRate': {
-        handler(val) {
-          this.$set(this.formData.data, 'penalRatePercent', val * 100);
         },
       },
     },
