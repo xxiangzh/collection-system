@@ -8,7 +8,12 @@
             <li>广州银联</li>
             <li
               >{{ uData.isEnabledName
-              }}<el-switch v-model="uData.isEnabled" class="ml-10" @change="handleSwitchChange(0)" :disabled="!uData.id">
+              }}<el-switch
+                v-model="uData.isEnabled"
+                class="ml-10"
+                @change="handleSwitchChange(uData)"
+                :disabled="!uData.id || bankData.isEnabled || TLData.isEnabled"
+              >
               </el-switch
             ></li>
           </ul>
@@ -39,7 +44,12 @@
             <li>金融联</li>
             <li
               >{{ bankData.isEnabledName }}
-              <el-switch v-model="bankData.isEnabled" class="ml-10" @change="handleSwitchChange(1)" :disabled="!bankData.id">
+              <el-switch
+                v-model="bankData.isEnabled"
+                class="ml-10"
+                @change="handleSwitchChange(bankData)"
+                :disabled="!bankData.id || TLData.isEnabled || uData.isEnabled"
+              >
               </el-switch
             ></li>
           </ul>
@@ -82,7 +92,12 @@
             <li>通联</li>
             <li
               >{{ TLData.isEnabledName }}
-              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(2)" :disabled="!TLData.id">
+              <el-switch
+                v-model="TLData.isEnabled"
+                class="ml-10"
+                @change="handleSwitchChange(TLData)"
+                :disabled="!TLData.id || bankData.isEnabled || uData.isEnabled"
+              >
               </el-switch
             ></li>
           </ul>
@@ -225,35 +240,11 @@
         this.TLData = { ...this.TLData, ...collectionTime };
       },
       // 启动禁用
-      handleSwitchChange(val) {
-        if (val === 0) {
-          if (this.bankData?.id) this.bankData.isEnabled = !this.uData.isEnabled;
-          if (this.TLData?.id) this.TLData.isEnabled = !this.uData.isEnabled;
-        } else if (val === 1) {
-          if (this.uData?.id) this.uData.isEnabled = !this.bankData.isEnabled;
-          if (this.TLData?.id) this.TLData.isEnabled = !this.bankData.isEnabled;
-        } else {
-          if (this.uData?.id) this.uData.isEnabled = !this.TLData.isEnabled;
-          if (this.bankData?.id) this.bankData.isEnabled = !this.TLData.isEnabled;
-        }
-        if (this.uData.id) {
-          this.handleSave({
-            params: this.uData,
-            isNoTooltip: true,
-          });
-        }
-        if (this.bankData.id) {
-          this.handleSave({
-            params: this.bankData,
-            isNoTooltip: true,
-          });
-        }
-        if (this.TLData.id) {
-          this.handleSave({
-            params: this.TLData,
-            isNoTooltip: true,
-          });
-        }
+      handleSwitchChange(obj) {
+        this.handleSave({
+          params: obj,
+          isNoTooltip: true,
+        });
         this.$message.success('设置成功');
       },
       /**
