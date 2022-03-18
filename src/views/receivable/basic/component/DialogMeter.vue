@@ -36,8 +36,9 @@
 
 <script lang="jsx">
   import { fetch } from '../service/interactors';
-  import { numberToFixed, formatDecimal, debounce } from '@/utils/util';
+  import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
   import { isNum } from '@/utils/validate';
+  import { mapState } from 'vuex';
 
   export default {
     name: 'DialogForm',
@@ -124,6 +125,9 @@
         ...this.updateRow,
       }
     },
+    computed: {
+      ...mapState('user', ['userData']),
+    },
     methods: {
       async curReadingInput(val) {
         if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
@@ -139,8 +143,18 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            this.formData.ref.validate((valid) => {
+            this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const { meterReadingId, endTime, projectId, buildingId, chargeObjectId, chargeObjectType, productId, priorPeriodReading, magnification, amount, receivableMonth } = this.form
+                await fetch({
+                  meterReadingId, endTime, projectId, buildingId, chargeObjectId, chargeObjectType, productId, priorPeriodReading, magnification, amount, receivableMonth,
+                  currentPeriodReading: this.form.currentPeriodReadingNew,
+                  currentPeriodUsage: this.form.usageNew,
+                  receivableAmount: this.form.amountNew,
+                  readingTime: formatTime(new Date()),
+                  readingSource: 'PC',
+                  readingBy: this.userData.userName
+                }, 'handworkInput')
                 this.$emit('update:meterData', this.form);
                 this.$emit('input', false);
               }

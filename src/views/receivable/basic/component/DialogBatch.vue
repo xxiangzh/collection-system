@@ -150,7 +150,10 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      checkChange() {
+      checkChange(data, checked) {
+        if(data.id === '全部') {
+          this.form.whole = checked
+        }
         this.form.chargeObjects = this.$refs.chargeObjTree.getCheckedNodes(true)
         this.formData.ref.validateField('chargeObjects')
       },
@@ -160,6 +163,9 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                if(this.form.whole === true) {
+                  this.form.chargeObjects = []
+                }
                 await fetch(this.form, 'batchCreate')
                 this.$message.success('生成成功')
                 this.$emit('input', false);
