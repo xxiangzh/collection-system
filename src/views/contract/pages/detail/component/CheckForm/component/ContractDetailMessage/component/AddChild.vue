@@ -159,6 +159,7 @@
         const PromiseBuilding = this.getSelectData({
           params: { projectId: this.projectId },
           apiName: 'buildingsList',
+          alias: { label: ['name', 'unitName'], value: 'id' },
         });
         const PromisePlanhouse = this.getSelectData({
           params: { projectId: this.projectId },
