@@ -43,7 +43,7 @@
                     </template>
                     <el-input type="text" v-model="form.chargeProducts[index].amountNew" :disabled="isDisabled || form.chargeProducts[index].autoRatio"/>
                     <el-checkbox v-if="!isDisabled" style="margin-left: 8px" v-model="form.chargeProducts[index].autoRatio" @change="v => proportionalCal(v, index)">按比例生成</el-checkbox>
-                    <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.price }}元 / 月</span></div>
+                    <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div>
                   </el-form-item>
                 </template>
               </template>
@@ -188,7 +188,7 @@
       proportionalCal(val, index) {
         if(val) {
           const days = new Date(new Date(this.form.startTime).getFullYear(), new Date(this.form.startTime).getMonth()+1, 0).getDate()
-          this.form.chargeProducts[index].amountNew = numberToFixed(this.form.chargeProducts[index].price * new Date(this.form.endTime).getDate() / days, 2)
+          this.form.chargeProducts[index].amountNew = numberToFixed(this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate() / days, 2)
         }
       },
       checkFeeItem(val, item) {
