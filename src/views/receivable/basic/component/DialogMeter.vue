@@ -159,7 +159,8 @@
                   readingSource: 'PC',
                   readingBy: this.userData.userName
                 }, 'handworkInput')
-                this.$emit('update:meterData', this.form);
+                const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form
+                this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id });
                 this.$emit('input', false);
               }
             });
