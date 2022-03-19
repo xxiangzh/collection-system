@@ -83,6 +83,7 @@
         listTypeInfo: {},
         form: {
           startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
+          endTime: formatTime(new Date, '{y}-{m}-{d}'),
           chargeProducts: []
         },
         formData: {
