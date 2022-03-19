@@ -173,12 +173,12 @@
         ...this.form,
         ...this.updateRow,
       }
+      this.handleEvent('endTime')
       switch (this.updateRow.dialogAction) {
         case 'generate-receivables':
           this.dialogTitle = '手动生成应收';
           break;
         case 'recoil':
-          this.handleEvent('endTime')
           this.dialogTitle = '重新生成应收';
           break;
         default:
