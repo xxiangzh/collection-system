@@ -51,7 +51,7 @@
         </el-form>
       </template>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')">生成应收</el-button>
+        <el-button type="primary" @click="handleClick('save')" :disabled="form.chargeProducts.length === 0">生成应收</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
@@ -234,6 +234,9 @@
         switch (ev) {
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
+            if(data.length === 0) {
+              this.$message.error('当前收费对象没有收费项')
+            }
             this.form.chargeProducts = data.map((item, index) => {
               const { amount, currentPeriodReading, usage } = item
               return {
