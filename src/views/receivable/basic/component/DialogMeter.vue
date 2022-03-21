@@ -52,7 +52,11 @@
       return {
         dialogVisible: true,
         listTypeInfo: {},
-        form: {},
+        form: {
+          currentPeriodReadingNew: '',
+          amountNew: '',
+          usageNew: ''
+        },
         formData: {
           ref: null,
           rules: {
@@ -60,6 +64,8 @@
               validator: (rule, value, callback) => {
                 if(value < this.form.priorPeriodReading) {
                   callback(new Error('本期读数不能小于上期读数'))
+                } else if (value < this.form.currentPeriodReading) {
+                  callback(new Error('本期读数不能小于原来读数'))
                 } else {
                   callback()
                 }
@@ -108,13 +114,13 @@
         // el-input的input事件无法加防抖，只能进行监控
         handler: debounce(async function(val) {
           if(val) {
-            this.form.amountNew = ''
             this.formData.ref.clearValidate('amountNew')
+            const { roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId } = this.form
             const data = await fetch({
-              ...this.form,
-              currentPeriodReading: this.form.currentPeriodReadingNew
+              roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId,
+              currentPeriodReading: val
             }, 'calProductAmount');
-            this.form.amountNew = numberToFixed(data, 2)
+            this.form.amountNew = data > 0 ? numberToFixed(data, 2) : ''
           }
         }, 150)
       }
@@ -155,7 +161,8 @@
                   readingSource: 'PC',
                   readingBy: this.userData.userName
                 }, 'handworkInput')
-                this.$emit('update:meterData', this.form);
+                const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form
+                this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id });
                 this.$emit('input', false);
               }
             });

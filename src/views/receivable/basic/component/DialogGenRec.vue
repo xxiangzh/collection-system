@@ -43,7 +43,7 @@
                     </template>
                     <el-input type="text" v-model="form.chargeProducts[index].amountNew" :disabled="isDisabled || form.chargeProducts[index].autoRatio"/>
                     <el-checkbox v-if="!isDisabled" style="margin-left: 8px" v-model="form.chargeProducts[index].autoRatio" @change="v => proportionalCal(v, index)">按比例生成</el-checkbox>
-                    <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.price }}元 / 月</span></div>
+                    <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div>
                   </el-form-item>
                 </template>
               </template>
@@ -51,7 +51,7 @@
         </el-form>
       </template>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')">生成应收</el-button>
+        <el-button type="primary" @click="handleClick('save')" :disabled="form.chargeProducts.length === 0">生成应收</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
@@ -83,6 +83,7 @@
         listTypeInfo: {},
         form: {
           startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
+          endTime: formatTime(new Date, '{y}-{m}-{d}'),
           chargeProducts: []
         },
         formData: {
@@ -172,12 +173,12 @@
         ...this.form,
         ...this.updateRow,
       }
+      this.handleEvent('endTime')
       switch (this.updateRow.dialogAction) {
         case 'generate-receivables':
           this.dialogTitle = '手动生成应收';
           break;
         case 'recoil':
-          this.handleEvent('endTime')
           this.dialogTitle = '重新生成应收';
           break;
         default:
@@ -188,7 +189,7 @@
       proportionalCal(val, index) {
         if(val) {
           const days = new Date(new Date(this.form.startTime).getFullYear(), new Date(this.form.startTime).getMonth()+1, 0).getDate()
-          this.form.chargeProducts[index].amountNew = numberToFixed(this.form.chargeProducts[index].price * new Date(this.form.endTime).getDate() / days, 2)
+          this.form.chargeProducts[index].amountNew = numberToFixed(this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate() / days, 2)
         }
       },
       checkFeeItem(val, item) {
@@ -234,6 +235,9 @@
         switch (ev) {
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
+            if(data.length === 0) {
+              this.$message.error('当前收费对象没有收费项')
+            }
             this.form.chargeProducts = data.map((item, index) => {
               const { amount, currentPeriodReading, usage } = item
               return {

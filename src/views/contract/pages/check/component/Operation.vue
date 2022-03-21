@@ -32,8 +32,8 @@
     watch: {
       statistData(arr) {
         arr.forEach((item) => {
-          if (Object.prototype.hasOwnProperty.call(this.tabArr, item.queryStatus)) {
-            this.$set(this.tabArr[item.queryStatus], 'total', item.total);
+          if (Object.prototype.hasOwnProperty.call(this.tabArr, item.checkStatusTag)) {
+            this.$set(this.tabArr[item.checkStatusTag], 'total', item.total);
           }
         });
       },

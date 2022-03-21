@@ -33,8 +33,8 @@
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')" v-if="curType === 'batchGenRec'">确认</el-button>
-        <el-button type="primary" @click="handleClick('recoil')" v-if="curType === 'batchRecoil'">反冲</el-button>
+        <el-button type="primary" @click="handleClick('save')" v-if="curType === 'batchGenRec'" :loading="btnLoading">确认</el-button>
+        <el-button type="primary" @click="handleClick('recoil')" v-if="curType === 'batchRecoil'" :loading="btnLoading">反冲</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
@@ -59,6 +59,7 @@
           label: 'name',
           isLeaf: 'leaf',
         },
+        btnLoading: false,
         treeLoading: true,
         treeShow: true,
         treeData: [],
@@ -164,11 +165,20 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 if(this.form.whole === true) {
-                  this.form.chargeObjects = []
+                  this.form.chargeObjects = [{}]
                 }
-                await fetch(this.form, 'batchCreate')
-                this.$message.success('生成成功')
-                this.$emit('input', false);
+                try {
+                  this.btnLoading = true
+                  await fetch(this.form, 'batchCreate', {
+                    timeout: 180 * 1000,
+                    retry: 0,
+                  })
+                  this.btnLoading = false
+                  this.$message.success('生成成功')
+                  this.$emit('input', false);
+                } catch (error) {
+                  this.btnLoading = false
+                }
               }
             });
             break;
