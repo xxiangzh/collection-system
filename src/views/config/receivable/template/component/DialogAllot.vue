@@ -4,6 +4,7 @@
     lock-scroll
     class="normal-dialog"
     width="500px"
+    top="5vh"
     :visible.sync="visible"
     @close="$emit('input', false)"
   >
@@ -27,6 +28,7 @@
       style="width: 100%"
       :highlight-current-row="false"
       @selection-change="handleSelectionChange"
+      max-height="540px"
     />
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>

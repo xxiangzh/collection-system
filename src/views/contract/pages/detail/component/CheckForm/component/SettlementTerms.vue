@@ -53,7 +53,11 @@
           placeholder="请输入违约金比例"
           type="number"
           :value="formData.data.penalRatePercent"
-          @input="(val) => val.length < 9 && $set(formData.data, 'penalRate', val / 100)"
+          @input="
+            (val) =>
+              val.length < 9 &&
+              ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))
+          "
         >
           <template slot="append">%</template>
         </el-input>
@@ -141,11 +145,6 @@
           this.showAutoRenewTerm(val);
         },
       },
-      'formData.data.penalRate': {
-        handler(val) {
-          this.$set(this.formData.data, 'penalRatePercent', val * 100);
-        },
-      },
     },
     async created() {
       this.showAutoRenewTerm(this.formData.data.isAutoRenew);
@@ -166,8 +165,8 @@
       }
 
       if (this.$route.meta.typeName === 'update') {
-        const index = this.fieldList.findIndex(item => item.value === 'contractNo')
-        this.fieldList[index].el.disabled = true
+        const index = this.fieldList.findIndex((item) => item.value === 'contractNo');
+        this.fieldList[index].el.disabled = true;
       }
 
       if (this.formData.data.projectId) {

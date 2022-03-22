@@ -203,7 +203,7 @@
                 prop: 'revisionNo',
                 showOverflowTooltip: true,
                 render: (h, { row, column }) => (
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', r)}>
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                     {row[column.property]}
                   </el-button>
                 ),

@@ -73,7 +73,8 @@ export const COLUMNS = [
     label: '调整时间',
     prop: 'adjustDate',
     showOverflowTooltip: true,
-    minWidth: 170,
+    minWidth: 120,
+    render: (h, { row }) => <span>{formatTime(row.adjustDate, '{y}-{m}-{d}')}</span>,
   },
   {
     label: '调整人',

@@ -59,15 +59,6 @@
           :disabled="$route.meta.typeName === 'detail'"
           :value="formData.data.startEndDate"
           valueFormat="yyyy-MM-dd HH:mm:ss"
-          :picker-options="{
-            disabledDate(time) {
-              return (
-                time.getTime() < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime() &&
-                time.getTime() !== new Date(curStartEndData.startDate).getTime() &&
-                time.getTime() !== new Date(curStartEndData.endDate).getTime()
-              );
-            },
-          }"
           type="daterange"
           @input="(val) => $set(formData.data, 'startEndDate', val)"
         />
@@ -226,14 +217,21 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
+            const resetData =
+              this.formData.data._cloneData && val === this.formData.data._cloneData.projectId
+                ? deepClone(this.formData.data._cloneData)
+                : {
+                    renterId: '',
+                    renterMobile: '',
+                    renterCertType: '',
+                    renterCertNo: '',
+                    renterCertAddress: '',
+                    items: [],
+                  };
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               projectName: val ? this.listTypeInfoList.projectList[val].label : '',
-              renterId: '',
-              renterMobile: '',
-              renterCertType: '',
-              renterCertNo: '',
-              renterCertAddress: '',
+              ...resetData,
             });
             break;
           case 'renterId':

@@ -37,7 +37,7 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, numberToFixed, deepClone } from '@/utils/util';
+  import { formatTime, numberToFixed, deepClone, formatDecimal } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import Api from '../service/api';
 
@@ -121,8 +121,8 @@
                   <el-input
                     value={row[column.property]}
                     onInput={(val) => {
-                      if ((val !== '-' && isNum(val)) || val === '') {
-                        this.$set(row, column.property, val);
+                      if ((val !== '-' && isNum(val) && parseFloat(val) < 100000000) || val === '') {
+                        this.$set(row, column.property, formatDecimal(val, 2, '+'));
                         this.calFeePrice(row, $index);
                       }
                     }}

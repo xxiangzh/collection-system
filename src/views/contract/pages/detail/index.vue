@@ -32,7 +32,7 @@
       <div style="padding: 25px 40px 0 40px">
         <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
-          <el-form-item prop="comment" :rules="{ required: formData.data.checkResult, message: `请输入审核意见` }">
+          <el-form-item prop="comment">
             <el-input type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
           </el-form-item>
         </el-form>
@@ -137,6 +137,7 @@
         );
         this.$set(this.formData, 'data', {
           ...data,
+          penalRatePercent: Number((data.penalRate * 100).toPrecision(12)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
@@ -163,6 +164,11 @@
               chargeList: chargeListsObj.data[index],
             };
           }),
+        });
+        const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data;
+        this.$set(this.formData, 'data', {
+          ...this.formData.data,
+          _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId },
         });
       },
       beforeSubmit(checkResult) {
@@ -220,6 +226,8 @@
                 validEndTime: item.endDate,
                 type: this.formData.data.tenantList[this.formData.data.renterId].type,
                 name: item.ownerName,
+                spaceId: item.chargeObjectId,
+                spaceType: item.chargeObjectType,
                 ...item,
               };
             }),
