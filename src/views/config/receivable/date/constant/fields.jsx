@@ -23,12 +23,12 @@ export const FIELD_LIST = [
       placeholder: '请选择日期',
     },
   },
-  {
-    label: '',
-    required: true,
-    value: 'generateTime',
-    type: 'slot',
-  },
+  // {
+  //   label: '',
+  //   required: true,
+  //   value: 'generateTime',
+  //   type: 'slot',
+  // },
   {
     label: '缴费通知单推送日',
     value: 'paymentNoticeDate',

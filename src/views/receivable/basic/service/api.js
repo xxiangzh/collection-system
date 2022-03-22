@@ -27,7 +27,7 @@ const urls = {
   calProductAmount: 'meter/house/reading/calProductAmount',
   sectionCreate: 'receivable/section/create',
   wholeCreate: 'receivable/whole/create',
-  batchCreate: 'receivable/batch-create'
+  batchCreate: 'receivable/batch-create',
 };
 
 export default {

@@ -73,6 +73,7 @@
             value: 'buildingId',
             type: 'select',
             list: 'buildingsList',
+            event: 'buildingId',
             defaultProps: {
               label: 'label',
               value: 'value',
@@ -160,6 +161,9 @@
             await this.getFeeList();
             this.getBuildingsList();
             break;
+          case 'buildingId':
+            await this.getFeeList();
+            break;
           default:
             break;
         }
@@ -178,9 +182,9 @@
       async getFeeList() {
         return new Promise(async (resolve) => {
           this.listTypeList.feeList = await this.getSelectData({
-            apiName: 'meterfeeList',
-            params: { projectId: this.formData.data.projectId },
-            alias: { label: 'productName', value: 'productId' },
+            apiName: 'relationfeeList',
+            params: { projectId: this.formData.data.projectId, buildingId: this.formData.data.buildingId },
+            alias: { label: 'name', value: 'id' },
           });
           // 收费项默认第一个
           const feeIds = Object.keys(this.listTypeList.feeList);

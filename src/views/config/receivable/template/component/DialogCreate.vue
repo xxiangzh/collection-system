@@ -18,7 +18,14 @@
       @handleClick="handleClick"
     >
       <template v-slot:form-file>
-        <input ref="upfile" name="upfile" type="file" multiple="multiple" @change="change" />
+        <input
+          ref="upfile"
+          name="upfile"
+          type="file"
+          multiple="multiple"
+          :disabled="Boolean(formData.data.tplContentHtml)"
+          @change="uploadFile"
+        />
       </template>
     </elm-form>
     <!-- <el-input v-model="formData.data.file" /> -->
@@ -133,7 +140,7 @@
     watch: {},
 
     methods: {
-      change() {
+      uploadFile() {
         const file = this.$refs.upfile.files[0];
         const reader = new FileReader();
         reader.readAsText(file, 'utf-8');
