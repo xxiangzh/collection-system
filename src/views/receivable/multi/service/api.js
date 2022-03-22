@@ -33,6 +33,8 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   // 合同预缴请求
   advanceCharge: 'chr/advanceaccount/charge/contract',
+  // 应收总揽详情
+  detail: 'contract/common/overView2/contractOverViewDetail'
 };
 
 export default {
