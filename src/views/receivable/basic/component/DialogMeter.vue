@@ -19,11 +19,7 @@
         label-width="80px"
       >
         <template v-slot:form-currentPeriodReadingNew>
-          <el-input
-            type="text"
-            :value="form.currentPeriodReadingNew"
-            @input="curReadingInput"
-          />
+          <el-input type="text" :value="form.currentPeriodReadingNew" @input="curReadingInput" />
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
@@ -35,10 +31,10 @@
 </template>
 
 <script lang="jsx">
-  import { fetch } from '../service/interactors';
   import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import { mapState } from 'vuex';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -55,23 +51,25 @@
         form: {
           currentPeriodReadingNew: '',
           amountNew: '',
-          usageNew: ''
+          usageNew: '',
         },
         formData: {
           ref: null,
           rules: {
-            currentPeriodReadingNew: [{
-              validator: (rule, value, callback) => {
-                if(value < this.form.priorPeriodReading) {
-                  callback(new Error('本期读数不能小于上期读数'))
-                } else if (value < this.form.currentPeriodReading) {
-                  callback(new Error('本期读数不能小于原来读数'))
-                } else {
-                  callback()
-                }
+            currentPeriodReadingNew: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value < this.form.priorPeriodReading) {
+                    callback(new Error('本期读数不能小于上期读数'));
+                  } else if (value < this.form.currentPeriodReading) {
+                    callback(new Error('本期读数不能小于原来读数'));
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: ['blur', 'change'],
               },
-              trigger: ['blur', 'change']
-            }]
+            ],
           },
           fieldList: [
             {
@@ -112,24 +110,32 @@
     watch: {
       'form.currentPeriodReadingNew': {
         // el-input的input事件无法加防抖，只能进行监控
-        handler: debounce(async function(val) {
-          if(val) {
-            this.formData.ref.clearValidate('amountNew')
-            const { roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId } = this.form
-            const data = await fetch({
-              roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId,
-              currentPeriodReading: val
-            }, 'calProductAmount');
-            this.form.amountNew = data > 0 ? numberToFixed(data, 2) : ''
+        handler: debounce(async function (val) {
+          if (val) {
+            this.formData.ref.clearValidate('amountNew');
+            const { roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId } = this.form;
+            const data = await fetch(
+              {
+                roomNo,
+                projectId,
+                productId,
+                priorPeriodReading,
+                chargeObjectType,
+                buildingId,
+                currentPeriodReading: val,
+              },
+              'calProductAmount'
+            );
+            this.form.amountNew = data > 0 ? numberToFixed(data, 2) : '';
           }
-        }, 150)
-      }
+        }, 150),
+      },
     },
     created() {
       this.form = {
         ...this.form,
         ...this.updateRow,
-      }
+      };
     },
     computed: {
       ...mapState('user', ['userData']),
@@ -137,13 +143,15 @@
     methods: {
       async curReadingInput(val) {
         if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
-          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+')
-          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0) ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2) : numberToFixed(0, 2)
-        } else if(val === '') {
-          this.form.currentPeriodReadingNew = ''
-          this.form.amountNew = ''
-          this.form.usageNew = ''
-        } 
+          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+');
+          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0)
+            ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2)
+            : numberToFixed(0, 2);
+        } else if (val === '') {
+          this.form.currentPeriodReadingNew = '';
+          this.form.amountNew = '';
+          this.form.usageNew = '';
+        }
       },
       // 处理表单点击事件
       handleClick(evName) {
@@ -151,17 +159,42 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { meterReadingId, endTime, projectId, buildingId, chargeObjectId, chargeObjectType, productId, priorPeriodReading, magnification, amount, receivableMonth } = this.form
-                await fetch({
-                  meterReadingId, endTime, projectId, buildingId, chargeObjectId, chargeObjectType, productId, priorPeriodReading, magnification, amount, receivableMonth,
-                  currentPeriodReading: this.form.currentPeriodReadingNew,
-                  currentPeriodUsage: this.form.usageNew,
-                  receivableAmount: this.form.amountNew,
-                  readingTime: formatTime(new Date()),
-                  readingSource: 'PC',
-                  readingBy: this.userData.userName
-                }, 'handworkInput')
-                const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form
+                const {
+                  meterReadingId,
+                  endTime,
+                  projectId,
+                  buildingId,
+                  chargeObjectId,
+                  chargeObjectType,
+                  productId,
+                  priorPeriodReading,
+                  magnification,
+                  amount,
+                  receivableMonth,
+                } = this.form;
+                await fetch(
+                  {
+                    meterReadingId,
+                    endTime: !this.form.isDisabled ? endTime : '',
+                    projectId,
+                    buildingId,
+                    chargeObjectId,
+                    chargeObjectType,
+                    productId,
+                    priorPeriodReading,
+                    magnification,
+                    amount,
+                    receivableMonth: this.form.isDisabled ? receivableMonth : '',
+                    currentPeriodReading: this.form.currentPeriodReadingNew,
+                    currentPeriodUsage: this.form.usageNew,
+                    receivableAmount: this.form.amountNew,
+                    readingTime: formatTime(new Date()),
+                    readingSource: 'PC',
+                    readingBy: this.userData.userName,
+                  },
+                  'handworkInput'
+                );
+                const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form;
                 this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id });
                 this.$emit('input', false);
               }

@@ -22,32 +22,44 @@
       <template v-if="form.chargeProducts.length > 0">
         <div style="padding: 10px 0; margin: -15px 0 -5px 0"><el-divider /></div>
         <el-form class="elm-form chargeForm" label-width="120px" :model="form">
-          <el-form-item label="收费项" required prop="a"/>
-            <template v-for="(item, index) in form.chargeProducts">
-              <template v-if="item.feeRuleId !== '5'">
-                <template v-if="item.isEnergy">
-                  <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
-                    <template slot="label">
-                      <el-checkbox style="margin-right: 10px" @change="val => checkFeeItem(val, item)" v-if="!isDisabled"/>
-                        {{ item.name }}
-                    </template>
-                    <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
-                    <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
-                  </el-form-item>
-                </template>
-                <template v-else-if="!item.isEnergy">
-                  <el-form-item :key="item.id" :prop="`chargeProducts[${index}]`">
-                    <template slot="label">
-                      <el-checkbox style="margin-right: 10px" @change="val => checkFeeItem(val, item)" v-if="!isDisabled"/>
-                        {{ item.name }}
-                    </template>
-                    <el-input type="text" v-model="form.chargeProducts[index].amountNew" :disabled="isDisabled || form.chargeProducts[index].autoRatio"/>
-                    <el-checkbox v-if="!isDisabled" style="margin-left: 8px" v-model="form.chargeProducts[index].autoRatio" @change="v => proportionalCal(v, index)">按比例生成</el-checkbox>
-                    <div style="margin-top: 5px">全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div>
-                  </el-form-item>
-                </template>
+          <el-form-item label="收费项" required prop="a" />
+          <template v-for="(item, index) in form.chargeProducts">
+            <template v-if="item.feeRuleId !== '5'">
+              <template v-if="item.isEnergy">
+                <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
+                  <template slot="label">
+                    <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
+                    {{ item.name }}
+                  </template>
+                  <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
+                  <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
+                </el-form-item>
+              </template>
+              <template v-else-if="!item.isEnergy">
+                <el-form-item :key="item.id" :prop="`chargeProducts[${index}]`">
+                  <template slot="label">
+                    <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
+                    {{ item.name }}
+                  </template>
+                  <el-input
+                    type="text"
+                    v-model="form.chargeProducts[index].amountNew"
+                    :disabled="isDisabled || form.chargeProducts[index].autoRatio"
+                  />
+                  <el-checkbox
+                    v-if="!isDisabled"
+                    style="margin-left: 8px"
+                    v-model="form.chargeProducts[index].autoRatio"
+                    @change="(v) => proportionalCal(v, index)"
+                    >按比例生成</el-checkbox
+                  >
+                  <div style="margin-top: 5px"
+                    >全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div
+                  >
+                </el-form-item>
               </template>
             </template>
+          </template>
         </el-form>
       </template>
       <span slot="footer" class="dialog-footer">
@@ -60,9 +72,9 @@
 </template>
 
 <script lang="jsx">
+  import { formatTime, numberToFixed } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
-  import { formatTime, numberToFixed } from '@/utils/util';
 
   export default {
     components: { DialogMeter },
@@ -83,8 +95,8 @@
         listTypeInfo: {},
         form: {
           startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-          endTime: formatTime(new Date, '{y}-{m}-{d}'),
-          chargeProducts: []
+          endTime: formatTime(new Date(), '{y}-{m}-{d}'),
+          chargeProducts: [],
         },
         formData: {
           ref: null,
@@ -156,24 +168,24 @@
     },
     watch: {
       meterData(curItem) {
-        const curIndex = this.form.chargeProducts.findIndex(item => curItem.id === item.id)
+        const curIndex = this.form.chargeProducts.findIndex((item) => curItem.id === item.id);
         this.form.chargeProducts[curIndex] = {
           ...this.form.chargeProducts[curIndex],
           ...curItem,
-        }
+        };
       },
     },
     computed: {
       isDisabled() {
-        return this.updateRow.dialogAction === 'recoil'
-      }
+        return this.updateRow.dialogAction === 'recoil';
+      },
     },
     created() {
       this.form = {
         ...this.form,
         ...this.updateRow,
-      }
-      this.handleEvent('endTime')
+      };
+      this.handleEvent('endTime');
       switch (this.updateRow.dialogAction) {
         case 'generate-receivables':
           this.dialogTitle = '手动生成应收';
@@ -187,13 +199,25 @@
     },
     methods: {
       proportionalCal(val, index) {
-        if(val) {
-          const days = new Date(new Date(this.form.startTime).getFullYear(), new Date(this.form.startTime).getMonth()+1, 0).getDate()
-          this.form.chargeProducts[index].amountNew = numberToFixed(this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate() / days, 2)
+        if (val) {
+          const days = new Date(
+            new Date(this.form.startTime).getFullYear(),
+            new Date(this.form.startTime).getMonth() + 1,
+            0
+          ).getDate();
+          this.form.chargeProducts[index].amountNew = numberToFixed(
+            (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
+            2
+          );
         }
       },
       checkFeeItem(val, item) {
-        val ? this.checkList.push(item.id) : this.checkList.splice(this.checkList.findIndex(i => i === item.id), 1)
+        val
+          ? this.checkList.push(item.id)
+          : this.checkList.splice(
+              this.checkList.findIndex((i) => i === item.id),
+              1
+            );
       },
       // 处理表单点击事件
       handleClick(evName) {
@@ -201,24 +225,55 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (!this.isDisabled && this.checkList.length === 0) {
-                this.$message.warning('请选择收费项')
-              }
-              else if (valid) {
-                const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } = this.form
-                await fetch({
-                  projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth,
-                  chargeProducts: this.isDisabled
-                  ? this.form.chargeProducts
-                  : this.checkList.map(item => {
-                      const { 
-                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName, amountNew, currentPeriodReadingNew, usageNew
-                      } = this.form.chargeProducts.find(i => i.id === item)
-                      return {
-                        amount, autoRatio, categoryId, categoryName, currentPeriodReading, priorPeriodReading, usage, productId, productName, amountNew, currentPeriodReadingNew, usageNew
-                      }
-                  }),
-                }, this.isDisabled ? 'wholeCreate' : 'sectionCreate');
-                this.$message.success('生成成功')
+                this.$message.warning('请选择收费项');
+              } else if (valid) {
+                const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } =
+                  this.form;
+                await fetch(
+                  {
+                    projectId,
+                    chargeObjectId,
+                    chargeObjectName,
+                    chargeObjectType,
+                    endTime: !this.isDisabled ? endTime : '',
+                    startTime,
+                    receivableMonth: this.isDisabled ? receivableMonth : '',
+                    chargeProducts: this.isDisabled
+                      ? this.form.chargeProducts
+                      : this.checkList.map((item) => {
+                          const {
+                            amount,
+                            autoRatio,
+                            categoryId,
+                            categoryName,
+                            currentPeriodReading,
+                            priorPeriodReading,
+                            usage,
+                            productId,
+                            productName,
+                            amountNew,
+                            currentPeriodReadingNew,
+                            usageNew,
+                          } = this.form.chargeProducts.find((i) => i.id === item);
+                          return {
+                            amount,
+                            autoRatio,
+                            categoryId,
+                            categoryName,
+                            currentPeriodReading,
+                            priorPeriodReading,
+                            usage,
+                            productId,
+                            productName,
+                            amountNew,
+                            currentPeriodReadingNew,
+                            usageNew,
+                          };
+                        }),
+                  },
+                  this.isDisabled ? 'wholeCreate' : 'sectionCreate'
+                );
+                this.$message.success('生成成功');
                 this.$emit('input', false);
               }
             });
@@ -235,19 +290,22 @@
         switch (ev) {
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
-            if(data.length === 0) {
-              this.$message.error('当前收费对象没有收费项')
+            if (data.length === 0) {
+              this.$message.error('当前收费对象没有收费项');
             }
             this.form.chargeProducts = data.map((item, index) => {
-              const { amount, currentPeriodReading, usage } = item
+              const { amount, currentPeriodReading, usage } = item;
               return {
                 ...item,
                 autoRatio: item?.autoRatio || false,
-                amountNew: this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew ? this.form.chargeProducts[index].amountNew : amount,
+                amountNew:
+                  this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                    ? this.form.chargeProducts[index].amountNew
+                    : amount,
                 currentPeriodReadingNew: currentPeriodReading,
                 usageNew: usage,
-              }
-            })
+              };
+            });
             break;
           default:
             break;
@@ -258,7 +316,8 @@
         this.uData = {
           ...this.form,
           ...this.updateRow,
-          ...item
+          ...item,
+          isDisabled: this.isDisabled,
         };
       },
     },
