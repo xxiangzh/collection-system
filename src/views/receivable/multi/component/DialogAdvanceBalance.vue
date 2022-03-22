@@ -2,7 +2,7 @@
   <el-dialog
     :title="dialogData.title"
     lock-scroll
-    class="normal-dialog arrearage"
+    class="normal-dialog"
     :visible.sync="dialogData.show"
     width="1200px"
     top="30px"

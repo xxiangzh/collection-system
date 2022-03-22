@@ -7,10 +7,10 @@ const baseUrl = () => {
       return 'https://bop-gateway-uat.itianding.com';
     case 'test':
       return 'https://gateway-test.itianding.com';
-   case 'integration':
+    case 'integration':
       return 'http://192.168.18.106:8004';
     default:
-     return 'http://192.168.18.108:8004';
+      return 'http://192.168.18.108:8004';
   }
 };
 

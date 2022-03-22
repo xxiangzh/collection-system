@@ -29,11 +29,11 @@ const urls = {
   sectionCreate: 'receivable/section/create',
   wholeCreate: 'receivable/whole/create',
   batchCreate: 'receivable/batch-create',
-  handworkInput: 'meter/house/reading/handwork/input'
+  handworkInput: 'meter/house/reading/handwork/input',
 };
 
 export default {
-  baseApi(data, type, configParams={}) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',

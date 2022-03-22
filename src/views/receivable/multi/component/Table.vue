@@ -55,13 +55,29 @@
             prop: 'contractNo',
             minWidth: 150,
             showOverflowTooltip: true,
+            render: (h, { row, column }) => (
+              <el-button
+                type="text"
+                size="medium"
+                on-click={() => {
+                  this.$router.push({
+                    path: `/contract/check/detail/detail/${row.contractId}`,
+                    query: {
+                      checkStatus: row.checkStatus,
+                    },
+                  });
+                }}
+              >
+                {row[column.property]}
+              </el-button>
+            ),
           },
-          {
-            label: '收费对象',
-            prop: 'chargeObjectName',
-            minWidth: 100,
-            showOverflowTooltip: true,
-          },
+          // {
+          //   label: '收费对象',
+          //   prop: 'chargeObjectName',
+          //   minWidth: 100,
+          //   showOverflowTooltip: true,
+          // },
           {
             label: '客户名称',
             showOverflowTooltip: true,
@@ -108,7 +124,7 @@
               return <ElmBadge status={row.cStatus} text={row.contractStatusText} />;
             },
           },
-          {
+          /* {
             label: '合同总额',
             prop: 'contractAmount',
             showOverflowTooltip: true,
@@ -149,7 +165,7 @@
                 {row.chargeAmount}
               </el-button>
             ),
-          },
+          }, */
           {
             label: '预收余额',
             prop: 'advanceBalanceAmount',
@@ -228,9 +244,14 @@
             fixed: 'right',
             render: (h, { row }) => {
               return (
+                // <div>
+                //   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
+                //     收预收款
+                //   </el-button>
+                // </div>
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
-                    收预收款
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    详情
                   </el-button>
                 </div>
               );
