@@ -1,55 +1,110 @@
 <template>
-  <el-dialog
-    :title="dialogData.title"
-    lock-scroll
-    class="normal-dialog arrearage"
-    :visible.sync="dialogData.show"
-    width="1300px"
-    top="30px"
-  >
-    <div>
-      <el-row class="dialogUncollected-table">
-        <el-col :span="12">
-          <elm-table
-            ref="multipleTable"
-            :columns="columns"
-            :data="tableData"
-            highlight-current-row
-            :showPagination="false"
-            class="dialogUncollected-table-l"
-            height="550"
-            row-key="receivableMonth"
-            v-loading="loading"
-            @selection-change="handleSelectionChange"
-            @current-change="handleCurrentChange"
-          />
-        </el-col>
-        <el-col :span="12">
-          <elm-table
-            :columns="columnsDetail"
-            :data="formData.data.previews && formData.data.previews[curRowIndex].contractPreviewLineList"
-            :highlight-current-row="false"
-            :showPagination="false"
-            max-height="500"
-            class="dialogUncollected-table-r"
-            v-loading="loadingDetail"
-            row-key="productId"
-            :span-method="objectSpanMethod"
-          />
-        </el-col>
-      </el-row>
-      <div class="dialogUncollected-foot">
-        <div>
-          <div class="amount mb-10">
-            未收合计: <span>{{ amountTotal }}</span>元
+  <div>
+    <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="90%" top="30px">
+      <div>
+        <el-row class="dialogUncollected-table">
+          <el-col :span="12">
+            <elm-table
+              ref="multipleTable"
+              :columns="columns"
+              :data="tableData"
+              highlight-current-row
+              :showPagination="false"
+              class="dialogUncollected-table-l"
+              height="550"
+              row-key="receivableMonth"
+              v-loading="loading"
+              @selection-change="handleSelectionChange"
+              @current-change="(v) => (curRowIndex = tableData.findIndex((i) => v.receivableMonth === i.receivableMonth))"
+            />
+          </el-col>
+          <el-col :span="12">
+            <elm-table
+              :columns="columnsDetail"
+              :data="tableData[curRowIndex] && tableData[curRowIndex].detailList"
+              :highlight-current-row="false"
+              :showPagination="false"
+              max-height="500"
+              class="dialogUncollected-table-r"
+              :span-method="objectSpanMethod"
+            />
+          </el-col>
+        </el-row>
+        <div class="dialogUncollected-foot">
+          <div style="display: flex; align-items: center">
+            <div class="amount">
+              未收合计: <span>{{ amountTotal }}</span
+              >元
+            </div>
+          </div>
+          <div>
+            <!-- <el-button type="primary" :disabled="amountTotal <= 0">合同缴费</el-button> -->
           </div>
         </div>
-        <div>
-          <el-button type="primary" :disabled="amountTotal <= 0">合同缴费</el-button>
-        </div>
       </div>
-    </div>
-  </el-dialog>
+    </el-dialog>
+    <el-dialog
+      @close="handleClick('cancel')"
+      :title="dialogAdjustReduceData.title"
+      lock-scroll
+      class="normal-dialog"
+      :visible.sync="dialogAdjustReduceData.show"
+      width="600px"
+    >
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :btnList="formData.btnList"
+        label-width="80px"
+      >
+        <template v-slot:form-adjust>
+          <div style="display: flex">
+            <el-select v-model="formData.data.adjustType" placeholder="请选择方案" style="margin-right: 10px">
+              <el-option label="按比例" value="0" />
+              <el-option label="按金额" value="1" />
+            </el-select>
+            <el-select
+              v-model="formData.data.increase"
+              :disabled="!formData.data.adjustType"
+              placeholder="请选择范围"
+              style="margin-right: 10px"
+            >
+              <el-option label="上调" value="true" />
+              <el-option label="下调" value="false" />
+            </el-select>
+            <el-input
+              style="width: 200px"
+              v-if="formData.data.adjustType === '0'"
+              v-model="formData.data.adjustRatio"
+              type="number"
+              :disabled="!formData.data.adjustType || !formData.data.increase"
+            >
+              <i slot="suffix">%</i>
+            </el-input>
+            <el-input
+              style="width: 200px"
+              type="number"
+              v-else
+              v-model="formData.data.adjustAmount"
+              :disabled="!formData.data.adjustType || !formData.data.increase"
+            />
+          </div>
+        </template>
+        <template v-slot:form-baseUnpaidAmount>
+          <span style="color: #2d73da">{{ formData.data.baseUnpaidAmount }}</span> 元
+        </template>
+        <template v-slot:form-penalUnpaidAmount>
+          <span style="color: #2d73da">{{ formData.data.penalUnpaidAmount }}</span> 元
+        </template>
+      </elm-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleClick('save')">确定</el-button>
+        <el-button @click="handleClick('cancel')">取消</el-button>
+      </span>
+    </el-dialog>
+  </div>
 </template>
 
 <script lang="jsx">
@@ -62,47 +117,61 @@
     props: ['dialogData'],
     data() {
       return {
+        dialogAdjustReduceData: {
+          show: false,
+          type: '',
+          title: '',
+          data: {},
+        },
         curRowIndex: 0,
         columns: [
           {
             type: 'selection',
-            width: 50,
+            minWidth: 14,
             reserveSelection: true,
           },
           {
             label: '应收月份',
             prop: 'receivableMonth',
+            minWidth: 1,
             showOverflowTooltip: true,
+            render: (h, { row }) => <div>{formatTime(row.startDate, '{y}-{m}')}</div>,
           },
           {
             label: '应收开始日期',
             prop: 'startDate',
+            minWidth: 1,
             showOverflowTooltip: true,
             render: (h, { row }) => <div>{formatTime(row.startDate, '{y}-{m}-{d}')}</div>,
           },
           {
             label: '应收截止日期',
             prop: 'endDate',
+            minWidth: 1,
             showOverflowTooltip: true,
             render: (h, { row }) => <div>{formatTime(row.endDate, '{y}-{m}-{d}')}</div>,
           },
           {
             label: '应收小计',
+            minWidth: 1,
             prop: 'receivableAmount',
             showOverflowTooltip: true,
           },
           {
             label: '已收金额',
+            minWidth: 1,
             prop: 'paidAmount',
             showOverflowTooltip: true,
           },
           {
             label: '支付中',
+            minWidth: 1,
             prop: 'payingAmount',
             showOverflowTooltip: true,
           },
           {
             label: '未收金额',
+            minWidth: 1,
             prop: 'unpaidAmount',
             showOverflowTooltip: true,
           },
@@ -111,37 +180,47 @@
           {
             label: '收费对象',
             prop: 'chargeObjectName',
-            showOverflowTooltip: true,
           },
           {
             label: '收费项',
             prop: 'productName',
-            showOverflowTooltip: true,
           },
           {
             label: '费用类别',
-            prop: 'chargeObjectType',
+            prop: 'lineType',
             showOverflowTooltip: true,
           },
           {
             label: '应收金额',
-            prop: 'baseReceivableAmount	',
+            prop: 'baseReceivableAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <div>{row.lineType === '基本费' ? row.baseReceivableAmount : row.penalReceivableAmount}</div>;
+            },
           },
           {
             label: '已收金额',
             prop: 'basePaidAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <div>{row.lineType === '基本费' ? row.basePaidAmount : row.penalPaidAmount}</div>;
+            },
           },
           {
             label: '支付中',
             prop: 'basePayingAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <div>{row.lineType === '基本费' ? row.basePayingAmount : row.penalPayingAmount}</div>;
+            },
           },
           {
             label: '未收金额',
             prop: 'baseUnpaidAmount',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <div style="color: #F55023">{row.lineType === '基本费' ? row.baseUnpaidAmount : row.penalUnpaidAmount}</div>;
+            },
           },
           {
             label: '操作',
@@ -150,9 +229,39 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => {}}>
-                    调整
-                  </el-button>
+                  {row.lineType === '基本费' ? (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      disabled={Number(row.baseUnpaidAmount) === 0}
+                      on-click={() => {
+                        this.dialogAdjustReduceData = {
+                          show: true,
+                          type: row.lineType,
+                          title: '调整金额',
+                          data: row,
+                        };
+                      }}
+                    >
+                      调整
+                    </el-button>
+                  ) : (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      disabled={!this.penalId}
+                      on-click={() => {
+                        this.dialogAdjustReduceData = {
+                          show: true,
+                          type: row.lineType,
+                          title: '减免违约金',
+                          data: row,
+                        };
+                      }}
+                    >
+                      减免
+                    </el-button>
+                  )}
                 </div>
               );
             },
@@ -161,10 +270,55 @@
         dData: {},
         tableData: [],
         loading: false,
-        loadingDetail: false,
         amountTotal: 0,
-        liquidatedTotal: 0,
         multipleTable: [],
+        formData: {
+          ref: null,
+          rules: {},
+          data: {
+            adjust: '_',
+          },
+          btnList: [],
+          fieldList: [],
+        },
+        reduceFieldList: [
+          {
+            label: '违约金',
+            value: 'penalUnpaidAmount',
+            type: 'slot',
+          },
+          {
+            label: '减免金额',
+            value: 'deductionAmount',
+            type: 'input',
+            required: true,
+            el: {
+              type: 'number',
+            },
+          },
+        ],
+        adjustFieldList: [
+          {
+            label: '基本费',
+            value: 'baseUnpaidAmount',
+            type: 'slot',
+          },
+          {
+            label: '调整金额',
+            value: 'adjust',
+            type: 'slot',
+            required: true,
+          },
+          {
+            label: '调整原因',
+            value: 'adjustReason',
+            type: 'input',
+            required: true,
+            el: {
+              type: 'textarea',
+            },
+          },
+        ],
       };
     },
     watch: {
@@ -181,120 +335,118 @@
           }
         },
       },
+      'dialogAdjustReduceData.show': {
+        handler(val) {
+          if (val) {
+            this.formData.data = {
+              ...this.formData.data,
+              ...deepClone(this.dialogAdjustReduceData.data),
+            };
+            this.formData.fieldList = this.dialogAdjustReduceData.type === '基本费' ? this.adjustFieldList : this.reduceFieldList;
+            this.formData.rules =
+              this.dialogAdjustReduceData.type === '基本费'
+                ? {
+                    adjust: [
+                      {
+                        validator: (rule, value, callback) => {
+                          if (!this.formData.data.adjustType) {
+                            callback(new Error('请选择方案'));
+                          } else if (!this.formData.data.increase) {
+                            callback(new Error('请选择范围'));
+                          } else if (
+                            (this.formData.data.adjustType === '0' && !this.formData.data.adjustRatio) ||
+                            (this.formData.data.adjustType === '1' && !this.formData.data.adjustAmount)
+                          ) {
+                            callback(new Error('请输入调整金额'));
+                          } else if (this.formData.data.adjustType === '0' && this.formData.data.adjustRatio < 0) {
+                            callback(new Error('比例必须大于0'));
+                          } else if (
+                            this.formData.data.adjustType === '0' &&
+                            this.formData.data.increase === 'false' &&
+                            this.formData.data.adjustRatio > 100
+                          ) {
+                            callback(new Error('下调幅度不能超过100%'));
+                          } else if (this.formData.data.adjustType === '1' && this.formData.data.adjustAmount < 0) {
+                            callback(new Error(`调整金额必须大于0`));
+                          } else if (
+                            this.formData.data.adjustType === '1' &&
+                            this.formData.data.increase === 'false' &&
+                            this.formData.data.adjustAmount > Number(this.formData.data.baseUnpaidAmount)
+                          ) {
+                            callback(new Error(`下调金额不能超过${this.formData.data.baseUnpaidAmount}`));
+                          } else {
+                            callback();
+                          }
+                        },
+                        trigger: ['blur', 'change'],
+                      },
+                    ],
+                  }
+                : {
+                    deductionAmount: [
+                      {
+                        validator: (rule, value, callback) => {
+                          if (this.formData.data.deductionAmount < 0) {
+                            callback(new Error(`减免金额必须大于0`));
+                          } else if (this.formData.data.adjustAmount > Number(this.formData.data.penalUnpaidAmount)) {
+                            callback(new Error(`下调金额不能超过${this.formData.data.penalUnpaidAmount}`));
+                          } else {
+                            callback();
+                          }
+                        },
+                        trigger: ['blur', 'change'],
+                      },
+                    ],
+                  };
+          } else {
+            this.formData.fieldList = [];
+          }
+        },
+      },
     },
     methods: {
       async getTableList() {
         this.loading = true;
-        // const { data } = await Api.baseApi({ ...this.dialogData.data }, this.dialogData.type);
+        const { data } = await Api.baseApi({ ...this.dialogData.data }, this.dialogData.type);
         // this.tableData = data ?? [];
         // this.dData = { ...this.dData, ...data };
+        this.tableData = data.map((i) => {
+          const detailList = [];
+          i.detailLineList.forEach((item) => {
+            detailList.push(
+              {
+                ...item,
+                lineType: '基本费',
+              },
+              {
+                ...item,
+                lineType: '违约金',
+              }
+            );
+          });
+          return {
+            ...i,
+            detailList,
+          };
+        });
         this.loading = false;
-
-        this.tableData = [{
-          receivableMonth: '2022-03',
-          detailLineList: [
-            {
-              basePaidAmount: '1',
-              basePayingAmount: '2',
-              baseReceivableAmount: '3',
-              baseUnpaidAmount: '4',
-              chargeObjectId: '5',
-              chargeObjectName: '6',
-              chargeObjectType: '7',
-              contractId: '8',
-              contractItemId: '9',
-              penalPaidAmount: '10',
-              penalPayingAmount: '11',
-              penalReceivableAmount: '12',
-              penalUnpaidAmount: '13',
-              productId: '14',
-              productName: '15',
-              projectId: '16',
-              receivableMonth: '17',
-            },
-            {
-              basePaidAmount: '1',
-              basePayingAmount: '2',
-              baseReceivableAmount: '3',
-              baseUnpaidAmount: '4',
-              chargeObjectId: '5',
-              chargeObjectName: '6',
-              chargeObjectType: '7',
-              contractId: '8',
-              contractItemId: '9',
-              penalPaidAmount: '10',
-              penalPayingAmount: '11',
-              penalReceivableAmount: '12',
-              penalUnpaidAmount: '13',
-              productId: '144',
-              productName: '15',
-              projectId: '16',
-              receivableMonth: '17',
-            },
-            {
-              basePaidAmount: '1',
-              basePayingAmount: '2',
-              baseReceivableAmount: '3',
-              baseUnpaidAmount: '4',
-              chargeObjectId: '5',
-              chargeObjectName: '66',
-              chargeObjectType: '7',
-              contractId: '8',
-              contractItemId: '9',
-              penalPaidAmount: '10',
-              penalPayingAmount: '11',
-              penalReceivableAmount: '12',
-              penalUnpaidAmount: '13',
-              productId: '1444',
-              productName: '15',
-              projectId: '16',
-              receivableMonth: '17',
-            },
-            {
-              basePaidAmount: '1',
-              basePayingAmount: '2',
-              baseReceivableAmount: '3',
-              baseUnpaidAmount: '4',
-              chargeObjectId: '5',
-              chargeObjectName: '66',
-              chargeObjectType: '7',
-              contractId: '8',
-              contractItemId: '9',
-              penalPaidAmount: '10',
-              penalPayingAmount: '11',
-              penalReceivableAmount: '12',
-              penalUnpaidAmount: '13',
-              productId: '14444',
-              productName: '15',
-              projectId: '16',
-              receivableMonth: '17',
-            },
-          ]
-        }]
-
-        this.tableDetailData = this.tableData[0].detailLineList
       },
 
       // 多选计算总额
       handleSelectionChange(rows) {
         this.multipleTable = rows;
         this.amountTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.adjustedReceivableAmount || 0);
-        }, Big(0));
-        this.liquidatedTotal = rows.reduce((pre, cur) => {
-          return pre.plus(cur.penaltyAmount || 0);
+          return pre.plus(cur.unpaidAmount || 0);
         }, Big(0));
       },
-      handleCurrentChange() {
-
-      },
+      // 合并单元格
       objectSpanMethod({ row, column, rowIndex }) {
         // 拿到当前table中数据
-        const data = this.tableDetailData;
+        const data = this.tableData[this.curRowIndex].detailList;
         // 当前位置的值
         const cellValue = row[column.property];
         // 需要合并的字段（进行合并行的prop）
-        const sortArr = ['chargeObjectName'];
+        const sortArr = ['chargeObjectName', 'productName'];
         if (cellValue && sortArr.includes(column.property)) {
           const prevRow = data[rowIndex - 1]; // 获取到上一条数据
           let nextRow = data[rowIndex + 1]; // 下一条数据
@@ -311,6 +463,27 @@
               return { rowspan: countRowspan, colspan: 1 };
             }
           }
+        }
+      },
+      // 调整与减免弹窗按钮
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                console.log(this.formData);
+                await Api.baseApi(this.formData.data, this.dialogAdjustReduceData.type === '基本费' ? 'adjust' : 'reduction');
+                this.getTableList();
+                this.handleClick('cancel');
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$set(this.dialogAdjustReduceData, 'show', false);
+            break;
+          default:
+            break;
         }
       },
     },

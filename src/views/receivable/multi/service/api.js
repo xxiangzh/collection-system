@@ -34,7 +34,11 @@ const urls = {
   // 合同预缴请求
   advanceCharge: 'chr/advanceaccount/charge/contract',
   // 应收总揽详情
-  detail: 'contract/common/overView2/contractOverViewDetail'
+  detail: 'contract/common/overView2/contractOverViewDetail',
+  // 应收调整
+  adjust: 'receivable/adjust/one/byRelationOrderId',
+  // 违约金减免
+  reduction: 'penal/reduction',
 };
 
 export default {
