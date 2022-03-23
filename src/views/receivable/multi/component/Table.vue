@@ -56,14 +56,18 @@
             minWidth: 150,
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
-              <el-button type="text" size="medium" on-click={() => {
-                this.$router.push({
-                  path: `/contract/check/detail/detail/${row.contractId}`,
-                  query: {
-                    checkStatus: row.checkStatus,
-                  },
-                })
-              }}>
+              <el-button
+                type="text"
+                size="medium"
+                on-click={() => {
+                  this.$router.push({
+                    path: `/contract/check/detail/detail/${row.contractId}`,
+                    query: {
+                      checkStatus: row.checkStatus,
+                    },
+                  });
+                }}
+              >
                 {row[column.property]}
               </el-button>
             ),
@@ -201,8 +205,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-                class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
-                on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
+              // class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
               >
                 {row.pastOwingAmount}
               </span>
@@ -214,8 +218,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-                class={Number(row.totalPenaltyAmount) !== 0 ? 'waring-color' : 'normal-color'}
-                on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
+              // class={Number(row.totalPenaltyAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
               >
                 {row.totalPenaltyAmount}
               </span>
@@ -227,8 +231,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-                class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
-                on-click={() => this.$emit('action', 'uncollected', row)}
+              // class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              // on-click={() => this.$emit('action', 'uncollected', row)}
               >
                 {row.totalOwingAmount}
               </span>
