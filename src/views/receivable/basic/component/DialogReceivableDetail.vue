@@ -145,13 +145,13 @@
           },
           {
             label: '应收开始日期',
-            prop: 'startTime',
+            prop: 'receivableStartDate',
             minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收截止日期',
-            prop: 'endTime',
+            prop: 'receivableEndDate',
             minWidth: '10',
             showOverflowTooltip: true,
           },
