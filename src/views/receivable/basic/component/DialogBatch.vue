@@ -192,30 +192,43 @@
             });
             break;
           case 'recoil':
-            const tips =
-              '执行反冲后，此账单将作废，实收金额将冻结，并在新账单生成后转入并结算；为避免应收遗漏，请在反冲后立即重新生成应收，确认此操作吗？';
-            this.$confirm(tips, '提示', {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-              customClass: 'danger-msg',
-              center: true,
-              roundButton: true,
-              beforeClose: async (act, instance, done) => {
-                if (act === 'confirm') {
-                  await fetch(
-                    {
-                      businessCode: 100101,
-                      chargeObjectList: this.form.chargeObjects,
-                      projectId: this.form.projectId,
-                      receivableMonth: this.form.receivableMonth,
-                    },
-                    'recoil'
-                  );
-                  this.curType = 'batchGenRec';
-                  this.$forceUpdate();
-                }
-                done();
-              },
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                const tips =
+                  '执行反冲后，此账单将作废，实收金额将冻结，并在新账单生成后转入并结算；为避免应收遗漏，请在反冲后立即重新生成应收，确认此操作吗？';
+                this.$confirm(tips, '提示', {
+                  confirmButtonText: '确定',
+                  cancelButtonText: '取消',
+                  customClass: 'danger-msg',
+                  center: true,
+                  roundButton: true,
+                  beforeClose: async (act, instance, done) => {
+                    if (act === 'confirm') {
+                      await fetch(
+                        {
+                          businessCode: 100101,
+                          chargeObjectList: this.form.chargeObjects.map((item) => {
+                            return {
+                              chargeObjectId: item.chargeObjectId,
+                              chargeObjectType: item.chargeObjectType,
+                            };
+                          }),
+                          projectId: this.form.projectId,
+                          receivableMonth: this.form.receivableMonth,
+                        },
+                        'recoil',
+                        {
+                          timeout: 60 * 1000,
+                          retry: 0,
+                        }
+                      );
+                      this.curType = 'batchGenRec';
+                      this.$forceUpdate();
+                    }
+                    done();
+                  },
+                });
+              }
             });
             break;
           case 'cancel':
