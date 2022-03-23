@@ -30,6 +30,7 @@
 
 <script>
   import { useProject } from '@/hooks/event/useProject';
+  import { formatTime } from '@/utils/util';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -40,7 +41,6 @@
   import DialogGenRec from './component/DialogGenRec.vue';
   import DialogBatch from './component/DialogBatch.vue';
   import { fetch } from './service/interactors.js';
-  import { formatTime } from '@/utils/util';
 
   // import DialogForm from './component/DialogForm.vue';
   // import DialogPrint from './component/DialogPrint.vue';
@@ -127,7 +127,12 @@
                     },
                     'recoil'
                   );
-                  this.uData = { ...row, dialogAction: action, receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'), projectId: useProject().projectId };
+                  this.uData = {
+                    ...row,
+                    dialogAction: action,
+                    receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
+                    projectId: useProject().projectId,
+                  };
                   this.dialogGenRecShow = true;
                 }
                 done();

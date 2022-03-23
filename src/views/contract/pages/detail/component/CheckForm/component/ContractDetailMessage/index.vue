@@ -264,7 +264,6 @@
                         this.calPrice(row, $index);
                       }
                     }}
-                    
                   />
                 </el-form-item>
               ) : (

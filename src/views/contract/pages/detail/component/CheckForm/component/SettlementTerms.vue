@@ -53,7 +53,11 @@
           placeholder="请输入违约金比例"
           type="number"
           :value="formData.data.penalRatePercent"
-          @input="(val) => val.length < 9 && ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))"
+          @input="
+            (val) =>
+              val.length < 9 &&
+              ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))
+          "
         >
           <template slot="append">%</template>
         </el-input>
@@ -161,8 +165,8 @@
       }
 
       if (this.$route.meta.typeName === 'update') {
-        const index = this.fieldList.findIndex(item => item.value === 'contractNo')
-        this.fieldList[index].el.disabled = true
+        const index = this.fieldList.findIndex((item) => item.value === 'contractNo');
+        this.fieldList[index].el.disabled = true;
       }
 
       if (this.formData.data.projectId) {

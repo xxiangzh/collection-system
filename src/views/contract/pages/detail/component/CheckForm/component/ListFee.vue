@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-form ref="formData" :model="formData">
-      <el-row class="dialogReceivableDetail-table">
+      <el-row class="dialogListFee-table">
         <el-col :span="10">
           <elm-table
             :columns="columns"
@@ -12,7 +12,7 @@
               (v) => (curRowIndex = formData.data.previews.findIndex((i) => v.contractPreviewId === i.contractPreviewId))
             "
             height="550"
-            class="dialogReceivableDetail-table-l"
+            class="dialogListFee-table-l"
             ref="singleTable"
           />
         </el-col>
@@ -23,7 +23,7 @@
             :highlight-current-row="false"
             :showPagination="false"
             max-height="500"
-            class="dialogReceivableDetail-table-r"
+            class="dialogListFee-table-r"
             cell-class-name="noMarginBottom"
           />
         </el-col>
@@ -193,7 +193,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .dialogReceivableDetail {
+  ::v-deep .dialogListFee {
     &-table {
       background: #f9f9f9;
       border: 1px solid #dddddd;

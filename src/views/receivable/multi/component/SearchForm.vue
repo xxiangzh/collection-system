@@ -24,19 +24,18 @@
         formData: {
           ref: null,
           data: {
-            customerName: '',
-            chargeObjectId: '',
-            chargeObjectType: '',
-            customerId: '',
-            customerType: '',
+            chargeObjectName: '',
+            // chargeObjectType: '',
+            renterName: '',
+            // customerType: '',
           },
           fieldList: [
             {
               label: '收费对象',
-              value: 'chargeObjectId',
+              value: 'chargeObjectName',
               type: 'select',
               list: 'spaceList',
-              event: 'chargeObjectId',
+              event: 'chargeObjectName',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -51,10 +50,10 @@
             },
             {
               label: '客户名称',
-              value: 'customerId',
+              value: 'renterName',
               type: 'select',
               list: 'customerList',
-              event: 'customerId',
+              event: 'renterName',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -82,12 +81,12 @@
           case 'projectId':
             this.getSpaceList(val);
             break;
-          case 'chargeObjectId':
-            const data = this.listTypeInfo.spaceList[val];
-            this.$refs.search.formData.data.chargeObjectType = data?.type;
+          case 'chargeObjectName':
+            // const data = this.listTypeInfo.spaceList[val];
+            // this.$refs.search.formData.data.chargeObjectType = data?.type;
             break;
-          case 'customerId':
-            this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
+          case 'renterName':
+            // this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
             break;
           default:
             break;
@@ -100,13 +99,13 @@
             apiName: 'spaceList',
             params: { projectId: useProject().projectId, name, isOnlyHouse: false },
             keepRest: true,
-            alias: { label: 'fullName', value: 'customerId' },
+            alias: { label: 'fullName', value: 'fullName' },
           });
         } else {
           this.listTypeInfo.spaceList = [];
         }
-        this.$refs.search.formData.data.chargeObjectId = '';
-        this.$refs.search.formData.data.chargeObjectType = '';
+        this.$refs.search.formData.data.chargeObjectName = '';
+        // this.$refs.search.formData.data.chargeObjectType = '';
       },
 
       async getCustomerList(name) {
@@ -115,13 +114,13 @@
             apiName: 'customerList',
             params: { projectId: useProject().projectId, name },
             keepRest: true,
-            alias: { label: 'name', value: 'id' },
+            alias: { label: 'name', value: 'name' },
           });
         } else {
           this.listTypeInfo.customerList = [];
         }
-        this.$refs.search.formData.data.customerId = '';
-        this.$refs.search.formData.data.customerType = '';
+        this.$refs.search.formData.data.renterName = '';
+        // this.$refs.search.formData.data.customerType = '';
       },
     },
   };

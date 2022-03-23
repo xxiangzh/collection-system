@@ -217,18 +217,21 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
-            let resetData = this.formData.data._cloneData && val === this.formData.data._cloneData.projectId ? deepClone(this.formData.data._cloneData) : {
-              renterId: '',
-              renterMobile: '',
-              renterCertType: '',
-              renterCertNo: '',
-              renterCertAddress: '',
-              items: []
-            }
+            const resetData =
+              this.formData.data._cloneData && val === this.formData.data._cloneData.projectId
+                ? deepClone(this.formData.data._cloneData)
+                : {
+                    renterId: '',
+                    renterMobile: '',
+                    renterCertType: '',
+                    renterCertNo: '',
+                    renterCertAddress: '',
+                    items: [],
+                  };
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               projectName: val ? this.listTypeInfoList.projectList[val].label : '',
-              ...resetData
+              ...resetData,
             });
             break;
           case 'renterId':

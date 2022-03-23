@@ -48,7 +48,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
-  import { diffDate, formatTime, deepClone } from '@/utils/util';
+  import { diffDate, formatTime } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
 
   export default {
@@ -165,11 +165,11 @@
             };
           }),
         });
-        const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data
+        const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data;
         this.$set(this.formData, 'data', {
           ...this.formData.data,
-          _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId }
-        })
+          _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId },
+        });
       },
       beforeSubmit(checkResult) {
         this.formData.data.checkResult = checkResult;

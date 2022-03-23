@@ -96,7 +96,12 @@
                       type="text"
                       size="medium"
                       on-click={() => this.detailRoute('check', row)}
-                      disabled={row.contractStatus === 'TERMINATED' || row.checkStatus === 'RECHECK_APPROVED' || row.checkStatus === 'REJECTED' || row.checkStatus === 'RECHECK_REJECTED'}
+                      disabled={
+                        row.contractStatus === 'TERMINATED' ||
+                        row.checkStatus === 'RECHECK_APPROVED' ||
+                        row.checkStatus === 'REJECTED' ||
+                        row.checkStatus === 'RECHECK_REJECTED'
+                      }
                     >
                       审核
                     </el-button>
