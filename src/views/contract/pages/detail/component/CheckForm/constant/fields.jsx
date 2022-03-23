@@ -224,6 +224,15 @@ export const FIELD_LIST_BANK_COLLECTION = [
       clearable: true,
     },
   },
+  {
+    label: '协议号',
+    value: 'collectionProtocolNo',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
 ]
 export const FIELD_LIST_GENERAL_INVOICE = [
   {
