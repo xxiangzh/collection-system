@@ -6,7 +6,7 @@
     lock-scroll
     class="normal-dialog dialogReceivableDetail"
     :visible.sync="dialogVisible"
-    width="1400px"
+    width="90%"
     top="30px"
   >
     <div>
@@ -21,7 +21,7 @@
         {{ statistics }}
       </div>
       <el-row class="dialogReceivableDetail-table">
-        <el-col :span="12">
+        <el-col :span="14">
           <elm-table
             :columns="columns"
             :data="tableData"
@@ -36,7 +36,7 @@
             @selection-change="handleSelectionChange"
           />
         </el-col>
-        <el-col :span="12">
+        <el-col :span="10">
           <elm-table
             :columns="columnsDetail"
             :data="tableDetailData"
@@ -140,40 +140,44 @@
           {
             label: '应收月份',
             prop: 'receivableMonth',
-            minWidth: '90',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收开始日期',
             prop: 'startTime',
-            minWidth: '90',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收截止日期',
             prop: 'endTime',
-            minWidth: '90',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '基本费',
             prop: 'totalProductPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
             prop: 'totalPenalPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收小计',
             prop: 'totalPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
+            minWidth: '10',
             render: (h, { row }) => {
               return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
             },
@@ -181,11 +185,13 @@
           {
             label: '支付中',
             prop: 'totalPayingAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '未缴费',
             prop: 'totalPendingAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
@@ -246,7 +252,7 @@
           },
           {
             label: '操作',
-            width: 140,
+            width: 135,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -368,7 +374,8 @@
         return key === 'text' ? text : status;
       },
       // 调整后进行更新
-      handleAfresh() {
+      handleAfresh(v) {
+        console.log(`refresh:${v}`);
         this.getTableList();
         this.$store.dispatch(`table/getTableData`);
       },

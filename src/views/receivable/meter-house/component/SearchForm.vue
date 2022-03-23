@@ -182,7 +182,7 @@
       async getFeeList() {
         return new Promise(async (resolve) => {
           this.listTypeList.feeList = await this.getSelectData({
-            apiName: 'relationfeeList',
+            apiName: 'relationRoomFeeList',
             params: { projectId: this.formData.data.projectId, buildingId: this.formData.data.buildingId },
             alias: { label: 'name', value: 'id' },
           });
