@@ -45,11 +45,13 @@
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
+    <DialogProgress :show="dialogProgress" :isComplete="isProgressComplete" @after="afterProgressComplete" />
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import DialogProgress from '@/components/Dialog-progress/index.vue';
   import { fetch } from '../service/interactors.js';
 
   export default {
@@ -60,8 +62,14 @@
         default: () => {},
       },
     },
+    components: {
+      DialogProgress,
+    },
     data() {
       return {
+        dialogProgress: false,
+        isProgressComplete: false,
+        curProgressType: '',
         props: {
           label: 'name',
           isLeaf: 'leaf',
@@ -169,6 +177,7 @@
       },
       // 处理表单点击事件
       handleClick(evName) {
+        this.curProgressType = evName;
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
@@ -178,15 +187,16 @@
                 }
                 try {
                   this.btnLoading = true;
+                  this.dialogProgress = true;
                   await fetch(this.form, 'batchCreate', {
                     timeout: 180 * 1000,
                     retry: 0,
                   });
-                  this.btnLoading = false;
-                  this.$message.success('生成成功');
-                  this.$emit('input', false);
+                  this.isProgressComplete = true;
                 } catch (error) {
                   this.btnLoading = false;
+                  this.dialogProgress = false;
+                  this.isProgressComplete = false;
                 }
               }
             });
@@ -204,26 +214,33 @@
                   roundButton: true,
                   beforeClose: async (act, instance, done) => {
                     if (act === 'confirm') {
-                      await fetch(
-                        {
-                          businessCode: 100101,
-                          chargeObjectList: this.form.chargeObjects.map((item) => {
-                            return {
-                              chargeObjectId: item.chargeObjectId,
-                              chargeObjectType: item.chargeObjectType,
-                            };
-                          }),
-                          projectId: this.form.projectId,
-                          receivableMonth: this.form.receivableMonth,
-                        },
-                        'recoil',
-                        {
-                          timeout: 60 * 1000,
-                          retry: 0,
-                        }
-                      );
-                      this.curType = 'batchGenRec';
-                      this.$forceUpdate();
+                      try {
+                        this.btnLoading = true;
+                        this.dialogProgress = true;
+                        await fetch(
+                          {
+                            businessCode: 100101,
+                            chargeObjectList: this.form.chargeObjects.map((item) => {
+                              return {
+                                chargeObjectId: item.chargeObjectId,
+                                chargeObjectType: item.chargeObjectType,
+                              };
+                            }),
+                            projectId: this.form.projectId,
+                            receivableMonth: this.form.receivableMonth,
+                          },
+                          'recoil',
+                          {
+                            timeout: 60 * 1000,
+                            retry: 0,
+                          }
+                        );
+                        this.isProgressComplete = true;
+                      } catch (error) {
+                        this.btnLoading = false;
+                        this.dialogProgress = false;
+                        this.isProgressComplete = false;
+                      }
                     }
                     done();
                   },
@@ -239,10 +256,28 @@
             break;
         }
       },
+      afterProgressComplete() {
+        this.dialogProgress = false;
+        switch (this.curProgressType) {
+          case 'save':
+            this.btnLoading = false;
+            this.$message.success('生成成功');
+            this.$emit('input', false);
+            break;
+          case 'recoil':
+            this.$message.success('反冲成功');
+            this.curType = 'batchGenRec';
+            this.$forceUpdate();
+            break;
+          default:
+            break;
+        }
+        this.isProgressComplete = false;
+      },
     },
   };
 </script>
-<style scoped>
+<style lang="scss" scoped>
   ::v-deep .el-dialog__footer {
     margin: 0;
   }
