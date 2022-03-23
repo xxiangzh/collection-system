@@ -10,6 +10,7 @@ const baseUrl = () => {
     case 'integration':
       return 'http://192.168.18.106:8004';
     default:
+      // return 'https://gateway-test.itianding.com';
       return 'http://192.168.18.108:8004';
   }
 };
