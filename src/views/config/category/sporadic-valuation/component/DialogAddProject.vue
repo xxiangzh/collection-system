@@ -46,7 +46,7 @@
 </template>
 
 <script lang="jsx">
-  import { getProjectList, addProjectBatch } from '../service/interactors';
+  import { getProjectList, addProjectBatch, getLinkProjectList } from '../service/interactors';
 
   export default {
     name: 'shareDialogConfirm',
@@ -102,7 +102,9 @@
             showOverflowTooltip: true,
           },
         ],
-        tableData: [],
+        tableData: [], // 去重后的数据(tableDataAll不包含tableLinkData的数据)
+        tableDataAll: [], // 所有项目数据
+        tableLinkData: [], // 关联项目数据
         // total: 0,
         // params: {
         //   page: 1,
@@ -120,7 +122,26 @@
     methods: {
       // 获取表格数据
       async getTableList() {
-        this.tableData = await getProjectList(this.formData.data);
+        const p1 = new Promise(async (resolve) => {
+          this.tableDataAll = await getProjectList(this.formData.data);
+          resolve();
+        });
+        const p2 = new Promise(async (resolve) => {
+          this.tableLinkData = await getLinkProjectList(
+            {
+              productRuleId: this.productRuleId,
+            },
+            'getLinkProjectList'
+          );
+          resolve();
+        });
+        Promise.all([p1, p2]).then(() => {
+          this.tableData = this.tableDataAll.filter((el) => {
+            return !this.tableLinkData.some((ev) => {
+              return `${el.id}` === `${ev.projectId}`;
+            });
+          });
+        });
       },
 
       handleSelectionChange(row) {
