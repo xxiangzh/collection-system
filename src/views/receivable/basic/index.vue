@@ -121,11 +121,20 @@
                   await fetch(
                     {
                       businessCode: 100101,
-                      chargeObjectList: [row],
+                      chargeObjectList: [
+                        {
+                          chargeObjectId: row.chargeObjectId,
+                          chargeObjectType: row.chargeObjectType,
+                        },
+                      ],
                       projectId: useProject().projectId,
                       receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
                     },
-                    'recoil'
+                    'recoil',
+                    {
+                      timeout: 60 * 1000,
+                      retry: 0,
+                    }
                   );
                   this.uData = {
                     ...row,
