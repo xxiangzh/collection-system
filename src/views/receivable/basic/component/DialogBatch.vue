@@ -50,8 +50,9 @@
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
+  import { mapActions, mapState } from 'vuex';
   import DialogProgress from '@/components/Dialog-progress/index.vue';
+  import { formatTime } from '@/utils/util';
   import { fetch } from '../service/interactors.js';
 
   export default {
@@ -84,6 +85,7 @@
         listTypeInfo: {},
         form: {
           whole: false,
+          receivableMonth: formatTime(new Date(), '{y}-{m}-{d}'),
           chargeObjects: [],
         },
         formData: {
@@ -104,6 +106,14 @@
               el: {
                 type: 'month',
                 'value-format': 'yyyy-MM-dd',
+                'picker-options': {
+                  disabledDate: (time) => {
+                    return !(
+                      new Date(time).getFullYear() === new Date().getFullYear() &&
+                      new Date(time).getMonth() === new Date().getMonth()
+                    );
+                  },
+                },
               },
             },
           ],
@@ -124,6 +134,11 @@
         }
       },
     },
+    computed: {
+      ...mapState({
+        params: (state) => state.common.tableQuery,
+      }),
+    },
     async created() {
       this.curType = this.updateRow.dialogAction;
       this.form = {
@@ -133,7 +148,7 @@
 
       const buildingsList = await this.getSelectData({
         apiName: 'buildingsList',
-        params: { projectId: this.updateRow.projectId },
+        params: { projectId: this.updateRow.searchFormData.projectId },
         format: false,
       });
 
@@ -168,6 +183,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       checkChange(data, checked) {
         if (data.id === '全部') {
           this.form.whole = checked;
@@ -182,16 +198,31 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                if (this.form.whole === true) {
-                  this.form.chargeObjects = [{}];
-                }
                 try {
                   this.btnLoading = true;
                   this.dialogProgress = true;
-                  await fetch(this.form, 'batchCreate', {
-                    timeout: 180 * 1000,
-                    retry: 0,
-                  });
+                  await fetch(
+                    {
+                      chargeObjects:
+                        this.form.whole === true
+                          ? [{}]
+                          : this.form.chargeObjects.map((item) => {
+                              return {
+                                chargeObjectId: item.chargeObjectId,
+                                chargeObjectName: item.chargeObjectName,
+                                chargeObjectType: item.chargeObjectType,
+                              };
+                            }),
+                      projectId: this.updateRow.searchFormData.projectId,
+                      receivableMonth: this.form.receivableMonth,
+                      whole: this.form.whole,
+                    },
+                    'batchCreate',
+                    {
+                      timeout: 180 * 1000,
+                      retry: 0,
+                    }
+                  );
                   this.isProgressComplete = true;
                 } catch (error) {
                   this.btnLoading = false;
@@ -226,7 +257,7 @@
                                 chargeObjectType: item.chargeObjectType,
                               };
                             }),
-                            projectId: this.form.projectId,
+                            projectId: this.updateRow.searchFormData.projectId,
                             receivableMonth: this.form.receivableMonth,
                           },
                           'recoil',
@@ -258,9 +289,9 @@
       },
       afterProgressComplete() {
         this.dialogProgress = false;
+        this.btnLoading = false;
         switch (this.curProgressType) {
           case 'save':
-            this.btnLoading = false;
             this.$message.success('生成成功');
             this.$emit('input', false);
             break;
@@ -272,6 +303,8 @@
           default:
             break;
         }
+        this.$store.dispatch(`common/defaultQuery`, this.updateRow.searchFormData);
+        this.getTableData({ params: this.params });
         this.isProgressComplete = false;
       },
     },

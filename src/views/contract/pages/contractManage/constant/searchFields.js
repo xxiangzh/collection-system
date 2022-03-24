@@ -34,4 +34,13 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
     },
   },
+  {
+    label: '关键字',
+    value: 'keyWord',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];

@@ -53,7 +53,7 @@
           {
             label: '合同编号',
             prop: 'contractNo',
-            minWidth: 150,
+            width: 200,
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
               <el-button
@@ -63,7 +63,7 @@
                   this.$router.push({
                     path: `/contract/check/detail/detail/${row.contractId}`,
                     query: {
-                      checkStatus: row.checkStatus,
+                      checkStatus: 'RECHECK_APPROVED',
                     },
                   });
                 }}
@@ -81,7 +81,6 @@
           {
             label: '客户名称',
             showOverflowTooltip: true,
-            width: 100,
             prop: 'renterName',
             render: (h, { row }) => {
               return (
@@ -192,8 +191,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-                class={Number(row.currentMonthOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
-                on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
+              // class={Number(row.currentMonthOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
               >
                 {row.currentMonthOwingAmount}
               </span>

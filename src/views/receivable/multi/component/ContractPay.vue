@@ -16,7 +16,7 @@
         </el-radio-group>
         <el-input disabled :value="formData.amount" />
       </el-form-item>
-      <el-form-item label="缴费渠道" prop="payChannel">
+      <el-form-item label="缴费方式" prop="payChannel">
         <el-select v-model="formData.payChannel" placeholder="请选择" style="width: 100%">
           <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
           </el-option>
@@ -26,8 +26,8 @@
         ></div>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+    <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
+      <el-button type="primary" @click="handleClick('save')" :disabled="!formData.amount">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -74,7 +74,9 @@
         handler(val) {
           switch (val) {
             case 0:
-              this.formData.amount = this.dialogData.data.totalData.amountTotal + this.dialogData.data.totalData.penalTotal;
+              this.formData.amount = Number(
+                (this.dialogData.data.totalData.amountTotal + this.dialogData.data.totalData.penalTotal).toPrecision(12)
+              );
               break;
             case 1:
               this.formData.amount = this.dialogData.data.totalData.amountTotal;
@@ -147,9 +149,9 @@
         if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS') {
           const payData = await this.createBill();
           // 支付二维码
-          this.qrcode = `${ownerMobileUrl()}#/billDetail?paySerialNo=${
+          this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
             payData.accountPayRequestParam?.payRequestParam?.serialNo
-          }&projectId=${this.dialogData.projectId}`;
+          }&projectId=${this.dialogData.data.projectId}`;
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
@@ -157,8 +159,8 @@
               curProjectInfo: {
                 projectName: this.dialogData.data.projectName, // 项目名称
                 projectId: this.dialogData.data.projectId, // 项目ID
-                chargeObjectName: this.dialogData.data.chargeObjectName, // 支付对象名称
-                customerName: this.dialogData.data.customerName, // 客户名称
+                contractNo: this.dialogData.data.contractNo, // 合同编号
+                customerName: this.dialogData.data.renterName, // 客户名称
               },
               requestParam: {
                 isPayPenal: this.formData.feeType !== 1, // 是否勾选总违约金

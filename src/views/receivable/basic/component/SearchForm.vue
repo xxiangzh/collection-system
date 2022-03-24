@@ -70,6 +70,9 @@
         },
       };
     },
+    mounted() {
+      this.$emit('update:searchFormData', this.$refs.search.formData.data);
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
@@ -85,7 +88,6 @@
             this.formData.data.customerType = '';
             this.listTypeInfo.spaceList = [];
             this.listTypeInfo.customerList = [];
-            this.$emit('update:projectId', val)
             break;
           case 'chargeObjectId':
             const data = this.listTypeInfo.spaceList[val];
@@ -97,6 +99,7 @@
           default:
             break;
         }
+        this.$emit('update:searchFormData', this.$refs.search.formData.data);
       },
 
       async getSpaceList(name) {

@@ -40,11 +40,11 @@
     data() {
       return {
         columns: [
-          {
-            type: 'selection',
-            width: 50,
-            reserveSelection: true,
-          },
+          // {
+          //   type: 'selection',
+          //   width: 50,
+          //   reserveSelection: true,
+          // },
           {
             label: '收费对象',
             prop: 'chargeObjectName',
