@@ -77,10 +77,6 @@
             <li>公司名称：</li>
             <li>{{ bankData.shopperName }}</li>
           </ul>
-          <ul>
-            <li>托收时间：</li>
-            <li>{{ bankData.id ? collectionTime.collectionTime : '' }}</li>
-          </ul>
           <div class="collection-org-footer">
             <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
           </div>
