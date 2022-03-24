@@ -235,7 +235,7 @@
           });
       },
       async del(row) {
-        await this.deleteData({ contractId: row.contractId, text: '是否确认删除该合同？删除后不可找回。' });
+        await this.deleteData({ data: { contractId: row.contractId }, text: '是否确认删除该合同？删除后不可找回。' });
         this.getStatisticData();
       },
     },
