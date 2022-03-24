@@ -157,7 +157,7 @@
                 type: 'date',
                 required: true,
                 el: {
-                  'value-format': 'yyyy-MM-dd',
+                  'value-format': 'yyyy-MM',
                   disabled: true,
                 },
               },

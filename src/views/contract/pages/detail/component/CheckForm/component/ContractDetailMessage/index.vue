@@ -67,6 +67,7 @@
           {
             label: '物业信息',
             prop: 'chargeObjectName',
+            showOverflowTooltip: true,
           },
           {
             label: '收费项目',
@@ -102,7 +103,7 @@
           },
           {
             label: '起租日期',
-            width: 250,
+            width: 170,
             prop: 'startDate',
             render: (h, { $index, row, column }) => (
               <el-form-item
@@ -110,6 +111,7 @@
                 rules={{ required: true, message: `${column.label}不能为空` }}
               >
                 <el-date-picker
+                  style="width: 100%; padding-right: 0"
                   disabled={this.$route.meta.typeName === 'detail'}
                   value={row[column.property]}
                   type="date"
@@ -131,7 +133,7 @@
           },
           {
             label: '到租日期',
-            width: 250,
+            width: 170,
             prop: 'endDate',
             render: (h, { $index, row, column }) => (
               <el-form-item
@@ -139,6 +141,7 @@
                 rules={{ required: true, message: `${column.label}不能为空` }}
               >
                 <el-date-picker
+                  style="width: 100%; padding-right: 0"
                   disabled={this.$route.meta.typeName === 'detail'}
                   value={row[column.property]}
                   type="date"
@@ -166,6 +169,7 @@
           {
             label: '计价方式',
             prop: 'feeType',
+            width: 120,
             render: (h, { $index, row, column }) => (
               <el-form-item
                 prop={`items.${$index}.${column.property}`}
@@ -195,6 +199,7 @@
           {
             label: '单价',
             prop: 'price',
+            width: 150,
             render: (h, { $index, row, column }) => {
               if (row.feeType === 1) this.$set(row, column.property, '');
               return row.feeType !== 1 ? (
@@ -238,6 +243,7 @@
           {
             label: '用量/面积(m²)',
             prop: 'usageOrArea',
+            width: 150,
             render: (h, { $index, row, column }) => {
               if (row.feeType !== 2) this.$set(row, column.property, '');
               return row.feeType === 2 ? (
