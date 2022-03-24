@@ -27,13 +27,14 @@ const getters = {};
 const actions = {
   async getTableData({ commit, rootState }, payload) {
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const params = payload?.params;
     const { keywords, tableQuery } = rootState.common;
     commit(`common/${SET_LOADING}`, true, { root: true });
     try {
       const {
         data: { records, total },
         data,
-      } = await tableApi.pageList({ ...tableQuery, ...keywords }, typeName);
+      } = await tableApi.pageList(params ? params : { ...tableQuery, ...keywords }, typeName);
       if (records && records.length) {
         commit(SET_TABLE_DATA, records);
       } else if (data && data.length) {

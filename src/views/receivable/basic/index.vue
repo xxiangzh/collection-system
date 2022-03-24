@@ -1,6 +1,6 @@
 <template>
   <div class="receivable-basic">
-    <search-form :projectId.sync="projectId" />
+    <search-form :searchFormData.sync="searchFormData" />
     <div class="table-content">
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
@@ -71,7 +71,7 @@
         dialogGenRecShow: false,
         dialogBatchShow: false,
         uData: null,
-        projectId: useProject().projectId,
+        searchFormData: {},
       };
     },
     methods: {
@@ -145,7 +145,7 @@
             break;
           case 'batchRecoil': // 批量反冲
           case 'batchGenRec': // 批量生成应收
-            this.uData = { ...row, dialogAction: action, projectId: this.projectId };
+            this.uData = { ...row, dialogAction: action, searchFormData: this.searchFormData };
             this.dialogBatchShow = true;
             break;
           // case 'SMSPush':

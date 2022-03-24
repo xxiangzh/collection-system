@@ -197,3 +197,9 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  ::v-deep .el-input-group__append,
+  ::v-deep .el-input-group__prepend {
+    padding: 0 10px;
+  }
+</style>
