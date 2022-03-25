@@ -114,11 +114,7 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={
-                      row.contractStatus !== 'TERMINATED' &&
-                      (!(row.checkStatus === 'RECHECK_APPROVED' && row.contractStatus === 'RENEWING') ||
-                        !(row.checkStatus === 'APPROVED' && row.contractStatus === 'RENEWING'))
-                    }
+                    disabled={!row.isRenewAble}
                     size="medium"
                     on-click={() => this.detailRoute('renew', row)}
                   >

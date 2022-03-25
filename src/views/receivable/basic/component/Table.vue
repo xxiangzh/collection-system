@@ -50,6 +50,7 @@
             prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,
+            render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
           {
             label: '客户名称',

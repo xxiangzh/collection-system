@@ -63,26 +63,31 @@
           {
             label: '起始日期',
             prop: 'startDate',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{formatTime(row[column.property], '{y}-{m}-{d}')}</div>,
           },
           {
             label: '结束日期',
             prop: 'endDate',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{formatTime(row[column.property], '{y}-{m}-{d}')}</div>,
           },
           {
             label: '应缴金额',
             prop: 'receivableAmount',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
           {
             label: '已缴金额',
             prop: 'paidAmount',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
           {
             label: '缴费日期',
             prop: 'payDate',
+            showOverflowTooltip: true,
           },
         ],
         columnsDetail: [
