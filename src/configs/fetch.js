@@ -113,7 +113,7 @@ server.interceptors.response.use(
               Message.error({
                 message: res.message,
               });
-              return Promise.reject(res.message);
+              return Promise.resolve(res);
           }
           return false;
         }

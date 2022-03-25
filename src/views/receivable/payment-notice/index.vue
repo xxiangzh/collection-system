@@ -52,6 +52,7 @@
                 title: `收费通知单${`+${row?.projectName}` || ''}${`${row?.customerName}` || ''}${`+${row?.no}` || ''}${
                   `+${row?.createTime}` || ''
                 }`,
+                autoPrint: true,
               },
             });
             window.open(url.href, '_blank');

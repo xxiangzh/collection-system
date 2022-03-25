@@ -75,13 +75,13 @@ export const COLUMNS = [
   {
     label: '原始应收',
     prop: 'amount',
-    width: 120,
+    minWidth: 110,
     showOverflowTooltip: true,
   },
   {
     label: '当前应收',
     prop: 'curAmount',
-    width: 120,
+    width: 110,
     showOverflowTooltip: true,
   },
   // {
