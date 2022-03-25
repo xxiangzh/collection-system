@@ -350,17 +350,16 @@
           this.htmlContent = this.htmlData;
           return;
         }
-        const { no, type, title } = this.$route.query;
-        document.title = title || '未命名';
-        const {
-          data: { contentHtml },
-        } = await receiptPreview({ no, type });
-        this.htmlContent = contentHtml;
-        // if (type === 'print') {
-        this.$nextTick(() => {
-          window.print();
-        });
-        // }
+        const { no, type, title = '未命名', autoPrint = false } = this.$route.query;
+        document.title = title;
+        const { data } = await receiptPreview({ no, type });
+        this.htmlContent = data?.contentHtml;
+        if (autoPrint) {
+          this.$nextTick(() => {
+            window.print();
+            window.close();
+          });
+        }
       },
     },
   };
