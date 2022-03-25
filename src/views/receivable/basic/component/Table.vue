@@ -145,6 +145,12 @@
             ),
           },
           {
+            label: '备注',
+            prop: 'description',
+            minWidth: 100,
+            showOverflowTooltip: true,
+          },
+          {
             label: '操作',
             width: 200,
             fixed: 'right',
