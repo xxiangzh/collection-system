@@ -159,7 +159,8 @@
                 type: 'date',
                 required: true,
                 el: {
-                  'value-format': 'yyyy-MM',
+                  type: 'month',
+                  'value-format': 'yyyy-MM-dd',
                   disabled: true,
                 },
               },

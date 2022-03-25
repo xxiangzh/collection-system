@@ -121,11 +121,6 @@
                 params: { projectId: this.formData.data.projectId },
               })
             : {};
-          this.$set(this.formData, 'data', {
-            ...this.formData.data,
-            collectionBankId: '',
-            collectionBankCode: '',
-          });
         },
       },
     },

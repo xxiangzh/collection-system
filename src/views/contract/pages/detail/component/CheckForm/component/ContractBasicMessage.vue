@@ -231,6 +231,8 @@
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               projectName: val ? this.listTypeInfoList.projectList[val].label : '',
+              collectionBankId: '',
+              collectionBankCode: '',
               ...resetData,
             });
             break;

@@ -112,6 +112,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     required: true,
     el: {
       clearable: true,
+      maxlength: 60
     },
   },
   {
