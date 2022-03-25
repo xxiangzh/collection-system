@@ -214,6 +214,10 @@
     padding: 25px 40px;
   }
   .el-message-box__btns {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     padding: 15px;
     border-top: 1px solid #eeeeee;
@@ -223,7 +227,10 @@
       border-radius: 4px;
     }
     button:nth-child(2) {
-      margin-left: -150px;
+      margin-left: 0px;
+    }
+    button:nth-child(1) {
+      margin-left: 10px;
     }
   }
   .el-message-box__message {

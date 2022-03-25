@@ -63,7 +63,9 @@
         </el-form>
       </template>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')" :disabled="form.chargeProducts.length === 0">生成应收</el-button>
+        <el-button type="primary" @click="handleClick('save')" :disabled="form.chargeProducts.length === 0" v-preventReClick
+          >生成应收</el-button
+        >
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>

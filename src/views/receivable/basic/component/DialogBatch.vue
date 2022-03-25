@@ -36,10 +36,20 @@
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')" v-if="curType === 'batchGenRec'" :loading="btnLoading"
+        <el-button
+          type="primary"
+          @click="handleClick('save')"
+          v-if="curType === 'batchGenRec'"
+          :loading="btnLoading"
+          v-preventReClick
           >确认</el-button
         >
-        <el-button type="primary" @click="handleClick('recoil')" v-if="curType === 'batchRecoil'" :loading="btnLoading"
+        <el-button
+          type="primary"
+          @click="handleClick('recoil')"
+          v-if="curType === 'batchRecoil'"
+          :loading="btnLoading"
+          v-preventReClick
           >反冲</el-button
         >
         <el-button @click="handleClick('cancel')">取消</el-button>

@@ -239,16 +239,14 @@
           },
           {
             label: '操作',
-            width: 80,
+            width: 120,
             fixed: 'right',
             render: (h, { row }) => {
               return (
-                // <div>
-                //   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
-                //     收预收款
-                //   </el-button>
-                // </div>
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
+                    收预收款
+                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     详情
                   </el-button>

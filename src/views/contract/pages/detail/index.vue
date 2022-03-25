@@ -19,10 +19,7 @@
     </div>
 
     <el-dialog
-      @close="
-        $set(formData.data, 'comment', '');
-        $refs.commentForm.clearValidate();
-      "
+      @close="$refs.commentForm.resetFields()"
       title="审核确认"
       lock-scroll
       class="normal-dialog"
@@ -32,7 +29,7 @@
       <div style="padding: 25px 40px 0 40px">
         <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
-          <el-form-item prop="comment" :rules="[{ required: true, message: '请输入审核意见', trigger: ['blur', 'change'] }]">
+          <el-form-item prop="comment" :rules="checkCommentRules">
             <el-input
               type="textarea"
               placeholder="请输入审核意见"
@@ -180,6 +177,7 @@
       },
       beforeSubmit(checkResult) {
         this.formData.data.checkResult = checkResult;
+        this.checkCommentRules = checkResult ? [] : [{ required: true, message: '请输入审核意见', trigger: ['blur', 'change'] }];
         this.dialogVisible = true;
       },
       validateForm(func) {

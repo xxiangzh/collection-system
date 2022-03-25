@@ -13,7 +13,7 @@
     <!-- 未收合计 -->
     <dialog-uncollected :dialogData="dialogUncollectedData" />
     <!-- 收预收款 -->
-    <!-- <dialog-advance-pay :dialogData="dialogAdvancePayData" /> -->
+    <dialog-advance-pay :dialogData="dialogAdvancePayData" />
     <!-- 合同应收详情 -->
     <dialog-detail :dialogData="dialogDetailData" />
     <!-- 打印预览 -->
@@ -30,7 +30,7 @@
   import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
   import DialogDetail from './component/DialogDetail.vue';
-  // import DialogAdvancePay from './component/DialogAdvancePay.vue';
+  import DialogAdvancePay from './component/DialogAdvancePay.vue';
   // import DialogPrint from './component/DialogPrint.vue';
 
   export default {
@@ -43,7 +43,7 @@
       DialogLiquidated,
       DialogAdvanceBalance,
       DialogDetail,
-      // DialogAdvancePay,
+      DialogAdvancePay,
       // DialogPrint,
     },
     data() {
@@ -54,7 +54,7 @@
         'dialogAdvanceBalanceData',
         'dialogUncollectedData',
         'dialogDetailData',
-        // 'dialogAdvancePayData',
+        'dialogAdvancePayData',
       ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
@@ -118,17 +118,17 @@
               show: true,
               data: value,
               title: '合同应收详情',
-            }
+            };
             break;
           // 收预收款
-          // case 'advancePay':
-          //   this.dialogAdvancePayData = {
-          //     type,
-          //     show: true,
-          //     data: value,
-          //     title: '收预收款',
-          //   };
-          //   break;
+          case 'advancePay':
+            this.dialogAdvancePayData = {
+              type,
+              show: true,
+              data: value,
+              title: '收预收款',
+            };
+            break;
           // case 'print':
           // case 'printBatch':
           //   this.dialogPrintShow = true;
