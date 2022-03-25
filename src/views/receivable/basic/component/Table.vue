@@ -19,14 +19,15 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
+  import { fetch } from '../service/interactors.js';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        keywords: (state) => state.common.keywords,
       }),
       params: {
         get() {
@@ -36,9 +37,18 @@
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
       },
+      tableData: {
+        get() {
+          return this.$store.state.table.tableData;
+        },
+        set(v) {
+          this.$store.commit('table/SET_TABLE_DATA', v);
+        },
+      },
     },
     data() {
       return {
+        isLock: false,
         columns: [
           // {
           //   type: 'selection',
@@ -184,7 +194,41 @@
         },
       };
     },
-
+    watch: {
+      async tableData(val) {
+        // 拿到列表数据之后去查询接口，获取每一行数据的状态
+        if (val.length && (this.params.projectId || this.keywords.projectId) && this.isLock === false) {
+          this.isLock = true;
+          const arr = await fetch(
+            {
+              projectId: this.params.projectId || this.keywords.projectId,
+              chargeRecObjects: this.tableData.map((item) => {
+                return {
+                  chargeObjectId: item.chargeObjectId,
+                  chargeObjectType: item.chargeObjectType,
+                  chargeObjectName: item.chargeObjectName,
+                };
+              }),
+            },
+            'missing'
+          );
+          const arrObj = new Map();
+          arr.forEach((item) => {
+            arrObj.set(`${item.chargeObjectId}${item.chargeObjectType}${item.chargeObjectName}`, item);
+          });
+          this.tableData = this.tableData.map((item) => {
+            return {
+              ...item,
+              receivableMissing: arrObj.get(`${item.chargeObjectId}${item.chargeObjectType}${item.chargeObjectName}`)
+                ?.receivableMissing,
+            };
+          });
+          this.$nextTick(() => {
+            this.isLock = false;
+          });
+        }
+      },
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
