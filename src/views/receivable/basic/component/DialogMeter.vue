@@ -23,7 +23,7 @@
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')">确认</el-button>
+        <el-button type="primary" @click="handleClick('save')" v-preventReClick>确认</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>

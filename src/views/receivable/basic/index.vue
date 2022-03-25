@@ -118,6 +118,7 @@
               roundButton: true,
               beforeClose: async (act, instance, done) => {
                 if (act === 'confirm') {
+                  instance.confirmButtonLoading = true;
                   await fetch(
                     {
                       businessCode: 100101,
@@ -143,8 +144,12 @@
                     projectId: useProject().projectId,
                   };
                   this.dialogGenRecShow = true;
+                  done();
+                  instance.confirmButtonLoading = false;
+                } else {
+                  done();
+                  instance.confirmButtonLoading = false;
                 }
-                done();
               },
             });
             break;

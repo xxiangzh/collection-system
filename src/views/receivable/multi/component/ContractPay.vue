@@ -27,7 +27,7 @@
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
-      <el-button type="primary" @click="handleClick('save')" :disabled="!formData.amount">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="!formData.amount" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
