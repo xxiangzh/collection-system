@@ -149,6 +149,7 @@
             categoryId: this.formData.data.categoryId,
             isEnabled: true,
           });
+          this.formData.data.productId = undefined;
         } else if (ev === 'valuationTypeEvent') {
           this.changeItemShow(value, FORM_FIELD_LIST);
         }

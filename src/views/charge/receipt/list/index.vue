@@ -43,9 +43,9 @@
             const url = this.$router.resolve({
               name: 'template',
               query: {
+                autoPrint: true,
                 no: value.no,
                 type: 'RECEIPT',
-                // title: '电子收据打印',
                 title: `电子收据${`+${value?.projectName}` || ''}${`${value?.customerName}` || ''}${`+${value?.no}` || ''}${
                   `+${value?.createTime}` || ''
                 }`,

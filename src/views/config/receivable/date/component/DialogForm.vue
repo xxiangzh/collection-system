@@ -18,9 +18,9 @@
         label-width="140px"
         @handleClick="handleClick"
       >
-        <template v-slot:form-generateTime>
+        <!-- <template v-slot:form-generateTime>
           <el-time-picker value-format="HH:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
-        </template>
+        </template> -->
       </elm-form>
     </div>
   </el-dialog>
@@ -52,8 +52,8 @@
           projectId: '',
           projectName: '',
           generateDate: '',
-          generateTime: '',
-          billDate: '',
+          // generateTime: '',
+          // billDate: '',
           period: '',
           payDate: '',
         },
@@ -72,8 +72,8 @@
     },
     async created() {
       if (this.updateRow?.isEdit) {
-        const [generateDate, generateTime] = this.updateRow.generateTime ? this.updateRow.generateTime.split(' ') : ['', ''];
-        this.form = { ...this.updateRow, generateDate, generateTime };
+        const [generateDate] = this.updateRow.generateTime ? this.updateRow.generateTime.split(' ') : ['', ''];
+        this.form = { ...this.updateRow, generateDate };
       } else {
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;
@@ -103,7 +103,7 @@
                   await this.handleUpdate({
                     params: {
                       ...this.form,
-                      generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
+                      // generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
                       id: this.updateRow.id,
                     },
                   });
@@ -111,7 +111,7 @@
                   await this.handleSave({
                     params: {
                       ...this.form,
-                      generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
+                      // generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
                     },
                   });
                 }

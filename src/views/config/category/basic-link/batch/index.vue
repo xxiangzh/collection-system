@@ -178,7 +178,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      icon="el-icon-error"
+                      icon="el-icon-remove"
                       on-click={() => this.handleTable('delete', row)}
                       style={{ color: '#EA525A', fontSize: '16px' }}
                     ></el-button>

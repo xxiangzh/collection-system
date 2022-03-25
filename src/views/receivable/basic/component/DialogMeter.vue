@@ -31,9 +31,9 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
   import { isNum } from '@/utils/validate';
-  import { mapState } from 'vuex';
   import { fetch } from '../service/interactors';
 
   export default {

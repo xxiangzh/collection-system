@@ -111,6 +111,15 @@ export default {
       data,
     });
   },
+
+  // 已关联的子类别
+  relationRoomFeeList(data) {
+    return request({
+      url: `${base}/fee/product/relation/product/listForMeterReading`,
+      method: 'post',
+      data,
+    });
+  },
   // 已关联的子类别
   relationCancelfeeList(data) {
     return request({
