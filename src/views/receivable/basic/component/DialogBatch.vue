@@ -95,7 +95,7 @@
         listTypeInfo: {},
         form: {
           whole: false,
-          receivableMonth: formatTime(new Date(), '{y}-{m}-{d}'),
+          receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
           chargeObjects: [],
         },
         formData: {
