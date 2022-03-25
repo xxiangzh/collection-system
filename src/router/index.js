@@ -34,6 +34,7 @@ const defaultRoute = {
 const routes = [
   defaultRoute,
   {
+    // 此路由勿删，提供后端调用node接口使用
     name: 'template',
     path: '/template',
     redirect: '/template/index',
