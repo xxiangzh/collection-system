@@ -193,6 +193,7 @@
                   this.$emit('afresh', 1);
                   console.log('调整成功:', this);
                   this.$message.success('调整成功');
+                  this.$emit('input', false);
                 }
               });
             } else {
@@ -234,10 +235,10 @@
                   //   default:
                   //     break;
                   // }
+                  this.$emit('input', false);
                 }
               });
             }
-            this.$emit('input', false);
             break;
           case 'cancel':
             switch (this.updateRow.type) {

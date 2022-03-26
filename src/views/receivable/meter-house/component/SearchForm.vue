@@ -209,6 +209,8 @@
             this.formData.data.cityCode = '';
             this.formData.data.buildingId = '';
             this.formData.data.roomNo = '';
+            // this.formData.data.productId = '';
+            await this.getFeeList();
             useSearch(this.formData.data);
             break;
           default:
