@@ -16,7 +16,8 @@
           <span style="color: #f55023">{{ dialogData.data.totalOwingAmount }} </span>元
         </el-form-item>
         <el-form-item label="账户余额">
-          {{
+          {{ accountBalance }}
+          <!-- {{
             Number(dialogData.data.advanceBalanceAmount) + formData.amount - Number(dialogData.data.totalOwingAmount) >= 0
               ? Number(
                   (
@@ -26,7 +27,7 @@
                   ).toPrecision(12)
                 )
               : 0
-          }}
+          }} -->
           元
         </el-form-item>
         <el-form-item label="缴费金额" prop="amount">
@@ -71,7 +72,7 @@
   import vueQr from 'vue-qr';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
-  import { debounce } from '@/utils/util';
+  import { debounce, numberToFixed } from '@/utils/util';
   import { moreLessThanNum } from '@/utils/validate';
   import Api from '../service/api';
 
@@ -103,6 +104,21 @@
         },
         qrcode: '',
       };
+    },
+    computed: {
+      accountBalance() {
+        return Number(this.dialogData.data.advanceBalanceAmount) +
+          this.formData.amount -
+          Number(this.dialogData.data.totalOwingAmount) >=
+          0
+          ? numberToFixed(
+              Number(this.dialogData.data.advanceBalanceAmount) +
+                this.formData.amount -
+                Number(this.dialogData.data.totalOwingAmount),
+              2
+            )
+          : 0;
+      },
     },
     watch: {
       'dialogData.show': {
