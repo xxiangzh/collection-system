@@ -10,9 +10,9 @@
     <el-form :model="formData" ref="formData" label-width="70px">
       <el-form-item label="缴费金额" prop="">
         <el-radio-group v-model="formData.feeType">
-          <el-radio :label="0">全部</el-radio>
-          <el-radio :label="1">基本费</el-radio>
-          <el-radio :label="2">违约金</el-radio>
+          <el-radio label="ALL">全部</el-radio>
+          <el-radio label="BASE">基本费</el-radio>
+          <el-radio label="PENAL">违约金</el-radio>
         </el-radio-group>
         <el-input disabled :value="formData.amount" />
       </el-form-item>
@@ -65,7 +65,7 @@
       'dialogData.show': {
         handler(val) {
           if (val) {
-            this.$set(this.formData, 'feeType', 0);
+            this.$set(this.formData, 'feeType', 'ALL');
             this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
           }
         },
@@ -73,15 +73,15 @@
       'formData.feeType': {
         handler(val) {
           switch (val) {
-            case 0:
+            case 'ALL':
               this.formData.amount = Number(
                 (this.dialogData.data.totalData.amountTotal + this.dialogData.data.totalData.penalTotal).toPrecision(12)
               );
               break;
-            case 1:
+            case 'BASE':
               this.formData.amount = this.dialogData.data.totalData.amountTotal;
               break;
-            case 2:
+            case 'PENAL':
               this.formData.amount = this.dialogData.data.totalData.penalTotal;
               break;
             default:
@@ -133,7 +133,8 @@
               projectId,
               customerType,
               payChannel: this.formData.payChannel,
-              isPayPenal: this.formData.feeType !== 1,
+              // isPayPenal: this.formData.feeType !== 1,
+              payRange: this.formData.feeType,
               contractPreviewIds: multipleTable.map((item) => item.contractPreviewId),
             },
             'requestPayContractBill'
@@ -163,7 +164,8 @@
                 customerName: this.dialogData.data.renterName, // 客户名称
               },
               requestParam: {
-                isPayPenal: this.formData.feeType !== 1, // 是否勾选总违约金
+                // isPayPenal: this.formData.feeType !== 1, // 是否勾选总违约金
+                payRange: this.formData.feeType, // 支付范围
                 amount: this.formData.amount, // 支付金额
                 accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
                 list: this.dialogData.data.multipleTable, // 选中的账单
