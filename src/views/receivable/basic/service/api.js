@@ -30,6 +30,7 @@ const urls = {
   wholeCreate: 'receivable/whole/create',
   batchCreate: 'receivable/batch-create',
   handworkInput: 'meter/house/reading/handwork/input',
+  missing: 'receivable/overview/normal/missing',
 };
 
 export default {
