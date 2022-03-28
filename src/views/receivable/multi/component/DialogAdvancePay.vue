@@ -70,6 +70,7 @@
 
 <script lang="jsx">
   import vueQr from 'vue-qr';
+  import { mapActions } from 'vuex';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { debounce, numberToFixed } from '@/utils/util';
@@ -142,6 +143,7 @@
       },
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       moreLessThanNum,
       // 处理表单点击事件
       async handleClick(evName) {
@@ -151,6 +153,7 @@
               const status = await this.createBill();
               if (status === 'success') {
                 this.$message.success('支付成功');
+                this.getTableData();
                 this.$emit('after');
                 this.$set(this.dialogData, 'show', false);
               }
