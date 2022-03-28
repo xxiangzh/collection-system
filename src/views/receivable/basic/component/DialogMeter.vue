@@ -126,7 +126,7 @@
               },
               'calProductAmount'
             );
-            this.form.amountNew = data > 0 ? numberToFixed(data, 2) : '';
+            this.form.amountNew = !(data < 0) ? numberToFixed(data, 2) : '';
           }
         }, 150),
       },

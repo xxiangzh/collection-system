@@ -31,6 +31,7 @@
 <script>
   import { useProject } from '@/hooks/event/useProject';
   import { formatTime } from '@/utils/util';
+  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -75,6 +76,7 @@
       };
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       /**
        * @create 新增
        * @edit 修改
@@ -137,6 +139,7 @@
                       retry: 0,
                     }
                   );
+                  this.getTableData();
                   this.uData = {
                     ...row,
                     dialogAction: action,

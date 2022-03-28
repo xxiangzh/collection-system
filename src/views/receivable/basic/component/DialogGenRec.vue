@@ -80,6 +80,7 @@
 
 <script lang="jsx">
   import { formatTime, numberToFixed } from '@/utils/util';
+  import { mapActions } from 'vuex';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -206,6 +207,7 @@
       }
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       proportionalCal(val, index) {
         if (val) {
           const days = new Date(
@@ -218,7 +220,7 @@
             2
           );
         } else {
-          this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount
+          this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }
       },
       checkFeeItem(val, item) {
@@ -284,6 +286,7 @@
                   this.isDisabled ? 'wholeCreate' : 'sectionCreate'
                 );
                 this.$message.success('生成成功');
+                this.getTableData();
                 this.$emit('input', false);
               }
             });
@@ -322,16 +325,19 @@
         }
       },
       adjustMeter(item) {
-        this.dialogMeterShow = true;
-        this.uData = {
-          ...this.form,
-          ...this.updateRow,
-          ...item,
-          isDisabled: this.isDisabled,
-          currentPeriodReadingNew: '',
-          amountNew: '',
-          usageNew: '',
-        };
+        if (!this.checkList.includes(item.id)) {
+          this.$message.warning('请先勾选收费项');
+        } else {
+          this.dialogMeterShow = true;
+          this.uData = {
+            ...this.form,
+            ...this.updateRow,
+            ...item,
+            currentPeriodReadingNew: '',
+            amountNew: '',
+            usageNew: '',
+          };
+        }
       },
     },
   };

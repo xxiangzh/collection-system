@@ -443,7 +443,7 @@ export function numberToFixed(num, D) {
  *
  * @return 返回值，String，计算时需自行转换
  */
-export function formatDecimal(num, d, type) {
+export function formatDecimal(num, d, type = '+-') {
   let reg;
   switch (type) {
     case '+':
@@ -455,16 +455,16 @@ export function formatDecimal(num, d, type) {
     default:
       break;
   }
-  return num.match(reg)[0];
+  return `${num}`.match(reg)[0];
 }
 
 // 防抖
 export function debounce(func, time) {
   let timer = null;
-  return function() {
+  return function (...args) {
     clearTimeout(timer);
-    timer = setTimeout(()=> {
-      func.apply(this, arguments)
+    timer = setTimeout(() => {
+      func.apply(this, args);
     }, time);
-  }
+  };
 }

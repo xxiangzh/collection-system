@@ -178,6 +178,7 @@
                   onChange={(val) => {
                     this.$set(row, column.property, val);
                     this.$set(row, 'totalPrice', '');
+                    this.$set(row, 'usageOrArea', row.feeType !== 2 ? '' : row.buildArea ? row.buildArea : row.usageOrArea);
                   }}
                 >
                   {CALCULATE_WAY.map((item) => (
@@ -242,7 +243,6 @@
             prop: 'usageOrArea',
             width: 150,
             render: (h, { $index, row, column }) => {
-              this.$set(row, column.property, row.feeType !== 2 ? '' : row.buildArea);
               return row.feeType === 2 ? (
                 <el-form-item
                   prop={`items.${$index}.${column.property}`}
@@ -373,19 +373,31 @@
     watch: {
       '$route.meta.typeName': {
         handler(val) {
-          this.columns = val === 'detail' ? this.COLUMNS : [{
-            type: 'selection',
-            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
-          }, ...this.COLUMNS]
+          this.columns =
+            val === 'detail'
+              ? this.COLUMNS
+              : [
+                  {
+                    type: 'selection',
+                    selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+                  },
+                  ...this.COLUMNS,
+                ];
         },
       },
     },
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
-      this.columns = this.$route.meta.typeName === 'detail' ? this.COLUMNS : [{
-        type: 'selection',
-        selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
-      }, ...this.COLUMNS]
+      this.columns =
+        this.$route.meta.typeName === 'detail'
+          ? this.COLUMNS
+          : [
+              {
+                type: 'selection',
+                selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+              },
+              ...this.COLUMNS,
+            ];
     },
   };
 </script>

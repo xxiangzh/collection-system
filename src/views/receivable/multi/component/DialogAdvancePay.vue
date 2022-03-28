@@ -18,10 +18,10 @@
         <el-form-item label="账户余额">
           {{ accountBalance }}
           <!-- {{
-            Number(dialogData.data.advanceBalanceAmount) + formData.amount - Number(dialogData.data.totalOwingAmount) >= 0
+            Number(balance) + formData.amount - Number(dialogData.data.totalOwingAmount) >= 0
               ? Number(
                   (
-                    Number(dialogData.data.advanceBalanceAmount) +
+                    Number(balance) +
                     formData.amount -
                     Number(dialogData.data.totalOwingAmount)
                   ).toPrecision(12)
@@ -50,7 +50,11 @@
             <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
             </el-option>
           </el-select>
-          <div class="advancePay-scan-img" style="margin-top: 10px" v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS'"
+          <div
+            v-loading="qrLoading"
+            class="advancePay-scan-img"
+            style="margin-top: 10px; width: 180px"
+            v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS' && this.formData.amount"
             ><vue-qr :text="qrcode" :size="180"></vue-qr
           ></div>
         </el-form-item>
@@ -85,7 +89,11 @@
     },
     data() {
       return {
-        formData: {},
+        qrLoading: false,
+        formData: {
+          amount: '',
+        },
+        balance: 0,
         rules: {
           amount: [
             { required: true, message: '请输入缴费金额', trigger: ['blur', 'change'] },
@@ -108,16 +116,8 @@
     },
     computed: {
       accountBalance() {
-        return Number(this.dialogData.data.advanceBalanceAmount) +
-          this.formData.amount -
-          Number(this.dialogData.data.totalOwingAmount) >=
-          0
-          ? numberToFixed(
-              Number(this.dialogData.data.advanceBalanceAmount) +
-                this.formData.amount -
-                Number(this.dialogData.data.totalOwingAmount),
-              2
-            )
+        return this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalOwingAmount) >= 0
+          ? numberToFixed(this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalOwingAmount), 2)
           : 0;
       },
     },
@@ -125,7 +125,8 @@
       'dialogData.show': {
         async handler(val) {
           if (val) {
-            await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
+            const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
+            this.balance = Number(data.advanceAccounts[0].balance);
             this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
           }
         },
@@ -164,6 +165,7 @@
             break;
           case 'cancel':
             this.$refs.formData.resetFields();
+            this.balance = 0;
             this.$set(this.dialogData, 'show', false);
             break;
           default:
@@ -192,29 +194,33 @@
       },
       // 生成二维码
       async createQr() {
-        if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS') {
+        if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS' && this.formData.amount) {
+          this.qrLoading = true;
           const payData = await this.createBill();
-          // 支付二维码
-          this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
-            payData.accountPayRequestParam?.payRequestParam?.serialNo
-          }&projectId=${this.dialogData.data.projectId}`;
-          // 存储支付参数-移动端使用
-          await setPay({
-            paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
-            payingContext: {
-              curProjectInfo: {
-                projectName: this.dialogData.data.projectName, // 项目名称
-                projectId: this.dialogData.data.projectId, // 项目ID
-                contractNo: this.dialogData.data.contractNo, // 合同编号
-                customerName: this.dialogData.data.renterName, // 客户名称
+          if (payData !== 'fail') {
+            // 支付二维码
+            this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
+              payData.accountPayRequestParam?.payRequestParam?.serialNo
+            }&projectId=${this.dialogData.data.projectId}`;
+            // 存储支付参数-移动端使用
+            await setPay({
+              paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
+              payingContext: {
+                curProjectInfo: {
+                  projectName: this.dialogData.data.projectName, // 项目名称
+                  projectId: this.dialogData.data.projectId, // 项目ID
+                  contractNo: this.dialogData.data.contractNo, // 合同编号
+                  customerName: this.dialogData.data.renterName, // 客户名称
+                },
+                requestParam: {
+                  amount: this.formData.amount, // 支付金额
+                  accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
+                },
+                chargeType: '预缴费', // 页面title
               },
-              requestParam: {
-                amount: this.formData.amount, // 支付金额
-                accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
-              },
-              chargeType: '预缴费', // 页面title
-            },
-          });
+            });
+            this.qrLoading = false;
+          }
         }
       },
     },
