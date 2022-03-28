@@ -114,6 +114,11 @@
             prop: 'price',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row, column }) => {
+              return (
+                <div>{row.feeType === 1 ? '-' : row[column.property]}</div>
+              )
+            }
           },
           {
             label: '用量/面积(m²)',
@@ -135,7 +140,7 @@
                   />
                 </el-form-item>
               ) : (
-                <div>{row[column.property]}</div>
+                <div>{row.feeType === 1 ? '-' : row[column.property]}</div>
               );
             },
           },

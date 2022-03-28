@@ -32,7 +32,7 @@
         <el-form-item label="缴费金额" prop="amount">
           <el-input
             :value="formData.amount"
-            v-inputLimit="{ limit: 2, type: '+-' }"
+            v-inputLimit="{ limit: 2, type: '+' }"
             @input="
               (val) => {
                 if (!(val > 100000000)) $set(formData, 'amount', val);
@@ -88,7 +88,7 @@
           amount: [
             { required: true, message: '请输入缴费金额', trigger: ['blur', 'change'] },
             {
-              validator: (rule, value, callback) => moreLessThanNum(rule, value, callback, { min: 0, label: '缴费金额' }),
+              validator: (rule, value, callback) => moreLessThanNum(rule, value, callback, { moreThanNum: 0, label: '缴费金额' }),
               trigger: ['blur', 'change'],
             },
           ],

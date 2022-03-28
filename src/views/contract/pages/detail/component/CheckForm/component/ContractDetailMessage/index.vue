@@ -54,11 +54,8 @@
       return {
         dialogShow: false,
         selectArr: [],
-        columns: [
-          {
-            type: 'selection',
-            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
-          },
+        columns: [],
+        COLUMNS: [
           {
             label: '序号',
             type: 'index',
@@ -245,7 +242,7 @@
             prop: 'usageOrArea',
             width: 150,
             render: (h, { $index, row, column }) => {
-              if (row.feeType !== 2) this.$set(row, column.property, '');
+              this.$set(row, column.property, row.feeType !== 2 ? '' : row.buildArea);
               return row.feeType === 2 ? (
                 <el-form-item
                   prop={`items.${$index}.${column.property}`}
@@ -373,8 +370,22 @@
         }
       },
     },
+    watch: {
+      '$route.meta.typeName': {
+        handler(val) {
+          this.columns = val === 'detail' ? this.COLUMNS : [{
+            type: 'selection',
+            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+          }, ...this.COLUMNS]
+        },
+      },
+    },
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
+      this.columns = this.$route.meta.typeName === 'detail' ? this.COLUMNS : [{
+        type: 'selection',
+        selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+      }, ...this.COLUMNS]
     },
   };
 </script>

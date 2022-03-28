@@ -191,7 +191,7 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              // class={Number(row.currentMonthOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
               // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
               >
                 {row.currentMonthOwingAmount}
@@ -204,7 +204,7 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              // class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
               // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
               >
                 {row.pastOwingAmount}
@@ -217,7 +217,7 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              // class={Number(row.totalPenaltyAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
               // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
               >
                 {row.totalPenaltyAmount}
@@ -230,7 +230,7 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              // class={Number(row.pastOwingAmount) !== 0 ? 'waring-color' : 'normal-color'}
+              class={Number(row.totalOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
               // on-click={() => this.$emit('action', 'uncollected', row)}
               >
                 {row.totalOwingAmount}
@@ -273,6 +273,8 @@
 <style scoped>
   ::v-deep .normal-color {
     color: #606266;
-    cursor: pointer;
+  }
+  ::v-deep .waringColor {
+    color: #f55023;
   }
 </style>

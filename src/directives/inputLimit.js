@@ -21,11 +21,13 @@ const inputLimit = Vue.directive('inputLimit', {
       if (flag) {
         if (e.target.value === '') {
           e.target.value = '';
+        } else if (e.target.value.lastIndexOf('-') === e.target.value.indexOf('-')
+          && e.target.value.lastIndexOf('.') === e.target.value.indexOf('.')
+          && e.target.value.lastIndexOf('.') !== 1
+          && isNaN(Number(e.target.value))) {
+          e.target.value = type === '+-' ? e.target.value.replace(/[^\-?\d.]/g,'') : formatDecimal(e.target.value, limit, type)
         } else if (isNum(e.target.value)) {
-          const len = e.target.value.split('.')[1]?.length;
-          if (len && len > limit) {
-            e.target.value = formatDecimal(e.target.value, limit, type);
-          }
+          e.target.value = formatDecimal(e.target.value, limit, type);
         } else if (e.target.value.indexOf('.') === -1 && Number(e.target.value) === 0) {
           e.target.value = e.target.value.indexOf('-') === -1 ? 0 : '-0';
         } else if (e.target.value.indexOf('.') !== -1 && e.target.value.split('.')[0].length === 0) {
@@ -33,11 +35,12 @@ const inputLimit = Vue.directive('inputLimit', {
         } else if (isNum(Number(e.target.value)) && e.target.value.indexOf('.') === -1) {
           e.target.value = Number(e.target.value);
         } else {
+          // e.target.value = e.target.value.replace(/[^\-?\d.]/g,'');
           e.target.value = formatDecimal(e.target.value, limit, type);
         }
       }
       setTimeout(function () {
-        e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
+        e.target && e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
       }, 0);
     });
     target.addEventListener('blur', (e) => {
@@ -46,9 +49,11 @@ const inputLimit = Vue.directive('inputLimit', {
           e.target.value = '';
         } else if (e.target.value === '-0') {
           e.target.value = 0;
+        } else if (e.target.value.indexOf('.') !== -1 && e.target.value.split('.')[1].length === 0) {
+          e.target.value = e.target.value.split('.')[0]
         }
         setTimeout(function () {
-          e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
+          e.target && e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
         }, 0);
       }
     });

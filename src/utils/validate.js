@@ -16,11 +16,15 @@ isValidPhone.pattern = /^1[3-9]\d{9}$/;
 export const isNum = (num) => isNum.pattern.test(num);
 isNum.pattern = /^(0|[1-9][0-9]*|([1-9]\d*|0)\.\d*|\-(0|[1-9]([0-9]*)|)|\-(0|[1-9]([0-9]*))\.\d*)$/;
 
-export const moreLessThanNum = (rule, value, callback, { max = 100000000, min = null, label = '' }) => {
-  if ((max || min === 0) && Number(value) > max) {
+export const moreLessThanNum = (rule, value, callback, { max = 100000000, min = null, moreThanNum = null, lessThanNum = null, label = '' }) => {
+  if ((max || max === 0) && Number(value) > max) {
     callback(new Error(`${label}不能大于${max}`));
   } else if ((min || min === 0) && Number(value) < min) {
     callback(new Error(`${label}不能小于${min}`));
+  } else if ((moreThanNum || moreThanNum === 0) && !(Number(value) > moreThanNum)) {
+    callback(new Error(`${label}必须大于${moreThanNum}`));
+  } else if ((lessThanNum || lessThanNum === 0) && !(Number(value) < lessThanNum)) {
+    callback(new Error(`${label}必须小于${lessThanNum}`));
   } else {
     callback();
   }

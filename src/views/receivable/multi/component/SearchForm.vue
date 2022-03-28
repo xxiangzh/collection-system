@@ -30,24 +30,24 @@
             // customerType: '',
           },
           fieldList: [
-            {
-              label: '收费对象',
-              value: 'chargeObjectName',
-              type: 'select',
-              list: 'spaceList',
-              event: 'chargeObjectName',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-                remote: true,
-                loading: false,
-                'remote-method': (name) => this.getSpaceList(name),
-              },
-            },
+            // {
+            //   label: '收费对象',
+            //   value: 'chargeObjectName',
+            //   type: 'select',
+            //   list: 'spaceList',
+            //   event: 'chargeObjectName',
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //     filterable: true,
+            //     remote: true,
+            //     loading: false,
+            //     'remote-method': (name) => this.getSpaceList(name),
+            //   },
+            // },
             {
               label: '客户名称',
               value: 'renterName',

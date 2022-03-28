@@ -17,35 +17,106 @@
     >
       <template v-slot:form-adjust>
         <div style="display: flex">
-          <el-select v-model="formData.data.adjustType" placeholder="请选择方案" style="margin-right: 10px">
-            <el-option label="按比例" value="0" />
-            <el-option label="按金额" value="1" />
-          </el-select>
-          <el-select
-            v-model="formData.data.increase"
-            :disabled="!formData.data.adjustType"
-            placeholder="请选择范围"
-            style="margin-right: 10px"
-          >
-            <el-option label="上调" value="true" />
-            <el-option label="下调" value="false" />
-          </el-select>
-          <el-input
-            style="width: 200px"
+          <el-form-item prop="adjustType" :rules="[{ required: true, message: '请选择方案', trigger: ['blur', 'change'] }]">
+            <el-select
+              v-model="formData.data.adjustType"
+              @input="v => {
+                formData.ref.clearValidate('adjustRatio')
+                formData.ref.clearValidate('adjustAmount')
+                $set(formData.data, v === '0' ? 'adjustAmount' : 'adjustRatio', '')
+              }"
+              placeholder="请选择方案"
+              style="margin-right: 10px"
+            >
+              <el-option label="按比例" value="0" />
+              <el-option label="按金额" value="1" />
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="increase" :rules="[{ required: true, message: '请选择范围', trigger: ['blur', 'change'] }]">
+            <el-select
+              v-model="formData.data.increase"
+              :disabled="!formData.data.adjustType"
+              placeholder="请选择范围"
+              style="margin-right: 10px"
+              @input="v => v === 'true'
+              ? (
+                formData.data.adjustRatio && formData.data.adjustRatio !== '0' && formData.ref.clearValidate('adjustRatio'),
+                formData.data.adjustAmount  && formData.data.adjustAmount !== '0' && formData.ref.clearValidate('adjustAmount')
+                )
+              : formData.ref.validateField(formData.data.adjustType === '0' ? 'adjustRatio' : 'adjustAmount')"
+            >
+              <el-option label="上调" value="true" />
+              <el-option label="下调" value="false" />
+            </el-select>
+          </el-form-item>
+          <el-form-item prop="adjustRatio"
             v-if="formData.data.adjustType === '0'"
-            v-model="formData.data.adjustRatio"
-            type="number"
-            :disabled="!formData.data.adjustType || !formData.data.increase"
+            :rules="[
+            { required: true, message: '请输入调整比例', trigger: ['blur', 'change'] },
+            {
+              validator: (rule, value, callback) => {
+                if (formData.data.adjustType === '0' && !formData.data.adjustRatio) {
+                  callback('请输入调整比例');
+                } else if (formData.data.adjustType === '0' && !(formData.data.adjustRatio > 0)) {
+                  callback('比例必须大于0');
+                } else if (
+                  formData.data.adjustType === '0' &&
+                  formData.data.increase === 'false' &&
+                  formData.data.adjustRatio > 100
+                ) {
+                  callback('下调幅度不能超过100%');
+                }
+              },
+              trigger: ['blur', 'change']
+            }]"
           >
-            <i slot="suffix">%</i>
-          </el-input>
-          <el-input
-            style="width: 200px"
-            type="number"
+            <el-input
+              style="width: 200px"
+              :disabled="!formData.data.adjustType || !formData.data.increase"
+              :value="formData.data.adjustRatio"
+              v-inputLimit="{ limit: 2, type: '+' }"
+              @input="
+                (val) => {
+                  if (!(val > 100000000)) $set(formData.data, 'adjustRatio', val);
+                }
+              "
+            >
+              <i slot="suffix">%</i>
+            </el-input>
+          </el-form-item>
+          <el-form-item prop="adjustAmount"
             v-else
-            v-model="formData.data.adjustAmount"
-            :disabled="!formData.data.adjustType || !formData.data.increase"
-          />
+            :rules="[
+            { required: true, message: '请输入调整金额', trigger: ['blur', 'change'] },
+            {
+              validator: (rule, value, callback) => {
+                if (formData.data.adjustType === '1' && !formData.data.adjustAmount) {
+                  callback('请输入调整金额');
+                } else if (formData.data.adjustType === '1' && !(formData.data.adjustAmount > 0)) {
+                  callback(`调整金额必须大于0`);
+                } else if (
+                  formData.data.adjustType === '1' &&
+                  formData.data.increase === 'false' &&
+                  formData.data.adjustAmount > Number(formData.data.baseUnpaidAmount)
+                ) {
+                  callback(`下调金额不能超过${formData.data.baseUnpaidAmount}`);
+                }
+              },
+              trigger: ['blur', 'change']
+            }]"
+          >
+            <el-input
+              style="width: 200px"
+              :disabled="!formData.data.adjustType || !formData.data.increase"
+              :value="formData.data.adjustAmount"
+              v-inputLimit="{ limit: 2, type: '+' }"
+              @input="
+                (val) => {
+                  if (!(val > 100000000)) $set(formData.data, 'adjustAmount', val);
+                }
+              "
+            />
+          </el-form-item>
         </div>
       </template>
       <template v-slot:form-baseUnpaidAmount>
@@ -110,7 +181,7 @@
           },
           {
             label: '调整原因',
-            value: 'adjustReason',
+            value: 'description',
             type: 'input',
             required: true,
             el: {
@@ -131,43 +202,7 @@
             this.formData.fieldList = this.dialogData.type === '基本费' ? this.adjustFieldList : this.reduceFieldList;
             this.formData.rules =
               this.dialogData.type === '基本费'
-                ? {
-                    adjust: [
-                      {
-                        validator: (rule, value, callback) => {
-                          if (!this.formData.data.adjustType) {
-                            callback(new Error('请选择方案'));
-                          } else if (!this.formData.data.increase) {
-                            callback(new Error('请选择范围'));
-                          } else if (
-                            (this.formData.data.adjustType === '0' && !this.formData.data.adjustRatio) ||
-                            (this.formData.data.adjustType === '1' && !this.formData.data.adjustAmount)
-                          ) {
-                            callback(new Error('请输入调整金额'));
-                          } else if (this.formData.data.adjustType === '0' && this.formData.data.adjustRatio < 0) {
-                            callback(new Error('比例必须大于0'));
-                          } else if (
-                            this.formData.data.adjustType === '0' &&
-                            this.formData.data.increase === 'false' &&
-                            this.formData.data.adjustRatio > 100
-                          ) {
-                            callback(new Error('下调幅度不能超过100%'));
-                          } else if (this.formData.data.adjustType === '1' && this.formData.data.adjustAmount < 0) {
-                            callback(new Error(`调整金额必须大于0`));
-                          } else if (
-                            this.formData.data.adjustType === '1' &&
-                            this.formData.data.increase === 'false' &&
-                            this.formData.data.adjustAmount > Number(this.formData.data.baseUnpaidAmount)
-                          ) {
-                            callback(new Error(`下调金额不能超过${this.formData.data.baseUnpaidAmount}`));
-                          } else {
-                            callback();
-                          }
-                        },
-                        trigger: ['blur', 'change'],
-                      },
-                    ],
-                  }
+                ? {}
                 : {
                     deductionAmount: [
                       {
