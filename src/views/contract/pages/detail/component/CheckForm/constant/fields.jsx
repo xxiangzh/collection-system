@@ -95,11 +95,11 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     label: '备注',
     value: 'remark',
     type: 'input',
-    className: 'flex-grow',
+    className: 'flex-grow remark',
     el: {
       type: 'textarea',
       'show-word-limit': true,
-      maxlength: '288',
+      maxlength: '128',
       clearable: true,
     },
   },

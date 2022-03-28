@@ -4,6 +4,8 @@ import { service } from 'configs/baseUrl';
 const { base, core } = service;
 
 const urls = {
+  'get-multi-no': 'contract/multi/getNo',
+  'get-rent-no': 'contract/rent/getNo',
   'contract-multi-save': 'contract/multi/add',
   'contract-rent-save': 'contract/rent/add',
   logs: 'contract/common/logs',

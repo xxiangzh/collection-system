@@ -36,13 +36,13 @@
               :rows="5"
               v-model="formData.data.comment"
               :show-word-limit="true"
-              maxlength="288"
+              maxlength="128"
             />
           </el-form-item>
         </el-form>
       </div>
       <div class="foot-operation">
-        <el-button type="primary" @click="validateComment(submit)">确定</el-button>
+        <el-button type="primary" @click="validateComment(submit)" v-preventReClick>确定</el-button>
         <el-button @click="dialogVisible = false">取消</el-button>
       </div>
     </el-dialog>
@@ -61,6 +61,7 @@
     },
     data() {
       return {
+        checkCommentRules: [],
         dialogVisible: false,
         formList: [],
         formData: {
@@ -174,6 +175,11 @@
           ...this.formData.data,
           _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId },
         });
+        if (this.$route.meta.typeName === 'renew') {
+          const activeStrArr = this.$route.meta.activeMenu.split('/');
+          const { data } = await CommonApi.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
+          this.$set(this.formData.data, 'contractNo', data);
+        }
       },
       beforeSubmit(checkResult) {
         this.formData.data.checkResult = checkResult;

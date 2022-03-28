@@ -42,8 +42,13 @@
                     {{ item.name }}
                   </template>
                   <el-input
-                    type="text"
-                    v-model="form.chargeProducts[index].amountNew"
+                    :value="form.chargeProducts[index].amountNew"
+                    v-inputLimit="{ limit: 2, type: '+' }"
+                    @input="
+                      (val) => {
+                        if (!(val > 100000000)) $set(form.chargeProducts[index], 'amountNew', val);
+                      }
+                    "
                     :disabled="isDisabled || form.chargeProducts[index].autoRatio"
                   />
                   <el-checkbox
@@ -212,6 +217,8 @@
             (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
             2
           );
+        } else {
+          this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount
         }
       },
       checkFeeItem(val, item) {
@@ -321,6 +328,9 @@
           ...this.updateRow,
           ...item,
           isDisabled: this.isDisabled,
+          currentPeriodReadingNew: '',
+          amountNew: '',
+          usageNew: '',
         };
       },
     },

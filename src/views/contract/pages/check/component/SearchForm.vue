@@ -3,6 +3,7 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    :initSearch="false"
     :initProjectId="true"
     ref="search"
     @handleEvent="handleEvent"
