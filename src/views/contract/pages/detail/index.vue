@@ -36,7 +36,7 @@
               :rows="5"
               v-model="formData.data.comment"
               :show-word-limit="true"
-              maxlength="128"
+              maxlength="127"
             />
           </el-form-item>
         </el-form>
@@ -177,8 +177,8 @@
         });
         if (this.$route.meta.typeName === 'renew') {
           const activeStrArr = this.$route.meta.activeMenu.split('/');
-          const { data } = await CommonApi.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
-          this.$set(this.formData.data, 'contractNo', data);
+          const getNoData = await CommonApi.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
+          this.$set(this.formData.data, 'contractNo', getNoData.data);
         }
       },
       beforeSubmit(checkResult) {

@@ -422,7 +422,7 @@ export function numberToFixed(num, D) {
       }
       s = a.join('').replace(new RegExp(`(\\d+)(\\d{${d}})\\d$`), '$1.$2');
     }
-    if (b) s = s.substr(1);
+    if (b) s = s.substring(1);
     let final = (pm + s).replace(/\.$/, '');
     if (d > final.split('.')[1].length) {
       const times = d - final.split('.')[1].length;
@@ -467,4 +467,20 @@ export function debounce(func, time) {
       func.apply(this, args);
     }, time);
   };
+}
+
+/**
+ * 保留金额后 d 位，大于d位后的统一向前进一
+ * @param money 需要改变的值
+ * @param d 位数
+ *
+ * @return 返回值，Number
+ */
+export function formatPrice(money, d) {
+  let formatNum = formatDecimal(money, d);
+  const num = `${money}`;
+  if (formatNum.indexOf('.') !== -1 && num.split('.')[1].length > d && Number(num.split('.')[1].substring(d)) > 0) {
+    formatNum = Number(formatNum) + 1 / 10 ** d;
+  }
+  return Number(formatNum);
 }

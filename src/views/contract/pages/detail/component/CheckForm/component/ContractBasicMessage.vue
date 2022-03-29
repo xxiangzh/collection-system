@@ -150,6 +150,22 @@
           if (val) {
             this.$set(this.formData.data, 'startDate', formatTime(val[0]));
             this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+            if (this.formData.data.items && this.formData.data.items.length > 0) {
+              this.formData.data.items.forEach((item, index) => {
+                if (
+                  new Date(item.startDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.startDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'startDate', '');
+                }
+                if (
+                  new Date(item.endDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.endDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'endDate', '');
+                }
+              });
+            }
           } else {
             this.formData.ref.ContractBasicMessage.validateField('startEndDate');
           }

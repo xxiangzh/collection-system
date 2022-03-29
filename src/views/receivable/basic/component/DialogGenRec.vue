@@ -79,8 +79,8 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, numberToFixed } from '@/utils/util';
   import { mapActions } from 'vuex';
+  import { formatTime, formatPrice } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -215,7 +215,7 @@
             new Date(this.form.startTime).getMonth() + 1,
             0
           ).getDate();
-          this.form.chargeProducts[index].amountNew = numberToFixed(
+          this.form.chargeProducts[index].amountNew = formatPrice(
             (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
             2
           );
