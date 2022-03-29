@@ -279,6 +279,7 @@
             referenceAmount: 0,
           };
         });
+        console.log(this.tableData, 'this.tableData');
       },
       handleDelete(row) {
         this.removeByValue(this.tableData, 'id', row.id);
@@ -354,7 +355,15 @@
                   return false;
                 }
                 if (el.amount < el.minAmount) {
-                  this.$message.error('实收金额不能小于最低收费');
+                  this.$message.warning('实收金额不能小于最低收费');
+                  return false;
+                }
+                if ((el.floatUpLimit || `${el.floatUpLimit}` === '0') && el.amount * 1 > el.floatUpLimit * 1) {
+                  this.$message.warning(`实收金额应小于浮动上限${el.floatUpLimit}`);
+                  return false;
+                }
+                if ((el.floatLowLimit || `${el.floatLowLimit}` === '0') && el.amount * 1 < el.floatLowLimit * 1) {
+                  this.$message.warning(`实收金额应大于浮动下限${el.floatLowLimit}`);
                   return false;
                 }
                 return true;
