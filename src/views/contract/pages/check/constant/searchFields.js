@@ -43,4 +43,13 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
     },
   },
+  {
+    label: '合同编号',
+    value: 'contractNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];

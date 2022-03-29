@@ -480,7 +480,7 @@ export function formatPrice(money, d) {
   let formatNum = formatDecimal(money, d);
   const num = `${money}`;
   if (formatNum.indexOf('.') !== -1 && num.split('.')[1].length > d && Number(num.split('.')[1].substring(d)) > 0) {
-    formatNum = Number(formatNum) + 1 / 10 ** d;
+    formatNum = formatDecimal(Number(formatNum) + 1 / 10 ** d, d);
   }
   return Number(formatNum);
 }
