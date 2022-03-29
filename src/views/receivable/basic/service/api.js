@@ -21,14 +21,25 @@ const urls = {
   getReceivableMonthTotal: 'receivable/overview/bill',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
+  getInitAmount: 'receivable/getOne',
+  detailFeeList: 'fee/product/relation/detailForRec',
+  recoil: 'recoil',
+  chargeObjList: 'fee/product/relation/room/list',
+  calProductAmount: 'meter/house/reading/calProductAmount',
+  sectionCreate: 'receivable/section/create',
+  wholeCreate: 'receivable/whole/create',
+  batchCreate: 'receivable/batch-create',
+  handworkInput: 'meter/house/reading/handwork/input',
+  missing: 'receivable/overview/normal/missing',
 };
 
 export default {
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
     });
   },
   omsReq(data, type) {

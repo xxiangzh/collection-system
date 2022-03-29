@@ -457,3 +457,15 @@ export function formatDecimal(num, d, type) {
   }
   return num.match(reg)[0];
 }
+
+// 防抖
+export function debounce(func, time) {
+  let timer = null;
+  return function () {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      // eslint-disable-next-line prefer-rest-params
+      func.apply(this, arguments);
+    }, time);
+  };
+}

@@ -14,6 +14,8 @@
     <dialog-uncollected :dialogData="dialogUncollectedData" />
     <!-- 收预收款 -->
     <dialog-advance-pay :dialogData="dialogAdvancePayData" />
+    <!-- 合同应收详情 -->
+    <dialog-detail :dialogData="dialogDetailData" />
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
   </div>
@@ -27,6 +29,7 @@
   import DialogUncollected from './component/DialogUncollected.vue';
   import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
+  import DialogDetail from './component/DialogDetail.vue';
   import DialogAdvancePay from './component/DialogAdvancePay.vue';
   // import DialogPrint from './component/DialogPrint.vue';
 
@@ -39,6 +42,7 @@
       DialogUncollected,
       DialogLiquidated,
       DialogAdvanceBalance,
+      DialogDetail,
       DialogAdvancePay,
       // DialogPrint,
     },
@@ -49,6 +53,7 @@
         'dialogLiquidatedData',
         'dialogAdvanceBalanceData',
         'dialogUncollectedData',
+        'dialogDetailData',
         'dialogAdvancePayData',
       ].forEach((item) => {
         dialogOBJ[item] = {
@@ -67,9 +72,9 @@
     methods: {
       handleEvent(type, value) {
         switch (type) {
-          case 'chargeAmount':
-          case 'receiveAmount':
-          case 'contractAmount':
+          // case 'chargeAmount':
+          // case 'receiveAmount':
+          // case 'contractAmount':
           case 'pastOwingAmount':
           case 'currentMonthOwingAmount':
             this.dialogTableData = {
@@ -104,6 +109,15 @@
               show: true,
               data: value,
               title: '未收合计',
+            };
+            break;
+          // 合同应收详情
+          case 'detail':
+            this.dialogDetailData = {
+              type,
+              show: true,
+              data: value,
+              title: '合同应收详情',
             };
             break;
           // 收预收款

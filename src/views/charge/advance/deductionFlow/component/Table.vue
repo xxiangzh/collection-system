@@ -1,14 +1,15 @@
 <template>
-  <div class="table" v-loading="isLoading">
+  <div class="table detail-table" v-loading="isLoading">
     <elm-table
       border
       @pageChange="getTableData"
       :columns="columns"
-      :data="tableDataCopy"
+      :data="tableData"
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :row-class-name="tableRowClassName"
       max-height="630px"
       show-summary
       :summary-method="(param) => getSummaries(param, ['amount'])"
@@ -30,14 +31,14 @@
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
-      tableDataCopy() {
-        return this.tableData.map((item) => {
-          return {
-            ...item,
-            amount: item.amount > 0 ? -item.amount : item.amount,
-          };
-        });
-      },
+      // tableDataCopy() {
+      //   return this.tableData.map((item) => {
+      //     return {
+      //       ...item,
+      //       amount: item.amount > 0 ? -item.amount : item.amount,
+      //     };
+      //   });
+      // },
       params: {
         get() {
           return this.$store.state.common.tableQuery;
@@ -55,6 +56,20 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       getSummaries,
+      tableRowClassName({ row }) {
+        if (row.isRed) {
+          return 'table-row-red';
+        }
+        return '';
+      },
     },
   };
 </script>
+
+<style lang="scss">
+  .detail-table {
+    .el-table .table-row-red {
+      background-color: #fff1f4;
+    }
+  }
+</style>

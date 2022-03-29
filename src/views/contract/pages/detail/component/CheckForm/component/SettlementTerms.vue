@@ -52,8 +52,12 @@
           :disabled="$route.meta.typeName === 'detail'"
           placeholder="请输入违约金比例"
           type="number"
-          :value="formData.data.penalRate"
-          @input="(val) => val.length < 9 && $set(formData.data, 'penalRate', val)"
+          :value="formData.data.penalRatePercent"
+          @input="
+            (val) =>
+              val.length < 9 &&
+              ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))
+          "
         >
           <template slot="append">%</template>
         </el-input>
@@ -147,7 +151,7 @@
       if (!this.$route.params.id) {
         const activeStrArr = this.$route.meta.activeMenu.split('/');
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
-        this.$set(this.formData.data, 'no', data);
+        this.$set(this.formData.data, 'contractNo', data);
       }
 
       // 详情时禁止更改
@@ -158,6 +162,11 @@
             el: { ...item.el, disabled: true },
           };
         });
+      }
+
+      if (this.$route.meta.typeName === 'update') {
+        const index = this.fieldList.findIndex((item) => item.value === 'contractNo');
+        this.fieldList[index].el.disabled = true;
       }
 
       if (this.formData.data.projectId) {
@@ -188,3 +197,9 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  ::v-deep .el-input-group__append,
+  ::v-deep .el-input-group__prepend {
+    padding: 0 10px;
+  }
+</style>

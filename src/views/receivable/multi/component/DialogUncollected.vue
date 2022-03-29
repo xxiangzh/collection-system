@@ -10,6 +10,7 @@
     <div>
       <el-row class="dialogUncollected-table">
         <elm-table
+          ref="multipleTable"
           :columns="columns"
           :data="tableData"
           highlight-current-row
@@ -119,6 +120,7 @@
             // 关闭时初始化
             this.dData = {};
             this.tableData = [];
+            this.$refs.multipleTable.clearSelection();
           }
         },
       },
@@ -146,12 +148,12 @@
       // 生成账单
       async createBill(evName) {
         try {
-          const { chargeObjectId, chargeObjectType, contractId, projectId, customerType } = this.dData;
+          const { chargeObjectId, chargeObjectType, contractNo, projectId, customerType } = this.dData;
           const { data } = await Api.baseApi(
             {
               chargeObjectId,
               chargeObjectType,
-              contractNo: contractId,
+              contractNo,
               projectId,
               customerType,
               isCashPay: Boolean(evName === 'cash'),
@@ -183,6 +185,12 @@
           await setPay({
             paySerialNo: payForm.serialNo, // 支付流水号
             payingContext: {
+              curProjectInfo: {
+                projectName: this.dData.projectName, // 项目名称
+                projectId: this.dData.projectId, // 项目ID
+                chargeObjectName: this.dData.chargeObjectName, // 支付对象名称
+                customerName: this.dData.customerName, // 客户名称
+              },
               requestParam: {
                 isPayPenal: true, // 是否勾选总违约金
                 amount: payData.amount, // 支付金额

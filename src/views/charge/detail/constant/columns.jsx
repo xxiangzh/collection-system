@@ -131,7 +131,7 @@ export default {
     // },
     {
       label: '操作',
-      minWidth: 120,
+      minWidth: 140,
       fixed: 'right',
       render: (h, { row }) => {
         return (
@@ -141,13 +141,23 @@ export default {
               size="medium"
               disabled={
                 row.checkStatus !== 'APPROVED' ||
-                row.isRed !== false ||
-                row.isRedHedged !== false ||
-                row.payChannel === 'DEDUCT_BALANCE'
+                row.isRed ||
+                row.isBlue ||
+                row.isRedHedged ||
+                row.payChannel === 'DEDUCT_BALANCE' ||
+                row.disabledRed // 请求返回之前禁用按钮
               }
               on-click={() => vm.$emit('action', 'red', row)}
             >
               红冲
+            </el-button>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isRed || row.isBlue || row.isBlueHedged || row.disabledBlue}
+              on-click={() => vm.$emit('action', 'blue', row)}
+            >
+              蓝冲
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志

@@ -8,7 +8,7 @@ export const COLUMNS = [
   },
   {
     label: '合同编号',
-    prop: 'no',
+    prop: 'contractNo',
     fixed: 'left',
     width: 200,
     showOverflowTooltip: true,
@@ -27,7 +27,7 @@ export const COLUMNS = [
   },
   {
     label: '物业信息',
-    prop: 'spaceNames',
+    prop: 'chargeObjectNames',
     width: 200,
     showOverflowTooltip: true,
   },
@@ -61,7 +61,7 @@ export const COLUMNS = [
     prop: 'checkStatusText',
     width: 140,
     showOverflowTooltip: true,
-    render: (h, { row }) => <div>{ row.recheckStatus === 'NOAPPROVE' ? row.checkStatusText : row.recheckStatusText }</div>,
+    render: (h, { row }) => <div>{ row.checkStatusText }</div>,
   },
   {
     label: '起止日期',

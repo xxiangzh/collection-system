@@ -1,38 +1,43 @@
 <template>
   <div>
-    <div class="operate-button">
-      <el-button type="primary" @click="addOne" :disabled="$route.meta.typeName === 'detail' || formData.data.disabledAddOne"
-        >追加一期</el-button
-      >
-      <el-button
-        @click="delLastOne"
-        :disabled="$route.meta.typeName === 'detail' || (formData.data.previews && formData.data.previews.length === 0)"
-        >删除最后一期</el-button
-      >
-      <el-button
-        @click="deleteByContractId"
-        :disabled="$route.meta.typeName === 'detail' || (formData.data.previews && formData.data.previews.length === 0)"
-        >删除全部未生效</el-button
-      >
-    </div>
     <el-form ref="formData" :model="formData">
-      <elm-table
-        border
-        :columns="columns"
-        :data="formData.data.previews"
-        :highlight-current-row="true"
-        cell-class-name="noMarginBottom"
-        show-summary
-        :summary-method="
-          (param) => getSummaries(param, ['receivableAmount', 'adjustAmount', 'adjustedReceivableAmount', 'realPaidAmount'])
-        "
-      />
+      <el-row class="dialogListFee-table">
+        <el-col :span="10">
+          <elm-table
+            :columns="columns"
+            :data="formData.data.previews"
+            highlight-current-row
+            :showPagination="false"
+            @current-change="
+              (v) => (curRowIndex = formData.data.previews.findIndex((i) => v.contractPreviewId === i.contractPreviewId))
+            "
+            height="550"
+            class="dialogListFee-table-l"
+            ref="singleTable"
+          />
+        </el-col>
+        <el-col :span="14">
+          <elm-table
+            :columns="columnsDetail"
+            :data="formData.data.previews && formData.data.previews[curRowIndex].contractPreviewLineList"
+            :highlight-current-row="false"
+            :showPagination="false"
+            max-height="500"
+            class="dialogListFee-table-r"
+            cell-class-name="noMarginBottom"
+          />
+        </el-col>
+      </el-row>
     </el-form>
+    <div style="text-align: center; margin: 15px 0 -15px 0">
+      <el-button type="primary" @click="feeSave">保存</el-button>
+      <el-button @click="reset">重置</el-button>
+    </div>
   </div>
 </template>
 
 <script lang="jsx">
-  import { formatTime, getMonthDays, getSummaries, numberToFixed, formatDecimal } from '@/utils/util';
+  import { formatTime, numberToFixed, deepClone, formatDecimal } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import Api from '../service/api';
 
@@ -45,216 +50,177 @@
     },
     data() {
       return {
+        curRowIndex: 0,
+        cloneData: [],
         columns: [
           {
             label: '期号',
             prop: 'issueNo',
-            width: 50,
+            width: 100,
+            showOverflowTooltip: true,
+            flxed: 'left',
           },
           {
             label: '起始日期',
             prop: 'startDate',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{formatTime(row[column.property], '{y}-{m}-{d}')}</div>,
           },
           {
             label: '结束日期',
             prop: 'endDate',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{formatTime(row[column.property], '{y}-{m}-{d}')}</div>,
           },
           {
             label: '应缴金额',
             prop: 'receivableAmount',
-            render: (h, { row, column }) => {
-              // if (row.type === 'edit') {
-              //   return (
-              //     <el-form-item prop={column.property}>
-              //       <el-input
-              //         type="number"
-              //         value={row[column.property]}
-              //         onInput={(val) => {
-              //           this.$set(row, column.property, val);
-              //           this.$set(
-              //             row,
-              //             'adjustedReceivableAmount',
-              //             (val ? parseFloat(val) : 0) + (row.adjustAmount ? parseFloat(row.adjustAmount) : 0)
-              //           );
-              //         }}
-              //       />
-              //     </el-form-item>
-              //   );
-              // } else {
-              return <div>{numberToFixed(row[column.property], 2)}</div>;
-              // }
-            },
-          },
-          {
-            label: '调整值',
-            prop: 'adjustAmount',
-            render: (h, { row, column }) => {
-              if (!row.realPayDate && this.$route.meta.typeName !== 'detail') {
-                return (
-                  <el-form-item prop={column.property}>
-                    <el-input
-                      type="text"
-                      value={row[column.property]}
-                      onBlur={(e) =>
-                        this.$set(
-                          row,
-                          column.property,
-                          numberToFixed(!e.target.value || Number(e.target.value) === 0 ? 0.0 : e.target.value, 2)
-                        )
-                      }
-                      onInput={(val) => {
-                        if (
-                          (isNum(val) && parseFloat(val) < 100000000 && parseFloat(val) > -100000000) ||
-                          val === '' ||
-                          val === '-'
-                        ) {
-                          let VALUE = val;
-                          // 当调整值 + 应缴 小于0， 调整值设为0
-                          if (parseFloat(val) + parseFloat(row.receivableAmount) < 0) {
-                            VALUE = 0 - row.receivableAmount;
-                          } else if (isNum(val)) {
-                            VALUE = val === '-' ? val : formatDecimal(val, 2, '+-');
-                          }
-                          this.$set(row, column.property, VALUE);
-                          if (VALUE !== '-') {
-                            this.$set(
-                              row,
-                              'adjustedReceivableAmount',
-                              numberToFixed(
-                                (VALUE ? parseFloat(VALUE) : 0) + (row.receivableAmount ? parseFloat(row.receivableAmount) : 0),
-                                2
-                              )
-                            );
-                          }
-                        }
-                      }}
-                    />
-                  </el-form-item>
-                );
-              } else {
-                return <div>{row[column.property]}</div>;
-              }
-            },
-          },
-          {
-            label: '实际应缴',
-            prop: 'adjustedReceivableAmount',
+            showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
           {
-            label: '实际交款日',
-            prop: 'realPayDate',
+            label: '已缴金额',
+            prop: 'paidAmount',
+            showOverflowTooltip: true,
+            render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
           {
-            label: '实缴金额',
-            prop: 'realPaidAmount',
+            label: '缴费日期',
+            prop: 'payDate',
+            showOverflowTooltip: true,
+          },
+        ],
+        columnsDetail: [
+          {
+            label: '收费对象',
+            prop: 'chargeObjectName',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '收费项',
+            prop: 'productName',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '计价方式',
+            prop: 'feeTypeText',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '单价(元)',
+            prop: 'price',
+            showOverflowTooltip: true,
+            minWidth: '100',
+            render: (h, { row, column }) => {
+              return <div>{row.feeType === 1 ? '-' : row[column.property]}</div>;
+            },
+          },
+          {
+            label: '用量/面积(m²)',
+            prop: 'usageOrArea',
+            showOverflowTooltip: true,
+            minWidth: '100',
+            render: (h, { $index, row, column }) => {
+              return row.feeType === 3 ? (
+                <el-form-item prop={column.property}>
+                  <el-input
+                    value={row[column.property]}
+                    onInput={(val) => {
+                      if ((val !== '-' && isNum(val) && parseFloat(val) < 100000000) || val === '') {
+                        this.$set(row, column.property, formatDecimal(val, 2, '+'));
+                        this.calFeePrice(row, $index);
+                      }
+                    }}
+                    onBlur={(e) => e.target.value === '' && this.$set(row, column.property, 0)}
+                  />
+                </el-form-item>
+              ) : (
+                <div>{row.feeType === 1 ? '-' : row[column.property]}</div>
+              );
+            },
+          },
+          {
+            label: '金额',
+            prop: 'totalPrice',
+            showOverflowTooltip: true,
+            minWidth: '100',
           },
         ],
       };
     },
-    methods: {
-      getSummaries,
-      addOne() {
-        if (this.formData.data.previews.length === 0) {
-          const nextObj = {
-            // type: 'edit',
-            adjustAmount: 0,
-            issueNo: 1,
-            startDate: this.formData.data.startDate,
-            endDate: formatTime(
-              new Date(
-                new Date(this.formData.data.startDate).getFullYear(),
-                new Date(this.formData.data.startDate).getMonth() + 1,
-                0
-              )
-            ),
-          };
-          const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
-          nextObj.receivableAmount = numberToFixed(finalAmount, 2);
-          nextObj.adjustedReceivableAmount = numberToFixed(finalAmount, 2);
-          this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
-        } else {
-          let lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
-          lastObj = {
-            ...lastObj,
-            startDate: new Date(lastObj.startDate),
-            endDate: new Date(lastObj.endDate),
-          };
-          const nextObj = {
-            // type: 'edit',
-            adjustAmount: 0,
-            issueNo: parseInt(lastObj.issueNo, 10) + 1,
-            // 追加起始日期
-            startDate: formatTime(new Date(lastObj.startDate.getFullYear(), lastObj.startDate.getMonth() + 1, 1)),
-            // 追加结束日期
-            endDate: this.isOverEndDate(new Date(lastObj.endDate.getFullYear(), lastObj.endDate.getMonth() + 2, 0))
-              ? this.formData.data.endDate
-              : formatTime(new Date(lastObj.endDate.getFullYear(), lastObj.endDate.getMonth() + 2, 0)),
-          };
-
-          const finalAmount = this.countAmount(nextObj.startDate, nextObj.endDate);
-          nextObj.receivableAmount = numberToFixed(finalAmount, 2);
-          nextObj.adjustedReceivableAmount = numberToFixed(finalAmount, 2);
-          this.$set(this.formData.data, 'previews', [...this.formData.data.previews, nextObj]);
-          this.$set(this.formData.data, 'disabledAddOne', this.isOverEndDate(nextObj.endDate));
-        }
+    watch: {
+      'formData.data.previews': {
+        handler(val) {
+          // 初始化
+          if (this.cloneData.length === 0) {
+            this.cloneData = deepClone(val);
+            this.$refs.singleTable.setCurrentRow(val[this.curRowIndex]);
+          }
+        },
       },
-      async deleteByContractId() {
+    },
+    methods: {
+      async feeSave() {
         try {
-          await Api.baseApi({ id: this.$route.params.id }, 'deleteByContractId');
-          this.$set(
-            this.formData.data,
-            'previews',
-            this.formData.data.previews.filter((item) => item.isValid)
-          );
-          this.$set(this.formData.data, 'disabledAddOne', this.formData.data.previews.length !== 0);
+          await Api.baseApi(this.formData.data.previews, 'feeUpdate');
+          this.$message.success('保存成功');
         } catch (error) {
           console.log(error);
         }
       },
-      async delLastOne() {
-        const lastObj = this.formData.data.previews[this.formData.data.previews.length - 1];
-        if (!lastObj.isValid) {
-          // if (lastObj.type !== 'edit') {
-          await Api.baseApi({ id: lastObj.issueNo }, 'deleteByPreviewId');
-          // }
-          const preArr = this.formData.data.previews;
-          preArr.pop();
-          this.$set(this.formData.data, 'previews', preArr);
-          this.$set(
-            this.formData.data,
-            'disabledAddOne',
-            preArr.length > 0 ? this.isOverEndDate(preArr[preArr.length - 1].endDate) : false
+      reset() {
+        this.$set(this.formData.data, 'previews', deepClone(this.cloneData));
+        this.$refs.singleTable.setCurrentRow(this.formData.data.previews[this.curRowIndex]);
+      },
+      async calFeePrice(row, index) {
+        const { feeType, price, usageOrArea, contractPreviewLineId } = row;
+        if (feeType && price && usageOrArea) {
+          const { data } = await Api.baseApi(
+            {
+              feeType,
+              price,
+              usageOrArea,
+              contractPreviewLineId,
+            },
+            'calFeePrice'
           );
+          this.$set(
+            this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index],
+            'totalPrice',
+            numberToFixed(data, 2)
+          );
+        } else {
+          this.$set(this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index], 'totalPrice', 0.0);
         }
-      },
-      isOverEndDate(date) {
-        return !(new Date(date).getTime() < new Date(this.formData.data.endDate).getTime());
-      },
-      countAmount(startDate, endDate) {
-        let receivableAmount = 0;
-        this.formData.data.items.forEach((item) => {
-          const eDate = new Date(item.endDate);
-          const sDate = new Date(item.startDate);
-          if (!(new Date(startDate).getTime() > eDate.getTime())) {
-            const countEndDate = new Date(endDate).getTime() > eDate.getTime() ? eDate : new Date(endDate);
-            const countStartDate = new Date(startDate).getTime() > sDate.getTime() ? new Date(startDate) : sDate;
-            const COUNTS =
-              (countEndDate.getDate() - countStartDate.getDate() + 1) /
-              getMonthDays(countEndDate.getFullYear(), countEndDate.getMonth() + 1);
-            receivableAmount += item.price ? COUNTS * item.price : 0;
-          }
-        });
-        return receivableAmount;
       },
     },
   };
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .noMarginBottom .el-form-item {
-    margin-bottom: 0;
+  ::v-deep .dialogListFee {
+    &-table {
+      background: #f9f9f9;
+      border: 1px solid #dddddd;
+      &-r {
+        padding: 10px;
+      }
+      &-l {
+        .el-table::before {
+          height: 0px;
+        }
+        .el-table--border {
+          border: 0px;
+        }
+      }
+    }
+  }
+  ::v-deep .noMarginBottom .cell {
+    .el-form-item {
+      margin-bottom: 0;
+    }
   }
 </style>

@@ -40,6 +40,19 @@ export const COLUMNS = [
     prop: 'price',
     width: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      if (row.price.indexOf(',') > -1) {
+        return h(
+          'span',
+          {},
+          JSON.parse(row.price)
+            .map((el) => el.price)
+            .join(',')
+        );
+      } else {
+        return h('span', {}, row.price);
+      }
+    },
   },
   {
     label: '客户身份',
@@ -60,15 +73,21 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '应收金额',
+    label: '原始应收',
     prop: 'amount',
-    width: 120,
+    minWidth: 110,
     showOverflowTooltip: true,
   },
   {
-    label: '应收来源',
-    prop: 'sourceText',
-    width: 120,
+    label: '当前应收',
+    prop: 'curAmount',
+    width: 110,
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '应收来源',
+  //   prop: 'sourceText',
+  //   width: 120,
+  //   showOverflowTooltip: true,
+  // },
 ];

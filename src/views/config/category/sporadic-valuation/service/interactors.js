@@ -41,6 +41,11 @@ export async function getProjectList(params) {
   return data;
 }
 
+export async function getLinkProjectList(params, type) {
+  const { data } = await Api.baseApi(params, type);
+  return data;
+}
+
 /**
  * 确认添加项目整体保存 默认参数
 //  * @name 项目名称

@@ -94,7 +94,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { QUERY_DATA } from '@/store/Enums';
   import { RULES, FORM_TWO_RULES, FIELD_LIST, COLUMNS } from '../constant/batchFields.js';
-  import { batchTableList, batchSave, batchTotal } from '../service/interactors.js';
+  import { batchTableList, batchSave, batchTotal, getDefaultMonth } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -144,6 +144,7 @@
     },
     async created() {
       const { projectId, projectName } = await useProject();
+      this.form.receivableMonth = getDefaultMonth();
       this.form = {
         ...this.form,
         projectId,

@@ -54,7 +54,7 @@ const urls = {
   'config-receivable-template': 'tpl/queryPage',
   'config-news-push': 'noticePolicy/queryPage',
   'config-news-push-disable': 'noticePolicy/queryPage',
-  'receivable-detail-multi': 'contract/common/overView/contractOverViewPages',
+  'receivable-detail-multi': 'contract/common/overView2/contractOverViewPages',
 };
 
 export default {

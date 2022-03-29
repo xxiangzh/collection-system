@@ -12,7 +12,7 @@ const { base, oms } = service;
 
 const urls = {
   // 实收总额
-  chargeAmount: 'contract​/common​/overView​/chargeAmount​/list',
+  chargeAmount: 'contract/common/overView/chargeAmount/list',
   // 合同总额
   contractAmount: 'contract/common/overView/contractAmount/list',
   // 本月欠费
@@ -33,6 +33,12 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   // 合同预缴请求
   advanceCharge: 'chr/advanceaccount/charge/contract',
+  // 应收总揽详情
+  detail: 'contract/common/overView2/contractOverViewDetail',
+  // 应收调整
+  adjust: 'receivable/adjust/one/byRelationOrderId',
+  // 违约金减免
+  reduction: 'penal/reduction',
 };
 
 export default {

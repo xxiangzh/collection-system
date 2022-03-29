@@ -152,6 +152,15 @@ export default [
             },
           },
           {
+            path: '/charge/collection/financialResult',
+            component: () => import('@/views/charge/collection/financialResult/index.vue'),
+            meta: {
+              title: '导入回盘(金融联)',
+              activeMenu: '/charge/collection-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
             path: '/charge/collection/operation',
             component: () => import('@/views/charge/collection/operation/index.vue'),
             meta: {

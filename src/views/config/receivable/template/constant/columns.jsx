@@ -90,18 +90,28 @@ export default {
           <div>
             <ElmPopover
               buttonType="text"
-              message={row.status ? '确认禁用该模板？' : '确认启用该模板？'}
+              message={row.status === 'enabled' ? '确认禁用该模板？' : '确认启用该模板？'}
               buttonText={row.status === 'enabled' ? '禁用' : '启用'}
               uniqueId={$index}
               on-confirm={() => vm.handleEnable(row)}
             />
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'allot', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.status !== 'enabled'}
+              on-click={() => vm.$emit('action', 'allot', row)}
+            >
               分配
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
               预览
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'edit', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.status === 'enabled'}
+              on-click={() => vm.$emit('action', 'edit', row)}
+            >
               修改
             </el-button>
             <el-button

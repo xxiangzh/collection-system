@@ -125,10 +125,10 @@ export default {
       fixed: 'right',
       render: (h, { row }) => {
         return (
-          // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'preview', row)}>
-          //   预览
-          // </el-button>
           <div>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+              预览
+            </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'print', row)}>
               打印
             </el-button>

@@ -1,9 +1,14 @@
 <template>
   <div class="operate-button">
     <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
-      <el-tab-pane v-for="{ label, value, total } in tabArr" :key="value" :label="label" :name="value">
+      <el-tab-pane
+        v-for="{ checkStatusTagText, checkStatusTag, total } in tabArr"
+        :key="checkStatusTag"
+        :label="checkStatusTagText"
+        :name="checkStatusTag"
+      >
         <div slot="label">
-          {{ label }}<span class="tabTotalCount" v-if="value === 'NOAPPROVE'">{{ total || 0 }}</span>
+          {{ checkStatusTagText }}<span class="tabTotalCount" v-if="checkStatusTag === 'NOAPPROVE'">{{ total || 0 }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -11,8 +16,7 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData';
+  import { mapState, mapActions } from 'vuex';
   import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
@@ -21,7 +25,7 @@
     data() {
       return {
         curTab: '',
-        tabArr: {},
+        tabArr: [],
       };
     },
     computed: {
@@ -29,24 +33,18 @@
         statistData: (state) => state.statistics.statistData,
       }),
     },
-    watch: {
-      statistData(arr) {
-        arr.forEach((item) => {
-          if (Object.prototype.hasOwnProperty.call(this.tabArr, item.queryStatus)) {
-            this.$set(this.tabArr[item.queryStatus], 'total', item.total);
-          }
-        });
-      },
-    },
     async created() {
-      this.tabArr = await useDictionary('APPRST');
-      this.curTab = Object.values(this.tabArr)[0].value;
-      this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
+      await this.getStatisticData();
+      this.tabArr = this.statistData;
+      this.curTab = Object.values(this.statistData)[0].checkStatusTag;
+      this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
+      useSearch();
     },
     methods: {
+      ...mapActions('statistics', ['getStatisticData']),
       tabClick() {
-        this.$store.dispatch(`common/defaultQuery`, { checkStatus: this.curTab });
-        useSearch({ ...this.searchRef.formData.data, checkStatus: this.curTab });
+        this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
+        useSearch({ ...this.searchRef.formData.data, checkStatusTag: this.curTab });
       },
     },
   };

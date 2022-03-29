@@ -6,9 +6,9 @@
  * @Description: 删除模块
  */
 
+import { Message, MessageBox } from 'element-ui';
 import dApi from '@/api/deletes';
 import router from '@/router';
-import { Message, MessageBox } from 'element-ui';
 import { DELETE_TEXT } from '../Enums';
 import { SET_QUERY } from '../mutation-types/common';
 
@@ -26,7 +26,7 @@ const getters = {};
  */
 const actions = {
   async deleteData({ dispatch, rootState, commit }, payload, deleteText = DELETE_TEXT) {
-    const { id } = payload;
+    const { id, data } = payload;
     const text = payload?.text || deleteText;
     const {
       table: { total },
@@ -44,7 +44,7 @@ const actions = {
           roundButton: true,
         })
           .then(async () => {
-            await dApi.delete({ id }, typeName);
+            await dApi.delete(id ? { id } : data, typeName);
             Message.success('删除成功！');
             resolve(true);
             /**

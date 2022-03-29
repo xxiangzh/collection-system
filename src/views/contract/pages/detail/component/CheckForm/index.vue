@@ -116,6 +116,13 @@
   ::v-deep .flex-grow {
     flex-grow: 0.835;
   }
+  ::v-deep .remark {
+    .el-form-item__content {
+      .el-textarea {
+        width: 100%;
+      }
+    }
+  }
   ::v-deep .div-section {
     margin-bottom: 20px;
     background: white;

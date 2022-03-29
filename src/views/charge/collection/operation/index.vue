@@ -17,6 +17,9 @@
             >{{ i.label }}
           </el-radio>
         </template>
+        <template v-slot:form-button>
+          <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确定 </el-button>
+        </template>
       </elm-form>
     </div>
   </div>
@@ -28,8 +31,8 @@
   import { OR } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProjectList } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, BTN_LIST } from './constant/fields.jsx';
-  import { getShopName, manual } from './service/interactors';
+  import { RULES, FIELD_LIST } from './constant/fields.jsx';
+  import { getShopName, manual, financialManual } from './service/interactors';
 
   export default {
     data() {
@@ -47,14 +50,15 @@
           projectId: '',
           shopperName: '',
           collectionMonth: dayjs(new Date()).format('YYYY-MM'),
-          isCollectPenal: false,
+          isCollectPenal: true,
         },
         formData: {
           ref: null,
           rules: RULES,
-          btnList: BTN_LIST,
+          btnList: [],
           fieldList: FIELD_LIST,
         },
+        disabled: false,
       };
     },
     created() {
@@ -65,8 +69,7 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
-      async handleChange(evName, value) {
-        console.log(value);
+      async handleChange(evName) {
         switch (evName) {
           case 'cityList':
             const { projectList } = await useProjectList(this.form);
@@ -76,6 +79,7 @@
           case 'projectId':
           case 'collectionOrg':
             this.form.shopperName = await getShopName(this.form);
+            this.disabled = this.form.shopperName ? false : true;
             break;
           default:
             break;
@@ -95,9 +99,14 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.disabled)
+              return this.$message({
+                message: '此项目未配置该托收机构！',
+                type: 'warning',
+              });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await manual(this.form);
+                this.form.collectionOrg === 'FINANCE_UNION' ? await financialManual(this.form) : await manual(this.form);
               }
             });
             break;

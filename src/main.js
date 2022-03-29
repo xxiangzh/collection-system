@@ -5,6 +5,7 @@ import ElmUi from '@poly/elm-ui';
 import directive from '@/directives/button';
 // 防止二次点击
 import preventReClick from './directives/preventReClick';
+import inputLimit from './directives/inputLimit';
 import App from './App.vue';
 import router from './router';
 import store from './store';
@@ -25,6 +26,7 @@ import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
 Vue.use(preventReClick);
+Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 

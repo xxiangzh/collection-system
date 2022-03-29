@@ -1,0 +1,349 @@
+<template>
+  <div>
+    <el-dialog
+      @close="handleClick('cancel')"
+      :title="dialogTitle"
+      lock-scroll
+      class="normal-dialog"
+      :visible.sync="dialogVisible"
+      width="550px"
+    >
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="form"
+        :field-list="formData.fieldList[updateRow.dialogAction]"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        @handleClick="handleClick"
+        @handleEvent="handleEvent"
+        label-width="120px"
+      />
+
+      <template v-if="form.chargeProducts.length > 0">
+        <div style="padding: 10px 0; margin: -15px 0 -5px 0"><el-divider /></div>
+        <el-form class="elm-form chargeForm" label-width="120px" :model="form">
+          <el-form-item label="收费项" required prop="a" />
+          <template v-for="(item, index) in form.chargeProducts">
+            <template v-if="item.feeRuleId !== '5'">
+              <template v-if="item.isEnergy">
+                <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
+                  <template slot="label">
+                    <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
+                    {{ item.name }}
+                  </template>
+                  <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
+                  <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
+                </el-form-item>
+              </template>
+              <template v-else-if="!item.isEnergy">
+                <el-form-item :key="item.id" :prop="`chargeProducts[${index}]`">
+                  <template slot="label">
+                    <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
+                    {{ item.name }}
+                  </template>
+                  <el-input
+                    :value="form.chargeProducts[index].amountNew"
+                    v-inputLimit="{ limit: 2, type: '+' }"
+                    @input="
+                      (val) => {
+                        if (!(val > 100000000)) $set(form.chargeProducts[index], 'amountNew', val);
+                      }
+                    "
+                    :disabled="isDisabled || form.chargeProducts[index].autoRatio"
+                  />
+                  <el-checkbox
+                    v-if="!isDisabled"
+                    style="margin-left: 8px"
+                    v-model="form.chargeProducts[index].autoRatio"
+                    @change="(v) => proportionalCal(v, index)"
+                    >按比例生成</el-checkbox
+                  >
+                  <div style="margin-top: 5px"
+                    >全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div
+                  >
+                </el-form-item>
+              </template>
+            </template>
+          </template>
+        </el-form>
+      </template>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleClick('save')" :disabled="form.chargeProducts.length === 0" v-preventReClick
+          >生成应收</el-button
+        >
+        <el-button @click="handleClick('cancel')">取消</el-button>
+      </span>
+    </el-dialog>
+    <dialog-meter v-if="dialogMeterShow" v-model="dialogMeterShow" :update-row="uData" :meterData.sync="meterData" />
+  </div>
+</template>
+
+<script lang="jsx">
+  import { formatTime, numberToFixed } from '@/utils/util';
+  import DialogMeter from './DialogMeter.vue';
+  import { fetch } from '../service/interactors.js';
+
+  export default {
+    components: { DialogMeter },
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    data() {
+      return {
+        checkList: [],
+        dialogMeterShow: false,
+        uData: {},
+        meterData: {},
+        dialogVisible: true,
+        listTypeInfo: {},
+        form: {
+          startTime: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
+          endTime: formatTime(new Date(), '{y}-{m}-{d}'),
+          chargeProducts: [],
+        },
+        formData: {
+          ref: null,
+          rules: {},
+          fieldList: {
+            'generate-receivables': [
+              {
+                label: '收费对象',
+                value: 'chargeObjectName',
+                type: 'input',
+                required: true,
+                el: {
+                  disabled: true,
+                },
+              },
+              {
+                label: '起始日期',
+                value: 'startTime',
+                type: 'date',
+                required: true,
+                el: {
+                  'value-format': 'yyyy-MM-dd',
+                  disabled: true,
+                },
+              },
+              {
+                label: '终止日期',
+                value: 'endTime',
+                type: 'date',
+                event: 'endTime',
+                required: true,
+                el: {
+                  'value-format': 'yyyy-MM-dd',
+                  'picker-options': {
+                    disabledDate: (time) => {
+                      return (
+                        new Date(time).getFullYear() !== new Date(this.form.startTime).getFullYear() ||
+                        new Date(time).getMonth() !== new Date(this.form.startTime).getMonth()
+                      );
+                    },
+                  },
+                },
+              },
+            ],
+            recoil: [
+              {
+                label: '收费对象',
+                value: 'chargeObjectName',
+                type: 'input',
+                required: true,
+                el: {
+                  disabled: true,
+                },
+              },
+              {
+                label: '应收月份',
+                value: 'receivableMonth',
+                type: 'date',
+                required: true,
+                el: {
+                  type: 'month',
+                  'value-format': 'yyyy-MM-dd',
+                  disabled: true,
+                },
+              },
+            ],
+          },
+        },
+      };
+    },
+    watch: {
+      meterData(curItem) {
+        const curIndex = this.form.chargeProducts.findIndex((item) => curItem.id === item.id);
+        this.form.chargeProducts[curIndex] = {
+          ...this.form.chargeProducts[curIndex],
+          ...curItem,
+        };
+      },
+    },
+    computed: {
+      isDisabled() {
+        return this.updateRow.dialogAction === 'recoil';
+      },
+    },
+    created() {
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+      };
+      this.handleEvent('endTime');
+      switch (this.updateRow.dialogAction) {
+        case 'generate-receivables':
+          this.dialogTitle = '手动生成应收';
+          break;
+        case 'recoil':
+          this.dialogTitle = '重新生成应收';
+          break;
+        default:
+          break;
+      }
+    },
+    methods: {
+      proportionalCal(val, index) {
+        if (val) {
+          const days = new Date(
+            new Date(this.form.startTime).getFullYear(),
+            new Date(this.form.startTime).getMonth() + 1,
+            0
+          ).getDate();
+          this.form.chargeProducts[index].amountNew = numberToFixed(
+            (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
+            2
+          );
+        } else {
+          this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
+        }
+      },
+      checkFeeItem(val, item) {
+        val
+          ? this.checkList.push(item.id)
+          : this.checkList.splice(
+              this.checkList.findIndex((i) => i === item.id),
+              1
+            );
+      },
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (!this.isDisabled && this.checkList.length === 0) {
+                this.$message.warning('请选择收费项');
+              } else if (valid) {
+                const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } =
+                  this.form;
+                await fetch(
+                  {
+                    projectId,
+                    chargeObjectId,
+                    chargeObjectName,
+                    chargeObjectType,
+                    endTime: !this.isDisabled ? endTime : '',
+                    startTime,
+                    receivableMonth: this.isDisabled ? receivableMonth : '',
+                    chargeProducts: this.isDisabled
+                      ? this.form.chargeProducts
+                      : this.checkList.map((item) => {
+                          const {
+                            amount,
+                            autoRatio,
+                            categoryId,
+                            categoryName,
+                            currentPeriodReading,
+                            priorPeriodReading,
+                            usage,
+                            productId,
+                            productName,
+                            amountNew,
+                            currentPeriodReadingNew,
+                            usageNew,
+                          } = this.form.chargeProducts.find((i) => i.id === item);
+                          return {
+                            amount,
+                            autoRatio,
+                            categoryId,
+                            categoryName,
+                            currentPeriodReading,
+                            priorPeriodReading,
+                            usage,
+                            productId,
+                            productName,
+                            amountNew,
+                            currentPeriodReadingNew,
+                            usageNew,
+                          };
+                        }),
+                  },
+                  this.isDisabled ? 'wholeCreate' : 'sectionCreate'
+                );
+                this.$message.success('生成成功');
+                this.$emit('input', false);
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'endTime':
+            const data = await fetch(this.form, 'detailFeeList');
+            if (data.length === 0) {
+              this.$message.error('当前收费对象没有收费项');
+            }
+            this.form.chargeProducts = data.map((item, index) => {
+              const { amount, currentPeriodReading, usage } = item;
+              return {
+                ...item,
+                autoRatio: item?.autoRatio || false,
+                amountNew:
+                  this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                    ? this.form.chargeProducts[index].amountNew
+                    : amount,
+                currentPeriodReadingNew: currentPeriodReading,
+                usageNew: usage,
+              };
+            });
+            break;
+          default:
+            break;
+        }
+      },
+      adjustMeter(item) {
+        this.dialogMeterShow = true;
+        this.uData = {
+          ...this.form,
+          ...this.updateRow,
+          ...item,
+          isDisabled: this.isDisabled,
+          currentPeriodReadingNew: '',
+          amountNew: '',
+          usageNew: '',
+        };
+      },
+    },
+  };
+</script>
+<style scoped>
+  ::v-deep .el-dialog__footer {
+    margin: 0;
+  }
+  ::v-deep .elm-form.chargeForm .el-form-item__content .el-input {
+    width: 240px;
+  }
+  ::v-deep .el-checkbox__input.is-checked + .el-checkbox__label {
+    color: #606266;
+  }
+</style>

@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2022-01-08 15:17:36
+ * @LastEditTime: 2022-03-22 09:18:32
+ * @LastEditors: Please set LastEditors
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\config\receivable\date\constant\columns.jsx
+ */
 import { DATE } from '@/enums/commonEnum';
 
 export const COLUMNS = [
@@ -19,10 +27,15 @@ export const COLUMNS = [
       );
     },
   },
+  // {
+  //   label: '账单日',
+  //   prop: 'billDate',
+  //   render: (h, { row }) => <span>{DATE[row.billDate]?.label}</span>,
+  // },
   {
-    label: '账单日',
-    prop: 'billDate',
-    render: (h, { row }) => <span>{DATE[row.billDate]?.label}</span>,
+    label: '通知单推送日',
+    prop: 'paymentNoticeDate',
+    render: (h, { row }) => <span>{DATE[row.paymentNoticeDate]?.label}</span>,
   },
   {
     label: '缴费日',

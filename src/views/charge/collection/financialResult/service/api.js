@@ -1,18 +1,19 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { core } = service;
+const { oms } = service;
 
 const urls = {
-  renterSave: 'psn/renter/save',
+  financialCallback: 'open/pay/callback/elink',
 };
 
 export default {
-  coreApi(data, type) {
+  omsApi(data, type) {
     return request({
-      url: `${core}/${urls[type]}`,
+      url: `${oms}/${urls[type]}`,
       method: 'post',
       data,
+      dataType: 'formData',
     });
   },
 };

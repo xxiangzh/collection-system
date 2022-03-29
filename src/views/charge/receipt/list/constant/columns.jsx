@@ -55,7 +55,8 @@ export const COLUMNS = [
     label: '实收金额',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0 ? -row.amount : row.amount}</span>;
+      return <span>{row.amount}</span>;
+      // return <span>{row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0 ? -row.amount : row.amount}</span>;
     },
   },
   {
@@ -94,6 +95,11 @@ export const COLUMNS_PRODUCT = [
   {
     label: '基本费',
     prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费月份',
+    prop: 'receivableMonth',
     showOverflowTooltip: true,
   },
   {

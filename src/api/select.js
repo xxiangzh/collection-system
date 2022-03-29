@@ -87,6 +87,14 @@ export default {
       },
     });
   },
+  // 合同收费项子类
+  contractFeeList(data) {
+    return request({
+      url: `${base}/contract/common/product/listByChargeObject`,
+      method: 'post',
+      data,
+    });
+  },
   // 户表子类别
   meterfeeList(data) {
     return request({
@@ -99,6 +107,15 @@ export default {
   relationfeeList(data) {
     return request({
       url: `${base}/fee/product/relation/product/list`,
+      method: 'post',
+      data,
+    });
+  },
+
+  // 已关联的子类别
+  relationRoomFeeList(data) {
+    return request({
+      url: `${base}/fee/product/relation/product/listForMeterReading`,
       method: 'post',
       data,
     });
