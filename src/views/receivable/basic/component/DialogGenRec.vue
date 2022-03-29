@@ -311,10 +311,15 @@
               return {
                 ...item,
                 autoRatio: item?.autoRatio || false,
-                amountNew:
-                  this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                amountNew: this.isDisabled
+                  ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
                     ? this.form.chargeProducts[index].amountNew
-                    : amount,
+                    : amount
+                  : item.isEnergy
+                  ? 0
+                  : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                  ? this.form.chargeProducts[index].amountNew
+                  : amount,
                 currentPeriodReadingNew: currentPeriodReading,
                 usageNew: usage,
               };

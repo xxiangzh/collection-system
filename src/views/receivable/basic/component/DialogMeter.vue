@@ -62,7 +62,7 @@
                   if (value < this.form.priorPeriodReading) {
                     callback(new Error('本期读数不能小于上期读数'));
                   } else if (value < this.form.currentPeriodReading) {
-                    callback(new Error('本期读数不能小于原来读数'));
+                    callback(new Error(`本期读数不能小于原来读数: ${this.form.currentPeriodReading}`));
                   } else {
                     callback();
                   }
