@@ -118,6 +118,15 @@
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
                   }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.endDate && time.getTime() > new Date(row.endDate).getTime())
+                      );
+                    },
+                  }}
                 />
               </el-form-item>
             ),
@@ -147,6 +156,15 @@
                   onInput={(val) => {
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
+                  }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.startDate && time.getTime() < new Date(row.startDate).getTime())
+                      );
+                    },
                   }}
                 />
               </el-form-item>
