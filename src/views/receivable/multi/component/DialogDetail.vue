@@ -205,7 +205,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      disabled={!this.penalId}
+                      disabled={!row.penalId}
                       on-click={() => {
                         this.dialogAdjustReduceData = {
                           show: true,
