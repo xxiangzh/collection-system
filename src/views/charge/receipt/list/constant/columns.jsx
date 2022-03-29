@@ -93,13 +93,13 @@ export const COLUMNS_PRODUCT = [
     showOverflowTooltip: true,
   },
   {
-    label: '基本费',
-    prop: 'amount',
+    label: '收费月份',
+    prop: 'receivableMonth',
     showOverflowTooltip: true,
   },
   {
-    label: '收费月份',
-    prop: 'receivableMonth',
+    label: '基本费',
+    prop: 'amount',
     showOverflowTooltip: true,
   },
   {

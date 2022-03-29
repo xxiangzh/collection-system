@@ -12,6 +12,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '预收类型',
+    prop: 'businessTypeText',
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费对象',
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
