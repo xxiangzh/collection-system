@@ -227,9 +227,22 @@
 
         // 如果该租客为自定义租客，则需先调用租客新增接口
         if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
+          // 去重
+          const cacheMap = new Map();
+          const setArr = [
+            ...new Set(
+              this.formData.data.items.map((item) => {
+                const key = `${item.chargeObjectId}${item.chargeObjectType}`;
+                cacheMap.set(key, item);
+                return key;
+              })
+            ),
+          ];
+          const relations = setArr.map((item) => cacheMap.get(item));
+          // 提交的form
           const rentForm = {
             ...this.formData.data.tenantList[this.formData.data.renterId],
-            relations: this.formData.data.items.map((item) => {
+            relations: relations.map((item) => {
               return {
                 isCustomer: true,
                 isEnabled: true,
