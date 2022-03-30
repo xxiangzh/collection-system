@@ -72,7 +72,7 @@ export const FIELD_LIST = [
     type: 'date',
     hidden: true,
     el: {
-      clearable: true,
+      clearable: false,
       filterable: true,
       type: 'month',
       valueFormat: 'yyyy-MM',

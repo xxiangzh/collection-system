@@ -4,14 +4,14 @@
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
         <template v-if="$route.meta.activeMenu === '/contract/check'">
-          <el-button type="primary" @click="validateForm(() => beforeSubmit(true))"
+          <el-button v-preventReClick type="primary" @click="validateForm(() => beforeSubmit(true))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
           >
-          <el-button type="danger" @click="validateForm(() => beforeSubmit(false))"
+          <el-button v-preventReClick type="danger" @click="validateForm(() => beforeSubmit(false))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="validateForm(submit)">提交</el-button>
+        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick>提交</el-button>
       </template>
       <el-button @click="$router.push($route.meta.activeMenu)">{{
         $route.path.includes('/detail/detail') ? '返回' : '取消'
@@ -142,7 +142,7 @@
         );
         this.$set(this.formData, 'data', {
           ...data,
-          penalRatePercent: Number((data.penalRate * 100).toPrecision(12)),
+          penalRatePercent: Number(this.Big(data.penalRate).times(100)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {

@@ -78,16 +78,34 @@
             showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
-          {
-            label: '已缴金额',
-            prop: 'paidAmount',
-            showOverflowTooltip: true,
-            render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
-          },
+          // {
+          //   label: '已缴金额',
+          //   prop: 'paidAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
+          // },
           {
             label: '缴费日期',
             prop: 'payDate',
             showOverflowTooltip: true,
+            width: 120,
+            render: (h, { row }) => {
+              let text = '';
+              switch (row.status) {
+                case 0:
+                  text = '未到生成应收日';
+                  break;
+                case 1:
+                  text = '';
+                  break;
+                case 2:
+                  text = row.payDate;
+                  break;
+                default:
+                  break;
+              }
+              return <div>{text}</div>;
+            },
           },
         ],
         columnsDetail: [
@@ -115,10 +133,8 @@
             showOverflowTooltip: true,
             minWidth: '100',
             render: (h, { row, column }) => {
-              return (
-                <div>{row.feeType === 1 ? '-' : row[column.property]}</div>
-              )
-            }
+              return <div>{row.feeType === 1 ? '-' : row[column.property]}</div>;
+            },
           },
           {
             label: '用量/面积(m²)',

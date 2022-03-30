@@ -5,14 +5,14 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogData.show"
-    width="600px"
+    :width="dialogData.type === '基本费' ? '600px' : '360px'"
   >
     <el-form :model="formData.data" ref="formData" label-width="80px">
       <template v-if="dialogData.type === '基本费'">
         <el-form-item label="基本费"
           ><span style="color: #2d73da">{{ formData.data.baseUnpaidAmount }}</span> 元</el-form-item
         >
-        <el-form-item label="调整金额">
+        <el-form-item label="调整金额" required>
           <div style="display: flex">
             <el-form-item prop="adjustType" :rules="[{ required: true, message: '请选择方案', trigger: ['blur', 'change'] }]">
               <el-select
@@ -81,11 +81,14 @@
               <el-input
                 style="width: 150px"
                 :disabled="!formData.data.adjustType || !formData.data.increase"
-                :value="formData.data.adjustRatio"
+                :value="formData.data.adjustRatioPercent"
                 v-inputLimit="{ limit: 2, type: '+' }"
                 @input="
                   (val) => {
-                    if (!(val > 100000000)) $set(formData.data, 'adjustRatio', val);
+                    if (!(val > 100000000)) {
+                      $set(formData.data, 'adjustRatio', Number(Big(val).div(100)));
+                      $set(formData.data, 'adjustRatioPercent', val);
+                    }
                   }
                 "
               >
@@ -140,11 +143,12 @@
         </el-form-item>
       </template>
       <template v-else>
-        <el-form-item label="违约金"
-          ><span style="color: #2d73da">{{ formData.data.penalUnpaidAmount }}</span> 元</el-form-item
-        >
+        <el-form-item label="违约金">
+          <span style="color: #2d73da">{{ formData.data.penalUnpaidAmount }}</span> 元
+        </el-form-item>
         <el-form-item
           label="减免金额"
+          prop="deductionAmount"
           :rules="[
             { required: true, message: '请输入减免金额', trigger: ['blur', 'change'] },
             {
@@ -162,6 +166,7 @@
           ]"
         >
           <el-input
+            style="width: 200px"
             placeholder="请输入减免金额"
             :value="formData.data.deductionAmount"
             v-inputLimit="{ limit: 2, type: '+' }"
@@ -202,6 +207,7 @@
             this.formData.data = {
               ...this.formData.data,
               ...deepClone(this.dialogData.data),
+              adjustRatioPercent: '',
             };
           }
         },
