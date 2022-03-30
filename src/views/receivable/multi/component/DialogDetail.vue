@@ -229,6 +229,7 @@
         totalData: {
           amountTotal: 0,
           penalTotal: 0,
+          baseTotal: 0,
         },
         multipleTable: [],
 
@@ -293,11 +294,19 @@
       // 多选计算总额
       handleSelectionChange(rows) {
         this.multipleTable = rows;
+        // 总额计算
         this.totalData.amountTotal = Number(
           rows.reduce((pre, cur) => {
             return pre.plus(cur.unpaidAmount || 0);
           }, Big(0))
         );
+        // 基本费
+        this.totalData.baseTotal = Number(
+          rows.reduce((pre, cur) => {
+            return pre.plus(cur.baseUnpaidAmount || 0);
+          }, Big(0))
+        );
+        // 违约金
         this.totalData.penalTotal = Number(
           rows.reduce((pre, cur) => {
             return pre.plus(cur.penalUnpaidAmount || 0);

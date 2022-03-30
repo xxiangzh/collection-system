@@ -33,7 +33,7 @@
             <el-input
               type="textarea"
               placeholder="请输入审核意见"
-              :rows="5"
+              :rows="6"
               v-model="formData.data.comment"
               :show-word-limit="true"
               maxlength="127"
@@ -183,6 +183,7 @@
       },
       beforeSubmit(checkResult) {
         this.formData.data.checkResult = checkResult;
+        this.formData.data = { ...this.formData.data, comment: '' };
         this.checkCommentRules = checkResult ? [] : [{ required: true, message: '请输入审核意见', trigger: ['blur', 'change'] }];
         this.dialogVisible = true;
       },
