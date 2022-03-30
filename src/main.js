@@ -4,8 +4,12 @@ import ElmUi from '@poly/elm-ui';
 
 import directive from '@/directives/button';
 // 防止二次点击
+import Big from 'big.js';
 import preventReClick from './directives/preventReClick';
+// 数字小数输入限制
 import inputLimit from './directives/inputLimit';
+// 数字加减乘除等：加 plus、减 minus、乘 times、除 div
+
 import App from './App.vue';
 import router from './router';
 import store from './store';
@@ -29,6 +33,7 @@ Vue.use(preventReClick);
 Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
+Vue.prototype.Big = Big; // 数字加减乘除等
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);

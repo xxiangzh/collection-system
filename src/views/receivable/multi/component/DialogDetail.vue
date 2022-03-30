@@ -56,10 +56,10 @@
     </el-dialog>
 
     <!-- 调整和减免 -->
-    <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @after="getTableList" />
+    <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @after="refreshDialog" />
 
     <!-- 合同缴费 -->
-    <ContractPay :dialogData="dialogContractPay" @after="getTableList" />
+    <ContractPay :dialogData="dialogContractPay" @after="refreshDialog" />
   </div>
 </template>
 
@@ -285,6 +285,9 @@
             detailList,
           };
         });
+        this.multipleTable = this.tableData.filter((v) =>
+          this.multipleTable.map((i) => i.contractPreviewId).includes(v.contractPreviewId)
+        );
         this.loading = false;
       },
       // 多选计算总额
@@ -326,6 +329,11 @@
             }
           }
         }
+      },
+      // 请求之后刷新弹窗
+      async refreshDialog() {
+        await this.getTableList();
+        this.handleSelectionChange(this.multipleTable);
       },
     },
   };

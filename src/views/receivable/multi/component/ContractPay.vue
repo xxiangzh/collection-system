@@ -75,7 +75,7 @@
           switch (val) {
             case 'ALL':
               this.formData.amount = Number(
-                (this.dialogData.data.totalData.amountTotal + this.dialogData.data.totalData.penalTotal).toPrecision(12)
+                this.Big(this.dialogData.data.totalData.amountTotal).plus(this.dialogData.data.totalData.penalTotal)
               );
               break;
             case 'BASE':

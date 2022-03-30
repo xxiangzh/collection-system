@@ -103,19 +103,21 @@
           case '1':
             this.formData.fieldList = FIELD_PUBLIC_LIST;
             this.columns = [...this.basicColumns, ...PUBLIC_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId, manageAttribute: 'MANAGED' };
             break;
           case '2':
             this.formData.fieldList = FIELD_BUSINESS_LIST;
             this.columns = [...this.basicColumns, ...BUSINESS_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId };
             break;
           case '3':
             this.formData.fieldList = FIELD_PLAN_LIST;
             this.columns = [...this.basicColumns, ...PLAN_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId };
             break;
           default:
             break;
         }
-        this.formData.data = { projectId: this.projectId, contractId: this.contractId };
         this.searchFunc(this.formData.data);
       },
     },

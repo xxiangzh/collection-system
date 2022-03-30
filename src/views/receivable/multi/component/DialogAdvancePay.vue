@@ -15,21 +15,7 @@
         <el-form-item label="当前欠款">
           <span style="color: #f55023">{{ dialogData.data.totalOwingAmount }} </span>元
         </el-form-item>
-        <el-form-item label="账户余额">
-          {{ accountBalance }}
-          <!-- {{
-            Number(balance) + formData.amount - Number(dialogData.data.totalOwingAmount) >= 0
-              ? Number(
-                  (
-                    Number(balance) +
-                    formData.amount -
-                    Number(dialogData.data.totalOwingAmount)
-                  ).toPrecision(12)
-                )
-              : 0
-          }} -->
-          元
-        </el-form-item>
+        <el-form-item label="账户余额"> {{ accountBalance }} 元 </el-form-item>
         <el-form-item label="缴费金额" prop="amount">
           <el-input
             :value="formData.amount"

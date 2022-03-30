@@ -330,7 +330,7 @@
         }
       },
       adjustMeter(item) {
-        if (!this.checkList.includes(item.id)) {
+        if (!this.isDisabled && !this.checkList.includes(item.id)) {
           this.$message.warning('请先勾选收费项');
         } else {
           this.dialogMeterShow = true;
