@@ -86,7 +86,6 @@
               return (
                 <el-popover placement="right" width="400" trigger="click">
                   <el-table data={[row]} class="table">
-                    <el-table-column property="renterName" label="客户名称" />
                     <el-table-column property="renterMobile" label="联系电话" />
                     <el-table-column property="address" label="联系地址" />
                   </el-table>
@@ -191,8 +190,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-              // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
+                class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
               >
                 {row.currentMonthOwingAmount}
               </span>
@@ -204,8 +203,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-              // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
+                class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
               >
                 {row.pastOwingAmount}
               </span>
@@ -217,8 +216,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
-              // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
+                class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
               >
                 {row.totalPenaltyAmount}
               </span>
@@ -230,8 +229,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-              class={Number(row.totalOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-              // on-click={() => this.$emit('action', 'uncollected', row)}
+                class={Number(row.totalOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                // on-click={() => this.$emit('action', 'uncollected', row)}
               >
                 {row.totalOwingAmount}
               </span>
