@@ -1,6 +1,7 @@
 <template>
   <div>
     <el-dialog
+      v-show="!dialogProgress"
       @close="handleClick('cancel')"
       :title="dialogTitle"
       lock-scroll
@@ -255,6 +256,7 @@
                   roundButton: true,
                   beforeClose: async (act, instance, done) => {
                     if (act === 'confirm') {
+                      done();
                       try {
                         this.btnLoading = true;
                         this.dialogProgress = true;
@@ -283,7 +285,6 @@
                         this.isProgressComplete = false;
                       }
                     }
-                    done();
                   },
                 });
               }
