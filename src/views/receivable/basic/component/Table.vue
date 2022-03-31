@@ -90,9 +90,10 @@
             showOverflowTooltip: true,
             prop: 'totalPayableAmount',
             render: (h, { row }) => (
-              <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
-                {row.totalPayableAmount}
-              </el-button>
+              // <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
+              //   {row.totalPayableAmount}
+              // </el-button>
+              <span>{row.totalPayableAmount}</span>
             ),
           },
           {
@@ -100,9 +101,10 @@
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
-                {row.totalPaidAmount}
-              </el-button>
+              // <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
+              //   {row.totalPaidAmount}
+              // </el-button>
+              <span>{row.totalPaidAmount}</span>
             ),
           },
           {
@@ -115,53 +117,57 @@
               </el-button>
             ),
           },
-          {
-            label: '本月欠费',
-            prop: 'currentMonthPendingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
-                {row.currentMonthPendingAmount}
-              </span>
-            ),
-          },
-          {
-            label: '往月欠费',
-            prop: 'previousMonthPendingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
-                {row.previousMonthPendingAmount}
-              </span>
-            ),
-          },
-          {
-            label: '违约金',
-            prop: 'penaltyPendingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
-                {row.penaltyPendingAmount}
-              </span>
-            ),
-          },
+          // {
+          //   label: '本月欠费',
+          //   prop: 'currentMonthPendingAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) => (
+          //     <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
+          //       {row.currentMonthPendingAmount}
+          //     </span>
+          //   ),
+          // },
+          // {
+          //   label: '往月欠费',
+          //   prop: 'previousMonthPendingAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) => (
+          //     <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
+          //       {row.previousMonthPendingAmount}
+          //     </span>
+          //   ),
+          // },
+          // {
+          //   label: '违约金',
+          //   prop: 'penaltyPendingAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) => (
+          //     <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
+          //       {row.penaltyPendingAmount}
+          //     </span>
+          //   ),
+          // },
           {
             label: '未收合计',
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
-                {row.totalPendingAmount}
-              </span>
+              // <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
+              //   {row.totalPendingAmount}
+              // </span>
+              <span>{row.totalPendingAmount}</span>
             ),
           },
           {
             label: '操作',
-            width: 200,
+            width: 250,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'uncollected', row)}>
+                    收费
+                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
                     收预收款
                   </el-button>
