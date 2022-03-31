@@ -18,14 +18,18 @@
       @handleClick="handleClick"
     >
       <template v-slot:form-file>
-        <input
-          ref="upfile"
-          name="upfile"
-          type="file"
-          multiple="multiple"
-          :disabled="Boolean(formData.data.tplContentHtml)"
-          @change="uploadFile"
-        />
+        <el-upload
+          action="#"
+          :http-request="handleFileSuccess"
+          accept=".html"
+          :file-list="fileList"
+          :limit="1"
+          :style="{ width: '200px' }"
+          :before-upload="beforeAvatarUpload"
+        >
+          <el-button size="small">选取文件</el-button>
+          <div slot="tip" class="el-upload__tip">只能上传单个html文件</div>
+        </el-upload>
       </template>
     </elm-form>
     <!-- <el-input v-model="formData.data.file" /> -->
@@ -53,7 +57,7 @@
         listTypeInfo: {
           templateTypeList: TEMPLATE_TYPE_LIST,
         },
-        file: '', // 上传的文件（从文件中获取tplContentJson）
+        fileList: [], // 上传的文件列表
         formData: {
           ref: null,
           data: {
@@ -129,6 +133,14 @@
           type,
           tplContentHtml,
         };
+        if (tplContentHtml) {
+          this.fileList = [
+            {
+              name: `${name}.html`,
+              url: '',
+            },
+          ];
+        }
       }
     },
     computed: {
@@ -140,6 +152,13 @@
     watch: {},
 
     methods: {
+      ...mapActions('table', ['getTableData']),
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       uploadFile() {
         const file = this.$refs.upfile.files[0];
         const reader = new FileReader();
@@ -151,13 +170,23 @@
           });
         };
       },
-      ...mapActions('table', ['getTableData']),
-      ...mapActions('saves', {
-        handleSave: 'saveData',
-      }),
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
+      beforeAvatarUpload(file) {
+        const fileName = file.name.substring(file.name.lastIndexOf('.') + 1);
+        if (fileName !== 'html') {
+          this.$message.warning('只能上传html文件');
+          return false;
+        }
+      },
+      handleFileSuccess({ file }) {
+        const reader = new FileReader();
+        reader.readAsText(file, 'utf-8');
+        reader.onload = () => {
+          this.$nextTick(() => {
+            this.formData.data.file = reader.result;
+            this.formData.data.tplContentHtml = reader.result;
+          });
+        };
+      },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
