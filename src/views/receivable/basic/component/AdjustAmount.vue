@@ -50,8 +50,16 @@
         <el-col :span="7">
           <el-form-item v-if="`${formModel.adjustType}` === '0'" label-width="auto" prop="adjustRatio">
             <el-input
-              v-model="formModel.adjustRatio"
-              type="number"
+              :value="formModel.adjustRatioPercent"
+              v-inputLimit="{ limit: 2, type: '+' }"
+              @input="
+                (val) => {
+                  if (!(val > 100000000)) {
+                    $set(formModel, 'adjustRatio', formatDecimal(val, 2, '+'));
+                    $set(formModel, 'adjustRatioPercent', val);
+                  }
+                }
+              "
               :disabled="!formModel.adjustType || !formModel.increase"
               class="formTwo_item_select"
             >
@@ -79,6 +87,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { formatDecimal } from '@/utils/util';
   import {
     RULES,
     FIELD_LIST_ADJUST,
@@ -120,6 +129,7 @@
           adjustAmount: undefined,
           adjustRatio: undefined,
           description: undefined,
+          adjustRatioPercent: '',
         },
       };
     },
@@ -167,6 +177,7 @@
       }
     },
     methods: {
+      formatDecimal,
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
