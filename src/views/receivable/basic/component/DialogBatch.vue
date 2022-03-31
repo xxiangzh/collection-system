@@ -45,12 +45,7 @@
           v-preventReClick
           >确认</el-button
         >
-        <el-button
-          type="primary"
-          @click="handleClick('recoil')"
-          v-if="curType === 'batchRecoil'"
-          :loading="btnLoading"
-          v-preventReClick
+        <el-button type="primary" @click="handleClick('recoil')" v-if="curType === 'batchRecoil'" :loading="btnLoading"
           >反冲</el-button
         >
         <el-button @click="handleClick('cancel')">取消</el-button>
@@ -256,6 +251,7 @@
                   roundButton: true,
                   beforeClose: async (act, instance, done) => {
                     if (act === 'confirm') {
+                      instance.confirmButtonLoading = true;
                       done();
                       try {
                         this.btnLoading = true;
@@ -279,11 +275,15 @@
                           }
                         );
                         this.isProgressComplete = true;
+                        instance.confirmButtonLoading = false;
                       } catch (error) {
                         this.btnLoading = false;
                         this.dialogProgress = false;
                         this.isProgressComplete = false;
+                        instance.confirmButtonLoading = false;
                       }
+                    } else {
+                      done();
                     }
                   },
                 });

@@ -46,8 +46,9 @@
               this.formData.amount !== '' &&
               this.formData.amount > 0
             "
-            ><vue-qr :text="qrcode" :size="180"></vue-qr
-          ></div>
+          >
+            <vue-qr :text="qrcode" :size="180" />
+          </div>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input type="textarea" rows="4" v-model="formData.remark" placeholder="请输入备注" maxlength="100" show-word-limit />
