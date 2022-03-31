@@ -198,7 +198,7 @@
           type: 'warning',
         }).then(async () => {
           const ids = this.selectRows.map((el) => el.id);
-          handleDeleteProject({ ids });
+          await handleDeleteProject({ ids });
           this.getTableList();
         });
       },

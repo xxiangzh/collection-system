@@ -352,13 +352,19 @@
         }
         const { no, type, title = '未命名', autoPrint = false } = this.$route.query;
         document.title = title;
-        const { data } = await receiptPreview({ no, type });
-        this.htmlContent = data?.contentHtml;
-        if (autoPrint) {
-          this.$nextTick(() => {
-            window.print();
-            window.close();
-          });
+        try {
+          const { data } = await receiptPreview({ no, type });
+          this.htmlContent = data?.contentHtml;
+          if (autoPrint) {
+            setTimeout(() => {
+              window.print();
+              window.close();
+            }, 500);
+          }
+        } catch (error) {
+          // setTimeout(() => {
+          //   window.close();
+          // }, 1000);
         }
       },
     },

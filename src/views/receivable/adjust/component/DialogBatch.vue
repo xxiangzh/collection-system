@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1195px"
+    width="65%"
     @close="handleClick('cancel')"
     top="20px"
   >
@@ -38,6 +38,7 @@
         :highlight-current-row="false"
         @handleClick="handleClick"
         row-key="receivableId"
+        max-height="400px"
       />
     </div>
     <div>
@@ -150,7 +151,7 @@
         projectId,
         projectName,
       };
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId } });
+      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId, queryIsRelation: true } }); // queryIsRelation 为true表示只查已关联的收费项
       this.getTableList();
     },
     methods: {
