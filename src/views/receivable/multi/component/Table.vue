@@ -100,7 +100,7 @@
           {
             label: '合同状态',
             prop: 'contractStatusText',
-            width: 100,
+            // width: 100,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               switch (row.contractStatus) {
@@ -122,32 +122,33 @@
               return <ElmBadge status={row.cStatus} text={row.contractStatusText} />;
             },
           },
-          /* {
-            label: '合同总额',
-            prop: 'contractAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <el-button
-                class={Number(row.contractAmount) === 0 ? 'normal-color' : ''}
-                type="text"
-                on-click={() => this.$emit('action', 'contractAmount', { ...row, title: '合同总额' })}
-              >
-                {row.contractAmount}
-              </el-button>
-            ),
-          },
+          // {
+          //   label: '合同总额',
+          //   prop: 'contractAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) => (
+          //     <el-button
+          //       class={Number(row.contractAmount) === 0 ? 'normal-color' : ''}
+          //       type="text"
+          //       on-click={() => this.$emit('action', 'contractAmount', { ...row, title: '合同总额' })}
+          //     >
+          //       {row.contractAmount}
+          //     </el-button>
+          //   ),
+          // },
           {
             label: '应收总额',
             prop: 'receiveAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <el-button
-                class={Number(row.receiveAmount) === 0 ? 'normal-color' : ''}
-                type="text"
-                on-click={() => this.$emit('action', 'receiveAmount', { ...row, title: '应收总额' })}
-              >
-                {row.receiveAmount}
-              </el-button>
+              // <el-button
+              //   class={Number(row.receiveAmount) === 0 ? 'normal-color' : ''}
+              //   type="text"
+              //   on-click={() => this.$emit('action', 'receiveAmount', { ...row, title: '应收总额' })}
+              // >
+              //   {row.receiveAmount}
+              // </el-button>
+              <span>{row.receiveAmount}</span>
             ),
           },
           {
@@ -155,15 +156,16 @@
             prop: 'chargeAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <el-button
-                class={Number(row.chargeAmount) === 0 ? 'normal-color' : ''}
-                type="text"
-                on-click={() => this.$emit('action', 'chargeAmount', { ...row, title: '实收总额' })}
-              >
-                {row.chargeAmount}
-              </el-button>
+              // <el-button
+              //   class={Number(row.chargeAmount) === 0 ? 'normal-color' : ''}
+              //   type="text"
+              //   on-click={() => this.$emit('action', 'chargeAmount', { ...row, title: '实收总额' })}
+              // >
+              //   {row.chargeAmount}
+              // </el-button>
+              <span>{row.chargeAmount}</span>
             ),
-          }, */
+          },
           {
             label: '预收余额',
             prop: 'advanceBalanceAmount',
@@ -178,51 +180,51 @@
               </el-button>
             ),
           },
-          {
-            label: '本月应收',
-            prop: 'currentMonthReceiveAmount',
-            width: 100,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '本月欠费',
-            prop: 'currentMonthOwingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span
-                class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
-              >
-                {row.currentMonthOwingAmount}
-              </span>
-            ),
-          },
-          {
-            label: '往月欠费',
-            prop: 'pastOwingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span
-                class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
-              >
-                {row.pastOwingAmount}
-              </span>
-            ),
-          },
-          {
-            label: '违约金',
-            prop: 'totalPenaltyAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span
-                class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
-              >
-                {row.totalPenaltyAmount}
-              </span>
-            ),
-          },
+          /*  {
+              label: '本月应收',
+              prop: 'currentMonthReceiveAmount',
+              width: 100,
+              showOverflowTooltip: true,
+            },
+            {
+              label: '本月欠费',
+              prop: 'currentMonthOwingAmount',
+              showOverflowTooltip: true,
+              render: (h, { row }) => (
+                <span
+                  class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                  // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
+                >
+                  {row.currentMonthOwingAmount}
+                </span>
+              ),
+            },
+            {
+              label: '往月欠费',
+              prop: 'pastOwingAmount',
+              showOverflowTooltip: true,
+              render: (h, { row }) => (
+                <span
+                  class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                  // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
+                >
+                  {row.pastOwingAmount}
+                </span>
+              ),
+            },
+            {
+              label: '违约金',
+              prop: 'totalPenaltyAmount',
+              showOverflowTooltip: true,
+              render: (h, { row }) => (
+                <span
+                  class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                  // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
+                >
+                  {row.totalPenaltyAmount}
+                </span>
+              ),
+            }, */
           {
             label: '未收合计',
             prop: 'totalOwingAmount',
@@ -243,11 +245,11 @@
             render: (h, { row }) => {
               return (
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    收费
+                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
                     收预收款
-                  </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                    详情
                   </el-button>
                 </div>
               );
