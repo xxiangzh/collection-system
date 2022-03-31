@@ -55,7 +55,7 @@
               @input="
                 (val) => {
                   if (!(val > 100000000)) {
-                    $set(formModel, 'adjustRatio', formatDecimal(val, 2, '+'));
+                    $set(formModel, 'adjustRatio', formatDecimal(val / 100, 2, '+'));
                     $set(formModel, 'adjustRatioPercent', val);
                   }
                 }
