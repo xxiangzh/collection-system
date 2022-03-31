@@ -152,14 +152,42 @@
         ...this.updateRow,
       };
 
-      const buildingsList = await this.getSelectData({
+      const buildingsListPromise = this.getSelectData({
         apiName: 'buildingsList',
         params: { projectId: this.updateRow.searchFormData.projectId },
         format: false,
       });
+      const parksListPromise = this.getSelectData({
+        apiName: 'parksList',
+        params: { projectId: this.updateRow.searchFormData.projectId },
+        format: false,
+      });
+      const buildingsList = await buildingsListPromise;
+      const parksList = await parksListPromise;
 
-      const finalBuildList = await Promise.all(
-        buildingsList.map(async (it) => {
+      const finalBuildList = await Promise.all([
+        ...parksList.map(async (it) => {
+          const parklotList = await this.getSelectData({
+            apiName: 'parklotList',
+            params: { projectId: this.updateRow.searchFormData.projectId, parkId: it.id },
+            format: false,
+          });
+
+          return {
+            ...it,
+            children: parklotList.map((item) => {
+              return {
+                ...item,
+                name: item.no,
+                chargeObjectId: item.id,
+                chargeObjectType: 'EXCLUSIVELOT',
+                chargeObjectName: item.no,
+                leaf: true,
+              };
+            }),
+          };
+        }),
+        ...buildingsList.map(async (it) => {
           const cList = await fetch(
             {
               ...it,
@@ -178,8 +206,8 @@
               };
             }),
           };
-        })
-      );
+        }),
+      ]);
       this.treeData = [{ name: '全部', id: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
       this.$nextTick(() => {
         this.treeLoading = false;
