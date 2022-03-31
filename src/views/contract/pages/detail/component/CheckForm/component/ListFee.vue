@@ -145,6 +145,7 @@
               return row.feeType === 3 ? (
                 <el-form-item prop={column.property}>
                   <el-input
+                    disabled={this.formData.data.previews[this.curRowIndex].status !== 0}
                     value={row[column.property]}
                     onInput={(val) => {
                       if ((val !== '-' && isNum(val) && parseFloat(val) < 100000000) || val === '') {

@@ -40,12 +40,17 @@
             v-loading="qrLoading"
             class="advancePay-scan-img"
             style="margin-top: 10px; width: 180px"
-            v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS' && this.formData.amount"
+            v-if="
+              formData.payChannel === 'PAY_PING_PLUS_PLUS' &&
+              !Number.isNaN(Number(this.formData.amount)) &&
+              this.formData.amount !== '' &&
+              this.formData.amount > 0
+            "
             ><vue-qr :text="qrcode" :size="180"></vue-qr
           ></div>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" maxlength="100" show-word-limit />
+          <el-input type="textarea" rows="4" v-model="formData.remark" placeholder="请输入备注" maxlength="100" show-word-limit />
         </el-form-item>
       </el-form>
     </div>
@@ -78,6 +83,7 @@
         qrLoading: false,
         formData: {
           amount: '',
+          remark: '',
         },
         balance: 0,
         rules: {
@@ -125,7 +131,7 @@
       'formData.amount': {
         // el-input的input事件无法加防抖，只能进行监控
         handler: debounce(async function (val) {
-          if (val) this.createQr();
+          if (val && !Number.isNaN(Number(val)) && val !== '' && Number(val) > 0) this.createQr();
         }, 300),
       },
     },
