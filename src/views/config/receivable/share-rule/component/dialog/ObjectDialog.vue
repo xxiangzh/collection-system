@@ -1,5 +1,12 @@
 <template>
-  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="objectVisible" @close="handleClick('cancel')">
+  <el-dialog
+    title="分摊对象"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="objectVisible"
+    width="70%"
+    @close="handleClick('cancel')"
+  >
     <div class="dialog-header">
       <span class="dialog-header-title"> {{ updateRow.shareRuleName }} </span>
     </div>
@@ -21,9 +28,9 @@
     </div>
     <!-- <div class="table-content"> -->
     <div class="operate-button">
-      <el-button type="primary" @click="objectAddVisible = true">添加</el-button>
+      <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
       <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="setRadio">设置系数</el-button>
-      <el-button type="default" @click="handleBatchDelete">删除</el-button>
+      <!-- <el-button type="default" @click="handleBatchDelete">删除</el-button> -->
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -120,18 +127,18 @@
         params: QUERY_DATA,
         columns: [],
         operation: [
-          {
-            label: '操作',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="delete" size="medium" on-click={() => this.handleClick('delete', [row])}>
-                    删除
-                  </el-button>
-                </div>
-              );
-            },
-          },
+          // {
+          //   label: '操作',
+          //   render: (h, { row }) => {
+          //     return (
+          //       <div>
+          //         <el-button type="delete" size="medium" on-click={() => this.handleClick('delete', [row])}>
+          //           删除
+          //         </el-button>
+          //       </div>
+          //     );
+          //   },
+          // },
         ],
       };
     },

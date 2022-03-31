@@ -115,9 +115,9 @@ export const COLUMNS_LIST_USAGE = Object.freeze([
 
 // 指定项目用量 添加
 export const COLUMNS_USAGE_ADD = Object.freeze([
-  {
-    type: 'selection',
-  },
+  // {
+  //   type: 'selection',
+  // },
   {
     label: '楼栋单元',
     prop: 'buildUnitName',
@@ -140,9 +140,9 @@ export const COLUMNS_USAGE_ADD = Object.freeze([
 
 // 除指定项目用量外 添加
 export const COLUMNS_OTHER_ADD = Object.freeze([
-  {
-    type: 'selection',
-  },
+  // {
+  //   type: 'selection',
+  // },
   {
     label: '楼栋单元',
     prop: 'buildUnitName',

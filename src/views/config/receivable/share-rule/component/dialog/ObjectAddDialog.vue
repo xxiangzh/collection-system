@@ -6,6 +6,7 @@
     custom-class="reset-style"
     append-to-body
     top="5vh"
+    width="70%"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
@@ -23,21 +24,8 @@
         @handleEvent="handleEvent"
         @handleClick="handleClick"
       />
+      <transfer-tree v-model="value" :data="data"></transfer-tree>
     </div>
-    <elm-table
-      v-loading="isLoading"
-      border
-      :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
-      :queryParams="GLOBAL.queryField"
-      :highlight-current-row="false"
-      max-height="550"
-      @pageChange="getTableList"
-      @selection-change="handleSelectRow"
-    />
-    <!-- @handleClick="handleClick" -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">保 存</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
@@ -47,14 +35,16 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { QUERY_DATA } from '@/store/Enums';
+  // import { QUERY_DATA } from '@/store/Enums';
   import { getTableData, saveAddRelation } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
   import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
 
+  import TransferTree from '@/components/Transfer-tree/index.vue';
+
   export default {
     name: 'MeterDialogAdd',
-    components: {},
+    components: { TransferTree },
     props: {
       // projectId: {
       //   type: Number || String,
@@ -87,12 +77,11 @@
           fieldList: OBJECT_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
-        tableData: [],
-        total: 0,
-        isLoading: false,
-        params: QUERY_DATA,
-        columns: [],
-        selectRows: [],
+        data: [
+          { key: 1, label: '备选项1', disabled: false },
+          { key: 2, label: '备选项2', disabled: false },
+        ],
+        value: [],
       };
     },
     watch: {
