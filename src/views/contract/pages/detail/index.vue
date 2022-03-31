@@ -11,7 +11,7 @@
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick>提交</el-button>
+        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick :loading="btnLoading">提交</el-button>
       </template>
       <el-button @click="$router.push($route.meta.activeMenu)">{{
         $route.path.includes('/detail/detail') ? '返回' : '取消'
@@ -42,7 +42,7 @@
         </el-form>
       </div>
       <div class="foot-operation">
-        <el-button type="primary" @click="validateComment(submit)" v-preventReClick>确定</el-button>
+        <el-button type="primary" @click="validateComment(submit)" v-preventReClick :loading="btnLoading">确定</el-button>
         <el-button @click="dialogVisible = false">取消</el-button>
       </div>
     </el-dialog>
@@ -61,6 +61,7 @@
     },
     data() {
       return {
+        btnLoading: false,
         checkCommentRules: [],
         dialogVisible: false,
         formList: [],
@@ -211,80 +212,92 @@
         });
       },
       async submit() {
-        let typeName;
-        switch (this.$route.meta.typeName) {
-          case 'add':
-            const activeStrArr = this.$route.meta.activeMenu.split('/');
-            typeName = `contract-${activeStrArr[activeStrArr.length - 1]}-save`;
-            break;
-          default:
-            typeName = this.$route.meta.typeName;
-            break;
-        }
-        if (!this.formData.data.items || this.formData.data.items.length === 0) {
-          this.$message.warning('合同详细信息不能为空');
-          return false;
-        }
+        try {
+          this.btnLoading = true;
+          let typeName;
+          switch (this.$route.meta.typeName) {
+            case 'add':
+              const activeStrArr = this.$route.meta.activeMenu.split('/');
+              typeName = `contract-${activeStrArr[activeStrArr.length - 1]}-save`;
+              break;
+            default:
+              typeName = this.$route.meta.typeName;
+              break;
+          }
+          if (!this.formData.data.items || this.formData.data.items.length === 0) {
+            this.$message.warning('合同详细信息不能为空');
+            return false;
+          }
 
-        // 如果该租客为自定义租客，则需先调用租客新增接口
-        if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
-          // 去重
-          const cacheMap = new Map();
-          const setArr = [
-            ...new Set(
-              this.formData.data.items.map((item) => {
-                const key = `${item.chargeObjectId}${item.chargeObjectType}`;
-                cacheMap.set(key, item);
-                return key;
-              })
-            ),
-          ];
-          const relations = setArr.map((item) => cacheMap.get(item));
-          // 提交的form
-          const rentForm = {
-            ...this.formData.data.tenantList[this.formData.data.renterId],
-            relations: relations.map((item) => {
-              return {
-                isCustomer: true,
-                isEnabled: true,
-                validStartTime: item.startDate,
-                validEndTime: item.endDate,
-                type: this.formData.data.tenantList[this.formData.data.renterId].type,
-                name: item.ownerName,
-                spaceId: item.chargeObjectId,
-                spaceType: item.chargeObjectType,
-                ...item,
-              };
-            }),
-          };
-          const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
-          this.formData.data.renterId = data.id;
-        }
-
-        let params;
-        let megStr;
-        switch (this.$route.meta.activeMenu) {
-          case '/contract/check':
-            params = {
-              contract: this.formData.data,
-              checkResult: this.formData.data.checkResult,
-              comment: this.formData.data.comment,
+          // 如果该租客为自定义租客，则需先调用租客新增接口
+          if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
+            // 去重
+            const cacheMap = new Map();
+            const setArr = [
+              ...new Set(
+                this.formData.data.items.map((item) => {
+                  const key = `${item.chargeObjectId}${item.chargeObjectType}`;
+                  cacheMap.set(key, item);
+                  return key;
+                })
+              ),
+            ];
+            const relations = setArr.map((item) => cacheMap.get(item));
+            // 提交的form
+            const rentForm = {
+              ...this.formData.data.tenantList[this.formData.data.renterId],
+              relations: relations.map((item) => {
+                return {
+                  isCustomer: true,
+                  isEnabled: true,
+                  validStartTime: item.startDate,
+                  validEndTime: item.endDate,
+                  type: this.formData.data.tenantList[this.formData.data.renterId].type,
+                  name: item.ownerName,
+                  spaceId: item.chargeObjectId,
+                  spaceType: item.chargeObjectType,
+                  ...item,
+                };
+              }),
             };
-            megStr = '审核成功';
-            break;
-          default:
-            params = this.formData.data;
-            megStr = '提交成功';
-            break;
+            const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
+            this.formData.data.renterId = data.id;
+          }
+
+          let params;
+          let megStr;
+          switch (this.$route.meta.activeMenu) {
+            case '/contract/check':
+              params = {
+                contract: this.formData.data,
+                checkResult: this.formData.data.checkResult,
+                comment: this.formData.data.comment,
+              };
+              megStr = '审核成功';
+              break;
+            default:
+              params = this.formData.data;
+              megStr = '提交成功';
+              break;
+          }
+          CommonApi.baseApi(params, typeName)
+            .then(({ data }) => {
+              this.$message.success(megStr);
+              this.btnLoading = false;
+              this.$router.push(
+                this.$route.meta.typeName === 'add'
+                  ? `${this.$route.meta.activeMenu}/detail/detail/${data}`
+                  : this.$route.meta.activeMenu
+              );
+            })
+            .catch((err) => {
+              console.log(err);
+              this.btnLoading = false;
+            });
+        } catch (error) {
+          console.log(error);
+          this.btnLoading = false;
         }
-        CommonApi.baseApi(params, typeName).then(({ data }) => {
-          this.$message.success(megStr);
-          this.$router.push(
-            this.$route.meta.typeName === 'add'
-              ? `${this.$route.meta.activeMenu}/detail/detail/${data}`
-              : this.$route.meta.activeMenu
-          );
-        });
       },
     },
   };
