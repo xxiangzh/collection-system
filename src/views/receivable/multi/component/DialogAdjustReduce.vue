@@ -60,7 +60,7 @@
                 { required: true, message: '请输入调整比例', trigger: ['blur', 'change'] },
                 {
                   validator: (rule, value, callback) => {
-                    if (formData.data.adjustType === '0' && !formData.data.adjustRatio) {
+                    if (formData.data.adjustType === '0' && !formData.data.adjustRatio && formData.data.adjustRatio !== 0) {
                       callback('请输入调整比例');
                     } else if (formData.data.adjustType === '0' && !(formData.data.adjustRatio > 0)) {
                       callback('比例必须大于0');
@@ -86,7 +86,7 @@
                 @input="
                   (val) => {
                     if (!(val > 100000000)) {
-                      $set(formData.data, 'adjustRatio', Number(Big(val).div(100)));
+                      $set(formData.data, 'adjustRatio', formatDecimal(val, 2, '+'));
                       $set(formData.data, 'adjustRatioPercent', val);
                     }
                   }
@@ -187,7 +187,7 @@
 </template>
 
 <script lang="jsx">
-  import { deepClone } from '@/utils/util';
+  import { deepClone, formatDecimal } from '@/utils/util';
   import Api from '../service/api';
 
   export default {
@@ -214,6 +214,7 @@
       },
     },
     methods: {
+      formatDecimal,
       handleClick(evName) {
         switch (evName) {
           case 'save':
