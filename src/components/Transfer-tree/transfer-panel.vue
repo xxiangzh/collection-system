@@ -3,7 +3,7 @@
     <p class="el-transfer-panel__header">
       <el-checkbox v-model="allChecked" @change="handleAllCheckedChange" :indeterminate="isIndeterminate">
         {{ title }}
-        <span>{{ checkedSummary }}</span>
+        <!-- <span>{{ checkedSummary }}</span> -->
       </el-checkbox>
     </p>
 
@@ -19,24 +19,26 @@
       >
         <i slot="prefix" :class="['el-input__icon', 'el-icon-' + inputIcon]" @click="clearQuery"></i>
       </el-input>
-      <el-checkbox-group
-        v-model="checked"
-        v-show="!hasNoMatch && data.length > 0"
-        :class="{ 'is-filterable': filterable }"
-        class="el-transfer-panel__list"
-      >
-        <el-checkbox
-          class="el-transfer-panel__item"
-          :label="item[keyProp]"
-          :disabled="item[disabledProp]"
-          :key="item[keyProp]"
-          v-for="item in filteredData"
+
+      <div v-show="data.length > 0" :class="{ 'is-filterable': filterable }" class="el-transfer-panel__list">
+        <el-tree
+          ref="tree"
+          :data="filteredData"
+          :node-key="keyProp"
+          show-checkbox
+          default-expand-all
+          :default-checked-keys="checked"
+          :filter-node-method="filterNode"
+          :render-content="renderContent"
+          @check="handleCheck"
         >
-          <option-content :option="item"></option-content>
-        </el-checkbox>
-      </el-checkbox-group>
-      <!-- <p class="el-transfer-panel__empty" v-show="hasNoMatch">{{ t('el.transfer.noMatch') }}</p>
-      <p class="el-transfer-panel__empty" v-show="data.length === 0 && !hasNoMatch">{{ t('el.transfer.noData') }}</p> -->
+          <template slot-scope="{ node, data }">
+            <option-content :option="{ node, data }"></option-content>
+          </template>
+        </el-tree>
+      </div>
+
+      <p class="el-transfer-panel__empty" v-show="data.length === 0">{{ '暂无数据' }}</p>
     </div>
     <p class="el-transfer-panel__footer" v-if="hasFooter">
       <slot></slot>
@@ -45,22 +47,13 @@
 </template>
 
 <script lang="jsx">
-  // import ElCheckboxGroup from 'element-ui/packages/checkbox-group';
-  // import ElCheckbox from 'element-ui/packages/checkbox';
-  // import ElInput from 'element-ui/packages/input';
-  // import Locale from 'element-ui/src/mixins/locale';
+  // import { deepCopy } from '../../../src/util/deepCopy';
+  import { deepClone } from '@/utils/util';
 
   export default {
-    mixins: [],
-
     name: 'ElTransferPanel',
-
     componentName: 'ElTransferPanel',
-
     components: {
-      // ElCheckboxGroup,
-      // ElCheckbox,
-      // ElInput,
       OptionContent: {
         props: {
           option: Object,
@@ -82,12 +75,11 @@
           ) : transfer.$scopedSlots.default ? (
             transfer.$scopedSlots.default({ option: this.option })
           ) : (
-            <span>{this.option[panel.labelProp] || this.option[panel.keyProp]}</span>
+            <span>{this.option.data[panel.labelProp] || this.option.data[panel.keyProp]}</span>
           );
         },
       },
     },
-
     props: {
       data: {
         type: Array,
@@ -104,32 +96,30 @@
       defaultChecked: Array,
       props: Object,
     },
-
     data() {
       return {
         checked: [],
+        halfChecked: [],
         allChecked: false,
         query: '',
         inputHover: false,
         checkChangeByUser: true,
       };
     },
-
     watch: {
       checked(val, oldVal) {
-        this.updateAllChecked();
+        this.updateAllChecked(); // 判断是否全选
         if (this.checkChangeByUser) {
           const movedKeys = val.concat(oldVal).filter((v) => val.indexOf(v) === -1 || oldVal.indexOf(v) === -1);
-          this.$emit('checked-change', val, movedKeys);
+          this.$emit('checked-change', val, movedKeys, this.halfChecked);
         } else {
           this.$emit('checked-change', val);
           this.checkChangeByUser = true;
         }
       },
-
       data() {
         const checked = [];
-        const filteredDataKeys = this.filteredData.map((item) => item[this.keyProp]);
+        const filteredDataKeys = this.getAllChecked(this.checkableData);
         this.checked.forEach((item) => {
           if (filteredDataKeys.indexOf(item) > -1) {
             checked.push(item);
@@ -138,17 +128,15 @@
         this.checkChangeByUser = false;
         this.checked = checked;
       },
-
       checkableData() {
         this.updateAllChecked();
       },
-
       defaultChecked: {
         immediate: true,
         handler(val, oldVal) {
           if (oldVal && val.length === oldVal.length && val.every((item) => oldVal.indexOf(item) > -1)) return;
           const checked = [];
-          const checkableDataKeys = this.checkableData.map((item) => item[this.keyProp]);
+          const checkableDataKeys = this.getAllChecked(this.checkableData);
           val.forEach((item) => {
             if (checkableDataKeys.indexOf(item) > -1) {
               checked.push(item);
@@ -158,81 +146,102 @@
           this.checked = checked;
         },
       },
+      query(val) {
+        this.$refs.tree.filter(val);
+      },
     },
-
     computed: {
       filteredData() {
-        return this.data.filter((item) => {
-          if (typeof this.filterMethod === 'function') {
-            return this.filterMethod(this.query, item);
-          } else {
-            const label = item[this.labelProp] || item[this.keyProp].toString();
-            return label.toLowerCase().indexOf(this.query.toLowerCase()) > -1;
-          }
-        });
+        // tree 渲染数据
+        return this.data;
       },
-
       checkableData() {
-        return this.filteredData.filter((item) => !item[this.disabledProp]);
+        const dataCopy = deepClone(this.data);
+        const filterFun = (list) => {
+          return list.filter((item) => {
+            if (item[this.childrenProp]) {
+              item[this.childrenProp] = filterFun(item[this.childrenProp]);
+            }
+            return !item[this.disabledProp];
+          });
+        };
+        return filterFun(dataCopy);
       },
-
-      checkedSummary() {
-        const checkedLength = this.checked.length;
-        const dataLength = this.data.length;
-        const { noChecked, hasChecked } = this.format;
-        if (noChecked && hasChecked) {
-          return checkedLength > 0
-            ? hasChecked.replace(/\${checked}/g, checkedLength).replace(/\${total}/g, dataLength)
-            : noChecked.replace(/\${total}/g, dataLength);
-        } else {
-          return `${checkedLength}/${dataLength}`;
-        }
-      },
-
       isIndeterminate() {
         const checkedLength = this.checked.length;
-        return checkedLength > 0 && checkedLength < this.checkableData.length;
+        const filteredDataKeys = this.getAllChecked(this.checkableData);
+        return checkedLength > 0 && checkedLength < filteredDataKeys.length;
       },
-
-      hasNoMatch() {
-        return this.query.length > 0 && this.filteredData.length === 0;
-      },
-
       inputIcon() {
         return this.query.length > 0 && this.inputHover ? 'circle-close' : 'search';
       },
-
       labelProp() {
         return this.props.label || 'label';
       },
-
+      childrenProp() {
+        return this.props.children || 'children';
+      },
       keyProp() {
         return this.props.key || 'key';
       },
-
       disabledProp() {
         return this.props.disabled || 'disabled';
       },
-
       hasFooter() {
         return !!this.$slots.default;
       },
     },
-
     methods: {
+      filterNode(value, data) {
+        // tree 筛选
+        if (this.filterMethod) {
+          return this.filterMethod(value, data);
+        }
+        if (!value) return true;
+        return data[this.labelProp].indexOf(value) !== -1;
+      },
       updateAllChecked() {
-        const checkableDataKeys = this.checkableData.map((item) => item[this.keyProp]);
+        const checkableDataKeys = this.getAllChecked(this.checkableData);
         this.allChecked = checkableDataKeys.length > 0 && checkableDataKeys.every((item) => this.checked.indexOf(item) > -1);
       },
-
       handleAllCheckedChange(value) {
-        this.checked = value ? this.checkableData.map((item) => item[this.keyProp]) : [];
+        const checks = [];
+        const getChecked = (list) => {
+          list.forEach((item) => {
+            if (item[this.childrenProp] && item[this.childrenProp].length > 0) {
+              getChecked(item[this.childrenProp]);
+            } else {
+              checks.push(item.key);
+            }
+          });
+        };
+        getChecked(this.checkableData);
+        if (value) {
+          this.$refs.tree.setCheckedKeys([...checks]);
+        } else {
+          this.$refs.tree.setCheckedKeys([]);
+        }
+        this.checked = this.$refs.tree.getCheckedKeys();
       },
-
+      getAllChecked(list) {
+        const keys = [];
+        list.forEach((item) => {
+          keys.push(item[this.keyProp]);
+          if (item[this.childrenProp]) {
+            keys.push(...this.getAllChecked(item[this.childrenProp]));
+          }
+        });
+        return keys;
+      },
       clearQuery() {
         if (this.inputIcon === 'circle-close') {
           this.query = '';
         }
+      },
+      handleCheck(cur, checkedInfo) {
+        const { checkedKeys, halfCheckedKeys } = checkedInfo;
+        this.checked = checkedKeys;
+        this.halfChecked = halfCheckedKeys;
       },
     },
   };

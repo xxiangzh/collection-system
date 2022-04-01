@@ -1,3 +1,10 @@
+<!--
+ * @Author: wyf
+ * @Date: 2022-03-31 10:12:17
+ * @LastEditTime: 2022-04-01 15:48:23
+ * @LastEditors: 
+ * @Description: el-transfer 和 el-tree 组合的树形穿梭框
+-->
 <template>
   <div class="el-transfer">
     <transfer-panel
@@ -46,11 +53,10 @@
 </template>
 
 <script>
-  // import ElButton from 'element-ui/packages/button';
   import Emitter from './mixins/emitter';
-  // import Locale from 'element-ui/src/mixins/locale';
   import Migrating from './mixins/migrating';
   import TransferPanel from './transfer-panel.vue';
+  import { deepClone } from '@/utils/util';
 
   export default {
     name: 'ElTransfer',
@@ -132,6 +138,7 @@
       return {
         leftChecked: [],
         rightChecked: [],
+        rightHalfChecked: [],
       };
     },
 
@@ -143,21 +150,51 @@
       },
 
       sourceData() {
-        return this.data.filter((item) => this.value.indexOf(item[this.props.key]) === -1);
+        // return this.data.filter((item) => this.value.indexOf(item[this.props.key]) === -1);
+        const data = deepClone(this.data);
+
+        // 有children继续筛选
+        const filterData = (list) => {
+          return list.filter((item) => {
+            if (item[this.props.children] && item[this.props.children].length > 0) {
+              item[this.props.children] = filterData(item.children);
+            }
+            return this.value.indexOf(item[this.props.key]) === -1;
+          });
+        };
+
+        return filterData(data);
       },
 
       targetData() {
-        if (this.targetOrder === 'original') {
-          return this.data.filter((item) => this.value.indexOf(item[this.props.key]) > -1);
-        } else {
-          return this.value.reduce((arr, cur) => {
-            const val = this.dataObj[cur];
-            if (val) {
-              arr.push(val);
+        const data = deepClone(this.data);
+
+        const filterData = (list) => {
+          const res = [];
+          list.forEach((item) => {
+            if (this.value.indexOf(item[this.props.key]) > -1) {
+              res.push(item);
             }
-            return arr;
-          }, []);
-        }
+
+            if (item[this.props.children] && item[this.props.children].length > 0) {
+              const result = filterData(item[this.props.children]);
+              if (result.length > 0) {
+                item[this.props.children] = result;
+                const find = res.find((i) => i[this.props.key] === item[this.props.key]);
+                // const find = res.find((i) => i.key === item.key);
+
+                // res 中没有找到 item，需将 item 加入 res。
+                // 避免当选中子元素，父元素未选中的时候出现问题
+                if (find === undefined) {
+                  res.push(item);
+                }
+              }
+            }
+          });
+          return res;
+        };
+
+        return filterData(data);
       },
 
       hasButtonTexts() {
@@ -186,15 +223,17 @@
         this.$emit('left-check-change', val, movedKeys);
       },
 
-      onTargetCheckedChange(val, movedKeys) {
+      onTargetCheckedChange(val, movedKeys, halfChecked) {
         this.rightChecked = val;
+        this.rightHalfChecked = halfChecked;
         if (movedKeys === undefined) return;
         this.$emit('right-check-change', val, movedKeys);
       },
 
       addToLeft() {
         const currentValue = this.value.slice();
-        this.rightChecked.forEach((item) => {
+        const list = this.rightChecked.concat(this.rightHalfChecked);
+        list.forEach((item) => {
           const index = currentValue.indexOf(item);
           if (index > -1) {
             currentValue.splice(index, 1);
@@ -207,14 +246,28 @@
       addToRight() {
         let currentValue = this.value.slice();
         const itemsToBeMoved = [];
-        const { key } = this.props;
-        this.data.forEach((item) => {
-          const itemKey = item[key];
-          if (this.leftChecked.indexOf(itemKey) > -1 && this.value.indexOf(itemKey) === -1) {
-            itemsToBeMoved.push(itemKey);
-          }
-        });
-        currentValue = this.targetOrder === 'unshift' ? itemsToBeMoved.concat(currentValue) : currentValue.concat(itemsToBeMoved);
+        const findSelectkey = (list) => {
+          const { key } = this.props;
+          // eslint-disable-next-line
+          const itemsToBeMoved = [];
+
+          list.forEach((item) => {
+            const itemKey = item[key];
+            if (this.leftChecked.indexOf(itemKey) > -1 && this.value.indexOf(itemKey) === -1) {
+              itemsToBeMoved.push(itemKey);
+            }
+
+            if (item[this.props.children] && item[this.props.children].length > 0) {
+              itemsToBeMoved.push(...findSelectkey(item[this.props.children]));
+            }
+          });
+          return itemsToBeMoved;
+        };
+
+        itemsToBeMoved.push(...findSelectkey(this.data));
+
+        currentValue = currentValue.concat(itemsToBeMoved);
+
         this.$emit('input', currentValue);
         this.$emit('change', currentValue, 'right', this.leftChecked);
       },

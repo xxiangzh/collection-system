@@ -24,7 +24,17 @@
         @handleEvent="handleEvent"
         @handleClick="handleClick"
       />
-      <transfer-tree v-model="value" :data="data"></transfer-tree>
+      <transfer-tree
+        v-model="relationList"
+        :data="unRelationList"
+        :props="{
+          key: 'id',
+          label: 'label',
+          children: 'children',
+        }"
+        :titles="['未分配', '已分配']"
+        :render-content="renderFunc"
+      ></transfer-tree>
     </div>
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">保 存</el-button>
@@ -33,7 +43,7 @@
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import { mapActions } from 'vuex';
   // import { QUERY_DATA } from '@/store/Enums';
   import { getTableData, saveAddRelation } from '../../service/interactors';
@@ -64,7 +74,7 @@
         formData: {
           ref: null,
           data: {
-            buildingName: '',
+            buildingId: '',
             floorNo: '',
             projectId: '',
             shareRuleId: '',
@@ -77,11 +87,109 @@
           fieldList: OBJECT_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
+        relationList: [],
+        unRelationList: [],
         data: [
-          { key: 1, label: '备选项1', disabled: false },
-          { key: 2, label: '备选项2', disabled: false },
+          {
+            // id: 1,
+            label: '一级 1',
+            isRelated: true,
+            children: [
+              {
+                // id: 4,
+                label: '二级 1-1',
+                isRelated: true,
+                children: [
+                  {
+                    id: 9,
+                    label: '三级 1-1-1',
+                    isRelated: true,
+                  },
+                  {
+                    id: 10,
+                    label: '三级 1-1-2',
+                    isRelated: false,
+                  },
+                ],
+              },
+              {
+                // id: 40,
+                label: '二级 1-2',
+                isRelated: false,
+                children: [
+                  {
+                    id: 90,
+                    label: '三级 1-2-1',
+                    isRelated: false,
+                  },
+                  {
+                    id: 100,
+                    label: '三级 1-2-2',
+                    isRelated: false,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            // id: 2,
+            label: '一级 2',
+            isRelated: false,
+            children: [
+              {
+                id: 5,
+                label: '二级 2-1',
+                isRelated: false,
+              },
+              {
+                id: 6,
+                label: '二级 2-2',
+                isRelated: false,
+              },
+            ],
+          },
+          {
+            // id: 3,
+            label: '一级 3',
+            isRelated: false,
+            children: [
+              {
+                id: 7,
+                label: '二级 3-1',
+                isRelated: false,
+              },
+              {
+                id: 8,
+                label: '二级 3-2',
+                isRelated: false,
+              },
+            ],
+          },
+          {
+            // id: 30,
+            label: '一级 4',
+            isRelated: false,
+            children: [
+              {
+                id: 70,
+                label: '二级 4-1',
+                isRelated: false,
+              },
+              {
+                id: 80,
+                label: '二级 4-2',
+                isRelated: false,
+              },
+            ],
+          },
         ],
-        value: [],
+        value: [70],
+        renderFunc(h, option) {
+          console.log(option.data, 'option');
+          const styleSearch = { color: 'red' };
+          const styleUnSearch = {};
+          return <span style={option.data.isSort ? styleSearch : styleUnSearch}>{option.data.label}</span>;
+        },
       };
     },
     watch: {
@@ -104,7 +212,8 @@
         ...this.formData.data,
         projectId: this.updateRow.projectId,
       };
-      this.getTableList();
+      // this.getTableList();
+      this.getAllList();
       this.getBuildingList();
     },
     methods: {
@@ -117,10 +226,114 @@
         };
         this.isLoading = true;
         const { records, total } = await getTableData(params, 'getOriginalObjPage');
+
+        this.handleSearchData([
+          {
+            id: 3,
+            label: '一级 3',
+            children: [
+              {
+                id: 7,
+                label: '二级 3-1',
+              },
+              // {
+              //   id: 8,
+              //   label: '二级 3-2',
+              // },
+            ],
+          },
+        ]);
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
       },
+      // 获取初始所有分摊对象
+      async getAllList() {
+        this.isLoading = true;
+        const params = {
+          pageNo: 1,
+          pageSize: 100,
+          buildingId: '',
+          floorNo: '',
+          roomNo: '',
+          shareRuleName: '方案',
+          projectId: 77,
+          shareRuleId: 67,
+          shareRuleType: 'SHTYPE01',
+          // shareRuleId: this.updateRow.shareRuleId,
+          // projectId: this.updateRow.projectId,
+        };
+        const { records } = await getTableData(params, 'getOriginalObjPage');
+        this.relationList = this.value;
+        this.unRelationList = this.data;
+        console.log(records);
+
+        this.isLoading = false;
+      },
+
+      // 将搜索到的数据进行置顶并标红
+      handleSearchData(data) {
+        // const ids = data.map((el) => el.id);
+        const ids = [];
+        const filterIds = (list) => {
+          list.forEach((item) => {
+            console.log(item, 'item');
+            if (item?.children?.length === 0 || !item?.children) {
+              ids.push(item.id);
+            } else {
+              ids.push(item.id);
+              filterIds(item.children);
+            }
+          });
+        };
+        filterIds(data);
+        console.log(ids, 'ids');
+
+        const sortIds = (list) => {
+          list.forEach((item) => {
+            if (item?.children?.length === 0 || !item?.children) {
+              if (ids.includes(item.id)) {
+                item.isSort = 1;
+              } else {
+                item.isSort = 0;
+              }
+            } else {
+              if (ids.includes(item.id)) {
+                item.isSort = 1;
+              } else {
+                item.isSort = 0;
+              }
+              sortIds(item.children);
+            }
+          });
+        };
+        sortIds(this.unRelationList);
+        // this.unRelationList = this.unRelationList.map((el) => {
+        //   if (ids.includes(el.id)) {
+        //     el.isSort = 1;
+        //     // this.$set(el, 'isSort', 1);
+        //   } else {
+        //     el.isSort = 0;
+        //   }
+        //   return el;
+        // });
+        this.handleSort();
+      },
+
+      // 排序
+      handleSort() {
+        this.unRelationList.sort((a, b) => {
+          if (a.isSort > b.isSort) {
+            return -1;
+          }
+          if (a.isSort < b.isSort) {
+            return 1;
+          }
+          return 0;
+        });
+        this.unRelationList = JSON.parse(JSON.stringify(this.unRelationList));
+      },
+
       handleSelectRow(selection) {
         this.selectRows = selection;
       },
