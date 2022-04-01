@@ -64,6 +64,9 @@
         dialogVisible: false,
         formList: [],
         formData: {
+          listTypeInfoList: {
+            tenantList: {},
+          },
           ref: {
             ContractBasicMessage: 'ContractBasicMessage',
             SettlementTerms: 'SettlementTerms',
@@ -242,14 +245,15 @@
           const relations = setArr.map((item) => cacheMap.get(item));
           // 提交的form
           const rentForm = {
-            ...this.formData.data.tenantList[this.formData.data.renterId],
+            ...this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
+            projectId: this.formData.data.projectId,
             relations: relations.map((item) => {
               return {
                 isCustomer: true,
                 isEnabled: true,
                 validStartTime: item.startDate,
                 validEndTime: item.endDate,
-                type: this.formData.data.tenantList[this.formData.data.renterId].type,
+                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId].type,
                 name: item.ownerName,
                 spaceId: item.chargeObjectId,
                 spaceType: item.chargeObjectType,
@@ -263,7 +267,7 @@
             const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
             this.formData.data.renterId = data.id;
           } else {
-            await CommonApi.coreApi(rentForm, 'renterAppend ');
+            await CommonApi.coreApi(rentForm, 'renterAppend');
           }
 
           let params;
