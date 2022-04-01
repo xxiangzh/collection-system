@@ -53,7 +53,9 @@
       },
       'keywords.contractStatus': {
         handler(val) {
-          this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
+          if (val) {
+            this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
+          }
         },
       },
     },
@@ -65,6 +67,11 @@
         this.getTable();
         // delete this.keywords.contractStatus;
         this.getStatisticData();
+        this.$router.replace({
+          query: {
+            contractStatus: tab.name,
+          },
+        });
       },
       getTable() {
         // 后端接口中contractStatus条件为空报错，传null
@@ -75,6 +82,7 @@
         // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
         // const { projectId } = await useProject();
         // this.keywords.projectId = projectId;
+        this.curTab = this.$route.query.contractStatus || '0';
         await this.getStatisticData();
         this.getTable();
         this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });

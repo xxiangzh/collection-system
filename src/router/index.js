@@ -9,6 +9,11 @@ import config from './modules/config';
 import contract from './modules/contract';
 
 Vue.use(VueRouter);
+// 路由导航冗余报错（路由重复）
+const originalReplace = VueRouter.prototype.replace;
+VueRouter.prototype.replace = function replace(location) {
+  return originalReplace.call(this, location).catch((err) => err);
+};
 
 const defaultRoute = {
   path: '/',
