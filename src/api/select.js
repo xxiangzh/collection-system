@@ -174,6 +174,22 @@ export default {
       data: data || null,
     });
   },
+  // 车场列表
+  parksList(data) {
+    return request({
+      url: `${core}/spc/park/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 车位列表
+  parklotList(data) {
+    return request({
+      url: `${core}/spc/parklot/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
   // 分摊值计入
   getProductList(data) {
     return request({

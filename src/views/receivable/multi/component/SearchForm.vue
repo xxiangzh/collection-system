@@ -70,7 +70,6 @@
               label: '合同编号',
               value: 'contractNo',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },
