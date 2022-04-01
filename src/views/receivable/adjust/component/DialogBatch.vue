@@ -84,7 +84,7 @@
       </el-form>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">批量调整</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>批量调整</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>
@@ -156,6 +156,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.isLoading = true;
         const data = await batchTableList({ ...this.form, ...this.params });
@@ -170,7 +171,8 @@
             this.$refs.formTwo.validate(async (valid) => {
               if (valid) {
                 await batchSave({ ...this.form, ...this.formTwo });
-                this.getTableList();
+                // this.getTableList(); // 因为弹窗关闭 内部tableList可以不用请求
+                this.getTableData(); // 外部table列表
                 this.$emit('input', false);
               }
             });
