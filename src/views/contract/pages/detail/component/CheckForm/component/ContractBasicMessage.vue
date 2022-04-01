@@ -111,6 +111,7 @@
       return {
         isFirst: true,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
+        cacheTenantList: {},
         listTypeInfoList: {
           projectList: {},
           tenantList: {},
@@ -180,7 +181,12 @@
                 keepRest: true,
               })
             : {};
-          this.listTypeInfoList.tenantList = { ...this.formData.data.tenantList, ...tList };
+          this.listTypeInfoList.tenantList = { ...this.cacheTenantList, ...tList };
+        },
+      },
+      'listTypeInfoList.tenantList': {
+        handler(val) {
+          this.$set(this.formData.listTypeInfoList, 'tenantList', deepClone(val));
         },
       },
     },
@@ -289,10 +295,7 @@
                   label: this.renterformData.data.name,
                   value,
                 };
-                this.$set(this.formData.data, 'tenantList', {
-                  ...this.formData.data.tenantList,
-                  [value]: this.listTypeInfoList.tenantList[value],
-                });
+                this.cacheTenantList[value] = this.listTypeInfoList.tenantList[value];
                 this.$set(this.formData.data, 'renterId', value);
                 this.handleEvent('renterId', value);
                 this.handleClick('cancel');
