@@ -138,32 +138,32 @@
           // },
           {
             label: '应收总额',
-            prop: 'receiveAmount',
+            prop: 'totalPayableAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
               // <el-button
-              //   class={Number(row.receiveAmount) === 0 ? 'normal-color' : ''}
+              //   class={Number(row.totalPayableAmount) === 0 ? 'normal-color' : ''}
               //   type="text"
-              //   on-click={() => this.$emit('action', 'receiveAmount', { ...row, title: '应收总额' })}
+              //   on-click={() => this.$emit('action', 'totalPayableAmount', { ...row, title: '应收总额' })}
               // >
-              //   {row.receiveAmount}
+              //   {row.totalPayableAmount}
               // </el-button>
-              <span>{row.receiveAmount}</span>
+              <span>{row.totalPayableAmount}</span>
             ),
           },
           {
             label: '实收总额',
-            prop: 'chargeAmount',
+            prop: 'totalPaidAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
               // <el-button
-              //   class={Number(row.chargeAmount) === 0 ? 'normal-color' : ''}
+              //   class={Number(row.totalPaidAmount) === 0 ? 'normal-color' : ''}
               //   type="text"
-              //   on-click={() => this.$emit('action', 'chargeAmount', { ...row, title: '实收总额' })}
+              //   on-click={() => this.$emit('action', 'totalPaidAmount', { ...row, title: '实收总额' })}
               // >
-              //   {row.chargeAmount}
+              //   {row.totalPaidAmount}
               // </el-button>
-              <span>{row.chargeAmount}</span>
+              <span>{row.totalPaidAmount}</span>
             ),
           },
           {
@@ -227,14 +227,14 @@
             }, */
           {
             label: '未收合计',
-            prop: 'totalOwingAmount',
+            prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
               <span
-                class={Number(row.totalOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
+                class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : 'normal-color'}
                 // on-click={() => this.$emit('action', 'uncollected', row)}
               >
-                {row.totalOwingAmount}
+                {row.totalPendingAmount}
               </span>
             ),
           },
