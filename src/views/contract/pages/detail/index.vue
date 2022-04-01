@@ -13,9 +13,7 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick :loading="btnLoading">提交</el-button>
       </template>
-      <el-button @click="$router.push($route.meta.activeMenu)">{{
-        $route.path.includes('/detail/detail') ? '返回' : '取消'
-      }}</el-button>
+      <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
     </div>
 
     <el-dialog
@@ -229,39 +227,43 @@
             return false;
           }
 
+          // 租客信息
+          const cacheMap = new Map();
+          // 子项去重
+          const setArr = [
+            ...new Set(
+              this.formData.data.items.map((item) => {
+                const key = `${item.chargeObjectId}${item.chargeObjectType}`;
+                cacheMap.set(key, item);
+                return key;
+              })
+            ),
+          ];
+          const relations = setArr.map((item) => cacheMap.get(item));
+          // 提交的form
+          const rentForm = {
+            ...this.formData.data.tenantList[this.formData.data.renterId],
+            relations: relations.map((item) => {
+              return {
+                isCustomer: true,
+                isEnabled: true,
+                validStartTime: item.startDate,
+                validEndTime: item.endDate,
+                type: this.formData.data.tenantList[this.formData.data.renterId].type,
+                name: item.ownerName,
+                spaceId: item.chargeObjectId,
+                spaceType: item.chargeObjectType,
+                ...item,
+              };
+            }),
+          };
+
           // 如果该租客为自定义租客，则需先调用租客新增接口
           if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
-            // 去重
-            const cacheMap = new Map();
-            const setArr = [
-              ...new Set(
-                this.formData.data.items.map((item) => {
-                  const key = `${item.chargeObjectId}${item.chargeObjectType}`;
-                  cacheMap.set(key, item);
-                  return key;
-                })
-              ),
-            ];
-            const relations = setArr.map((item) => cacheMap.get(item));
-            // 提交的form
-            const rentForm = {
-              ...this.formData.data.tenantList[this.formData.data.renterId],
-              relations: relations.map((item) => {
-                return {
-                  isCustomer: true,
-                  isEnabled: true,
-                  validStartTime: item.startDate,
-                  validEndTime: item.endDate,
-                  type: this.formData.data.tenantList[this.formData.data.renterId].type,
-                  name: item.ownerName,
-                  spaceId: item.chargeObjectId,
-                  spaceType: item.chargeObjectType,
-                  ...item,
-                };
-              }),
-            };
             const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
             this.formData.data.renterId = data.id;
+          } else {
+            await CommonApi.coreApi(rentForm, 'renterAppend ');
           }
 
           let params;
@@ -284,11 +286,9 @@
             .then(({ data }) => {
               this.$message.success(megStr);
               this.btnLoading = false;
-              this.$router.push(
-                this.$route.meta.typeName === 'add'
-                  ? `${this.$route.meta.activeMenu}/detail/detail/${data}`
-                  : this.$route.meta.activeMenu
-              );
+              this.$route.meta.typeName === 'add'
+                ? this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`)
+                : this.$router.push(this.$route.meta.activeMenu);
             })
             .catch((err) => {
               console.log(err);
