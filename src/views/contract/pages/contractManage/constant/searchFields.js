@@ -1,5 +1,13 @@
 export const FIELD_LIST = [
   {
+    label: '合同编号',
+    value: 'contractNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '乙方',
     value: 'renterName',
     type: 'input',
@@ -37,15 +45,6 @@ export const FIELD_LIST = [
   {
     label: '关键字',
     value: 'keyWord',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '合同编号',
-    value: 'contractNo',
     type: 'input',
     hidden: true,
     el: {
