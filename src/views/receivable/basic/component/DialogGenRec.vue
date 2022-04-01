@@ -341,6 +341,7 @@
             currentPeriodReadingNew: '',
             amountNew: '',
             usageNew: '',
+            isDisabled: this.isDisabled,
           };
         }
       },
