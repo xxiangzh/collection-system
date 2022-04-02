@@ -6,20 +6,22 @@
     lock-scroll
     class="normal-dialog dialogReceivableDetail"
     :visible.sync="dialogVisible"
-    width="1400px"
+    width="90%"
     top="30px"
   >
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0">批量减免违约金</el-button>
+        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0 || amountTotalPending === 0"
+          >批量减免违约金</el-button
+        >
       </div>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         {{ statistics }}
       </div>
       <el-row class="dialogReceivableDetail-table">
-        <el-col :span="12">
+        <el-col :span="14">
           <elm-table
             :columns="columns"
             :data="tableData"
@@ -34,7 +36,7 @@
             @selection-change="handleSelectionChange"
           />
         </el-col>
-        <el-col :span="12">
+        <el-col :span="10">
           <elm-table
             :columns="columnsDetail"
             :data="tableDetailData"
@@ -138,28 +140,44 @@
           {
             label: '应收月份',
             prop: 'receivableMonth',
-            minWidth: '90',
+            minWidth: '10',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收开始日期',
+            prop: 'receivableStartDate',
+            minWidth: '10',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收截止日期',
+            prop: 'receivableEndDate',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '基本费',
             prop: 'totalProductPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
             prop: 'totalPenalPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收小计',
             prop: 'totalPayableAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
+            minWidth: '10',
             render: (h, { row }) => {
               return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
             },
@@ -167,11 +185,13 @@
           {
             label: '支付中',
             prop: 'totalPayingAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '未缴费',
             prop: 'totalPendingAmount',
+            minWidth: '10',
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
@@ -186,31 +206,53 @@
             minWidth: '120',
           },
           {
+            label: '初始基本费',
+            prop: 'originalProductAmount',
+            showOverflowTooltip: true,
+            minWidth: '110',
+          },
+          {
             label: '基本费',
             prop: 'productPayableAmount',
             showOverflowTooltip: true,
+            maxWidth: '100',
           },
           {
             label: '违约金',
             prop: 'penalPayableAmount',
             showOverflowTooltip: true,
+            minWidth: '100',
           },
           {
             label: '应收小计',
             prop: 'payableAmount',
             showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '已收金额',
+            showOverflowTooltip: true,
+            minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPaidAmount).add(row.penalPaidAmount).toNumber()}</span>,
+          },
+          {
+            label: '未缴费',
+            showOverflowTooltip: true,
+            minWidth: '100',
+            render: (h, { row }) => <span>{Big(row.productPendingAmount).add(row.penalPendingAmount).toNumber()}</span>,
           },
           {
             label: '状态',
             prop: 'feeStatusStr',
             showOverflowTooltip: true,
+            fixed: 'right',
             render: (h, { row }) => (
               <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
             ),
           },
           {
             label: '操作',
-            width: 140,
+            width: 135,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -219,7 +261,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1)}
+                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1) ? true : false}
                     on-click={() => this.handleClick('adjust', row)}
                   >
                     调整
@@ -227,7 +269,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1)}
+                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1) ? true : false}
                     on-click={() => this.handleClick('liquidated', row)}
                   >
                     减免违约金
@@ -332,7 +374,8 @@
         return key === 'text' ? text : status;
       },
       // 调整后进行更新
-      handleAfresh() {
+      handleAfresh(v) {
+        console.log(`refresh:${v}`);
         this.getTableList();
         this.$store.dispatch(`table/getTableData`);
       },
@@ -376,11 +419,14 @@
             this.activeRow = this.tableData[0];
           }
           // 设置单选
-          this.setCurrent(this.activeRow);
+          // this.setCurrent(this.activeRow);
           // 获取第一个详情table数据
-
-          this.handleCurrentChange(this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth));
+          const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
+          this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
+        } else {
+          this.handleCurrentChange({});
         }
+        this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
       // 计算统计
@@ -396,7 +442,8 @@
         // to do...val调了一次为null的情况
         if (!row) return false;
         this.activeRow = row;
-        this.tableDetailData = row.billItems;
+        this.setCurrent(this.activeRow);
+        this.tableDetailData = row?.billItems || [];
       },
 
       // 设置行状态

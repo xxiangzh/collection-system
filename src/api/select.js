@@ -82,9 +82,17 @@ export default {
       url: `${base}/fee/product/listByProjectId`,
       method: 'post',
       data: {
-        ...data,
         orderBuzCode: '01',
+        ...data,
       },
+    });
+  },
+  // 合同收费项子类
+  contractFeeList(data) {
+    return request({
+      url: `${base}/contract/common/product/listByChargeObject`,
+      method: 'post',
+      data,
     });
   },
   // 户表子类别
@@ -99,6 +107,15 @@ export default {
   relationfeeList(data) {
     return request({
       url: `${base}/fee/product/relation/product/list`,
+      method: 'post',
+      data,
+    });
+  },
+
+  // 已关联的子类别
+  relationRoomFeeList(data) {
+    return request({
+      url: `${base}/fee/product/relation/product/listForMeterReading`,
       method: 'post',
       data,
     });
@@ -153,6 +170,22 @@ export default {
   buildingsList(data) {
     return request({
       url: `${core}/spc/building/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 车场列表
+  parksList(data) {
+    return request({
+      url: `${core}/spc/park/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 车位列表
+  parklotList(data) {
+    return request({
+      url: `${core}/spc/parklot/list`,
       method: 'post',
       data: data || null,
     });

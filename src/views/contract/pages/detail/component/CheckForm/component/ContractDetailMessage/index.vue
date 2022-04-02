@@ -23,14 +23,20 @@
         cell-class-name="noMarginBottom"
       />
     </el-form>
-    <add-child v-if="dialogShow" v-model="dialogShow" @action="handleAddChild" :projectId="formData.data.projectId" />
+    <add-child
+      v-if="dialogShow"
+      v-model="dialogShow"
+      @action="handleAddChild"
+      :projectId="formData.data.projectId"
+      :contractId="formData.data.contractId"
+    />
   </div>
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
-  import { diffDate, isEmpty, getMonthDays, numberToFixed, formatDecimal } from '@/utils/util';
+  import { diffDate, numberToFixed, formatDecimal } from '@/utils/util';
   import { isNum } from '@/utils/validate';
+  import { CALCULATE_WAY } from '../../constant/fields';
   import AddChild from './component/AddChild.vue';
   import Api from '../../service/api';
 
@@ -48,12 +54,8 @@
       return {
         dialogShow: false,
         selectArr: [],
-        feeList: [],
-        columns: [
-          {
-            type: 'selection',
-            selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
-          },
+        columns: [],
+        COLUMNS: [
           {
             label: '序号',
             type: 'index',
@@ -61,142 +63,162 @@
           },
           {
             label: '物业信息',
-            prop: 'spaceName',
+            prop: 'chargeObjectName',
+            showOverflowTooltip: true,
           },
           {
             label: '收费项目',
-            prop: 'feeProductId',
-            render: (h, { $index, row, column }) => {
-              return (
-                <el-form-item prop={`items.${$index}.${column.property}`}>
-                  <el-select
-                    disabled={this.$route.meta.typeName === 'detail'}
-                    type="text"
-                    value={row[column.property]}
-                    placeholder="请选择收费项目"
-                    filterable={true}
-                    clearable={true}
-                    onInput={(val) => {
-                      this.$set(row, column.property, val);
-                    }}
-                  >
-                    {Object.values(this.feeList).map(({ label, value }) => {
-                      return <el-option key={value} label={label} value={value}></el-option>;
-                    })}
-                  </el-select>
-                </el-form-item>
-              );
-            },
+            prop: 'productId',
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`items.${$index}.${column.property}`}
+                rules={{ required: true, message: `请选择${column.label}` }}
+              >
+                <el-select
+                  disabled={this.$route.meta.typeName === 'detail'}
+                  type="text"
+                  value={row[column.property]}
+                  placeholder="请选择收费项目"
+                  filterable={true}
+                  clearable={true}
+                  onInput={(val) => {
+                    this.$set(row, column.property, val);
+                  }}
+                >
+                  {Object.values(row.chargeList || []).map((item) => {
+                    return <el-option key={item.productId} label={item.productName} value={item.productId} />;
+                  })}
+                </el-select>
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
           },
           {
             label: '起租日期',
-            width: 300,
+            width: 170,
             prop: 'startDate',
-            render: (h, { $index, row, column }) => {
-              return (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
-                  <el-date-picker
-                    disabled={this.$route.meta.typeName === 'detail'}
-                    value={row[column.property]}
-                    type="date"
-                    placeholder="请选择起租日期"
-                    valueFormat="yyyy-MM-dd HH:mm:ss"
-                    onInput={(val) => {
-                      this.$set(row, column.property, val);
-                      this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
-                      this.$set(row, 'term', val && row.endDate ? this.getDays(val, row.endDate) : 0);
-                      this.$set(
-                        row,
-                        'totalPrice',
-                        val && row.endDate && !isEmpty(row.price)
-                          ? numberToFixed(row.price * this.getPriceMonth(val, row.endDate), 2)
-                          : 0
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`items.${$index}.${column.property}`}
+                rules={{ required: true, message: `${column.label}不能为空` }}
+              >
+                <el-date-picker
+                  style="width: 100%; padding-right: 0"
+                  disabled={this.$route.meta.typeName === 'detail'}
+                  value={row[column.property]}
+                  type="date"
+                  placeholder="请选择起租日期"
+                  valueFormat="yyyy-MM-dd HH:mm:ss"
+                  onInput={(val) => {
+                    this.$set(row, column.property, val);
+                    this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
+                  }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.endDate && time.getTime() > new Date(row.endDate).getTime())
                       );
-                      this.$route.meta.typeName !== 'add' && this.updateFee();
-                    }}
-                    picker-options={{
-                      disabledDate: (time) => {
-                        return (
-                          time.getTime() < new Date(this.formData.data.startDate).getTime() ||
-                          (row.endDate && time.getTime() > new Date(row.endDate).getTime())
-                        );
-                      },
-                    }}
-                  />
-                </el-form-item>
-              );
-            },
-            renderHeader: (h, { column }) => {
-              return (
-                <div>
-                  <span style="color: red">* </span>
-                  <span>{column.label}</span>
-                </div>
-              );
-            },
+                    },
+                  }}
+                />
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
           },
           {
             label: '到租日期',
-            width: 300,
+            width: 170,
             prop: 'endDate',
-            render: (h, { $index, row, column }) => {
-              return (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
-                  <el-date-picker
-                    disabled={this.$route.meta.typeName === 'detail'}
-                    value={row[column.property]}
-                    type="date"
-                    placeholder="请选择到租日期"
-                    valueFormat="yyyy-MM-dd HH:mm:ss"
-                    onInput={(val) => {
-                      this.$set(row, column.property, val);
-                      this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
-                      this.$set(row, 'term', val && row.startDate ? this.getDays(row.startDate, val) : 0);
-                      this.$set(
-                        row,
-                        'totalPrice',
-                        val && row.startDate && !isEmpty(row.price)
-                          ? numberToFixed(row.price * this.getPriceMonth(row.startDate, val), 2)
-                          : 0
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`items.${$index}.${column.property}`}
+                rules={{ required: true, message: `${column.label}不能为空` }}
+              >
+                <el-date-picker
+                  style="width: 100%; padding-right: 0"
+                  disabled={this.$route.meta.typeName === 'detail'}
+                  value={row[column.property]}
+                  type="date"
+                  placeholder="请选择到租日期"
+                  valueFormat="yyyy-MM-dd HH:mm:ss"
+                  onInput={(val) => {
+                    this.$set(row, column.property, val);
+                    this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
+                  }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.startDate && time.getTime() < new Date(row.startDate).getTime())
                       );
-                      this.$route.meta.typeName !== 'add' && this.updateFee();
-                    }}
-                    picker-options={{
-                      disabledDate: (time) => {
-                        return (
-                          time.getTime() > new Date(this.formData.data.endDate).getTime() ||
-                          (row.startDate && time.getTime() < new Date(row.startDate).getTime())
-                        );
-                      },
-                    }}
-                  />
-                </el-form-item>
-              );
-            },
-            renderHeader: (h, { column }) => {
-              return (
-                <div>
-                  <span style="color: red">* </span>
-                  <span>{column.label}</span>
-                </div>
-              );
-            },
+                    },
+                  }}
+                />
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
           },
           {
             label: '租期',
+            width: 100,
             prop: 'termStr',
           },
           {
-            label: '租金单价',
+            label: '计价方式',
+            prop: 'feeType',
+            width: 120,
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`items.${$index}.${column.property}`}
+                rules={{ required: true, message: `请选择${column.label}` }}
+              >
+                <el-select
+                  value={row[column.property]}
+                  disabled={this.$route.meta.typeName === 'detail'}
+                  onChange={(val) => {
+                    this.$set(row, column.property, val);
+                    this.$set(row, 'totalPrice', '');
+                    this.$set(row, 'usageOrArea', row.feeType !== 2 ? '' : row.buildArea ? row.buildArea : row.usageOrArea);
+                  }}
+                >
+                  {CALCULATE_WAY.map((item) => (
+                    <el-option label={item.label} value={item.value} />
+                  ))}
+                </el-select>
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
+          },
+          {
+            label: '单价',
             prop: 'price',
+            width: 150,
             render: (h, { $index, row, column }) => {
-              return (
+              if (row.feeType === 1) this.$set(row, column.property, '');
+              return row.feeType !== 1 ? (
                 <el-form-item
                   prop={`items.${$index}.${column.property}`}
                   rules={{ required: true, message: `${column.label}不能为空` }}
@@ -205,7 +227,6 @@
                     disabled={this.$route.meta.typeName === 'detail'}
                     type="text"
                     value={row[column.property]}
-                    placeholder="请输入租金单价"
                     onBlur={(e) =>
                       this.$set(
                         row,
@@ -218,45 +239,36 @@
                     }
                     onInput={(val) => {
                       if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
-                        const matchVal = formatDecimal(val, 2, '+');
-                        this.$set(row, column.property, matchVal);
-                        this.$set(
-                          row,
-                          'totalPrice',
-                          row.startDate && row.endDate && matchVal && matchVal !== '-'
-                            ? numberToFixed(matchVal * this.getPriceMonth(row.startDate, row.endDate), 2)
-                            : 0
-                        );
-                        this.$route.meta.typeName !== 'add' && this.updateFee();
+                        this.$set(this.formData.data.items[$index], column.property, formatDecimal(val, 2, '+'));
+                        this.calPrice(row, $index);
                       }
                     }}
                   />
                 </el-form-item>
+              ) : (
+                <div>-</div>
               );
             },
-            renderHeader: (h, { column }) => {
-              return (
-                <div>
-                  <span style="color: red">* </span>
-                  <span>{column.label}</span>
-                </div>
-              );
-            },
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
           },
           {
-            label: '租金总价',
-            prop: 'totalPrice',
+            label: '用量/面积(m²)',
+            prop: 'usageOrArea',
+            width: 150,
             render: (h, { $index, row, column }) => {
-              return (
+              return row.feeType === 2 ? (
                 <el-form-item
                   prop={`items.${$index}.${column.property}`}
                   rules={{ required: true, message: `${column.label}不能为空` }}
                 >
                   <el-input
                     disabled={this.$route.meta.typeName === 'detail'}
-                    type="text"
                     value={row[column.property]}
-                    placeholder="请输入租金总价"
                     onBlur={(e) =>
                       this.$set(
                         row,
@@ -268,39 +280,70 @@
                       )
                     }
                     onInput={(val) => {
-                      if (
-                        (isNum(val) && parseFloat(val) < 100000000 * this.getPriceMonth(row.startDate, row.endDate)) ||
-                        val === ''
-                      ) {
-                        const matchVal = formatDecimal(val, 2, '+');
-                        this.$set(row, column.property, matchVal);
+                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
+                        this.$set(this.formData.data.items[$index], column.property, formatDecimal(val, 2, '+'));
+                        this.calPrice(row, $index);
                       }
                     }}
                   />
                 </el-form-item>
+              ) : (
+                <div>-</div>
               );
             },
-            renderHeader: (h, { column }) => {
-              return (
-                <div>
-                  <span style="color: red">* </span>
-                  <span>{column.label}</span>
-                </div>
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
+          },
+          {
+            label: '金额',
+            prop: 'totalPrice',
+            render: (h, { $index, row, column }) => {
+              if (row.feeType === 3) this.$set(row, column.property, '');
+              return row.feeType !== 3 ? (
+                <el-form-item
+                  prop={`items.${$index}.${column.property}`}
+                  rules={{ required: true, message: `${column.label}不能为空` }}
+                >
+                  <el-input
+                    disabled={this.$route.meta.typeName === 'detail' || row.feeType === 2}
+                    type="text"
+                    value={row[column.property]}
+                    onBlur={(e) =>
+                      this.$set(
+                        row,
+                        column.property,
+                        numberToFixed(
+                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
+                          2
+                        )
+                      )
+                    }
+                    onInput={(val) => {
+                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
+                        this.$set(row, column.property, formatDecimal(val, 2, '+'));
+                      }
+                    }}
+                  />
+                </el-form-item>
+              ) : (
+                <div>-</div>
               );
             },
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
           },
         ],
       };
     },
-    watch: {
-      'formData.data.projectId': {
-        async handler(id) {
-          this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: id, feeRuleId: 3 } });
-        },
-      },
-    },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
         this.$set(this.formData.data, 'items', [
@@ -308,10 +351,10 @@
           ...val.map((i, index) => {
             return {
               ...i,
+              feeType: 1,
               startDate: this.formData.data.startDate,
               endDate: this.formData.data.endDate,
               termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
-              term: this.getDays(this.formData.data.startDate, this.formData.data.endDate),
               uIndex: this.formData.data.items[this.formData.data.items.length - 1]
                 ? this.formData.data.items[this.formData.data.items.length - 1].uIndex + index + 1
                 : index,
@@ -321,80 +364,58 @@
       },
       async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
-        await Api.baseApi(
-          this.selectArr.map((item) => item.id),
-          'deleteItemId'
-        );
+        // await Api.baseApi(
+        //   this.selectArr.map((item) => item.id),
+        //   'deleteItemId'
+        // );
         this.$set(this.formData.data, 'items', arr);
-        this.$route.meta.typeName !== 'add' && this.updateFee();
         this.$forceUpdate();
       },
-      getDays(startDate, endDate) {
-        const times = new Date(endDate).getTime() - new Date(startDate).getTime();
-        return parseInt(times / (1000 * 60 * 60 * 24), 10) + 1;
-      },
-      getPriceMonth(startDate, endDate) {
-        const sDate = new Date(startDate);
-        const eDate = new Date(endDate);
-        const start = {
-          y: sDate.getFullYear(),
-          m: sDate.getMonth() + 1,
-          d: sDate.getDate(),
-        };
-        const end = {
-          y: eDate.getFullYear(),
-          m: eDate.getMonth() + 1,
-          d: eDate.getDate(),
-        };
-        if (start.y === end.y && start.m === end.m) {
-          const MonthDays = getMonthDays(end.y, end.m);
-          return (end.d - start.d + 1) / MonthDays;
+      async calPrice(row, index) {
+        const { feeType, price, usageOrArea } = row;
+        if (feeType && price && usageOrArea) {
+          const { data } = await Api.baseApi(
+            {
+              feeType,
+              price,
+              usageOrArea,
+            },
+            'calPrice'
+          );
+          this.$set(this.formData.data.items[index], 'totalPrice', numberToFixed(data, 2));
         } else {
-          const WHOLE_MONTH_COUNT = (end.y - start.y) * 12 + end.m - start.m - 1;
-          const sMonthDays = getMonthDays(start.y, start.m);
-          const eMonthDays = getMonthDays(end.y, end.m);
-          const LAST_DAYS = (sMonthDays - start.d + 1) / sMonthDays + end.d / eMonthDays;
-          return WHOLE_MONTH_COUNT + LAST_DAYS;
+          this.$set(this.formData.data.items[index], 'totalPrice', 0.0);
         }
       },
-      updateFee() {
-        const previews = this.formData.data.previews.map((item) => {
-          const finalAmount = this.countAmount(item.startDate, item.endDate);
-          return {
-            ...item,
-            receivableAmount: numberToFixed(finalAmount, 2),
-            adjustAmount:
-              parseFloat(item.adjustAmount) + parseFloat(finalAmount) < 0 ? 0 - parseFloat(finalAmount) : item.adjustAmount,
-            adjustedReceivableAmount:
-              parseFloat(item.adjustAmount) + parseFloat(finalAmount) < 0
-                ? 0
-                : numberToFixed(parseFloat(finalAmount) + parseFloat(item.adjustAmount), 2),
-          };
-        });
-        this.$set(this.formData.data, 'previews', previews);
-      },
-      countAmount(startDate, endDate) {
-        let receivableAmount = 0;
-        this.formData.data.items.forEach((item) => {
-          const eDate = new Date(item.endDate);
-          const sDate = new Date(item.startDate);
-          if (!(new Date(startDate).getTime() > eDate.getTime())) {
-            const countEndDate = new Date(endDate).getTime() > eDate.getTime() ? eDate : new Date(endDate);
-            const countStartDate = new Date(startDate).getTime() > sDate.getTime() ? new Date(startDate) : sDate;
-            const COUNTS =
-              (countEndDate.getDate() - countStartDate.getDate() + 1) /
-              getMonthDays(countEndDate.getFullYear(), countEndDate.getMonth() + 1);
-            receivableAmount += item.price ? COUNTS * item.price : 0;
-          }
-        });
-        return receivableAmount;
+    },
+    watch: {
+      '$route.meta.typeName': {
+        handler(val) {
+          this.columns =
+            val === 'detail'
+              ? this.COLUMNS
+              : [
+                  {
+                    type: 'selection',
+                    selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+                  },
+                  ...this.COLUMNS,
+                ];
+        },
       },
     },
     async mounted() {
       this.$set(this.formData.ref, 'ContractDetailMessage', this.$refs[this.formData.ref.ContractDetailMessage]);
-      if (this.formData.data.projectId) {
-        this.feeList = await this.getSelectData({ apiName: 'feeList', params: { id: this.form.data.projectId, feeRuleId: 3 } });
-      }
+      this.columns =
+        this.$route.meta.typeName === 'detail'
+          ? this.COLUMNS
+          : [
+              {
+                type: 'selection',
+                selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+              },
+              ...this.COLUMNS,
+            ];
     },
   };
 </script>

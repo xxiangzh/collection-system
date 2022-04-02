@@ -95,11 +95,11 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     label: '备注',
     value: 'remark',
     type: 'input',
-    className: 'flex-grow',
+    className: 'flex-grow remark',
     el: {
       type: 'textarea',
       'show-word-limit': true,
-      maxlength: '288',
+      maxlength: '127',
       clearable: true,
     },
   },
@@ -107,11 +107,12 @@ export const FIELD_LIST_BASIC_MESSAGE = [
 export const FIELD_LIST_DETAIL_MESSAGE = [
   {
     label: '合同编号',
-    value: 'no',
+    value: 'contractNo',
     type: 'input',
     required: true,
     el: {
       clearable: true,
+      maxlength: 19
     },
   },
   {
@@ -220,6 +221,15 @@ export const FIELD_LIST_BANK_COLLECTION = [
     label: '开户名称',
     value: 'collectionBankAccountName',
     type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '协议号',
+    value: 'collectionProtocolNo',
+    type: 'input',
+    required: true,
     el: {
       clearable: true,
     },
@@ -361,5 +371,19 @@ export const FIELD_LIST_RENTER = [
     el: {
       clearable: true,
     },
+  },
+]
+export const CALCULATE_WAY = [
+  {
+    label: '总价',
+    value: 1
+  },
+  {
+    label: '按面积',
+    value: 2
+  },
+  {
+    label: '按用量',
+    value: 3
   },
 ]

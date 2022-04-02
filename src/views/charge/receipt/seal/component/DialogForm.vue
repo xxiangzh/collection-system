@@ -25,11 +25,12 @@
           :acceptList="['image/png']"
           :acceptListMessage="'附件只允许.png格式'"
           :maxSize="200 / 1024"
-          :fileList="formData.data.attachmentUrlList"
+          :fileList="formData.data.fileList"
           @getFileList="
             (val) => {
-              $set(formData.data, 'attachmentUrlList', val);
-              $set(formData.data, 'attachmentUrl', val.map((item) => `${item.name}+++++${item.url}`).join(','));
+              $set(formData.data, 'fileList', val);
+              $set(formData.data, 'attachmentUrl', val[0].url);
+              $set(formData.data, 'attachmentName', val[0].name);
             }
           "
         >
@@ -61,6 +62,7 @@
           cityList: [],
           projectList: [],
         },
+        fileList: [],
         formData: {
           ref: null,
           data: {},
@@ -84,14 +86,9 @@
             this.formData.data = deepClone(this.dialogData.data);
             this.$set(
               this.formData.data,
-              'attachmentUrlList',
+              'fileList',
               this.formData.data.attachmentUrl
-                ? this.formData.data.attachmentUrl.split(',').map((item) => {
-                    return {
-                      name: item.split('+++++')[0],
-                      url: item.split('+++++')[1],
-                    };
-                  })
+                ? [{ url: this.formData.data.attachmentUrl, name: this.formData.data.attachmentName }]
                 : []
             );
           }
@@ -106,6 +103,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                delete this.formData.data.fileList;
                 this.$emit('action', 'save', this.formData.data);
               }
             });

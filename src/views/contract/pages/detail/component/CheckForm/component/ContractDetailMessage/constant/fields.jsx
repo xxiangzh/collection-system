@@ -15,7 +15,7 @@ export const FIELD_PUBLIC_LIST = [
   },
   {
     label: '公区名称',
-    value: 'name',
+    value: 'publicareaName',
     type: 'input',
   },
   {

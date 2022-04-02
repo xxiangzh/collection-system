@@ -7,6 +7,11 @@
     </div>
     <dialog-create v-if="dialogCreateData.show" v-model="dialogCreateData.show" :dialogData="dialogCreateData" />
     <dialog-allot v-if="dialogAllotData.show" v-model="dialogAllotData.show" :id="dialogAllotData.id"></dialog-allot>
+    <dialog-preview
+      v-if="dialogPreviewData.show"
+      v-model="dialogPreviewData.show"
+      :htmlContent="dialogPreviewData.htmlContent"
+    ></dialog-preview>
   </div>
 </template>
 
@@ -16,6 +21,7 @@
   import pageTable from './component/Table.vue';
   import DialogCreate from './component/DialogCreate.vue';
   import DialogAllot from './component/DialogAllot.vue';
+  import DialogPreview from './component/DialogPreview.vue';
 
   export default {
     name: 'chargeDetail',
@@ -25,6 +31,7 @@
       pageTable,
       DialogCreate,
       DialogAllot,
+      DialogPreview,
     },
     data() {
       return {
@@ -35,6 +42,10 @@
         dialogAllotData: {
           show: false,
           data: {},
+        },
+        dialogPreviewData: {
+          show: false,
+          htmlContent: '',
         },
         detailVisible: false,
       };
@@ -64,6 +75,12 @@
             this.dialogAllotData = {
               show: true,
               id: value?.id,
+            };
+            break;
+          case 'preview':
+            this.dialogPreviewData = {
+              show: true,
+              htmlContent: value?.contentHtml,
             };
             break;
           default:

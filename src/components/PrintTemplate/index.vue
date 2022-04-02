@@ -320,6 +320,16 @@
 
   export default {
     name: 'PrintTemplate',
+    props: {
+      isPreview: {
+        type: Boolean,
+        default: false,
+      },
+      htmlData: {
+        type: String,
+        default: '',
+      },
+    },
     data() {
       return {
         htmlContent: '',
@@ -328,19 +338,34 @@
     mounted() {
       this.init();
     },
-    watch: {},
+    watch: {
+      htmlData(val) {
+        this.htmlContent = val;
+      },
+    },
     methods: {
       async init() {
-        const { no, type } = this.$route.query;
-        const {
-          data: { contentHtml },
-        } = await receiptPreview({ no, type });
-        this.htmlContent = contentHtml;
-        // if (type === 'print') {
-        this.$nextTick(() => {
-          window.print();
-        });
-        // }
+        if (this.isPreview) {
+          // 预览模式
+          this.htmlContent = this.htmlData;
+          return;
+        }
+        const { no, type, title = '未命名', autoPrint = false } = this.$route.query;
+        document.title = title;
+        try {
+          const { data } = await receiptPreview({ no, type });
+          this.htmlContent = data?.contentHtml;
+          if (autoPrint) {
+            setTimeout(() => {
+              window.print();
+              window.close();
+            }, 500);
+          }
+        } catch (error) {
+          // setTimeout(() => {
+          //   window.close();
+          // }, 1000);
+        }
       },
     },
   };

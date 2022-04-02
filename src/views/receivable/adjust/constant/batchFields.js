@@ -1,5 +1,29 @@
 export const RULES = {};
 
+const validateRules = (rule, value, callback) => {
+  if (value < 0) {
+    callback(new Error('输入值不能小于0'));
+  } else {
+    callback();
+  }
+};
+export const FORM_TWO_RULES = {
+  adjustType: [{ required: true, message: '请选择调整方案', trigger: 'change' }],
+  increase: [{ required: true, message: '请选择调整范围', trigger: 'change' }],
+  description: [
+    { required: true, message: '请输入调整说明', trigger: 'blur' },
+    { max: 100, message: '长度不可超过100字符', trigger: 'blur' },
+  ],
+  adjustAmount: [
+    { required: true, message: '请输入调整金额', trigger: 'blur' },
+    { validator: validateRules, trigger: 'blur' },
+  ],
+  adjustRatio: [
+    { required: true, message: '请输入调整比例', trigger: 'blur' },
+    { validator: validateRules, trigger: 'blur' },
+  ],
+};
+
 export const FIELD_LIST = [
   {
     label: '物业项目',
@@ -9,27 +33,6 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       disabled: true,
-    },
-  },
-  {
-    label: '楼栋单元',
-    value: 'buildingId',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '房间号',
-    value: 'roomNo',
-    type: 'input',
-    el: {
-      clearable: true,
     },
   },
   {
@@ -45,6 +48,48 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  // {
+  //   label: '楼栋单元',
+  //   value: 'buildingId',
+  //   type: 'select',
+  //   list: 'buildingsList',
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
+  // {
+  //   label: '房间号',
+  //   value: 'roomNo',
+  //   type: 'input',
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
+  {
+    label: '应收月份',
+    value: 'receivableMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: false,
+      filterable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+    },
+  },
+  {
+    label: '收费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+
   {
     type: 'button',
     className: 'form-item--btns',
@@ -58,21 +103,22 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '楼栋房间号',
-    prop: 'buildFloorRoom',
+    label: '收费对象',
+    prop: 'chargeObjectName',
     showOverflowTooltip: true,
   },
   {
     label: '客户名称',
     prop: 'customerName',
-  },
-  {
-    label: '应收月份',
-    prop: 'receivableDate',
     showOverflowTooltip: true,
   },
   {
-    label: '收费类别',
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
     prop: 'productName',
     showOverflowTooltip: true,
   },
@@ -82,8 +128,8 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '调整金额',
-    prop: 'adjustAmount',
+    label: '欠费金额',
+    prop: 'balanceAmount',
     showOverflowTooltip: true,
   },
 ];

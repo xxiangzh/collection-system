@@ -11,7 +11,6 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
 
   export default {
@@ -20,7 +19,6 @@
       return {
         listTypeInfo: {
           buildingsList: [],
-          sourceList: [],
         },
         formData: {
           ref: null,
@@ -28,7 +26,6 @@
             buildingId: '',
             roomNo: '',
             customerName: '',
-            sourceType: '',
             ownerName: '',
           },
           fieldList: [
@@ -65,20 +62,6 @@
               },
             },
             {
-              label: '应收来源',
-              value: 'sourceType',
-              type: 'select',
-              hidden: true,
-              list: 'sourceList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
-            {
               label: '业主名称',
               value: 'ownerName',
               type: 'input',
@@ -95,7 +78,6 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.listTypeInfo.sourceList = await useDictionary('DUESRC');
         this.getBuildingsList(useProject().projectId);
       },
       async handleEvent(ev, val) {

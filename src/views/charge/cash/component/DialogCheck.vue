@@ -14,7 +14,7 @@
       <div class="examine-dialog-item">合计金额：{{ sum }}</div>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">确 认</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>
       <el-button @click="handleClick('reject')">驳 回</el-button>
     </span>
   </el-dialog>
@@ -45,12 +45,17 @@
     watch: {
       'dialogData.data': {
         handler() {
-          console.log(this.dialogData.data, 'da');
-          const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
-          this.startDate = formatTime(new Date(dateArr[0]), '{y}-{m}-{d}');
-          this.endDate = formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}');
+          const dateArr = this.dialogData.data
+            .filter((item) => item.chargeTime)
+            .map((item) => new Date(item.chargeTime).getTime())
+            .sort((a, b) => a - b);
+          this.startDate = dateArr[0] ? formatTime(new Date(dateArr[0]), '{y}-{m}-{d}') : '-';
+          this.endDate = dateArr[dateArr.length - 1] ? formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}') : '-';
           this.sum =
-            this.dialogData.data.length === 0 ? 0 : this.dialogData.data.map((item) => item.amount).reduce((a, b) => a + b);
+            this.dialogData.data.length === 0
+              ? 0
+              : this.dialogData.data.map((item) => item.amount).reduce((a, b) => a * 1 + b * 1) * (1).toFixed(2);
+          console.log(this.sum, 'sum');
         },
         immediate: true,
       },

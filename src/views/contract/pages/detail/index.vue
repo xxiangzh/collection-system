@@ -4,25 +4,20 @@
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
         <template v-if="$route.meta.activeMenu === '/contract/check'">
-          <el-button type="primary" @click="validateForm(() => beforeSubmit('APPROVED'))"
+          <el-button v-preventReClick type="primary" @click="validateForm(() => beforeSubmit(true))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}通过</el-button
           >
-          <el-button type="danger" @click="validateForm(() => beforeSubmit('REJECTED'))"
+          <el-button v-preventReClick type="danger" @click="validateForm(() => beforeSubmit(false))"
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="validateForm(submit)">提交</el-button>
+        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick :loading="btnLoading">提交</el-button>
       </template>
-      <el-button @click="$router.push($route.meta.activeMenu)">{{
-        $route.path.includes('/detail/detail') ? '返回' : '取消'
-      }}</el-button>
+      <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
     </div>
 
     <el-dialog
-      @close="
-        $set(formData.data, 'comment', '');
-        $refs.commentForm.clearValidate();
-      "
+      @close="$refs.commentForm.resetFields()"
       title="审核确认"
       lock-scroll
       class="normal-dialog"
@@ -30,17 +25,22 @@
       :visible.sync="dialogVisible"
     >
       <div style="padding: 25px 40px 0 40px">
-        <div style="color: #1b355a">{{
-          `您已经看完全部合同，确认审核${formData.data.checkStatus === 'REJECTED' ? '不' : ''}通过？`
-        }}</div>
+        <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
-          <el-form-item prop="comment" :rules="{ required: formData.data.checkStatus === 'REJECTED', message: `请输入审核意见` }">
-            <el-input type="textarea" placeholder="请输入审核意见" :rows="5" v-model="formData.data.comment" />
+          <el-form-item prop="comment" :rules="checkCommentRules">
+            <el-input
+              type="textarea"
+              placeholder="请输入审核意见"
+              :rows="6"
+              v-model="formData.data.comment"
+              :show-word-limit="true"
+              maxlength="127"
+            />
           </el-form-item>
         </el-form>
       </div>
       <div class="foot-operation">
-        <el-button type="primary" @click="validateComment(submit)">确定</el-button>
+        <el-button type="primary" @click="validateComment(submit)" v-preventReClick :loading="btnLoading">确定</el-button>
         <el-button @click="dialogVisible = false">取消</el-button>
       </div>
     </el-dialog>
@@ -51,7 +51,6 @@
   import { mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { diffDate, formatTime } from '@/utils/util';
-  import Api from './service/api';
   import checkForm from './component/CheckForm/index.vue';
 
   export default {
@@ -60,9 +59,14 @@
     },
     data() {
       return {
+        btnLoading: false,
+        checkCommentRules: [],
         dialogVisible: false,
         formList: [],
         formData: {
+          listTypeInfoList: {
+            tenantList: {},
+          },
           ref: {
             ContractBasicMessage: 'ContractBasicMessage',
             SettlementTerms: 'SettlementTerms',
@@ -110,7 +114,7 @@
         deep: true,
       },
     },
-    async created() {
+    created() {
       this.$route.meta.typeName === 'add' ? this.getAddForm() : this.getDetailForm();
     },
     methods: {
@@ -127,11 +131,20 @@
         });
       },
       async getDetailForm() {
-        this.formList = [1, 2, 3, 4, 5];
-        const { id } = this.$route.params;
-        const { data } = await CommonApi.baseApi({ id }, 'contractDetail');
+        this.formList =
+          this.$route.meta.typeName === 'detail' && this.$route.query.checkStatus === 'RECHECK_APPROVED'
+            ? [1, 2, 3, 4, 5]
+            : [1, 2, 3, 4];
+        const { data } = await CommonApi.baseApi({ contractId: this.$route.params.id }, 'contractDetail');
+        const chargeListsObj = await CommonApi.baseApi(
+          data.items.map((i) => {
+            return { ...i, projectId: data.projectId };
+          }),
+          'listByChargeObjectList'
+        );
         this.$set(this.formData, 'data', {
           ...data,
+          penalRatePercent: Number(this.Big(data.penalRate).times(100)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
@@ -155,15 +168,25 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
+              chargeList: chargeListsObj.data[index],
             };
           }),
-          disabledAddOne:
-            data.previews.length > 0 &&
-            !(new Date(data.previews[data.previews.length - 1].endDate).getTime() < new Date(data.endDate).getTime()),
         });
+        const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data;
+        this.$set(this.formData, 'data', {
+          ...this.formData.data,
+          _cloneData: { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId },
+        });
+        if (this.$route.meta.typeName === 'renew') {
+          const activeStrArr = this.$route.meta.activeMenu.split('/');
+          const getNoData = await CommonApi.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
+          this.$set(this.formData.data, 'contractNo', getNoData.data);
+        }
       },
-      beforeSubmit(checkStatus) {
-        this.formData.data.checkStatus = checkStatus;
+      beforeSubmit(checkResult) {
+        this.formData.data.checkResult = checkResult;
+        this.formData.data = { ...this.formData.data, comment: '' };
+        this.checkCommentRules = checkResult ? [] : [{ required: true, message: '请输入审核意见', trigger: ['blur', 'change'] }];
         this.dialogVisible = true;
       },
       validateForm(func) {
@@ -190,65 +213,95 @@
         });
       },
       async submit() {
-        let typeName;
-        switch (this.$route.meta.typeName) {
-          case 'add':
-            const activeStrArr = this.$route.meta.activeMenu.split('/');
-            typeName = `contract-${activeStrArr[activeStrArr.length - 1]}-save`;
-            break;
-          default:
-            typeName = this.$route.meta.typeName;
-            break;
-        }
-        if (!this.formData.data.items || this.formData.data.items.length === 0) {
-          this.$message.warning('合同详细信息不能为空');
-          return false;
-        }
+        try {
+          this.btnLoading = true;
+          let typeName;
+          switch (this.$route.meta.typeName) {
+            case 'add':
+              const activeStrArr = this.$route.meta.activeMenu.split('/');
+              typeName = `contract-${activeStrArr[activeStrArr.length - 1]}-save`;
+              break;
+            default:
+              typeName = this.$route.meta.typeName;
+              break;
+          }
+          if (!this.formData.data.items || this.formData.data.items.length === 0) {
+            this.$message.warning('合同详细信息不能为空');
+            return false;
+          }
 
-        // 如果该租客为自定义租客，则需先调用租客新增接口
-        if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
+          // 租客信息
+          const cacheMap = new Map();
+          // 子项去重
+          const setArr = [
+            ...new Set(
+              this.formData.data.items.map((item) => {
+                const key = `${item.chargeObjectId}${item.chargeObjectType}`;
+                cacheMap.set(key, item);
+                return key;
+              })
+            ),
+          ];
+          const relations = setArr.map((item) => cacheMap.get(item));
+          // 提交的form
           const rentForm = {
-            ...this.formData.data.tenantList[this.formData.data.renterId],
-            relations: this.formData.data.items.map((item) => {
+            ...this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
+            projectId: this.formData.data.projectId,
+            relations: relations.map((item) => {
               return {
                 isCustomer: true,
                 isEnabled: true,
                 validStartTime: item.startDate,
                 validEndTime: item.endDate,
-                type: this.formData.data.tenantList[this.formData.data.renterId].type,
+                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId].type,
                 name: item.ownerName,
+                spaceId: item.chargeObjectId,
+                spaceType: item.chargeObjectType,
                 ...item,
               };
             }),
           };
-          const { data } = await Api.coreApi(rentForm, 'renterSave');
-          this.formData.data.renterId = data.id;
-        }
 
-        let params;
-        let megStr;
-        switch (this.$route.meta.activeMenu) {
-          case '/contract/check':
-            params = {
-              contract: this.formData.data,
-              checkStatus: this.formData.data.checkStatus,
-              comment: this.formData.data.comment,
-            };
-            megStr = '审核成功';
-            break;
-          default:
-            params = this.formData.data;
-            megStr = '提交成功';
-            break;
+          // 如果该租客为自定义租客，则需先调用租客新增接口
+          if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
+            const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
+            this.formData.data.renterId = data.id;
+          } else {
+            await CommonApi.coreApi(rentForm, 'renterAppend');
+          }
+
+          let params;
+          let megStr;
+          switch (this.$route.meta.activeMenu) {
+            case '/contract/check':
+              params = {
+                contract: this.formData.data,
+                checkResult: this.formData.data.checkResult,
+                comment: this.formData.data.comment,
+              };
+              megStr = '审核成功';
+              break;
+            default:
+              params = this.formData.data;
+              megStr = '提交成功';
+              break;
+          }
+          CommonApi.baseApi(params, typeName)
+            .then(({ data }) => {
+              this.$message.success(megStr);
+              this.btnLoading = false;
+              this.$route.meta.typeName === 'add'
+                ? this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`)
+                : this.$router.push(this.$route.meta.activeMenu);
+            })
+            .catch((err) => {
+              console.log(err);
+              this.btnLoading = false;
+            });
+        } catch (error) {
+          console.log(error);
+          this.btnLoading = false;
         }
-        CommonApi.baseApi(params, typeName).then(({ data }) => {
-          this.$message.success(megStr);
-          this.$router.push(
-            this.$route.meta.typeName === 'add'
-              ? `${this.$route.meta.activeMenu}/detail/detail/${data}`
-              : this.$route.meta.activeMenu
-          );
-        });
       },
     },
   };

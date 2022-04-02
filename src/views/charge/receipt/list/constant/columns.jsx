@@ -55,10 +55,9 @@ export const COLUMNS = [
     label: '实收金额',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return (
-        <span>{ (row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0) ? -row.amount : row.amount }</span>
-      )
-    }
+      return <span>{row.amount}</span>;
+      // return <span>{row.payChannel === 'DEDUCT_BALANCE' && row.amount !== 0 ? -row.amount : row.amount}</span>;
+    },
   },
   {
     label: '付款方式',
@@ -75,6 +74,11 @@ export const COLUMNS = [
     prop: 'createTime',
     showOverflowTooltip: true,
   },
+  {
+    label: '打印次数',
+    prop: 'printCount',
+    showOverflowTooltip: true,
+  },
   // {
   //   label: '备注',
   //   prop: 'remark',
@@ -86,6 +90,11 @@ export const COLUMNS_PRODUCT = [
   {
     label: '收费项',
     prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费月份',
+    prop: 'receivableMonth',
     showOverflowTooltip: true,
   },
   {
@@ -103,4 +112,4 @@ export const COLUMNS_PRODUCT = [
     prop: 'totalAmount',
     showOverflowTooltip: true,
   },
-]
+];

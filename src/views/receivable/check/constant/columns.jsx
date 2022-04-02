@@ -1,32 +1,154 @@
-export const COLUMNS = [
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
+let vm = null;
+const sendThis = (_this) => {
+  vm = _this;
+};
+
+export default {
+  sendThis,
+  COLUMNS: [
+    {
+      label: '物业项目',
+      minWidth: '150px',
+      fixed: 'left',
+      prop: 'projectName',
+      showOverflowTooltip: true,
+    },
+    {
+      label: '应收月份',
+      minWidth: '120px',
+      fixed: 'left',
+      prop: 'receivableDate',
+      showOverflowTooltip: true,
+    },
+    {
+      label: '应收明细单号',
+      minWidth: '190px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receivableNo ?? '-'}</span>,
+    },
+    {
+      label: '校验明细单号',
+      minWidth: '190px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.errorRecordNo ?? '-'}</span>,
+    },
+    {
+      label: '收费对象',
+      minWidth: '180px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
+    },
+    {
+      label: '收费项',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receivableObjectText ?? '-'}</span>,
+    },
+    {
+      label: '异常原因',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.errorReasonName ?? '-'}</span>,
+    },
+    {
+      label: '处理状态',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => {
+        if (row.status || `${row.status}` === '0') {
+          return (
+            <ElmBadge
+              status={`${row.status}` === '1' ? 'success' : 'error'}
+              text={`${row.status}` === '1' ? '已处理' : '未处理'}
+            />
+          );
+        }
+        return <span>-</span>;
+      },
+    },
+    {
+      label: '处理人',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.updateBy ?? '-'}</span>,
+    },
+    {
+      label: '处理时间',
+      minWidth: '150px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.updateTime ?? '-'}</span>,
+    },
+
+    {
+      label: '操作',
+      minWidth: '200px',
+      fixed: 'right',
+      render: (h, { row }) => {
+        return (
+          <div>
+            {/* <el-button
+              type="text"
+              size="medium"
+              disabled={
+                row.checkStatus !== 'APPROVED' ||
+                row.isRed !== false ||
+                row.isRedHedged !== false ||
+                row.payChannel === 'DEDUCT_BALANCE'
+              }
+              on-click={() => vm.$emit('action', 'red', row)}
+            >
+              红冲
+            </el-button> */}
+            <el-button
+              type="text"
+              size="medium"
+              disabled={`${row.status}` === '1'}
+              on-click={() => vm.$emit('action', 'handle', row)}
+            >
+              处理异常
+            </el-button>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={`${row.status}` === '0'}
+              on-click={() => vm.$emit('action', 'detail', row)}
+            >
+              查看详情
+            </el-button>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              日志
+            </el-button>
+          </div>
+        );
+      },
+    },
+  ],
+};
+
+export const COLUMNS_LOG = [
+  // {
+  //   type: 'index',
+  //   label: '序号',
+  //   width: 80,
+  // },
   {
-    label: '物业收费项目',
-    prop: 'projectName',
+    label: '操作时间',
+    prop: 'createTime',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '应收月份',
-    prop: 'receivableDate',
+    label: '状态',
+    prop: 'content',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '校验明细单号',
-    prop: 'no',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务对象号',
-    prop: 'receivableObjectNo',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务对象类型',
-    prop: 'receivableObjectText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '校验原因',
-    prop: 'description',
+    label: '处理人',
+    prop: 'createBy',
+    minWidth: 150,
     showOverflowTooltip: true,
   },
 ];

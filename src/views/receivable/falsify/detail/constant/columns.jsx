@@ -12,75 +12,75 @@ export default {
   COLUMNS: [
     {
       type: 'selection',
-      width: 50,
+      minWidth: 50,
     },
     {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      width: '130',
+      minWidth: '130',
       showOverflowTooltip: true,
     },
     {
       label: '收费对象',
       fixed: 'left',
-      width: '130',
+      minWidth: '130',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '业主名称',
-      width: '130',
+      minWidth: '130',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '客户名称',
-      width: '130',
+      minWidth: '130',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     {
       label: '应收月份',
-      width: '100',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receivableMonth}</span>,
       // render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
     },
     {
       label: '收费项',
-      width: '130',
+      minWidth: '130',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.productName || '-'}</span>,
     },
     {
       label: '基本费',
-      width: '100',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '开始时间',
-      width: '90',
+      minWidth: '90',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.startDate ? `${formatTime(row.startDate, '{y}-{m}-{d}')}` : '-'}</span>,
     },
     {
       label: '终止时间',
       // prop: 'penalDayNumber',
-      width: '90',
+      minWidth: '90',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.endDate ? `${formatTime(row.endDate, '{y}-{m}-{d}')}` : '至今'}</span>,
     },
     {
       label: '违约天数',
-      width: '90',
+      minWidth: '90',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.penalDayNumber || '-'}</span>,
     },
     {
       label: '违约金额',
-      width: '100',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (!row.penalAmount) {
@@ -95,28 +95,31 @@ export default {
     },
     {
       label: '减免金额',
-      width: '100',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.deductionAmount || '-'}</span>,
     },
     {
       label: '实际应缴',
-      width: '100',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.actualPenalAmount || '-'}</span>,
     },
     {
       label: '状态',
-      width: '90',
+      minWidth: '90',
       render: (h, { row }) => {
         return (
-          <ElmBadge status={row.penalStatus === '1' ? 'success' : 'error'} text={row.penalStatus === '1' ? '已缴' : '未缴'} />
+          <ElmBadge
+            status={`${row.penalStatus}` === '1' ? 'success' : 'error'}
+            text={`${row.penalStatus}` === '1' ? '已缴' : '未缴'}
+          />
         );
       },
     },
     {
       label: '操作',
-      width: '120',
+      minWidth: '120',
       prop: 'name',
       fixed: 'right',
       render: (h, { row }) => {
@@ -125,7 +128,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={`${row.canReduce}` === '1'}
+              disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
               on-click={() => vm.$emit('action', 'reduction', row)}
             >
               减免

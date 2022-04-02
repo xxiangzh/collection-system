@@ -1,0 +1,218 @@
+<template>
+  <div>
+    <el-dialog
+      @close="handleClick('cancel')"
+      :title="`${updateRow.name}读数更新`"
+      lock-scroll
+      class="normal-dialog"
+      :visible.sync="dialogVisible"
+      width="400px"
+      top="300px"
+    >
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="form"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        @handleClick="handleClick"
+        label-width="80px"
+      >
+        <template v-slot:form-currentPeriodReadingNew>
+          <el-input type="text" :value="form.currentPeriodReadingNew" @input="curReadingInput" />
+        </template>
+      </elm-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleClick('save')" v-preventReClick>确认</el-button>
+        <el-button @click="handleClick('cancel')">取消</el-button>
+      </span>
+    </el-dialog>
+  </div>
+</template>
+
+<script lang="jsx">
+  import { mapState } from 'vuex';
+  import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
+  import { isNum } from '@/utils/validate';
+  import { fetch } from '../service/interactors';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        listTypeInfo: {},
+        form: {
+          currentPeriodReadingNew: '',
+          amountNew: '',
+          usageNew: '',
+        },
+        formData: {
+          ref: null,
+          rules: {
+            currentPeriodReadingNew: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value < this.form.priorPeriodReading) {
+                    callback(new Error('本期读数不能小于上期读数'));
+                  } else if (value < this.form.currentPeriodReading) {
+                    callback(new Error(`本期读数不能小于原来读数: ${this.form.currentPeriodReading}`));
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: ['blur', 'change'],
+              },
+            ],
+          },
+          fieldList: [
+            {
+              label: '上期读数',
+              value: 'priorPeriodReading',
+              type: 'input',
+              el: {
+                disabled: true,
+              },
+            },
+            {
+              label: '本期读数',
+              value: 'currentPeriodReadingNew',
+              type: 'slot',
+              required: true,
+            },
+            {
+              label: '用量',
+              value: 'usageNew',
+              type: 'input',
+              el: {
+                disabled: true,
+              },
+            },
+            {
+              label: '金额',
+              value: 'amountNew',
+              type: 'input',
+              required: true,
+              el: {
+                disabled: true,
+              },
+            },
+          ],
+        },
+      };
+    },
+    watch: {
+      'form.currentPeriodReadingNew': {
+        // el-input的input事件无法加防抖，只能进行监控
+        handler: debounce(async function (val) {
+          if (val) {
+            this.formData.ref.clearValidate('amountNew');
+            const { roomNo, projectId, productId, priorPeriodReading, chargeObjectType, buildingId } = this.form;
+            const data = await fetch(
+              {
+                roomNo,
+                projectId,
+                productId,
+                priorPeriodReading,
+                chargeObjectType,
+                buildingId,
+                currentPeriodReading: val,
+              },
+              'calProductAmount'
+            );
+            this.form.amountNew = !(data < 0) ? numberToFixed(data, 2) : '';
+          }
+        }, 150),
+      },
+    },
+    created() {
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+      };
+    },
+    computed: {
+      ...mapState('user', ['userData']),
+    },
+    methods: {
+      async curReadingInput(val) {
+        if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
+          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+');
+          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0)
+            ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2)
+            : numberToFixed(0, 2);
+        } else if (val === '') {
+          this.form.currentPeriodReadingNew = '';
+          this.form.amountNew = '';
+          this.form.usageNew = '';
+        }
+      },
+      // 处理表单点击事件
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                const {
+                  meterReadingId,
+                  endTime,
+                  projectId,
+                  buildingId,
+                  chargeObjectId,
+                  chargeObjectType,
+                  productId,
+                  priorPeriodReading,
+                  magnification,
+                  amount,
+                  receivableMonth,
+                } = this.form;
+                await fetch(
+                  {
+                    meterReadingId,
+                    endTime: !this.form.isDisabled ? endTime : '',
+                    projectId,
+                    buildingId,
+                    chargeObjectId,
+                    chargeObjectType,
+                    productId,
+                    priorPeriodReading,
+                    magnification,
+                    amount,
+                    receivableMonth: this.form.isDisabled ? receivableMonth : '',
+                    currentPeriodReading: this.form.currentPeriodReadingNew,
+                    currentPeriodUsage: this.form.usageNew,
+                    receivableAmount: this.form.amountNew,
+                    readingTime: formatTime(new Date()),
+                    readingSource: 'PC',
+                    readingBy: this.userData.userName,
+                  },
+                  'handworkInput'
+                );
+                const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form;
+                this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id });
+                this.$emit('input', false);
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+<style scoped>
+  ::v-deep .el-dialog__footer {
+    margin: 0;
+  }
+</style>

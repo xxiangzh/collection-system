@@ -18,11 +18,6 @@
         label-width="110px"
         @handleClick="handleClick"
       >
-        <template v-slot:form-isEnabled>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
-            >{{ i.label }}
-          </el-radio>
-        </template>
       </elm-form>
     </div>
   </el-dialog>
@@ -30,7 +25,6 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST_BANKING, BTN_LIST } from '../constant/fields.jsx';
 
@@ -52,7 +46,6 @@
         listTypeInfo: {
           citysList: [],
           banksList: [],
-          orList: ISENABLEDLIST,
         },
         form: {
           projectId: '',
@@ -67,6 +60,7 @@
           shopperAccount: '',
           collectionTime: '',
           collectionOrg: 'FINANCE_UNION',
+          signWebUrl: '',
           isEnabled: false,
         },
         formData: {

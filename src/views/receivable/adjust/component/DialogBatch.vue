@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1195px"
+    width="65%"
     @close="handleClick('cancel')"
     top="20px"
   >
@@ -17,11 +17,11 @@
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
         @handleClick="getTableList"
-        @handleEvent="handleEvent"
         label-width="140px"
         inline
         label-position="top"
       />
+      <!-- @handleEvent="handleEvent" -->
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         应收调整金额<span> {{ amount }}</span>
@@ -37,40 +37,54 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         @handleClick="handleClick"
-        row-key="id"
-        height="500px"
+        row-key="receivableId"
+        max-height="400px"
       />
-      <div class="adjust-form" :style="{ marginTop: total <= 0 ? '20px' : '-30px' }">
-        <div class="adjust-form-item">
-          <div class="adjust-form-item__unit">
-            <el-input-number
-              v-model="form.ratio"
-              :controls="false"
-              :precision="2"
-              placeholder="请输入调整比例"
-              :min="0"
-              :max="100"
-              :style="{ width: '140px' }"
-            >
-            </el-input-number>
-            <span>%</span>
-          </div>
-          <el-button type="primary" size="small" @click="handleCount('ratio')">批量比例</el-button>
-        </div>
-        <div class="adjust-form-item">
-          <el-input-number
-            v-model="form.amount"
-            :controls="false"
-            :precision="2"
-            placeholder="请输入调整金额"
-            :style="{ width: '140px' }"
-          ></el-input-number>
-          <el-button type="primary" size="small" @click="handleCount('amount')">批量金额</el-button>
-        </div>
-      </div>
+    </div>
+    <div>
+      <el-form :model="formTwo" :rules="formTwoRules" ref="formTwo" class="formTwo_content" label-width="80px">
+        <el-row :gutter="10">
+          <el-col :span="10">
+            <el-form-item label="调整方案" prop="adjustType">
+              <el-select v-model="formTwo.adjustType" placeholder="请选择方案">
+                <el-option label="按比例" value="0"></el-option>
+                <el-option label="按金额" value="1"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="7">
+            <el-form-item label-width="auto" prop="increase">
+              <el-select v-model="formTwo.increase" :disabled="!formTwo.adjustType" placeholder="请选择范围">
+                <el-option label="上调" value="true"></el-option>
+                <el-option label="下调" value="false"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="7">
+            <el-form-item v-if="`${formTwo.adjustType}` === '0'" label-width="auto" prop="adjustRatio">
+              <el-input
+                v-model="formTwo.adjustRatio"
+                type="number"
+                :disabled="!formTwo.adjustType || !formTwo.increase"
+                class="formTwo_item_select"
+              >
+                <i slot="suffix">%</i>
+              </el-input>
+            </el-form-item>
+            <el-form-item v-else label-width="auto" prop="adjustAmount">
+              <el-input v-model="formTwo.adjustAmount" :disabled="!formTwo.adjustType || !formTwo.increase"> </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-form-item label="调整原因" prop="description">
+            <el-input v-model="formTwo.description" placeholder="请输入调整原因"></el-input>
+          </el-form-item>
+        </el-row>
+      </el-form>
     </div>
     <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('save')">保存</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>批量调整</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </span>
   </el-dialog>
@@ -80,8 +94,8 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { QUERY_DATA } from '@/store/Enums';
-  import { RULES, FIELD_LIST, COLUMNS } from '../constant/batchFields.js';
-  import { batchTableList, batchSave, batchTotal } from '../service/interactors.js';
+  import { RULES, FORM_TWO_RULES, FIELD_LIST, COLUMNS } from '../constant/batchFields.js';
+  import { batchTableList, batchSave, batchTotal, getDefaultMonth } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -100,18 +114,21 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
-          buildingsList: [],
           feeList: [],
         },
         form: {
           productId: '',
-          buildingId: '',
-          projectName: '',
           projectId: '',
-          roomNo: '',
-          ratio: undefined,
-          amount: undefined,
+          chargeObjectName: '',
         },
+        formTwo: {
+          adjustType: '',
+          increase: '',
+          adjustAmount: undefined,
+          adjustRatio: undefined,
+          description: undefined,
+        },
+        formTwoRules: FORM_TWO_RULES,
         formData: {
           ref: null,
           rules: RULES,
@@ -128,18 +145,18 @@
     },
     async created() {
       const { projectId, projectName } = await useProject();
+      this.form.receivableMonth = getDefaultMonth();
       this.form = {
         ...this.form,
         projectId,
         projectName,
       };
-      this.getBuildingsList();
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId } });
+      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId, queryIsRelation: true } }); // queryIsRelation 为true表示只查已关联的收费项
       this.getTableList();
-      console.log(this.listTypeInfo.feeList, 'this.listTypeInfo.feeList');
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.isLoading = true;
         const data = await batchTableList({ ...this.form, ...this.params });
@@ -148,37 +165,17 @@
         this.isLoading = false;
         this.amount = await batchTotal(this.form);
       },
-      async getBuildingsList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.form.projectId },
-          alias: { label: ['name', 'unitName'], value: 'id' },
-        });
-      },
-      handleCount(ev) {
-        if (ev === 'ratio') {
-          this.form.amount = undefined;
-        } else {
-          this.form.ratio = undefined;
-        }
-        this.getTableList();
-      },
-      async handleEvent(ev) {
-        switch (ev) {
-          case 'projectId':
-            this.form.buildingId = '';
-            this.getBuildingsList();
-            break;
-          default:
-            break;
-        }
-      },
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            await batchSave(this.form);
-            this.getTableList();
-            this.$emit('input', false);
+            this.$refs.formTwo.validate(async (valid) => {
+              if (valid) {
+                await batchSave({ ...this.form, ...this.formTwo });
+                // this.getTableList(); // 因为弹窗关闭 内部tableList可以不用请求
+                this.getTableData(); // 外部table列表
+                this.$emit('input', false);
+              }
+            });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
@@ -196,32 +193,7 @@
   ::v-deep .sub-descript {
     margin: 0 0 15px 0;
   }
-  ::v-deep .adjust-form {
-    display: flex;
-    justify-content: left;
-    &-item {
-      display: flex;
-      justify-content: left;
-      margin-right: 15px;
-      .el-input__inner {
-        border-radius: 4px 0px 0px 4px;
-      }
-      .el-button {
-        border-radius: 0px 4px 4px 0px;
-        padding: 8px 15px;
-      }
-      &__unit {
-        display: flex;
-        justify-content: left;
-        align-items: center;
-        position: relative;
-        span {
-          position: absolute;
-          right: 10px;
-          font-size: 14px;
-          color: #1b355a;
-        }
-      }
-    }
+  .formTwo_content {
+    width: 500px;
   }
 </style>

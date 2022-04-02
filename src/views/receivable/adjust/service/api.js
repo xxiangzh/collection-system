@@ -11,9 +11,9 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  batchTableList: 'receivable/adjust/batch/calculate',
-  batchSave: 'receivable/adjust/batch',
-  batchTotal: 'receivable/adjust/batch/calculate/total',
+  batchTableList: 'receivable/adjust/batch/list',
+  batchSave: 'receivable/adjust/batch/list/save',
+  batchTotal: 'receivable/adjust/batch/statistics',
 };
 
 export default {

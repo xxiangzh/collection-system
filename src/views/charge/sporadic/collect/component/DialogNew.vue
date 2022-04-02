@@ -43,8 +43,8 @@
         </template>
         <template v-slot:form-isCashPay>
           <el-radio-group v-model="formData.data.isCashPay">
-            <el-radio :label="false">扫码支付</el-radio>
-            <el-radio :label="true">现金支付</el-radio>
+            <el-radio v-permission="'CodeScanningCollection'" :label="false">扫码支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" :label="true">现金支付</el-radio>
           </el-radio-group>
         </template>
       </elm-form>
@@ -106,7 +106,7 @@
             chargeObjectType: '',
             chargeObjectId: '', // 收费对象ID
             chargeObjectName: '', // 收费对象名称
-            isCashPay: false, // 是否现金支付
+            isCashPay: undefined, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,
             chargeAmount: 0, // 收款总金额
@@ -176,16 +176,16 @@
           },
           {
             label: '数量',
-            width: 100,
+            width: 90,
             render: (h, { row }) => {
               return (
-                <span>
+                <span title={row.quantity}>
                   <el-InputNumber
                     style={'width: 67px;'}
                     min={0}
                     controls={false}
                     v-model={row.quantity}
-                    on-blur={() => this.changeQty()}
+                    on-blur={() => this.changeQty(row)}
                   ></el-InputNumber>
                 </span>
               );
@@ -199,12 +199,12 @@
           },
           {
             label: '实收金额',
-            width: 100,
+            minWidth: 135,
             render: (h, { row }) => {
               return (
                 <span>
                   <el-InputNumber
-                    style={'width: 67px;'}
+                    style={'width: 100%'}
                     min={0}
                     precision={2}
                     controls={false}
@@ -218,10 +218,10 @@
           },
           {
             label: '备注',
-            width: 120,
+            width: 115,
             render: (h, { row }) => {
               return (
-                <span>
+                <span title={row.remark}>
                   <el-input v-model={row.remark}></el-input>
                 </span>
               );
@@ -279,6 +279,7 @@
             referenceAmount: 0,
           };
         });
+        console.log(this.tableData, 'this.tableData');
       },
       handleDelete(row) {
         this.removeByValue(this.tableData, 'id', row.id);
@@ -323,11 +324,15 @@
       },
 
       // 修改数量时
-      changeQty() {
+      changeQty(row) {
         this.tableData.map((el) => {
-          el.referenceAmount = el.price * el.quantity;
+          if (row.id === el.id) {
+            el.referenceAmount = (el.price * el.quantity).toFixed(2);
+            el.amount = el.referenceAmount;
+          }
           return el;
         });
+        this.changeAmount();
       },
 
       // 处理表单点击事件
@@ -345,12 +350,20 @@
                   this.$message.warning('请正确填写实收金额');
                   return false;
                 }
-                if (el.quantity === '' || el.quantity < 0) {
+                if (el.quantity === '' || el.quantity <= 0) {
                   this.$message.warning('请正确填写实收数量');
                   return false;
                 }
                 if (el.amount < el.minAmount) {
-                  this.$message.error('实收金额不能小于最低收费');
+                  this.$message.warning('实收金额不能小于最低收费');
+                  return false;
+                }
+                if ((el.floatUpLimit || `${el.floatUpLimit}` === '0') && el.amount * 1 > el.floatUpLimit * 1) {
+                  this.$message.warning(`实收金额应小于浮动上限${el.floatUpLimit}`);
+                  return false;
+                }
+                if ((el.floatLowLimit || `${el.floatLowLimit}` === '0') && el.amount * 1 < el.floatLowLimit * 1) {
+                  this.$message.warning(`实收金额应大于浮动下限${el.floatLowLimit}`);
                   return false;
                 }
                 return true;
@@ -435,7 +448,6 @@
             ...payData,
           };
         }
-        // this.$emit('input', false);
       },
 
       async handleCashPay() {

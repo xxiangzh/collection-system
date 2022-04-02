@@ -2,13 +2,13 @@
   <div class="operate-button">
     <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
       <el-tab-pane
-        v-for="({ queryStatusText, queryStatus, total }, index) in statistData"
+        v-for="({ contractStatusText, contractStatus, total }, index) in statistData"
         :key="index"
-        :label="queryStatusText"
-        :name="queryStatus"
+        :label="contractStatusText"
+        :name="contractStatus"
       >
         <div slot="label">
-          {{ queryStatusText }}<span class="tabTotalCount" v-if="queryStatus === 'RENEWING'">{{ total }}</span>
+          {{ contractStatusText }}<span class="tabTotalCount" v-if="contractStatus === 'RENEWING'">{{ total }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -49,11 +49,13 @@
     },
     watch: {
       statistData(val) {
-        if (this.curTab === '0') this.curTab = Object.values(val)[0].queryStatus;
+        if (this.curTab === '0') this.curTab = Object.values(val)[0].contractStatus;
       },
       'keywords.contractStatus': {
         handler(val) {
-          this.curTab = this.statistData.map((i) => i.queryStatus).includes(val) ? val : 'ALL';
+          if (val) {
+            this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
+          }
         },
       },
     },
@@ -65,6 +67,11 @@
         this.getTable();
         // delete this.keywords.contractStatus;
         this.getStatisticData();
+        this.$router.replace({
+          query: {
+            contractStatus: tab.name,
+          },
+        });
       },
       getTable() {
         // 后端接口中contractStatus条件为空报错，传null
@@ -75,6 +82,7 @@
         // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
         // const { projectId } = await useProject();
         // this.keywords.projectId = projectId;
+        this.curTab = this.$route.query.contractStatus || '0';
         await this.getStatisticData();
         this.getTable();
         this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });

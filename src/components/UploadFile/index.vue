@@ -54,7 +54,7 @@
       },
       accept: {
         type: String,
-        default: '.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt',
+        default: '.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt, .txt',
       },
       action: {
         type: String,
@@ -87,11 +87,12 @@
           'application/vnd.openxmlformats-officedocument.presentationml.presentation',
           'image/png',
           'image/jpeg',
+          'text/plain',
         ],
       },
       acceptListMessage: {
         type: String,
-        default: '附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式',
+        default: '附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式, .txt格式',
       },
     },
     computed: {
@@ -104,7 +105,7 @@
     methods: {
       // 文件上传前校验
       handleBeforUpload(file) {
-        if (!this.acceptList.includes(file.type)) {
+        if (this.acceptList.length > 0 && !this.acceptList.includes(file.type)) {
           this.$message.error(this.acceptListMessage);
           return false;
         }

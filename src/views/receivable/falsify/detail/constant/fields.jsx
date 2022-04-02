@@ -1,6 +1,14 @@
+/*
+ * @Author: your name
+ * @Date: 2022-01-15 15:52:41
+ * @LastEditTime: 2022-01-25 17:34:38
+ * @LastEditors: your name
+ * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\fields.jsx
+ */
 const deductionAmount = (rule, value, callback) => {
   if (value <= 0) {
-    return callback(new Error('计费单价必须大于0'));
+    return callback(new Error('减免金额必须大于0'));
   }
   callback();
 };

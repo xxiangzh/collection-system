@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "license": "ISC",
   "scripts": {
-    "prepare": "husky install",
     "dev": "vite",
     "dev:local": "vite --mode localhost",
     "dev:mock": "vite --mode mock",
     "build": "vite build",
     "build:dev": "vite build --mode development",
+    "build:it": "vite build --mode integration",
     "build:test": "vite build --mode test",
     "build:uat": "vite build --mode uat",
     "build:prod": "vite build --mode production",
@@ -38,7 +38,7 @@
   "devDependencies": {
     "@commitlint/cli": "^12.1.1",
     "@commitlint/config-conventional": "^12.1.1",
-    "@poly/elm-ui": "git+http://120.79.150.108:8062/h5/elm-secondary.git#v1.1.2",
+    "@poly/elm-ui": "git+http://120.79.150.108:8062/h5/elm-secondary.git#v1.1.3",
     "@vitejs/plugin-vue-jsx": "^1.1.6",
     "babel-eslint": "^10.1.0",
     "big.js": "^6.1.1",
@@ -66,7 +66,7 @@
     "vite-plugin-style-import": "1.0.1",
     "vite-plugin-svg-icons": "0.4.3",
     "vite-plugin-vue2": "^1.4.0",
-    "vue-qr": "^3.2.2",
+    "vue-qr": "^2.5.0",
     "vue-template-compiler": "^2.6.13"
   },
   "config": {

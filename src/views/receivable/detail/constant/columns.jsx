@@ -10,65 +10,88 @@ export const COLUMNS = [
     prop: 'no',
     width: 180,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.no || '-'}</span>,
   },
   {
     label: '楼栋房间号',
     width: 180,
-    prop: 'buildFloorRoom',
+    // prop: 'buildFloorRoom',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.buildFloorRoom || '-'}</span>,
   },
   {
     label: '业主名称',
-    prop: 'ownerName',
+    // prop: 'ownerName',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
   },
   {
     label: '收费客户',
-    prop: 'customerName',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.customerName || '-'}</span>,
   },
   {
     label: '计费面积/用量',
     prop: 'quantity',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.quantity || '-'}</span>,
   },
   {
     label: '计费单价',
     prop: 'price',
     width: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      if (row.price.indexOf(',') > -1) {
+        return h(
+          'span',
+          {},
+          JSON.parse(row.price)
+            .map((el) => el.price)
+            .join(',')
+        );
+      } else {
+        return h('span', {}, row.price || '-');
+      }
+    },
   },
   {
     label: '客户身份',
-    prop: 'customerIdentityText',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.customerIdentityText || '-'}</span>,
   },
   {
     label: '应收月份',
-    prop: 'receivableDate',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.receivableDate || '-'}</span>,
   },
   {
     label: '收费项',
-    prop: 'productName',
     width: 120,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.productName || '-'}</span>,
   },
   {
-    label: '应收金额',
-    prop: 'amount',
-    width: 120,
+    label: '原始应收',
+    minWidth: 110,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
   },
   {
-    label: '应收来源',
-    prop: 'sourceText',
-    width: 120,
+    label: '当前应收',
+    width: 110,
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.curAmount || '-'}</span>,
   },
+  // {
+  //   label: '应收来源',
+  //   prop: 'sourceText',
+  //   width: 120,
+  //   showOverflowTooltip: true,
+  // },
 ];

@@ -46,8 +46,8 @@
       'dialogData.data': {
         handler() {
           const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
-          this.startDate = formatTime(new Date(dateArr[0]), '{y}-{m}-{d}');
-          this.endDate = formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}');
+          this.startDate = dateArr[0] ? formatTime(new Date(dateArr[0]), '{y}-{m}-{d}') : '-';
+          this.endDate = dateArr[dateArr.length - 1] ? formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}') : '-';
           this.sum =
             this.dialogData.data.length === 0
               ? 0

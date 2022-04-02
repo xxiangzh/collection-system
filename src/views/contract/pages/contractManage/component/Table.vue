@@ -93,14 +93,14 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.id)}>
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                     查看
                   </el-button>
                   <el-button
                     type="text"
                     size="medium"
                     disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
-                    on-click={() => this.detailRoute('update', row.id)}
+                    on-click={() => this.detailRoute('update', row)}
                   >
                     编辑
                   </el-button>
@@ -108,15 +108,15 @@
                     disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
                     type="text"
                     size="medium"
-                    on-click={() => this.detailRoute('modify', row.id)}
+                    on-click={() => this.detailRoute('modify', row)}
                   >
                     变更
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={row.contractStatus !== 'TERMINATED'}
+                    disabled={!row.isRenewAble}
                     size="medium"
-                    on-click={() => this.detailRoute('renew', row.id)}
+                    on-click={() => this.detailRoute('renew', row)}
                   >
                     续签
                   </el-button>
@@ -128,7 +128,7 @@
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'RENEW') ||
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'MODIFIED')
                     }
-                    on-click={() => this.terminate(row.id)}
+                    on-click={() => this.terminate(row.contractId)}
                   >
                     终止
                   </el-button>
@@ -141,12 +141,12 @@
                     </span>
                     <el-dropdown-menu slot="dropdown" class="handleMenu">
                       <el-dropdown-item>
-                        <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row.id)}>
+                        <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row)}>
                           日志
                         </el-button>
                       </el-dropdown-item>
                       <el-dropdown-item>
-                        <el-button type="text" size="medium" on-click={() => this.openDialog('revisions', row.id)}>
+                        <el-button type="text" size="medium" on-click={() => this.openDialog('revisions', row)}>
                           历史版本
                         </el-button>
                       </el-dropdown-item>
@@ -175,13 +175,16 @@
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
       // 路由跳转
-      detailRoute(type, id) {
+      detailRoute(type, row) {
         this.$router.push({
-          path: `${this.$route.path}/detail/${type}/${id}`,
+          path: `${this.$route.path}/detail/${type}/${row.contractId}`,
+          query: {
+            checkStatus: row.checkStatus,
+          },
         });
       },
       // 打开弹窗，历史版本和日志
-      async openDialog(type, id) {
+      async openDialog(type, r) {
         const typeData = {
           logs: {
             curDialogTitle: '操作日志',
@@ -196,7 +199,7 @@
                 prop: 'revisionNo',
                 showOverflowTooltip: true,
                 render: (h, { row, column }) => (
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row.contractId)}>
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                     {row[column.property]}
                   </el-button>
                 ),
@@ -204,7 +207,7 @@
             ],
           },
         };
-        const { data } = await CommonApi.baseApi({ id }, type);
+        const { data } = await CommonApi.baseApi({ contractId: r.contractId }, type);
         this.dialogData = {
           tableData: data,
           ...typeData[type],
@@ -212,7 +215,7 @@
         this.$set(this.dialogData, 'dialogVisible', true);
       },
       // 终止合同
-      async terminate(id) {
+      async terminate(contractId) {
         this.$confirm(`确定要提前终止合同？终止后不可撤回。`, '终止合同', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -220,7 +223,7 @@
           center: true,
         })
           .then(async () => {
-            await CommonApi.baseApi({ id }, 'terminate');
+            await CommonApi.baseApi({ contractId }, 'terminate');
             useSearch(this.params);
           })
           .catch((err) => {
@@ -228,7 +231,7 @@
           });
       },
       async del(row) {
-        await this.deleteData({ id: row.id, text: '是否确认删除该合同？删除后不可找回。' });
+        await this.deleteData({ data: { contractId: row.contractId }, text: '是否确认删除该合同？删除后不可找回。' });
         this.getStatisticData();
       },
     },

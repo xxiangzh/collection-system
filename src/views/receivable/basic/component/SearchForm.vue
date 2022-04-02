@@ -70,6 +70,9 @@
         },
       };
     },
+    mounted() {
+      this.$emit('update:searchFormData', this.$refs.search.formData.data);
+    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
@@ -96,24 +99,33 @@
           default:
             break;
         }
+        this.$emit('update:searchFormData', this.$refs.search.formData.data);
       },
 
       async getSpaceList(name) {
-        this.listTypeInfo.spaceList = await this.getSelectData({
-          apiName: 'spaceList',
-          params: { projectId: this.$refs.search.formData.data.projectId, isOnlyHouse: true, name },
-          keepRest: true,
-          alias: { label: 'fullName', value: 'id' },
-        });
+        if (name !== '') {
+          this.listTypeInfo.spaceList = await this.getSelectData({
+            apiName: 'spaceList',
+            params: { projectId: this.$refs.search.formData.data.projectId, isOnlyHouse: true, name },
+            keepRest: true,
+            alias: { label: 'fullName', value: 'id' },
+          });
+        } else {
+          this.listTypeInfo.spaceList = [];
+        }
       },
 
       async getCustomerList(name) {
-        this.listTypeInfo.customerList = await this.getSelectData({
-          apiName: 'customerList',
-          params: { projectId: this.$refs.search.formData.data.projectId, name },
-          keepRest: true,
-          alias: { label: 'name', value: 'id' },
-        });
+        if (name !== '') {
+          this.listTypeInfo.customerList = await this.getSelectData({
+            apiName: 'customerList',
+            params: { projectId: this.$refs.search.formData.data.projectId, name },
+            keepRest: true,
+            alias: { label: 'name', value: 'id' },
+          });
+        } else {
+          this.listTypeInfo.customerList = [];
+        }
       },
     },
   };

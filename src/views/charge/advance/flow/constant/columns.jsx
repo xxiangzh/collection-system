@@ -12,6 +12,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '预收类型',
+    prop: 'businessTypeText',
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费对象',
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
@@ -69,6 +74,12 @@ export const COLUMNS = [
     prop: 'closeMonth',
     showOverflowTooltip: true,
   },
+  {
+    label: '备注',
+    prop: 'description',
+    minWidth: 100,
+    showOverflowTooltip: true,
+  },
 ];
 
 export const COLUMNS_LOG = [
@@ -101,7 +112,7 @@ export const COLUMNS_LOG = [
     minWidth: 150,
     showOverflowTooltip: true,
   },
-]
+];
 
 export const COLUMNS_PRODUCT = [
   {
@@ -127,4 +138,4 @@ export const COLUMNS_PRODUCT = [
     minWidth: 150,
     showOverflowTooltip: true,
   },
-]
+];

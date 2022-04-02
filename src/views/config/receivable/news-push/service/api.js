@@ -1,16 +1,16 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { core } = service;
+const { base } = service;
 
 const urls = {
-  renterSave: 'psn/renter/save',
+  'dialog-detail': 'noticePolicy/detail',
 };
 
 export default {
-  coreApi(data, type) {
+  baseApi(data, type) {
     return request({
-      url: `${core}/${urls[type]}`,
+      url: `${base}/${urls[type]}`,
       method: 'post',
       data,
     });

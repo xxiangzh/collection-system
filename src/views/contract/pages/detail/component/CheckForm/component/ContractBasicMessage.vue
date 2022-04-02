@@ -59,15 +59,6 @@
           :disabled="$route.meta.typeName === 'detail'"
           :value="formData.data.startEndDate"
           valueFormat="yyyy-MM-dd HH:mm:ss"
-          :picker-options="{
-            disabledDate(time) {
-              return (
-                time.getTime() < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).getTime() &&
-                time.getTime() !== new Date(curStartEndData.startDate).getTime() &&
-                time.getTime() !== new Date(curStartEndData.endDate).getTime()
-              );
-            },
-          }"
           type="daterange"
           @input="(val) => $set(formData.data, 'startEndDate', val)"
         />
@@ -120,6 +111,7 @@
       return {
         isFirst: true,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
+        cacheTenantList: {},
         listTypeInfoList: {
           projectList: {},
           tenantList: {},
@@ -159,6 +151,22 @@
           if (val) {
             this.$set(this.formData.data, 'startDate', formatTime(val[0]));
             this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+            if (this.formData.data.items && this.formData.data.items.length > 0) {
+              this.formData.data.items.forEach((item, index) => {
+                if (
+                  new Date(item.startDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.startDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'startDate', '');
+                }
+                if (
+                  new Date(item.endDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.endDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'endDate', '');
+                }
+              });
+            }
           } else {
             this.formData.ref.ContractBasicMessage.validateField('startEndDate');
           }
@@ -173,7 +181,12 @@
                 keepRest: true,
               })
             : {};
-          this.listTypeInfoList.tenantList = { ...this.formData.data.tenantList, ...tList };
+          this.listTypeInfoList.tenantList = { ...this.cacheTenantList, ...tList };
+        },
+      },
+      'listTypeInfoList.tenantList': {
+        handler(val) {
+          this.$set(this.formData.listTypeInfoList, 'tenantList', deepClone(val));
         },
       },
     },
@@ -226,14 +239,23 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
+            const resetData =
+              this.formData.data._cloneData && val === this.formData.data._cloneData.projectId
+                ? deepClone(this.formData.data._cloneData)
+                : {
+                    renterId: '',
+                    renterMobile: '',
+                    renterCertType: '',
+                    renterCertNo: '',
+                    renterCertAddress: '',
+                    items: [],
+                  };
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               projectName: val ? this.listTypeInfoList.projectList[val].label : '',
-              renterId: '',
-              renterMobile: '',
-              renterCertType: '',
-              renterCertNo: '',
-              renterCertAddress: '',
+              collectionBankId: '',
+              collectionBankCode: '',
+              ...resetData,
             });
             break;
           case 'renterId':
@@ -273,10 +295,7 @@
                   label: this.renterformData.data.name,
                   value,
                 };
-                this.$set(this.formData.data, 'tenantList', {
-                  ...this.formData.data.tenantList,
-                  [value]: this.listTypeInfoList.tenantList[value],
-                });
+                this.cacheTenantList[value] = this.listTypeInfoList.tenantList[value];
                 this.$set(this.formData.data, 'renterId', value);
                 this.handleEvent('renterId', value);
                 this.handleClick('cancel');
