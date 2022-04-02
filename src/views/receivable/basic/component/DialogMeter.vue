@@ -59,7 +59,7 @@
             currentPeriodReadingNew: [
               {
                 validator: (rule, value, callback) => {
-                  if (value < this.form.priorPeriodReading) {
+                  if (value < this.form.priorPeriodReadingForDisplay) {
                     callback(new Error('本期读数不能小于上期读数'));
                   } else if (value < this.form.currentPeriodReading) {
                     callback(new Error(`本期读数不能小于原来读数: ${this.form.currentPeriodReading}`));
@@ -74,7 +74,8 @@
           fieldList: [
             {
               label: '上期读数',
-              value: 'priorPeriodReading',
+              // value: 'priorPeriodReading',
+              value: 'priorPeriodReadingForDisplay', // 只是展示使用此字段，提交到后台的接口中仍然使用priorPeriodReading
               type: 'input',
               el: {
                 disabled: true,
@@ -144,8 +145,8 @@
       async curReadingInput(val) {
         if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
           this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+');
-          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReading < 0)
-            ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReading, 2)
+          this.form.usageNew = !(this.form.currentPeriodReadingNew - this.form.priorPeriodReadingForDisplay < 0)
+            ? numberToFixed(this.form.currentPeriodReadingNew - this.form.priorPeriodReadingForDisplay, 2)
             : numberToFixed(0, 2);
         } else if (val === '') {
           this.form.currentPeriodReadingNew = '';

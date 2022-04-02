@@ -54,7 +54,7 @@
               },
             },
             {
-              label: '房间号',
+              label: '收费对象',
               value: 'roomNo',
               type: 'input',
               el: {
