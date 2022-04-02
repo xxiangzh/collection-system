@@ -124,6 +124,9 @@ export const OBJECT_LIST = [
     el: {
       clearable: true,
       filterable: true,
+      style: {
+        width: '150px',
+      },
     },
   },
   {
@@ -138,6 +141,9 @@ export const OBJECT_LIST = [
     el: {
       clearable: true,
       filterable: true,
+      style: {
+        width: '150px',
+      },
     },
   },
   {
@@ -145,22 +151,66 @@ export const OBJECT_LIST = [
     value: 'roomNo',
     type: 'input',
     el: {
+      disabled: true,
       clearable: true,
+      style: {
+        width: '150px',
+      },
     },
   },
-  // {
-  //   label: '空置房',
-  //   value: 'buildingId',
-  //   type: 'select',
-  //   list: 'buildingsList',
-  //   defaultProps: {
-  //     label: 'label',
-  //     value: 'value',
-  //   },
-  // el: {
-  //   clearable: true,
-  // },
-  // },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+export const OBJECT_ADD_LIST = [
+  {
+    label: '楼栋单元',
+    value: 'buildingId',
+    type: 'select',
+    list: 'buildingsList',
+    event: 'buildingId',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+      style: {
+        width: '150px',
+      },
+    },
+  },
+  {
+    label: '楼层',
+    value: 'floorNo',
+    type: 'select',
+    list: 'floorList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+      style: {
+        width: '150px',
+      },
+    },
+  },
+  {
+    label: '房间号',
+    value: 'roomNo',
+    type: 'input',
+    el: {
+      disabled: true,
+      clearable: true,
+      style: {
+        width: '150px',
+      },
+    },
+  },
   {
     type: 'button',
     className: 'form-item--btns',

@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="objectVisible"
-    width="70%"
+    width="50%"
     @close="handleClick('cancel')"
   >
     <div class="dialog-header">
