@@ -6,6 +6,7 @@
     custom-class="reset-style"
     append-to-body
     top="5vh"
+    width="50%"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
@@ -23,21 +24,20 @@
         @handleEvent="handleEvent"
         @handleClick="handleClick"
       />
+      <transfer-tree
+        v-loading="isLoading"
+        class="transfer-tree"
+        v-model="relationList"
+        :data="unRelationList"
+        :props="{
+          key: 'id',
+          label: 'label',
+          children: 'children',
+        }"
+        :titles="['未分配', '已分配']"
+        :render-content="renderFunc"
+      ></transfer-tree>
     </div>
-    <elm-table
-      v-loading="isLoading"
-      border
-      :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
-      :queryParams="GLOBAL.queryField"
-      :highlight-current-row="false"
-      max-height="550"
-      @pageChange="getTableList"
-      @selection-change="handleSelectRow"
-    />
-    <!-- @handleClick="handleClick" -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">保 存</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
@@ -45,20 +45,18 @@
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import { mapActions } from 'vuex';
-  import { QUERY_DATA } from '@/store/Enums';
   import { getTableData, saveAddRelation } from '../../service/interactors';
-  import { OBJECT_LIST } from '../../constant/searchFields';
+  import { OBJECT_ADD_LIST } from '../../constant/searchFields';
   import { COLUMNS_USAGE_ADD, COLUMNS_OTHER_ADD } from '../../constant/dialogColumns';
+
+  import TransferTree from '@/components/Transfer-tree/index.vue';
 
   export default {
     name: 'MeterDialogAdd',
-    components: {},
+    components: { TransferTree },
     props: {
-      // projectId: {
-      //   type: Number || String,
-      // },
       updateRow: {
         type: Object,
       },
@@ -74,7 +72,7 @@
         formData: {
           ref: null,
           data: {
-            buildingName: '',
+            buildingId: '',
             floorNo: '',
             projectId: '',
             shareRuleId: '',
@@ -84,15 +82,18 @@
             { label: '查询', type: 'primary', event: 'search' },
             { label: '重置', type: 'default', event: 'reset' },
           ],
-          fieldList: OBJECT_LIST,
+          fieldList: OBJECT_ADD_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
-        tableData: [],
-        total: 0,
+        relationList: [],
+        unRelationList: [],
+        totalListNum: 0,
         isLoading: false,
-        params: QUERY_DATA,
-        columns: [],
-        selectRows: [],
+        renderFunc(h, option) {
+          const styleSearch = { color: 'red' };
+          const styleUnSearch = {};
+          return <span style={option.data.isSort ? styleSearch : styleUnSearch}>{option.data.label}</span>;
+        },
       };
     },
     watch: {
@@ -109,13 +110,36 @@
         },
         immediate: true,
       },
+      'formData.data.buildingId': {
+        handler(val) {
+          if (val) {
+            // this.getFloorList();
+            console.log(val, 'true');
+            OBJECT_ADD_LIST.map((item) => {
+              if (item.value === 'roomNo') {
+                item.el.disabled = false;
+              }
+              return item;
+            });
+          } else {
+            OBJECT_ADD_LIST.map((item) => {
+              if (item.value === 'roomNo') {
+                item.el.disabled = true;
+              }
+              return item;
+            });
+          }
+        },
+        immediate: true,
+      },
     },
     mounted() {
       this.formData.data = {
         ...this.formData.data,
         projectId: this.updateRow.projectId,
       };
-      this.getTableList();
+      // this.getTableList();
+      this.getAllList();
       this.getBuildingList();
     },
     methods: {
@@ -127,25 +151,100 @@
           shareRuleId: this.updateRow.shareRuleId,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getOriginalObjPage');
-        this.isLoading = false;
-        this.tableData = records;
-        this.total = total;
-      },
-      handleSelectRow(selection) {
-        this.selectRows = selection;
-      },
-      async handleAdd() {
-        if (!this.selectRows?.length) {
-          this.$message.warning('请先勾选分摊对象！');
-          return;
+        const data = await getTableData(params, 'getOriginalObjPage');
+        if (this.totalListNum > data?.length) {
+          this.handleSearchData(data);
+        } else {
+          this.unRelationList = data;
         }
-        const list = this.selectRows.map((item) => {
-          return {
-            chargeObjectId: item.objId,
-            chargeObjectType: item.objType,
-          };
+        this.isLoading = false;
+      },
+      // 获取初始所有分摊对象
+      async getAllList() {
+        this.isLoading = true;
+        const params = {
+          shareRuleId: this.updateRow.shareRuleId,
+          projectId: this.updateRow.projectId,
+        };
+        const data = await getTableData(params, 'getOriginalObjPage');
+        this.totalListNum = data?.length || 0;
+        const relationFilter = (list) => {
+          list.forEach((el) => {
+            if (el.related) {
+              this.relationList.push(el.id);
+            }
+            if (el?.children) {
+              relationFilter(el.children);
+            }
+          });
+        };
+        relationFilter(data);
+        console.log(this.relationList, 'this.relationList');
+        this.unRelationList = data;
+
+        this.isLoading = false;
+      },
+
+      // 将搜索到的数据进行置顶并标红
+      handleSearchData(data) {
+        const ids = [];
+        const filterIds = (list) => {
+          list.forEach((item) => {
+            if (item?.children?.length === 0 || !item?.children) {
+              ids.push(item.id);
+            } else {
+              ids.push(item.id);
+              filterIds(item.children);
+            }
+          });
+        };
+        filterIds(data);
+
+        const sortIds = (list) => {
+          list.forEach((item) => {
+            if (item?.children?.length === 0 || !item?.children) {
+              item.isSort = ids.includes(item.id) ? 1 : 0;
+            } else {
+              item.isSort = ids.includes(item.id) ? 1 : 0;
+              sortIds(item.children);
+            }
+          });
+        };
+        sortIds(this.unRelationList);
+        this.handleSort();
+      },
+
+      // 排序
+      handleSort() {
+        this.unRelationList.sort((a, b) => {
+          if (a.isSort > b.isSort) {
+            return -1;
+          }
+          if (a.isSort < b.isSort) {
+            return 1;
+          }
+          return 0;
         });
+
+        this.unRelationList = JSON.parse(JSON.stringify(this.unRelationList));
+      },
+
+      async handleAdd() {
+        const list = [];
+        const roomFilter = (itemList) => {
+          itemList.forEach((el) => {
+            if (el.objType && this.relationList.includes(el.id)) {
+              list.push({ chargeObjectId: el.id, chargeObjectType: el.objType });
+            } else if (el.children) {
+              roomFilter(el.children);
+            }
+            if (el.id === '68606') {
+              console.log(el, 'el');
+              console.log(list, 'list');
+            }
+          });
+        };
+        roomFilter(this.unRelationList);
         const params = {
           shareRuleId: this.updateRow.shareRuleId,
           list,
@@ -179,6 +278,7 @@
             } else {
               this.listTypeInfo.floorList = [];
               this.formData.data.floorNo = '';
+              this.formData.data.roomNo = '';
             }
             break;
 
@@ -229,6 +329,17 @@
           color: #2d73da;
         }
       }
+    }
+  }
+  ::v-deep .transfer-tree {
+    .el-transfer-panel {
+      width: 350px;
+    }
+    .el-transfer-panel__body {
+      height: 400px;
+    }
+    .el-transfer-panel__list {
+      height: 400px;
     }
   }
 </style>

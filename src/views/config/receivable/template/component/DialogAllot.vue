@@ -80,7 +80,6 @@
         unRelationList: [], // 初始左边数值
 
         renderFunc(h, option) {
-          console.log(h, 'h');
           const styleSearch = { color: 'red' };
           const styleUnSearch = {};
           return <span style={option.isSort ? styleSearch : styleUnSearch}>{option.name}</span>;
