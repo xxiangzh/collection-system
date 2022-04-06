@@ -13,7 +13,7 @@
       </div>
       <el-form :model="formData" :rules="rules" ref="formData" label-width="80px" class="pay-detail">
         <el-form-item label="当前欠款">
-          <span style="color: #f55023">{{ dialogData.data.totalOwingAmount }} </span>元
+          <span style="color: #f55023">{{ dialogData.data.totalPendingAmount }} </span>元
         </el-form-item>
         <el-form-item label="账户余额"> {{ accountBalance }} 元 </el-form-item>
         <el-form-item label="缴费金额" prop="amount">
@@ -109,8 +109,8 @@
     },
     computed: {
       accountBalance() {
-        return this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalOwingAmount) >= 0
-          ? numberToFixed(this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalOwingAmount), 2)
+        return this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount) >= 0
+          ? numberToFixed(this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount), 2)
           : 0;
       },
     },
@@ -120,6 +120,9 @@
           if (val) {
             const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
             this.balance = Number(data.advanceAccounts[0].balance);
+            console.log(this.balance);
+            console.log(Number(this.formData.amount));
+            console.log(this.dialogData.data.totalPendingAmount);
             this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
           }
         },
