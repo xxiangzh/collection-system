@@ -137,7 +137,7 @@ server.interceptors.response.use(
         }
       default:
         const { status } = response;
-        const errorText = codeMessage[status] || response.statusText;
+        const errorText = response.statusText || codeMessage[status];
         Message.error({
           message: errorText,
           // message: `${response.statusText}`,
