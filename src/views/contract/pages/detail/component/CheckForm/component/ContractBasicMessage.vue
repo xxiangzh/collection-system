@@ -215,7 +215,12 @@
         // 如果是续签或者变更时
         const disabledProps = new Set(['projectId', 'renterId', 'agreeDate']);
         this.fieldList = deepClone(this.fieldList).map((item) => {
-          if (disabledProps.has(item.value)) item.el.disabled = true;
+          if (disabledProps.has(item.value)) {
+            item.el = {
+              ...item.el,
+              disabled: true,
+            };
+          }
           return item;
         });
       }
@@ -290,11 +295,11 @@
             this.renterformData.ref.validate(async (valid) => {
               if (valid) {
                 const value = `cache-${Object.values(this.listTypeInfoList.tenantList).length}`;
-                this.listTypeInfoList.tenantList[value] = {
+                this.$set(this.listTypeInfoList.tenantList, value, {
                   ...this.renterformData.data,
                   label: this.renterformData.data.name,
                   value,
-                };
+                });
                 this.cacheTenantList[value] = this.listTypeInfoList.tenantList[value];
                 this.$set(this.formData.data, 'renterId', value);
                 this.handleEvent('renterId', value);

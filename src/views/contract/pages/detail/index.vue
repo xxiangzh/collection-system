@@ -105,6 +105,7 @@
       },
       'formData.data': {
         handler() {
+          // 监控新增跳转倒详情之后去掉验证
           if (this.$route.meta.typeName === 'detail') {
             Object.values(this.formData.ref).forEach((item) => {
               item.clearValidate();
@@ -114,8 +115,14 @@
         deep: true,
       },
     },
-    created() {
-      this.$route.meta.typeName === 'add' ? this.getAddForm() : this.getDetailForm();
+    async created() {
+      this.$route.meta.typeName === 'add' ? await this.getAddForm() : await this.getDetailForm();
+      // 去掉验证
+      this.$nextTick(() => {
+        Object.values(this.formData.ref).forEach((item) => {
+          item.clearValidate();
+        });
+      });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

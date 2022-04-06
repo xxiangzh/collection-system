@@ -141,7 +141,7 @@
         const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
         return {
           ...item,
-          valueType: Object.values(chargeObjectList)[index].value,
+          valueType: Object.values(chargeObjectList)[index]?.value,
         };
       });
     },

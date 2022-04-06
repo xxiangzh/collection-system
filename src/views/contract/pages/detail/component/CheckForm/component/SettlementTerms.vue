@@ -117,7 +117,7 @@
               ...this.formData.data,
               partaCompanyId: partaDetailsData.data.parentId,
               partaCompanyName: partaDetailsData.data.parentName,
-              businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile).id,
+              businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
             });
           } else {
             this.listTypeInfoList.employeeList = [];
