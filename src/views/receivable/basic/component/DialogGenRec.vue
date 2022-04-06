@@ -303,27 +303,29 @@
         switch (ev) {
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
-            if (data.length === 0) {
+            if (data.length === 0 || data.filter((item) => item.feeRuleId !== '5').length === 0) {
               this.$message.error('当前收费对象没有收费项');
-            }
-            this.form.chargeProducts = data.map((item, index) => {
-              const { amount, currentPeriodReading, usage } = item;
-              return {
-                ...item,
-                autoRatio: item?.autoRatio || false,
-                amountNew: this.isDisabled
-                  ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+              this.form.chargeProducts = [];
+            } else {
+              this.form.chargeProducts = data.map((item, index) => {
+                const { amount, currentPeriodReading, usage } = item;
+                return {
+                  ...item,
+                  autoRatio: item?.autoRatio || false,
+                  amountNew: this.isDisabled
+                    ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                      ? this.form.chargeProducts[index].amountNew
+                      : amount
+                    : item.isEnergy
+                    ? 0
+                    : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
                     ? this.form.chargeProducts[index].amountNew
-                    : amount
-                  : item.isEnergy
-                  ? 0
-                  : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
-                  ? this.form.chargeProducts[index].amountNew
-                  : amount,
-                currentPeriodReadingNew: currentPeriodReading,
-                usageNew: usage,
-              };
-            });
+                    : amount,
+                  currentPeriodReadingNew: currentPeriodReading,
+                  usageNew: usage,
+                };
+              });
+            }
             break;
           default:
             break;

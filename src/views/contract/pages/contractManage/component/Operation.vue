@@ -58,6 +58,13 @@
           }
         },
       },
+      '$route.query.contractStatus': {
+        handler(val) {
+          if (!val) {
+            this.init();
+          }
+        },
+      },
     },
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
