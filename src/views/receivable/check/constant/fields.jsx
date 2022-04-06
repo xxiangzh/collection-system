@@ -61,9 +61,10 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '备注说明',
+    label: '处理说明',
     value: 'description',
     type: 'input',
+    required: true,
     el: {
       disabled: false,
       type: 'textarea',
