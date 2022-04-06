@@ -15,6 +15,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogPreview from './component/DialogPreview.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     components: {
@@ -49,9 +50,9 @@
                 no: row?.paymentNoticeNo,
                 type: 'PAYMENT_NOTICE',
                 // title: '收费通知单打印',
-                title: `收费通知单${`+${row?.projectName}` || ''}${`${row?.customerName}` || ''}${`+${row?.no}` || ''}${
-                  `+${row?.createTime}` || ''
-                }`,
+                title: `收费通知单${`+${row?.projectName}` || ''}${`+${row?.customerName}` || ''}${
+                  `+${row?.paymentNoticeNo}` || ''
+                }${`+${formatTime(row.orderDate, '{y}-{m}-{d}')}` || ''}`,
                 autoPrint: true,
               },
             });

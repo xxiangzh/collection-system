@@ -122,7 +122,7 @@
       // 获取下拉框数据
       async getSelect() {
         this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'normalProductList',
+          apiName: 'feeList',
           params: { projectId: useProject().projectId },
         });
       },
