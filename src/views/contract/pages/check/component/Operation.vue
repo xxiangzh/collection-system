@@ -1,7 +1,12 @@
 <template>
   <div class="operate-button">
     <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
-      <el-tab-pane v-for="{ checkStatusTagText, checkStatusTag, total } in tabArr" :key="checkStatusTag" :label="checkStatusTagText" :name="checkStatusTag">
+      <el-tab-pane
+        v-for="{ checkStatusTagText, checkStatusTag, total } in tabArr"
+        :key="checkStatusTag"
+        :label="checkStatusTagText"
+        :name="checkStatusTag"
+      >
         <div slot="label">
           {{ checkStatusTagText }}<span class="tabTotalCount" v-if="checkStatusTag === 'NOAPPROVE'">{{ total || 0 }}</span>
         </div>
@@ -30,16 +35,33 @@
     },
     async created() {
       await this.getStatisticData();
-      this.tabArr = this.statistData
-      this.curTab = Object.values(this.statistData)[0].checkStatusTag;
-      this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
-      useSearch();
+      this.tabArr = this.statistData;
+      this.init();
+    },
+    watch: {
+      '$route.query.checkStatusTag': {
+        handler(val) {
+          if (!val) {
+            this.init();
+          }
+        },
+      },
     },
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
+      init() {
+        this.curTab = this.$route.query.checkStatusTag || Object.values(this.statistData)[0].checkStatusTag;
+        this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
+        useSearch();
+      },
       tabClick() {
         this.$store.dispatch(`common/defaultQuery`, { checkStatusTag: this.curTab });
         useSearch({ ...this.searchRef.formData.data, checkStatusTag: this.curTab });
+        this.$router.replace({
+          query: {
+            checkStatusTag: this.curTab,
+          },
+        });
       },
     },
   };
