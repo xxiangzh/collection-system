@@ -46,8 +46,13 @@
       handleEvent(type, val) {
         switch (type) {
           case 'agreeDate':
-            this.formData.data.agreeDateStart = val[0];
-            this.formData.data.agreeDateEnd = val[1];
+            if (!val) {
+              this.formData.data.agreeDateStart = undefined;
+              this.formData.data.agreeDateEnd = undefined;
+            } else {
+              this.formData.data.agreeDateStart = val[0];
+              this.formData.data.agreeDateEnd = val[1];
+            }
             break;
           default:
             break;
