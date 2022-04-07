@@ -56,9 +56,14 @@
       </el-form>
     </div>
     <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
-      <el-button type="primary" @click="formData.amount && handleClick('save')" :disabled="!formData.amount" v-preventReClick
-        >确定</el-button
+      <el-button
+        type="primary"
+        @click="formData.amount && handleClick('save')"
+        :disabled="!formData.amount || Number(formData.amount) === 0"
+        v-preventReClick
       >
+        确定
+      </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -120,9 +125,6 @@
           if (val) {
             const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
             this.balance = Number(data.advanceAccounts[0].balance);
-            console.log(this.balance);
-            console.log(Number(this.formData.amount));
-            console.log(this.dialogData.data.totalPendingAmount);
             this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
           }
         },
@@ -147,15 +149,17 @@
         switch (evName) {
           case 'save':
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              const status = await this.createBill();
-              if (status === 'success') {
-                this.$message.success('支付成功');
-                this.getTableData();
-                this.$emit('after');
-                this.$set(this.dialogData, 'show', false);
-              }
+              this.$refs.formData.validate(async (valid) => {
+                if (valid) {
+                  const status = await this.createBill();
+                  if (status === 'success') {
+                    this.$message.success('支付成功');
+                    this.getTableData();
+                    this.$set(this.dialogData, 'show', false);
+                  }
+                }
+              });
             } else {
-              this.$emit('after');
               this.$set(this.dialogData, 'show', false);
             }
             break;
