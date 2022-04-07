@@ -12,7 +12,8 @@ const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
   await clearPending();
-  if (to.name === 'templatePrint') {
+  if (to.name === 'templatePrint' || from.path === to.path) {
+    // templatePrint || 路由不变切换时（例如只增加地址参数）
     next();
   } else {
     store.commit(`common/${SET_SEARCH_KEYS}`, {});
