@@ -256,15 +256,15 @@
             projectId: this.formData.data.projectId,
             relations: relations.map((item) => {
               return {
+                ...item,
                 isCustomer: true,
                 isEnabled: true,
                 validStartTime: item.startDate,
                 validEndTime: item.endDate,
-                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId].type,
+                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId]?.type,
                 name: item.ownerName,
                 spaceId: item.chargeObjectId,
                 spaceType: item.chargeObjectType,
-                ...item,
               };
             }),
           };
@@ -274,6 +274,15 @@
             const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
             this.formData.data.renterId = data.id;
           } else {
+            // 如果不是，则需调用关联接口
+            rentForm.relations = rentForm.relations.map((item) => {
+              return {
+                ...item,
+                projectId: this.formData.data.projectId,
+                renterId: this.formData.data.renterId,
+                type: 'RENTER', // 统一
+              };
+            });
             await CommonApi.coreApi(rentForm, 'renterAppend');
           }
 
