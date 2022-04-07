@@ -12,8 +12,8 @@ export async function batchTableList(params) {
     }
   });
 }
-export async function batchSave(params) {
-  const { data } = await Api.baseApi({ ...params, adjustRatio: params?.adjustRatio / 100 }, 'batchSave');
+export async function batchSave(params, option) {
+  const { data } = await Api.baseApi({ ...params, adjustRatio: params?.adjustRatio / 100 }, 'batchSave', option);
   Message.success('应收批量调整成功');
   return data;
 }

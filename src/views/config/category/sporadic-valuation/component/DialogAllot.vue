@@ -172,7 +172,8 @@
             break;
           case 'save':
             row.isSave = false;
-            handleUpdateProject(row);
+            await handleUpdateProject(row);
+            this.getTableList();
             break;
           case 'delete':
             await handleDeleteProject({ ids: [row.id] });

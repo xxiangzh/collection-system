@@ -178,7 +178,6 @@
     computed: {},
     async mounted() {
       this.priceList = await useDictionary('PFLTTP');
-      console.log(this.priceList, 'this.priceList');
     },
     methods: {
       // 当是否浮动和是否开票为否时，不传值
