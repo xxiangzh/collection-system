@@ -1,7 +1,7 @@
 <template>
   <div class="print-template-dom">
-    <div v-html="htmlContent"></div>
-    <el-empty v-if="!htmlContent" description="暂无数据"></el-empty>
+    <div v-if="htmlContent" id="checkPageCompleteJs" v-html="htmlContent"></div>
+    <el-empty v-else description="暂无数据"></el-empty>
     <!-- <div class="printArea" style="margin-top: 10px; height: auto">
       <div class="container-fluid receipt-box">
         <div class="TopHead">
