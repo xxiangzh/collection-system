@@ -79,7 +79,7 @@
             minWidth: '100',
           },
           {
-            label: '财务编号',
+            label: '业务编号',
             prop: 'serialNo',
             minWidth: '100',
             showOverflowTooltip: true,

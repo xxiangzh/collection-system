@@ -210,7 +210,7 @@
             if (item[this.childrenProp] && item[this.childrenProp].length > 0) {
               getChecked(item[this.childrenProp]);
             } else {
-              checks.push(item.key);
+              checks.push(item[this.keyProp]);
             }
           });
         };

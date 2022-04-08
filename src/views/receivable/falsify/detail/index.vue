@@ -128,7 +128,7 @@
       async getSelect() {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'feeList',
-          params: { projectId: useProject().projectId },
+          params: { projectId: useProject().projectId, queryIsRelation: true, orderBuzCode: undefined },
         });
       },
       async handleEvent(ev, el) {
@@ -136,7 +136,7 @@
           case 'projectId':
             this.listTypeInfo.feeList = await this.getSelectData({
               apiName: 'feeList',
-              params: { projectId: el },
+              params: { projectId: el, queryIsRelation: true, orderBuzCode: undefined },
             });
             break;
           default:
