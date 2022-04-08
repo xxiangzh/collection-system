@@ -26,7 +26,6 @@
           :data="filteredData"
           :node-key="keyProp"
           show-checkbox
-          default-expand-all
           :default-checked-keys="checked"
           :filter-node-method="filterNode"
           :render-content="renderContent"

@@ -26,11 +26,9 @@
         @handleClick="handleClick"
       />
     </div>
-    <!-- <div class="table-content"> -->
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
       <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="setRadio">设置系数</el-button>
-      <!-- <el-button type="default" @click="handleBatchDelete">删除</el-button> -->
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -48,14 +46,15 @@
       :columns="columns"
       :data="tableData"
       :total="total"
-      :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       max-height="550"
+      :showPagination="false"
       @pageChange="getTableList"
       @handleClick="handleClick"
-      @selection-change="handleSelectRow"
     />
+    <!-- :listQuery.sync="params" -->
+    <!-- @selection-change="handleSelectRow" -->
     <object-add-dialog
       v-if="objectAddVisible"
       v-model="objectAddVisible"
@@ -74,8 +73,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { QUERY_DATA } from '@/store/Enums';
-  import { getTableData, delRelateItem } from '../../service/interactors';
+  import { getTableData } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
   import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
@@ -124,22 +122,8 @@
         totalAreas: 0,
         totalShareRatioBase: 0,
         isLoading: false,
-        params: QUERY_DATA,
+        // params: QUERY_DATA,
         columns: [],
-        operation: [
-          // {
-          //   label: '操作',
-          //   render: (h, { row }) => {
-          //     return (
-          //       <div>
-          //         <el-button type="delete" size="medium" on-click={() => this.handleClick('delete', [row])}>
-          //           删除
-          //         </el-button>
-          //       </div>
-          //     );
-          //   },
-          // },
-        ],
       };
     },
     watch: {
@@ -148,21 +132,34 @@
           switch (val) {
             case 'SHTYPE03': // 按户分摊"
             case 'SHTYPE02': // 按系数分摊
-              // this.columns = this.columns.concat(COLUMNS_HOME, this.operation);
-              this.columns = [...COLUMNS_HOME, ...this.operation];
+              this.columns = [...COLUMNS_HOME];
               break;
 
             case 'SHTYPE01': // 按面积分摊
               console.log('SHTYPE01');
-              this.columns = [...COLUMNS_AREA, ...this.operation];
+              this.columns = [...COLUMNS_AREA];
               break;
             case 'SHTYPE04': // 按户表用量分摊
-              this.columns = [...COLUMNS_LIST_USAGE, ...this.operation];
+              this.columns = [...COLUMNS_LIST_USAGE];
               break;
 
             default:
               break;
           }
+        },
+        immediate: true,
+      },
+      'formData.data.buildingId': {
+        handler(val) {
+          if (!val) {
+            this.listTypeInfo.floorList = [];
+          }
+          OBJECT_LIST.map((item) => {
+            if (item.value === 'roomNo') {
+              item.el.disabled = !val;
+            }
+            return item;
+          });
         },
         immediate: true,
       },
@@ -179,14 +176,15 @@
         };
         this.getTableList();
         await this.getBuildingList();
-        // await this.getFloorList();
       },
 
       async getTableList(pageParams = {}) {
         const params = {
-          ...this.params,
+          // ...this.params,
           ...pageParams,
           ...this.formData.data,
+          pageNo: 1,
+          pageSize: 100000, // 与后端沟通，先将pageSize设置为100000，模拟去除分页
         };
         this.isLoading = true;
         const { records, total, totalAreas, totalShareRatioBase } = await getTableData(params, 'getRelatedObjPage');
@@ -214,29 +212,8 @@
       },
 
       setRadio() {
-        if (this.selectRows.length === 0) {
-          this.$message.warning('请先勾选需要设置的分摊对象！');
-          return;
-        }
+        this.selectRows = this.tableData;
         this.radioVisible = true;
-      },
-
-      // 批量删除
-      handleBatchDelete() {
-        if (!this.selectRows.length) {
-          this.$message.warning('请选择要删除的数据');
-          return;
-        }
-        this.handleDeleteRow(this.selectRows);
-      },
-
-      // 删除和批量删除
-      async handleDeleteRow(row = []) {
-        const ids = row.map((item) => {
-          return item.id;
-        });
-        await delRelateItem({ ids }, 'deleteRelatedObj');
-        await this.getTableList();
       },
 
       // 获取楼栋列表
@@ -272,7 +249,7 @@
       },
 
       // 统一事件
-      async handleClick(evName, row) {
+      async handleClick(evName) {
         switch (evName) {
           case 'search':
             this.getTableList();
@@ -281,11 +258,7 @@
             await this.formData.ref.resetFields();
             await this.getTableList();
             break;
-          case 'delete':
-            this.handleDeleteRow(row);
-            break;
           case 'cancel':
-            // this.formData.ref.resetFields();
             this.$emit('input', false);
             break;
           default:

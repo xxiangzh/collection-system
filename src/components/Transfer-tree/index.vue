@@ -1,8 +1,8 @@
 <!--
  * @Author: wyf
  * @Date: 2022-03-31 10:12:17
- * @LastEditTime: 2022-04-01 15:48:23
- * @LastEditors: 
+ * @LastEditTime: 2022-04-08 10:08:57
+ * @LastEditors: Please set LastEditors
  * @Description: el-transfer 和 el-tree 组合的树形穿梭框
 -->
 <template>
@@ -22,20 +22,20 @@
       <el-button
         type="primary"
         :class="['el-transfer__button', hasButtonTexts ? 'is-with-texts' : '']"
-        @click.native="addToLeft"
-        :disabled="rightChecked.length === 0"
-      >
-        <i class="el-icon-arrow-left"></i>
-        <span v-if="buttonTexts[0] !== undefined">{{ buttonTexts[0] }}</span>
-      </el-button>
-      <el-button
-        type="primary"
-        :class="['el-transfer__button', hasButtonTexts ? 'is-with-texts' : '']"
         @click.native="addToRight"
         :disabled="leftChecked.length === 0"
       >
         <span v-if="buttonTexts[1] !== undefined">{{ buttonTexts[1] }}</span>
         <i class="el-icon-arrow-right"></i>
+      </el-button>
+      <el-button
+        type="primary"
+        :class="['el-transfer__button', hasButtonTexts ? 'is-with-texts' : '']"
+        @click.native="addToLeft"
+        :disabled="rightChecked.length === 0"
+      >
+        <i class="el-icon-arrow-left"></i>
+        <span v-if="buttonTexts[0] !== undefined">{{ buttonTexts[0] }}</span>
       </el-button>
     </div>
     <transfer-panel

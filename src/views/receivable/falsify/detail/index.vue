@@ -1,6 +1,11 @@
 <template>
   <div>
-    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      @handleEvent="handleEvent"
+    />
     <div class="table-content">
       <page-operation :params="exportParams" />
       <page-table @action="handleTable" />
@@ -125,6 +130,18 @@
           apiName: 'feeList',
           params: { projectId: useProject().projectId },
         });
+      },
+      async handleEvent(ev, el) {
+        switch (ev) {
+          case 'projectId':
+            this.listTypeInfo.feeList = await this.getSelectData({
+              apiName: 'feeList',
+              params: { projectId: el },
+            });
+            break;
+          default:
+            break;
+        }
       },
     },
   };

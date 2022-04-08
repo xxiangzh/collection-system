@@ -59,13 +59,13 @@ const server = axios.create({
   // 跨域请求时是否需要使用凭证
   withCredentials: true,
   // 设置超时时间
-  timeout: 10 * 1000,
+  timeout: 60 * 1000,
   // 使用async-await，处理reject情况较为繁琐，所以全部返回resolve，在业务代码中处理异常
   validateStatus() {
     return true;
   },
   // 设置全局请求次数
-  retry: 3,
+  retry: 2,
   // 设置全局请求间隙
   retryDelay: 1000,
 });

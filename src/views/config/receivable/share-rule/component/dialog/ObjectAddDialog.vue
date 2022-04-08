@@ -112,23 +112,15 @@
       },
       'formData.data.buildingId': {
         handler(val) {
-          if (val) {
-            // this.getFloorList();
-            console.log(val, 'true');
-            OBJECT_ADD_LIST.map((item) => {
-              if (item.value === 'roomNo') {
-                item.el.disabled = false;
-              }
-              return item;
-            });
-          } else {
-            OBJECT_ADD_LIST.map((item) => {
-              if (item.value === 'roomNo') {
-                item.el.disabled = true;
-              }
-              return item;
-            });
+          if (!val) {
+            this.listTypeInfo.floorList = [];
           }
+          OBJECT_ADD_LIST.map((item) => {
+            if (item.value === 'roomNo') {
+              item.el.disabled = !val;
+            }
+            return item;
+          });
         },
         immediate: true,
       },
