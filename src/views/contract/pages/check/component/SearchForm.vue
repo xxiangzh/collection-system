@@ -46,11 +46,11 @@
         switch (type) {
           case 'agreeDate':
             if (!val) {
-              this.formData.data.agreeDateStart = undefined;
-              this.formData.data.agreeDateEnd = undefined;
+              this.$refs.search.formData.data.agreeDateStart = undefined;
+              this.$refs.search.formData.data.agreeDateEnd = undefined;
             } else {
-              this.formData.data.agreeDateStart = val[0];
-              this.formData.data.agreeDateEnd = val[1];
+              this.$refs.search.formData.data.agreeDateStart = val[0];
+              this.$refs.search.formData.data.agreeDateEnd = val[1];
             }
             break;
           default:
