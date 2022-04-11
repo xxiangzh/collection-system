@@ -184,6 +184,11 @@
           this.listTypeInfoList.tenantList = { ...this.cacheTenantList, ...tList };
         },
       },
+      'formData.data.renterId': {
+        handler() {
+          this.formData.ref.ContractBasicMessage.validateField('renterId');
+        },
+      },
       'listTypeInfoList.tenantList': {
         handler(val) {
           this.$set(this.formData.listTypeInfoList, 'tenantList', deepClone(val));

@@ -48,7 +48,7 @@
           <template slot="append">日</template>
         </el-input>
       </template>
-      <template v-slot:form-penalRate>
+      <template v-slot:form-penalRatePercent>
         <el-input
           :disabled="$route.meta.typeName === 'detail'"
           placeholder="请输入违约金比例"
@@ -59,6 +59,9 @@
               if (!(val > 100000000)) {
                 $set(formData.data, 'penalRate', parseFloat(val) / 100);
                 $set(formData.data, 'penalRatePercent', val);
+              } else {
+                $set(formData.data, 'penalRate', '');
+                $set(formData.data, 'penalRatePercent', '');
               }
             }
           "
