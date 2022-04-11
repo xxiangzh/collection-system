@@ -119,6 +119,8 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     label: '业务员',
     value: 'businessEmployeeId',
     type: 'select',
+    required: true,
+    event: 'businessEmployeeId',
     list: 'employeeList',
     defaultProps: {
       label: 'name',
@@ -178,7 +180,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
   },
   {
     label: '违约金比例',
-    value: 'penalRate',
+    value: 'penalRatePercent',
     type: 'slot',
     required: true,
   },
