@@ -179,7 +179,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
   },
   {
     label: '违约金比例',
-    value: 'penalRate',
+    value: 'penalRatePercent',
     type: 'slot',
     required: true,
   },
