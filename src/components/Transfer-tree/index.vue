@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2022-03-31 10:12:17
- * @LastEditTime: 2022-04-08 10:08:57
+ * @LastEditTime: 2022-04-11 18:28:42
  * @LastEditors: Please set LastEditors
  * @Description: el-transfer 和 el-tree 组合的树形穿梭框
 -->
@@ -158,6 +158,7 @@
           return list.filter((item) => {
             if (item[this.props.children] && item[this.props.children].length > 0) {
               item[this.props.children] = filterData(item.children);
+              return item[this.props.children].some((child) => this.value.indexOf(child[this.props.key]) === -1);
             }
             return this.value.indexOf(item[this.props.key]) === -1;
           });

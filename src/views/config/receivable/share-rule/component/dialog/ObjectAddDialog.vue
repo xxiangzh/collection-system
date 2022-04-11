@@ -171,7 +171,6 @@
           });
         };
         relationFilter(data);
-        console.log(this.relationList, 'this.relationList');
         this.unRelationList = data;
 
         this.isLoading = false;
