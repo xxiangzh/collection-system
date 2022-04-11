@@ -119,6 +119,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     label: '业务员',
     value: 'businessEmployeeId',
     type: 'select',
+    required: true,
     event: 'businessEmployeeId',
     list: 'employeeList',
     defaultProps: {
