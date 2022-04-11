@@ -98,10 +98,13 @@
                   text = '未到生成应收日';
                   break;
                 case 1:
-                  text = '';
+                  text = '未缴费';
                   break;
                 case 2:
                   text = row.payDate;
+                  break;
+                case 3:
+                  text = '未缴清';
                   break;
                 default:
                   break;
