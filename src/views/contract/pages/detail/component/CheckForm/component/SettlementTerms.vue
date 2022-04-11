@@ -7,6 +7,7 @@
       :field-list="fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
+      @handleEvent="handleEvent"
       inline
       label-width="140px"
       label-position="top"
@@ -51,12 +52,15 @@
         <el-input
           :disabled="$route.meta.typeName === 'detail'"
           placeholder="请输入违约金比例"
-          type="number"
           :value="formData.data.penalRatePercent"
+          v-inputLimit="{ limit: 2, type: '+' }"
           @input="
-            (val) =>
-              val.length < 9 &&
-              ($set(formData.data, 'penalRate', parseFloat(val) / 100), $set(formData.data, 'penalRatePercent', val))
+            (val) => {
+              if (!(val > 100000000)) {
+                $set(formData.data, 'penalRate', parseFloat(val) / 100);
+                $set(formData.data, 'penalRatePercent', val);
+              }
+            }
           "
         >
           <template slot="append">%</template>
@@ -117,7 +121,7 @@
               ...this.formData.data,
               partaCompanyId: partaDetailsData.data.parentId,
               partaCompanyName: partaDetailsData.data.parentName,
-              businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
+              // businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
             });
           } else {
             this.listTypeInfoList.employeeList = [];
@@ -126,6 +130,7 @@
               partaCompanyId: '',
               partaCompanyName: '',
               businessEmployeeId: '',
+              businessEmployeeName: '',
             });
           }
           this.$nextTick(() => {
@@ -193,6 +198,22 @@
               }
         );
         this.$nextTick(() => this.formData.ref.SettlementTerms.clearValidate());
+      },
+      /**
+       * @businessEmployeeId 选择业务员，传businessEmployeeName
+       */
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'businessEmployeeId':
+            this.$set(
+              this.formData.data,
+              'businessEmployeeName',
+              val ? this.listTypeInfoList.employeeList.find((i) => i.id === val).name : ''
+            );
+            break;
+          default:
+            break;
+        }
       },
     },
   };
