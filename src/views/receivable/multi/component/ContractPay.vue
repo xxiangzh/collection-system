@@ -113,6 +113,7 @@
             break;
           case 'cancel':
             this.$refs.formData.resetFields();
+            this.formData = {};
             this.$set(this.dialogData, 'show', false);
             break;
           default:
