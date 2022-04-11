@@ -1,11 +1,6 @@
 <template>
   <div>
-    <search-form-prefix
-      :field-list="formData.fieldList"
-      :list-type-info="listTypeInfo"
-      :data="formData.data"
-      @handleEvent="handleEvent"
-    />
+    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <div class="table-content">
       <page-operation :params="exportParams" />
       <page-table @action="handleTable" />
@@ -127,22 +122,22 @@
       // 获取下拉框数据
       async getSelect() {
         this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'feeList',
-          params: { projectId: useProject().projectId, queryIsRelation: true, orderBuzCode: undefined },
+          apiName: 'normalProductList',
+          params: { projectId: useProject().projectId },
         });
       },
-      async handleEvent(ev, el) {
-        switch (ev) {
-          case 'projectId':
-            this.listTypeInfo.feeList = await this.getSelectData({
-              apiName: 'feeList',
-              params: { projectId: el, queryIsRelation: true, orderBuzCode: undefined },
-            });
-            break;
-          default:
-            break;
-        }
-      },
+      // async handleEvent(ev, el) {
+      //   switch (ev) {
+      //     case 'projectId':
+      //       this.listTypeInfo.feeList = await this.getSelectData({
+      //         apiName: 'feeList',
+      //         params: { projectId: el, queryIsRelation: true, orderBuzCode: undefined },
+      //       });
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // },
     },
   };
 </script>
