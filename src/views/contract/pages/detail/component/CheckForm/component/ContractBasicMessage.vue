@@ -186,7 +186,7 @@
       },
       'formData.data.renterId': {
         handler() {
-          this.formData.ref.ContractBasicMessage.validateField('renterId');
+          this.$nextTick(() => this.formData.ref.ContractBasicMessage.validateField('renterId'));
         },
       },
       'listTypeInfoList.tenantList': {
