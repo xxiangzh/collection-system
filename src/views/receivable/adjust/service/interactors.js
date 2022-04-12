@@ -5,7 +5,9 @@ import Api from './api';
 export async function batchTableList(params) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTableList');
+      console.log(params);
+      const { data } = await Api.baseApi({ ...params }, 'batchTableList');
+      console.log(data, 'data');
       resolve(data);
     } catch (error) {
       reject(error);
@@ -18,7 +20,7 @@ export async function batchSave(params, option) {
   return data;
 }
 export async function batchTotal(params) {
-  const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTotal');
+  const { data } = await Api.baseApi({ ...params }, 'batchTotal');
   return data?.totalAmount || 0;
 }
 

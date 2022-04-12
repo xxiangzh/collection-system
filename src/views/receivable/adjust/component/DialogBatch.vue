@@ -18,7 +18,7 @@
           :rules="formData.rules"
           :list-type-info="listTypeInfo"
           :btnList="formData.btnList"
-          @handleClick="getTableList"
+          @handleClick="handleClick"
           label-width="140px"
           inline
           label-position="top"
@@ -171,7 +171,7 @@
         this.total = data.total;
         this.tableData = data.records;
         this.isLoading = false;
-        this.amount = await batchTotal(this.form);
+        this.amount = await batchTotal({ ...this.form, ...this.params });
       },
       async handleClick(evName) {
         switch (evName) {
@@ -198,6 +198,9 @@
           case 'cancel':
             this.formData.ref.resetFields();
             this.$emit('input', false);
+            break;
+          case 'search':
+            this.getTableList();
             break;
           default:
             break;
