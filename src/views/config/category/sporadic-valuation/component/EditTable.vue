@@ -230,7 +230,11 @@
             this.$message.warning('上限不能小于下限');
             return;
           }
-          if (row.valuationType === 'FIXED' && (row.minAmount < row.floatLowLimit || row.minAmount > row.floatUpLimit)) {
+          if (
+            row.minAmount &&
+            Number(row.minAmount) !== 0 &&
+            (row.minAmount < row.floatLowLimit || row.minAmount > row.floatUpLimit)
+          ) {
             this.$message.warning(`最低价${row.minAmount}应大于下限且小于上限`);
             return;
           }
