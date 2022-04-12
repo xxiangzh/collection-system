@@ -41,7 +41,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData';
+  // import { useDictionary } from '@/hooks/data/useDictsData';
   import { deepClone } from '@/utils/util';
   import CommonApi from '@/views/contract/service/api';
   import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
@@ -136,14 +136,14 @@
       this.tabArr = TAB_ARR[curType ?? this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
       this.getList();
-      const chargeObjectList = await useDictionary('SPTPE');
-      this.tabArr = this.tabArr.map((item) => {
-        const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
-        return {
-          ...item,
-          valueType: Object.values(chargeObjectList)[index]?.value,
-        };
-      });
+      // const chargeObjectList = await useDictionary('SPTPE');
+      // this.tabArr = this.tabArr.map((item) => {
+      //   const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
+      //   return {
+      //     ...item,
+      //     valueType: Object.values(chargeObjectList)[index]?.value,
+      //   };
+      // });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
