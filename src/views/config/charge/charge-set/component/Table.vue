@@ -59,13 +59,10 @@
       };
     },
     created() {
-      this.getTableList();
+      this.getTableData();
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      // async getTableList() {
-      //   this.tableData = await this.getTableData();
-      // },
       handleCommand({ row, clickKey }) {
         this.$emit('action', clickKey, row);
       },
