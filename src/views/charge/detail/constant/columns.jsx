@@ -145,7 +145,8 @@ export default {
                 row.isBlue ||
                 row.isRedHedged ||
                 row.payChannel === 'DEDUCT_BALANCE' ||
-                row.disabledRed // 请求返回之前禁用按钮
+                row.disabledRed || // 请求返回之前禁用按钮
+                row.orderType === 'ADVANCE'
               }
               on-click={() => vm.$emit('action', 'red', row)}
             >
