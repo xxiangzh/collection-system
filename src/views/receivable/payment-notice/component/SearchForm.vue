@@ -34,6 +34,17 @@
                 clearable: true,
               },
             },
+            {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              hidden: true,
+              el: {
+                clearable: true,
+                type: 'month',
+                'value-format': 'yyyy-MM',
+              },
+            },
           ],
         },
       };
