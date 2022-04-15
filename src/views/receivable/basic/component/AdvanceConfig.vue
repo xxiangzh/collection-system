@@ -167,7 +167,7 @@
       );
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
-        i.amount = i.arrears ? i.arrears : 0;
+        i.amount = !i.isGeneral && i.arrears ? i.arrears : 0;
         i.receivableAmount = 0;
         return i;
       });
@@ -208,7 +208,7 @@
       },
       handleInputGeneralChange(val, row) {
         row.amount = Big(val || 0)
-          .add(row.arrears || 0)
+          // .add(row.arrears || 0)
           .toNumber()
           .toFixed(2);
         this.countTotalAmount();
