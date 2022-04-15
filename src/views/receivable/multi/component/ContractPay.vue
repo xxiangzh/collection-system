@@ -74,12 +74,10 @@
         handler(val) {
           switch (val) {
             case 'ALL':
-              this.formData.amount = Number(
-                (this.dialogData.data.totalData.amountTotal + this.dialogData.data.totalData.penalTotal).toPrecision(12)
-              );
+              this.formData.amount = this.dialogData.data.totalData.amountTotal;
               break;
             case 'BASE':
-              this.formData.amount = this.dialogData.data.totalData.amountTotal;
+              this.formData.amount = this.dialogData.data.totalData.baseTotal;
               break;
             case 'PENAL':
               this.formData.amount = this.dialogData.data.totalData.penalTotal;
@@ -115,6 +113,7 @@
             break;
           case 'cancel':
             this.$refs.formData.resetFields();
+            this.formData = {};
             this.$set(this.dialogData, 'show', false);
             break;
           default:

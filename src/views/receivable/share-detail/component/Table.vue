@@ -8,10 +8,10 @@
 -->
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       分摊明细 <span>{{ total || 0 }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       border
       :columns="columns"

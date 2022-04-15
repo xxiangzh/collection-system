@@ -118,6 +118,15 @@
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.endDate ? diffDate(val, row.endDate).str : '');
                   }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.endDate && time.getTime() > new Date(row.endDate).getTime())
+                      );
+                    },
+                  }}
                 />
               </el-form-item>
             ),
@@ -147,6 +156,15 @@
                   onInput={(val) => {
                     this.$set(row, column.property, val);
                     this.$set(row, 'termStr', val && row.startDate ? diffDate(row.startDate, val).str : '');
+                  }}
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return (
+                        time.getTime() < new Date(this.formData.data.startDate).getTime() ||
+                        time.getTime() > new Date(this.formData.data.endDate).getTime() ||
+                        (row.startDate && time.getTime() < new Date(row.startDate).getTime())
+                      );
+                    },
                   }}
                 />
               </el-form-item>
@@ -178,6 +196,7 @@
                   onChange={(val) => {
                     this.$set(row, column.property, val);
                     this.$set(row, 'totalPrice', '');
+                    this.$set(row, 'usageOrArea', row.feeType !== 2 ? '' : row.buildArea ? row.buildArea : row.usageOrArea);
                   }}
                 >
                   {CALCULATE_WAY.map((item) => (
@@ -242,7 +261,6 @@
             prop: 'usageOrArea',
             width: 150,
             render: (h, { $index, row, column }) => {
-              this.$set(row, column.property, row.feeType !== 2 ? '' : row.buildArea);
               return row.feeType === 2 ? (
                 <el-form-item
                   prop={`items.${$index}.${column.property}`}

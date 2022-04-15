@@ -21,6 +21,7 @@
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
+  import { deepClone } from '@/utils/util';
   import { FIELD_LIST } from './searchFields';
 
   export default {
@@ -89,7 +90,7 @@
       ];
 
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
-      this.initParams = JSON.parse(JSON.stringify(this.formData.data));
+      this.initParams = deepClone(this.formData.data);
       this.init();
     },
     watch: {
@@ -168,8 +169,7 @@
             // 重置
             await this.formData.ref.resetFields();
             // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
-            this.formData.data = this.initParams;
-            console.log(this.formData.data, 'reset');
+            this.formData.data = deepClone(this.initParams);
             const result = await resetSearch(this.formData.data, this.initProjectId);
             // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});

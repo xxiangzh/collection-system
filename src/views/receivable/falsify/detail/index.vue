@@ -126,6 +126,18 @@
           params: { projectId: useProject().projectId },
         });
       },
+      // async handleEvent(ev, el) {
+      //   switch (ev) {
+      //     case 'projectId':
+      //       this.listTypeInfo.feeList = await this.getSelectData({
+      //         apiName: 'feeList',
+      //         params: { projectId: el, queryIsRelation: true, orderBuzCode: undefined },
+      //       });
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // },
     },
   };
 </script>

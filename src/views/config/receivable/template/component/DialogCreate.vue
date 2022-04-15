@@ -18,14 +18,18 @@
       @handleClick="handleClick"
     >
       <template v-slot:form-file>
-        <input
-          ref="upfile"
-          name="upfile"
-          type="file"
-          multiple="multiple"
-          :disabled="Boolean(formData.data.tplContentHtml)"
-          @change="uploadFile"
-        />
+        <el-upload
+          action="#"
+          :http-request="handleFileSuccess"
+          accept=".html"
+          :file-list="fileList"
+          :limit="1"
+          :style="{ width: '200px' }"
+          :before-upload="beforeAvatarUpload"
+        >
+          <el-button size="small">选取文件</el-button>
+          <div slot="tip" class="el-upload__tip">只能上传单个html文件</div>
+        </el-upload>
       </template>
     </elm-form>
     <!-- <el-input v-model="formData.data.file" /> -->
@@ -53,7 +57,7 @@
         listTypeInfo: {
           templateTypeList: TEMPLATE_TYPE_LIST,
         },
-        file: '', // 上传的文件（从文件中获取tplContentJson）
+        fileList: [], // 上传的文件列表
         formData: {
           ref: null,
           data: {
@@ -122,13 +126,21 @@
     },
     mounted() {
       if (this.dialogData?.isEdit) {
-        const { name, type, contentHtml: tplContentHtml } = this.dialogData.data;
+        const { name, type, contentHtml: tplContentHtml, fileName } = this.dialogData.data;
         this.formData.data = {
           ...this.formData.data,
           name,
           type,
           tplContentHtml,
         };
+        if (tplContentHtml) {
+          this.fileList = [
+            {
+              name: fileName || `${name}.html`,
+              url: '',
+            },
+          ];
+        }
       }
     },
     computed: {
@@ -140,17 +152,6 @@
     watch: {},
 
     methods: {
-      uploadFile() {
-        const file = this.$refs.upfile.files[0];
-        const reader = new FileReader();
-        reader.readAsText(file, 'utf-8');
-        reader.onload = () => {
-          this.$nextTick(() => {
-            this.formData.data.file = reader.result;
-            this.formData.data.tplContentHtml = reader.result;
-          });
-        };
-      },
       ...mapActions('table', ['getTableData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
@@ -158,6 +159,26 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      beforeAvatarUpload(file) {
+        const fileName = file.name.substring(file.name.lastIndexOf('.') + 1);
+        if (fileName !== 'html') {
+          this.$message.warning('只能上传html文件');
+          return false;
+        }
+      },
+      handleFileSuccess({ file }) {
+        const reader = new FileReader();
+        reader.readAsText(file, 'utf-8');
+        reader.onload = () => {
+          this.$nextTick(() => {
+            console.log(reader, 'reader.result');
+            console.log(file, 'reader.result');
+            this.formData.data.file = reader.result;
+            this.formData.data.tplContentHtml = reader.result;
+            this.formData.data.fileName = file.name;
+          });
+        };
+      },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
@@ -165,7 +186,7 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 if (!this.formData.data.file) {
-                  this.$message.error('请先上传文件');
+                  this.$message.warning('上传文件为空');
                   return;
                 }
                 if (this.dialogData?.isEdit) {

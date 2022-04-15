@@ -228,7 +228,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),

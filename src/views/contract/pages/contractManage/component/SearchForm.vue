@@ -5,6 +5,7 @@
     :data="formData.data"
     :initSearch="false"
     :initProjectId="true"
+    ref="search"
     @handleEvent="handleEvent"
   />
 </template>
@@ -46,8 +47,13 @@
       handleEvent(type, val) {
         switch (type) {
           case 'agreeDate':
-            this.$set(this.formData.data, 'agreeDateStart', val[0]);
-            this.$set(this.formData.data, 'agreeDateEnd', val[1]);
+            if (!val) {
+              this.$refs.search.formData.data.agreeDateStart = undefined;
+              this.$refs.search.formData.data.agreeDateEnd = undefined;
+            } else {
+              this.$refs.search.formData.data.agreeDateStart = val[0];
+              this.$refs.search.formData.data.agreeDateEnd = val[1];
+            }
             break;
           default:
             break;

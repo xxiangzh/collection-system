@@ -41,7 +41,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData';
+  // import { useDictionary } from '@/hooks/data/useDictsData';
   import { deepClone } from '@/utils/util';
   import CommonApi from '@/views/contract/service/api';
   import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
@@ -103,19 +103,21 @@
           case '1':
             this.formData.fieldList = FIELD_PUBLIC_LIST;
             this.columns = [...this.basicColumns, ...PUBLIC_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId, manageAttribute: 'MANAGED' };
             break;
           case '2':
             this.formData.fieldList = FIELD_BUSINESS_LIST;
             this.columns = [...this.basicColumns, ...BUSINESS_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId };
             break;
           case '3':
             this.formData.fieldList = FIELD_PLAN_LIST;
             this.columns = [...this.basicColumns, ...PLAN_COLUMNS];
+            this.formData.data = { projectId: this.projectId, contractId: this.contractId };
             break;
           default:
             break;
         }
-        this.formData.data = { projectId: this.projectId, contractId: this.contractId };
         this.searchFunc(this.formData.data);
       },
     },
@@ -134,14 +136,14 @@
       this.tabArr = TAB_ARR[curType ?? this.$route.meta.activeMenu];
       this.curTab = this.tabArr[0].value;
       this.getList();
-      const chargeObjectList = await useDictionary('SPTPE');
-      this.tabArr = this.tabArr.map((item) => {
-        const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
-        return {
-          ...item,
-          valueType: Object.values(chargeObjectList)[index].value,
-        };
-      });
+      // const chargeObjectList = await useDictionary('SPTPE');
+      // this.tabArr = this.tabArr.map((item) => {
+      //   const index = Object.values(chargeObjectList).findIndex((it) => item.label.indexOf(it.label) !== -1);
+      //   return {
+      //     ...item,
+      //     valueType: Object.values(chargeObjectList)[index]?.value,
+      //   };
+      // });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -253,3 +255,18 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  ::v-deep .el-dialog__body {
+    padding: 25px 40px !important;
+  }
+  ::v-deep .el-dialog__footer {
+    margin: 0;
+  }
+  ::v-deep .el-form-item {
+    &:first-child {
+      .el-form-item__label {
+        width: auto !important;
+      }
+    }
+  }
+</style>

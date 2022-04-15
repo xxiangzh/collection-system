@@ -19,13 +19,12 @@ const inputLimit = Vue.directive('inputLimit', {
     });
     target.addEventListener('input', (e) => {
       if (flag) {
-        if (e.target.value === '') {
+        if (e.target.value === '' || e.target.value === '.') {
           e.target.value = '';
         } else if (
           e.target.value.lastIndexOf('-') === e.target.value.indexOf('-') &&
           e.target.value.lastIndexOf('.') === e.target.value.indexOf('.') &&
           e.target.value.lastIndexOf('.') !== 1 &&
-          // eslint-disable-next-line no-nested-ternary
           Number.isNaN(Number(e.target.value))
         ) {
           e.target.value = type === '+-' ? e.target.value.replace(/[^\-?\d.]/g, '') : formatDecimal(e.target.value, limit, type);
@@ -53,7 +52,7 @@ const inputLimit = Vue.directive('inputLimit', {
         } else if (e.target.value === '-0') {
           e.target.value = 0;
         } else if (e.target.value.indexOf('.') !== -1 && e.target.value.split('.')[1].length === 0) {
-          // eslint-disable-next-line
+          /* eslint-disable prefer-destructuring */
           e.target.value = e.target.value.split('.')[0];
         }
         setTimeout(function () {

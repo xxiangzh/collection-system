@@ -178,7 +178,6 @@
     computed: {},
     async mounted() {
       this.priceList = await useDictionary('PFLTTP');
-      console.log(this.priceList, 'this.priceList');
     },
     methods: {
       // 当是否浮动和是否开票为否时，不传值
@@ -206,29 +205,37 @@
         // 判断税率和编码是否有空值
         if (row.isOpenInvoice) {
           if (!row.taxRate) {
-            this.$message.error('请输入税率');
+            this.$message.warning('请输入税率');
             return;
           }
           if (!row.taxClassCode) {
-            this.$message.error('请输入税收分类编码');
+            this.$message.warning('请输入税收分类编码');
             return;
           }
         }
         if (row.isFloat) {
           if (!row.floatType) {
-            this.$message.error('请选择浮动方式');
+            this.$message.warning('请选择浮动方式');
             return;
           }
           if (!row.floatLowLimit && row.floatLowLimit !== 0) {
-            this.$message.error('请输入下限');
+            this.$message.warning('请输入下限');
             return;
           }
           if (!row.floatUpLimit && row.floatUpLimit !== 0) {
-            this.$message.error('请输入上限');
+            this.$message.warning('请输入上限');
             return;
           }
           if (row.floatUpLimit < row.floatLowLimit) {
-            this.$message.error('上限不能小于下限');
+            this.$message.warning('上限不能小于下限');
+            return;
+          }
+          if (
+            row.minAmount &&
+            Number(row.minAmount) !== 0 &&
+            (row.minAmount < row.floatLowLimit || row.minAmount > row.floatUpLimit)
+          ) {
+            this.$message.warning(`最低价${row.minAmount}应大于下限且小于上限`);
             return;
           }
         }
@@ -250,11 +257,11 @@
 
       floatLowLimitFn(row) {
         const percent = row.floatType === 'PERCENT' ? '%' : '';
-        return row.floatLowLimit ? row.floatLowLimit + percent : '-';
+        return row.floatLowLimit || `${row.floatLowLimit}` === '0' ? row.floatLowLimit + percent : '-';
       },
       floatUpLimitFn(row) {
         const percent = row.floatType === 'PERCENT' ? '%' : '';
-        return row.floatUpLimit ? row.floatUpLimit + percent : '-';
+        return row.floatUpLimit || `${row.floatUpLimit}` === '0' ? row.floatUpLimit + percent : '-';
       },
     },
   };

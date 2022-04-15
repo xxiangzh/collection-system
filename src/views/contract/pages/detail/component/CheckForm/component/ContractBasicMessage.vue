@@ -111,6 +111,7 @@
       return {
         isFirst: true,
         fieldList: FIELD_LIST_BASIC_MESSAGE,
+        cacheTenantList: {},
         listTypeInfoList: {
           projectList: {},
           tenantList: {},
@@ -150,6 +151,22 @@
           if (val) {
             this.$set(this.formData.data, 'startDate', formatTime(val[0]));
             this.$set(this.formData.data, 'endDate', formatTime(val[1]));
+            if (this.formData.data.items && this.formData.data.items.length > 0) {
+              this.formData.data.items.forEach((item, index) => {
+                if (
+                  new Date(item.startDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.startDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'startDate', '');
+                }
+                if (
+                  new Date(item.endDate).getTime() < new Date(val[0]).getTime() ||
+                  new Date(item.endDate).getTime() > new Date(val[1]).getTime()
+                ) {
+                  this.$set(this.formData.data.items[index], 'endDate', '');
+                }
+              });
+            }
           } else {
             this.formData.ref.ContractBasicMessage.validateField('startEndDate');
           }
@@ -164,7 +181,17 @@
                 keepRest: true,
               })
             : {};
-          this.listTypeInfoList.tenantList = { ...this.formData.data.tenantList, ...tList };
+          this.listTypeInfoList.tenantList = { ...this.cacheTenantList, ...tList };
+        },
+      },
+      'formData.data.renterId': {
+        handler() {
+          this.$nextTick(() => this.formData.ref.ContractBasicMessage.validateField('renterId'));
+        },
+      },
+      'listTypeInfoList.tenantList': {
+        handler(val) {
+          this.$set(this.formData.listTypeInfoList, 'tenantList', deepClone(val));
         },
       },
     },
@@ -193,7 +220,12 @@
         // 如果是续签或者变更时
         const disabledProps = new Set(['projectId', 'renterId', 'agreeDate']);
         this.fieldList = deepClone(this.fieldList).map((item) => {
-          if (disabledProps.has(item.value)) item.el.disabled = true;
+          if (disabledProps.has(item.value)) {
+            item.el = {
+              ...item.el,
+              disabled: true,
+            };
+          }
           return item;
         });
       }
@@ -268,15 +300,12 @@
             this.renterformData.ref.validate(async (valid) => {
               if (valid) {
                 const value = `cache-${Object.values(this.listTypeInfoList.tenantList).length}`;
-                this.listTypeInfoList.tenantList[value] = {
+                this.$set(this.listTypeInfoList.tenantList, value, {
                   ...this.renterformData.data,
                   label: this.renterformData.data.name,
                   value,
-                };
-                this.$set(this.formData.data, 'tenantList', {
-                  ...this.formData.data.tenantList,
-                  [value]: this.listTypeInfoList.tenantList[value],
                 });
+                this.cacheTenantList[value] = this.listTypeInfoList.tenantList[value];
                 this.$set(this.formData.data, 'renterId', value);
                 this.handleEvent('renterId', value);
                 this.handleClick('cancel');

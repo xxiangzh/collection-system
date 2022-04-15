@@ -56,10 +56,10 @@
     </el-dialog>
 
     <!-- 调整和减免 -->
-    <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @after="getTableList" />
+    <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @after="refreshDialog" />
 
     <!-- 合同缴费 -->
-    <ContractPay :dialogData="dialogContractPay" @after="getTableList" />
+    <ContractPay :dialogData="dialogContractPay" @after="refreshDialog" />
   </div>
 </template>
 
@@ -205,7 +205,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      disabled={!this.penalId}
+                      disabled={!row.penalId || !(Number(row.penalUnpaidAmount) > 0)}
                       on-click={() => {
                         this.dialogAdjustReduceData = {
                           show: true,
@@ -229,6 +229,7 @@
         totalData: {
           amountTotal: 0,
           penalTotal: 0,
+          baseTotal: 0,
         },
         multipleTable: [],
 
@@ -285,16 +286,27 @@
             detailList,
           };
         });
+        this.multipleTable = this.tableData.filter((v) =>
+          this.multipleTable.map((i) => i.contractPreviewId).includes(v.contractPreviewId)
+        );
         this.loading = false;
       },
       // 多选计算总额
       handleSelectionChange(rows) {
         this.multipleTable = rows;
+        // 总额计算
         this.totalData.amountTotal = Number(
           rows.reduce((pre, cur) => {
             return pre.plus(cur.unpaidAmount || 0);
           }, Big(0))
         );
+        // 基本费
+        this.totalData.baseTotal = Number(
+          rows.reduce((pre, cur) => {
+            return pre.plus(cur.baseUnpaidAmount || 0);
+          }, Big(0))
+        );
+        // 违约金
         this.totalData.penalTotal = Number(
           rows.reduce((pre, cur) => {
             return pre.plus(cur.penalUnpaidAmount || 0);
@@ -326,6 +338,11 @@
             }
           }
         }
+      },
+      // 请求之后刷新弹窗
+      async refreshDialog() {
+        await this.getTableList();
+        this.handleSelectionChange(this.multipleTable);
       },
     },
   };

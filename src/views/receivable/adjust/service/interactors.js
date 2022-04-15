@@ -5,20 +5,22 @@ import Api from './api';
 export async function batchTableList(params) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTableList');
+      console.log(params);
+      const { data } = await Api.baseApi({ ...params }, 'batchTableList');
+      console.log(data, 'data');
       resolve(data);
     } catch (error) {
       reject(error);
     }
   });
 }
-export async function batchSave(params) {
-  const { data } = await Api.baseApi({ ...params, adjustRatio: params?.adjustRatio / 100 }, 'batchSave');
+export async function batchSave(params, option) {
+  const { data } = await Api.baseApi({ ...params, adjustRatio: params?.adjustRatio / 100 }, 'batchSave', option);
   Message.success('应收批量调整成功');
   return data;
 }
 export async function batchTotal(params) {
-  const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTotal');
+  const { data } = await Api.baseApi({ ...params }, 'batchTotal');
   return data?.totalAmount || 0;
 }
 

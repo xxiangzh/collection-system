@@ -79,7 +79,8 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, numberToFixed } from '@/utils/util';
+  import { mapActions } from 'vuex';
+  import { formatTime, formatPrice } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -206,6 +207,7 @@
       }
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       proportionalCal(val, index) {
         if (val) {
           const days = new Date(
@@ -213,7 +215,7 @@
             new Date(this.form.startTime).getMonth() + 1,
             0
           ).getDate();
-          this.form.chargeProducts[index].amountNew = numberToFixed(
+          this.form.chargeProducts[index].amountNew = formatPrice(
             (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
             2
           );
@@ -284,6 +286,7 @@
                   this.isDisabled ? 'wholeCreate' : 'sectionCreate'
                 );
                 this.$message.success('生成成功');
+                this.getTableData();
                 this.$emit('input', false);
               }
             });
@@ -300,38 +303,49 @@
         switch (ev) {
           case 'endTime':
             const data = await fetch(this.form, 'detailFeeList');
-            if (data.length === 0) {
+            if (data.length === 0 || data.filter((item) => item.feeRuleId !== '5').length === 0) {
               this.$message.error('当前收费对象没有收费项');
-            }
-            this.form.chargeProducts = data.map((item, index) => {
-              const { amount, currentPeriodReading, usage } = item;
-              return {
-                ...item,
-                autoRatio: item?.autoRatio || false,
-                amountNew:
-                  this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+              this.form.chargeProducts = [];
+            } else {
+              this.form.chargeProducts = data.map((item, index) => {
+                const { amount, currentPeriodReading, usage } = item;
+                return {
+                  ...item,
+                  autoRatio: item?.autoRatio || false,
+                  amountNew: this.isDisabled
+                    ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                      ? this.form.chargeProducts[index].amountNew
+                      : amount
+                    : item.isEnergy
+                    ? 0
+                    : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
                     ? this.form.chargeProducts[index].amountNew
                     : amount,
-                currentPeriodReadingNew: currentPeriodReading,
-                usageNew: usage,
-              };
-            });
+                  currentPeriodReadingNew: currentPeriodReading,
+                  usageNew: usage,
+                };
+              });
+            }
             break;
           default:
             break;
         }
       },
       adjustMeter(item) {
-        this.dialogMeterShow = true;
-        this.uData = {
-          ...this.form,
-          ...this.updateRow,
-          ...item,
-          isDisabled: this.isDisabled,
-          currentPeriodReadingNew: '',
-          amountNew: '',
-          usageNew: '',
-        };
+        if (!this.isDisabled && !this.checkList.includes(item.id)) {
+          this.$message.warning('请先勾选收费项');
+        } else {
+          this.dialogMeterShow = true;
+          this.uData = {
+            ...this.form,
+            ...this.updateRow,
+            ...item,
+            currentPeriodReadingNew: '',
+            amountNew: '',
+            usageNew: '',
+            isDisabled: this.isDisabled,
+          };
+        }
       },
     },
   };

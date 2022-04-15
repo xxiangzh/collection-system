@@ -54,7 +54,7 @@
               },
             },
             {
-              label: '房间号',
+              label: '收费对象',
               value: 'roomNo',
               type: 'input',
               el: {
@@ -70,6 +70,31 @@
                 clearable: true,
               },
             },
+            {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              hidden: true,
+              el: {
+                clearable: true,
+                type: 'month',
+                'value-format': 'yyyy-MM',
+              },
+            },
+            {
+              label: '收费项',
+              value: 'productId',
+              type: 'select',
+              list: 'feeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
@@ -79,11 +104,13 @@
       ...mapActions('selects', ['getSelectData']),
       async init() {
         this.getBuildingsList(useProject().projectId);
+        this.getFeeList(useProject().projectId);
       },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
             this.getBuildingsList(val);
+            this.getFeeList(val);
             break;
           default:
             break;
@@ -96,6 +123,12 @@
           alias: { label: ['name', 'unitName'], value: 'id' },
         });
         this.$refs.search.formData.data.buildingId = '';
+      },
+      async getFeeList(val) {
+        this.listTypeInfo.feeList = await this.getSelectData({
+          apiName: 'feeList',
+          params: { projectId: val, queryIsRelation: true },
+        }); // queryIsRelation 为true表示只查已关联的收费项
       },
     },
   };

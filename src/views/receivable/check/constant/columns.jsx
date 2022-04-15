@@ -22,12 +22,12 @@ export default {
       prop: 'receivableDate',
       showOverflowTooltip: true,
     },
-    {
-      label: '应收明细单号',
-      minWidth: '190px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.receivableNo ?? '-'}</span>,
-    },
+    // {
+    //   label: '应收明细单号',
+    //   minWidth: '190px',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{row.receivableNo ?? '-'}</span>,
+    // },
     {
       label: '校验明细单号',
       minWidth: '190px',
@@ -67,6 +67,12 @@ export default {
         }
         return <span>-</span>;
       },
+    },
+    {
+      label: '校验时间',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
     },
     {
       label: '处理人',

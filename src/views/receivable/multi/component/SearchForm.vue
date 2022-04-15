@@ -66,6 +66,14 @@
                 'remote-method': (name) => this.getCustomerList(name),
               },
             },
+            {
+              label: '合同编号',
+              value: 'contractNo',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };

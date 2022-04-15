@@ -62,10 +62,10 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          readCount: state.statistics.statistData?.readCount || 0,
-          unReadCount: state.statistics.statistData?.unReadCount || 0,
-        }),
+        // statistData: (state) => ({
+        //   readCount: state.statistics.statistData?.readCount || 0,
+        //   unReadCount: state.statistics.statistData?.unReadCount || 0,
+        // }),
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
       }),
@@ -231,7 +231,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
       async handleAction(evName, file) {

@@ -422,7 +422,7 @@ export function numberToFixed(num, D) {
       }
       s = a.join('').replace(new RegExp(`(\\d+)(\\d{${d}})\\d$`), '$1.$2');
     }
-    if (b) s = s.substr(1);
+    if (b) s = s.substring(1);
     let final = (pm + s).replace(/\.$/, '');
     if (d > final.split('.')[1].length) {
       const times = d - final.split('.')[1].length;
@@ -443,7 +443,7 @@ export function numberToFixed(num, D) {
  *
  * @return 返回值，String，计算时需自行转换
  */
-export function formatDecimal(num, d, type) {
+export function formatDecimal(num, d, type = '+-') {
   let reg;
   switch (type) {
     case '+':
@@ -455,17 +455,32 @@ export function formatDecimal(num, d, type) {
     default:
       break;
   }
-  return num.match(reg)[0];
+  return `${num}`.match(reg)[0];
 }
 
 // 防抖
 export function debounce(func, time) {
   let timer = null;
-  return function () {
+  return function (...args) {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      // eslint-disable-next-line prefer-rest-params
-      func.apply(this, arguments);
+      func.apply(this, args);
     }, time);
   };
+}
+
+/**
+ * 保留金额后 d 位，大于d位后的统一向前进一
+ * @param money 需要改变的值
+ * @param d 位数
+ *
+ * @return 返回值，Number
+ */
+export function formatPrice(money, d) {
+  let formatNum = formatDecimal(money, d);
+  const num = `${money}`;
+  if (formatNum.indexOf('.') !== -1 && num.split('.')[1].length > d && Number(num.split('.')[1].substring(d)) > 0) {
+    formatNum = formatDecimal(Number(formatNum) + 1 / 10 ** d, d);
+  }
+  return Number(formatNum);
 }

@@ -2,7 +2,7 @@
   <div class="table" v-loading="isLoading">
     <elm-table
       border
-      @pageChange="getTableList"
+      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -23,6 +23,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -36,7 +37,7 @@
     },
     data() {
       return {
-        tableData: [],
+        // tableData: [],
         columns: [
           ...COLUMNS,
           {
@@ -58,13 +59,10 @@
       };
     },
     created() {
-      this.getTableList();
+      this.getTableData();
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      async getTableList() {
-        this.tableData = await this.getTableData();
-      },
       handleCommand({ row, clickKey }) {
         this.$emit('action', clickKey, row);
       },

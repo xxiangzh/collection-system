@@ -40,5 +40,6 @@ module.exports = {
     'no-else-return': 0,
     'prefer-object-spread': 0,
     'no-async-promise-executor': 0,
+    'prefer-destructuring': ['error', { object: false, array: false }], // 去掉解构报错
   },
 };

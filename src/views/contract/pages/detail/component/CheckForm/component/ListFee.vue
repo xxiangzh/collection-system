@@ -37,7 +37,7 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, numberToFixed, deepClone, formatDecimal } from '@/utils/util';
+  import { formatTime, numberToFixed, deepClone, formatDecimal, debounce } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import Api from '../service/api';
 
@@ -51,6 +51,8 @@
     data() {
       return {
         curRowIndex: 0,
+        curRowDetailIndex: null,
+        isInput: false,
         cloneData: [],
         columns: [
           {
@@ -78,16 +80,37 @@
             showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
-          {
-            label: '已缴金额',
-            prop: 'paidAmount',
-            showOverflowTooltip: true,
-            render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
-          },
+          // {
+          //   label: '已缴金额',
+          //   prop: 'paidAmount',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
+          // },
           {
             label: '缴费日期',
             prop: 'payDate',
             showOverflowTooltip: true,
+            width: 120,
+            render: (h, { row }) => {
+              let text = '';
+              switch (row.status) {
+                case 0:
+                  text = '未到生成应收日';
+                  break;
+                case 1:
+                  text = '未缴费';
+                  break;
+                case 2:
+                  text = row.payDate;
+                  break;
+                case 3:
+                  text = '未缴清';
+                  break;
+                default:
+                  break;
+              }
+              return <div>{text}</div>;
+            },
           },
         ],
         columnsDetail: [
@@ -127,14 +150,21 @@
               return row.feeType === 3 ? (
                 <el-form-item prop={column.property}>
                   <el-input
+                    disabled={this.formData.data.previews[this.curRowIndex].status !== 0}
                     value={row[column.property]}
                     onInput={(val) => {
                       if ((val !== '-' && isNum(val) && parseFloat(val) < 100000000) || val === '') {
                         this.$set(row, column.property, formatDecimal(val, 2, '+'));
-                        this.calFeePrice(row, $index);
+                        this.isInput = !this.isInput;
                       }
                     }}
-                    onBlur={(e) => e.target.value === '' && this.$set(row, column.property, 0)}
+                    onFocus={() => {
+                      this.curRowDetailIndex = $index;
+                    }}
+                    onBlur={(e) => {
+                      e.target.value === '' && this.$set(row, column.property, 0);
+                      this.curRowDetailIndex = null;
+                    }}
                   />
                 </el-form-item>
               ) : (
@@ -160,6 +190,16 @@
             this.$refs.singleTable.setCurrentRow(val[this.curRowIndex]);
           }
         },
+      },
+
+      isInput: {
+        // el-input的input事件无法加防抖，只能进行监控
+        handler: debounce(async function () {
+          this.calFeePrice(
+            this.formData.data.previews[this.curRowIndex].contractPreviewLineList[this.curRowDetailIndex],
+            this.curRowDetailIndex
+          );
+        }, 150),
       },
     },
     methods: {
@@ -193,8 +233,15 @@
             numberToFixed(data, 2)
           );
         } else {
-          this.$set(this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index], 'totalPrice', 0.0);
+          this.$set(this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index], 'totalPrice', '0.00');
         }
+        this.$set(
+          this.formData.data.previews[this.curRowIndex],
+          'receivableAmount',
+          this.formData.data.previews[this.curRowIndex].contractPreviewLineList.reduce((pre, cur) => {
+            return pre.plus(Number(cur.totalPrice) || 0);
+          }, this.Big(0))
+        );
       },
     },
   };

@@ -83,18 +83,39 @@
             this.$confirm('确定将该数据红冲处理？', '红冲确认', {
               customClass: 'danger-msg',
               center: true,
-            })
-              .then(async () => {
-                this.$set(value, 'disabledRed', true);
-                await handleRed({
-                  serialNo: value.no,
-                  type: 'REDHEDGE',
-                });
-                this.getTableData();
-              })
-              .finally(() => {
-                this.$set(value, 'disabledRed', undefined);
-              });
+              beforeClose: async (act, instance, done) => {
+                if (act === 'confirm') {
+                  instance.confirmButtonLoading = true;
+                  try {
+                    this.$set(value, 'disabledRed', true);
+                    await handleRed({
+                      serialNo: value.no,
+                      type: 'REDHEDGE',
+                    });
+                    this.getTableData();
+                  } finally {
+                    this.$set(value, 'disabledRed', undefined);
+                    instance.confirmButtonLoading = false;
+                  }
+                  done();
+                  instance.confirmButtonLoading = false;
+                } else {
+                  done();
+                  instance.confirmButtonLoading = false;
+                }
+              },
+            });
+            // .then(async () => {
+            //   this.$set(value, 'disabledRed', true);
+            //   await handleRed({
+            //     serialNo: value.no,
+            //     type: 'REDHEDGE',
+            //   });
+            //   this.getTableData();
+            // })
+            // .finally(() => {
+            //   this.$set(value, 'disabledRed', undefined);
+            // });
             break;
           case 'blue':
             this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {

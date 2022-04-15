@@ -129,7 +129,7 @@ export const FIELD_LIST_ADJUST = [
 ];
 
 const validateRules = (rule, value, callback) => {
-  if (value < 0) {
+  if (value <= 0) {
     callback(new Error('输入值不能小于0'));
   } else {
     callback();

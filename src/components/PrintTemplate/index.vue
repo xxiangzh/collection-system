@@ -1,7 +1,7 @@
 <template>
   <div class="print-template-dom">
-    <div v-html="htmlContent"></div>
-    <el-empty v-if="!htmlContent" description="暂无数据"></el-empty>
+    <div v-if="htmlContent" id="checkPageCompleteJs" v-html="htmlContent"></div>
+    <el-empty v-else description="暂无数据"></el-empty>
     <!-- <div class="printArea" style="margin-top: 10px; height: auto">
       <div class="container-fluid receipt-box">
         <div class="TopHead">
@@ -352,13 +352,19 @@
         }
         const { no, type, title = '未命名', autoPrint = false } = this.$route.query;
         document.title = title;
-        const { data } = await receiptPreview({ no, type });
-        this.htmlContent = data?.contentHtml;
-        if (autoPrint) {
-          this.$nextTick(() => {
-            window.print();
-            window.close();
-          });
+        try {
+          const { data } = await receiptPreview({ no, type });
+          this.htmlContent = data?.contentHtml;
+          if (autoPrint) {
+            setTimeout(() => {
+              window.print();
+              window.close();
+            }, 500);
+          }
+        } catch (error) {
+          // setTimeout(() => {
+          //   window.close();
+          // }, 1000);
         }
       },
     },

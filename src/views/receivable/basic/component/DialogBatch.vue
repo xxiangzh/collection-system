@@ -1,6 +1,7 @@
 <template>
   <div>
     <el-dialog
+      v-show="!dialogProgress"
       @close="handleClick('cancel')"
       :title="dialogTitle"
       lock-scroll
@@ -44,12 +45,7 @@
           v-preventReClick
           >确认</el-button
         >
-        <el-button
-          type="primary"
-          @click="handleClick('recoil')"
-          v-if="curType === 'batchRecoil'"
-          :loading="btnLoading"
-          v-preventReClick
+        <el-button type="primary" @click="handleClick('recoil')" v-if="curType === 'batchRecoil'" :loading="btnLoading"
           >反冲</el-button
         >
         <el-button @click="handleClick('cancel')">取消</el-button>
@@ -116,14 +112,14 @@
               el: {
                 type: 'month',
                 'value-format': 'yyyy-MM-dd',
-                'picker-options': {
-                  disabledDate: (time) => {
-                    return !(
-                      new Date(time).getFullYear() === new Date().getFullYear() &&
-                      new Date(time).getMonth() === new Date().getMonth()
-                    );
-                  },
-                },
+                // 'picker-options': {
+                //   disabledDate: (time) => {
+                //     return !(
+                //       new Date(time).getFullYear() === new Date().getFullYear() &&
+                //       new Date(time).getMonth() === new Date().getMonth()
+                //     );
+                //   },
+                // },
               },
             },
           ],
@@ -156,14 +152,42 @@
         ...this.updateRow,
       };
 
-      const buildingsList = await this.getSelectData({
+      const buildingsListPromise = this.getSelectData({
         apiName: 'buildingsList',
         params: { projectId: this.updateRow.searchFormData.projectId },
         format: false,
       });
+      const parksListPromise = this.getSelectData({
+        apiName: 'parksList',
+        params: { projectId: this.updateRow.searchFormData.projectId },
+        format: false,
+      });
+      const buildingsList = await buildingsListPromise;
+      const parksList = await parksListPromise;
 
-      const finalBuildList = await Promise.all(
-        buildingsList.map(async (it) => {
+      const finalBuildList = await Promise.all([
+        ...parksList.map(async (it) => {
+          const parklotList = await this.getSelectData({
+            apiName: 'parklotList',
+            params: { projectId: this.updateRow.searchFormData.projectId, parkId: it.id },
+            format: false,
+          });
+
+          return {
+            ...it,
+            children: parklotList.map((item) => {
+              return {
+                ...item,
+                name: item.no,
+                chargeObjectId: item.id,
+                chargeObjectType: 'EXCLUSIVELOT',
+                chargeObjectName: item.no,
+                leaf: true,
+              };
+            }),
+          };
+        }),
+        ...buildingsList.map(async (it) => {
           const cList = await fetch(
             {
               ...it,
@@ -182,8 +206,8 @@
               };
             }),
           };
-        })
-      );
+        }),
+      ]);
       this.treeData = [{ name: '全部', id: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
       this.$nextTick(() => {
         this.treeLoading = false;
@@ -255,6 +279,8 @@
                   roundButton: true,
                   beforeClose: async (act, instance, done) => {
                     if (act === 'confirm') {
+                      instance.confirmButtonLoading = true;
+                      done();
                       try {
                         this.btnLoading = true;
                         this.dialogProgress = true;
@@ -277,13 +303,16 @@
                           }
                         );
                         this.isProgressComplete = true;
+                        instance.confirmButtonLoading = false;
                       } catch (error) {
                         this.btnLoading = false;
                         this.dialogProgress = false;
                         this.isProgressComplete = false;
+                        instance.confirmButtonLoading = false;
                       }
+                    } else {
+                      done();
                     }
-                    done();
                   },
                 });
               }

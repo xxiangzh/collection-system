@@ -10,7 +10,10 @@ const validateRules = (rule, value, callback) => {
 export const FORM_TWO_RULES = {
   adjustType: [{ required: true, message: '请选择调整方案', trigger: 'change' }],
   increase: [{ required: true, message: '请选择调整范围', trigger: 'change' }],
-  description: [{ max: 100, message: '长度不可超过100字符', trigger: 'blur' }],
+  description: [
+    { required: true, message: '请输入调整说明', trigger: 'blur' },
+    { max: 100, message: '长度不可超过100字符', trigger: 'blur' },
+  ],
   adjustAmount: [
     { required: true, message: '请输入调整金额', trigger: 'blur' },
     { validator: validateRules, trigger: 'blur' },
@@ -72,7 +75,7 @@ export const FIELD_LIST = [
     type: 'date',
     hidden: true,
     el: {
-      clearable: true,
+      clearable: false,
       filterable: true,
       type: 'month',
       valueFormat: 'yyyy-MM',
@@ -101,7 +104,7 @@ export const COLUMNS = [
   },
   {
     label: '收费对象',
-    prop: 'ownerName',
+    prop: 'chargeObjectName',
     showOverflowTooltip: true,
   },
   {

@@ -10,7 +10,7 @@
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
-      :field-list="isEditFieldList"
+      :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleEvent="handleEvent"
@@ -66,16 +66,16 @@
       listType() {
         return { ...this.listTypeInfo, orList: OR_NUM };
       },
-      isEditFieldList() {
-        if (this.updateRow?.isEdit) {
-          FIELD_LIST.forEach((item) => {
-            if (item.value === 'projectId') {
-              item.el.disabled = true;
-            }
-          });
-        }
-        return FIELD_LIST;
-      },
+      // isEditFieldList() {
+      //   if (this.updateRow?.isEdit) {
+      //     FIELD_LIST.forEach((item) => {
+      //       if (item.value === 'projectId') {
+      //         item.el.disabled = true;
+      //       }
+      //     });
+      //   }
+      //   return FIELD_LIST;
+      // },
     },
     data() {
       return {
@@ -85,7 +85,7 @@
           ref: null,
           rules: RULES,
           // btnList: BTN_LIST,
-          // fieldList: this.isEditFieldList,
+          fieldList: FIELD_LIST,
           data: {
             projectId: '', // 物业项目
             projectName: '',
