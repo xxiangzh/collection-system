@@ -21,7 +21,7 @@
         {{ statistics }}
       </div>
       <el-row class="dialogReceivableDetail-table">
-        <el-col :span="14">
+        <el-col :span="10">
           <elm-table
             :columns="columns"
             :data="tableData"
@@ -36,8 +36,8 @@
             @selection-change="handleSelectionChange"
           />
         </el-col>
-        <el-col :span="10">
-          <elm-table
+        <el-col :span="14">
+          <!-- <elm-table
             :columns="columnsDetail"
             :data="tableDetailData"
             :highlight-current-row="false"
@@ -46,7 +46,8 @@
             class="dialogReceivableDetail-table-r"
             v-loading="loadingDetail"
             row-key="productId"
-          />
+          /> -->
+          <linkage-table></linkage-table>
         </el-col>
       </el-row>
       <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
@@ -110,6 +111,7 @@
   import { mapActions, mapState } from 'vuex';
   import Big from 'big.js';
   import ElmBadge from '@/components/Elm-badge/index.vue';
+  import LinkageTable from '@/components/Linkage-table/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { cashPay, setPay } from '@/api/common';
@@ -128,6 +130,7 @@
     components: {
       Pay,
       AdjustAmount,
+      LinkageTable,
     },
     data() {
       return {
@@ -140,44 +143,38 @@
           {
             label: '应收月份',
             prop: 'receivableMonth',
-            minWidth: '10',
+            fixed: 'left',
             showOverflowTooltip: true,
           },
           {
             label: '应收开始日期',
             prop: 'receivableStartDate',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收截止日期',
             prop: 'receivableEndDate',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '基本费',
             prop: 'totalProductPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
             prop: 'totalPenalPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收小计',
             prop: 'totalPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
-            minWidth: '10',
             render: (h, { row }) => {
               return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
             },
@@ -185,13 +182,11 @@
           {
             label: '支付中',
             prop: 'totalPayingAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '未缴费',
             prop: 'totalPendingAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
