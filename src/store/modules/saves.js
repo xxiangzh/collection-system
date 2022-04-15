@@ -6,9 +6,9 @@
  * @Description: （表单）新增模块
  */
 
+import { Message } from 'element-ui';
 import sApi from '@/api/saves';
 import router from '@/router';
-import { Message } from 'element-ui';
 import { ADD_TEXT } from '../Enums';
 
 const state = () => ({});

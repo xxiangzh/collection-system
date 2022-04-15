@@ -26,7 +26,7 @@ router.beforeEach(async (to, from, next) => {
       setSystemId();
       document.title = `${defaultSettings.title}`;
       await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
-      // await store.dispatch(`user/getUserInfo`);
+      await store.dispatch(`user/getUserInfo`);
       if (isLocalMenu) return next();
     }
 

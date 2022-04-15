@@ -237,7 +237,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('selects', ['getSelectData']),
       getTableList() {
         this.getTableData();

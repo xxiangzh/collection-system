@@ -1,9 +1,9 @@
 <template>
   <div class="detail-table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       模板配置 <span>{{ total || 0 }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       border
       :columns="columns"

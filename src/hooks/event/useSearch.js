@@ -17,7 +17,7 @@ export async function useSearch(keywords) {
       /* 查询表格分页参数，page：1,pageSize：继承 */
       store.dispatch(`common/defaultQuery`, { pageNo: 1 });
       const data = await store.dispatch(`table/getTableData`);
-      await store.dispatch(`statistics/getStatisticData`);
+      // await store.dispatch(`statistics/getStatisticData`);
       resolve(data);
     } catch (error) {
       reject(error);
@@ -35,7 +35,7 @@ export async function resetSearch(keywords, initProjectId = false) {
       /* 重置表格分页参数 */
       store.dispatch(`common/defaultQuery`, QUERY_DATA);
       const data = await store.dispatch(`table/getTableData`);
-      await store.dispatch(`statistics/getStatisticData`);
+      // await store.dispatch(`statistics/getStatisticData`);
       resolve(data);
     } catch (error) {
       reject(error);
