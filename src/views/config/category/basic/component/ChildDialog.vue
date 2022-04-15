@@ -217,12 +217,12 @@
       feeToggleStatus(val) {
         // 走表和按面积才显示计费单价
         if ([1, 4, 5, 6, 7].includes(val / 1)) {
-          this.formData.fieldList[12].show = true;
+          this.formData.fieldList[13].show = true;
         } else {
-          this.formData.fieldList[12].show = false;
+          this.formData.fieldList[13].show = false;
         }
         // 走表才显示阶梯计价
-        this.formData.fieldList[11].show = val === 4;
+        this.formData.fieldList[12].show = val === 4;
       },
       async invoiceToggleStatus(val) {
         const arr = ['taxCode', 'taxRate', 'unit'];
