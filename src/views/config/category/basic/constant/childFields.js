@@ -87,6 +87,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '收费项编码',
+    value: 'code',
+    type: 'input',
+    required: false,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '违约金比例',
     value: 'penaltyRatio',
     type: 'slot',

@@ -20,7 +20,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { getRandomCode } from '@/api/common';
+  // import { getRandomCode } from '@/api/common';
   import { OR } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import pageTable from './component/Table.vue';
@@ -42,7 +42,7 @@
         dialogShow: false,
         dialogAllotShow: false,
         rowData: null,
-        randomCode: '',
+        // randomCode: '',
         listTypeInfo: {
           categoryList: {},
           enableList: OR,
@@ -76,10 +76,10 @@
         this.listTypeInfo.unitList = await useDictionary('ODPCUT');
       },
 
-      async getRandomCode() {
-        const { data } = await getRandomCode();
-        this.randomCode = data;
-      },
+      // async getRandomCode() {
+      //   // const { data } = await getRandomCode();
+      //   this.randomCode = data;
+      // },
 
       /**
        * @reveive 生成应收
@@ -88,10 +88,10 @@
       async handleTable(action, rowData) {
         switch (action) {
           case 'add':
-            await this.getRandomCode();
+            // await this.getRandomCode();
             await this.getDialogSelect();
             this.dialogShow = true;
-            this.rowData = { code: this.randomCode, isEdit: false };
+            this.rowData = { isEdit: false };
             break;
           case 'edit':
             await this.getDialogSelect();
