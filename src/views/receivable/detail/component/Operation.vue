@@ -1,7 +1,7 @@
 <template>
   <div class="operate-button">
     <!-- <el-button @click="() => exportFile()">导出</el-button> -->
-    <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
+    <!-- <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
     <el-upload
       action="#"
       class="el-button el-button--default el-button--small is-plain"
@@ -9,7 +9,7 @@
       :show-file-list="false"
     >
       初始化数据导入
-    </el-upload>
+    </el-upload> -->
   </div>
 </template>
 
