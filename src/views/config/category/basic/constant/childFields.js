@@ -96,19 +96,6 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '违约金比例',
-    value: 'penaltyRatio',
-    type: 'slot',
-    required: true,
-    el: {
-      // placeholder: '请输入违约金比例(输入0-1)',
-      // precision: 2,
-      // min: 0,
-      // controls: false,
-      // clearable: true,
-    },
-  },
-  {
     label: '用量单位',
     value: 'unit',
     type: 'select',
@@ -124,13 +111,17 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '是否允许托收',
-    value: 'isCollection',
+    label: '违约金比例',
+    value: 'penaltyRatio',
     type: 'slot',
-    className: 'form-col-start-1',
     required: true,
+    // className: 'form-col-start-1',
     el: {
-      clearable: true,
+      // placeholder: '请输入违约金比例(输入0-1)',
+      // precision: 2,
+      // min: 0,
+      // controls: false,
+      // clearable: true,
     },
   },
   {
@@ -147,6 +138,16 @@ export const FIELD_LIST = [
       autosize: {
         minRows: 10,
       },
+    },
+  },
+  {
+    label: '是否允许托收',
+    value: 'isCollection',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+    el: {
+      clearable: true,
     },
   },
   {
