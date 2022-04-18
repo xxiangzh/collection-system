@@ -1,72 +1,78 @@
 <template>
   <div>
     <el-table
-      :data="JZPFData"
-      ref="JZPFData"
-      v-loading="JZPFData_loading"
+      :data="tableData"
+      ref="tableData"
+      v-loading="false"
       border
-      :span-method="objectJBXXMethod"
+      :span-method="rowMerge"
       height="calc(90vh - 140px)"
-      :header-cell-style="{ background: '#deebff', color: '#606266' }"
       highlight-current-row
     >
-      <!-- <el-table-column prop="projectStage" label="项目阶段" min-width="120">
+      <el-table-column prop="productName" label="收费项">
         <template slot-scope="scope">
+          <!-- :indeterminate="scope.row.isIndeterminate" -->
+          <!-- v-model="scope.row.isCheckAll" -->
           <el-checkbox
-            :disabled="allDisabled"
-            v-model="scope.row.projectCheck"
-            @change="projectStageChange(scope.row, scope.row.projectCheck)"
-          >
-          </el-checkbox>
-          {{ scope.row.projectStage }}
-        </template>
-      </el-table-column> -->
-      <!-- <el-table-column prop="implementation" label="实施阶段" min-width="120">
-        <template slot-scope="scope">
-          <el-checkbox :disabled="allDisabled" v-model="scope.row.implementationCheck"> </el-checkbox>
-          {{ scope.row.implementation }}
-        </template>
-      </el-table-column> -->
-      <el-table-column prop="content" label="建设内容" min-width="180">
-        <template slot-scope="scope">
-          <el-checkbox
-            :disabled="allDisabled"
-            v-model="scope.row.contentCheck"
-            @change="contentChange(scope.row, scope.row.contentCheck)"
+            :indeterminate="
+              !(scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty) &&
+              (scope.row.isCheckBasic || tableData[scope.$index + 1].isCheckPenalty)
+            "
+            :value="scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty"
+            @change="(flag) => bothChange(flag, scope.row, tableData[scope.$index + 1])"
           ></el-checkbox>
-          {{ scope.row.content }}
+          {{ scope.row.productName }}
         </template>
       </el-table-column>
-      <el-table-column prop="title" label="批复标题" min-width="120">
+      <el-table-column prop="lineType" label="费用类别">
         <template slot-scope="scope">
-          <el-checkbox :disabled="allDisabled" v-model="scope.row.implementationCheck"> </el-checkbox>
-          {{ scope.row.implementation }}
-          <div>{{ scope.row.title }}</div>
+          <div v-if="scope.row.lineType === '基本费'">
+            <el-checkbox v-model="scope.row.isCheckBasic"> </el-checkbox>
+            {{ scope.row.lineType }}
+          </div>
+          <div v-else>
+            <el-checkbox v-model="scope.row.isCheckPenalty"> </el-checkbox>
+            {{ scope.row.lineType }}
+          </div>
         </template>
       </el-table-column>
-      <el-table-column prop="documentNum" label="批复文号" min-width="120">
+      <el-table-column prop="originalProductAmount" label="初始金额">
         <template slot-scope="scope">
-          <el-checkbox :disabled="allDisabled" v-model="scope.row.implementationCheck"> </el-checkbox>
-          <el-input v-model="scope.row.documentNum" v-if="!allDisabled" size="mini"></el-input>
-          <div v-else>{{ scope.row.documentNum }}</div>
+          <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : '0' }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="unit" label="批复单位" min-width="120">
+      <!-- <el-table-column prop="unit" label="调整金额" min-width="120">
         <template slot-scope="scope">
           <el-input v-model="scope.row.unit" v-if="!allDisabled" size="mini"></el-input>
           <div v-else>{{ scope.row.unit }}</div>
         </template>
-      </el-table-column>
-      <el-table-column prop="summary" label="内容摘要" min-width="120">
+      </el-table-column> -->
+      <el-table-column prop="productPayableAmount" label="应收金额">
         <template slot-scope="scope">
-          <el-input v-model="scope.row.summary" v-if="!allDisabled" size="mini"></el-input>
-          <div v-else>{{ scope.row.summary }}</div>
+          <div>{{ scope.row.lineType === '基本费' ? scope.row.productPayableAmount : scope.row.penalPayableAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column prop="value1" label="上传/查看" min-width="120">
-        <template>
-          <el-button type="primary" plain size="mini">上传</el-button>
-          <el-button type="primary" plain size="mini">查看</el-button>
+      <el-table-column prop="penalPaidAmount" label="已收金额">
+        <template slot-scope="scope">
+          <div>{{ scope.row.lineType === '基本费' ? scope.row.productPaidAmount : scope.row.penalPaidAmount }}</div>
+        </template>
+      </el-table-column>
+      <el-table-column prop="summary" label="未缴费">
+        <template slot-scope="scope">
+          <div>{{ scope.row.lineType === '基本费' ? scope.row.productPendingAmount : scope.row.penalPendingAmount }}</div>
+        </template>
+      </el-table-column>
+      <el-table-column prop="summary" label="状态">
+        <template slot-scope="scope">
+          <div><ElmBadge :status="getFeeStatusStr(scope.row, 'status')" :text="getFeeStatusStr(scope.row, 'text')" /></div>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作">
+        <template slot-scope="scope">
+          <el-button v-if="scope.row.lineType === '基本费'" type="text" @click="$emit('action', 'adjust', scope.row)"
+            >调整</el-button
+          >
+          <el-button v-else type="text" @click="$emit('action', 'liquidated', scope.row)">减免</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -74,138 +80,67 @@
 </template>
 
 <script>
+  import Big from 'big.js';
+
   export default {
     name: 'LinkageTable',
+    props: {
+      tableData: {
+        type: Array,
+        default: () => [],
+      },
+    },
 
     data() {
       return {
-        JZPFData_loading: false,
         allDisabled: false,
-        JZPFData: [
-          {
-            itemStage: '审批',
-            implementStage: '*规划',
-            content: '***',
-            endtime: '2020',
-          },
-          {
-            itemStage: '审批',
-            implementStage: '*规划',
-            content: '***',
-            endtime: '2020',
-          },
-          // {
-          //   itemStage: '审批',
-          //   implementStage: '*规划',
-          //   content: '***',
-          //   endtime: '2020',
-          // },
-          // {
-          //   itemStage: '审批',
-          //   implementStage: '*建议书',
-          //   content: '***',
-          //   begintime: '2019',
-          //   endtime: '2020',
-          // },
-          // {
-          //   itemStage: '审批',
-          //   implementStage: '*规模',
-          //   content: '***',
-          //   begintime: '2019',
-          //   endtime: '2020',
-          // },
-          // {
-          //   itemStage: '审批',
-          //   implementStage: '*报告',
-          //   content: '***',
-          //   begintime: '2019',
-          //   endtime: '2020',
-          // },
-          // {
-          //   itemStage: '审批',
-          //   implementStage: '*报告',
-          //   content: '***',
-          //   begintime: '2019',
-          //   endtime: '2020',
-          // },
-        ],
       };
     },
 
     mounted() {},
 
     methods: {
-      getJBXXTableData() {
-        const spanOneArr = [];
-        const spanTwoArr = [];
-        let concatOne = 0;
-        let concatTwo = 0;
-        this.JZPFData.forEach((item, index) => {
-          if (index === 0) {
-            spanOneArr.push(1);
-            spanTwoArr.push(1);
-          } else {
-            if (item.itemStage === this.JZPFData[index - 1].itemStage) {
-              // 第一列需合并相同内容的判断条件
-              spanOneArr[concatOne] += 1;
-              spanOneArr.push(0);
-            } else {
-              spanOneArr.push(1);
-              concatOne = index;
-            }
-            if (item.implementStage === this.JZPFData[index - 1].implementStage) {
-              // 第二列和第16列需合并相同内容的判断条件
-              spanTwoArr[concatTwo] += 1;
-              spanTwoArr.push(0);
-            } else {
-              spanTwoArr.push(1);
-              concatTwo = index;
-            }
-          }
-        });
-        return {
-          one: spanOneArr,
-          two: spanTwoArr,
-        };
-      },
-      objectJBXXMethod({ rowIndex, columnIndex }) {
+      rowMerge({ rowIndex, columnIndex }) {
         if (columnIndex === 0) {
-          const _row = this.getJBXXTableData(this.JZPFData).one[rowIndex];
-          const _col = _row > 0 ? 1 : 0;
-          return {
-            rowspan: _row,
-            colspan: _col,
-          };
-        }
-        if (columnIndex === 1 || columnIndex === 15) {
-          const _row = this.getJBXXTableData(this.JZPFData).two[rowIndex];
-          const _col = _row > 0 ? 1 : 0;
-          return {
-            rowspan: _row,
-            colspan: _col,
-          };
+          if (rowIndex % 2 === 0) {
+            return {
+              rowspan: 2,
+              colspan: 1,
+            };
+          } else {
+            return {
+              rowspan: 0,
+              colspan: 0,
+            };
+          }
         }
       },
 
-      // 选择一条建设内容,则前面的实施阶段则勾选上
-      contentChange(row, checkVal) {
-        // 判断建设内容勾选了几条，如果勾选条数大于0则勾选，否则移除
-        let checkNum = 0;
-        this.JZPFData.forEach((item) => {
-          if (item.implementStage === row.implementStage) {
-            checkNum += item.contentState ? 1 : 0;
-          }
-          // 将建设内容勾选条对应的实施阶段进行勾选
-          if (item.implementStage === row.implementStage && checkVal) {
-            item.implementStageState = true;
-          }
-        });
-        // 将建设内容整组未勾选的实施阶段进行去掉
-        this.JZPFData.forEach((item) => {
-          if (item.implementStage === row.implementStage && checkNum <= 0) {
-            item.implementStageState = false;
-          }
-        });
+      getFeeStatusStr(row, key) {
+        let status = '';
+        let text = '';
+        if (Big(row.payingAmount).toNumber()) {
+          status = 'success';
+          text = '支付中';
+        } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
+          status = 'success';
+          text = '已缴';
+        } else {
+          status = 'error';
+          text = '待缴';
+        }
+        return key === 'text' ? text : status;
+      },
+
+      // 收费项勾选
+      bothChange(checked, row, nextRow) {
+        if (checked) {
+          row.isCheckBasic = true;
+          nextRow.isCheckPenalty = true;
+        } else {
+          row.isCheckBasic = false;
+          nextRow.isCheckPenalty = false;
+        }
       },
     },
   };

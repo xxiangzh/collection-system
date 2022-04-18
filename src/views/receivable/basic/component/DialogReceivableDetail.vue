@@ -39,7 +39,7 @@
         <el-col :span="14">
           <!-- <elm-table
             :columns="columnsDetail"
-            :data="tableDetailData"
+            :data="activeRow.detailList"
             :highlight-current-row="false"
             :showPagination="false"
             max-height="500"
@@ -47,12 +47,20 @@
             v-loading="loadingDetail"
             row-key="productId"
           /> -->
-          <linkage-table></linkage-table>
+          <linkage-table :tableData="activeRow.detailList" @action="handleClick"></linkage-table>
         </el-col>
       </el-row>
       <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
         <div>
-          <div class="amount mb-10">
+          <div>
+            <el-radio-group v-model="selectType">
+              <el-radio label="all">全部</el-radio>
+              <el-radio label="allBasic">全部基本费</el-radio>
+              <el-radio label="allPenalty">全部违约金</el-radio>
+              <el-radio label="custom">自定义</el-radio>
+            </el-radio-group>
+          </div>
+          <div class="amount mb-10 mt-10">
             <ul class="dialogReceivableDetail-amount">
               <li>缴费总额：{{ amountTotal }}元</li>
               <li v-if="amountTotalPayinging"
@@ -288,6 +296,7 @@
         queryTypeEnum: '',
         accountPayRequestParam: null,
         multipleTable: [],
+        // selectType: 'all', // 下方选择（全部/全部基本费/全部违约金/自定义）
       };
     },
     computed: {
@@ -299,6 +308,110 @@
         return (
           this.form.type === 'uncollected' || this.form.type === 'arrearage-current' || this.form.type === 'arrearage-previous'
         );
+      },
+      selectType: {
+        get() {
+          const getType = () => {
+            let isAllBasic = true; // 全部基本费
+            let isNoBasic = true; // 全部没有基本费
+            let isAllPenalty = true; // 全部违约金
+            let isNoPenalty = true; // 全部没有违约金
+            this.tableData.forEach((row) => {
+              row.detailList.forEach((item) => {
+                if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                  if (!item.isCheckBasic) {
+                    isAllBasic = false;
+                  } else {
+                    isNoBasic = false;
+                  }
+                }
+                if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                  if (!item.isCheckPenalty) {
+                    isAllPenalty = false;
+                  } else {
+                    isNoPenalty = false;
+                  }
+                }
+              });
+            });
+            return [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty];
+          };
+          const [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty] = getType();
+          if (isAllBasic && isAllPenalty) {
+            return 'all';
+          } else if (isAllBasic && isNoPenalty) {
+            return 'allBasic';
+          } else if (isAllPenalty && isNoBasic) {
+            return 'allPenalty';
+          } else {
+            return 'custom';
+          }
+        },
+        set(val) {
+          switch (val) {
+            case 'all':
+              this.tableData.forEach((row) => {
+                row.detailList.forEach((item) => {
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                    console.log(1);
+                    item.isCheckBasic = true;
+                  }
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                    console.log(2);
+                    item.isCheckPenalty = true;
+                  }
+                });
+              });
+              this.$refs.singleTable.toggleAllSelection();
+              break;
+            case 'allBasic':
+              this.tableData.forEach((row) => {
+                row.detailList.forEach((item) => {
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                    console.log(3);
+                    item.isCheckBasic = true;
+                  }
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                    console.log(4);
+                    item.isCheckPenalty = false;
+                  }
+                });
+              });
+              break;
+            case 'allPenalty':
+              this.tableData.forEach((row) => {
+                row.detailList.forEach((item) => {
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                    console.log(5);
+                    item.isCheckBasic = false;
+                  }
+                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                    console.log(6);
+                    item.isCheckPenalty = true;
+                  }
+                });
+              });
+              break;
+            case 'custom':
+              // this.tableData.forEach((row) => {
+              //   row.detailList.forEach((item) => {
+              //     if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+              //       console.log(7);
+              //       item.isCheckBasic = false;
+              //     }
+              //     if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+              //       console.log(8);
+              //       item.isCheckPenalty = false;
+              //     }
+              //   });
+              // });
+              this.$refs.singleTable.clearSelection();
+              break;
+
+            default:
+              break;
+          }
+        },
       },
     },
     async created() {
@@ -385,7 +498,7 @@
           },
           'getReceivableMonthTotal'
         );
-        this.tableData = billDetails;
+        // this.tableData = billDetails;
         this.accountPayRequestParam = accountPayRequestParam;
 
         switch (this.form.type) {
@@ -408,6 +521,30 @@
             break;
         }
 
+        this.tableData = billDetails.map((i) => {
+          const detailList = [];
+          i.billItems.forEach((item) => {
+            detailList.push(
+              {
+                ...item,
+                lineType: '基本费',
+                isCheckBasic: true,
+              },
+              {
+                ...item,
+                lineType: '违约金',
+                isCheckPenalty: true,
+              }
+            );
+          });
+          return {
+            id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
+            ...i,
+            detailList,
+          };
+        });
+        console.log(this.tableData, 'this.tableData');
+
         if (this.tableData.length) {
           if (init) {
             // eslint-disable-next-line prefer-destructuring
@@ -421,7 +558,8 @@
         } else {
           this.handleCurrentChange({});
         }
-        this.$refs.singleTable.clearSelection();
+        this.$refs.singleTable.toggleAllSelection();
+        // this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
       // 计算统计
@@ -446,8 +584,23 @@
         this.$refs.singleTable.setCurrentRow(row);
       },
 
+      // 左侧表格选中时，选中所有右侧表格
+      handleRightTableChecked(rows) {
+        const ids = rows.map((i) => i.id);
+        this.tableData.forEach((row) => {
+          row.detailList.forEach((ev) => {
+            if (ev.lineType === '基本费') {
+              ev.isCheckBasic = ids.includes(row.id);
+            } else {
+              ev.isCheckPenalty = ids.includes(row.id);
+            }
+          });
+        });
+      },
+
       // 多选计算总额
       handleSelectionChange(rows) {
+        this.handleRightTableChecked(rows);
         this.multipleTable = rows;
         // 缴费总额
         this.amountTotal = rows
