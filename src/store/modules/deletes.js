@@ -6,9 +6,9 @@
  * @Description: 删除模块
  */
 
+import { Message, MessageBox } from 'element-ui';
 import dApi from '@/api/deletes';
 import router from '@/router';
-import { Message, MessageBox } from 'element-ui';
 import { DELETE_TEXT } from '../Enums';
 import { SET_QUERY } from '../mutation-types/common';
 

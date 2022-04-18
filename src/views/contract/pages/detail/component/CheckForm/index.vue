@@ -119,7 +119,7 @@
   ::v-deep .remark {
     .el-form-item__content {
       .el-textarea {
-        width: 100%
+        width: 100%;
       }
     }
   }

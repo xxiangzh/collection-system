@@ -29,9 +29,9 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { formatTime } from '@/utils/util';
-  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';

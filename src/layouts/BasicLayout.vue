@@ -3,6 +3,7 @@
     <app-side class="wrapper-side" :isCollapse="isCollapse"></app-side>
     <div class="wrapper-container">
       <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
+      <app-tags></app-tags>
       <page-header class="page-header"></page-header>
       <el-main class="wrapper-container-main" :style="{ minHeight: contentMinHeight }">
         <app-main />
@@ -13,7 +14,8 @@
 
 <script>
   import { Container, Main, Table, TableColumn } from 'element-ui';
-  import { AppSide, AppMain, AppHeader, PageHeader } from './components';
+  import { AppSide, AppMain, AppHeader, PageHeader, AppTags } from './components';
+  import bus from './components/AppTags/bus';
 
   export default {
     components: {
@@ -25,6 +27,7 @@
       AppMain,
       AppHeader,
       PageHeader,
+      AppTags,
     },
     data() {
       return {
@@ -32,9 +35,19 @@
         isHiddenTitle: false,
       };
     },
+    created() {
+      // 只有在标签页列表里的页面才使用keep-alive，即关闭标签之后就不保存到内存中了。
+      bus.$on('tags', (msg) => {
+        const arr = [];
+        for (let i = 0, len = msg.length; i < len; i++) {
+          msg[i].name && arr.push(msg[i].name);
+        }
+        this.tagsList = arr;
+      });
+    },
     computed: {
       contentMinHeight() {
-        return this.isHiddenTitle ? `calc(100vh - 89px)` : `calc(100vh - 140px)`;
+        return this.isHiddenTitle ? `calc(100vh - 134px)` : `calc(100vh - 175px)`;
       },
     },
     watch: {
@@ -84,7 +97,7 @@
         padding: 15px;
       }
       &-main {
-        // min-height: calc(100vh - 140px);
+        // min-height: calc(100vh);
         background-color: #f0f2f5;
       }
     }
