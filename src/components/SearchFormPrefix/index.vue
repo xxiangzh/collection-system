@@ -54,6 +54,10 @@
         type: Boolean,
         default: false,
       },
+      resetSearchFields: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -81,7 +85,7 @@
     },
     created() {
       this.fieldAllList = [
-        ...FIELD_LIST,
+        ...this.initFields,
         ...this.fieldList,
         {
           type: 'button',
@@ -92,6 +96,11 @@
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
       this.initParams = deepClone(this.formData.data);
       this.init();
+    },
+    computed: {
+      initFields() {
+        return this.resetSearchFields ? [] : FIELD_LIST;
+      },
     },
     watch: {
       listTypeInfo: {

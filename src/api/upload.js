@@ -13,7 +13,7 @@ const { base } = service;
 const uploadUrls = {
   'config-basic-config': 'fee/product/upload',
   'receivable-meter-house': 'meter/house/reading/import',
-  'receivable-detail': 'receivable/import/initial',
+  'receivable-detail-basic': 'receivable/import/initial',
 };
 
 const exportUrls = {
@@ -29,7 +29,7 @@ const exportUrls = {
 const exportTemplateUrls = {
   'config-basic-config': 'fee/product/export/template',
   'receivable-meter-house': 'meter/house/reading/export/template',
-  'receivable-detail': 'receivable/export/template', // 应收明细初始化模板导出
+  'receivable-detail-basic': 'receivable/export/template', // 应收明细初始化模板导出
 };
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
