@@ -38,23 +38,23 @@ export const TAXRATE = {
   },
   6: {
     label: '6%',
-    value: 6,
+    value: 0.06,
   },
   9: {
     label: '9%',
-    value: 9,
+    value: 0.09,
   },
   10: {
     label: '10%',
-    value: 10,
+    value: 0.1,
   },
   13: {
     label: '13%',
-    value: 13,
+    value: 0.13,
   },
   16: {
     label: '16%',
-    value: 16,
+    value: 0.16,
   },
 };
 
