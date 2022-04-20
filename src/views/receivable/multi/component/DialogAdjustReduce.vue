@@ -19,9 +19,9 @@
                 v-model="formData.data.adjustType"
                 @input="
                   (v) => {
-                    $refs.formData.clearValidate('adjustRatio');
+                    $refs.formData.clearValidate('adjustRatioPercent');
                     $refs.formData.clearValidate('adjustAmount');
-                    $set(formData.data, v === '0' ? 'adjustAmount' : 'adjustRatio', '');
+                    $set(formData.data, v === '0' ? 'adjustAmount' : 'adjustRatioPercent', '');
                   }
                 "
                 placeholder="请选择方案"
@@ -40,13 +40,13 @@
                 @input="
                   (v) =>
                     v === 'true'
-                      ? (formData.data.adjustRatio &&
-                          formData.data.adjustRatio !== '0' &&
-                          $refs.formData.clearValidate('adjustRatio'),
+                      ? (formData.data.adjustRatioPercent &&
+                          formData.data.adjustRatioPercent !== '0' &&
+                          $refs.formData.clearValidate('adjustRatioPercent'),
                         formData.data.adjustAmount &&
                           formData.data.adjustAmount !== '0' &&
                           $refs.formData.clearValidate('adjustAmount'))
-                      : $refs.formData.validateField(formData.data.adjustType === '0' ? 'adjustRatio' : 'adjustAmount')
+                      : $refs.formData.validateField(formData.data.adjustType === '0' ? 'adjustRatioPercent' : 'adjustAmount')
                 "
               >
                 <el-option label="上调" value="true" />
@@ -54,20 +54,24 @@
               </el-select>
             </el-form-item>
             <el-form-item
-              prop="adjustRatio"
+              prop="adjustRatioPercent"
               v-if="formData.data.adjustType === '0'"
               :rules="[
                 { required: true, message: '请输入调整比例', trigger: ['blur', 'change'] },
                 {
                   validator: (rule, value, callback) => {
-                    if (formData.data.adjustType === '0' && !formData.data.adjustRatio && formData.data.adjustRatio !== 0) {
+                    if (
+                      formData.data.adjustType === '0' &&
+                      !formData.data.adjustRatioPercent &&
+                      formData.data.adjustRatioPercent !== 0
+                    ) {
                       callback('请输入调整比例');
-                    } else if (formData.data.adjustType === '0' && !(formData.data.adjustRatio > 0)) {
+                    } else if (formData.data.adjustType === '0' && !(formData.data.adjustRatioPercent > 0)) {
                       callback('比例必须大于0');
                     } else if (
                       formData.data.adjustType === '0' &&
                       formData.data.increase === 'false' &&
-                      formData.data.adjustRatio > 100
+                      formData.data.adjustRatioPercent > 100
                     ) {
                       callback('下调幅度不能超过100%');
                     } else {
@@ -86,7 +90,14 @@
                 @input="
                   (val) => {
                     if (!(val > 100000000)) {
-                      $set(formData.data, 'adjustRatio', formatDecimal(val, 2, '+'));
+                      $set(
+                        formData.data,
+                        'adjustRatio',
+                        Big(val || 0)
+                          .div(100)
+                          .toNumber()
+                          .toFixed(2)
+                      );
                       $set(formData.data, 'adjustRatioPercent', val);
                     }
                   }

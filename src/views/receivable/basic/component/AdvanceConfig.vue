@@ -167,7 +167,7 @@
       );
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
-        i.amount = !i.isGeneral && i.arrears ? i.arrears : 0;
+        i.amount = 0;
         i.receivableAmount = 0;
         return i;
       });
@@ -197,7 +197,7 @@
         console.log(val, row.price, row.receivableAmount);
         // 小计
         row.amount = Big(row.receivableAmount || 0)
-          .add(row.arrears || 0)
+          // .add(row.arrears || 0)
           .toNumber()
           .toFixed(2);
       },
