@@ -13,13 +13,14 @@ const { base } = service;
 const uploadUrls = {
   'config-basic-config': 'fee/product/upload',
   'receivable-meter-house': 'meter/house/reading/import',
+  'receivable-detail-basic': 'receivable/import/initial',
 };
 
 const exportUrls = {
   'config-basic-config': 'fee/product/export/excel',
   'config-receivable-date': 'receivable/config/export/excel',
   'receivable-meter-house': 'meter/house/reading/export/excel',
-  'receivable-detail': 'receivable/export/excel',
+  'receivable-detail': 'receivable/export/excel', // 应收明细导出
   'share-rule': 'shareRule/export/excel',
   'falsify-detail': 'penal/export/excel', // TODO:暂无此接口，待后端提供
   'receivable-share-detail': 'shareMonth/export/excel',
@@ -28,6 +29,7 @@ const exportUrls = {
 const exportTemplateUrls = {
   'config-basic-config': 'fee/product/export/template',
   'receivable-meter-house': 'meter/house/reading/export/template',
+  'receivable-detail-basic': 'receivable/export/template', // 应收明细初始化模板导出
 };
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;

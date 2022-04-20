@@ -98,7 +98,8 @@
         return this.updateRow?.isEdit ? '修改收费项' : `新建收费项`;
       },
       isLadderShow() {
-        return this.formData.fieldList[11].show && this.form.isLadderPrice;
+        // return this.formData.fieldList[12].show && this.form.isLadderPrice;
+        return this.getItemFromList('isLadderPrice').show && this.form.isLadderPrice;
       },
       disabled() {
         return this.updateRow?.detail;
@@ -217,12 +218,20 @@
       feeToggleStatus(val) {
         // 走表和按面积才显示计费单价
         if ([1, 4, 5, 6, 7].includes(val / 1)) {
-          this.formData.fieldList[12].show = true;
+          // this.formData.fieldList[13].show = true;
+          this.getItemFromList('price').show = true;
         } else {
-          this.formData.fieldList[12].show = false;
+          // this.formData.fieldList[13].show = false;
+          this.getItemFromList('price').show = true;
         }
         // 走表才显示阶梯计价
-        this.formData.fieldList[11].show = val === 4;
+        // this.formData.fieldList[12].show = val === 4;
+        this.getItemFromList('isLadderPrice').show = val === 4;
+      },
+
+      // 通过value查询数组对象中的指定对象
+      getItemFromList(value) {
+        return this.formData.fieldList.find((item) => item.value === value);
       },
       async invoiceToggleStatus(val) {
         const arr = ['taxCode', 'taxRate', 'unit'];
@@ -237,8 +246,10 @@
         });
       },
       ladderToggleStatus(val) {
-        this.formData.fieldList[12].show = !val;
-        this.formData.fieldList[13].show = val;
+        // this.formData.fieldList[13].show = !val;
+        // this.formData.fieldList[14].show = val;
+        this.getItemFromList('price').show = !val;
+        this.getItemFromList('ladderPriceNum').show = val;
       },
     },
   };

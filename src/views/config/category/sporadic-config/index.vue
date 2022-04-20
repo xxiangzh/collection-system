@@ -25,7 +25,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { getRandomCode } from '@/api/common';
+  // import { getRandomCode } from '@/api/common';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -60,10 +60,10 @@
       async handleTableClick(action, row) {
         switch (action) {
           case 'create-category':
-            const { data: code } = await getRandomCode();
-            this.rowData = {
-              code,
-            };
+            // const { data: code } = await getRandomCode();
+            // this.rowData = {
+            //   code,
+            // };
             this.newDialogShow = true;
             break;
           case 'edit-category':
@@ -71,11 +71,11 @@
             this.newDialogShow = true;
             break;
           case 'create-product':
-            const { data } = await getRandomCode();
+            // const { data } = await getRandomCode();
             this.rowData = {
               categoryId: row.id,
               categoryName: row.name,
-              code: data,
+              // code: data,
               isEdit: false,
               resolve: row.resolve,
             };

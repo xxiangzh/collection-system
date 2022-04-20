@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     :initProjectId="true"
+    :resetSearchFields="true"
     @handleEvent="handleEvent"
   >
   </search-form-prefix>
@@ -39,7 +40,7 @@
               value: 'status',
               type: 'select',
               list: 'statusList',
-              hidden: true,
+              // hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -53,7 +54,7 @@
               value: 'type',
               type: 'select',
               list: 'templateTypeList',
-              hidden: true,
+              // hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -66,7 +67,7 @@
               label: '模板名称',
               value: 'name',
               type: 'input',
-              hidden: true,
+              // hidden: true,
               el: {
                 clearable: true,
               },

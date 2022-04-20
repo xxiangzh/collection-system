@@ -16,19 +16,15 @@
           :rules="[{ required: true, message: `月结模板名称不能为空` }]"
         >
           <el-input
-            type="textarea"
-            autosize
             v-model="formData.data.templateName"
             :maxlength="20"
             show-word-limit
             placeholder="请输入月结模板名称"
-            style="width: 300px"
+            style="width: 350px"
           />
         </el-form-item>
         <div style="padding: 25px 15px; background: #f3f4f6">
-          <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold"
-            >请填写每个月月份自动月结时间（精确到秒）</div
-          >
+          <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold">请填写每个月月份自动月结时间</div>
           <div style="display: flex; flex-wrap: wrap; margin-left: -10px">
             <el-form-item
               class="monthClass"
@@ -43,10 +39,10 @@
                 :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
                 popper-class="autoMonthPicker"
                 v-model="formData.data[item.prop]"
-                format="dd日 HH:mm:ss"
+                format="dd日"
                 @input="selectDate(formData.data[item.prop])"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                type="datetime"
+                value-format="yyyy-MM-dd"
+                type="date"
                 placeholder="请选择自动月结时间"
                 style="width: 200px"
                 :picker-options="{
@@ -153,15 +149,12 @@
           const v = new Date(curDate);
           const y = v.getFullYear();
           const d = v.getDate();
-          const h = v.getHours();
-          const m = v.getMinutes();
-          const s = v.getSeconds();
           COLUMNS.forEach((item) => {
             if (this.formData.data[item.prop]) return;
             this.$set(
               this.formData.data,
               item.prop,
-              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d} ${h}:${m}:${s}`)
+              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d}`)
             );
           });
         }

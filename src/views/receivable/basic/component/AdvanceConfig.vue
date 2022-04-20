@@ -9,10 +9,10 @@
     top="20px"
     height="300px"
   >
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       收款金额不能低于欠款金额
-    </div>
+    </div> -->
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
     <div>
       <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
@@ -167,7 +167,7 @@
       );
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
-        i.amount = i.arrears ? i.arrears : 0;
+        i.amount = !i.isGeneral && i.arrears ? i.arrears : 0;
         i.receivableAmount = 0;
         return i;
       });
@@ -208,7 +208,7 @@
       },
       handleInputGeneralChange(val, row) {
         row.amount = Big(val || 0)
-          .add(row.arrears || 0)
+          // .add(row.arrears || 0)
           .toNumber()
           .toFixed(2);
         this.countTotalAmount();

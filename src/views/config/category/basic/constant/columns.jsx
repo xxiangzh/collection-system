@@ -8,12 +8,12 @@ export const COLUMNS = [
     width: 180,
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '编码',
-  //   prop: 'code',
-  //   showOverflowTooltip: true,
-  //   width: 180,
-  // },
+  {
+    label: '收费项编码',
+    showOverflowTooltip: true,
+    width: 130,
+    render: (h, { row }) => <span>{row.code || '-'}</span>,
+  },
   {
     label: '是否能耗',
     render: (h, { row }) => <span>{OR[row.isEnergy]?.label ?? '-'}</span>,

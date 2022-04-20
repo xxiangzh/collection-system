@@ -45,8 +45,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
-      type: 'datetime',
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      valueFormat: 'yyyy-MM-dd',
       'picker-options': {
         disabledDate(time) {
           return time.getTime() > Date.now();
@@ -107,8 +106,7 @@ export const FIELD_LIST_ENABLE = [
     required: true,
     el: {
       clearable: true,
-      type: 'datetime',
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      valueFormat: 'yyyy-MM-dd',
       'picker-options': {
         disabledDate(time) {
           return time.getTime() > Date.now();
@@ -160,7 +158,7 @@ export const FIELD_LIST_DISABLE = [
       type: 'month',
       clearable: true,
       disabled: true,
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      valueFormat: 'yyyy-MM-dd',
     },
   },
   {
