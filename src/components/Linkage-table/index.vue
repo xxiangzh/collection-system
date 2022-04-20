@@ -9,7 +9,7 @@
       height="calc(90vh - 140px)"
       highlight-current-row
     >
-      <el-table-column prop="productName" label="收费项">
+      <el-table-column label="收费项">
         <template slot-scope="scope">
           <!-- :indeterminate="scope.row.isIndeterminate" -->
           <!-- v-model="scope.row.isCheckAll" -->
@@ -24,19 +24,19 @@
           {{ scope.row.productName }}
         </template>
       </el-table-column>
-      <el-table-column prop="lineType" label="费用类别">
+      <el-table-column label="费用类别">
         <template slot-scope="scope">
           <div v-if="scope.row.lineType === '基本费'">
-            <el-checkbox v-model="scope.row.isCheckBasic"> </el-checkbox>
+            <el-checkbox v-model="scope.row.isCheckBasic" @change="$emit('customAmount')"> </el-checkbox>
             {{ scope.row.lineType }}
           </div>
           <div v-else>
-            <el-checkbox v-model="scope.row.isCheckPenalty"> </el-checkbox>
+            <el-checkbox v-model="scope.row.isCheckPenalty" @change="$emit('customAmount')"> </el-checkbox>
             {{ scope.row.lineType }}
           </div>
         </template>
       </el-table-column>
-      <el-table-column prop="originalProductAmount" label="初始金额">
+      <el-table-column label="初始金额">
         <template slot-scope="scope">
           <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : '0' }}</span>
         </template>
@@ -47,32 +47,42 @@
           <div v-else>{{ scope.row.unit }}</div>
         </template>
       </el-table-column> -->
-      <el-table-column prop="productPayableAmount" label="应收金额">
+      <el-table-column label="应收金额">
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPayableAmount : scope.row.penalPayableAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column prop="penalPaidAmount" label="已收金额">
+      <el-table-column label="已收金额">
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPaidAmount : scope.row.penalPaidAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column prop="summary" label="未缴费">
+      <el-table-column label="未缴费">
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPendingAmount : scope.row.penalPendingAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column prop="summary" label="状态">
+      <el-table-column label="状态">
         <template slot-scope="scope">
           <div><ElmBadge :status="getFeeStatusStr(scope.row, 'status')" :text="getFeeStatusStr(scope.row, 'text')" /></div>
         </template>
       </el-table-column>
       <el-table-column label="操作">
         <template slot-scope="scope">
-          <el-button v-if="scope.row.lineType === '基本费'" type="text" @click="$emit('action', 'adjust', scope.row)"
+          <el-button
+            v-if="scope.row.lineType === '基本费'"
+            type="text"
+            :disabled="scope.row.payingAmount / 1 || !(scope.row.productPendingAmount / 1) ? true : false"
+            @click="$emit('action', 'adjust', scope.row)"
             >调整</el-button
           >
-          <el-button v-else type="text" @click="$emit('action', 'liquidated', scope.row)">减免</el-button>
+          <el-button
+            v-else
+            type="text"
+            :disabled="scope.row.payingAmount / 1 || !(scope.row.penalPendingAmount / 1) ? true : false"
+            @click="$emit('action', 'liquidated', scope.row)"
+            >减免</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -93,7 +103,7 @@
 
     data() {
       return {
-        allDisabled: false,
+        // customAmount: 0,
       };
     },
 
@@ -141,6 +151,7 @@
           row.isCheckBasic = false;
           nextRow.isCheckPenalty = false;
         }
+        this.$emit('customAmount');
       },
     },
   };
