@@ -9,7 +9,7 @@
       lazy
       border
       ref="table"
-      max-height="540px"
+      max-height="640px"
       :columns="columns"
       :data="tableData"
       :total="total"

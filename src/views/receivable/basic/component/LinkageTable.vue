@@ -6,7 +6,7 @@
       v-loading="false"
       border
       :span-method="rowMerge"
-      height="calc(90vh - 140px)"
+      max-height="550px"
       highlight-current-row
     >
       <el-table-column label="收费项">

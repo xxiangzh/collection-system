@@ -4,8 +4,8 @@
     <div class="wrapper-container">
       <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
       <app-tags></app-tags>
-      <page-header class="page-header"></page-header>
-      <el-main class="wrapper-container-main" :style="{ minHeight: contentMinHeight }">
+      <!-- <page-header class="page-header"></page-header> -->
+      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 120px)">
         <app-main />
       </el-main>
     </div>
@@ -14,7 +14,7 @@
 
 <script>
   import { Container, Main, Table, TableColumn } from 'element-ui';
-  import { AppSide, AppMain, AppHeader, PageHeader, AppTags } from './components';
+  import { AppSide, AppMain, AppHeader, AppTags } from './components';
   import bus from './components/AppTags/bus';
 
   export default {
@@ -26,13 +26,13 @@
       AppSide,
       AppMain,
       AppHeader,
-      PageHeader,
+      // PageHeader,
       AppTags,
     },
     data() {
       return {
         isCollapse: false,
-        isHiddenTitle: false,
+        // isHiddenTitle: false,
       };
     },
     created() {
@@ -46,17 +46,18 @@
       });
     },
     computed: {
-      contentMinHeight() {
-        return this.isHiddenTitle ? `calc(100vh - 134px)` : `calc(100vh - 175px)`;
-      },
+      // contentMinHeight() {
+      //   // return this.isHiddenTitle ? `calc(100vh - 134px)` : `calc(100vh - 175px)`;
+      //   return this.isHiddenTitle ? `calc(100vh - 120px)` : `calc(100vh - 120px)`;
+      // },
     },
     watch: {
-      $route: {
-        handler(route) {
-          this.isHiddenTitle = route.meta.isHiddenTitle;
-        },
-        immediate: true,
-      },
+      // $route: {
+      //   handler(route) {
+      //     this.isHiddenTitle = route.meta.isHiddenTitle;
+      //   },
+      //   immediate: true,
+      // },
     },
   };
 </script>

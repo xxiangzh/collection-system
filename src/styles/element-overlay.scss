@@ -28,13 +28,13 @@
       padding-bottom: 0px;
     }
   }
-  
+
   .el-table__fixed-footer-wrapper tbody td,
   .el-table__header-wrapper tbody td,
   .el-table__footer-wrapper tbody td {
-    border-top: 1px solid #EBEEF5;
-    background-color: #FDF4E6;
-    color: #1B355A;
+    border-top: 1px solid #ebeef5;
+    background-color: #fdf4e6;
+    color: #1b355a;
     font-weight: bolder;
   }
   .el-pagination.is-background .btn-prev,
@@ -67,6 +67,7 @@
 
   .elm-pagination {
     height: auto;
+    padding-top: 10px !important;
   }
 
   // .el-select {
@@ -155,6 +156,7 @@
 
   .elm-pagination {
     height: auto;
+    padding-top: 10px !important;
   }
 
   // .el-select {
@@ -237,7 +239,7 @@
     font-size: 15px;
     color: #1b355a;
     span {
-      color: #2D73DA;
+      color: #2d73da;
     }
   }
 }

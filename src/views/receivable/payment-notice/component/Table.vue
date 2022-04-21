@@ -12,7 +12,7 @@
       :columns="columns"
       :data="tableData"
       :total="total"
-      max-height="540px"
+      :max-height="tableHeight"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
@@ -46,6 +46,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '610px' : '660px';
       },
     },
     data() {

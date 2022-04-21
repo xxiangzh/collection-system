@@ -12,7 +12,7 @@
       row-key="id"
       @selection-change="handleSelectionChange"
       v-loading="isLoading"
-      max-height="630px"
+      max-height="640px"
     />
   </div>
 </template>

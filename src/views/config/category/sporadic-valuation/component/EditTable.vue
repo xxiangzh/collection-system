@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-table v-loading :data="tableData" max-height="550" border style="width: 100%" @selection-change="handleSelectionChange">
+    <el-table v-loading :data="tableData" max-height="550px" border style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50"> </el-table-column>
       <el-table-column prop="projectName" label="物业项目" show-overflow-tooltip></el-table-column>
 

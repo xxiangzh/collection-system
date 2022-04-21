@@ -36,6 +36,7 @@
           }
         }
         this.$emit('getFormFields', [...this.data]);
+        this.$store.commit(`table/SET_EXPAND`, !this.isHidden);
       },
       loadHidden() {
         this.isHidden = true;
@@ -49,6 +50,7 @@
         }
         this.disabled = !hiddens.length;
         this.$emit('getFormFields', [...this.data]);
+        this.$store.commit(`table/SET_EXPAND`, !this.isHidden);
       },
     },
   };

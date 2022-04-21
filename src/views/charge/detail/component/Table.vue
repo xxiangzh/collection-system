@@ -8,7 +8,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="540px"
+      :max-height="tableHeight"
       :row-class-name="tableRowClassName"
       @pageChange="getTableData"
       @selection-change="(val) => this.$emit('action', 'checked', val)"
@@ -36,6 +36,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '590px' : '640px';
       },
     },
     mounted() {
