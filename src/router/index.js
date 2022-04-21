@@ -7,6 +7,7 @@ import charge from './modules/charge';
 import errorPage from './modules/error-page';
 import config from './modules/config';
 import contract from './modules/contract';
+import report from './modules/report';
 
 Vue.use(VueRouter);
 // 路由导航冗余报错（路由重复）
@@ -32,6 +33,7 @@ const defaultRoute = {
     ...charge,
     ...contract,
     ...config,
+    ...report,
     ...errorPage,
   ],
 };
