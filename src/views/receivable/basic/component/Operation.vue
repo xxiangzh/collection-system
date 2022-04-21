@@ -25,11 +25,12 @@
       handleAction(evName) {
         this.$emit('behavior', evName);
       },
-      handleUpload(file) {
-        this.upload({
+      async handleUpload(file) {
+        await this.upload({
           file,
           projectId: useProject().projectId,
         });
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };

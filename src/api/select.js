@@ -22,6 +22,7 @@ export default {
   // 当前租户下-项目列表
   projectList(data) {
     return request({
+      // url: `${core}/org/project/list`,
       url: `${core}/org/project/listByCurrentEmployee`,
       method: 'post',
       data: {

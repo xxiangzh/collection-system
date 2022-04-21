@@ -9,7 +9,9 @@
         @click.middle="closeTags(index)"
       >
         <router-link :to="item.path" class="tags-li-title">
-          {{ item.title }}
+          <el-tooltip class="item" effect="dark" :content="item.title" :open-delay="500" placement="top">
+            <span>{{ item.title }} </span>
+          </el-tooltip>
         </router-link>
         <span v-show="!showIcon" class="tags-li-icon" @click="closeTags(index)"><i class="el-icon-close"></i></span>
       </li>
@@ -38,14 +40,14 @@
     },
     methods: {
       isActive(path) {
-        return path === this.$route.fullPath;
+        return path === this.$route.path;
       },
       // 关闭单个标签
       closeTags(index) {
         const delItem = this.tagsList.splice(index, 1)[0];
         const item = this.tagsList[index] ? this.tagsList[index] : this.tagsList[index - 1];
         if (item) {
-          delItem.path === this.$route.fullPath && this.$router.push(item.path);
+          delItem.path === this.$route.path && this.$router.push(item.path);
         } else {
           this.$router.push('/');
         }
@@ -58,14 +60,14 @@
       // 关闭其他标签
       closeOther() {
         const curItem = this.tagsList.filter((item) => {
-          return item.path === this.$route.fullPath;
+          return item.path === this.$route.path;
         });
         this.tagsList = curItem;
       },
       // 设置标签
       setTags(route) {
         const isExist = this.tagsList.some((item) => {
-          return item.path === route.fullPath;
+          return item.path === route.path;
         });
         if (!isExist) {
           if (this.tagsList.length >= 8) {
@@ -73,7 +75,7 @@
           }
           this.tagsList.push({
             title: route.meta.title,
-            path: route.fullPath,
+            path: route.path,
             name: route.matched[1].components.default.name,
           });
         }
@@ -93,6 +95,7 @@
     },
     watch: {
       $route(newValue) {
+        console.log(newValue, 'newValue');
         this.setTags(newValue);
       },
     },
@@ -102,7 +105,7 @@
       // bus.$on('close_current_tags', () => {
       //   for (let i = 0, len = this.tagsList.length; i < len; i++) {
       //     const item = this.tagsList[i];
-      //     if (item.path === this.$route.fullPath) {
+      //     if (item.path === this.$route.path) {
       //       if (i < len - 1) {
       //         this.$router.push(this.tagsList[i + 1].path);
       //       } else if (i > 0) {

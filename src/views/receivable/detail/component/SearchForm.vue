@@ -19,6 +19,7 @@
       return {
         listTypeInfo: {
           buildingsList: [],
+          feeList: [],
         },
         formData: {
           ref: null,
