@@ -9,7 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="540px"
+      :max-height="tableHeight"
     />
   </div>
 </template>
@@ -34,6 +34,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '510px' : '560px';
       },
     },
     mounted() {

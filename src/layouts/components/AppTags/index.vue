@@ -124,7 +124,7 @@
 <style scoped>
   .tags {
     position: relative;
-    height: 35px;
+    height: 40px;
     overflow: hidden;
     background: #fff;
     padding-right: 120px;
@@ -141,16 +141,18 @@
     float: left;
     margin: 3px 5px 2px 3px;
     border-radius: 3px;
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 545;
     overflow: hidden;
     cursor: pointer;
-    height: 30px;
-    line-height: 23px;
-    border: 1px solid #e9eaec;
+    height: 40px;
+    line-height: 36px;
+    border-right: 1px solid #e9eaec;
+    /* border: 1px solid #e9eaec; */
     background: #fff;
-    padding: 0 5px 0 12px;
+    padding: 0 8px 0 10px;
     vertical-align: middle;
-    color: #666;
+    color: #2d4567;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in;
@@ -162,7 +164,7 @@
     /* display: none; */
   }
   .tags-li-icon:hover {
-    color: rgb(45, 115, 218);
+    color: #2d73da;
   }
 
   .tags-li:not(.active):hover {
@@ -171,18 +173,18 @@
 
   .tags-li.active {
     background-color: #fff !important;
-    color: rgb(45, 115, 218);
+    color: #2d73da;
   }
 
   .tags-li-title {
     float: left;
-    line-height: 30px;
+    line-height: 36px;
     max-width: 80px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    margin-right: 5px;
-    color: #666;
+    margin-right: 3px;
+    /* color: #666; */
   }
 
   .tags-li.active .tags-li-title {
@@ -197,7 +199,7 @@
     padding-top: 1px;
     text-align: center;
     width: 50px;
-    height: 35px;
+    height: 45px;
     line-height: 35px;
     background: #fff;
     box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);

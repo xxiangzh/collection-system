@@ -1,17 +1,17 @@
 <template>
   <div class="horizontal-layout">
-    <el-menu
-      mode="horizontal"
-      :default-active="activeMenu"
-      :collapse-transition="false"
-      :background-color="defaultSettings.menuBg"
-      :text-color="defaultSettings.menuText"
-      :active-text-color="defaultSettings.menuActiveText"
-      class="horizontal-layout-menu"
-    >
-      <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
-    </el-menu>
     <div style="padding: 15px">
+      <el-menu
+        mode="horizontal"
+        :default-active="activeMenu"
+        :collapse-transition="false"
+        :background-color="defaultSettings.menuBg"
+        :text-color="defaultSettings.menuText"
+        :active-text-color="defaultSettings.menuActiveText"
+        class="horizontal-layout-menu"
+      >
+        <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
+      </el-menu>
       <app-main />
     </div>
   </div>
@@ -50,6 +50,6 @@
 
 <style>
   .horizontal-layout-menu {
-    margin-top: -15px;
+    /* margin-top: -15px; */
   }
 </style>

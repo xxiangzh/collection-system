@@ -10,7 +10,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-class-name="tableRowClassName"
-      max-height="630px"
+      :max-height="tableHeight"
       show-summary
       :summary-method="(param) => getSummaries(param, ['amount'])"
     />
@@ -46,6 +46,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '560px' : '610px';
       },
     },
     data() {

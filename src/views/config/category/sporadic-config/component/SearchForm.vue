@@ -1,5 +1,5 @@
 <template>
-  <div class="search-form">
+  <div>
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
   </div>
 </template>
