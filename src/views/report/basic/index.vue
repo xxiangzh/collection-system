@@ -4,11 +4,14 @@
       <div style="min-width: 260px; background: #fff; border-right: 1px solid #d8d8d8">
         <div class="tree-title">报表列表</div>
         <el-tree
+          ref="listTree"
           :data="data"
           :props="defaultProps"
           :default-expand-all="true"
           @node-click="handleNodeClick"
+          node-key="id"
           style="padding: 10px"
+          highlight-current
         />
       </div>
       <div style="height: calc(100vh - 175px - 15px); background: #fff; padding: 15px; width: 100%">
@@ -27,6 +30,7 @@
 
 <script>
   import jsonp from 'fetch-jsonp';
+  import { setFineToken } from '@/utils/auth';
   import { DOMAIN_NAME, REPORT_LIST } from './constant/list.jsx';
   import Api from './service/api';
 
@@ -35,6 +39,7 @@
       return {
         iframeUrl: '',
         iframeTitle: '',
+        currentId: '',
         data: REPORT_LIST,
         defaultProps: {
           children: 'children',
@@ -43,28 +48,35 @@
       };
     },
     methods: {
-      handleNodeClick(data) {
+      async handleNodeClick(data) {
         if (data?.value) {
+          await this.simulateLogin();
           this.iframeTitle = data.label;
           this.iframeUrl = `${DOMAIN_NAME}${data.value}`;
+          this.currentId = data.id;
+        }
+        this.$refs.listTree.setCurrentKey(this.currentId);
+      },
+      async simulateLogin() {
+        // 请求获取登录信息，并跨域请求模拟登录
+        try {
+          const { data } = await Api.portalApi({}, 'employeeMsg');
+          const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
+          const res = await jsonp(url, {
+            timeout: 3000,
+          });
+          const { status, errorMsg, accessToken } = await res.json();
+          if (status === 'fail') {
+            return this.$message.error(errorMsg);
+          }
+          setFineToken(accessToken);
+        } catch {
+          this.$message.error('超时或服务器其他错误');
         }
       },
     },
-    async mounted() {
-      // 请求获取登录信息，并跨域请求模拟登录
-      const { data } = await Api.portalApi({}, 'employeeMsg');
-      const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
-      try {
-        const res = await jsonp(url, {
-          timeout: 3000,
-        });
-        const { status, errorMsg } = await res.json();
-        if (status === 'fail') {
-          return this.$message.error(errorMsg);
-        }
-      } catch {
-        this.$message.error('超时或服务器其他错误');
-      }
+    mounted() {
+      this.handleNodeClick(REPORT_LIST[0].children[0]);
     },
   };
 </script>
@@ -81,5 +93,14 @@
   ::v-deep .el-tree-node__label {
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  ::v-deep .el-tree-node:focus > .el-tree-node__content {
+    background-color: #fff;
+  }
+  ::v-deep .el-tree-node__content:hover {
+    background-color: #fff;
+  }
+  ::v-deep .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+    background-color: #eef4fc;
   }
 </style>
