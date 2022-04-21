@@ -503,8 +503,8 @@
         // const parentChecked = false;
         this.tableData.forEach((item) => {
           item.parentChecked = false;
-          item.detailList.forEach((el) => {
-            item.parentChecked = el.isCheckBasic || el.isCheckPenalty;
+          item.parentChecked = item.detailList.some((el) => {
+            return el.isCheckBasic || el.isCheckPenalty;
           });
           this.tableControl = 'right';
           this.$refs.singleTable.toggleRowSelection(item, item.parentChecked);
