@@ -4,11 +4,11 @@
     <!-- <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
     <el-upload
       action="#"
-      class="el-button el-button--default el-button--small is-plain"
+      style="margin: 0 10px"
       :http-request="({ file }) => handleUpload(file)"
       :show-file-list="false"
     >
-      初始化数据导入
+      <el-button>初始化数据导入</el-button>
     </el-upload> -->
   </div>
 </template>
@@ -34,3 +34,8 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  // .operate-button {
+  //   display: flex;
+  // }
+</style>
