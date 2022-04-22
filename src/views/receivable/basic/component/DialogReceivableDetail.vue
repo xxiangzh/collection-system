@@ -16,10 +16,10 @@
           >批量减免违约金</el-button
         > -->
       </div>
-      <div class="sub-descript">
+      <!-- <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         {{ statistics }}
-      </div>
+      </div> -->
       <el-row class="dialogReceivableDetail-table">
         <el-col :span="10">
           <elm-table
@@ -33,8 +33,9 @@
             class="dialogReceivableDetail-table-l"
             ref="singleTable"
             v-loading="loading"
-            @selection-change="(rows) => handleSelectionChange(rows)"
+            @selection-change="handleSelectionChange"
           />
+          <!-- @select-all="handleSelectAll" -->
         </el-col>
         <el-col :span="14">
           <linkage-table
@@ -216,7 +217,7 @@
         amountTotalPayinging: 0, // 支付中
         activeRow: {},
         dialogTitle: '',
-        statistics: '',
+        // statistics: '',
         queryTypeEnum: '',
         accountPayRequestParam: null,
         multipleTable: [],
@@ -289,7 +290,6 @@
                   }
                 });
               });
-              this.$refs.singleTable.toggleAllSelection();
               break;
             case 'BASE':
               this.tableData.forEach((row) => {
@@ -302,7 +302,6 @@
                   }
                 });
               });
-              this.countAmountChecked();
               break;
             case 'PENAL':
               this.tableData.forEach((row) => {
@@ -315,18 +314,27 @@
                   }
                 });
               });
-              this.countAmountChecked();
               break;
             case 'CUSTOM':
               this.$refs.singleTable.clearSelection();
-              this.countAmountChecked();
               break;
 
             default:
               break;
           }
+          this.handleParentTable();
         },
       },
+      // isAllSelected() {
+      //   let isAllSelect = true;
+      //   this.tableData.forEach((el) => {
+      //     isAllSelect = el.detailList.every((item) => {
+      //       return item.isCheckBasic || item.isCheckPenalty;
+      //     });
+      //   });
+      //   console.log(isAllSelect, 'copmuted');
+      //   return isAllSelect;
+      // },
     },
     async created() {
       this.form = {
@@ -376,21 +384,21 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
-      getFeeStatusStr(row, key) {
-        let status = '';
-        let text = '';
-        if (Big(row.payingAmount).toNumber()) {
-          status = 'success';
-          text = '支付中';
-        } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
-          status = 'success';
-          text = '已缴';
-        } else {
-          status = 'error';
-          text = '待缴';
-        }
-        return key === 'text' ? text : status;
-      },
+      // getFeeStatusStr(row, key) {
+      //   let status = '';
+      //   let text = '';
+      //   if (Big(row.payingAmount).toNumber()) {
+      //     status = 'success';
+      //     text = '支付中';
+      //   } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
+      //     status = 'success';
+      //     text = '已缴';
+      //   } else {
+      //     status = 'error';
+      //     text = '待缴';
+      //   }
+      //   return key === 'text' ? text : status;
+      // },
       // 调整后进行更新
       handleAfresh(v) {
         console.log(`refresh:${v}`);
@@ -411,25 +419,25 @@
         // this.tableData = billDetails;
         this.accountPayRequestParam = accountPayRequestParam;
 
-        switch (this.form.type) {
-          case 'receivable-total':
-            this.statistics = `应收明细${this.total}条，应收金额${this.countAmount('totalPayableAmount')}元`;
-            break;
-          case 'receipts-total':
-            this.statistics = `已收明细${this.total}条，已收金额${this.countAmount('totalPaidAmount')}元`;
-            break;
-          case 'uncollected':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          case 'arrearage-current':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          case 'arrearage-previous':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          default:
-            break;
-        }
+        // switch (this.form.type) {
+        //   case 'receivable-total':
+        //     this.statistics = `应收明细${this.total}条，应收金额${this.countAmount('totalPayableAmount')}元`;
+        //     break;
+        //   case 'receipts-total':
+        //     this.statistics = `已收明细${this.total}条，已收金额${this.countAmount('totalPaidAmount')}元`;
+        //     break;
+        //   case 'uncollected':
+        //     this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
+        //     break;
+        //   case 'arrearage-current':
+        //     this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
+        //     break;
+        //   case 'arrearage-previous':
+        //     this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
+        //     break;
+        //   default:
+        //     break;
+        // }
 
         this.tableData = billDetails.map((i) => {
           const detailList = [];
@@ -468,6 +476,7 @@
           this.handleCurrentChange({});
         }
         this.$refs.singleTable.toggleAllSelection();
+        // this.flag = true;
         // this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
@@ -500,7 +509,6 @@
       },
       handleParentTable() {
         this.countAmountChecked();
-        // const parentChecked = false;
         this.tableData.forEach((item) => {
           item.parentChecked = false;
           item.parentChecked = item.detailList.some((el) => {
@@ -548,6 +556,32 @@
         this.multipleTable = rows;
       },
 
+      // 全选 TODO: 解决全选问题
+      // handleSelectAll() {
+      //   const a = this.isAllSelected();
+      //   console.log(a, 'this.flag1');
+      //   console.log(this.flag, 'this.flag2');
+      //   if (this.isAllSelected() && !this.flag) {
+      //     this.payRange = 'CUSTOM';
+      //     console.log(11111);
+      //   } else if (!this.isAllSelected()) {
+      //     this.payRange = 'ALL';
+      //     console.log(22222);
+      //   }
+      //   this.flag = false;
+      // },
+
+      // isAllSelected() {
+      //   let isAllSelect = true;
+      //   return this.tableData.every((el) => {
+      //     console.log(isAllSelect, 'isAllSelect');
+      //     isAllSelect = el.detailList.every((item) => {
+      //       return item.isCheckBasic || item.isCheckPenalty;
+      //     });
+      //     return isAllSelect;
+      //   });
+      // },
+
       handlePay() {
         // const { multipleTable } = this;
         const multipleTable = deepClone(this.multipleTable);
@@ -570,7 +604,7 @@
               item.payingAmount = 0;
               item.penalPaidAmount = 0;
             }
-            if (item.isCheckPenalty) {
+            if (item.isCheckPenalty && !!Number(item.penalPendingAmount)) {
               // PC 端传值
               payPenals.push({
                 penalPendingAmount: item.penalPendingAmount,
@@ -594,8 +628,6 @@
         const list = multipleTable.map((el) => {
           const arr = [];
           el.detailList.forEach((item) => {
-            console.log(item, 'item');
-            console.log(arr, 'arr');
             if (arr.length !== 0 && arr[arr.length - 1].productId === item.productId) {
               arr[arr.length - 1] = {
                 ...arr[arr.length - 1],
@@ -607,7 +639,7 @@
           });
           return {
             ...el,
-            listForMobile: arr,
+            billItems: arr, // 覆盖billItems，供移动端使用
           };
         });
         this.dialogPayType = {
