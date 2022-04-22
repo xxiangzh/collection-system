@@ -4,11 +4,11 @@
     <!-- <el-button @click="() => exportTemplate()">下载模板</el-button> -->
     <!-- <el-upload
       action="#"
-      class="el-button el-button--default el-button--small is-plain"
+      style="margin: 0 10px"
       :http-request="({ file }) => upload({ file })"
       :show-file-list="false"
     >
-      导入
+      <el-button>导入</el-button>
     </el-upload>
     <el-button @click="() => exportFile()">导出</el-button> -->
   </div>
@@ -28,3 +28,8 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  // .operate-button {
+  //   display: flex;
+  // }
+</style>

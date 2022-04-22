@@ -6,12 +6,12 @@
       <el-button @click="handleAction('exportTemplate')" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
-        class="el-button el-button--default el-button--small"
+        style="margin: 0 10px"
         :http-request="({ file }) => handleAction('import', file)"
         :show-file-list="false"
         v-if="status === '4'"
       >
-        导入
+        <el-button>导入</el-button>
       </el-upload>
       <el-button @click="() => handleAction('export')">导出</el-button>
     </div>
@@ -280,3 +280,8 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

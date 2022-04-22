@@ -7,7 +7,7 @@
     <el-button @click="handleAction('batchRecoil')" type="primary">批量反冲</el-button>
     <el-button @click="handleAction('batchGenRec')" type="primary">批量生成应收</el-button>
     <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
-    <el-upload action="#" style="margin-left: 10px" :http-request="({ file }) => handleUpload(file)" :show-file-list="false">
+    <el-upload action="#" style="margin: 0 10px" :http-request="({ file }) => handleUpload(file)" :show-file-list="false">
       <el-button>初始化数据导入</el-button>
     </el-upload>
   </div>
