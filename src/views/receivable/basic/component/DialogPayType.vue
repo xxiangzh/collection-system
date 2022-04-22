@@ -187,7 +187,7 @@
         });
         this.$message.success('支付成功');
         this.dialogPayShow = false;
-        this.getTableList();
+        // this.getTableList();
       },
     },
   };

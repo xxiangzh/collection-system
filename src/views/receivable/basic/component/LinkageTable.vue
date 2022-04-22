@@ -36,7 +36,7 @@
       </el-table-column>
       <el-table-column label="初始金额">
         <template slot-scope="scope">
-          <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : '0' }}</span>
+          <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : scope.row.penalPayableAmount }}</span>
         </template>
       </el-table-column>
       <el-table-column label="应收金额">
@@ -56,7 +56,18 @@
       </el-table-column>
       <el-table-column label="状态">
         <template slot-scope="scope">
-          <div><ElmBadge :status="getFeeStatusStr(scope.row, 'status')" :text="getFeeStatusStr(scope.row, 'text')" /></div>
+          <div v-if="scope.row.lineType === '基本费'">
+            <ElmBadge
+              :status="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status')"
+              :text="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'text')"
+            />
+          </div>
+          <div v-else>
+            <ElmBadge
+              :status="getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'status')"
+              :text="getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'text')"
+            />
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="操作">
@@ -117,14 +128,15 @@
           }
         }
       },
+      // penalPayingAmount 违约金支付中 penalPendingAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
 
-      getFeeStatusStr(row, key) {
+      getFeeStatusStr(paying, pending, key) {
         let status = '';
         let text = '';
-        if (Big(row.payingAmount).toNumber()) {
+        if (Big(paying).toNumber()) {
           status = 'success';
           text = '支付中';
-        } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
+        } else if (!Big(paying).toNumber() && !Big(pending).toNumber()) {
           status = 'success';
           text = '已缴';
         } else {
