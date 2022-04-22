@@ -63,37 +63,6 @@
       };
     },
     watch: {
-      // 'dialogData.show': {
-      //   handler(val) {
-      //     if (val) {
-      //       // this.$set(this.formData, 'feeType', 'ALL');
-      //       this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
-      //       // this.formData = this.dialogData.data;
-      //       const { form, multipleTable, amountTotalPending } = this.dialogData.data;
-      //       this.form = form;
-      //       this.multipleTable = multipleTable;
-      //       this.formData.amountTotalPending = amountTotalPending;
-      //     }
-      //   },
-      // },
-      // 'formData.feeType': {
-      //   handler(val) {
-      //     switch (val) {
-      //       case 'ALL':
-      //         this.formData.amount = this.dialogData.data.totalData.amountTotalPending;
-      //         break;
-      //       case 'BASE':
-      //         this.formData.amount = this.dialogData.data.totalData.baseTotal;
-      //         break;
-      //       case 'PENAL':
-      //         this.formData.amount = this.dialogData.data.totalData.penalTotal;
-      //         break;
-      //       default:
-      //         break;
-      //     }
-      //     this.createQr();
-      //   },
-      // },
       'formData.payChannel': {
         handler(val) {
           if (val === 'PAY_PING_PLUS_PLUS') this.createQr();
@@ -114,12 +83,12 @@
         switch (evName) {
           case 'save':
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              const status = await this.createBill();
-              if (status === 'success') {
-                this.$message.success('支付成功');
-                this.$emit('after');
-                this.$set(this.dialogData, 'show', false);
-              }
+              await this.createBill();
+              // if (status === 'success') {
+              this.$message.success('支付成功');
+              this.$emit('after');
+              this.$set(this.dialogData, 'show', false);
+              // }
             } else {
               this.$emit('after');
               this.$set(this.dialogData, 'show', false);
@@ -146,7 +115,7 @@
         // 支付流水号
         this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
-        this.qrcode = `${ownerMobileUrl()}#/billDetail?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+        this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
 
         // 存储支付参数-移动端使用
         await setPay({
@@ -163,7 +132,7 @@
               isPayPenal: true, // 是否勾选总违约金
               amount: this.form.amount, // 支付金额
               accountPayRequestParam: this.form.accountPayRequestParam, // 支付参数，由后台返回
-              list: this.form.list, // 选中的账单
+              // list: this.form.list, // 选中的账单
             },
             chargeType: '物业缴费', // 页面title
           },
@@ -185,9 +154,7 @@
           projectId: this.form.projectId,
           receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
         });
-        this.$message.success('支付成功');
-        this.dialogPayShow = false;
-        // this.getTableList();
+        // this.$message.success('支付成功');
       },
     },
   };
