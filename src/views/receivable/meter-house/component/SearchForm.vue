@@ -225,6 +225,7 @@
       status: {
         handler(val) {
           this.formData.data.readingStatus = val;
+          this.handleClick('search');
         },
         immediate: true,
       },

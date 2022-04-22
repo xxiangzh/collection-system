@@ -44,7 +44,6 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import PriceDetail from './PriceDetail.vue';
 
@@ -222,7 +221,6 @@
     },
     watch: {
       status() {
-        useSearch({ ...this.keywords, readingStatus: this.status });
         this.clearSelection();
       },
     },
