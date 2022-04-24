@@ -30,6 +30,7 @@
             ref="singleTable"
             v-loading="loading"
             @selection-change="handleSelectionChange"
+            @select="handleSelect"
           />
         </el-col>
         <el-col :span="14">
@@ -226,36 +227,26 @@
       payRange: {
         get() {
           const getType = () => {
+            if (this.multipleTable.length === 0) {
+              return [];
+            }
             let isAllBasic = true; // 全部基本费
             let isNoBasic = true; // 全部没有基本费
             let isAllPenalty = true; // 全部违约金
             let isNoPenalty = true; // 全部没有违约金
-            if (this.multipleTable.length === 0) {
-              isAllBasic = false;
-              isAllPenalty = false;
-            }
             this.multipleTable.forEach((row) => {
               row.detailList.forEach((item) => {
                 if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
-                  if (!item.isCheckBasic) {
-                    isAllBasic = false;
-                  } else {
-                    isNoBasic = false;
-                  }
+                  item.isCheckBasic ? (isNoBasic = false) : (isAllBasic = false);
                 }
                 if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
-                  if (!item.isCheckPenalty) {
-                    isAllPenalty = false;
-                  } else {
-                    isNoPenalty = false;
-                  }
+                  item.isCheckPenalty ? (isNoPenalty = false) : (isAllPenalty = false);
                 }
               });
             });
             return [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty];
           };
           const [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty] = getType();
-          console.log(isAllBasic, isNoBasic, isAllPenalty, isNoPenalty);
           if (isAllBasic && isAllPenalty) {
             return 'ALL';
           } else if (isAllBasic && isNoPenalty) {
@@ -267,50 +258,38 @@
           }
         },
         set(val) {
-          switch (val) {
-            case 'ALL':
-              this.multipleTable.forEach((row) => {
-                row.detailList.forEach((item) => {
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+          this.multipleTable.forEach((row) => {
+            row.detailList.forEach((item) => {
+              if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                switch (val) {
+                  case 'ALL':
+                  case 'BASE':
                     item.isCheckBasic = true;
-                  }
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
-                    item.isCheckPenalty = true;
-                  }
-                });
-              });
-              break;
-            case 'BASE':
-              this.multipleTable.forEach((row) => {
-                row.detailList.forEach((item) => {
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
-                    item.isCheckBasic = true;
-                  }
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
-                    item.isCheckPenalty = false;
-                  }
-                });
-              });
-              break;
-            case 'PENAL':
-              this.multipleTable.forEach((row) => {
-                row.detailList.forEach((item) => {
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                    break;
+                  case 'PENAL':
+                  case 'CUSTOM':
                     item.isCheckBasic = false;
-                  }
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                    break;
+                  default:
+                    break;
+                }
+              }
+              if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                switch (val) {
+                  case 'ALL':
+                  case 'PENAL':
                     item.isCheckPenalty = true;
-                  }
-                });
-              });
-              break;
-            case 'CUSTOM':
-              this.$refs.singleTable.clearSelection();
-              break;
-
-            default:
-              break;
-          }
+                    break;
+                  case 'BASE':
+                  case 'CUSTOM':
+                    item.isCheckPenalty = false;
+                    break;
+                  default:
+                    break;
+                }
+              }
+            });
+          });
           this.handleParentTable();
         },
       },
@@ -489,6 +468,12 @@
         this.handleRightTableChecked(rows);
         this.countAmountChecked();
         this.multipleTable = rows;
+      },
+
+      handleSelect(rows, row) {
+        if (rows.map((el) => el.id).includes(row.id)) {
+          this.setCurrent(row);
+        }
       },
 
       handlePay() {
