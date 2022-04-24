@@ -127,9 +127,9 @@
       },
       async getFeeList(val) {
         this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'feeList',
-          params: { projectId: val, queryIsRelation: true },
-        }); // queryIsRelation 为true表示只查已关联的收费项
+          apiName: 'productList',
+          params: { projectId: val },
+        });
       },
     },
   };

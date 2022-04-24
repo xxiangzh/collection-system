@@ -159,7 +159,10 @@
         projectId,
         projectName,
       };
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId, queryIsRelation: true } }); // queryIsRelation 为true表示只查已关联的收费项
+      this.listTypeInfo.feeList = await this.getSelectData({
+        apiName: 'productList',
+        params: { projectId, queryIsRelation: true },
+      }); // queryIsRelation 为true表示只查已关联的收费项
       this.getTableList();
     },
     methods: {

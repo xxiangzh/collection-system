@@ -88,6 +88,17 @@ export default {
       },
     });
   },
+  // 收费子类别2(所有列表)
+  productList(data) {
+    return request({
+      url: `${base}/fee/product/list`,
+      method: 'post',
+      data: {
+        ...data,
+      },
+    });
+  },
+
   // 合同收费项子类
   contractFeeList(data) {
     return request({

@@ -497,6 +497,10 @@
             }
           });
         });
+        // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
+        this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
+        this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
+
         this.dialogPayType = {
           show: true,
           data: {
