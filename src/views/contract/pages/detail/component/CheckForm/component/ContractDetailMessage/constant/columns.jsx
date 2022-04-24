@@ -19,7 +19,7 @@ export const BUSINESS_COLUMNS = [
   },
   {
     label: '经营房号',
-    prop: 'chargeObjectName',
+    prop: 'roomNo',
   },
 ]
 export const PLAN_COLUMNS = [
@@ -29,6 +29,6 @@ export const PLAN_COLUMNS = [
   },
   {
     label: '规划房号',
-    prop: 'chargeObjectName',
+    prop: 'roomNo',
   },
 ]
