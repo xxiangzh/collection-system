@@ -54,7 +54,7 @@ export const FIELD_BUSINESS_LIST = [
   },
   {
     label: '经营房号',
-    value: 'no',
+    value: 'roomNo',
     type: 'input',
   },
   {
