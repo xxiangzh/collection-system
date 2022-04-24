@@ -36,6 +36,7 @@
     },
     data() {
       return {
+        isInit: true,
         fieldAllList: [],
         listTypeList: {
           cityList: [],
@@ -121,6 +122,7 @@
         },
       ];
       this.init();
+      this.isInit = false;
     },
 
     methods: {
@@ -225,7 +227,9 @@
       status: {
         handler(val) {
           this.formData.data.readingStatus = val;
-          this.handleClick('search');
+          if (this.isInit === false) {
+            this.handleClick('search');
+          }
         },
         immediate: true,
       },
