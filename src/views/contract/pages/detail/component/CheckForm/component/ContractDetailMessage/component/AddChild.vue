@@ -47,7 +47,7 @@
   import { mapActions } from 'vuex';
   // import { useDictionary } from '@/hooks/data/useDictsData';
   import { deepClone } from '@/utils/util';
-  import CommonApi from '@/views/contract/service/api';
+  // import CommonApi from '@/views/contract/service/api';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { FIELD_PUBLIC_LIST, FIELD_BUSINESS_LIST, FIELD_PLAN_LIST, TAB_ARR } from '../constant/fields';
   import { PUBLIC_COLUMNS, BUSINESS_COLUMNS, PLAN_COLUMNS } from '../constant/columns';
@@ -237,16 +237,17 @@
             };
             break;
           case 'save':
-            const { data } = await CommonApi.baseApi(this.selectTotalArr, 'listByChargeObjectList');
-            this.$emit(
-              'action',
-              this.selectTotalArr.map((item, index) => {
-                return {
-                  ...item,
-                  chargeList: data[index],
-                };
-              })
-            );
+            // const { data } = await CommonApi.baseApi(this.selectTotalArr, 'listByChargeObjectList');
+            // this.$emit(
+            //   'action',
+            //   this.selectTotalArr.map((item, index) => {
+            //     return {
+            //       ...item,
+            //       chargeList: data[index],
+            //     };
+            //   })
+            // );
+            this.$emit('action', this.selectTotalArr);
             this.$emit('input', false);
             break;
           case 'cancel':
