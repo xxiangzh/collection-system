@@ -16,6 +16,7 @@ export async function getChildTable({ categoryId, categoryName, projectId }, res
       pageNo: 1,
       pageSize: 1000,
       projectId,
+      isIncludeDisabled: true,
     },
     'feeProductList'
   );
