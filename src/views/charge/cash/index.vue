@@ -12,7 +12,7 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
-    <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
+    <!-- <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail> -->
   </div>
 </template>
 
@@ -23,7 +23,7 @@
   // import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
-  import DialogDetail from './component/DialogDetail.vue';
+  // import DialogDetail from './component/DialogDetail.vue';
 
   export default {
     components: {
@@ -31,7 +31,7 @@
       // pageOperation,
       pageTable,
       DialogCheck,
-      DialogDetail,
+      // DialogDetail,
     },
     data() {
       return {

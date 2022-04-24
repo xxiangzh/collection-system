@@ -150,6 +150,12 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
+    label: '收费月份',
+    prop: 'receivableMonth',
+    minWidth: 100,
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费项',
     prop: 'productName',
     minWidth: 150,
