@@ -143,12 +143,12 @@
             ? [1, 2, 3, 4, 5]
             : [1, 2, 3, 4];
         const { data } = await CommonApi.baseApi({ contractId: this.$route.params.id }, 'contractDetail');
-        const chargeListsObj = await CommonApi.baseApi(
-          data.items.map((i) => {
-            return { ...i, projectId: data.projectId };
-          }),
-          'listByChargeObjectList'
-        );
+        // const chargeListsObj = await CommonApi.baseApi(
+        //   data.items.map((i) => {
+        //     return { ...i, projectId: data.projectId };
+        //   }),
+        //   'listByChargeObjectList'
+        // );
         this.$set(this.formData, 'data', {
           ...data,
           penalRatePercent: Number(this.Big(data.penalRate).times(100)),
@@ -175,7 +175,7 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
-              chargeList: chargeListsObj.data[index],
+              // chargeList: chargeListsObj.data[index],
             };
           }),
         });
