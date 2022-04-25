@@ -22,7 +22,7 @@ export async function getTableList(type, params) {
           res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
           break;
         default:
-          res = await Api.baseApi(Query, 'parkIotTable');
+          res = await Api.coreApi({ ...Query, businessType: 'EXCLUSIVE' }, 'parkIotTable');
           break;
       }
       resolve(res.data);
