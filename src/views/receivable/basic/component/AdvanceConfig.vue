@@ -303,6 +303,7 @@
         );
         this.$message.success('支付成功');
         this.dialogPayShow = false;
+        this.handleCancel();
       },
       handleCancel() {
         this.$emit('input', false);
