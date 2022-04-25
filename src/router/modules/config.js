@@ -37,6 +37,7 @@ export default [
             meta: {
               title: '批量关联',
               isHidden: true,
+              typeName: 'config-basic-link-batch',
               activeMenu: '/config/category/basic-link',
             },
           },
@@ -46,6 +47,7 @@ export default [
             meta: {
               title: '批量取消关联',
               isHidden: true,
+              typeName: 'config-basic-link-cancel',
               activeMenu: '/config/category/basic-link',
             },
           },
