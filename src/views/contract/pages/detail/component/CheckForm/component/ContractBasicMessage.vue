@@ -182,6 +182,16 @@
               })
             : {};
           this.listTypeInfoList.tenantList = { ...this.cacheTenantList, ...tList };
+          if (
+            this.$route.meta.typeName === 'renew' ||
+            this.$route.meta.typeName === 'modify' ||
+            this.$route.meta.typeName === 'detail'
+          ) {
+            this.listTypeInfoList.projectList[this.formData.data.projectId] = {
+              label: this.formData.data.projectName,
+              value: this.formData.data.projectId,
+            };
+          }
         },
       },
       'formData.data.renterId': {

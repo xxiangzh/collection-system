@@ -19,7 +19,7 @@ const urls = {
   recheck: 'contract/check/recheck',
   renterSave: 'psn/renter/save',
   renterAppend: 'psn/renter/relation/append',
-  listByChargeObjectList: 'contract/common/product/listByChargeObjectList',
+  // listByChargeObjectList: 'contract/common/product/listByChargeObjectList',
 };
 
 export default {
