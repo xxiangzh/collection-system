@@ -15,6 +15,7 @@
               row-key="receivableMonth"
               v-loading="loading"
               @selection-change="handleSelectionChange"
+              @select="handleSelect"
               @current-change="(v) => (curRowIndex = tableData.findIndex((i) => v.receivableMonth === i.receivableMonth))"
             />
           </el-col>
@@ -282,6 +283,7 @@
             );
           });
           return {
+            id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
             ...i,
             detailList,
           };
@@ -312,6 +314,12 @@
             return pre.plus(cur.penalUnpaidAmount || 0);
           }, Big(0))
         );
+      },
+
+      handleSelect(rows, row) {
+        if (rows.map((el) => el.id).includes(row.id)) {
+          this.$refs.multipleTable.setCurrentRow(row);
+        }
       },
       // 合并单元格
       objectSpanMethod({ row, column, rowIndex }) {
