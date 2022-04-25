@@ -213,12 +213,11 @@
         const PromiseBuilding = this.getSelectData({
           params: { projectId: this.projectId },
           apiName: 'buildingsList',
-          alias: { label: ['name', 'unitName'], value: 'id' },
         });
         const PromisePlanhouse = this.getSelectData({
           params: { projectId: this.projectId },
           apiName: 'planhouseList',
-          alias: { label: 'buildingFloorRoom', value: 'id' },
+          alias: { label: 'roomNo', value: 'id' },
         });
         this.listTypeInfoList.buildingsList = await PromiseBuilding;
         this.listTypeInfoList.planhouseList = await PromisePlanhouse;
