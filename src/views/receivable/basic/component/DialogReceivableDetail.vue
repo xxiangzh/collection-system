@@ -70,7 +70,7 @@
       v-if="dialogPayType.show"
       v-model="dialogPayType.show"
       :dialogData="dialogPayType"
-      @after="getTableList"
+      @after="refreshTable"
     ></dialog-pay-type>
     <!-- 支付弹窗 -->
     <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
@@ -335,7 +335,7 @@
         });
       }
 
-      this.getTableList('init');
+      await this.getTableList('init');
     },
     methods: {
       ...mapActions('updates', {
@@ -389,6 +389,7 @@
           if (init) {
             // eslint-disable-next-line prefer-destructuring
             this.activeRow = this.tableData[0];
+            this.$refs.singleTable.toggleAllSelection();
           }
           // 设置单选
           // this.setCurrent(this.activeRow);
@@ -398,7 +399,7 @@
         } else {
           this.handleCurrentChange({});
         }
-        this.$refs.singleTable.toggleAllSelection();
+
         // this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
@@ -470,10 +471,16 @@
         this.multipleTable = rows;
       },
 
+      // 勾选高亮当前行
       handleSelect(rows, row) {
         if (rows.map((el) => el.id).includes(row.id)) {
           this.setCurrent(row);
         }
+      },
+
+      async refreshTable() {
+        await this.getTableList();
+        // this.handleSelectionChange(this.multipleTable);
       },
 
       handlePay() {
