@@ -17,9 +17,9 @@
       </li>
     </ul>
     <div class="tags-close-box">
-      <el-dropdown @command="handleTags">
+      <el-dropdown @command="handleTags" trigger="click">
         <!-- <i class="el-icon-arrow-down el-icon--right"></i> -->
-        <el-button type="text" icon="el-icon-arrow-down"></el-button>
+        <el-button type="text" icon="el-icon-arrow-down" class="tags-close-btn"></el-button>
         <el-dropdown-menu size="small" slot="dropdown">
           <el-dropdown-item command="other">关闭其他</el-dropdown-item>
           <el-dropdown-item command="all">关闭所有</el-dropdown-item>
@@ -121,7 +121,7 @@
   };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
   .tags {
     position: relative;
     height: 40px;
@@ -204,5 +204,8 @@
     background: #fff;
     box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
     z-index: 10;
+    .tags-close-btn {
+      width: 40px;
+    }
   }
 </style>

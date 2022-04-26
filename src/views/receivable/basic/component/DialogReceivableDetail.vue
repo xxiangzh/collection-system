@@ -211,6 +211,8 @@
           show: false,
           data: {},
         },
+        basicCheckedList: [], // 基本费勾选的数据
+        penalCheckedList: [], // 违约金勾选的数据
         tableControl: 'left', // 左边表格控制选择框还是右边表格控制选择框
       };
     },
@@ -481,19 +483,50 @@
       async refreshTable() {
         await this.getTableList();
         // this.handleSelectionChange(this.multipleTable);
+        this.tableData.forEach((el) => {
+          el.detailList.forEach((ev) => {
+            this.basicCheckedList.forEach((item) => {
+              if (item.parentId === el.id && item.childId === ev.productId) {
+                ev.isCheckBasic = true;
+              } else {
+                ev.isCheckBasic = false;
+              }
+            });
+            this.penalCheckedList.forEach((item) => {
+              if (item.parentId === el.id && item.childId === ev.productId) {
+                ev.isCheckPenalty = true;
+              } else {
+                ev.isCheckPenalty = false;
+              }
+            });
+          });
+        });
+        this.countAmountChecked();
       },
 
       handlePay() {
         const multipleTable = deepClone(this.multipleTable);
         const payOrders = [];
         const payPenals = [];
+        this.basicCheckedList = [];
+        this.penalCheckedList = [];
         // 整合数据
         multipleTable.forEach((el) => {
           el.detailList.forEach((item) => {
             if (item.isCheckBasic) {
               // PC 端传值
               payOrders.push(...item.unPayOrderList);
+              this.basicCheckedList.push({
+                parentId: el.id,
+                childId: item.productId,
+              });
             }
+            // 将勾选中的数据进行保存 便于刷新后重新勾选上
+            item.isCheckPenalty &&
+              this.penalCheckedList.push({
+                parentId: el.id,
+                childId: item.productId,
+              });
             if (item.isCheckPenalty && !!Number(item.penalPendingAmount)) {
               // PC 端传值
               payPenals.push({
