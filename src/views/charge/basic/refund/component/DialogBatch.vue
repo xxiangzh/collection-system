@@ -148,7 +148,6 @@
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.form.projectId },
-          alias: { label: 'name', value: 'id' },
         });
       },
       handleCount(ev) {

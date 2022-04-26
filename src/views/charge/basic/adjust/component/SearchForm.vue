@@ -71,7 +71,6 @@
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: useProject().projectId },
-          alias: { label: 'name', value: 'id' },
         });
         this.$refs.search.formData.data.buildingId = '';
       },
