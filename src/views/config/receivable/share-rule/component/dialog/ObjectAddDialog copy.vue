@@ -161,7 +161,6 @@
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.updateRow?.projectId },
-          alias: { label: ['name', 'unitName'], value: 'id' },
         });
       },
 
