@@ -177,7 +177,7 @@
           apiName: 'buildingsList',
           params: { projectId: this.formData.data.projectId },
           keepRest: true,
-          alias: { label: ['name', 'unitName'], value: 'id' },
+          alias: { label: 'name', value: 'id' },
         });
       },
       // 收费项
