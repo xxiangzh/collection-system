@@ -6,7 +6,7 @@ import Api from './api';
 /**
  * 关联对象 房屋/楼栋/车位数据请求
  */
-export async function getTableList(type, params) {
+export async function getTableList(type, params, routeType) {
   return new Promise(async (resolve, reject) => {
     try {
       let res = {};
@@ -22,7 +22,12 @@ export async function getTableList(type, params) {
           res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
           break;
         default:
-          res = await Api.baseApi(Query, 'parkIotTable');
+          res =
+            routeType === 'config-basic-link-batch'
+              ? await Api.coreApi({ ...Query, businessType: 'EXCLUSIVE' }, 'parkIotTableBatch')
+              : routeType === 'config-basic-link-cancel'
+              ? await Api.baseApi(Query, 'parkIotTableCancel')
+              : res;
           break;
       }
       resolve(res.data);
