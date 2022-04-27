@@ -159,22 +159,24 @@
         projectId,
         projectName,
       };
+      this.getTableList();
       this.listTypeInfo.feeList = await this.getSelectData({
         apiName: 'productList',
         params: { projectId, queryIsRelation: true },
       }); // queryIsRelation 为true表示只查已关联的收费项
-      this.getTableList();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.isLoading = true;
-        const data = await batchTableList({ ...this.form, ...this.params });
+        const tablePromise = batchTableList({ ...this.form, ...this.params });
+        const totalPromise = batchTotal({ ...this.form, ...this.params });
+        this.amount = await totalPromise;
+        const data = await tablePromise;
         this.total = data.total;
         this.tableData = data.records;
         this.isLoading = false;
-        this.amount = await batchTotal({ ...this.form, ...this.params });
       },
 
       //
