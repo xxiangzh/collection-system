@@ -11,12 +11,16 @@
     >
       <el-table-column label="收费项">
         <template slot-scope="scope">
-          <el-checkbox
-            :indeterminate="
+          <!-- :indeterminate="
               !(scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty) &&
               (scope.row.isCheckBasic || tableData[scope.$index + 1].isCheckPenalty)
+            " -->
+          <el-checkbox
+            :disabled="
+              getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status') === 'success' &&
+              getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'status') === 'success'
             "
-            :value="scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty"
+            :value="scope.row.isCheckBasic || tableData[scope.$index + 1].isCheckPenalty"
             @change="(flag) => bothChange(flag, scope.row, tableData[scope.$index + 1])"
           ></el-checkbox>
           {{ scope.row.productName }}
@@ -25,11 +29,21 @@
       <el-table-column label="费用类别">
         <template slot-scope="scope">
           <div v-if="scope.row.lineType === '基本费'">
-            <el-checkbox v-model="scope.row.isCheckBasic" @change="$emit('customAmount')"> </el-checkbox>
+            <el-checkbox
+              v-model="scope.row.isCheckBasic"
+              :disabled="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status') === 'success'"
+              @change="$emit('customAmount')"
+            >
+            </el-checkbox>
             {{ scope.row.lineType }}
           </div>
           <div v-else>
-            <el-checkbox v-model="scope.row.isCheckPenalty" @change="$emit('customAmount')"> </el-checkbox>
+            <el-checkbox
+              v-model="scope.row.isCheckPenalty"
+              :disabled="getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'status') === 'success'"
+              @change="$emit('customAmount')"
+            >
+            </el-checkbox>
             {{ scope.row.lineType }}
           </div>
         </template>
@@ -75,14 +89,14 @@
           <el-button
             v-if="scope.row.lineType === '基本费'"
             type="text"
-            :disabled="scope.row.payingAmount / 1 || !(scope.row.productPendingAmount / 1) ? true : false"
+            :disabled="scope.row.productPayingAmount / 1 || !(scope.row.productPendingAmount / 1) ? true : false"
             @click="$emit('action', 'adjust', scope.row)"
             >调整</el-button
           >
           <el-button
             v-else
             type="text"
-            :disabled="scope.row.payingAmount / 1 || !(scope.row.penalPendingAmount / 1) ? true : false"
+            :disabled="scope.row.penalPayingAmount / 1 || !(scope.row.penalPendingAmount / 1) ? true : false"
             @click="$emit('action', 'liquidated', scope.row)"
             >减免</el-button
           >
@@ -149,8 +163,8 @@
       // 收费项勾选
       bothChange(checked, row, nextRow) {
         if (checked) {
-          row.isCheckBasic = true;
-          nextRow.isCheckPenalty = true;
+          row.isCheckBasic = !(this.getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success');
+          nextRow.isCheckPenalty = !(this.getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success');
         } else {
           row.isCheckBasic = false;
           nextRow.isCheckPenalty = false;

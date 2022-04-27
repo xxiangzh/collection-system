@@ -42,8 +42,8 @@
           callback(new Error('请输入退款金额'));
         } else if (value === '') {
           callback(new Error('请输入退款金额'));
-        } else if (value < 0) {
-          callback(new Error('退款金额不能小于0'));
+        } else if (value <= 0) {
+          callback(new Error('退款金额应大于0'));
         } else if (value > this.updateRow.amount) {
           callback(new Error('退款金额不能大于实收金额'));
         } else {

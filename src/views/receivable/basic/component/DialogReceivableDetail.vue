@@ -70,7 +70,7 @@
       v-if="dialogPayType.show"
       v-model="dialogPayType.show"
       :dialogData="dialogPayType"
-      @after="refreshTable"
+      @after="getTableList('collect-refresh')"
     ></dialog-pay-type>
     <!-- 支付弹窗 -->
     <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
@@ -367,16 +367,19 @@
         this.tableData = billDetails.map((i) => {
           const detailList = [];
           i.billItems.forEach((item) => {
+            // 若当前基本费或者违约金已支付，则不勾选
+            const basicIsPay = this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
+            const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
             detailList.push(
               {
                 ...item,
                 lineType: '基本费',
-                isCheckBasic: true,
+                isCheckBasic: !basicIsPay,
               },
               {
                 ...item,
                 lineType: '违约金',
-                isCheckPenalty: true,
+                isCheckPenalty: !penaltyIsPay,
               }
             );
           });
@@ -388,13 +391,13 @@
         });
 
         if (this.tableData.length) {
-          if (init) {
+          if (init === 'init') {
             // eslint-disable-next-line prefer-destructuring
             this.activeRow = this.tableData[0];
             this.$refs.singleTable.toggleAllSelection();
+          } else if (init === 'collect-refresh') {
+            this.$refs.singleTable.clearSelection();
           }
-          // 设置单选
-          // this.setCurrent(this.activeRow);
           // 获取第一个详情table数据
           const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
           this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
@@ -424,6 +427,20 @@
         });
         this.amountTotalPending = amount;
       },
+
+      // 是否已缴
+      getStatusIsPay(paying, pending) {
+        let isPayed;
+        if (Big(paying).toNumber()) {
+          isPayed = true;
+        } else if (!Big(paying).toNumber() && !Big(pending).toNumber()) {
+          isPayed = true;
+        } else {
+          isPayed = false;
+        }
+        return isPayed;
+      },
+
       handleParentTable() {
         this.countAmountChecked();
         this.tableData.forEach((item) => {
@@ -457,9 +474,9 @@
           this.tableData.forEach((row) => {
             row.detailList.forEach((ev) => {
               if (ev.lineType === '基本费') {
-                ev.isCheckBasic = ids.includes(row.id);
+                ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
               } else {
-                ev.isCheckPenalty = ids.includes(row.id);
+                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalPendingAmount);
               }
             });
           });
@@ -480,29 +497,29 @@
         }
       },
 
-      async refreshTable() {
-        await this.getTableList();
-        // this.handleSelectionChange(this.multipleTable);
-        this.tableData.forEach((el) => {
-          el.detailList.forEach((ev) => {
-            this.basicCheckedList.forEach((item) => {
-              if (item.parentId === el.id && item.childId === ev.productId) {
-                ev.isCheckBasic = true;
-              } else {
-                ev.isCheckBasic = false;
-              }
-            });
-            this.penalCheckedList.forEach((item) => {
-              if (item.parentId === el.id && item.childId === ev.productId) {
-                ev.isCheckPenalty = true;
-              } else {
-                ev.isCheckPenalty = false;
-              }
-            });
-          });
-        });
-        this.countAmountChecked();
-      },
+      // async refreshTable() {
+      //   await this.getTableList('collect-refresh');
+      // this.handleSelectionChange(this.multipleTable);
+      // this.tableData.forEach((el) => {
+      //   el.detailList.forEach((ev) => {
+      //     this.basicCheckedList.forEach((item) => {
+      //       if (item.parentId === el.id && item.childId === ev.productId) {
+      //         ev.isCheckBasic = true;
+      //       } else {
+      //         ev.isCheckBasic = false;
+      //       }
+      //     });
+      //     this.penalCheckedList.forEach((item) => {
+      //       if (item.parentId === el.id && item.childId === ev.productId) {
+      //         ev.isCheckPenalty = true;
+      //       } else {
+      //         ev.isCheckPenalty = false;
+      //       }
+      //     });
+      //   });
+      // });
+      // this.countAmountChecked();
+      // },
 
       handlePay() {
         const multipleTable = deepClone(this.multipleTable);
