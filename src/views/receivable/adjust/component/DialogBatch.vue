@@ -56,7 +56,12 @@
             </el-col>
             <el-col :span="7">
               <el-form-item label-width="auto" prop="increase">
-                <el-select v-model="formTwo.increase" :disabled="!formTwo.adjustType" placeholder="请选择范围">
+                <el-select
+                  v-model="formTwo.increase"
+                  :disabled="!formTwo.adjustType"
+                  placeholder="请选择范围"
+                  @change="changeAdjustType"
+                >
                   <el-option label="上调" value="true"></el-option>
                   <el-option label="下调" value="false"></el-option>
                 </el-select>
@@ -188,11 +193,11 @@
         switch (evName) {
           case 'save':
             if (this.formTwo.increase) {
-              if (this.formTwo.adjustAmount >= 1000000000) {
+              if (this.formTwo.adjustAmount > 1000000000) {
                 this.$message.warning('调整金额不能大于10亿');
                 return;
               }
-              if (this.formTwo.adjustRatio >= 1000000) {
+              if (this.formTwo.adjustRatio > 1000000) {
                 this.$message.warning('调整比例不能大于1000000%');
                 return;
               }
