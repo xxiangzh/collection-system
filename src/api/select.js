@@ -310,7 +310,7 @@ export default {
     });
   },
 
-  // 收费对象列表
+  // 计费对象列表
   spaceList(data) {
     return request({
       url: `${core}/spc/space/list`,

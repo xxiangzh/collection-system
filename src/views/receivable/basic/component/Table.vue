@@ -56,7 +56,7 @@
           //   reserveSelection: true,
           // },
           {
-            label: '收费对象',
+            label: '计费对象',
             prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,

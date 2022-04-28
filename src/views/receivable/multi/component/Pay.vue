@@ -22,7 +22,7 @@
           ><span class="mr-20" style="white-space: nowrap">客户名称</span><span>{{ form.customerName }}</span></li
         >
         <li style="display: flex; line-height: 1.8"
-          ><span class="mr-20" style="white-space: nowrap">收费对象</span><span>{{ form.chargeObjectName }}</span></li
+          ><span class="mr-20" style="white-space: nowrap">计费对象</span><span>{{ form.chargeObjectName }}</span></li
         >
         <li style="display: flex; align-items: center"
           ><span class="mr-20" style="white-space: nowrap">收款金额</span><span class="pay-detail-num">{{ form.amount }}</span

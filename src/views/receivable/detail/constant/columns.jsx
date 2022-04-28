@@ -13,7 +13,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.no || '-'}</span>,
   },
   {
-    label: '收费对象',
+    label: '计费对象',
     width: 180,
     // prop: 'buildFloorRoom',
     showOverflowTooltip: true,

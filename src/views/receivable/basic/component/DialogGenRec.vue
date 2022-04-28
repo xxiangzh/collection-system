@@ -112,7 +112,7 @@
           fieldList: {
             'generate-receivables': [
               {
-                label: '收费对象',
+                label: '计费对象',
                 value: 'chargeObjectName',
                 type: 'input',
                 required: true,
@@ -151,7 +151,7 @@
             ],
             recoil: [
               {
-                label: '收费对象',
+                label: '计费对象',
                 value: 'chargeObjectName',
                 type: 'input',
                 required: true,
