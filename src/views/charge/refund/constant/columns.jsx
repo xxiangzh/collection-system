@@ -35,7 +35,7 @@ export default {
       },
     },
     {
-      label: '收费对象',
+      label: '计费对象',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
       showOverflowTooltip: true,
     },

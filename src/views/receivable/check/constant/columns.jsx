@@ -35,7 +35,7 @@ export default {
       render: (h, { row }) => <span>{row.errorRecordNo ?? '-'}</span>,
     },
     {
-      label: '收费对象',
+      label: '计费对象',
       minWidth: '180px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,

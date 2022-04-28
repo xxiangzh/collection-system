@@ -115,7 +115,7 @@
         ],
         columnsDetail: [
           {
-            label: '收费对象',
+            label: '计费对象',
             prop: 'chargeObjectName',
             showOverflowTooltip: true,
             minWidth: '100',

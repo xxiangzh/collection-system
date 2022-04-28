@@ -197,7 +197,7 @@
         switch (evName) {
           case 'search':
             if (!this.formData.data.productId)
-              return this.$message.error('该物业项目的收费对象暂无关联按户表走表计算的常规收费项，请您先关联！');
+              return this.$message.error('该物业项目的计费对象暂无关联按户表走表计算的常规收费项，请您先关联！');
             // 查询并设置project
             useSearch(this.formData.data);
             useProject('set', this.formData.data.projectId);

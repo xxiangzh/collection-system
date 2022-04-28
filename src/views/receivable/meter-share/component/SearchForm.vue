@@ -36,7 +36,7 @@
           ],
           fieldList: [
             {
-              label: '收费对象',
+              label: '计费对象',
               value: 'spaceName',
               type: 'input',
               el: {

@@ -5,11 +5,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收费对象类型',
+    label: '计费对象类型',
     prop: 'chargeObjectText',
   },
   {
-    label: '收费对象',
+    label: '计费对象',
     prop: 'chargeObjectNo',
     showOverflowTooltip: true,
   },

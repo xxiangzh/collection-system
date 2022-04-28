@@ -17,7 +17,7 @@
       <ul class="pay-detail">
         <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
         <li><span class="mr-20">客户名称</span>{{ form.customerName }}</li>
-        <li><span class="mr-20">收费对象</span>{{ form.chargeObjectName }}</li>
+        <li><span class="mr-20">计费对象</span>{{ form.chargeObjectName }}</li>
         <li
           ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.chargeAmount }}</span
           >元</li
