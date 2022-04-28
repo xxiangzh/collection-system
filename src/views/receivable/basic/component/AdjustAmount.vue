@@ -41,7 +41,12 @@
         </el-col>
         <el-col :span="7">
           <el-form-item label-width="auto" prop="increase">
-            <el-select v-model="formModel.increase" :disabled="!formModel.adjustType" placeholder="请选择范围">
+            <el-select
+              v-model="formModel.increase"
+              :disabled="!formModel.adjustType"
+              @change="changeAdjustType"
+              placeholder="请选择范围"
+            >
               <el-option label="上调" value="true"></el-option>
               <el-option label="下调" value="false"></el-option>
             </el-select>
