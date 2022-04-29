@@ -37,7 +37,7 @@ export const COLUMNS = [
     prop: 'quantity',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.quantity || '-'}</span>,
+    render: (h, { row }) => <span>{row.quantity ?? '-'}</span>,
   },
   {
     label: '计费单价',
