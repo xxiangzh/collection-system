@@ -66,6 +66,7 @@
         formData: {
           listTypeInfoList: {
             tenantList: {},
+            productList: {},
           },
           ref: {
             ContractBasicMessage: 'ContractBasicMessage',
@@ -99,8 +100,12 @@
     },
     watch: {
       '$route.meta.typeName': {
-        handler(val) {
+        async handler(val) {
           val === 'add' ? this.getAddForm() : this.getDetailForm();
+          this.formData.listTypeInfoList.productList = await this.getSelectData({
+            apiName: 'productList',
+            params: { projectId: this.formData.data.projectId },
+          });
         },
       },
       'formData.data': {
