@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleClick('cancel')"
-    :title="dialogTitle"
+    title="收款"
     lock-scroll
     class="normal-dialog pay"
     :visible.sync="dialogVisible"
@@ -11,7 +11,7 @@
     <div>
       <div class="mb-20 pay-tip">
         <svg-icon name="warning"></svg-icon>
-        <span v-if="!form.isCashPay">请将如下收款码出示给客户，尽快完成支付</span>
+        <span v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'">请将如下收款码出示给客户，尽快完成支付</span>
         <span v-else>确认已收取以下金额的现金吗？</span>
       </div>
       <ul class="pay-detail">
@@ -22,19 +22,34 @@
           ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.amount }}</span
           >元</li
         >
-        <li v-if="!form.isCashPay"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
-        <div class="pay-scan-img" v-if="!form.isCashPay"><vue-qr :text="form.qrcode" :size="180"></vue-qr></div>
+        <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
+        <li style="display: flex; align-items: center">
+          <span class="mr-20">缴费方式</span>
+          <el-select v-model="form.payChannel" placeholder="请选择" style="width: 60%">
+            <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
+            </el-option>
+          </el-select>
+        </li>
+        <div class="pay-scan-img" v-loading="qrLoading" v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'">
+          <vue-qr :text="form.qrcode" :size="180"></vue-qr>
+        </div>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay" v-preventReClick>确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'" v-preventReClick
+        >确定</el-button
+      >
       <el-button @click="handleClick('cancel')">返回</el-button>
     </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import vueQr from 'vue-qr';
+  import { fetch } from '../service/interactors.js';
+  import { setPay } from '@/api/common';
+  import { ownerMobileUrl } from '@/configs/baseUrl';
 
   export default {
     name: 'DialogForm',
@@ -49,13 +64,68 @@
     },
     data() {
       return {
+        qrLoading: false,
         dialogVisible: true,
-        form: {},
+        form: {
+          payChannel: '',
+          qrcode: '',
+        },
+        listTypeInfo: {
+          payChannelList: [
+            { label: '现金', value: 'CASH_MONEY' },
+            { label: '转账', value: 'TRANSFER' },
+            { label: '二维码', value: 'PAY_PING_PLUS_PLUS' },
+            // { label: '支票', value: 'CHECK' },
+          ],
+        },
       };
     },
     computed: {
-      dialogTitle() {
-        return this.form.isCashPay ? '现金收款' : '扫码收款';
+      ...mapState('user', ['userData']),
+    },
+    watch: {
+      'form.payChannel': {
+        async handler(payChannel) {
+          // 扫码支付
+          if (payChannel === 'PAY_PING_PLUS_PLUS') {
+            this.qrLoading = true;
+            // 预缴费请求参数
+            const requestParam = await fetch(
+              {
+                chargeChannel: 'COMMUNITY_CODE_PLATE',
+                chargeDetails: this.form.chargeDetails,
+                chargeObjectId: this.form.chargeObjectId,
+                chargeObjectName: this.form.buildFloorRoom,
+                chargeObjectType: this.form.chargeObjectType,
+                projectId: this.form.projectId,
+                remark: this.form.remark,
+                payChannel,
+              },
+              'advancePay'
+            );
+            // 操作人
+            requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
+            // 支付流水号
+            this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
+            // 支付二维码
+            this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+            // 存储支付参数-移动端使用
+            await setPay({
+              paySerialNo: this.form.serialNo, // 支付流水号
+              // 用于显示在支付页
+              payingContext: {
+                curProjectInfo: {
+                  projectName: this.form.projectName, // 项目名称
+                  chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
+                  customerName: this.form.customerName, // 客户名称
+                },
+                requestParam,
+                chargeType: '预缴费',
+              },
+            });
+            this.qrLoading = false;
+          }
+        },
       },
     },
     async created() {
@@ -63,13 +133,14 @@
         ...this.form,
         ...this.updateRow,
       };
+      this.form.payChannel = this.listTypeInfo.payChannelList[0].value;
     },
     methods: {
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            this.$emit('pay');
+            this.$emit('pay', this.form);
             break;
           case 'cancel':
             this.$emit('input', false);
@@ -112,5 +183,11 @@
       font-size: 15px;
       font-weight: bolder;
     }
+  }
+</style>
+<style lang="scss" scoped>
+  .mr-20 {
+    min-width: 60px;
+    display: inline-block;
   }
 </style>
