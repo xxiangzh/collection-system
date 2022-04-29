@@ -80,7 +80,7 @@ export default {
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/fee/product/listByProjectId`,
+      url: `${base}/fee/product/list`,
       method: 'post',
       data: {
         orderBuzCode: '01',
