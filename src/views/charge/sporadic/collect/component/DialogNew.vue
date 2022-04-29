@@ -104,8 +104,8 @@
             customerId: '', // 客户id
             customerType: '', // 客户类型
             chargeObjectType: '',
-            chargeObjectId: '', // 收费对象ID
-            chargeObjectName: '', // 收费对象名称
+            chargeObjectId: '', // 计费对象ID
+            chargeObjectName: '', // 计费对象名称
             isCashPay: undefined, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,

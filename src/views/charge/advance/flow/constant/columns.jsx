@@ -17,7 +17,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收费对象',
+    label: '计费对象',
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
   },

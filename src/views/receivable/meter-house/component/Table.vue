@@ -107,7 +107,7 @@
             width: 140,
           },
           {
-            label: '收费对象类型',
+            label: '计费对象类型',
             prop: 'chargeObjectTypeText',
             fixed: 'left',
             width: 140,

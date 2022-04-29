@@ -16,7 +16,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '收费对象',
+      label: '计费对象',
       minWidth: 120,
       fixed: 'left',
       prop: 'chargeObjectName',

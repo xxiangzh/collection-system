@@ -71,7 +71,7 @@
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: [
             {
-              label: '收费对象',
+              label: '计费对象',
               value: 'name',
               type: 'input',
               el: {

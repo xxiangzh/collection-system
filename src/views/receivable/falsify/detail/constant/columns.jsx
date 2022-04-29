@@ -22,7 +22,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '收费对象',
+      label: '计费对象',
       fixed: 'left',
       minWidth: '130',
       showOverflowTooltip: true,
