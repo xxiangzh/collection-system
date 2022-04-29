@@ -87,7 +87,7 @@
                     this.$set(row, column.property, val);
                   }}
                 >
-                  {Object.values(this.productList || []).map(({ label, value }) => {
+                  {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
                     return <el-option key={value} label={label} value={value} />;
                   })}
                 </el-select>
@@ -408,10 +408,11 @@
       },
       'formData.data.projectId': {
         async handler(id) {
-          this.productList = await this.getSelectData({
+          const list = await this.getSelectData({
             apiName: 'productList',
             params: { projectId: id },
           });
+          this.$set(this.formData.listTypeInfoList, 'productList', list);
         },
       },
     },
