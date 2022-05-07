@@ -102,9 +102,10 @@ export default {
         } else {
           return (
             <div>
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
+              {/* <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
                 确认
-              </el-button>
+              </el-button> */}
+              {/* 511要求暂时隐藏 */}
               <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
                 日志
               </el-button>

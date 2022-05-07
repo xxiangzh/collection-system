@@ -9,7 +9,7 @@
       max-height="550px"
       highlight-current-row
     >
-      <el-table-column label="收费项">
+      <el-table-column label="收费项" min-width="100px">
         <template slot-scope="scope">
           <!-- :indeterminate="
               !(scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty) &&
@@ -46,6 +46,16 @@
             </el-checkbox>
             {{ scope.row.lineType }}
           </div>
+        </template>
+      </el-table-column>
+      <el-table-column label="计费开始时间" min-width="100px">
+        <template slot-scope="scope">
+          <span>{{ scope.row.feeStartDate || '-' }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="计费结束时间" min-width="100px">
+        <template slot-scope="scope">
+          <span>{{ scope.row.feeEndDate || '-' }}</span>
         </template>
       </el-table-column>
       <el-table-column label="初始金额">

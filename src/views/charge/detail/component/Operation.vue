@@ -8,8 +8,8 @@
 -->
 <template>
   <div class="operate-button">
-    <!-- <el-button type="primary" @click="$emit('action', 'examine')">审核</el-button>
-    <el-button @click="$emit('action', 'reExamine')">反审</el-button> -->
+    <el-button type="primary" @click="$emit('action', 'examineBatch')">批量审核</el-button>
+    <!-- <el-button @click="$emit('action', 'reExamine')">反审</el-button> -->
   </div>
 </template>
 

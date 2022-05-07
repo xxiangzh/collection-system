@@ -1,8 +1,9 @@
 <template>
   <div>
-    <div class="operate-button">
+    <!-- <div class="operate-button">
       <el-button type="primary" @click="$emit('action', 'batchExamine')" v-if="checkStatus === 'NOCONFIRM'">批量确认</el-button>
-    </div>
+    </div> -->
+    <!-- 511要求暂时隐藏 -->
     <div class="cash-table" v-loading="isLoading">
       <elm-table
         ref="tableRef"
@@ -13,7 +14,7 @@
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
-        max-height="540px"
+        max-height="600px"
         :header-cell-class-name="cellClass"
         @pageChange="getTableList"
         @select-all="handleSelectionAll"

@@ -147,14 +147,19 @@
             fixed: 'left',
             showOverflowTooltip: true,
           },
+          // {
+          //   label: '应收开始日期',
+          //   prop: 'receivableStartDate',
+          //   showOverflowTooltip: true,
+          // },
+          // {
+          //   label: '应收截止日期',
+          //   prop: 'receivableEndDate',
+          //   showOverflowTooltip: true,
+          // },
           {
-            label: '应收开始日期',
-            prop: 'receivableStartDate',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '应收截止日期',
-            prop: 'receivableEndDate',
+            label: '客户名称',
+            prop: 'customerName',
             showOverflowTooltip: true,
           },
           {

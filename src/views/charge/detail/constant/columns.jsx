@@ -123,20 +123,31 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
-    // {
-    //   label: '备注',
-    //   minWidth: '120px',
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
-    // },
     {
       label: '操作',
-      minWidth: 140,
+      minWidth: 160,
       fixed: 'right',
       render: (h, { row }) => {
         return (
           <div>
             <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'NOAPPROVE'}
+              on-click={() => vm.$emit('action', 'examine', row)}
+            >
+              审核
+            </el-button>
+            <el-button
+              type="text"
+              disabled={row.checkStatus !== 'APPROVED'}
+              size="medium"
+              on-click={() => vm.$emit('action', 'reExamine', row)}
+              style={{ marginRight: '5px' }}
+            >
+              反审
+            </el-button>
+            {/* <el-button
               type="text"
               size="medium"
               disabled={
@@ -162,7 +173,47 @@ export default {
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
-            </el-button>
+            </el-button> */}
+            <el-dropdown trigger="click">
+              <el-button type="text">
+                更多<i class="el-icon-arrow-down el-icon--right"></i>
+              </el-button>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={
+                      row.checkStatus !== 'APPROVED' ||
+                      row.isRed ||
+                      row.isBlue ||
+                      row.isRedHedged ||
+                      row.payChannel === 'DEDUCT_BALANCE' ||
+                      row.disabledRed || // 请求返回之前禁用按钮
+                      row.orderType === 'ADVANCE'
+                    }
+                    on-click={() => vm.$emit('action', 'red', row)}
+                  >
+                    红冲
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!row.isRed || row.isBlue || row.isBlueHedged || row.disabledBlue}
+                    on-click={() => vm.$emit('action', 'blue', row)}
+                  >
+                    蓝冲
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
+                  <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+                    日志
+                  </el-button>
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
           </div>
         );
       },
