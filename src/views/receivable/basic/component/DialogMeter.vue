@@ -114,7 +114,8 @@
         handler: debounce(async function (val) {
           if (val) {
             this.formData.ref.clearValidate('amountNew');
-            const { roomNo, projectId, productId, priorPeriodReadingForDisplay, chargeObjectType, buildingId } = this.form;
+            const { roomNo, projectId, productId, priorPeriodReadingForDisplay, chargeObjectType, buildingId, meterReadingId } =
+              this.form;
             const data = await fetch(
               {
                 roomNo,
@@ -123,6 +124,7 @@
                 priorPeriodReading: priorPeriodReadingForDisplay,
                 chargeObjectType,
                 buildingId,
+                meterReadingId,
                 currentPeriodReading: val,
               },
               'calProductAmount'
