@@ -119,38 +119,43 @@
               center: true,
               roundButton: true,
               beforeClose: async (act, instance, done) => {
-                if (act === 'confirm') {
-                  instance.confirmButtonLoading = true;
-                  await fetch(
-                    {
-                      businessCode: 100101,
-                      chargeObjectList: [
-                        {
-                          chargeObjectId: row.chargeObjectId,
-                          chargeObjectType: row.chargeObjectType,
-                        },
-                      ],
-                      projectId: useProject().projectId,
+                try {
+                  if (act === 'confirm') {
+                    instance.confirmButtonLoading = true;
+                    await fetch(
+                      {
+                        businessCode: 100101,
+                        chargeObjectList: [
+                          {
+                            chargeObjectId: row.chargeObjectId,
+                            chargeObjectType: row.chargeObjectType,
+                          },
+                        ],
+                        projectId: useProject().projectId,
+                        receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
+                      },
+                      'recoil',
+                      {
+                        timeout: 60 * 1000,
+                        retry: 0,
+                      }
+                    );
+                    this.getTableData();
+                    this.uData = {
+                      ...row,
+                      dialogAction: action,
                       receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-                    },
-                    'recoil',
-                    {
-                      timeout: 60 * 1000,
-                      retry: 0,
-                    }
-                  );
-                  this.getTableData();
-                  this.uData = {
-                    ...row,
-                    dialogAction: action,
-                    receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-                    projectId: useProject().projectId,
-                  };
-                  this.dialogGenRecShow = true;
-                  done();
-                  instance.confirmButtonLoading = false;
-                } else {
-                  done();
+                      projectId: useProject().projectId,
+                    };
+                    this.dialogGenRecShow = true;
+                    done();
+                    instance.confirmButtonLoading = false;
+                  } else {
+                    done();
+                    instance.confirmButtonLoading = false;
+                  }
+                } catch (error) {
+                  console.log(error);
                   instance.confirmButtonLoading = false;
                 }
               },
