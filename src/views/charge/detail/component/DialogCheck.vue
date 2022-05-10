@@ -57,7 +57,7 @@
             this.dialogData.data.length === 0
               ? 0
               : this.dialogData.data
-                  .map((item) => item.amount)
+                  .map((item) => item.amount * 1)
                   .reduce((a, b) => a + b)
                   .toFixed(2);
         },
