@@ -197,7 +197,7 @@ export default {
                     红冲
                   </el-button>
                 </el-dropdown-item>
-                <el-dropdown-item>
+                {/* <el-dropdown-item>
                   <el-button
                     type="text"
                     size="medium"
@@ -206,7 +206,7 @@ export default {
                   >
                     蓝冲
                   </el-button>
-                </el-dropdown-item>
+                </el-dropdown-item> */}
                 <el-dropdown-item>
                   <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
                     日志
