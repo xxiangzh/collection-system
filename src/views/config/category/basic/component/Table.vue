@@ -1,9 +1,9 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       收费类别 <span>{{ total }}</span> 个
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -20,7 +20,7 @@
       ref="table"
       v-if="!isLoading"
       @expand-change="handleExpandChange"
-      max-height="540px"
+      max-height="610px"
     />
     <div style="height: 540px" v-if="isLoading"></div>
   </div>

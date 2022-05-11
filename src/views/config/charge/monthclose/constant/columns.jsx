@@ -7,7 +7,7 @@ export const COLUMNS = [
     month: 1,
     prop: 'janCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '2月',
@@ -15,7 +15,7 @@ export const COLUMNS = [
     month: 2,
     prop: 'febCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '3月',
@@ -23,7 +23,7 @@ export const COLUMNS = [
     month: 3,
     prop: 'marCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '4月',
@@ -31,7 +31,7 @@ export const COLUMNS = [
     month: 4,
     prop: 'aprCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '5月',
@@ -39,7 +39,7 @@ export const COLUMNS = [
     month: 5,
     prop: 'mayCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '6月',
@@ -47,7 +47,7 @@ export const COLUMNS = [
     month: 6,
     prop: 'junCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '7月',
@@ -55,7 +55,7 @@ export const COLUMNS = [
     month: 7,
     prop: 'julCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '8月',
@@ -63,7 +63,7 @@ export const COLUMNS = [
     month: 8,
     prop: 'augCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '9月',
@@ -71,7 +71,7 @@ export const COLUMNS = [
     month: 9,
     prop: 'sepCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '10月',
@@ -79,7 +79,7 @@ export const COLUMNS = [
     month: 10,
     prop: 'octCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '11月',
@@ -87,7 +87,7 @@ export const COLUMNS = [
     month: 11,
     prop: 'novCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   {
     label: '12月',
@@ -95,7 +95,7 @@ export const COLUMNS = [
     month: 12,
     prop: 'decCloseTime',
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div>{formatTime(row[column.property], `{h}:{i}:{s}`)}</div>
+    render: (h, { row, column }) => <div><div>{formatTime(row[column.property], `{d}日`)}</div></div>
   },
   
 ]

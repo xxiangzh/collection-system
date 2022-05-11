@@ -6,7 +6,7 @@
     </div>
     <elm-table
       border
-      @pageChange="getTableList"
+      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -51,11 +51,24 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'edit', row)}
+                    disabled={row.contractStatus === 'CANCELED'}
+                  >
                     修改
                   </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     日志
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'cancel', row)}
+                    disabled={row.contractStatus === 'CANCELED'}
+                  >
+                    解约
                   </el-button>
                 </div>
               );
@@ -67,9 +80,6 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
-      getTableList() {
-        this.getTableData();
-      },
       handleCommand({ row, clickKey }) {
         this.$emit('action', clickKey, row);
       },

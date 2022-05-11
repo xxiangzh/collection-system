@@ -1,9 +1,9 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       分摊方案 <span>{{ total }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -14,6 +14,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="shareRuleId"
+      :max-height="tableHeight"
     />
   </div>
 </template>
@@ -41,6 +42,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '560px' : '610px';
       },
     },
     data() {

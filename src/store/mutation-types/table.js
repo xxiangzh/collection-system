@@ -9,3 +9,5 @@
 export const SET_TABLE_DATA = 'SET_TABLE_DATA';
 
 export const SET_TOTAL = 'SET_TOTAL';
+
+export const SET_EXPAND = 'SET_EXPAND';

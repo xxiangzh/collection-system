@@ -48,7 +48,7 @@
           <el-row :gutter="10">
             <el-col :span="10">
               <el-form-item label="调整方案" prop="adjustType">
-                <el-select v-model="formTwo.adjustType" placeholder="请选择方案">
+                <el-select v-model="formTwo.adjustType" placeholder="请选择方案" @change="changeAdjustType">
                   <el-option label="按比例" value="0"></el-option>
                   <el-option label="按金额" value="1"></el-option>
                 </el-select>
@@ -56,7 +56,12 @@
             </el-col>
             <el-col :span="7">
               <el-form-item label-width="auto" prop="increase">
-                <el-select v-model="formTwo.increase" :disabled="!formTwo.adjustType" placeholder="请选择范围">
+                <el-select
+                  v-model="formTwo.increase"
+                  :disabled="!formTwo.adjustType"
+                  placeholder="请选择范围"
+                  @change="changeAdjustType"
+                >
                   <el-option label="上调" value="true"></el-option>
                   <el-option label="下调" value="false"></el-option>
                 </el-select>
@@ -159,23 +164,44 @@
         projectId,
         projectName,
       };
-      this.listTypeInfo.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId, queryIsRelation: true } }); // queryIsRelation 为true表示只查已关联的收费项
       this.getTableList();
+      this.listTypeInfo.feeList = await this.getSelectData({
+        apiName: 'productList',
+        params: { projectId, queryIsRelation: true },
+      }); // queryIsRelation 为true表示只查已关联的收费项
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.isLoading = true;
-        const data = await batchTableList({ ...this.form, ...this.params });
+        const tablePromise = batchTableList({ ...this.form, ...this.params });
+        const totalPromise = batchTotal({ ...this.form, ...this.params });
+        this.amount = await totalPromise;
+        const data = await tablePromise;
         this.total = data.total;
         this.tableData = data.records;
         this.isLoading = false;
-        this.amount = await batchTotal({ ...this.form, ...this.params });
+      },
+
+      //
+      changeAdjustType() {
+        this.formTwo.adjustAmount = undefined;
+        this.formTwo.adjustRatio = undefined;
       },
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.formTwo.increase) {
+              if (this.formTwo.adjustAmount > 1000000000) {
+                this.$message.warning('调整金额不能大于10亿');
+                return;
+              }
+              if (this.formTwo.adjustRatio > 1000000) {
+                this.$message.warning('调整比例不能大于1000000%');
+                return;
+              }
+            }
             this.$refs.formTwo.validate(async (valid) => {
               if (valid) {
                 try {

@@ -81,7 +81,7 @@
     //               </el-dropdown>
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this.getTableData();
       },

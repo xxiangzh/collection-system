@@ -11,12 +11,21 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费对象',
-    value: 'chargeObjectName',
-    type: 'input',
+    label: '计费对象',
+    value: 'chargeObjectId',
+    type: 'select',
+    event: 'chargeObjectId',
+    list: 'spaceList',
     required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
-      disabled: true,
+      clearable: true,
+      filterable: true,
+      remote: true,
+      loading: false,
     },
   },
   {
@@ -25,20 +34,17 @@ export const FIELD_LIST = [
     type: 'input',
     required: true,
     el: {
-      disabled: true,
-    },
+      disabled: true
+    }
   },
   {
     label: '客户名称',
     value: 'customerName',
     type: 'input',
     required: true,
-    el: {
-      disabled: true,
-    },
   },
   {
-    label: '证件号',
+    label: '身份证号',
     value: 'certNo',
     type: 'input',
     required: true,
@@ -56,6 +62,7 @@ export const FIELD_LIST = [
     label: '开户银行',
     value: 'bankCode',
     type: 'select',
+    event: 'bankCode',
     list: 'bankList',
     required: true,
     defaultProps: {

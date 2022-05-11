@@ -5,11 +5,11 @@
       <el-button type="primary" @click="handleAction('unlock')" v-if="status === '1'">解锁</el-button>
     </div> -->
     <div class="table" v-loading="isLoading">
-      <div class="sub-descript">
+      <!-- <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         已抄表读数 <span>{{ statistData.readCount }}</span> 条，未抄表读数<span> {{ statistData.unReadCount }}</span>
         条
-      </div>
+      </div> -->
       <elm-table
         border
         @pageChange="getTableList"
@@ -49,10 +49,10 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          readCount: state.statistics.statistData?.readCount || 0,
-          unReadCount: state.statistics.statistData?.unReadCount || 0,
-        }),
+        // statistData: (state) => ({
+        //   readCount: state.statistics.statistData?.readCount || 0,
+        //   unReadCount: state.statistics.statistData?.unReadCount || 0,
+        // }),
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
       }),
@@ -106,7 +106,6 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
       // async handleAction(evName, file) {

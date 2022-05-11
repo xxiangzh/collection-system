@@ -1,9 +1,9 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       应收配置 <span>{{ total || 0 }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -13,7 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="540px"
+      max-height="610px"
     />
   </div>
 </template>

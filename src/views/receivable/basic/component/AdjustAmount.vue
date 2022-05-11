@@ -33,7 +33,7 @@
       <el-row :gutter="10">
         <el-col :span="10">
           <el-form-item label="调整方案" prop="adjustType">
-            <el-select v-model="formModel.adjustType" placeholder="请选择方案">
+            <el-select v-model="formModel.adjustType" placeholder="请选择方案" @change="changeAdjustType">
               <el-option label="按比例" value="0"></el-option>
               <el-option label="按金额" value="1"></el-option>
             </el-select>
@@ -41,7 +41,12 @@
         </el-col>
         <el-col :span="7">
           <el-form-item label-width="auto" prop="increase">
-            <el-select v-model="formModel.increase" :disabled="!formModel.adjustType" placeholder="请选择范围">
+            <el-select
+              v-model="formModel.increase"
+              :disabled="!formModel.adjustType"
+              @change="changeAdjustType"
+              placeholder="请选择范围"
+            >
               <el-option label="上调" value="true"></el-option>
               <el-option label="下调" value="false"></el-option>
             </el-select>
@@ -54,7 +59,7 @@
               v-inputLimit="{ limit: 2, type: '+' }"
               @input="
                 (val) => {
-                  if (!(val > 100000000)) {
+                  if (!(val > 1000000) || formModel.increase === 'false') {
                     $set(formModel, 'adjustRatio', formatDecimal(val / 100, 2, '+'));
                     $set(formModel, 'adjustRatioPercent', val);
                   }
@@ -67,7 +72,19 @@
             </el-input>
           </el-form-item>
           <el-form-item v-else label-width="auto" prop="adjustAmount">
-            <el-input v-model="formModel.adjustAmount" :disabled="!formModel.adjustType || !formModel.increase"> </el-input>
+            <el-input
+              v-inputLimit="{ limit: 2, type: '+' }"
+              :disabled="!formModel.adjustType || !formModel.increase"
+              :value="formModel.adjustAmount"
+              @input="
+                (val) => {
+                  if (!(val >= 1000000000) || formModel.increase === 'false') {
+                    $set(formModel, 'adjustAmount', formatDecimal(val, 2, '+'));
+                  }
+                }
+              "
+            >
+            </el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -100,7 +117,7 @@
   import { fetch } from '../service/interactors';
 
   export default {
-    name: 'DialogForm',
+    name: 'DialogFormAdjust',
     props: {
       updateRow: {
         type: Object,
@@ -270,6 +287,11 @@
           default:
             break;
         }
+      },
+      changeAdjustType() {
+        this.formModel.adjustRatio = undefined;
+        this.formModel.adjustRatioPercent = '';
+        this.formModel.adjustAmount = undefined;
       },
     },
   };

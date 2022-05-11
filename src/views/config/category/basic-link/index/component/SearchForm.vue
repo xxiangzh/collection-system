@@ -26,7 +26,7 @@
           },
           fieldList: [
             {
-              label: '收费对象类型',
+              label: '计费对象类型',
               value: 'chargeObjectType',
               type: 'select',
               list: 'linkObjectList',
@@ -40,7 +40,7 @@
               },
             },
             {
-              label: '收费对象',
+              label: '计费对象',
               value: 'chargeObjectNo',
               type: 'input',
               hidden: true,

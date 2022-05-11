@@ -6,12 +6,12 @@
       <el-button @click="handleAction('exportTemplate')" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
-        class="el-button el-button--default el-button--small"
+        style="margin: 0 10px"
         :http-request="({ file }) => handleAction('import', file)"
         :show-file-list="false"
         v-if="status === '4'"
       >
-        导入
+        <el-button>导入</el-button>
       </el-upload>
       <el-button @click="() => handleAction('export')">导出</el-button>
     </div>
@@ -44,7 +44,6 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import PriceDetail from './PriceDetail.vue';
 
@@ -62,10 +61,10 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        statistData: (state) => ({
-          readCount: state.statistics.statistData?.readCount || 0,
-          unReadCount: state.statistics.statistData?.unReadCount || 0,
-        }),
+        // statistData: (state) => ({
+        //   readCount: state.statistics.statistData?.readCount || 0,
+        //   unReadCount: state.statistics.statistData?.unReadCount || 0,
+        // }),
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
       }),
@@ -108,7 +107,7 @@
             width: 140,
           },
           {
-            label: '收费对象类型',
+            label: '计费对象类型',
             prop: 'chargeObjectTypeText',
             fixed: 'left',
             width: 140,
@@ -222,7 +221,6 @@
     },
     watch: {
       status() {
-        useSearch({ ...this.keywords, readingStatus: this.status });
         this.clearSelection();
       },
     },
@@ -231,7 +229,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
       async handleAction(evName, file) {
@@ -280,3 +278,8 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

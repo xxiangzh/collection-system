@@ -5,6 +5,9 @@ const { base } = service;
 
 const urls = {
   details: 'chr/collectioncontract/details',
+  collectionConfigDetail: 'config/collection/config/listForProject',
+  cancel: 'chr/collectioncontract/cancel',
+  getVerifyCode: 'chr/charge/verify/getVerifyCode',
 };
 
 export default {

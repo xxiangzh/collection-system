@@ -9,10 +9,10 @@
     top="20px"
     height="300px"
   >
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       收款金额不能低于欠款金额
-    </div>
+    </div> -->
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
     <div>
       <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
@@ -96,8 +96,7 @@
           >元</div
         >
         <div>
-          <el-button type="primary" @click="handleClick('isScan')" :disabled="amount == 0">扫码支付</el-button>
-          <el-button @click="handleClick('isCashPay')" :disabled="amount == 0">现金支付</el-button>
+          <el-button type="primary" @click="handleClick()" :disabled="amount == 0">支付</el-button>
         </div>
       </div>
     </span>
@@ -107,10 +106,8 @@
 
 <script lang="jsx">
   import Big from 'big.js';
-  import { mapActions, mapState } from 'vuex';
+  import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { ownerMobileUrl } from '@/configs/baseUrl';
-  import { setPay } from '@/api/common';
   import Pay from './Pay.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -145,7 +142,6 @@
       dialogTitle() {
         return '收预收款';
       },
-      ...mapState('user', ['userData']),
     },
     async created() {
       this.form = {
@@ -167,7 +163,7 @@
       );
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
-        i.amount = i.arrears ? i.arrears : 0;
+        i.amount = 0;
         i.receivableAmount = 0;
         return i;
       });
@@ -197,7 +193,7 @@
         console.log(val, row.price, row.receivableAmount);
         // 小计
         row.amount = Big(row.receivableAmount || 0)
-          .add(row.arrears || 0)
+          // .add(row.arrears || 0)
           .toNumber()
           .toFixed(2);
       },
@@ -208,7 +204,7 @@
       },
       handleInputGeneralChange(val, row) {
         row.amount = Big(val || 0)
-          .add(row.arrears || 0)
+          // .add(row.arrears || 0)
           .toNumber()
           .toFixed(2);
         this.countTotalAmount();
@@ -233,61 +229,20 @@
         if (val) row.monthNum = undefined;
       },
       // 处理表单点击事件
-      async handleClick(evName) {
+      async handleClick() {
         this.chargeDetails = this.data.filter((i) => this.checkboxActive.includes(i.accountId));
-
         this.chargeDetails.forEach((i) => {
           i.monthNum ? (i.month = i.monthNum) : null;
         });
-
         // 支付金额
         this.form.amount = this.amount;
-
-        // 扫码支付
-        if (evName === 'isScan') {
-          // 预缴费请求参数
-          const requestParam = await fetch(
-            {
-              chargeChannel: 'COMMUNITY_CODE_PLATE',
-              chargeDetails: this.chargeDetails,
-              chargeObjectId: this.form.chargeObjectId,
-              chargeObjectName: this.form.buildFloorRoom,
-              chargeObjectType: this.form.chargeObjectType,
-              projectId: this.form.projectId,
-              remark: this.remark,
-              isCashPay: false,
-            },
-            'advancePay'
-          );
-          // 操作人
-          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-          // 支付流水号
-          this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
-          // 支付二维码
-          this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
-          // 存储支付参数-移动端使用
-          await setPay({
-            paySerialNo: this.form.serialNo, // 支付流水号
-            // 用于显示在支付页
-            payingContext: {
-              curProjectInfo: {
-                projectName: this.form.projectName, // 项目名称
-                chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
-                customerName: this.form.customerName, // 客户名称
-              },
-              requestParam,
-              chargeType: '预缴费',
-            },
-          });
-          this.uData = { ...this.form, isCashPay: false };
-          this.dialogPayShow = true;
-        } else {
-          this.uData = { ...this.form, isCashPay: true };
-          this.dialogPayShow = true;
-        }
+        this.form.chargeDetails = this.chargeDetails;
+        this.form.remark = this.remark;
+        this.uData = { ...this.form };
+        this.dialogPayShow = true;
       },
       // 现金支付确认
-      async handleCashPay() {
+      async handleCashPay(data) {
         await fetch(
           {
             chargeChannel: 'COMMUNITY_CODE_PLATE',
@@ -297,12 +252,13 @@
             chargeObjectType: this.form.chargeObjectType,
             projectId: this.form.projectId,
             remark: this.remark,
-            isCashPay: true,
+            payChannel: data.payChannel,
           },
           'advancePay'
         );
         this.$message.success('支付成功');
         this.dialogPayShow = false;
+        this.handleCancel();
       },
       handleCancel() {
         this.$emit('input', false);

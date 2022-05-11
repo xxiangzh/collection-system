@@ -2,9 +2,9 @@ import Vue from 'vue';
 // ele二次封装
 import ElmUi from '@poly/elm-ui';
 
+import Big from 'big.js';
 import directive from '@/directives/button';
 // 防止二次点击
-import Big from 'big.js';
 import preventReClick from './directives/preventReClick';
 // 数字小数输入限制
 import inputLimit from './directives/inputLimit';

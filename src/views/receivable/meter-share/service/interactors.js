@@ -1,5 +1,5 @@
-import store from '@/store';
 import { Message, MessageBox } from 'element-ui';
+import store from '@/store';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
@@ -16,7 +16,7 @@ export async function setLock(meterReadingIdList) {
       );
       Message.success('锁定成功');
       await store.dispatch(`table/getTableData`);
-      await store.dispatch(`statistics/getStatisticData`);
+      // await store.dispatch(`statistics/getStatisticData`);
       resolve(data);
     } catch (error) {
       reject(error);
@@ -78,7 +78,7 @@ export async function cancelLock(meterReadingIdList) {
       );
       Message.success('取消锁定成功');
       await store.dispatch(`table/getTableData`);
-      await store.dispatch(`statistics/getStatisticData`);
+      // await store.dispatch(`statistics/getStatisticData`);
     })
     .catch((err) => {
       console.log(err);

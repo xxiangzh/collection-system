@@ -99,7 +99,7 @@
           rules: {},
           fieldList: [
             {
-              label: '收费对象',
+              label: '计费对象',
               value: 'chargeObjects',
               required: true,
               type: 'slot',

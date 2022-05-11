@@ -12,16 +12,12 @@
     <div>
       <div class="project mb-15 flex-between">
         <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-        <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0 || amountTotalPending === 0"
+        <!-- <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0 || amountTotalPending === 0"
           >批量减免违约金</el-button
-        >
-      </div>
-      <div class="sub-descript">
-        <svg-icon name="warning"></svg-icon>
-        {{ statistics }}
+        > -->
       </div>
       <el-row class="dialogReceivableDetail-table">
-        <el-col :span="14">
+        <el-col :span="10">
           <elm-table
             :columns="columns"
             :data="tableData"
@@ -34,44 +30,48 @@
             ref="singleTable"
             v-loading="loading"
             @selection-change="handleSelectionChange"
+            @select="handleSelect"
           />
         </el-col>
-        <el-col :span="10">
-          <elm-table
-            :columns="columnsDetail"
-            :data="tableDetailData"
-            :highlight-current-row="false"
-            :showPagination="false"
-            max-height="500"
-            class="dialogReceivableDetail-table-r"
-            v-loading="loadingDetail"
-            row-key="productId"
-          />
+        <el-col :span="14">
+          <linkage-table
+            :tableData="activeRow.detailList"
+            @action="handleClick"
+            @customAmount="handleParentTable"
+          ></linkage-table>
         </el-col>
       </el-row>
       <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
         <div>
-          <div class="amount mb-10">
+          <div>
+            <el-radio-group v-model="payRange">
+              <el-radio label="ALL">全部</el-radio>
+              <el-radio label="BASE">全部基本费</el-radio>
+              <el-radio label="PENAL">全部违约金</el-radio>
+              <el-radio label="CUSTOM">自定义</el-radio>
+            </el-radio-group>
+          </div>
+          <div class="amount mt-10">
             <ul class="dialogReceivableDetail-amount">
-              <li>缴费总额：{{ amountTotal }}元</li>
-              <li v-if="amountTotalPayinging"
-                >支付中：<span :style="{ color: '#2D73DA' }">{{ amountTotalPayinging }}</span
-                >元</li
-              >
-              <li v-if="amountTotalPayinging"
-                >待支付：<span>{{ amountTotalPending }}</span
+              <li
+                >合计：<span>{{ amountTotalPending }}</span
                 >元</li
               >
             </ul>
           </div>
-          <div class="liquidated">违约金：{{ liquidatedTotal }} 元</div>
         </div>
         <div>
-          <el-button type="primary" @click="handlePay('scan')" :disabled="amountTotalPending <= 0">扫码支付</el-button>
-          <el-button type="primary" @click="handlePay('cash')" :disabled="amountTotalPending <= 0">现金支付</el-button>
+          <el-button type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
         </div>
       </div>
     </div>
+    <!-- 支付方式选择缴费 -->
+    <dialog-pay-type
+      v-if="dialogPayType.show"
+      v-model="dialogPayType.show"
+      :dialogData="dialogPayType"
+      @after="getTableList('collect-refresh')"
+    ></dialog-pay-type>
     <!-- 支付弹窗 -->
     <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
     <!-- 调整 -->
@@ -109,11 +109,13 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import Big from 'big.js';
-  import ElmBadge from '@/components/Elm-badge/index.vue';
+  import { deepClone } from '@/utils/util';
+  import LinkageTable from './LinkageTable.vue';
   import { useProject } from '@/hooks/event/useProject';
-  import { ownerMobileUrl } from '@/configs/baseUrl';
-  import { cashPay, setPay } from '@/api/common';
+  // import { ownerMobileUrl } from '@/configs/baseUrl';
+  // import { cashPay, setPay } from '@/api/common';
   import AdjustAmount from './AdjustAmount.vue';
+  import DialogPayType from './DialogPayType.vue';
   import Pay from './Pay.vue';
   import { fetch } from '../service/interactors';
 
@@ -128,6 +130,8 @@
     components: {
       Pay,
       AdjustAmount,
+      LinkageTable,
+      DialogPayType,
     },
     data() {
       return {
@@ -140,44 +144,43 @@
           {
             label: '应收月份',
             prop: 'receivableMonth',
-            minWidth: '10',
+            fixed: 'left',
             showOverflowTooltip: true,
           },
+          // {
+          //   label: '应收开始日期',
+          //   prop: 'receivableStartDate',
+          //   showOverflowTooltip: true,
+          // },
+          // {
+          //   label: '应收截止日期',
+          //   prop: 'receivableEndDate',
+          //   showOverflowTooltip: true,
+          // },
           {
-            label: '应收开始日期',
-            prop: 'receivableStartDate',
-            minWidth: '10',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '应收截止日期',
-            prop: 'receivableEndDate',
-            minWidth: '10',
+            label: '客户名称',
+            prop: 'customerName',
             showOverflowTooltip: true,
           },
           {
             label: '基本费',
             prop: 'totalProductPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '违约金',
             prop: 'totalPenalPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '应收小计',
             prop: 'totalPayableAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '已收金额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
-            minWidth: '10',
             render: (h, { row }) => {
               return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
             },
@@ -185,114 +188,37 @@
           {
             label: '支付中',
             prop: 'totalPayingAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
           },
           {
             label: '未缴费',
             prop: 'totalPendingAmount',
-            minWidth: '10',
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
             },
           },
         ],
-        columnsDetail: [
-          {
-            label: '收费项',
-            prop: 'productName',
-            showOverflowTooltip: true,
-            minWidth: '120',
-          },
-          {
-            label: '初始基本费',
-            prop: 'originalProductAmount',
-            showOverflowTooltip: true,
-            minWidth: '110',
-          },
-          {
-            label: '基本费',
-            prop: 'productPayableAmount',
-            showOverflowTooltip: true,
-            maxWidth: '100',
-          },
-          {
-            label: '违约金',
-            prop: 'penalPayableAmount',
-            showOverflowTooltip: true,
-            minWidth: '100',
-          },
-          {
-            label: '应收小计',
-            prop: 'payableAmount',
-            showOverflowTooltip: true,
-            minWidth: '100',
-          },
-          {
-            label: '已收金额',
-            showOverflowTooltip: true,
-            minWidth: '100',
-            render: (h, { row }) => <span>{Big(row.productPaidAmount).add(row.penalPaidAmount).toNumber()}</span>,
-          },
-          {
-            label: '未缴费',
-            showOverflowTooltip: true,
-            minWidth: '100',
-            render: (h, { row }) => <span>{Big(row.productPendingAmount).add(row.penalPendingAmount).toNumber()}</span>,
-          },
-          {
-            label: '状态',
-            prop: 'feeStatusStr',
-            showOverflowTooltip: true,
-            fixed: 'right',
-            render: (h, { row }) => (
-              <ElmBadge status={this.getFeeStatusStr(row, 'status')} text={this.getFeeStatusStr(row, 'text')} />
-            ),
-          },
-          {
-            label: '操作',
-            width: 135,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={row.payingAmount / 1 || !(row.productPendingAmount / 1) ? true : false}
-                    on-click={() => this.handleClick('adjust', row)}
-                  >
-                    调整
-                  </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={row.payingAmount / 1 || !(row.penalPendingAmount / 1) ? true : false}
-                    on-click={() => this.handleClick('liquidated', row)}
-                  >
-                    减免违约金
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
         tableData: [],
-        tableDetailData: [],
         loading: false,
-        loadingDetail: false,
-        amountTotal: 0, // 总金额（包括支付中和待支付）
+        // amountTotal: 0, // 总金额（包括支付中和待支付）
         liquidatedTotal: 0,
-        amountTotalPending: 0, // 待支付
+        amountTotalPending: 0, // 待支付(总金额)
         amountTotalPayinging: 0, // 支付中
         activeRow: {},
         dialogTitle: '',
-        statistics: '',
+        // statistics: '',
         queryTypeEnum: '',
         accountPayRequestParam: null,
         multipleTable: [],
+        dialogPayType: {
+          // 传给收费弹窗参数
+          show: false,
+          data: {},
+        },
+        basicCheckedList: [], // 基本费勾选的数据
+        penalCheckedList: [], // 违约金勾选的数据
+        tableControl: 'left', // 左边表格控制选择框还是右边表格控制选择框
       };
     },
     computed: {
@@ -304,6 +230,75 @@
         return (
           this.form.type === 'uncollected' || this.form.type === 'arrearage-current' || this.form.type === 'arrearage-previous'
         );
+      },
+      payRange: {
+        get() {
+          const getType = () => {
+            if (this.multipleTable.length === 0) {
+              return [];
+            }
+            let isAllBasic = true; // 全部基本费
+            let isNoBasic = true; // 全部没有基本费
+            let isAllPenalty = true; // 全部违约金
+            let isNoPenalty = true; // 全部没有违约金
+            this.multipleTable.forEach((row) => {
+              row.detailList.forEach((item) => {
+                if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                  item.isCheckBasic ? (isNoBasic = false) : (isAllBasic = false);
+                }
+                if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                  item.isCheckPenalty ? (isNoPenalty = false) : (isAllPenalty = false);
+                }
+              });
+            });
+            return [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty];
+          };
+          const [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty] = getType();
+          if (isAllBasic && isAllPenalty) {
+            return 'ALL';
+          } else if (isAllBasic && isNoPenalty) {
+            return 'BASE';
+          } else if (isAllPenalty && isNoBasic) {
+            return 'PENAL';
+          } else {
+            return 'CUSTOM';
+          }
+        },
+        set(val) {
+          this.multipleTable.forEach((row) => {
+            row.detailList.forEach((item) => {
+              if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
+                switch (val) {
+                  case 'ALL':
+                  case 'BASE':
+                    item.isCheckBasic = true;
+                    break;
+                  case 'PENAL':
+                  case 'CUSTOM':
+                    item.isCheckBasic = false;
+                    break;
+                  default:
+                    break;
+                }
+              }
+              if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
+                switch (val) {
+                  case 'ALL':
+                  case 'PENAL':
+                    item.isCheckPenalty = true;
+                    break;
+                  case 'BASE':
+                  case 'CUSTOM':
+                    item.isCheckPenalty = false;
+                    break;
+                  default:
+                    break;
+                }
+              }
+            });
+          });
+          this.handleParentTable();
+        },
       },
     },
     async created() {
@@ -339,10 +334,6 @@
           break;
       }
 
-      if (this.form.type === 'receipts-total') {
-        this.columnsDetail.pop();
-      }
-
       if (this.isShowAmount) {
         this.columns.unshift({
           type: 'selection',
@@ -351,28 +342,13 @@
         });
       }
 
-      this.getTableList('init');
+      await this.getTableList('init');
     },
     methods: {
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
-      getFeeStatusStr(row, key) {
-        let status = '';
-        let text = '';
-        if (Big(row.payingAmount).toNumber()) {
-          status = 'success';
-          text = '支付中';
-        } else if (!Big(row.payingAmount).toNumber() && !Big(row.pendingAmount).toNumber()) {
-          status = 'success';
-          text = '已缴';
-        } else {
-          status = 'error';
-          text = '待缴';
-        }
-        return key === 'text' ? text : status;
-      },
       // 调整后进行更新
       handleAfresh(v) {
         console.log(`refresh:${v}`);
@@ -390,52 +366,97 @@
           },
           'getReceivableMonthTotal'
         );
-        this.tableData = billDetails;
+        // this.tableData = billDetails;
         this.accountPayRequestParam = accountPayRequestParam;
 
-        switch (this.form.type) {
-          case 'receivable-total':
-            this.statistics = `应收明细${this.total}条，应收金额${this.countAmount('totalPayableAmount')}元`;
-            break;
-          case 'receipts-total':
-            this.statistics = `已收明细${this.total}条，已收金额${this.countAmount('totalPaidAmount')}元`;
-            break;
-          case 'uncollected':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          case 'arrearage-current':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          case 'arrearage-previous':
-            this.statistics = `未收明细${this.total}条，未收金额${this.countAmount('totalPendingAmount')}元`;
-            break;
-          default:
-            break;
-        }
+        this.tableData = billDetails.map((i) => {
+          const detailList = [];
+          i.billItems.forEach((item) => {
+            // 若当前基本费或者违约金已支付，则不勾选
+            const basicIsPay = this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
+            const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
+            detailList.push(
+              {
+                ...item,
+                lineType: '基本费',
+                isCheckBasic: !basicIsPay,
+              },
+              {
+                ...item,
+                lineType: '违约金',
+                isCheckPenalty: !penaltyIsPay,
+              }
+            );
+          });
+          return {
+            id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
+            ...i,
+            detailList,
+          };
+        });
 
         if (this.tableData.length) {
-          if (init) {
+          if (init === 'init') {
             // eslint-disable-next-line prefer-destructuring
             this.activeRow = this.tableData[0];
+            this.$refs.singleTable.toggleAllSelection();
+          } else if (init === 'collect-refresh') {
+            this.$refs.singleTable.clearSelection();
           }
-          // 设置单选
-          // this.setCurrent(this.activeRow);
           // 获取第一个详情table数据
           const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
           this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
         } else {
           this.handleCurrentChange({});
         }
-        this.$refs.singleTable.clearSelection();
+
+        // this.$refs.singleTable.clearSelection();
         this.loading = false;
       },
-      // 计算统计
-      countAmount(key) {
-        return this.tableData
-          .reduce((pre, cur) => {
-            return pre.plus(cur[key] || 0);
-          }, Big(0))
-          .toNumber();
+      // 计算统计当前勾选金额
+      countAmountChecked() {
+        let amount = 0;
+        this.tableData.forEach((item) => {
+          item.detailList.forEach((el) => {
+            if (el.isCheckBasic) {
+              amount = Big(amount)
+                .plus(el.productPendingAmount * 1)
+                .toNumber();
+            }
+            if (el.isCheckPenalty) {
+              amount = Big(amount)
+                .plus(el.penalPendingAmount * 1)
+                .toNumber();
+            }
+          });
+        });
+        this.amountTotalPending = amount;
+      },
+
+      // 是否已缴
+      getStatusIsPay(paying, pending) {
+        let isPayed;
+        if (Big(paying).toNumber()) {
+          isPayed = true;
+        } else if (!Big(paying).toNumber() && !Big(pending).toNumber()) {
+          isPayed = true;
+        } else {
+          isPayed = false;
+        }
+        return isPayed;
+      },
+
+      handleParentTable() {
+        this.countAmountChecked();
+        this.tableData.forEach((item) => {
+          item.parentChecked = false;
+          item.parentChecked = item.detailList.some((el) => {
+            return el.isCheckBasic || el.isCheckPenalty;
+          });
+          this.tableControl = 'right';
+          this.$refs.singleTable.toggleRowSelection(item, item.parentChecked);
+          this.tableControl = 'left';
+        });
       },
       // 单选选择
       async handleCurrentChange(row) {
@@ -443,7 +464,6 @@
         if (!row) return false;
         this.activeRow = row;
         this.setCurrent(this.activeRow);
-        this.tableDetailData = row?.billItems || [];
       },
 
       // 设置行状态
@@ -451,92 +471,113 @@
         this.$refs.singleTable.setCurrentRow(row);
       },
 
-      // 多选计算总额
-      handleSelectionChange(rows) {
-        this.multipleTable = rows;
-        // 缴费总额
-        this.amountTotal = rows
-          .reduce((pre, cur) => {
-            const amount = Big(cur.totalPayingAmount).add(cur.totalPendingAmount).toNumber();
-            return pre.plus(amount || 0);
-          }, Big(0))
-          .toNumber();
-        // 支付中
-        this.amountTotalPayinging = rows
-          .reduce((pre, cur) => {
-            return pre.plus(cur.totalPayingAmount || 0);
-          }, Big(0))
-          .toNumber();
-        // 未支付
-        this.amountTotalPending = rows
-          .reduce((pre, cur) => {
-            return pre.plus(cur.totalPendingAmount || 0);
-          }, Big(0))
-          .toNumber();
-        // 违约金
-        this.liquidatedTotal = rows
-          .reduce((pre, cur) => {
-            return pre.plus(cur.totalPenalPendingAmount || 0);
-          }, Big(0))
-          .toNumber();
-      },
-
-      // 支付
-      async handlePay(evName) {
-        // 支付金额
-        this.form.amount = this.amountTotalPending;
-        // 操作人
-        if (this.accountPayRequestParam) {
-          this.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-        }
-        if (evName === 'scan') {
-          // 支付流水号
-          this.form.serialNo = this.accountPayRequestParam?.payRequestParam?.serialNo;
-          // 支付二维码
-          this.form.qrcode = `${ownerMobileUrl()}#/billDetail?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
-
-          // 存储支付参数-移动端使用
-          await setPay({
-            paySerialNo: this.form.serialNo, // 支付流水号
-            payingContext: {
-              // 用于显示在支付页
-              curProjectInfo: {
-                projectName: this.form.projectName, // 项目名称
-                projectId: this.form.projectId, // 项目ID
-                chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
-                customerName: this.form.customerName, // 客户名称
-              },
-              requestParam: {
-                isPayPenal: true, // 是否勾选总违约金
-                amount: this.form.amount, // 支付金额
-                accountPayRequestParam: this.accountPayRequestParam, // 支付参数，由后台返回
-                list: this.multipleTable, // 选中的账单
-              },
-              chargeType: '物业缴费', // 页面title
-            },
+      // 左侧表格选中时，选中所有右侧表格
+      handleRightTableChecked(rows) {
+        if (this.tableControl !== 'right') {
+          // 当是左边表格选中时（为了区别右边控制左边继而控制右边的情况）
+          const ids = rows.map((i) => i.id);
+          this.tableData.forEach((row) => {
+            row.detailList.forEach((ev) => {
+              if (ev.lineType === '基本费') {
+                ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
+              } else {
+                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalPendingAmount);
+              }
+            });
           });
-          this.uData = { ...this.form, isCashPay: false };
-          this.dialogPayShow = true;
-        } else {
-          this.uData = { ...this.form, isCashPay: true };
-          this.dialogPayShow = true;
         }
       },
-      // 现金支付
-      async handleCashPay() {
-        await cashPay({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          customerId: this.form.customerId,
-          customerType: this.form.customerType,
-          isCashPay: true,
-          isPayPenal: true,
-          projectId: this.form.projectId,
-          receivableMonths: this.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
+
+      // 多选
+      handleSelectionChange(rows) {
+        this.handleRightTableChecked(rows);
+        this.countAmountChecked();
+        this.multipleTable = rows;
+      },
+
+      // 勾选高亮当前行
+      handleSelect(rows, row) {
+        if (rows.map((el) => el.id).includes(row.id)) {
+          this.setCurrent(row);
+        }
+      },
+
+      // async refreshTable() {
+      //   await this.getTableList('collect-refresh');
+      // this.handleSelectionChange(this.multipleTable);
+      // this.tableData.forEach((el) => {
+      //   el.detailList.forEach((ev) => {
+      //     this.basicCheckedList.forEach((item) => {
+      //       if (item.parentId === el.id && item.childId === ev.productId) {
+      //         ev.isCheckBasic = true;
+      //       } else {
+      //         ev.isCheckBasic = false;
+      //       }
+      //     });
+      //     this.penalCheckedList.forEach((item) => {
+      //       if (item.parentId === el.id && item.childId === ev.productId) {
+      //         ev.isCheckPenalty = true;
+      //       } else {
+      //         ev.isCheckPenalty = false;
+      //       }
+      //     });
+      //   });
+      // });
+      // this.countAmountChecked();
+      // },
+
+      handlePay() {
+        const multipleTable = deepClone(this.multipleTable);
+        const payOrders = [];
+        const payPenals = [];
+        this.basicCheckedList = [];
+        this.penalCheckedList = [];
+        // 整合数据
+        multipleTable.forEach((el) => {
+          el.detailList.forEach((item) => {
+            if (item.isCheckBasic) {
+              // PC 端传值
+              payOrders.push(...item.unPayOrderList);
+              this.basicCheckedList.push({
+                parentId: el.id,
+                childId: item.productId,
+              });
+            }
+            // 将勾选中的数据进行保存 便于刷新后重新勾选上
+            item.isCheckPenalty &&
+              this.penalCheckedList.push({
+                parentId: el.id,
+                childId: item.productId,
+              });
+            if (item.isCheckPenalty && !!Number(item.penalPendingAmount)) {
+              // PC 端传值
+              payPenals.push({
+                penalPendingAmount: item.penalPendingAmount,
+                productId: item.productId,
+                relationOrderId: item.relationOrderId,
+              });
+            }
+          });
         });
-        this.$message.success('支付成功');
-        this.dialogPayShow = false;
-        this.getTableList();
+        // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
+        this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
+        this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
+
+        this.dialogPayType = {
+          show: true,
+          data: {
+            amountTotalPending: this.amountTotalPending,
+            form: {
+              ...this.form,
+              accountPayRequestParam: this.accountPayRequestParam,
+              payRange: this.payRange,
+              payOrders,
+              payPenals,
+              // list,
+              multipleTable: this.multipleTable,
+            },
+          },
+        };
       },
       // 处理表单点击事件
       handleClick(evName, row) {

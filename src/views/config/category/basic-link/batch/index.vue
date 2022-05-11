@@ -249,11 +249,15 @@
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
         this.loadingLeft = true;
-        const { total, records } = await getTableList(this.pageType, {
-          ...this.searchForm,
-          ...this.params,
-          isCancel: this.isCancel,
-        });
+        const { total, records } = await getTableList(
+          this.pageType,
+          {
+            ...this.searchForm,
+            ...this.params,
+            isCancel: this.isCancel,
+          },
+          this.$route.meta.typeName
+        );
         this.total = total || 0;
         this.tableData = records;
         this.loadingLeft = false;

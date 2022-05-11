@@ -106,7 +106,7 @@
             { label: '现金', value: 'CASH_MONEY' },
             { label: '转账', value: 'TRANSFER' },
             { label: '二维码', value: 'PAY_PING_PLUS_PLUS' },
-            { label: '支票', value: 'CHECK' },
+            // { label: '支票', value: 'CHECK' },
           ],
         },
         qrcode: '',

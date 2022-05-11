@@ -9,7 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="540px"
+      max-height="610px"
     />
   </div>
 </template>
@@ -228,7 +228,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),

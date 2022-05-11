@@ -7,12 +7,13 @@
  */
 import tableApi from '@/api/tables';
 import router from '@/router';
-import { SET_TABLE_DATA, SET_TOTAL } from '../mutation-types/table';
+import { SET_TABLE_DATA, SET_TOTAL, SET_EXPAND } from '../mutation-types/table';
 import { SET_LOADING } from '../mutation-types/common';
 
 const state = () => ({
   tableData: [],
   total: 0,
+  isExpand: false, // 搜索框是否展开（改变table高度使用）
 });
 
 const getters = {};
@@ -59,6 +60,9 @@ const mutations = {
   },
   [SET_TOTAL](state, total) {
     state.total = total;
+  },
+  [SET_EXPAND](state, payload) {
+    state.isExpand = payload;
   },
 };
 

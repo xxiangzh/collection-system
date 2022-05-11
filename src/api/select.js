@@ -22,6 +22,7 @@ export default {
   // 当前租户下-项目列表
   projectList(data) {
     return request({
+      // url: `${core}/org/project/list`,
       url: `${core}/org/project/listByCurrentEmployee`,
       method: 'post',
       data: {
@@ -79,7 +80,7 @@ export default {
   // 收费子类别
   feeList(data) {
     return request({
-      url: `${base}/fee/product/listByProjectId`,
+      url: `${base}/fee/product/list`,
       method: 'post',
       data: {
         orderBuzCode: '01',
@@ -87,6 +88,17 @@ export default {
       },
     });
   },
+  // 收费子类别2(所有列表)
+  productList(data) {
+    return request({
+      url: `${base}/fee/product/list`,
+      method: 'post',
+      data: {
+        ...data,
+      },
+    });
+  },
+
   // 合同收费项子类
   contractFeeList(data) {
     return request({
@@ -298,7 +310,7 @@ export default {
     });
   },
 
-  // 收费对象列表
+  // 计费对象列表
   spaceList(data) {
     return request({
       url: `${core}/spc/space/list`,

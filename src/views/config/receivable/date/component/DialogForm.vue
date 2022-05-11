@@ -31,7 +31,7 @@
   import { DATE } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST, BTN_LIST, generateDateList } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -45,6 +45,7 @@
       return {
         dialogVisible: true,
         listTypeInfo: {
+          generateDateList,
           dateList: DATE,
           periodList: [],
         },

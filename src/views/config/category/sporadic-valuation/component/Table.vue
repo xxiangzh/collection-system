@@ -1,17 +1,9 @@
-<!--
- * @Author: your name
- * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2021-11-19 14:54:44
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
--->
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       零星计价方案 <span>{{ total || 0 }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       border
       @pageChange="getTableList"
@@ -21,6 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="600px"
     />
   </div>
 </template>

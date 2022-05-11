@@ -9,6 +9,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="shareRuleId"
+      :max-height="tableHeight"
       @pageChange="getTableData"
     />
   </div>
@@ -37,6 +38,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '600px' : '650px';
       },
     },
     data() {

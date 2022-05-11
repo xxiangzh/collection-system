@@ -31,7 +31,7 @@
           },
           fieldList: [
             // {
-            //   label: '收费对象',
+            //   label: '计费对象',
             //   value: 'chargeObjectName',
             //   type: 'select',
             //   list: 'spaceList',

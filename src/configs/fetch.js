@@ -147,6 +147,8 @@ server.interceptors.response.use(
   },
   // 请求响应异常处理
   (error) => {
+    // 在请求结束后，移除本次请求
+    removePending(error.config);
     if (axios.isCancel(error)) {
       throw new Error('cancel');
     }
@@ -158,6 +160,9 @@ server.interceptors.response.use(
       /**
        * 处理断网的情况
        */
+      Message.error({
+        message: '网络错误，请检查网络是否正常',
+      });
     } else if (code === 'ECONNABORTED' || message.includes('timeout')) {
       /**
        * 请求超时处理

@@ -12,7 +12,7 @@
       row-key="id"
       @selection-change="handleSelectionChange"
       v-loading="isLoading"
-      max-height="630px"
+      max-height="640px"
     />
   </div>
 </template>
@@ -73,7 +73,7 @@
             ),
           },
           // {
-          //   label: '收费对象',
+          //   label: '计费对象',
           //   prop: 'chargeObjectName',
           //   minWidth: 100,
           //   showOverflowTooltip: true,

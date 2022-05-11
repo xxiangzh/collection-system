@@ -1,10 +1,10 @@
 <template>
   <div>
     <div class="table" v-loading="isLoading">
-      <div class="sub-descript">
+      <!-- <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
         {{ curContract }} <span>{{ total }}</span> 条
-      </div>
+      </div> -->
       <elm-table
         border
         @pageChange="getTableData"

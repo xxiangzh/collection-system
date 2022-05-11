@@ -26,6 +26,7 @@ const urls = {
   'charge-receipt-seal': 'chr/receipt/seal/save',
   'config-receivable-template': 'tpl/add',
   'config-news-push': 'noticePolicy/add',
+  'charge-collection-sign': 'chr/collectioncontract/sign',
 };
 
 export default {

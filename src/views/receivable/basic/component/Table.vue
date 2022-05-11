@@ -11,7 +11,7 @@
       :highlight-current-row="false"
       row-key="id"
       v-loading="isLoading"
-      max-height="630px"
+      max-height="610px"
     />
   </div>
 </template>
@@ -56,7 +56,7 @@
           //   reserveSelection: true,
           // },
           {
-            label: '收费对象',
+            label: '计费对象',
             prop: 'chargeObjectName',
             minWidth: 100,
             showOverflowTooltip: true,
@@ -237,7 +237,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('statistics', ['getStatisticData']),
+      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('selects', ['getSelectData']),
       getTableList() {
         this.getTableData();

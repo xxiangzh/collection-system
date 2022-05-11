@@ -104,8 +104,8 @@
             customerId: '', // 客户id
             customerType: '', // 客户类型
             chargeObjectType: '',
-            chargeObjectId: '', // 收费对象ID
-            chargeObjectName: '', // 收费对象名称
+            chargeObjectId: '', // 计费对象ID
+            chargeObjectName: '', // 计费对象名称
             isCashPay: undefined, // 是否现金支付
             projectId: useProject().projectId,
             details: undefined,
@@ -263,13 +263,7 @@
       // 添加过来的数据
       handleSelectRow(rows) {
         this.formData.data.chargeAmount = 0;
-        const list = [...this.tableData, ...rows];
-        const obj = {};
-        this.tableData = list.reduce((pre, cur) => {
-          obj[cur.id] ? '' : (obj[cur.id] = true && pre.push(cur));
-          return pre;
-        }, []);
-        this.tableData = this.tableData.map((el, index) => {
+        const mapRows = rows.map((el, index) => {
           return {
             ...el,
             index: index + 1,
@@ -279,7 +273,25 @@
             referenceAmount: 0,
           };
         });
-        console.log(this.tableData, 'this.tableData');
+        const list = [...this.tableData, ...mapRows];
+        const obj = {};
+        // 避免重复添加数据
+        this.tableData = list.reduce((pre, cur) => {
+          console.log(obj[cur.id], 'obj[cur.id]');
+          obj[cur.id] ? '' : (obj[cur.id] = true && pre.push(cur));
+          return pre;
+        }, []);
+        this.changeAmount();
+        // this.tableData = this.tableData.map((el, index) => {
+        //   return {
+        //     ...el,
+        //     index: index + 1,
+        //     amount: 0,
+        //     remark: '',
+        //     quantity: 0,
+        //     referenceAmount: 0,
+        //   };
+        // });
       },
       handleDelete(row) {
         this.removeByValue(this.tableData, 'id', row.id);

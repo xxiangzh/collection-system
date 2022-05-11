@@ -42,7 +42,7 @@ export default {
       },
     },
     {
-      label: '收费对象',
+      label: '计费对象',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
@@ -102,9 +102,10 @@ export default {
         } else {
           return (
             <div>
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
+              {/* <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'examine', row)}>
                 确认
-              </el-button>
+              </el-button> */}
+              {/* 511要求暂时隐藏 */}
               <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
                 日志
               </el-button>
@@ -149,6 +150,12 @@ export const COLUMNS_LOG = [
 ];
 
 export const COLUMNS_DETAIL = [
+  {
+    label: '收费月份',
+    prop: 'receivableMonth',
+    minWidth: 100,
+    showOverflowTooltip: true,
+  },
   {
     label: '收费项',
     prop: 'productName',

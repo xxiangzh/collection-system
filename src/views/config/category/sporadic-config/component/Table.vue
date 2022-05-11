@@ -1,15 +1,15 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       零星收费类别 <span>{{ total }}</span> 条
-    </div>
+    </div> -->
     <elm-table
       v-if="!isLoading"
       lazy
       border
       ref="table"
-      max-height="540px"
+      max-height="640px"
       :columns="columns"
       :data="tableData"
       :total="total"

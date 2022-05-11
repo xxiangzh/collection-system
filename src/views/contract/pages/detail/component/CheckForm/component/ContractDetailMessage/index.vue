@@ -34,6 +34,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { diffDate, numberToFixed, formatDecimal } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import { CALCULATE_WAY } from '../../constant/fields';
@@ -54,6 +55,7 @@
       return {
         dialogShow: false,
         selectArr: [],
+        productList: {},
         columns: [],
         COLUMNS: [
           {
@@ -85,8 +87,8 @@
                     this.$set(row, column.property, val);
                   }}
                 >
-                  {Object.values(row.chargeList || []).map((item) => {
-                    return <el-option key={item.productId} label={item.productName} value={item.productId} />;
+                  {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
+                    return <el-option key={value} label={label} value={value} />;
                   })}
                 </el-select>
               </el-form-item>
@@ -344,6 +346,7 @@
       };
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
         this.$set(this.formData.data, 'items', [
@@ -401,6 +404,15 @@
                   },
                   ...this.COLUMNS,
                 ];
+        },
+      },
+      'formData.data.projectId': {
+        async handler(id) {
+          const list = await this.getSelectData({
+            apiName: 'productList',
+            params: { projectId: id },
+          });
+          this.$set(this.formData.listTypeInfoList, 'productList', list);
         },
       },
     },

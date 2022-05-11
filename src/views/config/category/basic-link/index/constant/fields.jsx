@@ -10,7 +10,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费对象类型',
+    label: '计费对象类型',
     value: 'chargeObjectText',
     type: 'input',
     el: {
@@ -18,7 +18,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费对象',
+    label: '计费对象',
     value: 'chargeObjectNo',
     type: 'input',
     el: {

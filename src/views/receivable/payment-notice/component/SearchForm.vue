@@ -16,13 +16,13 @@
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: [
             {
-              label: '收费对象',
+              label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
               hidden: true,
               el: {
                 clearable: true,
-                placeholder: '请输入收费对象',
+                placeholder: '请输入计费对象',
               },
             },
             {
@@ -32,6 +32,17 @@
               hidden: true,
               el: {
                 clearable: true,
+              },
+            },
+            {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              hidden: true,
+              el: {
+                clearable: true,
+                type: 'month',
+                'value-format': 'yyyy-MM',
               },
             },
           ],

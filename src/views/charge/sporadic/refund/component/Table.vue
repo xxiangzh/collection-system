@@ -1,9 +1,5 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      退款单 <span>{{ total || 0 }}</span> 条
-    </div>
     <elm-table
       border
       @pageChange="getTableList"
@@ -13,7 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="540px"
+      :max-height="tableHeight"
     />
   </div>
 </template>
@@ -38,6 +34,10 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        console.log(this.$store.state.table.isExpand, 'this.$store.state.table.isExpand');
+        return this.$store.state.table.isExpand ? '550px' : '600px';
       },
     },
     mounted() {

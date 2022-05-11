@@ -3,8 +3,9 @@
     <app-side class="wrapper-side" :isCollapse="isCollapse"></app-side>
     <div class="wrapper-container">
       <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
-      <page-header class="page-header"></page-header>
-      <el-main class="wrapper-container-main" :style="{ minHeight: contentMinHeight }">
+      <app-tags></app-tags>
+      <!-- <page-header class="page-header"></page-header> -->
+      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 120px)">
         <app-main />
       </el-main>
     </div>
@@ -13,7 +14,8 @@
 
 <script>
   import { Container, Main, Table, TableColumn } from 'element-ui';
-  import { AppSide, AppMain, AppHeader, PageHeader } from './components';
+  import { AppSide, AppMain, AppHeader, AppTags } from './components';
+  import bus from './components/AppTags/bus';
 
   export default {
     components: {
@@ -24,26 +26,38 @@
       AppSide,
       AppMain,
       AppHeader,
-      PageHeader,
+      // PageHeader,
+      AppTags,
     },
     data() {
       return {
         isCollapse: false,
-        isHiddenTitle: false,
+        // isHiddenTitle: false,
       };
     },
+    created() {
+      // 只有在标签页列表里的页面才使用keep-alive，即关闭标签之后就不保存到内存中了。
+      bus.$on('tags', (msg) => {
+        const arr = [];
+        for (let i = 0, len = msg.length; i < len; i++) {
+          msg[i].name && arr.push(msg[i].name);
+        }
+        this.tagsList = arr;
+      });
+    },
     computed: {
-      contentMinHeight() {
-        return this.isHiddenTitle ? `calc(100vh - 89px)` : `calc(100vh - 140px)`;
-      },
+      // contentMinHeight() {
+      //   // return this.isHiddenTitle ? `calc(100vh - 134px)` : `calc(100vh - 175px)`;
+      //   return this.isHiddenTitle ? `calc(100vh - 120px)` : `calc(100vh - 120px)`;
+      // },
     },
     watch: {
-      $route: {
-        handler(route) {
-          this.isHiddenTitle = route.meta.isHiddenTitle;
-        },
-        immediate: true,
-      },
+      // $route: {
+      //   handler(route) {
+      //     this.isHiddenTitle = route.meta.isHiddenTitle;
+      //   },
+      //   immediate: true,
+      // },
     },
   };
 </script>
@@ -84,7 +98,7 @@
         padding: 15px;
       }
       &-main {
-        // min-height: calc(100vh - 140px);
+        // min-height: calc(100vh);
         background-color: #f0f2f5;
       }
     }

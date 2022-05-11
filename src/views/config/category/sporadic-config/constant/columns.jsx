@@ -15,12 +15,12 @@ export const COLUMNS = [
     minWidth: 180,
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '编码',
-  //   prop: 'code',
-  //   showOverflowTooltip: true,
-  //   width: 180,
-  // },
+  {
+    label: '收费项编码',
+    showOverflowTooltip: true,
+    width: 120,
+    render: (h, { row }) => <span>{row.code || '-'}</span>,
+  },
   // {
   //   label: '计算精度',
   //   render: (h, { row }) => <span>{row.caLPrecision ?? '-'}</span>,
@@ -52,6 +52,6 @@ export const COLUMNS = [
     label: '备注',
     minWidth: 200,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.description ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.description || '-'}</span>,
   },
 ];

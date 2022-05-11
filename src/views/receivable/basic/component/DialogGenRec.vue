@@ -112,7 +112,7 @@
           fieldList: {
             'generate-receivables': [
               {
-                label: '收费对象',
+                label: '计费对象',
                 value: 'chargeObjectName',
                 type: 'input',
                 required: true,
@@ -151,7 +151,7 @@
             ],
             recoil: [
               {
-                label: '收费对象',
+                label: '计费对象',
                 value: 'chargeObjectName',
                 type: 'input',
                 required: true,
@@ -194,7 +194,7 @@
         ...this.form,
         ...this.updateRow,
       };
-      this.handleEvent('endTime');
+      this.handleEvent('endTime', this.form.endTime);
       switch (this.updateRow.dialogAction) {
         case 'generate-receivables':
           this.dialogTitle = '手动生成应收';
@@ -236,7 +236,7 @@
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
-              if (!this.isDisabled && this.checkList.length === 0) {
+              if (valid && !this.isDisabled && this.checkList.length === 0) {
                 this.$message.warning('请选择收费项');
               } else if (valid) {
                 const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } =
@@ -299,32 +299,34 @@
             break;
         }
       },
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'endTime':
-            const data = await fetch(this.form, 'detailFeeList');
-            if (data.length === 0 || data.filter((item) => item.feeRuleId !== '5').length === 0) {
-              this.$message.error('当前收费对象没有收费项');
-              this.form.chargeProducts = [];
-            } else {
-              this.form.chargeProducts = data.map((item, index) => {
-                const { amount, currentPeriodReading, usage } = item;
-                return {
-                  ...item,
-                  autoRatio: item?.autoRatio || false,
-                  amountNew: this.isDisabled
-                    ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+            if (val) {
+              const data = await fetch(this.form, 'detailFeeList');
+              if (data.length === 0 || data.filter((item) => item.feeRuleId !== '5').length === 0) {
+                this.$message.error('当前收费对象没有收费项');
+                this.form.chargeProducts = [];
+              } else {
+                this.form.chargeProducts = data.map((item, index) => {
+                  const { amount, currentPeriodReading, usage } = item;
+                  return {
+                    ...item,
+                    autoRatio: item?.autoRatio || false,
+                    amountNew: this.isDisabled
+                      ? this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
+                        ? this.form.chargeProducts[index].amountNew
+                        : amount
+                      : item.isEnergy
+                      ? 0
+                      : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
                       ? this.form.chargeProducts[index].amountNew
-                      : amount
-                    : item.isEnergy
-                    ? 0
-                    : this.form.chargeProducts.length > 0 && this.form.chargeProducts[index].amountNew
-                    ? this.form.chargeProducts[index].amountNew
-                    : amount,
-                  currentPeriodReadingNew: currentPeriodReading,
-                  usageNew: usage,
-                };
-              });
+                      : amount,
+                    currentPeriodReadingNew: currentPeriodReading,
+                    usageNew: usage,
+                  };
+                });
+              }
             }
             break;
           default:

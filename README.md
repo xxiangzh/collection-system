@@ -37,3 +37,8 @@ A simple start for using vue2 with vite, using [underfin's vite-plugin-vue2](htt
 8. vue-qr 版本 2.5.0，新版本下载速度慢
 
 ## 写在开发之前
+
+### 2022.04.21 更新
+
+- [优化] 由于页签调整，影响到了全局高度。现对右侧高度做统一调整。
+- [删除] 面包屑/pageHeader 组件

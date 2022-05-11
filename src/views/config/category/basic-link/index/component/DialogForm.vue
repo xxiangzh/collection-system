@@ -292,6 +292,11 @@
           productIds: [row.productId],
         });
         this.isRelationProductTable();
+        this.feeList = await this.getSelectData({
+          apiName: 'feeList',
+          params: { projectId: this.form.projectId },
+          format: false,
+        });
       },
       // 处理表单点击事件
       handleClick(evName) {
