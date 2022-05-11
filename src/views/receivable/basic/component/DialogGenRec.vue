@@ -56,7 +56,7 @@
                     style="margin-left: 8px"
                     v-model="form.chargeProducts[index].autoRatio"
                     @change="(v) => proportionalCal(v, index)"
-                    >按比例生成</el-checkbox
+                    >按实际天数计算</el-checkbox
                   >
                   <div style="margin-top: 5px"
                     >全月金额：<span style="color: #2d73da">{{ item.amount }}元 / 月</span></div
