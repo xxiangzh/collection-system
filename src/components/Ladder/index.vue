@@ -75,8 +75,16 @@
             { required: true, message: '此处不能为空', trigger: 'blur' },
             {
               validator: (_, value, callback) => {
+                const indexLast = _.field.split('.')[1] / 1 - 1;
+                const indexNext = _.field.split('.')[1] / 1 + 1;
                 if (value <= 0) {
                   callback('所填单价必填大于0');
+                }
+                if (indexLast >= 0 && value <= this.data[indexLast].price / 1) {
+                  callback('应大于上一个单价');
+                }
+                if (this.data[indexNext]?.price && value / 1 >= this.data[indexNext]?.price / 1) {
+                  callback('应小于下一个单价');
                 }
                 callback();
               },
