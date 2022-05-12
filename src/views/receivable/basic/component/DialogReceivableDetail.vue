@@ -73,7 +73,7 @@
       @after="getTableList('collect-refresh')"
     ></dialog-pay-type>
     <!-- 支付弹窗 -->
-    <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
+    <!-- <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay> -->
     <!-- 调整 -->
     <adjust-amount
       v-if="dialogAdjustAmountShow"
@@ -116,7 +116,7 @@
   // import { cashPay, setPay } from '@/api/common';
   import AdjustAmount from './AdjustAmount.vue';
   import DialogPayType from './DialogPayType.vue';
-  import Pay from './Pay.vue';
+  // import Pay from './Pay.vue';
   import { fetch } from '../service/interactors';
 
   export default {
@@ -128,7 +128,7 @@
       },
     },
     components: {
-      Pay,
+      // Pay,
       AdjustAmount,
       LinkageTable,
       DialogPayType,
@@ -357,6 +357,7 @@
       },
       async getTableList(init) {
         this.loading = true;
+        this.amountTotalPending = 0;
         const { billDetails, accountPayRequestParam } = await fetch(
           {
             chargeObjectId: this.form.chargeObjectId,

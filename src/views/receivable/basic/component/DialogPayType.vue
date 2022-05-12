@@ -56,6 +56,8 @@
             { label: '支票', value: 'CHECK' },
             { label: '政策性减免', value: 'DERATE_POLICY' },
             { label: '非政策性减免', value: 'DERATE_NON_POLICY' },
+            { label: '转开发商', value: 'TRANSFER_TO_DEVELOPER' },
+            { label: 'POS机', value: 'CASH_CHINA_BANK_POS' },
           ],
         },
         qrcode: '',
