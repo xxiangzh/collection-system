@@ -3,11 +3,12 @@
     <search-form :checkStatus="checkStatus" />
     <div class="table-content">
       <!-- <page-operation @action="handleEvent" /> -->
-      <el-tabs type="card" v-model="checkStatus" class="tabs-card mb-15">
+      <!-- <el-tabs type="card" v-model="checkStatus" class="tabs-card mb-15">
         <el-tab-pane :name="i.value" v-for="i in checkStatusData" :key="i.value">
           <span slot="label">{{ i.label }}</span>
         </el-tab-pane>
-      </el-tabs>
+      </el-tabs> -->
+      <!-- 应bugID：4805要求隐藏 -->
       <page-table :checkStatus="checkStatus" @action="handleEvent" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
@@ -48,18 +49,18 @@
         detailVisible: false,
         checkStatus: 'NOCONFIRM',
         checkStatusData: [
-          {
-            label: '未确认',
-            value: 'NOCONFIRM',
-          },
-          {
-            label: '已确认',
-            value: 'CONFIRMED',
-          },
-          {
-            label: '已驳回',
-            value: 'CANCELED',
-          },
+          // {
+          //   label: '未确认',
+          //   value: 'NOCONFIRM',
+          // },
+          // {
+          //   label: '已确认',
+          //   value: 'CONFIRMED',
+          // },
+          // {
+          //   label: '已驳回',
+          //   value: 'CANCELED',
+          // },
         ],
       };
     },

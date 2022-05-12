@@ -8,6 +8,7 @@ import errorPage from './modules/error-page';
 import config from './modules/config';
 import contract from './modules/contract';
 import report from './modules/report';
+import debtReward from './modules/debt-reward';
 
 Vue.use(VueRouter);
 // 路由导航冗余报错（路由重复）
@@ -35,6 +36,7 @@ const defaultRoute = {
     ...config,
     ...report,
     ...errorPage,
+    ...debtReward,
   ],
 };
 

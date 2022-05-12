@@ -14,7 +14,7 @@
         :listQuery.sync="params"
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
-        max-height="600px"
+        max-height="650px"
         :header-cell-class-name="cellClass"
         @pageChange="getTableList"
         @select-all="handleSelectionAll"

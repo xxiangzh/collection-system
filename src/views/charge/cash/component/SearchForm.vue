@@ -33,7 +33,7 @@
               label: '收款时间',
               value: 'closeMonth',
               type: 'date',
-              hidden: true,
+              // hidden: true,
               event: 'closeMonth',
               el: {
                 clearable: true,
