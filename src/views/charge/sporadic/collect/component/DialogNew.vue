@@ -253,9 +253,10 @@
       this.init();
     },
     methods: {
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
+      // ...mapActions('updates', {
+      //   handleUpdate: 'updateData',
+      // }),
+      ...mapActions('table', ['getTableData']),
       init() {
         this.projectName = useProject().projectName;
       },
@@ -465,7 +466,8 @@
       async handleCashPay() {
         await this.savePay();
         this.$message.success('支付成功');
-        this.dialogPayData.data = false;
+        this.getTableData();
+        this.dialogVisible = false;
       },
     },
   };
