@@ -74,15 +74,15 @@
             break;
           case 'parkTempCode':
             row.dialogTitle = '临停码';
-            row.code_url = row.parkTempCode;
+            row.code_url = row.parkTempCodeUrl;
             break;
           case 'exclusiveLotCode':
             row.dialogTitle = '产权车位码';
-            row.code_url = row.exclusiveLotCode;
+            row.code_url = row.exclusiveLotCodeUrl;
             break;
           case 'meterReadingCode':
             row.dialogTitle = '业主抄表码';
-            row.code_url = row.meterReadingCode;
+            row.code_url = row.meterReadingCodeUrl;
             break;
 
           default:

@@ -63,10 +63,10 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import vueQr from 'vue-qr';
   import { useProject } from '@/hooks/event/useProject';
   import { OR_BOOLEAN } from '@/enums/commonEnum';
-  import vueQr from 'vue-qr';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { getGeneralUrl } from '../service/interactors';
 
@@ -140,7 +140,7 @@
           projectName,
           ...this.updateRow,
         };
-        this.formData.code = await useDictionary('CPLTTP');
+        // this.formData.code = await useDictionary('CPLTTP');
       },
       // 处理表单点击事件
       async handleClick(evName) {
