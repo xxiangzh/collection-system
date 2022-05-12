@@ -114,6 +114,9 @@
       async init() {
         this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
+        // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
+        this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
+        this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
       },
     },
   };
