@@ -58,22 +58,22 @@
           <span>{{ scope.row.feeEndDate || '-' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="初始金额">
+      <el-table-column label="初始金额" show-overflow-tooltip>
         <template slot-scope="scope">
           <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : scope.row.penalPayableAmount }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="应收金额">
+      <el-table-column label="应收金额" show-overflow-tooltip>
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPayableAmount : scope.row.penalPayableAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="已收金额">
+      <el-table-column label="已收金额" show-overflow-tooltip>
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPaidAmount : scope.row.penalPaidAmount }}</div>
         </template>
       </el-table-column>
-      <el-table-column label="未缴费">
+      <el-table-column label="未缴费" show-overflow-tooltip>
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPendingAmount : scope.row.penalPendingAmount }}</div>
         </template>
