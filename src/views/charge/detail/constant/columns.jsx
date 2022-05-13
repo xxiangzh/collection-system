@@ -184,7 +184,7 @@ export default {
                     type="text"
                     size="medium"
                     disabled={
-                      row.checkStatus !== 'APPROVED' ||
+                      row.checkStatus === 'APPROVED' ||
                       row.isRed ||
                       row.isBlue ||
                       row.isRedHedged ||
