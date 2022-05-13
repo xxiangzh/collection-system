@@ -105,10 +105,10 @@
             required: true,
           },
         ];
-        this.formData.fieldList.splice(
-          FIELD_LIST.findIndex((i) => i.value === 'productNames'),
-          1
-        );
+        // this.formData.fieldList.splice(
+        //   FIELD_LIST.findIndex((i) => i.value === 'productNames'),
+        //   1
+        // );
       }
       // 修改时，禁用表单一些栏目
       const disabledArr = ['chargeObjectId', 'customerName'];

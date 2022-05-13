@@ -34,8 +34,8 @@ export const FIELD_LIST = [
   //   type: 'input',
   //   required: true,
   //   el: {
-  //     disabled: true
-  //   }
+  //     disabled: true,
+  //   },
   // },
   {
     label: '客户名称',

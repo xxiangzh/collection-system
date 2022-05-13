@@ -55,7 +55,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'edit', row)}
-                    disabled={row.contractStatus === 'CANCELED' || row.collectionOrg !== 'FINANCE_UNION'}
+                    disabled={row.contractStatus === 'CANCELED'}
                   >
                     修改
                   </el-button>
