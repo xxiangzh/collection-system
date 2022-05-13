@@ -36,6 +36,7 @@
         <el-col :span="14">
           <linkage-table
             :tableData="activeRow.detailList"
+            :loading="loading"
             @action="handleClick"
             @customAmount="handleParentTable"
           ></linkage-table>
@@ -357,62 +358,65 @@
       },
       async getTableList(init) {
         this.loading = true;
-        this.amountTotalPending = 0;
-        const { billDetails, accountPayRequestParam } = await fetch(
-          {
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            queryTypeEnum: this.queryTypeEnum,
-          },
-          'getReceivableMonthTotal'
-        );
-        // this.tableData = billDetails;
-        this.accountPayRequestParam = accountPayRequestParam;
-
-        this.tableData = billDetails.map((i) => {
-          const detailList = [];
-          i.billItems.forEach((item) => {
-            // 若当前基本费或者违约金已支付，则不勾选
-            const basicIsPay = this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
-            const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
-            detailList.push(
+        await setTimeout(
+          async () => {
+            this.amountTotalPending = 0;
+            const { billDetails, accountPayRequestParam } = await fetch(
               {
-                ...item,
-                lineType: '基本费',
-                isCheckBasic: !basicIsPay,
+                chargeObjectId: this.form.chargeObjectId,
+                chargeObjectType: this.form.chargeObjectType,
+                projectId: this.form.projectId,
+                queryTypeEnum: this.queryTypeEnum,
               },
-              {
-                ...item,
-                lineType: '违约金',
-                isCheckPenalty: !penaltyIsPay,
-              }
+              'getReceivableMonthTotal'
             );
-          });
-          return {
-            id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
-            ...i,
-            detailList,
-          };
-        });
+            // this.tableData = billDetails;
+            this.accountPayRequestParam = accountPayRequestParam;
 
-        if (this.tableData.length) {
-          if (init === 'init') {
-            // eslint-disable-next-line prefer-destructuring
-            this.activeRow = this.tableData[0];
-            this.$refs.singleTable.toggleAllSelection();
-          } else if (init === 'collect-refresh') {
-            this.$refs.singleTable.clearSelection();
-          }
-          // 获取第一个详情table数据
-          const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
-          this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
-        } else {
-          this.handleCurrentChange({});
-        }
+            this.tableData = billDetails.map((i) => {
+              const detailList = [];
+              i.billItems.forEach((item) => {
+                // 若当前基本费或者违约金已支付，则不勾选
+                const basicIsPay = this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
+                const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
+                detailList.push(
+                  {
+                    ...item,
+                    lineType: '基本费',
+                    isCheckBasic: !basicIsPay,
+                  },
+                  {
+                    ...item,
+                    lineType: '违约金',
+                    isCheckPenalty: !penaltyIsPay,
+                  }
+                );
+              });
+              return {
+                id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
+                ...i,
+                detailList,
+              };
+            });
 
-        // this.$refs.singleTable.clearSelection();
-        this.loading = false;
+            if (this.tableData.length) {
+              if (init === 'init') {
+                // eslint-disable-next-line prefer-destructuring
+                this.activeRow = this.tableData[0];
+                this.$refs.singleTable.toggleAllSelection();
+              } else if (init === 'collect-refresh') {
+                this.$refs.singleTable.clearSelection();
+              }
+              // 获取第一个详情table数据
+              const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
+              this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
+            } else {
+              this.handleCurrentChange({});
+            }
+            this.loading = false;
+          },
+          init === 'collect-refresh' ? 3000 : 0
+        );
       },
       // 计算统计当前勾选金额
       countAmountChecked() {

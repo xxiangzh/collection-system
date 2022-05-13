@@ -47,7 +47,7 @@
         },
         logVisible: false,
         detailVisible: false,
-        checkStatus: 'NOCONFIRM',
+        checkStatus: 'CONFIRMED',
         checkStatusData: [
           // {
           //   label: '未确认',

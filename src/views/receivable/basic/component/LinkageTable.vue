@@ -3,7 +3,7 @@
     <el-table
       :data="tableData"
       ref="tableData"
-      v-loading="false"
+      v-loading="loading"
       border
       :span-method="rowMerge"
       max-height="550px"
@@ -125,6 +125,10 @@
       tableData: {
         type: Array,
         default: () => [],
+      },
+      loading: {
+        type: Boolean,
+        default: false,
       },
     },
 
