@@ -47,12 +47,12 @@ export default {
       minWidth: 80,
       showOverflowTooltip: true,
     },
-    {
-      label: '账单日',
-      minWidth: 120,
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{formatTime(row.orderDate, '{y}-{m}-{d}')}</span>,
-    },
+    // {
+    //   label: '账单日',
+    //   minWidth: 120,
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{formatTime(row.orderDate, '{y}-{m}-{d}')}</span>,
+    // },
     {
       label: '应收月份',
       prop: 'receivableMonth',
