@@ -5,9 +5,9 @@
  * @Last Modified time: 2021-07-29
  * @Description: 导入导出模块
  */
+import { Loading, Message } from 'element-ui';
 import uploadApi from '@/api/upload';
 import router from '@/router';
-import { Loading, Message } from 'element-ui';
 import { downloadFile, isEmpty } from '@/utils/util';
 import { UPLOAD_TEXT, EXPORT_TEXT } from '../Enums';
 
@@ -90,7 +90,7 @@ const actions = {
       const res = await uploadApi.exportTemplate(payload, typeName);
       loadingInstance.close();
       downloadFile(res);
-      Message.success('下载成功');
+      // Message.success('下载成功');
     } catch (error) {
       Message.error('下载模板失败');
       loadingInstance.close();

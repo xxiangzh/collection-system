@@ -71,8 +71,9 @@
       v-if="dialogPayType.show"
       v-model="dialogPayType.show"
       :dialogData="dialogPayType"
-      @after="getTableList('collect-refresh')"
+      @after="handleTableDataSelf"
     ></dialog-pay-type>
+    <!-- @after="getTableList('collect-refresh')" -->
     <!-- 支付弹窗 -->
     <!-- <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay> -->
     <!-- 调整 -->
@@ -110,7 +111,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import Big from 'big.js';
-  import { deepClone } from '@/utils/util';
+  // import { deepClone } from '@/utils/util';
   import LinkageTable from './LinkageTable.vue';
   import { useProject } from '@/hooks/event/useProject';
   // import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -393,7 +394,7 @@
                 );
               });
               return {
-                id: `${i.receivableMonth} + ${i.receivableStartDate} + ${i.receivableEndDate}`,
+                id: `${i.receivableMonth} + ${i.customerId} + ${i.customerType} + ${i.customerName}`,
                 ...i,
                 detailList,
               };
@@ -418,6 +419,33 @@
           init === 'collect-refresh' ? 3000 : 0
         );
       },
+
+      // 当支付成功后，前端手动更新表格数据
+      handleTableDataSelf() {
+        console.log(this.tableData, 'handleTableDataSelf111');
+        this.tableData.forEach((el) => {
+          el.totalPaidAmount = 0;
+          el.totalPendingAmount = 0;
+          el.detailList.forEach((ev) => {
+            if (ev.lineType === '基本费') {
+              ev.productPaidAmount = ev.productPaidAmount_after || ev.productPaidAmount;
+              ev.productPendingAmount = ev.productPendingAmount_after || ev.productPendingAmount;
+              ev.isCheckBasic = false;
+              el.totalPaidAmount = `${this.Big(ev.productPaidAmount).plus(el.totalPaidAmount).toNumber()}`;
+              el.totalPendingAmount = `${this.Big(ev.productPendingAmount).plus(el.totalPendingAmount).toNumber()}`;
+            } else if (ev.lineType === '违约金') {
+              ev.penalPaidAmount = ev.penalPaidAmount_after || ev.penalPaidAmount;
+              ev.penalPendingAmount = ev.penalPendingAmount_after || ev.penalPendingAmount;
+              ev.isCheckPenalty = false;
+              el.totalPaidAmount = `${this.Big(ev.penalPaidAmount).plus(el.totalPaidAmount).toNumber()}`;
+              el.totalPendingAmount = `${this.Big(ev.penalPendingAmount).plus(el.totalPendingAmount).toNumber()}`;
+            }
+          });
+          el.billItems = el.detailList;
+        });
+        this.countAmountChecked();
+      },
+
       // 计算统计当前勾选金额
       countAmountChecked() {
         let amount = 0;
@@ -532,13 +560,14 @@
       // },
 
       handlePay() {
-        const multipleTable = deepClone(this.multipleTable);
+        // const multipleTable = deepClone(this.multipleTable);
         const payOrders = [];
         const payPenals = [];
         this.basicCheckedList = [];
         this.penalCheckedList = [];
         // 整合数据
-        multipleTable.forEach((el) => {
+        // this.multipleTable.forEach((el) => {
+        this.tableData.forEach((el) => {
           el.detailList.forEach((item) => {
             if (item.isCheckBasic) {
               // PC 端传值
@@ -547,6 +576,10 @@
                 parentId: el.id,
                 childId: item.productId,
               });
+              delete item.productPaidAmount_after;
+              delete item.productPendingAmount_after;
+              item.productPaidAmount_after = this.Big(item.productPaidAmount).plus(item.productPendingAmount).toNumber();
+              item.productPendingAmount_after = '0.00';
             }
             // 将勾选中的数据进行保存 便于刷新后重新勾选上
             item.isCheckPenalty &&
@@ -561,6 +594,10 @@
                 productId: item.productId,
                 relationOrderId: item.relationOrderId,
               });
+              delete item.penalPaidAmount_after;
+              delete item.penalPendingAmount_after;
+              item.penalPaidAmount_after = this.Big(item.penalPaidAmount).plus(item.penalPendingAmount).toNumber();
+              item.penalPendingAmount_after = '0.00';
             }
           });
         });

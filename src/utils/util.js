@@ -1,3 +1,4 @@
+import { Message } from 'element-ui';
 import userApi from '@/api/user';
 /*
  * @Author: LenGxin
@@ -137,13 +138,22 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
 
 export function downloadFile(res, fileName) {
   const { headers, data } = res;
+  if (data.type === 'application/json') {
+    const reader = new FileReader();
+    reader.readAsText(data, 'utf-8');
+    reader.onload = function () {
+      const msg = JSON.parse(reader.result) || '下载失败';
+      Message.error(msg);
+    };
+    return;
+  }
   const blob = new Blob([data]);
   let FILE_NAME = '';
 
   if (fileName) {
     FILE_NAME = fileName;
   } else {
-    const NAME = headers['content-disposition'].split(';')[1].split('filename=')[1];
+    const NAME = headers?.['content-disposition'].split(';')[1].split('filename=')[1];
     FILE_NAME = decodeURIComponent(NAME);
   }
 
@@ -159,6 +169,7 @@ export function downloadFile(res, fileName) {
 
     document.body.removeChild(link);
   }
+  Message.success('下载成功');
 }
 
 /**
