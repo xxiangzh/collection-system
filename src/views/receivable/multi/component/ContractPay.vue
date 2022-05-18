@@ -102,7 +102,7 @@
         switch (evName) {
           case 'save':
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              const status = await this.createBill();
+              const status = await this.createBill('WEB');
               if (status === 'success') {
                 this.$message.success('支付成功');
                 this.$emit('after');
@@ -123,7 +123,7 @@
         }
       },
       // 生成账单
-      async createBill() {
+      async createBill(chargeChannel) {
         try {
           const { chargeObjectId, chargeObjectType, contractNo, projectId, customerType, multipleTable } = this.dialogData.data;
           const { data } = await Api.baseApi(
@@ -137,6 +137,9 @@
               // isPayPenal: this.formData.feeType !== 1,
               payRange: this.formData.feeType,
               contractPreviewIds: multipleTable.map((item) => item.contractPreviewId),
+              payeeUser: this.userData?.userName,
+              chargeEmployeeId: this.userData?.employeeId,
+              chargeChannel,
             },
             'requestPayContractBill'
           );
@@ -149,11 +152,14 @@
       // 生成二维码
       async createQr() {
         if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS') {
-          const payData = await this.createBill();
+          const payData = await this.createBill('WEB_2D_CODE');
           // 支付二维码
           this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
             payData.accountPayRequestParam?.payRequestParam?.serialNo
           }&projectId=${this.dialogData.data.projectId}`;
+          // 操作人
+          payData.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+          payData.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号

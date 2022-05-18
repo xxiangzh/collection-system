@@ -71,7 +71,7 @@
 
 <script lang="jsx">
   import vueQr from 'vue-qr';
-  import { mapActions } from 'vuex';
+  import { mapActions, mapState } from 'vuex';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { debounce, numberToFixed } from '@/utils/util';
@@ -113,6 +113,7 @@
       };
     },
     computed: {
+      ...mapState('user', ['userData']),
       accountBalance() {
         return this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount) >= 0
           ? numberToFixed(this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount), 2)
@@ -151,7 +152,7 @@
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
               this.$refs.formData.validate(async (valid) => {
                 if (valid) {
-                  const status = await this.createBill();
+                  const status = await this.createBill('WEB');
                   if (status === 'success') {
                     this.$message.success('支付成功');
                     this.getTableData();
@@ -173,7 +174,7 @@
         }
       },
       // 生成账单
-      async createBill() {
+      async createBill(chargeChannel) {
         try {
           const { contractNo, projectId } = this.dialogData.data;
           const { data } = await Api.baseApi(
@@ -183,6 +184,9 @@
               projectId,
               remark: this.formData.remark,
               payChannel: this.formData.payChannel,
+              payeeUser: this.userData?.userName,
+              chargeEmployeeId: this.userData?.employeeId,
+              chargeChannel,
             },
             'advanceCharge'
           );
@@ -196,12 +200,15 @@
       async createQr() {
         if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS' && this.formData.amount) {
           this.qrLoading = true;
-          const payData = await this.createBill();
+          const payData = await this.createBill('WEB_2D_CODE');
           if (payData !== 'fail') {
             // 支付二维码
             this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
               payData.accountPayRequestParam?.payRequestParam?.serialNo
             }&projectId=${this.dialogData.data.projectId}`;
+            // 操作人
+            payData.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+            payData.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
             // 存储支付参数-移动端使用
             await setPay({
               paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号

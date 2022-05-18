@@ -32,6 +32,7 @@
 </template>
 
 <script>
+  import { mapState } from 'vuex';
   import vueQr from 'vue-qr';
   import { setPay, cashPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -63,6 +64,9 @@
         qrcode: '',
         // multipleTable: [],
       };
+    },
+    computed: {
+      ...mapState('user', ['userData']),
     },
     watch: {
       'formData.payChannel': {
@@ -155,6 +159,9 @@
           payRange: this.form.payRange,
           projectId: this.form.projectId,
           receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
+          payeeUser: this.userData?.userName,
+          chargeEmployeeId: this.userData?.employeeId,
+          chargeChannel: 'WEB',
         });
         // this.$message.success('支付成功');
       },

@@ -396,7 +396,7 @@
       },
 
       // 支付并获取支付参数
-      async savePay() {
+      async savePay(chargeChannel) {
         const details = this.tableData.map((el) => {
           return {
             amount: el.amount * 1,
@@ -409,14 +409,20 @@
         const requestParam = await createSporadicCollect({
           ...this.formData.data,
           details,
+          payeeUser: this.userData?.userName,
+          chargeEmployeeId: this.userData?.employeeId,
+          chargeChannel,
         });
+        // 操作人
+        requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+        requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
         return requestParam;
       },
 
       // 支付
       async handlePay() {
         if (!this.formData.data.isCashPay) {
-          const requestParam = await this.savePay();
+          const requestParam = await this.savePay('WEB_2D_CODE');
           const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
           const patTitle = '零星收费支付';
           const payData = {
@@ -464,7 +470,7 @@
       },
 
       async handleCashPay() {
-        await this.savePay();
+        await this.savePay('WEB');
         this.$message.success('支付成功');
         this.getTableData();
         this.dialogVisible = false;
