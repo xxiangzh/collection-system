@@ -34,6 +34,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import vueQr from 'vue-qr';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -62,6 +63,9 @@
         },
         qrcode: '',
       };
+    },
+    computed: {
+      ...mapState('user', ['userData']),
     },
     watch: {
       'dialogData.show': {
