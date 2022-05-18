@@ -224,6 +224,7 @@
                   accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
                 },
                 chargeType: '预缴费', // 页面title
+                chargeChannel: 'WEB_2D_CODE',
               },
             });
             this.qrLoading = false;

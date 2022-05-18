@@ -448,6 +448,7 @@
               },
               requestParam,
               chargeType: '零星收款',
+              chargeChannel: 'WEB_2D_CODE',
             },
           });
           this.dialogPayData = {

@@ -178,6 +178,7 @@
                 list: this.dialogData.data.multipleTable, // 选中的账单
               },
               chargeType: '物业缴费', // 页面title
+              chargeChannel: 'WEB_2D_CODE',
             },
           });
         }

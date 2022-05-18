@@ -124,6 +124,7 @@
                 },
                 requestParam,
                 chargeType: '预缴费',
+                chargeChannel: 'WEB_2D_CODE',
               },
             });
             this.qrLoading = false;
