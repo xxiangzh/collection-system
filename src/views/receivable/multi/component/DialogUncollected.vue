@@ -41,6 +41,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import Big from 'big.js';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { setPay } from '@/api/common';
@@ -53,6 +54,9 @@
     props: ['dialogData'],
     components: {
       Pay,
+    },
+    computed: {
+      ...mapState('user', ['userData']),
     },
     data() {
       return {
@@ -159,6 +163,9 @@
               isCashPay: Boolean(evName === 'cash'),
               isPayPenal: true,
               contractPreviewIds: this.multipleTable.map((item) => item.contractPreviewId),
+              payeeUser: this.userData?.userName,
+              chargeEmployeeId: this.userData?.employeeId,
+              chargeChannel: evName === 'cash' ? 'WEB' : 'WEB_2D_CODE',
             },
             'requestPayContractBill'
           );
@@ -179,6 +186,9 @@
           const payData = await this.createBill('scan');
           // 支付流水号
           payForm.serialNo = payData.accountPayRequestParam?.payRequestParam?.serialNo;
+          // 操作人
+          payData.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+          payData.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           // 支付二维码
           payForm.qrcode = `${ownerMobileUrl()}#/billDetail?paySerialNo=${payForm.serialNo}&projectId=${this.dData.projectId}`;
           // 存储支付参数-移动端使用

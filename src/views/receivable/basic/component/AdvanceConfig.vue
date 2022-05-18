@@ -106,7 +106,7 @@
 
 <script lang="jsx">
   import Big from 'big.js';
-  import { mapActions } from 'vuex';
+  import { mapActions, mapState } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import Pay from './Pay.vue';
   import { fetch } from '../service/interactors.js';
@@ -139,6 +139,7 @@
       };
     },
     computed: {
+      ...mapState('user', ['userData']),
       dialogTitle() {
         return '收预收款';
       },
@@ -245,7 +246,6 @@
       async handleCashPay(data) {
         await fetch(
           {
-            chargeChannel: 'COMMUNITY_CODE_PLATE',
             chargeDetails: this.chargeDetails,
             chargeObjectId: this.form.chargeObjectId,
             chargeObjectName: this.form.buildFloorRoom,
@@ -253,6 +253,9 @@
             projectId: this.form.projectId,
             remark: this.remark,
             payChannel: data.payChannel,
+            payeeUser: this.userData?.userName,
+            chargeEmployeeId: this.userData?.employeeId,
+            chargeChannel: 'WEB',
           },
           'advancePay'
         );

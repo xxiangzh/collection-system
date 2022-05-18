@@ -92,7 +92,6 @@
             // 预缴费请求参数
             const requestParam = await fetch(
               {
-                chargeChannel: 'COMMUNITY_CODE_PLATE',
                 chargeDetails: this.form.chargeDetails,
                 chargeObjectId: this.form.chargeObjectId,
                 chargeObjectName: this.form.buildFloorRoom,
@@ -100,11 +99,15 @@
                 projectId: this.form.projectId,
                 remark: this.form.remark,
                 payChannel,
+                payeeUser: this.userData?.userName,
+                chargeEmployeeId: this.userData?.employeeId,
+                chargeChannel: 'WEB_2D_CODE',
               },
               'advancePay'
             );
             // 操作人
-            requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
+            requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+            requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
             // 支付流水号
             this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
             // 支付二维码
