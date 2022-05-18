@@ -65,7 +65,7 @@
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
@@ -248,7 +248,9 @@
         tableData: [],
       };
     },
-    computed: {},
+    computed: {
+      ...mapState('user', ['userData']),
+    },
     mounted() {
       this.init();
     },

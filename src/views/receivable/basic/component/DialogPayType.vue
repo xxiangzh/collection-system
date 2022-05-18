@@ -114,9 +114,8 @@
         // 支付金额
         this.form.amount = this.formData.amountTotalPending;
         // // 操作人
-        // if (this.form.accountPayRequestParam) {
-        //   this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-        // }
+        this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+        this.form.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
         // if (evName === 'scan') {
         // 支付流水号
         this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
