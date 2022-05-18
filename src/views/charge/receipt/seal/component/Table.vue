@@ -43,19 +43,19 @@
     data() {
       return {
         columns: [
-          ...COLUMNS.slice(0, 2),
-          {
-            label: '印章附件',
-            showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return (
-                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                  查看详情
-                </el-button>
-              );
-            },
-          },
-          ...COLUMNS.slice(2),
+          ...COLUMNS,
+          // {
+          //   label: '印章附件',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) => {
+          //     return (
+          //       <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+          //         查看详情
+          //       </el-button>
+          //     );
+          //   },
+          // },
+          // ...COLUMNS.slice(2),
           {
             label: '操作',
             width: 150,
@@ -64,6 +64,9 @@
             render: (h, { row }) => {
               return (
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    详情
+                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'update', row)}>
                     编辑
                   </el-button>

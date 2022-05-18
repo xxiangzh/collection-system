@@ -95,7 +95,7 @@ export const FIELD_DIALOG_LIST = [
   },
   {
     label: '收款方式',
-    value: 'isCashPay',
+    value: 'payChannel',
     type: 'slot',
     required: true,
   },
