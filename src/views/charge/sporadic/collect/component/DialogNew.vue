@@ -415,9 +415,6 @@
           chargeEmployeeId: this.userData?.employeeId,
           chargeChannel,
         });
-        // 操作人
-        requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-        requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
         return requestParam;
       },
 
@@ -440,6 +437,9 @@
           };
           // 二维码支付
           // 存储支付参数-移动端使用
+          // 操作人
+          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+          requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           await setPay({
             paySerialNo: serialNo,
             payingContext: {
