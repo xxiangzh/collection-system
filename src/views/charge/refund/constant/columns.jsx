@@ -1,10 +1,10 @@
-let vm = null;
-const sendThis = (_this) => {
-  vm = _this;
-};
+// let vm = null;
+// const sendThis = (_this) => {
+//   vm = _this;
+// };
 
 export default {
-  sendThis,
+  // sendThis,
   COLUMNS: [
     {
       label: '物业项目',
@@ -21,19 +21,19 @@ export default {
       render: (h, { row }) => <span>{row.businessCode ?? '-'}</span>,
       showOverflowTooltip: true,
     },
-    {
-      label: '收费项',
-      width: 130,
-      render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-              查看详情
-            </el-button>
-          </div>
-        );
-      },
-    },
+    // {
+    //   label: '收费项',
+    //   width: 130,
+    //   render: (h, { row }) => {
+    //     return (
+    //       <div>
+    //         <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+    //           查看详情
+    //         </el-button>
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       label: '计费对象',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,

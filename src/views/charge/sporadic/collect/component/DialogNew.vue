@@ -41,10 +41,12 @@
             max-height="320px"
           />
         </template>
-        <template v-slot:form-isCashPay>
-          <el-radio-group v-model="formData.data.isCashPay">
-            <el-radio v-permission="'CodeScanningCollection'" :label="false">扫码支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" :label="true">现金支付</el-radio>
+        <template v-slot:form-payChannel>
+          <el-radio-group v-model="formData.data.payChannel">
+            <el-radio v-permission="'CodeScanningCollection'" label="PAY_PING_PLUS_PLUS">扫码支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="CASH_MONEY">现金支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="TRANSFER">转账支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="CASH_CHINA_BANK_POS">POS支付</el-radio>
           </el-radio-group>
         </template>
       </elm-form>
@@ -106,7 +108,7 @@
             chargeObjectType: '',
             chargeObjectId: '', // 计费对象ID
             chargeObjectName: '', // 计费对象名称
-            isCashPay: undefined, // 是否现金支付
+            payChannel: '', // 支付方式
             projectId: useProject().projectId,
             details: undefined,
             chargeAmount: 0, // 收款总金额
@@ -420,7 +422,8 @@
 
       // 支付
       async handlePay() {
-        if (!this.formData.data.isCashPay) {
+        // 二维码支付
+        if (this.formData.data.payChannel !== 'PAY_PING_PLUS_PLUS') {
           const requestParam = await this.savePay('WEB_2D_CODE');
           const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
           const patTitle = '零星收费支付';
@@ -429,13 +432,12 @@
             customerName: this.formData.data.customerName,
             chargeObjectName: this.formData.data.chargeObjectName,
             chargeAmount: this.formData.data.chargeAmount,
-            isCashPay: this.formData.data.isCashPay,
+            payChannel: this.formData.data.payChannel,
             serialNo,
             qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
               this.formData.data.projectId
             }&payTitle=${patTitle}`,
           };
-          // 二维码支付
           // 存储支付参数-移动端使用
           // 操作人
           requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
@@ -463,7 +465,7 @@
             customerName: this.formData.data.customerName,
             chargeObjectName: this.formData.data.chargeObjectName,
             chargeAmount: this.formData.data.chargeAmount,
-            isCashPay: this.formData.data.isCashPay,
+            payChannel: this.formData.data.payChannel,
           };
           this.dialogPayData = {
             show: true,

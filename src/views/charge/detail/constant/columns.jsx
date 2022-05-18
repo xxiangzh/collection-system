@@ -95,16 +95,16 @@ export default {
         return <span>-</span>;
       },
     },
-    {
-      label: '收费项',
-      minWidth: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => (
-        <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-          详情
-        </el-button>
-      ),
-    },
+    // {
+    //   label: '收费项',
+    //   minWidth: '120px',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => (
+    //     <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+    //       详情
+    //     </el-button>
+    //   ),
+    // },
     {
       label: '收款时间',
       minWidth: '120px',
@@ -140,13 +140,21 @@ export default {
             </el-button>
             <el-button
               type="text"
+              size="medium"
+              style={{ marginRight: '5px' }}
+              on-click={() => vm.$emit('action', 'detail', row)}
+            >
+              详情
+            </el-button>
+            {/* <el-button
+              type="text"
               disabled={row.checkStatus !== 'APPROVED'}
               size="medium"
               on-click={() => vm.$emit('action', 'reExamine', row)}
               style={{ marginRight: '5px' }}
             >
               反审
-            </el-button>
+            </el-button> */}
             {/* <el-button
               type="text"
               size="medium"
@@ -179,6 +187,16 @@ export default {
                 更多<i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
               <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    disabled={row.checkStatus !== 'APPROVED'}
+                    size="medium"
+                    on-click={() => vm.$emit('action', 'reExamine', row)}
+                  >
+                    反审
+                  </el-button>
+                </el-dropdown-item>
                 <el-dropdown-item>
                   <el-button
                     type="text"

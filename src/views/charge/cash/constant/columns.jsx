@@ -28,19 +28,19 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
-    {
-      label: '收费项',
-      showOverflowTooltip: true,
-      render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-              详情
-            </el-button>
-          </div>
-        );
-      },
-    },
+    // {
+    //   label: '收费项',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => {
+    //     return (
+    //       <div>
+    //         <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+    //           详情
+    //         </el-button>
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       label: '计费对象',
       showOverflowTooltip: true,
@@ -95,9 +95,14 @@ export default {
       render: (h, { row }) => {
         if (row.checkStatus !== 'NOCONFIRM') {
           return (
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
-              日志
-            </el-button>
+            <div>
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+                详情
+              </el-button>
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+                日志
+              </el-button>
+            </div>
           );
         } else {
           return (
@@ -106,6 +111,9 @@ export default {
                 确认
               </el-button> */}
               {/* 511要求暂时隐藏 */}
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+                详情
+              </el-button>
               <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
                 日志
               </el-button>
