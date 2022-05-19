@@ -422,7 +422,6 @@
 
       // 当支付成功后，前端手动更新表格数据
       handleTableDataSelf() {
-        console.log(this.tableData, 'handleTableDataSelf111');
         this.tableData.forEach((el) => {
           el.totalPaidAmount = 0;
           el.totalPendingAmount = 0;
@@ -443,7 +442,9 @@
           });
           el.billItems = el.detailList;
         });
-        this.countAmountChecked();
+        this.$refs.singleTable.clearSelection();
+        this.amountTotalPending = 0;
+        // this.countAmountChecked();
       },
 
       // 计算统计当前勾选金额
