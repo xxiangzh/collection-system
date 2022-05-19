@@ -5,7 +5,6 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     ref="search"
-    @init="init"
   />
 </template>
 
@@ -25,9 +24,7 @@
           ref: null,
           data: {
             chargeObjectName: '',
-            // chargeObjectType: '',
             renterName: '',
-            // customerType: '',
           },
           fieldList: [
             // {
@@ -80,21 +77,10 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async init() {
-        // this.getSpaceList(useProject().projectId);
-        // this.getCustomerList(useProject().projectId);
-      },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
             this.getSpaceList(val);
-            break;
-          case 'chargeObjectName':
-            // const data = this.listTypeInfo.spaceList[val];
-            // this.$refs.search.formData.data.chargeObjectType = data?.type;
-            break;
-          case 'renterName':
-            // this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
             break;
           default:
             break;
@@ -113,7 +99,6 @@
           this.listTypeInfo.spaceList = [];
         }
         this.$refs.search.formData.data.chargeObjectName = '';
-        // this.$refs.search.formData.data.chargeObjectType = '';
       },
 
       async getCustomerList(name) {
@@ -128,7 +113,6 @@
           this.listTypeInfo.customerList = [];
         }
         this.$refs.search.formData.data.renterName = '';
-        // this.$refs.search.formData.data.customerType = '';
       },
     },
   };
