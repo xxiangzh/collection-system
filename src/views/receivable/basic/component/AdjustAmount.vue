@@ -218,8 +218,7 @@
                     },
                     'adjustProductAmount'
                   );
-                  this.$emit('afresh', 1);
-                  console.log('调整成功:', this);
+                  this.$emit('afresh');
                   this.$message.success('调整成功');
                   this.$emit('input', false);
                 }

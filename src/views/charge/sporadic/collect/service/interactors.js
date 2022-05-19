@@ -35,3 +35,8 @@ export async function setPay(params) {
     }
   });
 }
+
+export async function fetch(params, urlName) {
+  const { data } = await Api.baseApi(params, urlName);
+  return data;
+}
