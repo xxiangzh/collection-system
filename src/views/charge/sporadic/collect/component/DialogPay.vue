@@ -11,7 +11,7 @@
     <div>
       <div class="mb-20 pay-tip">
         <svg-icon name="warning"></svg-icon>
-        <span v-if="!form.isCashPay">请将如下收款码出示给客户，尽快完成支付</span>
+        <span v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'">请将如下收款码出示给客户，尽快完成支付</span>
         <span v-else>确认已收取以下金额的现金吗？</span>
       </div>
       <ul class="pay-detail">
@@ -22,12 +22,16 @@
           ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.chargeAmount }}</span
           >元</li
         >
-        <li v-if="!form.isCashPay"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
-        <div class="pay-scan-img" v-if="!form.isCashPay"><vue-qr :text="form.qrCode" :size="160" :margin="10"></vue-qr></div>
+        <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
+        <div class="pay-scan-img" v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"
+          ><vue-qr :text="form.qrCode" :size="160" :margin="10"></vue-qr
+        ></div>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-if="form.isCashPay" v-preventReClick>确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'" v-preventReClick
+        >确定</el-button
+      >
       <el-button @click="handleClick('cancel')">返回</el-button>
     </span>
   </el-dialog>
@@ -57,7 +61,24 @@
     },
     computed: {
       dialogTitle() {
-        return this.form.isCashPay ? '现金收款' : '扫码收款';
+        let title = '收款确认';
+        switch (this.form.payChannel) {
+          case 'PAY_PING_PLUS_PLUS':
+            title = '扫码支付';
+            break;
+          case 'CASH_MONEY':
+            title = '现金收款';
+            break;
+          case 'TRANSFER':
+            title = '转账收款';
+            break;
+          case 'CASH_CHINA_BANK_POS':
+            title = 'POS支付';
+            break;
+          default:
+            break;
+        }
+        return title;
       },
     },
     async created() {

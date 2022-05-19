@@ -423,7 +423,7 @@
       // 支付
       async handlePay() {
         // 二维码支付
-        if (this.formData.data.payChannel !== 'PAY_PING_PLUS_PLUS') {
+        if (this.formData.data.payChannel === 'PAY_PING_PLUS_PLUS') {
           const requestParam = await this.savePay('WEB_2D_CODE');
           const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
           const patTitle = '零星收费支付';
