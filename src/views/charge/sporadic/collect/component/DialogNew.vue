@@ -41,10 +41,12 @@
             max-height="320px"
           />
         </template>
-        <template v-slot:form-isCashPay>
-          <el-radio-group v-model="formData.data.isCashPay">
-            <el-radio v-permission="'CodeScanningCollection'" :label="false">扫码支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" :label="true">现金支付</el-radio>
+        <template v-slot:form-payChannel>
+          <el-radio-group v-model="formData.data.payChannel">
+            <el-radio v-permission="'CodeScanningCollection'" label="PAY_PING_PLUS_PLUS">扫码支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="CASH_MONEY">现金支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="TRANSFER">转账支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="CASH_CHINA_BANK_POS">POS支付</el-radio>
           </el-radio-group>
         </template>
       </elm-form>
@@ -65,7 +67,7 @@
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
@@ -106,7 +108,7 @@
             chargeObjectType: '',
             chargeObjectId: '', // 计费对象ID
             chargeObjectName: '', // 计费对象名称
-            isCashPay: undefined, // 是否现金支付
+            payChannel: '', // 支付方式
             projectId: useProject().projectId,
             details: undefined,
             chargeAmount: 0, // 收款总金额
@@ -248,7 +250,9 @@
         tableData: [],
       };
     },
-    computed: {},
+    computed: {
+      ...mapState('user', ['userData']),
+    },
     mounted() {
       this.init();
     },
@@ -396,7 +400,7 @@
       },
 
       // 支付并获取支付参数
-      async savePay() {
+      async savePay(chargeChannel) {
         const details = this.tableData.map((el) => {
           return {
             amount: el.amount * 1,
@@ -409,14 +413,18 @@
         const requestParam = await createSporadicCollect({
           ...this.formData.data,
           details,
+          payeeUser: this.userData?.userName,
+          chargeEmployeeId: this.userData?.employeeId,
+          chargeChannel,
         });
         return requestParam;
       },
 
       // 支付
       async handlePay() {
-        if (!this.formData.data.isCashPay) {
-          const requestParam = await this.savePay();
+        // 二维码支付
+        if (this.formData.data.payChannel === 'PAY_PING_PLUS_PLUS') {
+          const requestParam = await this.savePay('WEB_2D_CODE');
           const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
           const patTitle = '零星收费支付';
           const payData = {
@@ -424,14 +432,16 @@
             customerName: this.formData.data.customerName,
             chargeObjectName: this.formData.data.chargeObjectName,
             chargeAmount: this.formData.data.chargeAmount,
-            isCashPay: this.formData.data.isCashPay,
+            payChannel: this.formData.data.payChannel,
             serialNo,
             qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
               this.formData.data.projectId
             }&payTitle=${patTitle}`,
           };
-          // 二维码支付
           // 存储支付参数-移动端使用
+          // 操作人
+          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+          requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           await setPay({
             paySerialNo: serialNo,
             payingContext: {
@@ -442,6 +452,7 @@
               },
               requestParam,
               chargeType: '零星收款',
+              chargeChannel: 'WEB_2D_CODE',
             },
           });
           this.dialogPayData = {
@@ -454,7 +465,7 @@
             customerName: this.formData.data.customerName,
             chargeObjectName: this.formData.data.chargeObjectName,
             chargeAmount: this.formData.data.chargeAmount,
-            isCashPay: this.formData.data.isCashPay,
+            payChannel: this.formData.data.payChannel,
           };
           this.dialogPayData = {
             show: true,
@@ -464,7 +475,7 @@
       },
 
       async handleCashPay() {
-        await this.savePay();
+        await this.savePay('WEB');
         this.$message.success('支付成功');
         this.getTableData();
         this.dialogVisible = false;

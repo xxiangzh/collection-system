@@ -28,15 +28,15 @@ export const FIELD_LIST = [
       loading: false,
     },
   },
-  {
-    label: '收费项',
-    value: 'productNames',
-    type: 'input',
-    required: true,
-    el: {
-      disabled: true
-    }
-  },
+  // {
+  //   label: '收费项',
+  //   value: 'productNames',
+  //   type: 'input',
+  //   required: true,
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     label: '客户名称',
     value: 'customerName',

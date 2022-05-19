@@ -1,19 +1,10 @@
-<!--
- * @Author: your name
- * @Date: 2021-11-04 15:17:53
- * @LastEditTime: 2021-12-28 15:26:34
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\DialogShareNum.vue
--->
 <template>
   <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible" @close="$emit('input', false)">
     <div class="dialog-header">
       <span class="dialog-header-title"> {{ updateRow.projectName }} </span>
+      <!-- 分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 |  -->
       <span class="dialog-header-account">
-        分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 | 分摊总户数：<span class="dialog-header-num">{{
-          shareCount
-        }}</span>
+        分摊总户数：<span class="dialog-header-num">{{ shareCount }}</span>
         户
       </span>
     </div>

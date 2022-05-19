@@ -89,7 +89,9 @@
             prop: 'amount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
+              // 始终保持为正数
+              <span>{row.amount < 0 ? `-${row.amount}` : row.amount}</span>
+              // <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
             ),
           },
           {

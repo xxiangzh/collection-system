@@ -21,20 +21,20 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
       showOverflowTooltip: true,
     },
-    {
-      label: '收费详情',
-      prop: 'businessTypeText',
-      minWidth: 130,
-      render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-              查看详情
-            </el-button>
-          </div>
-        );
-      },
-    },
+    // {
+    //   label: '收费详情',
+    //   prop: 'businessTypeText',
+    //   minWidth: 130,
+    //   render: (h, { row }) => {
+    //     return (
+    //       <div>
+    //         <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+    //           查看详情
+    //         </el-button>
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       label: '计费对象',
       fixed: 'left',
@@ -108,11 +108,14 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 100,
+      minWidth: 140,
       fixed: 'right',
       render: (h, { row }) => {
         return (
           <div>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              详情
+            </el-button>
             <el-button
               type="text"
               size="medium"

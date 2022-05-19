@@ -32,6 +32,7 @@
 </template>
 
 <script>
+  import { mapState } from 'vuex';
   import vueQr from 'vue-qr';
   import { setPay, cashPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -63,6 +64,9 @@
         qrcode: '',
         // multipleTable: [],
       };
+    },
+    computed: {
+      ...mapState('user', ['userData']),
     },
     watch: {
       'formData.payChannel': {
@@ -110,9 +114,8 @@
         // 支付金额
         this.form.amount = this.formData.amountTotalPending;
         // // 操作人
-        // if (this.form.accountPayRequestParam) {
-        //   this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.nickName;
-        // }
+        this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+        this.form.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
         // if (evName === 'scan') {
         // 支付流水号
         this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
@@ -137,6 +140,7 @@
               // list: this.form.list, // 选中的账单
             },
             chargeType: '物业缴费', // 页面title
+            chargeChannel: 'WEB_2D_CODE',
           },
         });
       },
@@ -155,6 +159,9 @@
           payRange: this.form.payRange,
           projectId: this.form.projectId,
           receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
+          payeeUser: this.userData?.userName,
+          chargeEmployeeId: this.userData?.employeeId,
+          chargeChannel: 'WEB',
         });
         // this.$message.success('支付成功');
       },

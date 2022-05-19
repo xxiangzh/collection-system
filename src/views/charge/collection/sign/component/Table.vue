@@ -66,7 +66,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'cancel', row)}
-                    disabled={row.contractStatus === 'CANCELED'}
+                    disabled={row.contractStatus === 'CANCELED' || row.collectionOrg !== 'FINANCE_UNION'}
                   >
                     解约
                   </el-button>
