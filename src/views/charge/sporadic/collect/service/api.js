@@ -8,6 +8,7 @@ const urls = {
   getCustomerList: 'spc/space/page',
   createSporadicCollect: 'chr/charge/chargeOdd',
   setPay: 'chr/charge/setPaying',
+  getOddDetails: 'chr/charge/getOddDetails',
 };
 
 export default {

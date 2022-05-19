@@ -354,7 +354,7 @@
       // 调整后进行更新
       handleAfresh(v) {
         console.log(`refresh:${v}`);
-        this.getTableList();
+        this.getTableList('init');
         this.$store.dispatch(`table/getTableData`);
       },
       async getTableList(init) {
