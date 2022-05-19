@@ -23,6 +23,8 @@ const urls = {
   adjust: 'receivable/adjust/one/byRelationOrderId',
   // 违约金减免
   reduction: 'penal/reduction',
+  // 应收总揽详情
+  detail: 'contract/common/overView2/contractOverViewDetail',
 };
 
 export default {
