@@ -10,7 +10,6 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       row-key="id"
-      @selection-change="handleSelectionChange"
       v-loading="isLoading"
       max-height="640px"
     />
@@ -45,11 +44,6 @@
     data() {
       return {
         columns: [
-          // {
-          //   type: 'selection',
-          //   width: 50,
-          //   reserveSelection: true,
-          // },
           {
             label: '合同编号',
             prop: 'contractNo',
@@ -72,12 +66,6 @@
               </el-button>
             ),
           },
-          // {
-          //   label: '计费对象',
-          //   prop: 'chargeObjectName',
-          //   minWidth: 100,
-          //   showOverflowTooltip: true,
-          // },
           {
             label: '客户名称',
             showOverflowTooltip: true,
@@ -100,7 +88,6 @@
           {
             label: '合同状态',
             prop: 'contractStatusText',
-            // width: 100,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               switch (row.contractStatus) {
@@ -122,49 +109,15 @@
               return <ElmBadge status={row.cStatus} text={row.contractStatusText} />;
             },
           },
-          // {
-          //   label: '合同总额',
-          //   prop: 'contractAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) => (
-          //     <el-button
-          //       class={Number(row.contractAmount) === 0 ? 'normal-color' : ''}
-          //       type="text"
-          //       on-click={() => this.$emit('action', 'contractAmount', { ...row, title: '合同总额' })}
-          //     >
-          //       {row.contractAmount}
-          //     </el-button>
-          //   ),
-          // },
           {
             label: '应收总额',
             prop: 'totalPayableAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              // <el-button
-              //   class={Number(row.totalPayableAmount) === 0 ? 'normal-color' : ''}
-              //   type="text"
-              //   on-click={() => this.$emit('action', 'totalPayableAmount', { ...row, title: '应收总额' })}
-              // >
-              //   {row.totalPayableAmount}
-              // </el-button>
-              <span>{row.totalPayableAmount}</span>
-            ),
           },
           {
             label: '实收总额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              // <el-button
-              //   class={Number(row.totalPaidAmount) === 0 ? 'normal-color' : ''}
-              //   type="text"
-              //   on-click={() => this.$emit('action', 'totalPaidAmount', { ...row, title: '实收总额' })}
-              // >
-              //   {row.totalPaidAmount}
-              // </el-button>
-              <span>{row.totalPaidAmount}</span>
-            ),
           },
           {
             label: '预收余额',
@@ -180,62 +133,12 @@
               </el-button>
             ),
           },
-          /*  {
-              label: '本月应收',
-              prop: 'currentMonthReceiveAmount',
-              width: 100,
-              showOverflowTooltip: true,
-            },
-            {
-              label: '本月欠费',
-              prop: 'currentMonthOwingAmount',
-              showOverflowTooltip: true,
-              render: (h, { row }) => (
-                <span
-                  class={Number(row.currentMonthOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                  // on-click={() => this.$emit('action', 'currentMonthOwingAmount', { ...row, title: '本月欠费' })}
-                >
-                  {row.currentMonthOwingAmount}
-                </span>
-              ),
-            },
-            {
-              label: '往月欠费',
-              prop: 'pastOwingAmount',
-              showOverflowTooltip: true,
-              render: (h, { row }) => (
-                <span
-                  class={Number(row.pastOwingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                  // on-click={() => this.$emit('action', 'pastOwingAmount', { ...row, title: '往月欠费' })}
-                >
-                  {row.pastOwingAmount}
-                </span>
-              ),
-            },
-            {
-              label: '违约金',
-              prop: 'totalPenaltyAmount',
-              showOverflowTooltip: true,
-              render: (h, { row }) => (
-                <span
-                  class={Number(row.totalPenaltyAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                  // on-click={() => this.$emit('action', 'totalPenaltyAmount', row)}
-                >
-                  {row.totalPenaltyAmount}
-                </span>
-              ),
-            }, */
           {
             label: '未收合计',
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span
-                class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : 'normal-color'}
-                // on-click={() => this.$emit('action', 'uncollected', row)}
-              >
-                {row.totalPendingAmount}
-              </span>
+              <span class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : 'normal-color'}>{row.totalPendingAmount}</span>
             ),
           },
           {
@@ -261,12 +164,6 @@
 
     methods: {
       ...mapActions('table', ['getTableData']),
-      handleSelectionChange(selection) {
-        console.log(selection);
-        // if (selection.length === 0) {
-        //   return ;
-        // }
-      },
     },
   };
 </script>
