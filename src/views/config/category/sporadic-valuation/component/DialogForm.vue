@@ -135,7 +135,8 @@
         }
         this.selectList.productList = await getProductList({
           categoryId: this.formData.data.categoryId,
-          isEnabled: true,
+          // isEnabled: true,
+          isIncludeDisabled: false,
         });
 
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
@@ -147,7 +148,8 @@
         if (ev === 'categoryEvent') {
           this.selectList.productList = await getProductList({
             categoryId: this.formData.data.categoryId,
-            isEnabled: true,
+            // isEnabled: true,
+            isIncludeDisabled: false,
           });
           this.formData.data.productId = undefined;
         } else if (ev === 'valuationTypeEvent') {

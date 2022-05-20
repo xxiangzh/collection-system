@@ -208,7 +208,8 @@ export default {
                       row.isRedHedged ||
                       row.payChannel === 'DEDUCT_BALANCE' ||
                       row.disabledRed || // 请求返回之前禁用按钮
-                      row.orderType === 'ADVANCE'
+                      row.orderType === 'ADVANCE' || // 订单类型为多经预收
+                      `${row.businessCode}` === '100201' // 收款类型为多经账单
                     }
                     on-click={() => vm.$emit('action', 'red', row)}
                   >
