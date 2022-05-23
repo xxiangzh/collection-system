@@ -80,7 +80,8 @@
             showOverflowTooltip: true,
             render: (h, { row }) => (
               // 始终保持为正数
-              <span>{row.amount < 0 ? `-${row.amount}` : row.amount}</span>
+              <span>{`${row.amount}`.replace('-', '')}</span>
+              // <span>{row.amount < 0 ? `${-(row.amount / 1).toFixed(2)}` : (row.amount / 1).toFixed(2)}</span>
             ),
           },
           {
