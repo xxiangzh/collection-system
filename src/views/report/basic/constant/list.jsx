@@ -146,6 +146,10 @@ export const REPORT_LIST = [
         label: '用量分户明细表',
         value: '/webroot/decision/v10/entry/access/c2a6f0e4-66c8-4d8e-a2f4-e95260083a2a?width=629&height=866'
       },
+      {
+        label: '用量明细表',
+        value: '/webroot/decision/v10/entry/access/9068b0eb-c280-4c09-a6f6-3bf8fd7e6e25?width=1556&height=866'
+      },
     ]
   },
   {
@@ -163,6 +167,19 @@ export const REPORT_LIST = [
       {
         label: '客户通讯录',
         value: '/webroot/decision/v10/entry/access/edfb1317-af86-4fbd-a4b5-01b3776d4bef?width=143&height=865'
+      },
+    ]
+  },
+  {
+    label: '欠费统计',
+    children: [
+      {
+        label: '欠费原因审核表',
+        value: '/webroot/decision/v10/entry/access/0577b63e-53ef-4ed7-85ef-fa560ea2b87e?width=895&height=866'
+      },
+      {
+        label: '项目欠费原因汇总表',
+        value: '/webroot/decision/v10/entry/access/75c15940-64ad-40b0-bc5d-b0451c9032f3?width=895&height=866'
       },
     ]
   },
