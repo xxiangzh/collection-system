@@ -3,18 +3,20 @@
     <div style="display: flex">
       <div style="min-width: 260px; background: #fff; border-right: 1px solid #d8d8d8">
         <div class="tree-title">报表列表</div>
-        <el-tree
-          ref="listTree"
-          :data="data"
-          :props="defaultProps"
-          :default-expand-all="true"
-          @node-click="handleNodeClick"
-          node-key="id"
-          style="padding: 10px"
-          highlight-current
-        />
+        <div style="max-height: calc(100vh - 150px - 50px); overflow-y: auto">
+          <el-tree
+            ref="listTree"
+            :data="data"
+            :props="defaultProps"
+            :default-expand-all="true"
+            @node-click="handleNodeClick"
+            node-key="id"
+            style="padding: 10px"
+            highlight-current
+          />
+        </div>
       </div>
-      <div style="height: calc(100vh - 175px - 15px); background: #fff; padding: 15px; width: 100%">
+      <div style="height: calc(100vh - 150px); background: #fff; padding: 15px; width: 100%">
         <div style="font-size: 20px; margin-bottom: 15px; text-align: center">{{ iframeTitle }}</div>
         <iframe
           :src="iframeUrl"
