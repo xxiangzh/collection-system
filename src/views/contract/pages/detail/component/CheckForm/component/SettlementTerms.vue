@@ -115,7 +115,7 @@
       'formData.data.projectId': {
         async handler(id) {
           if (id) {
-            const PromiseEmployeeData = Api.coreApi({ id }, 'employeeList');
+            const PromiseEmployeeData = Api.coreApi({ projectId: id }, 'employeeList');
             const PromisePartaDetailsData = Api.coreApi({ id }, 'partaDetails');
             const employeeData = await PromiseEmployeeData;
             const partaDetailsData = await PromisePartaDetailsData;
@@ -178,7 +178,7 @@
       }
 
       if (this.formData.data.projectId) {
-        const { data } = await Api.coreApi({ id: this.formData.data.projectId }, 'employeeList');
+        const { data } = await Api.coreApi({ projectId: this.formData.data.projectId }, 'employeeList');
         this.$set(this.listTypeInfoList, 'employeeList', data);
       }
     },
