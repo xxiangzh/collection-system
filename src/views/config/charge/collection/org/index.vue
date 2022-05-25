@@ -55,7 +55,7 @@
           </ul>
           <ul>
             <li>所属城市：</li>
-            <li>{{ bankData.bankCityName }}</li>
+            <li>{{ bankData.bankCity }}</li>
           </ul>
           <ul>
             <li>托收代码：</li>
@@ -181,7 +181,7 @@
     async created() {
       this.selectList.citysList = await this.getSelectData({
         apiName: 'listCitiesByBank',
-        alias: { label: 'city', value: 'code' },
+        alias: { label: 'city', value: 'city' },
       });
 
       this.selectList.banksList = await this.getSelectData({
@@ -210,7 +210,6 @@
             ? {
                 ...this.bankData,
                 ...bankData,
-                bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
                 isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label || '',
               }
             : {};
