@@ -62,6 +62,12 @@ export default {
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
+      label: '退款金额',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.refundAmount || '-'}</span>,
+    },
+    {
       label: '支付方式',
       minWidth: 130,
       showOverflowTooltip: true,
@@ -119,7 +125,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'APPROVED'}
+              disabled={row.checkStatus !== 'APPROVED' || (row.refundAmount || 0) * 1 >= row.amount * 1}
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款

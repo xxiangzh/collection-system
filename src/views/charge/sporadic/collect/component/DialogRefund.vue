@@ -29,7 +29,7 @@
         <el-table-column label="退款金额" width="180px">
           <template slot-scope="scope">
             <el-input-number
-              v-model="scope.row.refundAmount"
+              v-model="scope.row.refundAvailableAmount"
               :precision="2"
               :controls="false"
               :disabled="!scope.row.checked"
@@ -102,37 +102,40 @@
         });
         rows.forEach((el) => {
           el.checked = true;
-          el.refundAmount = el.amount;
+          el.refundAmount = el.refundAvailableAmount;
         });
         this.getRefundAmountTotal();
       },
 
       checkRefundAmount() {
-        this.tableData
+        const cantRefund = this.tableData
           .filter((el) => el.checked)
           .some((el) => {
-            if (el.refundAmount > el.amount) {
+            if (el.refundAvailableAmount > el.amount) {
               this.$message.error('退款金额不能大于实收金额');
               return true;
             }
-            if (!el.refundAmount) {
+            if (!el.refundAvailableAmount) {
               this.$message.error('请输入退款金额');
               return true;
             }
-            if (el.refundAmount <= 0) {
+            if (el.refundAvailableAmount <= 0) {
               this.$message.error('退款金额应大于0');
               return true;
             }
             return false;
           });
-        this.getRefundAmountTotal();
+        if (!cantRefund) {
+          this.getRefundAmountTotal();
+        }
+        return cantRefund;
       },
 
       getRefundAmountTotal() {
         this.refundAmountTotal = this.tableData
           .filter((el) => el.checked)
           .reduce((prev, curr) => {
-            return this.Big(prev).plus(curr.refundAmount);
+            return this.Big(prev).plus(curr.refundAvailableAmount || 0);
           }, this.Big(0))
           .toNumber();
       },
@@ -143,9 +146,9 @@
             this.$emit('input', false);
             break;
           case 'save':
-            this.checkRefundAmount();
-            // this.formData.ref.validate(async (valid) => {
-            //   if (valid) {
+            if (this.checkRefundAmount()) {
+              return;
+            }
             const params = {
               chargeSerialNo: this.updateRow.no,
               projectId: this.updateRow.projectId,
@@ -157,7 +160,7 @@
                     productId: el.productId,
                     productName: el.productName,
                     quantity: el.quantity,
-                    refundAmount: el.refundAmount,
+                    refundAmount: el.refundAvailableAmount,
                     remark: el.remark,
                   };
                 }),
@@ -167,8 +170,6 @@
               text: '退款成功',
             });
             this.$emit('input', false);
-            // }
-            // });
             break;
           default:
             break;
