@@ -54,17 +54,19 @@
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.update}
                     on-click={() => this.$emit('action', 'edit', row)}
                     disabled={row.contractStatus === 'CANCELED'}
                   >
                     修改
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.rescind}
                     on-click={() => this.$emit('action', 'cancel', row)}
                     disabled={row.contractStatus === 'CANCELED' || row.collectionOrg !== 'FINANCE_UNION'}
                   >

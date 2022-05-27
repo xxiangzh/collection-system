@@ -73,7 +73,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'object', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'object', row)}
+                  >
                     查看详情
                   </el-button>
                 </div>

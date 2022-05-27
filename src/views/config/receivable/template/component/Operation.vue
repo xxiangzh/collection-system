@@ -8,7 +8,7 @@
 -->
 <template>
   <div class="operate-button">
-    <el-button type="primary" @click="$emit('action', 'create')">+ 新建</el-button>
+    <el-button type="primary" v-permission="'CREATE'" @click="$emit('action', 'create')">+ 新建</el-button>
   </div>
 </template>
 

@@ -13,7 +13,13 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-button type="primary" style="margin-bottom: 10px" @click="$router.push(`${$route.path}/detail/add`)">+ 新建</el-button>
+    <el-button
+      type="primary"
+      style="margin-bottom: 10px"
+      v-permission="'CREATE'"
+      @click="$router.push(`${$route.path}/detail/add`)"
+      >+ 新建</el-button
+    >
   </div>
 </template>
 

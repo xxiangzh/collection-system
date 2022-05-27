@@ -96,10 +96,10 @@ export default {
         if (row.checkStatus !== 'NOCONFIRM') {
           return (
             <div>
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
                 详情
               </el-button>
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
                 日志
               </el-button>
             </div>
@@ -111,10 +111,10 @@ export default {
                 确认
               </el-button> */}
               {/* 511要求暂时隐藏 */}
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
                 详情
               </el-button>
-              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
                 日志
               </el-button>
             </div>
