@@ -96,6 +96,22 @@
             },
           },
           {
+            label: '仪表号',
+            prop: 'subMeterNo',
+            render: (h, { row }) => {
+              return (row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy) ? (
+                <el-input
+                  disabled={this.tableData.filter((i) => i.productId === row.productId).length === 1}
+                  size="mini"
+                  v-model={row.subMeterNo}
+                  style={{ width: '100%' }}
+                />
+              ) : (
+                <span>{row.isEnergy ? row.subMeterNo : '-'}</span>
+              );
+            },
+          },
+          {
             label: '是否托收',
             prop: 'isCollection',
             showOverflowTooltip: true,
@@ -233,11 +249,12 @@
         this.tableData = data;
         this.tableData = this.tableData.map((i) => {
           i.copyMagnification = i.magnification;
+          i.copySubMeterNo = i.subMeterNo;
           return i;
         });
         const projectIds = this.tableData.map((i) => i.productId);
         this.feeList = this.feeList.filter((i) => {
-          return !projectIds.includes(i.id);
+          return !projectIds.includes(i.id) || i.isEnergy;
         });
         this.loading = false;
       },
@@ -263,16 +280,20 @@
       // 每行保存
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费项');
-        await relationAppend({
-          chargeObjects: [this.form],
-          productList: [row],
-        });
-        // 编辑倍率
-        if (row.editMagnificationStatus) {
-          row.editMagnificationStatus = false;
-        } else {
-          row.editStatus = false;
-          this.isRelationProductTable();
+        try {
+          await relationAppend({
+            chargeObjects: [this.form],
+            productList: [row],
+          });
+          // 编辑倍率
+          if (row.editMagnificationStatus) {
+            row.editMagnificationStatus = false;
+          } else {
+            row.editStatus = false;
+            this.isRelationProductTable();
+          }
+        } catch (error) {
+          console.log(error);
         }
       },
       // 取消行
@@ -281,6 +302,7 @@
         if (row.editMagnificationStatus) {
           row.editMagnificationStatus = false;
           row.magnification = row.copyMagnification;
+          row.subMeterNo = row.copySubMeterNo;
         } else {
           this.tableData = this.tableData.filter((i) => !i.editStatus);
         }
@@ -288,8 +310,8 @@
       // 删除行
       async delRow(row) {
         await relationDelete({
-          chargeObjects: [this.form],
-          productIds: [row.productId],
+          projectId: row.projectId,
+          relationId: row.id,
         });
         this.isRelationProductTable();
         this.feeList = await this.getSelectData({

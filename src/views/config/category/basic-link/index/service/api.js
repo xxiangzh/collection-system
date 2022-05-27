@@ -14,7 +14,7 @@ const urls = {
   feeProductDetail: 'fee/product/details',
   isRelationProductTable: 'fee/product/relation/details',
   relationAppend: 'fee/product/relation/mapper',
-  relationDelete: 'fee/product/relation/mapper/cancel',
+  relationDelete: 'fee/product/relation/mapper/singlecancel',
 };
 
 export default {
