@@ -22,7 +22,8 @@
         style="width: 100%"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="55"> </el-table-column>
+        <el-table-column type="selection" width="55" :selectable="(row) => row.amount * 1 > row.refundAmount * 1">
+        </el-table-column>
         <el-table-column prop="valuationTypeText" label="计价方案" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="productName" label="收费项" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="amount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column>
@@ -31,6 +32,7 @@
           <template slot-scope="scope">
             <el-input-number
               v-model="scope.row.refundAvailableAmount"
+              v-inputLimit="{ limit: 2, type: '+' }"
               :precision="2"
               :controls="false"
               :disabled="!scope.row.checked"
@@ -118,10 +120,6 @@
             }
             if (!el.refundAvailableAmount) {
               this.$message.error('请输入退款金额');
-              return true;
-            }
-            if (el.refundAvailableAmount <= 0) {
-              this.$message.error('退款金额应大于0');
               return true;
             }
             return false;
