@@ -11,7 +11,7 @@
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick :loading="btnLoading">提交</el-button>
+        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick>提交</el-button>
       </template>
       <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
     </div>
@@ -40,7 +40,7 @@
         </el-form>
       </div>
       <div class="foot-operation">
-        <el-button type="primary" @click="validateComment(submit)" v-preventReClick :loading="btnLoading">确定</el-button>
+        <el-button type="primary" @click="validateComment(submit)" v-preventReClick>确定</el-button>
         <el-button @click="dialogVisible = false">取消</el-button>
       </div>
     </el-dialog>
@@ -59,7 +59,6 @@
     },
     data() {
       return {
-        btnLoading: false,
         checkCommentRules: [],
         dialogVisible: false,
         formList: [],
@@ -226,7 +225,6 @@
       },
       async submit() {
         try {
-          this.btnLoading = true;
           let typeName;
           switch (this.$route.meta.typeName) {
             case 'add':
@@ -310,18 +308,15 @@
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.btnLoading = false;
               this.$route.meta.typeName === 'add'
                 ? this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`)
                 : this.$router.push(this.$route.meta.activeMenu);
             })
             .catch((err) => {
               console.log(err);
-              this.btnLoading = false;
             });
         } catch (error) {
           console.log(error);
-          this.btnLoading = false;
         }
       },
     },
