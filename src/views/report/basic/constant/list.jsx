@@ -168,6 +168,10 @@ export const REPORT_LIST = [
         label: '客户通讯录',
         value: '/webroot/decision/v10/entry/access/edfb1317-af86-4fbd-a4b5-01b3776d4bef?width=143&height=865'
       },
+      {
+        label: '客户信息完整度',
+        value: '/webroot/decision/v10/entry/access/308c2262-0203-4cd9-8029-dea64eab0905?width=1599&height=866'
+      }
     ]
   },
   {
