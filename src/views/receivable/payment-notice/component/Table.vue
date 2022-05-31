@@ -22,6 +22,7 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
+  import { fetch } from '../service/interactors';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import columnsObj from '../constant/columns';
 
@@ -63,6 +64,10 @@
       ...mapActions('table', ['getTableData']),
       getTableList() {
         this.getTableData();
+      },
+      async paymentNoticePushFn(row) {
+        await fetch({ no: row.no }, 'paymentNoticePush');
+        this.$message.success('推送成功');
       },
     },
   };

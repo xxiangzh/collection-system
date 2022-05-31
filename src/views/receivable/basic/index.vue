@@ -22,7 +22,7 @@
     <!-- 批量反冲与批量生成应收 -->
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
     <!-- 通知单 -->
-    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
+    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData.data"></dialog-preview>
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
     <!-- 推送弹窗 -->
@@ -116,10 +116,7 @@
           case 'notice':
             this.previewData = {
               show: true,
-              data: {
-                no: row?.paymentNoticeNo,
-                type: 'PAYMENT_NOTICE',
-              },
+              data: row,
             };
             break;
           // 预收余额
