@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div style="margin-bottom: 10px">
-      <el-button type="primary" @click="$emit('action', 'add')">+ 新增印章</el-button>
+      <el-button type="primary" v-permission="'CREATE'" @click="$emit('action', 'add')">+ 新增印章</el-button>
     </div>
     <elm-table
       v-loading="isLoading"
@@ -64,13 +64,28 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'detail', row)}
+                  >
                     详情
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'update', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.update}
+                    on-click={() => this.$emit('action', 'update', row)}
+                  >
                     编辑
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'del', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.delete}
+                    on-click={() => this.$emit('action', 'del', row)}
+                  >
                     删除
                   </el-button>
                 </div>

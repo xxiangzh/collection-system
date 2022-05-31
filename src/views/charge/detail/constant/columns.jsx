@@ -133,6 +133,7 @@ export default {
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.audit}
               disabled={row.checkStatus !== 'NOAPPROVE'}
               on-click={() => vm.$emit('action', 'examine', row)}
             >
@@ -142,6 +143,7 @@ export default {
               type="text"
               size="medium"
               style={{ marginRight: '5px' }}
+              {...vm.directives.detail}
               on-click={() => vm.$emit('action', 'detail', row)}
             >
               详情
@@ -192,6 +194,7 @@ export default {
                     type="text"
                     disabled={row.checkStatus !== 'APPROVED'}
                     size="medium"
+                    {...vm.directives.eaudit}
                     on-click={() => vm.$emit('action', 'reExamine', row)}
                   >
                     反审
@@ -211,6 +214,7 @@ export default {
                       row.orderType === 'ADVANCE' || // 订单类型为多经预收
                       `${row.businessCode}` === '100201' // 收款类型为多经账单
                     }
+                    {...vm.directives.red}
                     on-click={() => vm.$emit('action', 'red', row)}
                   >
                     红冲
@@ -227,7 +231,7 @@ export default {
                   </el-button>
                 </el-dropdown-item> */}
                 <el-dropdown-item>
-                  <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+                  <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
                     日志
                   </el-button>
                 </el-dropdown-item>

@@ -2,6 +2,7 @@
   <div class="operate-button">
     <el-button
       type="primary"
+      v-permission="'EXPORT'"
       @click="() => exportFile({ exportSearchCondition: this.$store.state.common.keywords, isFullExport: true, ...this.params })"
       >导出</el-button
     >

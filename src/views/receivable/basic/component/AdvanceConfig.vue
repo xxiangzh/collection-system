@@ -29,11 +29,7 @@
                 </div>
               </template>
               <div class="collapse-content">
-                <div v-if="i.isGeneral">
-                  <div class="mb-20" v-if="i.arrears"
-                    ><span class="mr-20 collapse-content-label">欠款</span>
-                    <span class="waring-color">{{ i.arrears }} 元</span></div
-                  >
+                <div v-if="i.isGeneral || i.isEnergy">
                   <el-form-item label="预缴金额" class="advanceConfig-input pr-10">
                     <el-input-number
                       v-model="i.generalAmount"
@@ -76,7 +72,24 @@
                       ></el-input-number>
                     </div>
                   </div>
-                  <div><span class="mr-20 collapse-content-label">本次预收</span> {{ i.receivableAmount }} 元</div>
+                  <div>
+                    <el-form-item label="本次预收" class="advanceConfig-input pr-10">
+                      <el-input-number
+                        v-model="i.receivableAmount"
+                        :controls="false"
+                        placeholder="请输入预缴金额"
+                        @change="
+                          (val) => {
+                            handleInputGeneralChange(val, i);
+                            i.month = 0;
+                            i.monthNum = undefined;
+                          }
+                        "
+                        @focus="setCheckbox(i)"
+                        :min="0"
+                      />
+                    </el-form-item>
+                  </div>
                 </div>
               </div>
             </el-collapse-item>
@@ -165,7 +178,7 @@
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
         i.amount = 0;
-        i.receivableAmount = 0;
+        i.receivableAmount = undefined;
         return i;
       });
       this.$nextTick(() => {
@@ -191,6 +204,7 @@
         row.receivableAmount = Big(val || 0)
           .times(row.price)
           .toNumber();
+        if (row.receivableAmount === 0) row.receivableAmount = undefined;
         console.log(val, row.price, row.receivableAmount);
         // 小计
         row.amount = Big(row.receivableAmount || 0)
@@ -214,8 +228,6 @@
       handleInputFocus(row) {
         this.setCheckbox(row);
         row.month = 0;
-        this.countRowAmount(row.monthNum, row);
-        this.countTotalAmount();
       },
       handleInputChange(val, row) {
         this.countRowAmount(val, row);

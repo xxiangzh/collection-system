@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" @click="handleAction('create-category')">新建收费类别</el-button>
+    <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create-category')">新建收费类别</el-button>
   </div>
 </template>
 

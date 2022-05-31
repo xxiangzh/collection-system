@@ -61,10 +61,20 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'productNamesDetail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'productNamesDetail', row)}
+                  >
                     详情
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.print}
+                    on-click={() => this.$emit('action', 'print', row)}
+                  >
                     打印
                   </el-button>
                 </div>

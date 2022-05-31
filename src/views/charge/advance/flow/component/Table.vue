@@ -68,7 +68,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'logs', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.log}
+                    on-click={() => this.$emit('action', 'logs', row)}
+                  >
                     日志
                   </el-button>
                 </div>

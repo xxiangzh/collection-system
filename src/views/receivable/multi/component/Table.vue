@@ -148,10 +148,20 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.collection}
+                    on-click={() => this.$emit('action', 'detail', row)}
+                  >
                     收费
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.advanceCollect}
+                    on-click={() => this.$emit('action', 'advancePay', row)}
+                  >
                     收预收款
                   </el-button>
                 </div>

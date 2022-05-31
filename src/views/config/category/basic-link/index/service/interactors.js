@@ -55,6 +55,7 @@ export async function relationAppend(params) {
     {
       ...params,
       projectId: useProject().projectId,
+      type: 'single',
     },
     'relationAppend'
   );
@@ -75,5 +76,22 @@ export async function relationDelete(params) {
     'relationDelete'
   );
   Message.success('删除成功');
+  return data;
+}
+
+/**
+ * 查询房屋分表信息
+ * @houseId 子类型id
+ * @houseType 房屋类型。规划房屋：PLANHOUSE，经营房屋：MANAGEHOUSE
+ * @projectId 物业项目ID
+ * @meterType 仪表类型。水表：METTP01，电表：METTP02
+ */
+export async function subMeterList(params) {
+  const { data } = await Api.coreApi(
+    {
+      ...params,
+    },
+    'subMeterList'
+  );
   return data;
 }

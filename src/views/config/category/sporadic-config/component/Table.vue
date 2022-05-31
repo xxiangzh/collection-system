@@ -53,12 +53,18 @@
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.update}
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit-category' : 'edit-product', row)}
                   >
                     修改
                   </el-button>
                   {!row.categoryId ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'create-product', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      {...this.directives.createProduct}
+                      on-click={() => this.$emit('action', 'create-product', row)}
+                    >
                       新建收费项
                     </el-button>
                   ) : (

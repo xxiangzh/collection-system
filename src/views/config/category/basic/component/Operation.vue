@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" @click="handleAction('create')">新建收费类别</el-button>
+    <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')">新建收费类别</el-button>
     <!-- <el-button @click="() => exportTemplate()">下载模板</el-button> -->
     <!-- <el-upload
       action="#"

@@ -114,8 +114,16 @@
         handler: debounce(async function (val) {
           if (val) {
             this.formData.ref.clearValidate('amountNew');
-            const { roomNo, projectId, productId, priorPeriodReadingForDisplay, chargeObjectType, buildingId, meterReadingId } =
-              this.form;
+            const {
+              roomNo,
+              projectId,
+              productId,
+              priorPeriodReadingForDisplay,
+              chargeObjectType,
+              buildingId,
+              meterReadingId,
+              subMeterNo,
+            } = this.form;
             const data = await fetch(
               {
                 roomNo,
@@ -126,6 +134,7 @@
                 buildingId,
                 meterReadingId,
                 currentPeriodReading: val,
+                subMeterNo,
               },
               'calProductAmount'
             );
@@ -174,6 +183,7 @@
                   magnification,
                   amount,
                   receivableMonth,
+                  subMeterNo,
                 } = this.form;
                 await fetch(
                   {
@@ -194,6 +204,7 @@
                     readingTime: formatTime(new Date()),
                     readingSource: 'PC',
                     readingBy: this.userData.userName,
+                    subMeterNo,
                   },
                   'handworkInput'
                 );

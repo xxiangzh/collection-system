@@ -35,3 +35,9 @@ export const FIELD_LIST = [
   },
 ];
 
+export const CATEGORY_CODE_TYPE = {
+  // categoryCode: meterType
+  '01': 'METTP01',  // 水表
+  '02': 'METTP02',  // 电表
+}
+
