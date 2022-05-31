@@ -40,9 +40,15 @@
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { OR } from '@/enums/commonEnum';
-  import { multipliedByHundred } from '@/utils/util';
-  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
-  import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
+  import { multipliedByHundred, deepClone } from '@/utils/util';
+  import { RULES, FIELD_LIST, CATEGORY_CODE_TYPE } from '../constant/fields.jsx';
+  import {
+    feeProductDetail,
+    relationAppend,
+    isRelationProductTable,
+    relationDelete,
+    subMeterList,
+  } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -81,6 +87,7 @@
               return row.editStatus ? (
                 <el-select
                   v-model={row.productId}
+                  disabled={row.isDisabled}
                   placeholder="请选择收费项(必填)"
                   size="mini"
                   filterable
@@ -98,18 +105,7 @@
           {
             label: '仪表号',
             prop: 'subMeterNo',
-            render: (h, { row }) => {
-              return (row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy) ? (
-                <el-input
-                  disabled={this.tableData.filter((i) => i.productId === row.productId).length === 1}
-                  size="mini"
-                  v-model={row.subMeterNo}
-                  style={{ width: '100%' }}
-                />
-              ) : (
-                <span>{row.isEnergy ? row.subMeterNo : '-'}</span>
-              );
-            },
+            showOverflowTooltip: true,
           },
           {
             label: '是否托收',
@@ -180,18 +176,19 @@
             render: (h, { $index, row }) => {
               return (
                 <div>
-                  {row.editStatus || row.editMagnificationStatus ? (
-                    <div>
-                      <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
-                        保存
-                      </el-button>
-                      <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
-                        取消
-                      </el-button>
-                    </div>
-                  ) : (
-                    <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
-                  )}
+                  {!(row.editStatus && row.isDisabled) &&
+                    (row.editStatus || row.editMagnificationStatus ? (
+                      <div>
+                        <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
+                          保存
+                        </el-button>
+                        <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
+                          取消
+                        </el-button>
+                      </div>
+                    ) : (
+                      <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                    ))}
                 </div>
               );
             },
@@ -214,6 +211,8 @@
         },
         feeList: [],
         loading: false,
+        selectFeeList: [], // 原始全部收费项列表
+        cloneList: [], // 备份表格数据
       };
     },
     computed: {
@@ -234,7 +233,11 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
       };
-      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: this.form.projectId }, format: false });
+      this.selectFeeList = await this.getSelectData({
+        apiName: 'feeList',
+        params: { projectId: this.form.projectId },
+        format: false,
+      });
       this.isRelationProductTable();
     },
     methods: {
@@ -243,35 +246,66 @@
       handleDblclick(row) {
         !this.form.detail && this.$set(row, 'editMagnificationStatus', true);
       },
+      // 筛选收费项
+      getFeeList() {
+        const productIds = this.cloneList.map((i) => i.productId);
+        this.feeList = this.selectFeeList.filter((i) => {
+          return !productIds.includes(i.id);
+        });
+      },
       async isRelationProductTable() {
         this.loading = true;
         const data = await isRelationProductTable(this.form);
         this.tableData = data;
         this.tableData = this.tableData.map((i) => {
           i.copyMagnification = i.magnification;
-          i.copySubMeterNo = i.subMeterNo;
           return i;
         });
-        const projectIds = this.tableData.map((i) => i.productId);
-        this.feeList = this.feeList.filter((i) => {
-          return !projectIds.includes(i.id) || i.isEnergy;
-        });
+        this.cloneList = deepClone(this.tableData);
+        this.getFeeList();
         this.loading = false;
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
-        // 能耗默认是1
+        let meterList = [];
+        // 如果是能耗类，请求多表
         if (detail.isEnergy) {
-          detail.magnification = 1;
-        } else {
-          detail.magnification = '';
+          const obj = this.feeList.find((i) => i.productId === row.productId);
+          meterList = await subMeterList({
+            houseId: Number(this.form.chargeObjectId),
+            houseType: this.form.chargeObjectType,
+            projectId: this.form.projectId,
+            meterType: CATEGORY_CODE_TYPE[obj.categoryCode],
+          });
         }
-        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
+        // 存在分表
+        if (meterList.length > 0) {
+          this.tableData = deepClone(this.cloneList);
+          meterList.forEach((item, index) => {
+            const { no, magnification } = item;
+            this.tableData.push({
+              ...this.rowForm,
+              ...detail,
+              magnification,
+              copyMagnification: magnification,
+              subMeterNo: no,
+              isDisabled: index !== 0,
+            });
+          });
+        } else {
+          // 不存在分表
+          const _list = [...this.cloneList, this.rowForm];
+          this.tableData = deepClone(_list);
+          detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
+          this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
+        }
       },
       // 添加一行
       addRow() {
-        if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
-        this.tableData.push({ ...this.rowForm });
+        if (this.tableData.find((i) => i.editStatus)) return this.$message.error('请保存上一条');
+        this.cloneList = deepClone(this.tableData);
+        const _list = [...this.cloneList, this.rowForm];
+        this.tableData = deepClone(_list);
         setTimeout(() => {
           const tableref = this.$el.querySelector('.el-table__body-wrapper');
           tableref.scrollTop = tableref.scrollHeight;
@@ -280,16 +314,19 @@
       // 每行保存
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费项');
+        // 新增（批量） : 编辑（单条）
+        const pList = row.editStatus ? this.tableData.filter((i) => i.editStatus) : [row];
         try {
           await relationAppend({
             chargeObjects: [this.form],
-            productList: [row],
+            productList: pList,
           });
-          // 编辑倍率
+          // 编辑
           if (row.editMagnificationStatus) {
             row.editMagnificationStatus = false;
+            row.copyMagnification = row.magnification;
           } else {
-            row.editStatus = false;
+            // 新增
             this.isRelationProductTable();
           }
         } catch (error) {
@@ -298,12 +335,12 @@
       },
       // 取消行
       cancelRow(row) {
-        // 编辑倍率
+        // 编辑
         if (row.editMagnificationStatus) {
           row.editMagnificationStatus = false;
           row.magnification = row.copyMagnification;
-          row.subMeterNo = row.copySubMeterNo;
         } else {
+          // 新增
           this.tableData = this.tableData.filter((i) => !i.editStatus);
         }
       },
@@ -313,12 +350,11 @@
           projectId: row.projectId,
           relationId: row.id,
         });
-        this.isRelationProductTable();
-        this.feeList = await this.getSelectData({
-          apiName: 'feeList',
-          params: { projectId: this.form.projectId },
-          format: false,
-        });
+        // 手动更新表格
+        const rowIndex = this.tableData.findIndex((i) => i.id === row.id);
+        this.tableData.splice(rowIndex, 1);
+        this.cloneList.splice(rowIndex, 1);
+        this.getFeeList();
       },
       // 处理表单点击事件
       handleClick(evName) {
