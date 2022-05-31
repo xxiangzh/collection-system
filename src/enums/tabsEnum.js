@@ -52,6 +52,12 @@ export default {
         title: '托收签约',
       },
     },
+    {
+      path: '/charge/collection/code',
+      meta: {
+        title: '托收二维码',
+      },
+    },
   ],
   basic: [
     {
