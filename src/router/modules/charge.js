@@ -179,6 +179,15 @@ export default [
               isHiddenTitle: true,
             },
           },
+          {
+            path: '/charge/collection/code',
+            component: () => import('@/views/charge/collection/code/index.vue'),
+            meta: {
+              title: '托收二维码',
+              activeMenu: '/charge/collection-layout',
+              isHiddenTitle: true,
+            },
+          },
         ],
       },
       {
