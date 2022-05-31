@@ -444,6 +444,7 @@
         });
         this.$refs.singleTable.clearSelection();
         this.amountTotalPending = 0;
+        this.$store.dispatch(`table/getTableData`);
         // this.countAmountChecked();
       },
 

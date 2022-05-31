@@ -44,6 +44,7 @@ export default {
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.update}
               disabled={`${row.status}` === '1'}
               on-click={() => vm.$emit('action', 'edit', row)}
             >
@@ -52,6 +53,7 @@ export default {
             <el-button
               type="delete"
               size="medium"
+              {...vm.directives.delete}
               disabled={`${row.status}` === '1'}
               on-click={() => vm.deleteData({ id: row?.id })}
             >

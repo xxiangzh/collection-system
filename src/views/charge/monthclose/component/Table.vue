@@ -51,11 +51,17 @@
                     type="text"
                     size="medium"
                     disabled={false}
+                    {...this.directives.settle}
                     on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
                   >
                     {row.isEnabled ? '反月结' : '月结'}
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'logs', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.log}
+                    on-click={() => this.$emit('action', 'logs', row)}
+                  >
                     日志
                   </el-button>
                 </div>

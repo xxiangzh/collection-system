@@ -19,7 +19,9 @@
             <li>{{ uData.shopperAccount }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'UPDATE'" @click="handleClick('edit')">{{
+              uData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>

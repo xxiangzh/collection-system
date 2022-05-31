@@ -65,6 +65,7 @@
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.detail}
                     on-click={() => this.$emit('action', !row.categoryId ? 'detail' : 'childDetail', row)}
                   >
                     查看
@@ -72,12 +73,18 @@
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.update}
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
                   >
                     修改
                   </el-button>
                   {!row.categoryId ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      {...this.directives.createProduct}
+                      on-click={() => this.$emit('action', 'createChild', row)}
+                    >
                       新建收费项
                     </el-button>
                   ) : null}

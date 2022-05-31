@@ -9,7 +9,7 @@
 <template>
   <div class="operate-button">
     <!-- <el-button v-show="completedShare === '0'" @click="handleAction('computed')">分摊计算</el-button> -->
-    <el-button @click="() => exportFile()">导出</el-button>
+    <el-button v-permission="'EXPORT'" @click="() => exportFile()">导出</el-button>
   </div>
 </template>
 

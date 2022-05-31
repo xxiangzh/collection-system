@@ -93,12 +93,18 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.detailRoute('detail', row)}
+                  >
                     查看
                   </el-button>
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.update}
                     disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.detailRoute('update', row)}
                   >
@@ -108,6 +114,7 @@
                     disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
                     type="text"
                     size="medium"
+                    {...this.directives.change}
                     on-click={() => this.detailRoute('modify', row)}
                   >
                     变更
@@ -116,6 +123,7 @@
                     type="text"
                     disabled={!row.isRenewAble}
                     size="medium"
+                    {...this.directives.renewal}
                     on-click={() => this.detailRoute('renew', row)}
                   >
                     续签
@@ -123,6 +131,7 @@
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.end}
                     disabled={
                       row.contractStatus === 'TERMINATED' ||
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'RENEW') ||
@@ -141,12 +150,22 @@
                     </span>
                     <el-dropdown-menu slot="dropdown" class="handleMenu">
                       <el-dropdown-item>
-                        <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row)}>
+                        <el-button
+                          type="text"
+                          size="medium"
+                          {...this.directives.log}
+                          on-click={() => this.openDialog('logs', row)}
+                        >
                           日志
                         </el-button>
                       </el-dropdown-item>
                       <el-dropdown-item>
-                        <el-button type="text" size="medium" on-click={() => this.openDialog('revisions', row)}>
+                        <el-button
+                          type="text"
+                          size="medium"
+                          {...this.directives.history}
+                          on-click={() => this.openDialog('revisions', row)}
+                        >
                           历史版本
                         </el-button>
                       </el-dropdown-item>
@@ -154,6 +173,7 @@
                         <el-button
                           type="text"
                           size="medium"
+                          {...this.directives.delete}
                           disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                           on-click={() => this.del(row)}
                         >

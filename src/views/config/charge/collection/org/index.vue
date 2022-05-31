@@ -34,7 +34,9 @@
             <li>{{ uData.id ? collectionTime.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
+              uData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -55,7 +57,7 @@
           </ul>
           <ul>
             <li>所属城市：</li>
-            <li>{{ bankData.bankCityName }}</li>
+            <li>{{ bankData.bankCity }}</li>
           </ul>
           <ul>
             <li>托收代码：</li>
@@ -78,7 +80,9 @@
             <li>{{ bankData.shopperName }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
+              bankData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -114,7 +118,9 @@
             <li>{{ TLData.id ? collectionTime.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('tl-edit')">{{ TLData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
+              TLData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -181,7 +187,7 @@
     async created() {
       this.selectList.citysList = await this.getSelectData({
         apiName: 'listCitiesByBank',
-        alias: { label: 'city', value: 'code' },
+        alias: { label: 'city', value: 'city' },
       });
 
       this.selectList.banksList = await this.getSelectData({
@@ -210,7 +216,6 @@
             ? {
                 ...this.bankData,
                 ...bankData,
-                bankCityName: this.selectList.citysList[bankData?.bankCity]?.label,
                 isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label || '',
               }
             : {};
