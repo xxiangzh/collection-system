@@ -1,4 +1,4 @@
-import { formatTime } from '@/utils/util.js';
+// import { formatTime } from '@/utils/util.js';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -131,6 +131,9 @@ export default {
             </el-button>
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'print', row)}>
               打印
+            </el-button>
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'push', row)}>
+              推送
             </el-button>
           </div>
         );

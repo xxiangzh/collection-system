@@ -160,11 +160,14 @@
           },
           {
             label: '操作',
-            width: 250,
+            width: 320,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'notice', row)}>
+                    通知单
+                  </el-button>
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'uncollected', row)}>
                     收费
                   </el-button>
