@@ -595,6 +595,10 @@
       },
 
       handleSearch() {
+        this.formData.data.receivableMonthList = [
+          { receivableMonth: this.formData.data.receivableMonthList[0] },
+          { receivableMonth: this.formData.data.receivableMonthList[1] },
+        ];
         this.getTableList('init', this.formData.data);
       },
 
