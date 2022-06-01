@@ -61,10 +61,20 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'detail', row)}
+                  >
                     查看
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.link}
+                    on-click={() => this.$emit('action', 'edit', row)}
+                  >
                     关联
                   </el-button>
                 </div>

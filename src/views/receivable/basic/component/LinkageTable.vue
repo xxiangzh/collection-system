@@ -48,7 +48,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="计费开始时间" min-width="100px">
+      <!-- <el-table-column label="计费开始时间" min-width="100px">
         <template slot-scope="scope">
           <span>{{ scope.row.feeStartDate || '-' }}</span>
         </template>
@@ -57,13 +57,22 @@
         <template slot-scope="scope">
           <span>{{ scope.row.feeEndDate || '-' }}</span>
         </template>
-      </el-table-column>
-      <el-table-column label="初始金额" show-overflow-tooltip>
+      </el-table-column> -->
+      <el-table-column label="调整前应收金额" min-width="100px" show-overflow-tooltip>
         <template slot-scope="scope">
           <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : scope.row.penalPayableAmount }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="应收金额" show-overflow-tooltip>
+      <el-table-column label="调整金额" show-overflow-tooltip>
+        <template slot-scope="scope">
+          <span>{{
+            scope.row.lineType === '基本费'
+              ? Big(scope.row.productPayableAmount).minus(scope.row.originalProductAmount).toNumber().toFixed(2)
+              : '0.00'
+          }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="调整后应收金额" min-width="100px" show-overflow-tooltip>
         <template slot-scope="scope">
           <div>{{ scope.row.lineType === '基本费' ? scope.row.productPayableAmount : scope.row.penalPayableAmount }}</div>
         </template>

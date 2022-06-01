@@ -7,9 +7,9 @@
             <div class="collapse-title">
               <div>{{ row.templateName }}</div>
               <div class="collapse-title-btn">
-                <span @click.stop="$emit('action', 'update', row)">编辑</span>
+                <span v-permission="'UPDATE'" @click.stop="$emit('action', 'update', row)">编辑</span>
                 <el-divider direction="vertical" />
-                <i class="el-icon-delete" @click.stop="$emit('action', 'del', row)" />
+                <i v-permission="'DELETE'" class="el-icon-delete" @click.stop="$emit('action', 'del', row)" />
               </div>
             </div>
           </template>

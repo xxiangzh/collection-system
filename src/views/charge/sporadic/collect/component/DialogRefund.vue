@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogRefundShow"
-    width="880px"
+    width="980px"
   >
     <div>
       <div class="refund-dialog-header">
@@ -22,18 +22,21 @@
         style="width: 100%"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="55"> </el-table-column>
+        <el-table-column type="selection" width="55" :selectable="(row) => row.amount * 1 > row.refundAmount * 1">
+        </el-table-column>
         <el-table-column prop="valuationTypeText" label="计价方案" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="productName" label="收费项" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="amount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="refundAmount" label="已退金额" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column label="退款金额" width="180px">
           <template slot-scope="scope">
             <el-input-number
               v-model="scope.row.refundAvailableAmount"
+              v-inputLimit="{ limit: 2, type: '+' }"
               :precision="2"
               :controls="false"
               :disabled="!scope.row.checked"
-              @blur="checkRefundAmount"
+              @blur="getRefundAmountTotal"
             ></el-input-number>
           </template>
         </el-table-column>
@@ -45,7 +48,7 @@
       </el-table>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick>确定</el-button>
+      <el-button type="primary" :disabled="!selectRows.length" @click="handleClick('save')" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -67,6 +70,7 @@
       return {
         dialogRefundShow: true,
         tableData: [],
+        selectRows: [],
         refundAmountTotal: 0,
       };
     },
@@ -83,7 +87,6 @@
         const data = (await fetch({ serialNo: this.updateRow.no }, 'getOddDetails')) || [];
         if (data.length > 0) {
           data.forEach((el) => {
-            el.refundAmount = '';
             el.remark = '';
           });
           this.tableData = data;
@@ -95,14 +98,14 @@
         if (!this.tableData?.length) {
           return;
         }
+        this.selectRows = rows;
         this.tableData.forEach((el) => {
           el.checked = false;
-          el.refundAmount = 0;
           el.remark = '';
         });
         rows.forEach((el) => {
           el.checked = true;
-          el.refundAmount = el.refundAvailableAmount;
+          // el.refundAmount = el.refundAvailableAmount;
         });
         this.getRefundAmountTotal();
       },
@@ -117,10 +120,6 @@
             }
             if (!el.refundAvailableAmount) {
               this.$message.error('请输入退款金额');
-              return true;
-            }
-            if (el.refundAvailableAmount <= 0) {
-              this.$message.error('退款金额应大于0');
               return true;
             }
             return false;

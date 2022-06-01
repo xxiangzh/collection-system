@@ -18,7 +18,7 @@
           </el-radio>
         </template>
         <template v-slot:form-button>
-          <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确定 </el-button>
+          <el-button type="primary" @click="handleClick('save')" v-permission="'CONFIRM'" v-preventReClick> 确定 </el-button>
         </template>
       </elm-form>
     </div>

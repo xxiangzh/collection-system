@@ -78,13 +78,19 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.detail}
+                    on-click={() => this.detailRoute('detail', row)}
+                  >
                     查看
                   </el-button>
                   {row.checkStatus === 'APPROVED' && (
                     <el-button
                       type="text"
                       size="medium"
+                      {...this.directives.eaudit}
                       on-click={() => this.detailRoute('recheck', row)}
                       disabled={row.contractStatus === 'TERMINATED'}
                     >
@@ -96,6 +102,7 @@
                       type="text"
                       size="medium"
                       on-click={() => this.detailRoute('check', row)}
+                      {...this.directives.audit}
                       disabled={
                         row.contractStatus === 'TERMINATED' ||
                         row.checkStatus === 'RECHECK_APPROVED' ||
@@ -106,7 +113,12 @@
                       审核
                     </el-button>
                   )}
-                  <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row.contractId)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.log}
+                    on-click={() => this.openDialog('logs', row.contractId)}
+                  >
                     日志
                   </el-button>
                 </div>

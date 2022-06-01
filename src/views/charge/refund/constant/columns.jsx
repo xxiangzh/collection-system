@@ -1,10 +1,10 @@
-// let vm = null;
-// const sendThis = (_this) => {
-//   vm = _this;
-// };
+let vm = null;
+const sendThis = (_this) => {
+  vm = _this;
+};
 
 export default {
-  // sendThis,
+  sendThis,
   COLUMNS: [
     {
       label: '物业项目',

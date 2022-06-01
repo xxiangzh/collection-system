@@ -111,6 +111,7 @@ export default {
               type="text"
               size="medium"
               disabled={`${row.status}` === '1'}
+              {...vm.directives.handleUnusual}
               on-click={() => vm.$emit('action', 'handle', row)}
             >
               处理异常
@@ -118,12 +119,13 @@ export default {
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.detail}
               disabled={`${row.status}` === '0'}
               on-click={() => vm.$emit('action', 'detail', row)}
             >
               查看详情
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>

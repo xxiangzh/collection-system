@@ -34,7 +34,9 @@
             <li>{{ uData.id ? collectionTime.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
+              uData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -78,7 +80,9 @@
             <li>{{ bankData.shopperName }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
+              bankData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -114,7 +118,9 @@
             <li>{{ TLData.id ? collectionTime.collectionTime : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('tl-edit')">{{ TLData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
+              TLData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>

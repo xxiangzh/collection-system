@@ -55,6 +55,7 @@
                   <el-button
                     type="text"
                     size="small"
+                    {...this.directives.update}
                     onClick={() => {
                       this.$emit('action', 'edit', row);
                     }}
@@ -64,6 +65,7 @@
                   <el-button
                     type="text"
                     size="small"
+                    {...this.directives.allot}
                     onClick={() => {
                       this.$emit('action', 'allot', row);
                     }}

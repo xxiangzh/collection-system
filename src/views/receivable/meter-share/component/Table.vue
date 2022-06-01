@@ -81,7 +81,12 @@
               return (
                 <div>
                   {this.status === '4' ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      {...this.directives.update}
+                      on-click={() => this.$emit('action', 'edit', row)}
+                    >
                       修改
                     </el-button>
                   ) : (
