@@ -35,7 +35,7 @@
               v-inputLimit="{ limit: 2, type: '+' }"
               :precision="2"
               :controls="false"
-              :disabled="!scope.row.checked"
+              disabled
               @blur="getRefundAmountTotal"
             ></el-input-number>
           </template>

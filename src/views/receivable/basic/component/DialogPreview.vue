@@ -6,7 +6,7 @@
       </div>
       <span slot="footer" class="flex-center">
         <el-button type="primary" @click="handleClick('generate')">生成缴费通知单</el-button>
-        <el-button type="primary" @click="handleClick('print')">打印</el-button>
+        <el-button type="primary" :disabled="no" @click="handleClick('print')">打印</el-button>
         <el-button type="primary" :disabled="no" @click="handleClick('push')">推送</el-button>
         <el-button @click="handleClick('cancel')">取 消</el-button>
       </span>
@@ -39,26 +39,25 @@
         previewVisible: true,
         htmlContent: '',
         loading: false,
-        params: {},
+        params: { 1: 1 },
         no: '',
       };
     },
 
     created() {
       this.init();
-      const { chargeObjectId, chargeObjectName, chargeObjectType } = this.dialogData;
-      this.params = {
-        chargeObjectId,
-        chargeObjectName,
-        chargeObjectType,
-        projectId: useProject().projectId,
-      };
     },
 
     methods: {
       async init() {
         this.loading = true;
-        // const { chargeObjectId, chargeObjectName, chargeObjectType } = this.dialogData;
+        const { chargeObjectId, chargeObjectName, chargeObjectType } = this.dialogData;
+        this.params = {
+          chargeObjectId,
+          chargeObjectName,
+          chargeObjectType,
+          projectId: useProject().projectId,
+        };
         const {
           data: { contentHtml },
         } = await fetch(this.params, 'paymentNoticePreview');
@@ -75,7 +74,7 @@
             this.$emit('input', false);
             break;
           case 'push':
-            await fetch({ no: this.dialogData?.no }, 'paymentNoticePush');
+            await fetch({ no: this.no }, 'paymentNoticePush');
             this.$message.success('推送成功');
             this.$emit('input', false);
             break;
@@ -86,6 +85,7 @@
                 no: this.no,
                 type: 'PAYMENT_NOTICE',
                 title: '收费通知单打印',
+                api: 'paymentNoticePreview',
                 // title: `收费通知单${`+${this.dialogData?.projectName}` || ''}${`+${this.dialogData?.customerName}` || ''}${
                 //   `+${this.dialogData?.paymentNoticeNo}` || ''
                 // }${`+${formatTime(this.dialogData.orderDate, '{y}-{m}-{d}')}` || ''}`,
