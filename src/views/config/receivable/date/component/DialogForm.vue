@@ -18,9 +18,11 @@
         label-width="140px"
         @handleClick="handleClick"
       >
-        <!-- <template v-slot:form-generateTime>
-          <el-time-picker value-format="HH:mm:ss" v-model="form.generateTime" placeholder="请选择时间"> </el-time-picker>
-        </template> -->
+        <template v-slot:form-penalExemptionDayNum>
+          <el-input v-model.number="form.penalExemptionDayNum" v-inputLimit="{ limit: 0, type: '+' }" style="width: 240px">
+            <i slot="suffix">天</i>
+          </el-input>
+        </template>
       </elm-form>
     </div>
   </el-dialog>
@@ -48,6 +50,7 @@
           generateDateList,
           dateList: DATE,
           periodList: [],
+          penalList: [],
         },
         form: {
           projectId: '',
@@ -55,8 +58,9 @@
           generateDate: '',
           // generateTime: '',
           // billDate: '',
+          penalExemptionDayNum: '',
           period: '',
-          payDate: '',
+          penalSettlePeriodType: '',
         },
         formData: {
           ref: null,
@@ -79,7 +83,17 @@
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;
       }
-      this.listTypeInfo.periodList = await useDictionary('SETPRD');
+      const list = await useDictionary('SETPRD');
+      this.listTypeInfo.periodList = list;
+      this.listTypeInfo.penalList = list;
+
+      // 违约金结算周期 目前只显示日和月
+      this.listTypeInfo.penalList = {
+        // eslint-disable-next-line dot-notation
+        DAY: this.listTypeInfo.penalList['DAY'],
+        // eslint-disable-next-line dot-notation
+        MONTH: this.listTypeInfo.penalList['MONTH'],
+      };
       // 只显示月
       this.listTypeInfo.periodList = {
         // eslint-disable-next-line dot-notation

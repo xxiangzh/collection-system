@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
@@ -44,6 +44,7 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('upload', ['exportFile']),
       async init() {
         this.selectList.bankList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
       },
@@ -115,6 +116,9 @@
                 }
               },
             });
+            break;
+          case 'export':
+            this.exportFile();
             break;
           default:
             break;

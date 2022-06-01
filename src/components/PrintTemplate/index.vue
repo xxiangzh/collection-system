@@ -316,7 +316,7 @@
 </template>
 
 <script>
-  import { receiptPreview } from '@/api/common';
+  import { receiptPreview, paymentNoticePreview } from '@/api/common';
 
   export default {
     name: 'PrintTemplate',
@@ -333,6 +333,10 @@
     data() {
       return {
         htmlContent: '',
+        apiList: {
+          receiptPreview,
+          paymentNoticePreview,
+        },
       };
     },
     mounted() {
@@ -350,10 +354,11 @@
           this.htmlContent = this.htmlData;
           return;
         }
-        const { no, type, title = '未命名', autoPrint = false } = this.$route.query;
+        const { no, type, title = '未命名', autoPrint = false, api = 'receiptPreview' } = this.$route.query;
         document.title = title;
+        console.log(this.apiList[api], 'apiList');
         try {
-          const { data } = await receiptPreview({ no, type });
+          const { data } = await this.apiList[api]({ no, type });
           this.htmlContent = data?.contentHtml;
           if (autoPrint) {
             setTimeout(() => {

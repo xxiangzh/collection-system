@@ -5,6 +5,8 @@ const { base } = service;
 
 const urls = {
   'set-red': 'chr/charge/redHedge',
+  'charge-detail': 'chr/charge/getChargeDetails',
+  'create-receipt': 'chr/receipt/create',
 };
 
 export default {
