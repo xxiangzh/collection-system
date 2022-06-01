@@ -5,7 +5,7 @@ for (let i = 1; i <= 15; i++) {
     value: `${i}`,
   };
 }
-export const generateDateList = l
+export const generateDateList = l;
 
 export const RULES = {};
 
@@ -50,10 +50,17 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '缴费日',
-    value: 'payDate',
+    label: '不计违约金天数',
+    value: 'penalExemptionDayNum',
+    type: 'slot',
+    required: true,
+    // el: {},
+  },
+  {
+    label: '违约金结算周期',
+    value: 'penalSettlePeriodType',
     type: 'select',
-    list: 'dateList',
+    list: 'penalList',
     required: true,
     defaultProps: {
       label: 'label',
@@ -61,7 +68,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '结算周期',
+    label: '应收生成周期',
     value: 'period',
     type: 'select',
     list: 'periodList',

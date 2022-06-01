@@ -55,9 +55,17 @@ export default {
     // 分配
     directives: [{ name: 'permission', value: 'ALLOT' }],
   },
+  notice: {
+    // 通知单
+    directives: [{ name: 'permission', value: 'NOTICE' }],
+  },
   audit: {
     // 审核
     directives: [{ name: 'permission', value: 'AUDIT' }],
+  },
+  invoicing: {
+    // 开票
+    directives: [{ name: 'permission', value: 'INVOICING' }],
   },
 
   eaudit: {

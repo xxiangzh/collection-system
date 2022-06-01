@@ -72,3 +72,11 @@ export async function receiptPreview(data) {
     data,
   });
 }
+// 缴费通知单打印
+export async function paymentNoticePreview(data) {
+  return request({
+    url: `${base}/receivable/overview/normal/paymentnoticepreview`,
+    method: 'post',
+    data,
+  });
+}

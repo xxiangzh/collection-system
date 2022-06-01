@@ -8,6 +8,11 @@
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
+    <dialog-Invoicing
+      v-if="dialogInvoicingData.show"
+      v-model="dialogInvoicingData.show"
+      :dialogData="dialogInvoicingData.data"
+    ></dialog-Invoicing>
   </div>
 </template>
 
@@ -15,6 +20,7 @@
   import { mapActions } from 'vuex';
   import NoEditTable from '@/components/NoEditTable/index.vue';
   import SearchForm from './component/SearchForm.vue';
+  import DialogInvoicing from './component/DialogInvoicing.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
@@ -31,6 +37,7 @@
       DialogDetail,
       NoEditTable,
       DialogCheck,
+      DialogInvoicing,
     },
     data() {
       return {
@@ -43,6 +50,10 @@
           title: '',
           data: [],
         },
+        dialogInvoicingData: {
+          show: false,
+          data: {},
+        },
         detailVisible: false,
       };
     },
@@ -52,6 +63,7 @@
        * @red 红冲
        * @log 日志
        * @detail 详情
+       * @invoicing 开票
        */
       async handleEvent(type, value) {
         switch (type) {
@@ -117,23 +129,23 @@
             //   this.$set(value, 'disabledRed', undefined);
             // });
             break;
-          case 'blue':
-            this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
-              customClass: 'danger-msg',
-              center: true,
-            })
-              .then(async () => {
-                this.$set(value, 'disabledBlue', true);
-                await handleRed({
-                  serialNo: value.no,
-                  type: 'BLUEHEDGE',
-                });
-                this.getTableData();
-              })
-              .finally(() => {
-                this.$set(value, 'disabledBlue', undefined);
-              });
-            break;
+          // case 'blue':
+          //   this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
+          //     customClass: 'danger-msg',
+          //     center: true,
+          //   })
+          //     .then(async () => {
+          //       this.$set(value, 'disabledBlue', true);
+          //       await handleRed({
+          //         serialNo: value.no,
+          //         type: 'BLUEHEDGE',
+          //       });
+          //       this.getTableData();
+          //     })
+          //     .finally(() => {
+          //       this.$set(value, 'disabledBlue', undefined);
+          //     });
+          //   break;
           case 'examineBatch':
             if (this.dialogCheckData.data?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
@@ -181,6 +193,24 @@
               // formItemLabel: '反核条数',
               type: 'reExamine',
             };
+            break;
+          case 'invoicing':
+            this.dialogInvoicingData = {
+              show: true,
+              data: value,
+            };
+            // const url = this.$router.resolve({
+            //   name: 'template',
+            //   query: {
+            //     autoPrint: false,
+            //     no: value.no,
+            //     type: 'RECEIPT',
+            //     title: `电子收据${`+${value?.projectName}` || ''}${`${value?.customerName}` || ''}${`+${value?.no}` || ''}${
+            //       `+${value?.createTime}` || ''
+            //     }`,
+            //   },
+            // });
+            // window.open(url.href, '_blank');
             break;
           default:
             break;

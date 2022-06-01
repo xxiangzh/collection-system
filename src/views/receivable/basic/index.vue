@@ -21,6 +21,8 @@
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
     <!-- 批量反冲与批量生成应收 -->
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
+    <!-- 通知单 -->
+    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData.data"></dialog-preview>
     <!-- 打印预览 -->
     <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
     <!-- 推送弹窗 -->
@@ -41,6 +43,7 @@
   import DialogAdvance from './component/DialogAdvance.vue';
   import DialogGenRec from './component/DialogGenRec.vue';
   import DialogBatch from './component/DialogBatch.vue';
+  import DialogPreview from './component/DialogPreview.vue';
   import { fetch } from './service/interactors.js';
 
   // import DialogForm from './component/DialogForm.vue';
@@ -56,6 +59,7 @@
       DialogAdvance,
       DialogGenRec,
       DialogBatch,
+      DialogPreview,
       // DialogForm,
       // DialogPrint,
       pageOperation,
@@ -73,6 +77,9 @@
         dialogBatchShow: false,
         uData: null,
         searchFormData: {},
+        previewData: {
+          show: false,
+        },
       };
     },
     methods: {
@@ -81,6 +88,7 @@
        * @create 新增
        * @edit 修改
        * @delete 删除
+       * @notice 通知单
        */
       handleTable(action, row) {
         console.log(action, row);
@@ -103,6 +111,13 @@
           case 'liquidated':
             this.uData = { ...row };
             this.dialogLiquidatedShow = true;
+            break;
+          // 通知单
+          case 'notice':
+            this.previewData = {
+              show: true,
+              data: row,
+            };
             break;
           // 预收余额
           case 'advance-balance':
