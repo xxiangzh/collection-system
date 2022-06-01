@@ -24,6 +24,7 @@ const exportUrls = {
   'share-rule': 'shareRule/export/excel',
   'falsify-detail': 'penal/export/excel', // TODO:暂无此接口，待后端提供
   'receivable-share-detail': 'shareMonth/export/excel',
+  'charge-collection-sign': 'chr/collectioncontract/export/excel',
 };
 
 const exportTemplateUrls = {
