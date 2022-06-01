@@ -1,6 +1,7 @@
 <template>
   <div class="operate-button">
     <el-button @click="handleAction('create')" type="primary">新增</el-button>
+    <el-button @click="() => handleAction('export')">导出</el-button>
   </div>
 </template>
 
