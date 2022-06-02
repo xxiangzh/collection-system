@@ -1,3 +1,5 @@
+import Big from 'big.js';
+
 export const COLUMNS = [
   {
     label: '物业收费项目',
@@ -77,14 +79,21 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.productName || '-'}</span>,
   },
   {
-    label: '原始应收',
-    minWidth: 110,
+    label: '调整前应收金额',
+    minWidth: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
   },
   {
-    label: '当前应收',
-    width: 110,
+    label: '调整金额',
+    minWidth: 110,
+    showOverflowTooltip: true,
+    // render: (h, { row }) => <span>{row.curAmount * 1 - row.amount * 1 ?? '-'}</span>,
+    render: (h, { row }) => <span>{Big(row.curAmount).minus(row.amount).toNumber().toFixed(2) ?? '-'}</span>,
+  },
+  {
+    label: '调整后应收金额',
+    width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.curAmount || '-'}</span>,
   },

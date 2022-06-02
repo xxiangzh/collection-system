@@ -125,18 +125,19 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.withdraw}
               disabled={row.checkStatus !== 'NOCONFIRM'}
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>

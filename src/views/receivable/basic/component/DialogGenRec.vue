@@ -269,6 +269,7 @@
                             amountNew,
                             currentPeriodReadingNew,
                             usageNew,
+                            subMeterNo,
                           } = this.form.chargeProducts.find((i) => i.id === item);
                           return {
                             amount,
@@ -283,6 +284,7 @@
                             amountNew,
                             currentPeriodReadingNew,
                             usageNew,
+                            subMeterNo,
                           };
                         }),
                   },
@@ -327,6 +329,7 @@
                       : amount,
                     currentPeriodReadingNew: currentPeriodReading,
                     usageNew: usage,
+                    subMeterNo: item.subMeterNo ?? '',
                   };
                 });
               }

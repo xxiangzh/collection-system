@@ -3,7 +3,7 @@
     <div class="operate-button">
       <!-- <el-button type="primary" @click="handleAction('lock')" v-if="status === '0'">锁定</el-button> -->
       <!-- <el-button type="primary" @click="handleAction('unlock')" v-if="status === '1'">解锁</el-button> -->
-      <el-button @click="handleAction('exportTemplate')" v-if="status === '4'">下载模板</el-button>
+      <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
         style="margin: 0 10px"
@@ -11,9 +11,9 @@
         :show-file-list="false"
         v-if="status === '4'"
       >
-        <el-button>导入</el-button>
+        <el-button v-permission="'IMPORT'">导入</el-button>
       </el-upload>
-      <el-button @click="() => handleAction('export')">导出</el-button>
+      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <!-- <div class="sub-descript">
