@@ -33,7 +33,7 @@
   import html2canvas from 'html2canvas';
   import vueQr from 'vue-qr';
   import logo from '@/assets/head.png';
-  import { useProjectList, useProject } from '@/hooks/event/useProject';
+  import { useProjectList } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
 
   export default {
@@ -91,10 +91,10 @@
       vueQr,
     },
     async created() {
-      const { projectId, projectName, projectList } = await useProjectList(this.formData.data);
+      const { projectId, projectList } = await useProjectList(this.formData.data);
       this.listTypeInfoList.projectList = projectList;
       this.formData.data.projectId = projectId;
-      this.formData.data.projectName = projectName;
+      this.formData.data.projectName = this.listTypeInfoList.projectList[projectId]?.label;
       this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
       // 城市列表
       const cityList = await this.getSelectData({
@@ -124,13 +124,13 @@
         this.$emit('handleEvent', ev, val);
         switch (ev) {
           case 'cityList':
-            const { projectId, projectName, projectList } = await useProjectList(this.formData.data);
+            const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeInfoList.projectList = projectList;
             this.formData.data.projectId = projectId;
-            this.formData.data.projectName = projectName;
+            this.formData.data.projectName = this.listTypeInfoList.projectList[projectId]?.label;
             break;
           case 'projectId':
-            this.formData.data.projectName = useProject()?.projectName;
+            this.formData.data.projectName = this.listTypeInfoList.projectList[val]?.label;
             this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
             break;
           default:
