@@ -33,7 +33,7 @@
   import html2canvas from 'html2canvas';
   import vueQr from 'vue-qr';
   import logo from '@/assets/head.png';
-  import { useProjectList } from '@/hooks/event/useProject';
+  import { useProjectList, useProject } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
 
   export default {
@@ -130,6 +130,7 @@
             this.formData.data.projectName = projectName;
             break;
           case 'projectId':
+            this.formData.data.projectName = useProject()?.projectName;
             this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
             break;
           default:
