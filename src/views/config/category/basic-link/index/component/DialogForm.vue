@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1150px"
+    width="1440px"
   >
     <div class="pb-10 pl-30 pr-30">
       <elm-form
@@ -119,6 +119,7 @@
           {
             label: '违约金比例',
             prop: 'penaltyRatio',
+            width: 100,
             render: (h, { row }) => {
               return row.editStatus ? (
                 <el-input size="mini" value={`${multipliedByHundred(row.penaltyRatio)}%`} disabled />
@@ -130,6 +131,7 @@
           {
             label: '计费方式',
             prop: 'feeRuleName',
+            width: 190,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return row.editStatus ? (
@@ -164,6 +166,52 @@
                 ></el-input-number>
               ) : (
                 <span>{row.isEnergy ? row.magnification : '-'}</span>
+              );
+            },
+          },
+          {
+            label: '开始时间',
+            prop: 'effectStartDate',
+            width: 190,
+            render: (h, { row }) => {
+              return (row.editStatus && !row.isEnergy) || (row.editMagnificationStatus && !row.isEnergy) ? (
+                <el-date-picker
+                  v-model={row.effectStartDate}
+                  type="date"
+                  style={{ width: '100%' }}
+                  valueFormat="yyyy-MM-dd"
+                  placeholder="选择开始时间"
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return row.effectEndDate && time.getTime() > new Date(row.effectEndDate).getTime();
+                    },
+                  }}
+                />
+              ) : (
+                <span>{!row.isEnergy ? row.effectStartDate : '-'}</span>
+              );
+            },
+          },
+          {
+            label: '终止时间',
+            prop: 'effectEndDate',
+            width: 190,
+            render: (h, { row }) => {
+              return (row.editStatus && !row.isEnergy) || (row.editMagnificationStatus && !row.isEnergy) ? (
+                <el-date-picker
+                  v-model={row.effectEndDate}
+                  type="date"
+                  style={{ width: '100%' }}
+                  valueFormat="yyyy-MM-dd"
+                  placeholder="选择终止时间"
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
+                    },
+                  }}
+                />
+              ) : (
+                <span>{!row.isEnergy ? row.effectEndDate : '-'}</span>
               );
             },
           },
@@ -207,12 +255,15 @@
           penaltyRatio: '',
           price: '',
           productId: '',
+          effectStartDate: null,
+          effectEndDate: null,
           editStatus: true,
         },
         feeList: [],
         loading: false,
         selectFeeList: [], // 原始全部收费项列表
         cloneList: [], // 备份表格数据
+        copyDataList: ['magnification', 'effectStartDate', 'effectEndDate'],
       };
     },
     computed: {
@@ -256,10 +307,11 @@
       async isRelationProductTable() {
         this.loading = true;
         const data = await isRelationProductTable(this.form);
-        this.tableData = data;
-        this.tableData = this.tableData.map((i) => {
-          i.copyMagnification = i.magnification;
-          return i;
+        this.tableData = data.map((row) => {
+          this.copyDataList.forEach((i) => {
+            row[`copy_${i}`] = row[i];
+          });
+          return row;
         });
         this.cloneList = deepClone(this.tableData);
         this.getFeeList();
@@ -283,14 +335,17 @@
           this.tableData = deepClone(this.cloneList);
           meterList.forEach((item, index) => {
             const { no, magnification } = item;
-            this.tableData.push({
+            const newItem = {
               ...this.rowForm,
               ...detail,
               magnification,
-              copyMagnification: magnification,
               subMeterNo: no,
               isDisabled: index !== 0,
+            };
+            this.copyDataList.forEach((i) => {
+              newItem[`copy_${i}`] = newItem[i];
             });
+            this.tableData.push(newItem);
           });
         } else {
           // 不存在分表
@@ -324,7 +379,9 @@
           // 编辑
           if (row.editMagnificationStatus) {
             row.editMagnificationStatus = false;
-            row.copyMagnification = row.magnification;
+            this.copyDataList.forEach((i) => {
+              row[`copy_${i}`] = row[i];
+            });
           } else {
             // 新增
             this.isRelationProductTable();
@@ -338,7 +395,9 @@
         // 编辑
         if (row.editMagnificationStatus) {
           row.editMagnificationStatus = false;
-          row.magnification = row.copyMagnification;
+          this.copyDataList.forEach((i) => {
+            row[i] = row[`copy_${i}`];
+          });
         } else {
           // 新增
           this.tableData = this.tableData.filter((i) => !i.editStatus);
