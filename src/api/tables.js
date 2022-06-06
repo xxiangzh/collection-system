@@ -45,6 +45,7 @@ const urls = {
   'charge-monthclose': 'chr/monthclose/page',
   'config-charge-monthclose': 'config/charge/monthclose/list',
   'charge-detail': 'chr/charge/page',
+  'charge-parking': 'chr/charge/pagePark',
   'charge-receipt-seal': 'chr/receipt/seal/page',
   'charge-receipt-list': 'chr/receipt/page',
   'charge-cash-manage': 'chr/charge/pageCash',

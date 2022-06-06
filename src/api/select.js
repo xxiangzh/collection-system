@@ -336,4 +336,11 @@ export default {
       data: data || null,
     });
   },
+  parkProduct(data) {
+    return request({
+      url: `${base}/fee/product/park/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };

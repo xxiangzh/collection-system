@@ -93,3 +93,38 @@ export const ISENABLEDLIST = {
 //     value: false,
 //   },
 // };
+
+export const PAY_CHANNEL = {
+  PAY_PING_PLUS_PLUS: {
+    label: '扫码支付',
+    value: 'PAY_PING_PLUS_PLUS',
+  },
+  CASH_MONEY: {
+    label: '现金',
+    value: 'CASH_MONEY',
+  },
+  TRANSFER: {
+    label: '转账',
+    value: 'TRANSFER',
+  },
+  CASH_CHINA_BANK_POS: {
+    label: 'POS支付',
+    value: 'CASH_CHINA_BANK_POS',
+  },
+  CHECK: {
+    label: '支票',
+    value: 'CHECK',
+  },
+  DERATE_POLICY: {
+    label: '政策性减免',
+    value: 'DERATE_POLICY',
+  },
+  DERATE_NON_POLICY: {
+    label: '非政策性减免',
+    value: 'DERATE_NON_POLICY',
+  },
+  TRANSFER_TO_DEVELOPER: {
+    label: '转开发商',
+    value: 'TRANSFER_TO_DEVELOPER',
+  },
+};
