@@ -77,7 +77,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '减免金额',
+    label: '调整金额',
     prop: 'deductionAmount',
     showOverflowTooltip: true,
   },

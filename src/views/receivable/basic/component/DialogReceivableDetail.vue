@@ -106,9 +106,9 @@
       append-to-body
     >
       <div class="dialog-liquidated">
-        <div class="dialog-liquidated-tip"><svg-icon name="warning"></svg-icon><span>确定批量减免违约金吗？</span></div>
+        <div class="dialog-liquidated-tip"><svg-icon name="warning"></svg-icon><span>确定批量调整违约金吗？</span></div>
         <div class="dialog-liquidated-des"
-          >减免金额<span>{{ liquidatedTotal }}</span
+          >调整金额<span>{{ liquidatedTotal }}</span
           >元</div
         >
       </div>
@@ -157,7 +157,7 @@
           ref: null,
           data: {
             productIdList: [],
-            receivableMonthList: [],
+            receivableMonthList: null,
           },
           rules: {},
           btnList: [
@@ -187,6 +187,7 @@
               el: {
                 type: 'monthrange',
                 'value-format': 'yyyy-MM-dd',
+                clearable: true,
               },
             },
             {
@@ -595,11 +596,13 @@
       },
 
       handleSearch() {
-        this.formData.data.receivableMonthList = [
-          { receivableMonth: this.formData.data.receivableMonthList[0] },
-          { receivableMonth: this.formData.data.receivableMonthList[1] },
-        ];
-        this.getTableList('init', this.formData.data);
+        const receivableMonthList = this.formData.data.receivableMonthList
+          ? [
+              { receivableMonth: this.formData.data.receivableMonthList[0] },
+              { receivableMonth: this.formData.data.receivableMonthList[1] },
+            ]
+          : null;
+        this.getTableList('init', { ...this.formData.data, receivableMonthList });
       },
 
       handlePay() {

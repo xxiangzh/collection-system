@@ -94,7 +94,7 @@ export default {
       },
     },
     {
-      label: '减免金额',
+      label: '调整金额',
       minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.deductionAmount || '-'}</span>,
