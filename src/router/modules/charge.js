@@ -238,6 +238,14 @@ export default [
           },
         ],
       },
+      {
+        path: '/charge/data-check',
+        component: () => import('@/views/charge/data-check/index.vue'),
+        meta: {
+          title: '数据校验',
+          typeName: 'charge-data-check',
+        },
+      },
     ],
   },
 ];

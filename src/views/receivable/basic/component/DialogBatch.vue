@@ -112,14 +112,14 @@
               el: {
                 type: 'month',
                 'value-format': 'yyyy-MM-dd',
-                'picker-options': {
-                  disabledDate: (time) => {
-                    return !(
-                      new Date(time).getFullYear() === new Date().getFullYear() &&
-                      new Date(time).getMonth() === new Date().getMonth()
-                    );
-                  },
-                },
+                // 'picker-options': {
+                //   disabledDate: (time) => {
+                //     return !(
+                //       new Date(time).getFullYear() === new Date().getFullYear() &&
+                //       new Date(time).getMonth() === new Date().getMonth()
+                //     );
+                //   },
+                // },
               },
             },
           ],
