@@ -112,7 +112,7 @@
           ref: null,
           data: {
             productIdList: [],
-            receivableMonthList: [],
+            receivableMonthList: null,
           },
           rules: {},
           btnList: [
