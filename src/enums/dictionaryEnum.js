@@ -1,8 +1,8 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2022-01-22 16:11:01
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-06-07 14:30:22
+ * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
  */
@@ -34,6 +34,7 @@
  *  MTOPTP 反月结类型
  *  ERRRC 异常原因
  *  ERRPM 处理方式
+ *  CHBZTP 业务类型
  */
 export default {
   CHRGTP: {
@@ -199,6 +200,11 @@ export default {
   RFDTP: {
     commit: 'SET_RFDTP_TYPE',
     state: 'refundType',
+    option: {},
+  },
+  CHBZTP: {
+    commit: 'SET_CHBZTP_TYPE',
+    state: 'businessType',
     option: {},
   },
 };

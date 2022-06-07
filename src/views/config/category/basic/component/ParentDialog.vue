@@ -31,6 +31,7 @@
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
   import { RULES, BTN_LIST, FIELD_LIST } from '../constant/parentFields.js';
+  import { useDictionary } from '@/hooks/data/useDictsData';
 
   export default {
     name: 'DialogForm',
@@ -60,7 +61,7 @@
         form: {
           isEnergy: false,
           name: '',
-          type: '',
+          orderBuzCode: '',
         },
         formData: {
           ref: null,
@@ -76,10 +77,7 @@
       } else {
         this.formData.btnList = BTN_LIST;
       }
-      this.listTypeInfo.feeCategoriesTypeList = await this.getSelectData({
-        apiName: 'feeCategoriesTypeList',
-        alias: { label: 'name', value: 'type' },
-      });
+      this.listTypeInfo.feeCategoriesTypeList = await useDictionary('CHBZTP');
     },
     mounted() {
       if (this.updateRow?.isEdit) {
@@ -89,7 +87,6 @@
       }
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
@@ -112,10 +109,7 @@
                   });
                 } else {
                   await this.handleSave({
-                    params: {
-                      ...this.form,
-                      orderBuzCode: '01',
-                    },
+                    params: this.form,
                   });
                 }
                 this.$emit('save');

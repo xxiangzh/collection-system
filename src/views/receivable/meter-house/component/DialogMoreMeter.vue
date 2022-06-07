@@ -94,30 +94,26 @@
             label: '操作',
             width: 100,
             render: (h, { row }) => {
-              return (
+              return row.isEdit ? (
                 <div>
-                  {row.isEdit ? (
-                    <div>
-                      <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
-                        保存
-                      </el-button>
-                      <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
-                        取消
-                      </el-button>
-                    </div>
-                  ) : (
-                    <el-button
-                      type="text"
-                      size="medium"
-                      on-click={() => {
-                        if (!row.currentPeriodReading) row.currentPeriodReading = undefined;
-                        row.isEdit = !row.isEdit;
-                      }}
-                    >
-                      修改
-                    </el-button>
-                  )}
+                  <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
+                    保存
+                  </el-button>
+                  <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
+                    取消
+                  </el-button>
                 </div>
+              ) : (
+                <el-button
+                  type="text"
+                  size="medium"
+                  on-click={() => {
+                    if (!row.currentPeriodReading) row.currentPeriodReading = undefined;
+                    row.isEdit = !row.isEdit;
+                  }}
+                >
+                  修改
+                </el-button>
               );
             },
           },
