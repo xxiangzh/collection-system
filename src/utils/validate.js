@@ -51,7 +51,7 @@ export const isValidPlateNo = (rule, value, callback) => {
   if (value.length === 8 && !_isEnergyNumber(value)) {
     // 非新能源车牌校验
     callback(new Error('非新能源车牌，请重新输入！'));
-  } else if ((value.length === 7 && !isLicenseNo(value)) || value.length < 7) {
+  } else if ((value.length === 7 && !isLicenseNo(value)) || value.length < 7 || value.length > 8) {
     // 普通车牌校验
     callback(new Error('车牌输入有误，请重新输入！'));
   } else {
