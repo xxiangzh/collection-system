@@ -9,6 +9,8 @@ const urls = {
   createSporadicCollect: 'chr/charge/chargeOdd',
   setPay: 'chr/charge/setPaying',
   getOddDetails: 'chr/charge/getOddDetails',
+  advanceAccountList: 'chr/advanceaccount/details',
+  getReceivableMonthTotal: 'receivable/overview/bill',
 };
 
 export default {

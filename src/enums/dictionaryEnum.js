@@ -196,4 +196,9 @@ export default {
     state: 'checkHandleWay',
     option: {},
   },
+  RFDTP: {
+    commit: 'SET_RFDTP_TYPE',
+    state: 'refundType',
+    option: {},
+  },
 };

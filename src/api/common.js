@@ -80,3 +80,12 @@ export async function paymentNoticePreview(data) {
     data,
   });
 }
+
+// 红冲
+export async function setRed(data) {
+  return request({
+    url: `${base}/chr/charge/redHedge`,
+    method: 'post',
+    data,
+  });
+}

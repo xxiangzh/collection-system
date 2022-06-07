@@ -16,6 +16,14 @@ export default [
           typeName: 'charge-detail',
         },
       },
+      {
+        path: '/charge/parking',
+        component: () => import('@/views/charge/parking/index.vue'),
+        meta: {
+          title: '停车缴费',
+          typeName: 'charge-parking',
+        },
+      },
       // 零星收款
       {
         path: '/charge/sporadic/layout',
@@ -237,6 +245,14 @@ export default [
             },
           },
         ],
+      },
+      {
+        path: '/charge/data-check',
+        component: () => import('@/views/charge/data-check/index.vue'),
+        meta: {
+          title: '数据校验',
+          typeName: 'charge-data-check',
+        },
       },
     ],
   },
