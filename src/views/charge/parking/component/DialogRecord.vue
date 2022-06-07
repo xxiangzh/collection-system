@@ -18,6 +18,7 @@
       label-width="120px"
       @handleClick="handleClick"
     />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :updateRow="form" @pay="handlePay" />
   </el-dialog>
 </template>
 
@@ -26,9 +27,13 @@
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
   import { PAY_CHANNEL } from '@/enums/commonEnum';
   import { useProject } from '@/hooks/event/useProject';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
   export default {
     name: 'DialogForm',
+    components: {
+      DialogPayConfirm,
+    },
     props: {
       updateRow: {
         type: Object,
@@ -37,6 +42,7 @@
     },
     data() {
       return {
+        dialogPayShow: false,
         dialogVisible: true,
         listTypeInfo: {
           parkingTypeList: [],
@@ -101,12 +107,7 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await this.handleSave({
-                  params: {
-                    ...this.form,
-                  },
-                });
-                this.$emit('input', false);
+                this.dialogPayShow = true;
               }
             });
             break;
@@ -117,6 +118,14 @@
           default:
             break;
         }
+      },
+      async handlePay() {
+        await this.handleSave({
+          params: {
+            ...this.form,
+          },
+        });
+        this.$emit('input', false);
       },
     },
   };
