@@ -30,7 +30,7 @@ export const FIELD_LIST = [
     required: true,
   },
   {
-    label: '收费项目类型',
+    label: '收费项',
     value: 'productId',
     type: 'select',
     list: 'parkingTypeList',
@@ -79,9 +79,9 @@ export const FIELD_LIST = [
   },
   {
     label: '收款方式',
-    value: 'chargeChannel',
+    value: 'payChannel',
     type: 'select',
-    list: 'chargeChannelList',
+    list: 'payChannelList',
     required: true,
     defaultProps: {
       label: 'label',

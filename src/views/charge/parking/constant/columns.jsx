@@ -17,13 +17,7 @@ export default {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      minWidth: '150px',
-      showOverflowTooltip: true,
-    },
-    {
-      label: '收费项目类型',
-      minWidth: '150px',
-      render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
+      minWidth: '100px',
       showOverflowTooltip: true,
     },
     {
@@ -39,35 +33,40 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '收款类型',
+      minWidth: '130px',
+      render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
       label: '客户名称',
       prop: 'customerName',
       minWidth: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
-    },
-    {
-      label: '客户手机号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.customerMobile ?? '-'}</span>,
+      render: (h, { row }) => {
+        if (row.customerName) {
+          return (
+            <div>
+              <span>{row.customerName}</span>&nbsp;
+              <el-popover trigger="hover">
+                <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
+                  <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+                  <el-table-column width="120" property="phone" label="手机号"></el-table-column>
+                </el-table>
+                <i class="el-icon-tickets pointer" slot="reference"></i>
+              </el-popover>
+            </div>
+          );
+        } else {
+          return <div>-</div>;
+        }
+      },
     },
     {
       label: '车场名称',
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.parkName ?? '-'}</span>,
-    },
-    {
-      label: '摘要',
-      minWidth: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
-    },
-    {
-      label: '收款时间',
-      minWidth: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
       label: '实收金额',
@@ -84,8 +83,14 @@ export default {
       render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
     },
     {
+      label: '收款时间',
+      minWidth: '170px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+    },
+    {
       label: '审核状态',
-      minWidth: '120px',
+      minWidth: '100px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.checkStatus) {
@@ -93,6 +98,12 @@ export default {
         }
         return <span>-</span>;
       },
+    },
+    {
+      label: '摘要',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
     {
       label: '操作',

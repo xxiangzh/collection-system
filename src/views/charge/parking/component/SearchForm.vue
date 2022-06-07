@@ -23,11 +23,11 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: { chargeTimeStart: '', chargeTimeEnd: '' },
           fieldList: [
             {
-              label: '收费类型',
-              value: 'parkingTypeList',
+              label: '收费项',
+              value: 'productId',
               type: 'select',
               list: 'parkingTypeList',
               hidden: false,
@@ -104,13 +104,8 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
-            if (!val) {
-              this.$set(this.formData.data, 'chargeTimeStart', undefined);
-              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
-              return;
-            }
-            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            this.formData.data.chargeTimeStart = val[0];
+            this.formData.data.chargeTimeEnd = val[1];
             break;
           case 'projectId':
             this.getParkProduct();

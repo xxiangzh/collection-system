@@ -40,7 +40,7 @@
         dialogVisible: true,
         listTypeInfo: {
           parkingTypeList: [],
-          chargeChannelList: {},
+          payChannelList: {},
           parkingList: {},
         },
         form: {
@@ -51,10 +51,11 @@
           customerName: '',
           customerMobile: '',
           remark: '',
-          chargeChannel: '',
+          payChannel: '',
           chargeObjectId: '',
           chargeObjectType: 'PARK',
           amount: undefined,
+          chargeChannel: 'WEB',
         },
         formData: {
           ref: null,
@@ -70,11 +71,9 @@
       },
     },
     async created() {
-      this.listTypeInfo.chargeChannelList = {
-        CASH_MONEY: PAY_CHANNEL.CASH_MONEY,
-        TRANSFER: PAY_CHANNEL.TRANSFER,
-        CASH_CHINA_BANK_POS: PAY_CHANNEL.CASH_CHINA_BANK_POS,
-      };
+      Object.keys(PAY_CHANNEL).forEach((i) => {
+        if (!['PAY_PING_PLUS_PLUS'].includes(i)) this.listTypeInfo.payChannelList[i] = PAY_CHANNEL[i];
+      });
       this.listTypeInfo.parkingTypeList = await this.getSelectData({
         apiName: 'parkProduct',
         params: {
