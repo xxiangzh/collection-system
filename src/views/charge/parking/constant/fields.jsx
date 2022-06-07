@@ -1,4 +1,15 @@
-export const RULES = {};
+import { isValidPlateNo, isValidPhone } from '@/utils/validate';
+
+export const RULES = {
+  plateNo: [
+    { required: true, message: '请输入车牌号', trigger: 'blur' },
+    { validator: isValidPlateNo, trigger: 'blur' },
+  ],
+  customerMobile: [
+    { required: true, message: '请输入客户手机号', trigger: 'blur' },
+    { pattern: isValidPhone.pattern, message: '请输入正确的手机号码', trigger: 'blur' },
+  ],
+};
 
 export const FIELD_LIST = [
   {
