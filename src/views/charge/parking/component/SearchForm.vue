@@ -25,12 +25,26 @@
           ref: null,
           data: { chargeTimeStart: '', chargeTimeEnd: '' },
           fieldList: [
+            // {
+            //   label: '收费项',
+            //   value: 'productId',
+            //   type: 'select',
+            //   list: 'parkingTypeList',
+            //   hidden: false,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
             {
-              label: '收费项',
-              value: 'productId',
+              label: '审核状态',
+              value: 'checkStatus',
               type: 'select',
-              list: 'parkingTypeList',
-              hidden: false,
+              list: 'approveList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -44,20 +58,6 @@
               value: 'payChannel',
               type: 'select',
               list: 'payingChannelList',
-              hidden: false,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '审核状态',
-              value: 'checkStatus',
-              type: 'select',
-              list: 'approveList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -88,6 +88,7 @@
               label: '关键字',
               value: 'keyword',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
               },
