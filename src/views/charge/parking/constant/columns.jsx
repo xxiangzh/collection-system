@@ -21,8 +21,14 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '收费项',
+      minWidth: '130px',
+      render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
       label: '车牌号',
-      minWidth: '150px',
+      minWidth: '100px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
       showOverflowTooltip: true,
     },
@@ -30,12 +36,6 @@ export default {
       label: '业务单据号',
       minWidth: '150px',
       render: (h, { row }) => <span>{row.no ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
-      label: '收款类型',
-      minWidth: '130px',
-      render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
