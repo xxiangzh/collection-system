@@ -13,6 +13,7 @@
         <page-table @action="handleTable" @behavior="handleClick" :status="meterState" ref="table" />
       </div>
       <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+      <dialog-more-meter v-if="dialogMoreMeterShow" v-model="dialogMoreMeterShow" :update-row="uData" />
     </div>
     <import v-if="!isPage" @cancel="handleCancel" :data="importDataList" />
   </div>
@@ -23,6 +24,7 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
+  import DialogMoreMeter from './component/DialogMoreMeter.vue';
   import Import from './import.vue';
   import { getLockNumSum, cancelLock } from './service/interactors';
 
@@ -32,6 +34,7 @@
       SearchForm,
       DialogForm,
       Import,
+      DialogMoreMeter,
     },
     data() {
       return {
@@ -53,6 +56,7 @@
         ],
         isPage: true,
         importDataList: [],
+        dialogMoreMeterShow: false,
       };
     },
     methods: {
@@ -105,6 +109,10 @@
             break;
           case 'log':
             this.uData = { ...row };
+            break;
+          case 'moreMeter':
+            this.uData = { ...row, meterState: this.meterState };
+            this.dialogMoreMeterShow = true;
             break;
           default:
             break;

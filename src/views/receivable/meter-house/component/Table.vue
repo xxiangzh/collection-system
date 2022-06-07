@@ -184,35 +184,46 @@
             showOverflowTooltip: true,
             width: 100,
           },
-          // {
-          //   label: '操作',
-          //   width: 120,
-          //   prop: 'name',
-          //   fixed: 'right',
-          //   render: (h, { row }) => {
-          //     // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-          //     //   日志
-          //     // </el-button>
-          //     return (
-          //       <div>
-          //         {this.status === '4' ? (
-          //           <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-          //             修改
-          //           </el-button>
-          //         ) : (
-          //           ''
-          //         )}
-          //       </div>
-          //     );
-          //   },
-          //   // <el-button
-          //   //   type="text"
-          //   //   size="medium"
-          //   //   on-click={() => this.$emit('action', this.status === '0' ? 'lock' : 'unlock', row)}
-          //   //  >
-          //   //    {this.status === '0' ? '锁定' : '解锁'}
-          //   // </el-button>
-          // },
+          {
+            label: '操作',
+            width: 120,
+            prop: 'name',
+            fixed: 'right',
+            render: (h, { row }) => {
+              // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+              //   日志
+              // </el-button>
+              return (
+                <div>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.meterCount === 1}
+                    on-click={() => this.$emit('action', 'moreMeter', row)}
+                  >
+                    查看分表
+                  </el-button>
+                  {this.status === '4' && (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      disabled={row.meterCount !== 1}
+                      on-click={() => this.$emit('action', 'edit', row)}
+                    >
+                      修改
+                    </el-button>
+                  )}
+                </div>
+              );
+            },
+            // <el-button
+            //   type="text"
+            //   size="medium"
+            //   on-click={() => this.$emit('action', this.status === '0' ? 'lock' : 'unlock', row)}
+            //  >
+            //    {this.status === '0' ? '锁定' : '解锁'}
+            // </el-button>
+          },
         ],
         ids: [],
         isSelectAll: false,

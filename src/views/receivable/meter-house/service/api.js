@@ -18,6 +18,7 @@ const urls = {
   unlock: 'meter/house/reading/unlock',
   importSave: 'meter/house/reading/import/save',
   calProductAmount: 'meter/house/reading/calProductAmount',
+  submeterlist: 'meter/house/reading/submeterlist',
 };
 
 export default {
