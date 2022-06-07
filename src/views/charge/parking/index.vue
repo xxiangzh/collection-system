@@ -124,6 +124,25 @@
           case 'checked':
             this.dialogCheckData.data = value;
             break;
+          case 'reExamineBatch':
+            if (this.dialogCheckData.data?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            // 判读选中的数据是否都是审核通过状态
+            if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'APPROVED')) {
+              this.$message.warning('只能反审审核通过的数据');
+              return;
+            }
+            this.dialogCheckData = {
+              data: this.dialogCheckData.data,
+              show: true,
+              title: '反审',
+              width: '300px',
+              formItemLabel: '反核条数',
+              type: 'reExamine',
+            };
+            break;
           case 'reExamine':
             this.dialogCheckData = {
               data: [value],

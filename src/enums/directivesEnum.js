@@ -186,6 +186,10 @@ export default {
     // 批量审核
     directives: [{ name: 'permission', value: 'BATCH_AUDIT' }],
   },
+  reBatchAudit: {
+    // 批量反审核
+    directives: [{ name: 'permission', value: 'RE_BATCH_AUDIT' }],
+  },
   batchLink: {
     // 批量关联
     directives: [{ name: 'permission', value: 'BATCH_LINK' }],
@@ -201,5 +205,9 @@ export default {
   advanceCollect: {
     // 收预收款
     directives: [{ name: 'permission', value: 'ADVANCE_COLLECT' }],
+  },
+  addRecord: {
+    // 添加收款记录
+    directives: [{ name: 'permission', value: 'ADD_RECORD' }],
   },
 };
