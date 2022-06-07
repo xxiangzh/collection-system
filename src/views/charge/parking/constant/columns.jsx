@@ -23,7 +23,7 @@ export default {
     {
       label: '收费项',
       minWidth: '130px',
-      render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.productNames ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
