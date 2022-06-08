@@ -1,0 +1,236 @@
+<template>
+  <el-dialog
+    :title="dialogTitle"
+    @close="handleClick('cancel')"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="1000px"
+  >
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :list-type-info="listTypeInfo"
+      label-width="80px"
+      @handleEvent="handleChange"
+      inline
+    />
+    <elm-table
+      border
+      :columns="columns"
+      :data="tableData"
+      :highlight-current-row="false"
+      :showPagination="false"
+      :max-height="500"
+      @selection-change="handleSelectionChange"
+    />
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>开发票</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
+
+    <dialog-voucher-split v-if="dialog.show" v-model="dialog.show" :updateRow="dialog.uData" />
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import Big from 'big.js';
+  import DialogVoucherSplit from './DialogVoucherSplit.vue';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import Api from '../service/api';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    components: {
+      DialogVoucherSplit,
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        listTypeInfo: {
+          voucherList: [],
+          customerList: [],
+        },
+        form: {
+          type: '',
+          customerName: '',
+        },
+        formData: {
+          ref: null,
+          rules: [],
+          fieldList: [
+            {
+              label: '票据类型',
+              value: 'type',
+              type: 'select',
+              list: 'voucherList',
+              required: true,
+              event: 'type',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'select',
+              list: 'customerList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+          ],
+        },
+        columns: [
+          {
+            type: 'selection',
+            minWidth: '50px',
+            selectable: (row) => row.residueAmount > 0 || row.isInvoice,
+          },
+          {
+            label: '收费项',
+            prop: 'productName',
+          },
+          {
+            label: '实收金额',
+            prop: 'totalPaidAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '已开金额',
+            prop: 'invoicedAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '剩余可开',
+            prop: 'residueAmount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '本次开具金额',
+            prop: 'thisAmount',
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return (
+                <el-input-number
+                  size="mini"
+                  controls={false}
+                  v-model={row.thisAmount}
+                  style={{ width: '100%' }}
+                  min={0}
+                  max={row.residueAmount}
+                  disabled={row.residueAmount <= 0}
+                ></el-input-number>
+              );
+            },
+          },
+
+          {
+            label: '操作',
+            width: 100,
+            prop: 'name',
+            fixed: 'right',
+            hidden: true,
+            render: (h, { row }) => {
+              return (
+                <el-button type="text" size="medium" on-click={() => this.handleRowClick(row)} disabled={row.residueAmount <= 0}>
+                  分拆开票
+                </el-button>
+              );
+            },
+          },
+        ],
+        tableData: [],
+        dialog: {
+          show: false,
+          uData: {},
+        },
+        multipleSelection: [],
+      };
+    },
+    computed: {
+      dialogTitle() {
+        return '开发票';
+      },
+    },
+    async created() {
+      this.init();
+      this.getTable();
+    },
+    methods: {
+      init() {
+        useDictionary('INVCTP').then((data) => {
+          this.listTypeInfo.voucherList = data;
+        });
+      },
+      getTable() {
+        Api.baseApi({ serialNoList: [this.updateRow.no] }, 'charge-list').then((res) => {
+          this.tableData = res.data.map((i) => ({
+            ...i,
+            residueAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
+            thisAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
+          }));
+        });
+      },
+      handleSelectionChange(val) {
+        this.multipleSelection = val;
+      },
+      handleChange(ev, val) {
+        switch (ev) {
+          case 'type':
+            console.log(val, 'val');
+            Api.baseApi({ invoiceType: val, serialNoList: [this.updateRow.no] }, 'customer-list').then((res) => {
+              this.listTypeInfo.customerList = res.data;
+            });
+            break;
+          default:
+            break;
+        }
+      },
+      handleClick(key) {
+        switch (key) {
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          case 'save':
+            if (!this.multipleSelection.length) {
+              this.$message.error('请选择收费项！');
+              return false;
+            }
+            const verify = this.multipleSelection.find((i) => !i.thisAmount);
+            if (verify) {
+              this.$message.error('请输入开票金额');
+              return false;
+            }
+            Api.baseApi({}, 'kplogin').then((res) => {
+              window.open(res.data, '_blank');
+            });
+            break;
+          default:
+            break;
+        }
+      },
+      handleRowClick(row) {
+        this.dialog.show = true;
+        this.dialog.uData = { ...row, projectName: this.updateRow.projectName, projectId: this.updateRow.projectId };
+      },
+    },
+  };
+</script>

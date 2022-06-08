@@ -13,6 +13,7 @@
       v-model="dialogInvoicingData.show"
       :dialogData="dialogInvoicingData.data"
     ></dialog-Invoicing>
+    <dialog-voucher v-if="dialogVoucher.show" v-model="dialogVoucher.show" :updateRow="dialogVoucher.data"></dialog-voucher>
   </div>
 </template>
 
@@ -25,6 +26,7 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogCheck from './component/DialogCheck.vue';
+  import DialogVoucher from './component/DialogVoucher.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { handleRed } from './service/interactors';
 
@@ -38,6 +40,7 @@
       NoEditTable,
       DialogCheck,
       DialogInvoicing,
+      DialogVoucher,
     },
     data() {
       return {
@@ -51,6 +54,10 @@
           data: [],
         },
         dialogInvoicingData: {
+          show: false,
+          data: {},
+        },
+        dialogVoucher: {
           show: false,
           data: {},
         },
@@ -211,6 +218,12 @@
             //   },
             // });
             // window.open(url.href, '_blank');
+            break;
+          case 'voucher':
+            this.dialogVoucher = {
+              show: true,
+              data: value,
+            };
             break;
           default:
             break;
