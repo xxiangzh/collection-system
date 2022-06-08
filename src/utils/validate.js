@@ -34,3 +34,27 @@ export const moreLessThanNum = (
     callback();
   }
 };
+
+// 新能原车牌校验
+function _isEnergyNumber(str) {
+  return /\W[A-Z][0-9A-HJK][0-9A-Z]\d{3}[0-9A-HJK]/.test(str);
+}
+// 普通车牌校验
+function isLicenseNo(str) {
+  return /(^[\u4E00-\u9FA5]{1}[A-Z0-9]{6}$)|(^[A-Z]{2}[A-Z0-9]{2}[A-Z0-9\u4E00-\u9FA5]{1}[A-Z0-9]{4}$)|(^[\u4E00-\u9FA5]{1}[A-Z0-9]{5}[挂学警军港澳]{1}$)|(^[A-Z]{2}[0-9]{5}$)|(^(08|38){1}[A-Z0-9]{4}[A-Z0-9挂学警军港澳]{1}$)/.test(
+    str
+  );
+}
+// 新能原车牌校验
+export const isValidPlateNo = (rule, value, callback) => {
+  console.log();
+  if (value.length === 8 && !_isEnergyNumber(value)) {
+    // 非新能源车牌校验
+    callback(new Error('非新能源车牌，请重新输入！'));
+  } else if ((value.length === 7 && !isLicenseNo(value)) || value.length < 7 || value.length > 8) {
+    // 普通车牌校验
+    callback(new Error('车牌输入有误，请重新输入！'));
+  } else {
+    callback();
+  }
+};
