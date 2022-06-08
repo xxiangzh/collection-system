@@ -56,13 +56,13 @@ export const COLUMNS = [
     width: 140,
     showOverflowTooltip: true,
   },
-  {
-    label: '审核状态',
-    prop: 'checkStatusText',
-    width: 140,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <div>{ row.checkStatusText }</div>,
-  },
+  // {
+  //   label: '审核状态',
+  //   prop: 'checkStatusText',
+  //   width: 140,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <div>{ row.checkStatusText }</div>,
+  // },
   {
     label: '起止日期',
     width: 200,

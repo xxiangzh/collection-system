@@ -161,5 +161,8 @@
         useSearch();
       },
     },
+    created() {
+      useSearch();
+    },
   };
 </script>
