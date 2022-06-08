@@ -149,7 +149,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '起始系数',
-    value: 'startWeight',
+    value: 'startRate',
     type: 'inputNumber',
     required: true,
     el: {
@@ -161,7 +161,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '每递增楼层数',
-    value: 'increasingFloorQuantity',
+    value: 'incFloors',
     type: 'inputNumber',
     required: true,
     el: {
@@ -172,7 +172,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '递增系数',
-    value: 'increasingWeight',
+    value: 'incRate',
     type: 'inputNumber',
     required: true,
     el: {

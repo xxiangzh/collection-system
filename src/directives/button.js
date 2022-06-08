@@ -24,6 +24,7 @@ export default {
           return false;
         } else {
           el.parentNode.removeChild(el);
+          return true;
         }
       },
     });

@@ -32,13 +32,18 @@
   // import ElmBadge from '@/components/Elm-badge/index.vue';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
+        tableData: (state) => {
+          return state.table.tableData.map((el) => {
+            return { ...el, isEdit: false };
+          });
+        },
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -52,17 +57,74 @@
     },
     data() {
       return {
+        shareNewAmount: 0,
         columns: [
           ...COLUMNS,
           {
             label: '分摊金额',
             width: 150,
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
+              return `${row.isUseMeter}` === '1' ? (
+                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
+                  {row.shareAmount}
+                </el-button>
+              ) : row.isEdit ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <el-input-number
+                    value={row.shareAmount}
+                    onInput={(value) => {
+                      this.shareNewAmount = value;
+                    }}
+                    controls={false}
+                    max={1}
+                    min={0}
+                    precision={2}
+                    style={{
+                      display: 'flex',
+                      flex: '0.9',
+                    }}
+                  ></el-input-number>
+                  <i
+                    class="el-icon-check pointer"
+                    onClick={() => {
+                      row.isEdit = false;
+                      this.handleRate(row);
+                    }}
+                  ></i>
+                  <i
+                    class="el-icon-close pointer"
+                    onClick={() => {
+                      row.isEdit = false;
+                    }}
+                  ></i>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'flex',
+                      flex: '0.6',
+                    }}
+                  >
                     {row.shareAmount}
-                  </el-button>
+                  </span>
+                  <i
+                    class="el-icon-edit-outline pointer"
+                    onClick={() => {
+                      row.isEdit = true;
+                    }}
+                  ></i>
                 </div>
               );
             },
@@ -96,6 +158,17 @@
       },
       handleSelect(row) {
         this.$emit('select', row);
+      },
+      async handleRate(row) {
+        await fetch(
+          {
+            shareAmount: row.shareAmount,
+            shareMonthId: row.shareMonthId,
+          },
+          'updateShareAmount'
+        );
+        this.$message.success('修改成功');
+        this.getTableList();
       },
     },
   };

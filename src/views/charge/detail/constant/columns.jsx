@@ -46,22 +46,27 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (row.customerName) {
-          return (
-            <div>
-              <span>{row.customerName}</span>&nbsp;
-              <el-popover trigger="hover">
-                <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
-                  <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
-                  <el-table-column width="120" property="phone" label="手机号"></el-table-column>
-                </el-table>
-                <i class="el-icon-tickets pointer" slot="reference"></i>
-              </el-popover>
-            </div>
-          );
-        } else {
-          return <div>-</div>;
-        }
+        return (
+          <el-popover
+            width="400"
+            trigger="click"
+            on-show={() => {
+              vm.$set(row, 'show', true);
+            }}
+          >
+            {row.show ? (
+              <el-table data={[row]} class="table">
+                <el-table-column width="130" show-overflow-tooltip property="customerName" label="客户名称"></el-table-column>
+                <el-table-column width="120" property="customerMobile" label="手机号"></el-table-column>
+              </el-table>
+            ) : null}
+
+            <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+              {row.customerName}
+              {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
+            </el-button>
+          </el-popover>
+        );
       },
     },
     {
@@ -201,7 +206,7 @@ export default {
                     {...vm.directives.invoicing}
                     on-click={() => vm.$emit('action', 'invoicing', row)}
                   >
-                    开票
+                    开收据
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>

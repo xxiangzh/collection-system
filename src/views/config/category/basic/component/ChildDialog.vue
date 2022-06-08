@@ -63,6 +63,11 @@
           i.label
         }}</el-radio>
       </template>
+      <template v-slot:form-isEnergy>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
@@ -133,6 +138,7 @@
           taxRate: '',
           unit: '',
           isEnabled: true,
+          isEnergy: false,
         },
         formData: {
           ref: 'form',

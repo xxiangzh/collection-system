@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="开票"
+    title="开收据"
     @close="handleClick('cancel')"
     lock-scroll
     class="normal-dialog"
@@ -8,13 +8,13 @@
     width="800px"
   >
     <div>
-      <div class="refund-dialog-header">
+      <!-- <div class="refund-dialog-header">
         <span class="refund-dialog-total">开票总额：</span>
         <span class="refund-dialog-amount">
           {{ refundAmountTotal }}
         </span>
         <span class="refund-dialog-total">元</span>
-      </div>
+      </div> -->
       <el-table
         ref="multipleTable"
         :data="tableData"
@@ -26,7 +26,7 @@
         </el-table-column>
         <el-table-column prop="productName" label="收费项" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receivableMonth" label="收费月份" width="120px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="totalAmount" label="总金额" width="120px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="totalAmount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receiptAmount" label="已开金额" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column label="剩余可开金额" width="180px">
           <template slot-scope="scope">
@@ -48,7 +48,7 @@
       </el-table>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" :disabled="!selectRows.length" @click="handleClick('save')" v-preventReClick>开票</el-button>
+      <el-button type="primary" :disabled="!selectRows.length" @click="handleClick('save')" v-preventReClick>开收据</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -161,6 +161,7 @@
                     productId: el.productId,
                     productName: el.productName,
                     amount: el.availableAmount,
+                    receivableMonth: el.receivableMonth,
                   };
                 }),
             };

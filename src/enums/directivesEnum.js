@@ -158,6 +158,10 @@ export default {
     // 退款
     directives: [{ name: 'permission', value: 'REFUND' }],
   },
+  refundDeposit: {
+    // 拥有非押金权限的退款
+    directives: [{ name: 'permission', value: 'REFUND_DEPOSIT' }],
+  },
   renewal: {
     // 续签
     directives: [{ name: 'permission', value: 'RENEWAL' }],

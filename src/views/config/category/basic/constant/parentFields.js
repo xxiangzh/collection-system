@@ -34,16 +34,16 @@ export const FIELD_LIST = [
       filterable: true,
     },
   },
-  {
-    label: '是否能耗项目',
-    value: 'isEnergy',
-    type: 'slot',
-    required: true,
-    className: 'form-col-start-1',
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '是否能耗项目',
+  //   value: 'isEnergy',
+  //   type: 'slot',
+  //   required: true,
+  //   className: 'form-col-start-1',
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     type: 'button',
     className: 'form-item--btns',

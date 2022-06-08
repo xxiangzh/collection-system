@@ -210,4 +210,14 @@ export const FIELD_LIST = [
     className: 'form-col-start-1',
     required: true,
   },
+  {
+    label: '是否能耗',
+    value: 'isEnergy',
+    type: 'slot',
+    required: true,
+    className: 'form-col-start-1',
+    el: {
+      clearable: true,
+    },
+  },
 ];

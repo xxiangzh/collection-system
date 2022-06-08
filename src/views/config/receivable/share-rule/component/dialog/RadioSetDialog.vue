@@ -25,31 +25,15 @@
 </template>
 
 <script>
-  import { handleSetWeight } from '../../service/interactors';
+  import { fetch } from '../../service/interactors';
   import { RULES, RADIO_FIELD_LIST } from '../../constant/dialogFields';
 
   export default {
     name: 'DialogForm',
     props: {
-      updateRow: {
-        type: Object,
+      shareRuleId: {
+        type: [String, Number],
         default: () => {},
-      },
-      listTypeInfo: {
-        type: Object,
-        default: () => {
-          return {
-            projectList: [], // 物业项目
-            shareValueList: [], // 分摊值计入
-            shareWayList: {}, // 分摊基数类型
-            shareTypeList: [], // 分摊方式
-            feesCategoriesList: [],
-          };
-        },
-      },
-      selectRows: {
-        type: Array,
-        default: () => [],
       },
     },
     computed: {},
@@ -64,32 +48,42 @@
           data: {
             startFloor: '',
             endFloor: '',
-            startWeight: undefined,
-            increasingFloorQuantity: '',
-            increasingWeight: undefined,
+            startRate: undefined,
+            incRate: '',
+            incFloors: undefined,
           },
         },
+        listTypeInfo: {},
       };
     },
-    mounted() {},
+    mounted() {
+      this.init();
+    },
     methods: {
+      async init() {
+        const { startFloor, endFloor, startRate, incRate, incFloors } = await fetch(
+          { shareRuleId: this.shareRuleId },
+          'getAutoRadioSet'
+        );
+
+        this.formData.data = { ...{ startFloor, endFloor, startRate, incRate, incFloors } };
+      },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const shareRuleObject = this.selectRows.map((el) => {
-                  return {
-                    chargeObjectId: el.chargeObjectId,
-                    chargeObjectType: el.chargeObjectType,
-                    floorNo: el.floorNo,
-                    id: el.id,
-                    tenantId: el.tenantId,
-                  };
-                });
-                // const params =
-                await handleSetWeight({ ...this.formData.data, shareRuleObject });
+                // const shareRuleObject = this.selectRows.map((el) => {
+                //   return {
+                //     chargeObjectId: el.chargeObjectId,
+                //     chargeObjectType: el.chargeObjectType,
+                //     floorNo: el.floorNo,
+                //     id: el.id,
+                //     tenantId: el.tenantId,
+                //   };
+                // });
+                await fetch({ ...this.formData.data, shareRuleId: this.shareRuleId }, 'handleSetWeight');
                 this.$emit('refreshTable');
                 this.$emit('input', false);
               }

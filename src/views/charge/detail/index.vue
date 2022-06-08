@@ -63,7 +63,7 @@
        * @red 红冲
        * @log 日志
        * @detail 详情
-       * @invoicing 开票
+       * @invoicing 开收据
        */
       async handleEvent(type, value) {
         switch (type) {

@@ -117,6 +117,8 @@ export default {
       minWidth: 140,
       fixed: 'right',
       render: (h, { row }) => {
+        const store = vm.$store.state.menu?.buttonData || [];
+        const btnCode = store[vm.$router.currentRoute.path]?.button || [];
         return (
           <div>
             <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
@@ -126,7 +128,11 @@ export default {
               type="text"
               size="medium"
               {...vm.directives.refund}
-              disabled={row.checkStatus !== 'APPROVED' || (row.refundAmount || 0) * 1 >= row.amount * 1}
+              disabled={
+                row.checkStatus !== 'APPROVED' ||
+                (row.refundAmount || 0) * 1 >= row.amount * 1 ||
+                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+              }
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款
