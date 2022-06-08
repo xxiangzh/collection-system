@@ -48,6 +48,7 @@ const urls = {
   'charge-parking': 'chr/charge/pagePark',
   'charge-receipt-seal': 'chr/receipt/seal/page',
   'charge-receipt-list': 'chr/receipt/page',
+  'charge-receipt-invoice': 'chr/invoice/page',
   'charge-cash-manage': 'chr/charge/pageCash',
   'charge-sporadic-collect': 'chr/charge/pageOdd',
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
