@@ -18,6 +18,7 @@ const urls = {
   calPrice: 'contract/common/calContractItemTotalPrice',
   calFeePrice: 'contract/common/calContractPreviewLineTotalPrice',
   feeUpdate: 'contract/common/preview/update',
+  addChild: 'fee/product/save',
 };
 
 export default {

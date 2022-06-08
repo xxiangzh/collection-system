@@ -20,7 +20,7 @@ export const FIELD_LIST = [
   //   },
   // },
   {
-    label: '收费类型',
+    label: '业务类型',
     value: 'orderBuzCode',
     type: 'select',
     list: 'feeCategoriesTypeList',

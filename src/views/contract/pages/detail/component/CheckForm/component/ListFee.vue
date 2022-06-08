@@ -11,9 +11,11 @@
             @current-change="
               (v) => (curRowIndex = formData.data.previews.findIndex((i) => v.contractPreviewId === i.contractPreviewId))
             "
-            height="550"
+            max-height="550"
             class="dialogListFee-table-l"
             ref="singleTable"
+            show-summary
+            :summary-method="(param) => getSummaries(param, ['receivableAmount'])"
           />
         </el-col>
         <el-col :span="14">
@@ -37,8 +39,7 @@
 </template>
 
 <script lang="jsx">
-  import { formatTime, numberToFixed, deepClone, formatDecimal, debounce } from '@/utils/util';
-  import { isNum } from '@/utils/validate';
+  import { formatTime, numberToFixed, deepClone, getSummaries } from '@/utils/util';
   import Api from '../service/api';
 
   export default {
@@ -52,7 +53,6 @@
       return {
         curRowIndex: 0,
         curRowDetailIndex: null,
-        isInput: false,
         cloneData: [],
         columns: [
           {
@@ -80,12 +80,6 @@
             showOverflowTooltip: true,
             render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
           },
-          // {
-          //   label: '已缴金额',
-          //   prop: 'paidAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row, column }) => <div>{numberToFixed(row[column.property], 2)}</div>,
-          // },
           {
             label: '缴费日期',
             prop: 'payDate',
@@ -127,54 +121,40 @@
             minWidth: '100',
           },
           {
-            label: '计价方式',
-            prop: 'feeTypeText',
-            showOverflowTooltip: true,
-            minWidth: '100',
-          },
-          {
-            label: '单价(元)',
-            prop: 'price',
-            showOverflowTooltip: true,
-            minWidth: '100',
-            render: (h, { row, column }) => {
-              return <div>{row.feeType === 1 ? '-' : row[column.property]}</div>;
-            },
-          },
-          {
-            label: '用量/面积(m²)',
-            prop: 'usageOrArea',
-            showOverflowTooltip: true,
-            minWidth: '100',
-            render: (h, { $index, row, column }) => {
-              return row.feeType === 3 ? (
-                <el-form-item prop={column.property}>
-                  <el-input
-                    disabled={this.formData.data.previews[this.curRowIndex].status !== 0}
-                    value={row[column.property]}
-                    onInput={(val) => {
-                      if ((val !== '-' && isNum(val) && parseFloat(val) < 100000000) || val === '') {
-                        this.$set(row, column.property, formatDecimal(val, 2, '+'));
-                        this.isInput = !this.isInput;
-                      }
-                    }}
-                    onFocus={() => {
-                      this.curRowDetailIndex = $index;
-                    }}
-                    onBlur={(e) => {
-                      e.target.value === '' && this.$set(row, column.property, 0);
-                      this.curRowDetailIndex = null;
-                    }}
-                  />
-                </el-form-item>
-              ) : (
-                <div>{row.feeType === 1 ? '-' : row[column.property]}</div>
-              );
-            },
-          },
-          {
-            label: '金额',
+            label: '合同租金',
             prop: 'totalPrice',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '调整金额',
+            prop: 'adjustAmount',
+            showOverflowTooltip: true,
+            minWidth: '100',
+            render: (h, { row, column }) => (
+              <el-input-number
+                v-model={row[column.property]}
+                onBlur={() => {
+                  this.$set(row, column.property, row[column.property] || 0);
+                }}
+                controls={false}
+                clearable={true}
+                precision={2}
+                style={{ width: '100%' }}
+                min={-100000000}
+                max={100000000}
+              />
+            ),
+          },
+          {
+            label: '实际租金',
+            prop: 'actualTotalPrice',
+            showOverflowTooltip: true,
+            minWidth: '100',
+          },
+          {
+            label: '实际应缴',
+            prop: 'actualshouldPay',
             showOverflowTooltip: true,
             minWidth: '100',
           },
@@ -191,18 +171,9 @@
           }
         },
       },
-
-      isInput: {
-        // el-input的input事件无法加防抖，只能进行监控
-        handler: debounce(async function () {
-          this.calFeePrice(
-            this.formData.data.previews[this.curRowIndex].contractPreviewLineList[this.curRowDetailIndex],
-            this.curRowDetailIndex
-          );
-        }, 150),
-      },
     },
     methods: {
+      getSummaries,
       async feeSave() {
         try {
           await Api.baseApi(this.formData.data.previews, 'feeUpdate');
@@ -214,34 +185,6 @@
       reset() {
         this.$set(this.formData.data, 'previews', deepClone(this.cloneData));
         this.$refs.singleTable.setCurrentRow(this.formData.data.previews[this.curRowIndex]);
-      },
-      async calFeePrice(row, index) {
-        const { feeType, price, usageOrArea, contractPreviewLineId } = row;
-        if (feeType && price && usageOrArea) {
-          const { data } = await Api.baseApi(
-            {
-              feeType,
-              price,
-              usageOrArea,
-              contractPreviewLineId,
-            },
-            'calFeePrice'
-          );
-          this.$set(
-            this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index],
-            'totalPrice',
-            numberToFixed(data, 2)
-          );
-        } else {
-          this.$set(this.formData.data.previews[this.curRowIndex].contractPreviewLineList[index], 'totalPrice', '0.00');
-        }
-        this.$set(
-          this.formData.data.previews[this.curRowIndex],
-          'receivableAmount',
-          this.formData.data.previews[this.curRowIndex].contractPreviewLineList.reduce((pre, cur) => {
-            return pre.plus(Number(cur.totalPrice) || 0);
-          }, this.Big(0))
-        );
       },
     },
   };
@@ -261,6 +204,9 @@
         }
         .el-table--border {
           border: 0px;
+        }
+        .el-table__body-wrapper {
+          height: 400px;
         }
       }
     }
