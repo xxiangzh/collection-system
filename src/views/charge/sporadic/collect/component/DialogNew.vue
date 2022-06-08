@@ -46,7 +46,12 @@
             <el-radio v-permission="'CodeScanningCollection'" label="PAY_PING_PLUS_PLUS">扫码支付</el-radio>
             <el-radio v-permission="'CashCollectionButton'" label="CASH_MONEY">现金支付</el-radio>
             <el-radio v-permission="'CashCollectionButton'" label="TRANSFER">转账支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="CASH_CHINA_BANK_POS">POS支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_PAY">移动支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_BALANCE">余额支付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_PAYEE">田丁代付</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="POS_WECHAT">POS机-微信</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="POS_ALIPAY">POS机-支付宝</el-radio>
+            <el-radio v-permission="'CashCollectionButton'" label="POS_SCAN">POS机-刷卡</el-radio>
           </el-radio-group>
         </template>
       </elm-form>

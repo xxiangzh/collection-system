@@ -60,30 +60,11 @@ export const FIELD_LIST = [
       placeholder: '请输入本期读数',
     },
   },
-  {
-    label: '金额',
-    value: 'amount',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '应收金额',
-    value: 'receivableAmount',
-    type: 'inputNumber',
-    el: {
-      precision: 2,
-      controls: false,
-      min: 0,
-      placeholder: '请输入应收金额',
-    },
-  },
-  {
-    type: 'button',
-    className: 'form-item--btns',
-  },
 ];
+export const FIELD_BTN = {
+  type: 'button',
+  className: 'form-item--btns',
+}
 
 export const BTN_LIST = [
   { label: '保存', type: 'primary', event: 'save' },

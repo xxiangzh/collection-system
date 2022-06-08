@@ -154,3 +154,15 @@ export async function calProductAmount(row) {
     }
   });
 }
+
+// 获取分表列表
+export async function getSubMeterList(row) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { data } = await Api.baseApi(row, 'submeterlist');
+      resolve(data);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}

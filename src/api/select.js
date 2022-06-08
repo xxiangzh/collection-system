@@ -73,7 +73,6 @@ export default {
       method: 'post',
       data: {
         ...data,
-        orderBuzCode: '01',
       },
     });
   },

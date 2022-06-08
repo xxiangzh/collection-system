@@ -75,7 +75,12 @@
             { label: '现金', value: 'CASH_MONEY' },
             { label: '转账', value: 'TRANSFER' },
             { label: '二维码', value: 'PAY_PING_PLUS_PLUS' },
-            // { label: '支票', value: 'CHECK' },
+            { label: '移动支付', value: 'TIANDING_PAY' },
+            { label: '余额支付', value: 'TIANDING_BALANCE' },
+            { label: '田丁代付', value: 'TIANDING_PAYEE' },
+            { label: 'POS机-微信', value: 'POS_WECHAT' },
+            { label: 'POS机-支付宝', value: 'POS_ALIPAY' },
+            { label: 'POS机-刷卡', value: 'POS_SCAN' },
           ],
         },
       };

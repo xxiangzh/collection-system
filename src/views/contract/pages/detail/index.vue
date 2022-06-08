@@ -13,7 +13,8 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick>提交</el-button>
       </template>
-      <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
+      <el-button v-if="$route.path.includes('/detail/detail')" @click="btnBack">返回</el-button>
+      <el-button v-else @click="$router.replace($route.meta.activeMenu)">取消</el-button>
     </div>
 
     <el-dialog
@@ -142,20 +143,10 @@
         });
       },
       async getDetailForm() {
-        this.formList =
-          this.$route.meta.typeName === 'detail' && this.$route.query.checkStatus === 'RECHECK_APPROVED'
-            ? [1, 2, 3, 4, 5]
-            : [1, 2, 3, 4];
+        this.formList = this.$route.meta.typeName === 'detail' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
         const { data } = await CommonApi.baseApi({ contractId: this.$route.params.id }, 'contractDetail');
-        // const chargeListsObj = await CommonApi.baseApi(
-        //   data.items.map((i) => {
-        //     return { ...i, projectId: data.projectId };
-        //   }),
-        //   'listByChargeObjectList'
-        // );
         this.$set(this.formData, 'data', {
           ...data,
-          penalRatePercent: Number(this.Big(data.penalRate).times(100)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
@@ -179,6 +170,7 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
+              penalRate: `${Number(this.Big(i.penalRate).times(100))}%`,
               // chargeList: chargeListsObj.data[index],
             };
           }),
@@ -305,25 +297,70 @@
               megStr = '提交成功';
               break;
           }
-          CommonApi.baseApi(params, typeName)
-            .then(({ data }) => {
-              this.$message.success(megStr);
-              this.$route.meta.typeName === 'add'
-                ? this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`)
-                : this.$router.push(this.$route.meta.activeMenu);
-            })
-            .catch((err) => {
-              console.log(err);
-            });
+
+          const tips = '提交之后，物业项目、合同签订日期、乙方、甲方公司将不能修改，确认此操作吗？';
+          this.$confirm(tips, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            customClass: 'danger-msg',
+            center: true,
+            roundButton: true,
+            beforeClose: async (act, instance, done) => {
+              try {
+                if (act === 'confirm') {
+                  instance.confirmButtonLoading = true;
+                  CommonApi.baseApi(params, typeName)
+                    .then(({ data }) => {
+                      this.$message.success(megStr);
+                      this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`);
+                    })
+                    .catch((err) => {
+                      console.log(err);
+                    });
+                  done();
+                  instance.confirmButtonLoading = false;
+                } else {
+                  done();
+                  instance.confirmButtonLoading = false;
+                }
+              } catch (error) {
+                console.log(error);
+                instance.confirmButtonLoading = false;
+              }
+            },
+          });
         } catch (error) {
           console.log(error);
         }
       },
+      btnBack() {
+        // add => detail, back to modify
+        // list => detail, back to activeMenu
+        // modify/renew => detail, back to modify/renew
+        switch (this.$route.query.from) {
+          case 'add':
+            this.$router.replace(`${this.$route.meta.activeMenu}/detail/modify/${this.$route.params.id}`);
+            break;
+          case undefined:
+            this.$router.replace(this.$route.meta.activeMenu);
+            break;
+          default:
+            this.$router.replace(`${this.$route.meta.activeMenu}/detail/${this.$route.meta.typeName}/${this.$route.params.id}`);
+            break;
+        }
+      },
+    },
+    beforeRouteEnter(to, from, next) {
+      if (from.meta.typeName === 'add') to.query.from = from.meta.typeName;
+      next();
     },
   };
 </script>
 
 <style lang="scss" scoped>
+  ::v-deep .el-collapse-item__content {
+    padding-bottom: 0;
+  }
   .foot-operation-check {
     background: #fff;
     border: 15px solid #fff;
