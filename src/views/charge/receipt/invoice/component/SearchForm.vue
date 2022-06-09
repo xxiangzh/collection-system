@@ -48,7 +48,7 @@
               el: {
                 type: 'daterange',
                 clearable: true,
-                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                valueFormat: 'yyyy-MM-dd',
               },
             },
           ],
