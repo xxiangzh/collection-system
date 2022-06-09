@@ -210,6 +210,16 @@ export default {
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...vm.directives.voucher}
+                    on-click={() => vm.$emit('action', 'voucher', row)}
+                  >
+                    开发票
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
                   <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
                     {/* <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}> */}
                     日志
