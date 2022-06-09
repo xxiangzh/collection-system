@@ -61,7 +61,7 @@
         form: {
           isEnergy: false,
           name: '',
-          orderBuzCode: '',
+          orderBuzCode: '01',
         },
         formData: {
           ref: null,
