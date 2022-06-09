@@ -216,8 +216,5 @@ export const FIELD_LIST = [
     type: 'slot',
     required: true,
     className: 'form-col-start-1',
-    el: {
-      clearable: true,
-    },
   },
 ];
