@@ -143,6 +143,7 @@
     },
     async created() {
       this.form = deepClone({ ...this.form, ...this.updateRow });
+      this.form.feeRuleId = this.form.feeRuleId / 1 ? this.form.feeRuleId : '';
       this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       const { projectId, projectName } = await useProject();
       this.form.projectId = projectId;
