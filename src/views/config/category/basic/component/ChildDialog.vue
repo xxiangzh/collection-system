@@ -64,9 +64,14 @@
         }}</el-radio>
       </template>
       <template v-slot:form-isEnergy>
-        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
-          i.label
-        }}</el-radio>
+        <el-radio
+          v-for="(i, index) in listTypeInfo.orList"
+          :key="index"
+          v-model="form.isEnergy"
+          @change="changeIsEnergy"
+          :label="i.value"
+          >{{ i.label }}</el-radio
+        >
       </template>
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
@@ -138,7 +143,7 @@
           taxRate: '',
           unit: '',
           isEnabled: true,
-          isEnergy: false,
+          isEnergy: true,
         },
         formData: {
           ref: 'form',
@@ -156,10 +161,7 @@
       if (!this.form.isInvoice) {
         this.form.taxRate = '';
       }
-      this.listTypeInfo.feesRulesList = feesRulesListTranslators(
-        await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
-        this.form.isEnergy
-      );
+      this.getFeeRulesList();
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
     },
     mounted() {
@@ -256,6 +258,17 @@
         // this.formData.fieldList[14].show = val;
         this.getItemFromList('price').show = !val;
         this.getItemFromList('ladderPriceNum').show = val;
+      },
+      async getFeeRulesList() {
+        this.listTypeInfo.feesRulesList = feesRulesListTranslators(
+          await this.getSelectData({ apiName: 'feeRulesList', keepRest: true }),
+          this.form.isEnergy
+        );
+      },
+      async changeIsEnergy() {
+        await this.getFeeRulesList();
+        this.form.feeRuleId = '';
+        this.feeToggleStatus(this.form.feeRuleId);
       },
     },
   };
