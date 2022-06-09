@@ -211,7 +211,7 @@ export default [
         path: '/charge/receipt-layout',
         redirect: '/charge/receipt',
         meta: {
-          title: '收据管理',
+          title: '票据管理',
         },
       },
       {

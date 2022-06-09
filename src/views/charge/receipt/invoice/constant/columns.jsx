@@ -39,6 +39,38 @@ export const COLUMNS = [
     label: '开票人',
     prop: 'issueUser',
     showOverflowTooltip: true,
-  }
+  },
 ];
 
+export const COLUMNS_DETAIL = [
+  {
+    label: '收费月份',
+    prop: 'receivableMonth',
+    minWidth: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '基本费',
+    prop: 'amount',
+    minWidth: 140,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金',
+    prop: 'penal',
+    minWidth: 130,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '应收小计',
+    prop: 'totalAmount',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+];

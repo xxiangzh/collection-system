@@ -57,35 +57,35 @@
             },
           },
           ...COLUMNS.slice(3),
-          {
-            label: '操作',
-            width: 150,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.print}
-                    on-click={() => this.$emit('action', 'print', row)}
-                  >
-                    打印
-                  </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.delete}
-                    disabled={!row.isEnabled}
-                    on-click={() => this.$emit('action', 'delete', row)}
-                  >
-                    作废
-                  </el-button>
-                </div>
-              );
-            },
-          },
+          // {
+          //   label: '操作',
+          //   width: 150,
+          //   prop: 'name',
+          //   fixed: 'right',
+          //   render: (h, { row }) => {
+          //     return (
+          //       <div>
+          //         <el-button
+          //           type="text"
+          //           size="medium"
+          //           {...this.directives.print}
+          //           on-click={() => this.$emit('action', 'print', row)}
+          //         >
+          //           打印
+          //         </el-button>
+          //         <el-button
+          //           type="text"
+          //           size="medium"
+          //           {...this.directives.delete}
+          //           disabled={!row.isEnabled}
+          //           on-click={() => this.$emit('action', 'delete', row)}
+          //         >
+          //           作废
+          //         </el-button>
+          //       </div>
+          //     );
+          //   },
+          // },
         ],
       };
     },
