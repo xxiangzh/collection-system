@@ -32,7 +32,7 @@
       </el-row>
     </el-form>
     <div style="text-align: center; margin: 15px 0 -15px 0">
-      <el-button type="primary" @click="feeSave">保存</el-button>
+      <el-button type="primary" @click="feeSave">提交</el-button>
       <el-button @click="reset">重置</el-button>
     </div>
   </div>
@@ -176,8 +176,8 @@
       getSummaries,
       async feeSave() {
         try {
-          await Api.baseApi(this.formData.data.previews, 'feeUpdate');
-          this.$message.success('保存成功');
+          await Api.baseApi({ checkResult: true, contract: this.formData.data }, 'submit');
+          this.$message.success('提交成功');
         } catch (error) {
           console.log(error);
         }
