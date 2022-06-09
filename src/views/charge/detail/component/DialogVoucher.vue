@@ -60,8 +60,8 @@
           customerList: [],
         },
         form: {
-          type: '',
-          customerName: '',
+          invoiceType: '',
+          customerId: '',
         },
         formData: {
           ref: null,
@@ -69,11 +69,11 @@
           fieldList: [
             {
               label: '票据类型',
-              value: 'type',
+              value: 'invoiceType',
               type: 'select',
               list: 'voucherList',
               required: true,
-              event: 'type',
+              event: 'invoiceType',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -84,10 +84,11 @@
             },
             {
               label: '客户名称',
-              value: 'customerName',
+              value: 'customerId',
               type: 'select',
               list: 'customerList',
               required: true,
+              event: 'customerId',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -102,7 +103,7 @@
           {
             type: 'selection',
             minWidth: '50px',
-            selectable: (row) => row.residueAmount > 0 || row.isInvoice,
+            // selectable: (row) => row.isInvoice && row.residueAmount > 0,
           },
           {
             label: '收费项',
@@ -125,18 +126,19 @@
           },
           {
             label: '本次开具金额',
-            prop: 'thisAmount',
+            prop: 'amount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return (
                 <el-input-number
                   size="mini"
                   controls={false}
-                  v-model={row.thisAmount}
+                  v-model={row.amount}
                   style={{ width: '100%' }}
                   min={0}
                   max={row.residueAmount}
                   disabled={row.residueAmount <= 0}
+                  precision={2}
                 ></el-input-number>
               );
             },
@@ -150,7 +152,12 @@
             hidden: true,
             render: (h, { row }) => {
               return (
-                <el-button type="text" size="medium" on-click={() => this.handleRowClick(row)} disabled={row.residueAmount <= 0}>
+                <el-button
+                  type="text"
+                  size="medium"
+                  on-click={() => this.handleRowClick(row)}
+                  disabled={row.residueAmount <= 0 || !row.isInvoice}
+                >
                   分拆开票
                 </el-button>
               );
@@ -185,7 +192,7 @@
           this.tableData = res.data.map((i) => ({
             ...i,
             residueAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
-            thisAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
+            amount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
           }));
         });
       },
@@ -194,31 +201,50 @@
       },
       handleChange(ev, val) {
         switch (ev) {
-          case 'type':
-            console.log(val, 'val');
+          case 'invoiceType':
             Api.baseApi({ invoiceType: val, serialNoList: [this.updateRow.no] }, 'customer-list').then((res) => {
-              this.listTypeInfo.customerList = res.data;
+              this.listTypeInfo.customerList = res.data.map((i) => ({
+                value: i.sourceId,
+                label: i.name,
+                customerType: i.type,
+              }));
             });
+            break;
+          case 'customerId':
+            const selectI = this.listTypeInfo.customerList.find((i) => i.value === this.form.customerId);
+            this.form.customerName = selectI.label;
+            this.form.customerType = selectI.customerType;
             break;
           default:
             break;
         }
       },
-      handleClick(key) {
+      async handleClick(key) {
         switch (key) {
           case 'cancel':
             this.$emit('input', false);
             break;
           case 'save':
+            await this.formData.ref.validate();
             if (!this.multipleSelection.length) {
               this.$message.error('请选择收费项！');
               return false;
             }
-            const verify = this.multipleSelection.find((i) => !i.thisAmount);
+            const verify = this.multipleSelection.find((i) => !i.amount);
             if (verify) {
               this.$message.error('请输入开票金额');
               return false;
             }
+            const params = {
+              projectId: this.updateRow.projectId,
+              orderList: [
+                {
+                  head: this.form,
+                  itemList: this.multipleSelection,
+                },
+              ],
+            };
+            await Api.baseApi(params, 'voucher-issue');
             Api.baseApi({}, 'kplogin').then((res) => {
               window.open(res.data, '_blank');
             });

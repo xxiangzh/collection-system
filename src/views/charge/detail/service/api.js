@@ -10,6 +10,7 @@ const urls = {
   'customer-list': 'chr/invoice/customer/list',
   'charge-list': 'chr/invoice/charge/list',
   kplogin: 'chr/aisino/kplogin',
+  'voucher-issue': 'chr/aisino/invoice/issue',
 };
 
 export default {

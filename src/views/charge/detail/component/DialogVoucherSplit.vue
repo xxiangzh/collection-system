@@ -20,7 +20,7 @@
             <span class="operate-title">开票{{ index + 1 }} | </span>
             <el-form-item
               label="开票金额:"
-              :prop="`columns.${index}.residueAmount`"
+              :prop="`columns.${index}.amount`"
               class="operate-amount"
               :rules="[
                 {
@@ -37,7 +37,7 @@
               <el-input-number
                 size="mini"
                 :controls="false"
-                v-model="i.residueAmount"
+                v-model="i.amount"
                 style="width: '100%'"
                 placeholder="请输入开票金额"
                 :precision="2"
@@ -47,7 +47,14 @@
             </el-form-item>
           </div>
           <div>
-            <el-button type="text" icon="el-icon-delete" v-if="index > 1" @click="handleRowClick('del', index)">删除</el-button>
+            <el-button
+              type="text"
+              icon="el-icon-delete"
+              style="color: #999999"
+              v-if="index > 1"
+              @click="handleRowClick('del', index)"
+              >删除</el-button
+            >
             <el-button
               type="text"
               icon="el-icon-plus"
@@ -61,14 +68,18 @@
           <el-col :span="8">
             <el-form-item
               label="发票类型"
-              :prop="`columns.${index}.user`"
+              :prop="`columns.${index}.invoiceType`"
               :rules="{
                 required: true,
                 message: '请选择发票类型',
                 trigger: 'change',
               }"
             >
-              <el-select v-model="i.user" placeholder="请选择发票类型" @change="() => handleChange('type', i)">
+              <el-select
+                v-model="i.invoiceType"
+                placeholder="请选择发票类型"
+                @change="(val) => handleChange('invoiceType', val, i)"
+              >
                 <el-option
                   :label="item.label"
                   :value="item.value"
@@ -79,16 +90,19 @@
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="客户名称" :prop="`columns.${index}.user`" required>
+            <el-form-item
+              label="客户名称"
+              :prop="`columns.${index}.customerId`"
+              :rules="{
+                required: true,
+                message: '请选择客户名称',
+                trigger: 'change',
+              }"
+            >
               <el-select
-                v-model="i.user"
+                v-model="i.customerId"
                 placeholder="请选择客户名称"
-                :rules="{
-                  required: true,
-                  message: '请选择客户名称',
-                  trigger: 'change',
-                }"
-                @change="() => handleChange('customerName', i)"
+                @change="(val) => handleChange('customerId', val, i)"
               >
                 <el-option
                   :label="item.label"
@@ -100,34 +114,34 @@
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="纳税人识别号" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" disabled></el-input>
+            <el-form-item label="纳税人识别号" :prop="`columns.${index}.invoiceTaxIdNo`">
+              <el-input v-model="i.invoiceTaxIdNo" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="开户银行" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" disabled></el-input>
+            <el-form-item label="开户银行" :prop="`columns.${index}.invoiceBankName`">
+              <el-input v-model="i.invoiceBankName" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="开户行账号" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" disabled></el-input>
+            <el-form-item label="开户行账号" :prop="`columns.${index}.invoiceBankAccountNo`">
+              <el-input v-model="i.invoiceBankAccountNo" disabled></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
-            <el-form-item label="地址" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" disabled></el-input>
+            <el-form-item label="地址" :prop="`columns.${index}.invoiceAddress`">
+              <el-input v-model="i.invoiceAddress" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="联系电话" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" disabled></el-input>
+            <el-form-item label="联系电话" :prop="`columns.${index}.mobile`">
+              <el-input v-model="i.mobile" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="备注" :prop="`columns.${index}.user`">
-              <el-input v-model="i.user" placeholder="请输入备注"></el-input>
+            <el-form-item label="备注" :prop="`columns.${index}.remark`">
+              <el-input v-model="i.remark" placeholder="请输入备注"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -163,7 +177,15 @@
           customerList: [],
         },
         row: {
-          residueAmount: '',
+          amount: undefined,
+          invoiceType: '',
+          customerId: '',
+          invoiceTaxIdNo: '',
+          invoiceBankName: '',
+          invoiceBankAccountNo: '',
+          invoiceAddress: '',
+          invoicePhone: '',
+          remark: '',
         },
         form: { columns: [] },
         validator: (rule, value, callback) => {
@@ -191,17 +213,31 @@
           this.listTypeInfo.voucherList = data;
         });
       },
-      handleChange(ev, val) {
+      async handleChange(ev, val, row) {
+        console.log(row);
         switch (ev) {
-          case 'type':
-            Api.baseApi({ invoiceType: val.type, serialNoList: [this.updateRow.serialNo] }, 'customer-list').then((res) => {
-              this.listTypeInfo.customerList = res.data;
+          case 'invoiceType':
+            Api.baseApi({ invoiceType: val, serialNoList: [this.updateRow.serialNo] }, 'customer-list').then((res) => {
+              this.listTypeInfo.customerList = res.data.map((i) => ({
+                value: i.sourceId,
+                label: i.name,
+                customerType: i.type,
+              }));
             });
             break;
-          case 'customerName':
-            Api.baseApi({ invoiceType: val.type, serialNoList: [this.updateRow.serialNo] }, 'customer-list').then(() => {
-              // val.
+          case 'customerId':
+            const selectI = this.listTypeInfo.customerList.find((i) => i.value === val);
+            const detail = await this.getSelectData({
+              apiName: 'customerDetail',
+              format: false,
+              params: { id: selectI.value, type: selectI.customerType },
             });
+            ['invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'invoiceAddress'].forEach((i) => {
+              row[i] = detail[i];
+            });
+
+            row.customerName = selectI.label;
+            row.customerType = selectI.customerType;
             break;
           default:
             break;
@@ -223,13 +259,35 @@
             this.$emit('input', false);
             break;
           case 'save':
-            this.$refs.ruleForm.validate((valid) => {
+            this.$refs.ruleForm.validate(async (valid) => {
               if (valid) {
-                const sum = this.form.columns.reduce((t, i) => t.add(i.residueAmount), Big(0)).toNumber();
+                const sum = this.form.columns.reduce((t, i) => t.add(i.amount), Big(0)).toNumber();
                 if (sum > this.updateRow.residueAmount) {
                   this.$message.error(`拆分金额相加不可大于${this.updateRow.residueAmount}`);
                   return false;
                 }
+                console.log(this.form.columns);
+
+                const params = {
+                  projectId: this.updateRow.projectId,
+                  orderList: this.form.columns.map((i) => ({
+                    head: {
+                      customerId: i.customerId,
+                      customerName: i.customerName,
+                      customerType: i.customerType,
+                      invoiceType: i.invoiceType,
+                      remark: i.remark,
+                    },
+                    itemList: [
+                      {
+                        amount: i.amount,
+                        ...this.updateRow,
+                      },
+                    ],
+                  })),
+                };
+                console.log(params);
+                await Api.baseApi(params, 'voucher-issue');
                 Api.baseApi({}, 'kplogin').then((res) => {
                   window.open(res.data, '_blank');
                 });
@@ -257,10 +315,15 @@
     }
   }
   ::v-deep {
-    .elm-form .el-form-item__content .el-input,
-    .elm-form .el-form-item__content .el-select,
-    .elm-form .el-form-item__content .el-textarea {
-      width: 200px;
+    .elm-form {
+      .el-input,
+      .el-select,
+      .el-textarea {
+        width: 200px;
+      }
+    }
+    .el-input.is-disabled .el-input__inner {
+      color: #606266;
     }
     .operate {
       display: flex;
@@ -285,6 +348,7 @@
           padding-left: 0px;
           font-size: 15px;
           margin-top: -1px;
+          width: 120px;
         }
         .el-form-item__label {
           width: 90px !important;
@@ -294,6 +358,10 @@
         }
         .el-input-number--mini {
           line-height: 48px;
+        }
+        .el-form-item__error {
+          top: 36%;
+          left: 120px;
         }
       }
     }
