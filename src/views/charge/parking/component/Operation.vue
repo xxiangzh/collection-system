@@ -9,8 +9,8 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" @click="$emit('action', 'addCollectionRecord')" v-permission="'ADD_RECORD'">增加收款记录</el-button>
-    <el-button type="primary" v-permission="'BATCH_AUDIT'" @click="$emit('action', 'examineBatch')">批量审核</el-button>
-    <el-button @click="$emit('action', 'reExamineBatch')" v-permission="'RE_BATCH_AUDIT'">批量反审</el-button>
+    <!-- <el-button type="primary" v-permission="'BATCH_AUDIT'" @click="$emit('action', 'examineBatch')">批量审核</el-button>
+    <el-button @click="$emit('action', 'reExamineBatch')" v-permission="'RE_BATCH_AUDIT'">批量反审</el-button> -->
     <el-button @click="() => handleAction('export')" v-permission="'CREATE'">导出</el-button>
   </div>
 </template>
