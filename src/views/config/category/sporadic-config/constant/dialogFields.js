@@ -24,7 +24,7 @@ export const FIELD_LIST = [
     label: '收费项编码',
     value: 'code',
     type: 'input',
-    required: false,
+    required: true,
     el: {
       clearable: true,
     },
@@ -106,6 +106,15 @@ export const FIELD_NEW_TYPE = [
   {
     label: '收费类别',
     value: 'name',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收费类别编码',
+    value: 'code',
     type: 'input',
     required: true,
     el: {
