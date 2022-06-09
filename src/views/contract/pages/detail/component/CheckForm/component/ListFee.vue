@@ -122,7 +122,7 @@
           },
           {
             label: '合同租金',
-            prop: 'totalPrice',
+            prop: 'price',
             showOverflowTooltip: true,
             minWidth: '100',
           },
