@@ -115,12 +115,15 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 110,
+      minWidth: 80,
       fixed: 'right',
       render: (h, { row }) => {
         return (
           <div>
-            <el-button
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+              日志
+            </el-button>
+            {/* <el-button
               type="text"
               size="medium"
               {...vm.directives.audit}
@@ -129,8 +132,8 @@ export default {
               class="mr-5"
             >
               审核
-            </el-button>
-            <el-dropdown trigger="click">
+            </el-button> */}
+            {/* <el-dropdown trigger="click">
               <el-button type="text">
                 更多<i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
@@ -165,13 +168,8 @@ export default {
                     红冲
                   </el-button>
                 </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
-                    日志
-                  </el-button>
-                </el-dropdown-item>
               </el-dropdown-menu>
-            </el-dropdown>
+            </el-dropdown> */}
           </div>
         );
       },

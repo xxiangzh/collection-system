@@ -214,4 +214,8 @@ export default {
     // 添加收款记录
     directives: [{ name: 'permission', value: 'ADD_RECORD' }],
   },
+  voucher: {
+    // 开发票
+    directives: [{ name: 'permission', value: 'VOUCHER' }],
+  },
 };
