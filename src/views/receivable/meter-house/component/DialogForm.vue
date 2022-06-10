@@ -83,7 +83,7 @@
     async created() {
       this.form = { ...this.form, ...this.updateRow };
       this.formData.fieldList =
-        this.form.source === 'import'
+        this.form.source !== 'import'
           ? [
               ...FIELD_LIST,
               {
@@ -103,6 +103,7 @@
                   controls: false,
                   min: 0,
                   placeholder: '请输入应收金额',
+                  disabled: true,
                 },
               },
               FIELD_BTN,
