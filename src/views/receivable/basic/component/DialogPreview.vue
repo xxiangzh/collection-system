@@ -58,9 +58,7 @@
           chargeObjectType,
           projectId: useProject().projectId,
         };
-        const {
-          data: { contentHtml },
-        } = await fetch(this.params, 'paymentNoticePreview');
+        const { contentHtml } = await fetch(this.params, 'paymentNoticePreview');
         this.htmlContent = contentHtml;
         this.loading = false;
       },

@@ -132,6 +132,11 @@ export default {
     state: 'checkStatusEnums',
     option: {},
   },
+  CHBZCD: {
+    commit: 'SET_COLLECT_TYPE_ENUMS',
+    state: 'collectTypeEnums',
+    option: {},
+  },
   COFMST: {
     commit: 'SET_CONFIRM_STATUS_ENUMS',
     state: 'confirmStatusEnums',
