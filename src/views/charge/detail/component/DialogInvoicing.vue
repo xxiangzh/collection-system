@@ -165,8 +165,9 @@
                   };
                 }),
             };
-            await fetch(params, 'charge-detail');
+            await fetch(params, 'create-receipt');
             this.getTableData();
+            this.$message.success('操作成功');
             this.$emit('input', false);
             break;
           default:
