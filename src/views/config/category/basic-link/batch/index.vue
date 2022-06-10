@@ -201,24 +201,20 @@
               label: '终止时间',
               prop: 'effectEndDate',
               width: 190,
-              render: (h, { row }) => {
-                return !row.isEnergy ? (
-                  <el-date-picker
-                    v-model={row.effectEndDate}
-                    type="date"
-                    style={{ width: '100%' }}
-                    valueFormat="yyyy-MM-dd"
-                    placeholder="选择终止时间"
-                    picker-options={{
-                      disabledDate: (time) => {
-                        return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
-                      },
-                    }}
-                  />
-                ) : (
-                  <span>-</span>
-                );
-              },
+              render: (h, { row }) => (
+                <el-date-picker
+                  v-model={row.effectEndDate}
+                  type="date"
+                  style={{ width: '100%' }}
+                  valueFormat="yyyy-MM-dd"
+                  placeholder="选择终止时间"
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
+                    },
+                  }}
+                />
+              ),
             },
             {
               label: '操作',

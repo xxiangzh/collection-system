@@ -197,7 +197,7 @@
             prop: 'effectEndDate',
             width: 190,
             render: (h, { row }) => {
-              return (row.editStatus && !row.isEnergy) || (row.editMagnificationStatus && !row.isEnergy) ? (
+              return row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
                   v-model={row.effectEndDate}
                   type="date"
@@ -211,7 +211,7 @@
                   }}
                 />
               ) : (
-                <span>{!row.isEnergy ? row.effectEndDate : '-'}</span>
+                <span>{row.effectEndDate}</span>
               );
             },
           },
