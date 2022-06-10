@@ -5,7 +5,7 @@
       <page-table @action="handleEvent" />
     </div>
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
-    <!-- <dialog-product @action="handleEvent" :dialogData="dialogProductData" /> -->
+    <dialog-product @action="handleEvent" :dialogData="dialogProductData" />
   </div>
 </template>
 
@@ -13,21 +13,21 @@
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
   import DialogPreview from './component/DialogPreview.vue';
-  // import DialogProduct from './component/DialogProduct.vue';
+  import DialogProduct from './component/DialogProduct.vue';
 
   export default {
     components: {
       SearchForm,
       pageTable,
       DialogPreview,
-      // DialogProduct,
+      DialogProduct,
     },
     data() {
       return {
-        // dialogProductData: {
-        //   show: false,
-        //   data: {},
-        // },
+        dialogProductData: {
+          show: false,
+          data: {},
+        },
         previewData: {
           show: false,
         },
@@ -41,10 +41,10 @@
        */
       async handleEvent(type, value) {
         switch (type) {
-          // case 'productNamesDetail':
-          //   this.dialogProductData.data = value;
-          //   this.dialogProductData.show = true;
-          //   break;
+          case 'productNamesDetail':
+            this.dialogProductData.data = value;
+            this.dialogProductData.show = true;
+            break;
           case 'print':
             const url = this.$router.resolve({
               name: 'template',
