@@ -42,17 +42,15 @@
           />
         </template>
         <template v-slot:form-payChannel>
-          <el-radio-group v-model="formData.data.payChannel">
-            <el-radio v-permission="'CodeScanningCollection'" label="PAY_PING_PLUS_PLUS">扫码支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="CASH_MONEY">现金支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="TRANSFER">转账支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_PAY">移动支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_BALANCE">余额支付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="TIANDING_PAYEE">田丁代付</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="POS_WECHAT">POS机-微信</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="POS_ALIPAY">POS机-支付宝</el-radio>
-            <el-radio v-permission="'CashCollectionButton'" label="POS_SCAN">POS机-刷卡</el-radio>
-          </el-radio-group>
+          <el-select v-model="formData.data.payChannel" style="width: 240px">
+            <el-option
+              v-for="{ label, value, permission } in listTypeInfo.payChannelList"
+              :label="label"
+              :value="value"
+              :key="value"
+              v-permission="permission"
+            />
+          </el-select>
         </template>
       </elm-form>
     </div>
@@ -103,7 +101,19 @@
         dialogPayData: {
           show: false,
         },
-        listTypeInfo: [],
+        listTypeInfo: {
+          payChannelList: [
+            { label: '二维码', value: 'PAY_PING_PLUS_PLUS', permission: 'CodeScanningCollection' },
+            { label: '现金', value: 'CASH_MONEY', permission: 'CashCollectionButton' },
+            { label: '转账', value: 'TRANSFER', permission: 'CashCollectionButton' },
+            { label: '移动支付', value: 'TIANDING_PAY', permission: 'CashCollectionButton' },
+            { label: '余额支付', value: 'TIANDING_BALANCE', permission: 'CashCollectionButton' },
+            { label: '田丁代付', value: 'TIANDING_PAYEE', permission: 'CashCollectionButton' },
+            { label: 'POS机-微信', value: 'POS_WECHAT', permission: 'CashCollectionButton' },
+            { label: 'POS机-支付宝', value: 'POS_ALIPAY', permission: 'CashCollectionButton' },
+            { label: 'POS机-刷卡', value: 'POS_SCAN', permission: 'CashCollectionButton' },
+          ],
+        },
         formData: {
           ref: null,
           data: {
