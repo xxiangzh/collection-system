@@ -211,6 +211,7 @@
               return (
                 <span>
                   <el-InputNumber
+                    disabled
                     style={'width: 100%'}
                     min={0}
                     precision={2}
