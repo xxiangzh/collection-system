@@ -50,11 +50,18 @@ export default {
           return (
             <div>
               <span>{row.customerName}</span>&nbsp;
-              <el-popover trigger="hover">
-                <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
-                  <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
-                  <el-table-column width="120" property="phone" label="手机号"></el-table-column>
-                </el-table>
+              <el-popover
+                trigger="click"
+                on-show={() => {
+                  vm.$set(row, 'show', true);
+                }}
+              >
+                {row.show ? (
+                  <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
+                    <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+                    <el-table-column width="120" property="phone" label="手机号"></el-table-column>
+                  </el-table>
+                ) : null}
                 <i class="el-icon-tickets pointer" slot="reference"></i>
               </el-popover>
             </div>
