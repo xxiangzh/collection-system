@@ -151,6 +151,13 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '是否能耗',
+    value: 'isEnergy',
+    type: 'slot',
+    required: true,
+    className: 'form-col-start-1',
+  },
+  {
     label: '收费计算方式',
     value: 'feeRuleId',
     type: 'select',
@@ -209,12 +216,5 @@ export const FIELD_LIST = [
     type: 'slot',
     className: 'form-col-start-1',
     required: true,
-  },
-  {
-    label: '是否能耗',
-    value: 'isEnergy',
-    type: 'slot',
-    required: true,
-    className: 'form-col-start-1',
   },
 ];
