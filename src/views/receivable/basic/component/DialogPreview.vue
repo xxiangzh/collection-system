@@ -71,7 +71,7 @@
             const { no } = await fetch(this.params, 'paymentNoticeGenerate');
             this.no = no;
             this.$message.success('生成成功');
-            this.$emit('input', false);
+            // this.$emit('input', false);
             break;
           case 'push':
             await fetch({ no: this.no }, 'paymentNoticePush');
