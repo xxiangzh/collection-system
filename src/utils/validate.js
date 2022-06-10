@@ -47,7 +47,6 @@ function isLicenseNo(str) {
 }
 // 新能原车牌校验
 export const isValidPlateNo = (rule, value, callback) => {
-  console.log();
   if (value.length === 8 && !_isEnergyNumber(value)) {
     // 非新能源车牌校验
     callback(new Error('非新能源车牌，请重新输入！'));

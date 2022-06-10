@@ -103,7 +103,7 @@
           {
             type: 'selection',
             minWidth: '50px',
-            // selectable: (row) => row.isInvoice && row.residueAmount > 0,
+            selectable: (row) => row.isInvoice && row.residueAmount > 0,
           },
           {
             label: '收费项',
@@ -137,7 +137,7 @@
                   style={{ width: '100%' }}
                   min={0}
                   max={row.residueAmount}
-                  disabled={row.residueAmount <= 0}
+                  disabled={row.residueAmount <= 0 || !row.isInvoice}
                   precision={2}
                 ></el-input-number>
               );
@@ -244,10 +244,11 @@
                 },
               ],
             };
-            await Api.baseApi(params, 'voucher-issue');
-            Api.baseApi({}, 'kplogin').then((res) => {
-              window.open(res.data, '_blank');
-            });
+            const { data } = await Api.baseApi(params, 'voucher-issue');
+            window.open(data, '_blank');
+            // Api.baseApi({}, 'kplogin').then((res) => {
+            //   window.open(res.data, '_blank');
+            // });
             break;
           default:
             break;

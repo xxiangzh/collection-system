@@ -130,8 +130,8 @@
           </el-col>
 
           <el-col :span="8">
-            <el-form-item label="地址" :prop="`columns.${index}.invoiceAddress`">
-              <el-input v-model="i.invoiceAddress" disabled></el-input>
+            <el-form-item label="地址" :prop="`columns.${index}.address`">
+              <el-input v-model="i.address" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -183,7 +183,7 @@
           invoiceTaxIdNo: '',
           invoiceBankName: '',
           invoiceBankAccountNo: '',
-          invoiceAddress: '',
+          address: '',
           invoicePhone: '',
           remark: '',
         },
@@ -232,7 +232,7 @@
               format: false,
               params: { id: selectI.value, type: selectI.customerType },
             });
-            ['invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'invoiceAddress'].forEach((i) => {
+            ['invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'address'].forEach((i) => {
               row[i] = detail[i];
             });
 
@@ -287,10 +287,11 @@
                   })),
                 };
                 console.log(params);
-                await Api.baseApi(params, 'voucher-issue');
-                Api.baseApi({}, 'kplogin').then((res) => {
-                  window.open(res.data, '_blank');
-                });
+                const { data } = await Api.baseApi(params, 'voucher-issue');
+                window.open(data, '_blank');
+                // Api.baseApi({}, 'kplogin').then((res) => {
+                //   window.open(res.data, '_blank');
+                // });
               }
             });
             break;
