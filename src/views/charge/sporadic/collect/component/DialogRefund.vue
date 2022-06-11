@@ -275,9 +275,10 @@
             this.$emit('input', false);
             break;
           case 'save':
-            // if (this.checkRefundAmount()) {
-            //   return;
-            // }
+            if (this.formData.data.refundAmount * 1 <= 0) {
+              this.$message.warning('退款金额必须大于0');
+              return;
+            }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 const params = {

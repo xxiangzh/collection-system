@@ -24,10 +24,12 @@ export const OR_NUM = {
   1: {
     label: '启用',
     value: 1,
+    label_1: '是',
   },
   2: {
     label: '禁用',
     value: 0,
+    label_1: '否',
   },
 };
 

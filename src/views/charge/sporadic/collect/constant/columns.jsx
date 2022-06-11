@@ -124,19 +124,14 @@ export default {
             <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
-            <el-button
-              type="text"
-              size="medium"
-              {...vm.directives.refund}
-              disabled={
+            <el-button type="text" size="medium" {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
+              退款
+            </el-button>
+            {/* disabled={
                 row.checkStatus !== 'APPROVED' ||
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
                 (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
-              }
-              on-click={() => vm.$emit('action', 'refund', row)}
-            >
-              退款
-            </el-button>
+              } */}
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
