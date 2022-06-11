@@ -5,7 +5,7 @@ const { base } = service;
 
 const urls = {
   'set-red': 'chr/charge/redHedge',
-  'charge-detail': 'chr/charge/getChargeDetails',
+  'charge-detail': 'chr/receipt/getReceiptDetails',
   'create-receipt': 'chr/receipt/create',
   'customer-list': 'chr/invoice/customer/list',
   'charge-list': 'chr/invoice/charge/list',
