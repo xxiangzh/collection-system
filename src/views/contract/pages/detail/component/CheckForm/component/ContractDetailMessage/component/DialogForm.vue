@@ -145,6 +145,7 @@
               if (valid) {
                 await Api.baseApi(this.formData.data, 'addChild');
                 this.$message.success('添加成功');
+                this.$emit('action');
                 this.$emit('input', false);
               }
             });

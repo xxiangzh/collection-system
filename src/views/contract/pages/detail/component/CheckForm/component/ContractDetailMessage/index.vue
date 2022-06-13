@@ -33,7 +33,7 @@
       :projectId="formData.data.projectId"
       :contractId="formData.data.contractId"
     />
-    <dialog-form v-if="dialogAddFeeShow" v-model="dialogAddFeeShow" :form="formData.data" />
+    <dialog-form v-if="dialogAddFeeShow" v-model="dialogAddFeeShow" :form="formData.data" @action="handleAddFee" />
   </div>
 </template>
 
@@ -270,6 +270,24 @@
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
+      async handleAddFee() {
+        this.getFeeList(this.formData.data.projectId);
+      },
+      async getFeeList(id) {
+        const multiPromise = this.getSelectData({
+          apiName: 'multiProductList',
+          params: { projectId: id },
+          keepRest: true,
+        });
+        const normalPromise = this.getSelectData({
+          apiName: 'normalProductList',
+          params: { projectId: id },
+          keepRest: true,
+        });
+        const multiFeeList = await multiPromise;
+        const normalFeeList = await normalPromise;
+        this.$set(this.formData.listTypeInfoList, 'productList', { ...multiFeeList, ...normalFeeList });
+      },
     },
     watch: {
       '$route.meta.typeName': {
@@ -287,13 +305,8 @@
         },
       },
       'formData.data.projectId': {
-        async handler(id) {
-          const list = await this.getSelectData({
-            apiName: 'productList',
-            params: { projectId: id },
-            keepRest: true,
-          });
-          this.$set(this.formData.listTypeInfoList, 'productList', list);
+        handler(id) {
+          this.getFeeList(id);
         },
       },
     },
