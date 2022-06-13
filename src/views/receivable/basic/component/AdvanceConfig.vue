@@ -124,6 +124,7 @@
 <script lang="jsx">
   import Big from 'big.js';
   import { mapActions, mapState } from 'vuex';
+  import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import Pay from './Pay.vue';
   import { fetch } from '../service/interactors.js';
@@ -261,25 +262,38 @@
       },
       // 现金支付确认
       async handleCashPay(data) {
-        await fetch(
-          {
-            chargeDetails: this.chargeDetails,
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectName: this.form.buildFloorRoom,
-            chargeObjectType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            remark: this.remark,
-            payChannel: data.payChannel,
-            payeeUser: this.userData?.userName,
-            chargeEmployeeId: this.userData?.employeeId,
-            chargeChannel: 'WEB',
-          },
-          'advancePay'
-        );
-        this.$message.success('支付成功');
-        this.dialogPayShow = false;
-        await this.getTableData();
-        this.handleCancel();
+        const loading = Loading.service({
+          lock: true,
+          text: '支付中，请稍等',
+          background: 'rgba(0, 0, 0, 0.7)',
+          fullscreen: true,
+        });
+        try {
+          await fetch(
+            {
+              chargeDetails: this.chargeDetails,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectName: this.form.buildFloorRoom,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              remark: this.remark,
+              payChannel: data.payChannel,
+              payeeUser: this.userData?.userName,
+              chargeEmployeeId: this.userData?.employeeId,
+              chargeChannel: 'WEB',
+            },
+            'advancePay'
+          );
+          setTimeout(async () => {
+            await this.getTableData();
+            loading.close();
+            this.$message.success('支付成功');
+            this.dialogPayShow = false;
+            this.handleCancel();
+          }, 2000);
+        } catch (error) {
+          loading.close();
+        }
       },
       handleCancel() {
         this.$emit('input', false);
