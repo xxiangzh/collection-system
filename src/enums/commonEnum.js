@@ -97,10 +97,6 @@ export const ISENABLEDLIST = {
 // };
 
 export const PAY_CHANNEL = {
-  PAY_PING_PLUS_PLUS: {
-    label: '扫码支付',
-    value: 'PAY_PING_PLUS_PLUS',
-  },
   CASH_MONEY: {
     label: '现金',
     value: 'CASH_MONEY',
@@ -109,8 +105,12 @@ export const PAY_CHANNEL = {
     label: '转账',
     value: 'TRANSFER',
   },
+  PAY_PING_PLUS_PLUS: {
+    label: '扫码支付',
+    value: 'PAY_PING_PLUS_PLUS',
+  },
   CASH_CHINA_BANK_POS: {
-    label: 'POS支付',
+    label: 'POS机支付',
     value: 'CASH_CHINA_BANK_POS',
   },
   CHECK: {
@@ -128,5 +128,29 @@ export const PAY_CHANNEL = {
   TRANSFER_TO_DEVELOPER: {
     label: '转开发商',
     value: 'TRANSFER_TO_DEVELOPER',
+  },
+  TIANDING_PAY: {
+    label: '移动支付',
+    value: 'TIANDING_PAY',
+  },
+  TIANDING_BALANCE: {
+    label: '余额支付',
+    value: 'TIANDING_BALANCE',
+  },
+  TIANDING_PAYEE: {
+    label: '田丁代付',
+    value: 'TIANDING_PAYEE',
+  },
+  POS_WECHAT: {
+    label: 'POS机-微信',
+    value: 'POS_WECHAT',
+  },
+  POS_ALIPAY: {
+    label: 'POS机-支付宝',
+    value: 'POS_ALIPAY',
+  },
+  POS_SCAN: {
+    label: 'POS机-刷卡',
+    value: 'POS_SCAN',
   },
 };

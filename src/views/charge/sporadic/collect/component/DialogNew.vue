@@ -79,6 +79,7 @@
   import DialogCustomer from './DialogCustomer.vue';
   import DialogPay from './DialogPay.vue';
   import { createSporadicCollect, setPay } from '../service/interactors';
+  import { PAY_CHANNEL } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogNew',
@@ -102,17 +103,12 @@
           show: false,
         },
         listTypeInfo: {
-          payChannelList: [
-            { label: '二维码', value: 'PAY_PING_PLUS_PLUS', permission: 'CodeScanningCollection' },
-            { label: '现金', value: 'CASH_MONEY', permission: 'CashCollectionButton' },
-            { label: '转账', value: 'TRANSFER', permission: 'CashCollectionButton' },
-            { label: '移动支付', value: 'TIANDING_PAY', permission: 'CashCollectionButton' },
-            { label: '余额支付', value: 'TIANDING_BALANCE', permission: 'CashCollectionButton' },
-            { label: '田丁代付', value: 'TIANDING_PAYEE', permission: 'CashCollectionButton' },
-            { label: 'POS机-微信', value: 'POS_WECHAT', permission: 'CashCollectionButton' },
-            { label: 'POS机-支付宝', value: 'POS_ALIPAY', permission: 'CashCollectionButton' },
-            { label: 'POS机-刷卡', value: 'POS_SCAN', permission: 'CashCollectionButton' },
-          ],
+          payChannelList: Object.values(PAY_CHANNEL).map((item) => {
+            return {
+              ...item,
+              permission: item.value === 'PAY_PING_PLUS_PLUS' ? 'CodeScanningCollection' : 'CashCollectionButton',
+            };
+          }),
         },
         formData: {
           ref: null,
