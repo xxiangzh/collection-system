@@ -98,18 +98,23 @@ export const COLUMNS_PRODUCT = [
     showOverflowTooltip: true,
   },
   {
-    label: '基本费',
+    label: '收据金额',
     prop: 'amount',
     showOverflowTooltip: true,
   },
-  {
-    label: '违约金',
-    prop: 'penal',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收小计',
-    prop: 'totalAmount',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '基本费',
+  //   prop: 'amount',
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '违约金',
+  //   prop: 'penal',
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '应收小计',
+  //   prop: 'totalAmount',
+  //   showOverflowTooltip: true,
+  // },
 ];

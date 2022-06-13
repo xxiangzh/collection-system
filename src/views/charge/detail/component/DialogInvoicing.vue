@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogRefundShow"
-    width="700px"
+    width="800px"
   >
     <div>
       <!-- <div class="refund-dialog-header">
@@ -26,8 +26,8 @@
         </el-table-column>
         <el-table-column prop="productName" label="收费项" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receivableMonth" label="收费月份" width="120px" show-overflow-tooltip></el-table-column>
-        <!-- <el-table-column prop="totalAmount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column> -->
-        <el-table-column prop="receiptAmount" label="收据金额" width="120px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="totalAmount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="receiptAmount" label="已开金额" width="120px" show-overflow-tooltip></el-table-column>
         <el-table-column label="剩余可开金额" width="180px">
           <template slot-scope="scope">
             <el-input-number
@@ -85,7 +85,7 @@
       ...mapActions('table', ['getTableData']),
 
       async init() {
-        const { productDetails } = (await fetch({ no: this.dialogData.no, isQueryReceipt: true }, 'charge-detail')) || [];
+        const { productDetails } = (await fetch({ serialNo: this.dialogData.no, isQueryReceipt: true }, 'charge-detail')) || [];
         if (productDetails.length > 0) {
           productDetails.forEach((el) => {
             //   el.availableAmount = el.totalAmount - el.receiptAmount;
