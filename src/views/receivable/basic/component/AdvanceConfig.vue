@@ -195,6 +195,7 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       countTotalAmount() {
         this.amount = this.data
           .reduce((pre, cur) => {
@@ -277,6 +278,7 @@
         );
         this.$message.success('支付成功');
         this.dialogPayShow = false;
+        await this.getTableData();
         this.handleCancel();
       },
       handleCancel() {
