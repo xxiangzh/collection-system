@@ -27,6 +27,10 @@
         type: Object,
         default: () => ({}),
       },
+      isLoading: {
+        type: Boolean,
+        default: false,
+      },
     },
     computed: {
       params: {
@@ -105,7 +109,7 @@
             errorDetails: '',
           },
         ],
-        isLoading: false,
+        // isLoading: false,
       };
     },
     mounted() {

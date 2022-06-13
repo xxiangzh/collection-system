@@ -35,6 +35,7 @@
       :pager-count="5"
       header-cell-class-name="headSelectCell"
       cell-class-name="selectCell"
+      @row-click="(row) => $refs.tableRef.toggleRowSelection(row)"
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
       @select="handleSelectChange"
@@ -179,6 +180,11 @@
   ::v-deep .selectCell {
     .cell .el-checkbox .el-checkbox__input .el-checkbox__inner {
       border-radius: 50%;
+    }
+  }
+  .normal-dialog {
+    ::v-deep .el-table__row {
+      cursor: pointer;
     }
   }
 </style>

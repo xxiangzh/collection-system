@@ -108,7 +108,7 @@
               },
               el: {
                 multiple: true,
-                'collapse-tags': true,
+                'collapse-tags': false,
                 clearable: true,
                 filterable: true,
               },

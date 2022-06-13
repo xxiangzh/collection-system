@@ -3,7 +3,7 @@
     <search-form @check="(params) => (searchParams = params)" />
     <div class="table-content">
       <page-operation :disableCheck="disableCheck" @action="handleCheck" />
-      <page-table :checkResult="checkResult" @action="handleTable" />
+      <page-table :checkResult="checkResult" :isLoading="loading" @action="handleTable" />
     </div>
     <!-- <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview> -->
     <!-- <no-edit-table v-if="dialogData.show" v-model="dialogData.show" :dialogData="dialogData"></no-edit-table> -->
@@ -29,6 +29,7 @@
         searchParams: {},
         selectionRow: [],
         checkResult: {},
+        loading: false,
       };
     },
     computed: {
@@ -44,14 +45,14 @@
         this.selectionRow = selectionRow;
       },
       async handleCheck() {
-        console.log(1);
         const params = {
           idList: this.selectionRow.map((item) => item.id),
           receivableMonth: this.searchParams.receivableMonth,
           projectId: this.searchParams.projectId,
         };
+        this.loading = true;
         const data = await fetch(params, 'dataCheck');
-        console.log(data, 'data');
+        this.loading = false;
         this.checkResult = data;
       },
     },

@@ -184,8 +184,8 @@
       changeFloat(flag, row) {
         if (!flag) {
           row.floatType = '';
-          row.floatLowLimit = '';
-          row.floatUpLimit = '';
+          row.floatLowLimit = null;
+          row.floatUpLimit = null;
         }
       },
       // 切换浮动方式，清空上限和下限
