@@ -76,7 +76,7 @@
           },
           {
             label: '收费类别',
-            value: 'categoryName',
+            value: 'categoryId',
             type: 'select',
             list: 'categoryList',
             defaultProps: {
@@ -144,6 +144,7 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 await Api.baseApi(this.formData.data, 'addChild');
+                this.$message.success('添加成功');
                 this.$emit('input', false);
               }
             });

@@ -56,9 +56,6 @@
                 on-click={() => {
                   this.$router.push({
                     path: `/contract/check/detail/detail/${row.contractId}`,
-                    query: {
-                      checkStatus: 'RECHECK_APPROVED',
-                    },
                   });
                 }}
               >
@@ -144,7 +141,6 @@
           {
             label: '操作',
             width: 120,
-            fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
