@@ -360,8 +360,27 @@
       changeQty(row) {
         this.tableData.map((el) => {
           if (row.id === el.id) {
-            el.referenceAmount = (el.price * el.quantity).toFixed(2);
-            el.amount = el.referenceAmount;
+            if (row.valuationType === 'LADDER') {
+              // el.amount = row.quantity * row.price;
+              const ladderPrice = JSON.parse(row?.ladderPrice || '[]');
+              // const ladderPrice = [
+              //   { start: 0, price: 100 },
+              //   { start: 3, price: 200 },
+              //   { start: 7, price: 300 },
+              // ];
+              let qty = row.quantity;
+              el.amount = ladderPrice.reduceRight((pre, cur) => {
+                if (qty >= cur.start) {
+                  const price = pre + (qty - cur.start) * cur.price;
+                  qty = cur.start;
+                  return price;
+                }
+                return pre;
+              }, 0);
+            } else {
+              el.referenceAmount = (el.price * el.quantity).toFixed(2);
+              el.amount = el.referenceAmount;
+            }
           }
           return el;
         });
@@ -391,11 +410,13 @@
                   this.$message.warning('实收金额不能小于最低收费');
                   return false;
                 }
-                if ((el.floatUpLimit || `${el.floatUpLimit}` === '0') && el.amount * 1 > el.floatUpLimit * 1) {
+                // if ((el.floatUpLimit || `${el.floatUpLimit}` === '0') && el.amount * 1 > el.floatUpLimit * 1) {
+                if (el.floatUpLimit && el.amount * 1 > el.floatUpLimit * 1) {
                   this.$message.warning(`实收金额应小于浮动上限${el.floatUpLimit}`);
                   return false;
                 }
-                if ((el.floatLowLimit || `${el.floatLowLimit}` === '0') && el.amount * 1 < el.floatLowLimit * 1) {
+                // if ((el.floatLowLimit || `${el.floatLowLimit}` === '0') && el.amount * 1 < el.floatLowLimit * 1) {
+                if (el.floatLowLimit && el.amount * 1 < el.floatLowLimit * 1) {
                   this.$message.warning(`实收金额应大于浮动下限${el.floatLowLimit}`);
                   return false;
                 }
