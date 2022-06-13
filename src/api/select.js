@@ -300,6 +300,15 @@ export default {
     });
   },
 
+  // 合同收费项列表
+  multiProductList(data) {
+    return request({
+      url: `${base}/fee/product/multi/list`,
+      method: 'post',
+      data,
+    });
+  },
+
   // 获取楼层列表
   floorList(data) {
     return request({
