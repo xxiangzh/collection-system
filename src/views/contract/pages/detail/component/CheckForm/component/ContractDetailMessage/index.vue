@@ -221,7 +221,21 @@
             render: (h, { $index, row, column }) => (
               <el-form-item
                 prop={`items.${$index}.${column.property}`}
-                rules={{ required: true, trigger: 'blur', message: `${column.label}不能为空` }}
+                rules={[
+                  { required: true, trigger: 'blur', message: `${column.label}不能为空` },
+                  {
+                    validator: (rule, value, callback) => {
+                      if (Number(value) === 0) {
+                        callback('金额不能为0');
+                      } else if (Number(value) < 0) {
+                        callback('金额不能小于0');
+                      } else {
+                        callback();
+                      }
+                    },
+                    trigger: 'blur',
+                  },
+                ]}
               >
                 <el-input-number
                   disabled={this.$route.meta.typeName === 'detail'}
@@ -230,7 +244,6 @@
                   clearable={true}
                   precision={2}
                   style={{ width: '100%' }}
-                  min={0}
                   max={100000000}
                 />
               </el-form-item>
