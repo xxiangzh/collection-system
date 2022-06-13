@@ -44,6 +44,16 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '应收月份',
+    value: 'receivableMonthStartAndEnd',
+    type: 'date',
+    hidden: true,
+    el: {
+      type: 'monthrange',
+      'value-format': 'yyyy-MM',
+    },
+  },
   // {
   //   type: 'button',
   //   className: 'form-item--btns',

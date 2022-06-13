@@ -58,9 +58,7 @@
           chargeObjectType,
           projectId: useProject().projectId,
         };
-        const {
-          data: { contentHtml },
-        } = await fetch(this.params, 'paymentNoticePreview');
+        const { contentHtml } = await fetch(this.params, 'paymentNoticePreview');
         this.htmlContent = contentHtml;
         this.loading = false;
       },
@@ -71,7 +69,7 @@
             const { no } = await fetch(this.params, 'paymentNoticeGenerate');
             this.no = no;
             this.$message.success('生成成功');
-            this.$emit('input', false);
+            // this.$emit('input', false);
             break;
           case 'push':
             await fetch({ no: this.no }, 'paymentNoticePush');

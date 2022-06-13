@@ -152,7 +152,7 @@ export const FORM_MODEL_RULES = {
   ],
 };
 
-// 减免违约金
+// 调整违约金
 export const FIELD_LIST_LIQUIDATED = [
   {
     label: '违约金',
@@ -163,7 +163,7 @@ export const FIELD_LIST_LIQUIDATED = [
     },
   },
   {
-    label: '减免金额',
+    label: '调整金额',
     value: 'deductionAmount',
     required: true,
     type: 'inputNumber',
@@ -171,7 +171,7 @@ export const FIELD_LIST_LIQUIDATED = [
       clearable: true,
       precision: 2,
       controls: false,
-      placeholder: '请输入减免金额',
+      placeholder: '请输入调整金额',
       min: 0,
     },
   },

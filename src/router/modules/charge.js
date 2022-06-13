@@ -211,7 +211,7 @@ export default [
         path: '/charge/receipt-layout',
         redirect: '/charge/receipt',
         meta: {
-          title: '收据管理',
+          title: '票据管理',
         },
       },
       {
@@ -230,6 +230,16 @@ export default [
             meta: {
               title: '收据清单',
               typeName: 'charge-receipt-list',
+              activeMenu: '/charge/receipt-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/receipt/invoice',
+            component: () => import('@/views/charge/receipt/invoice/index.vue'),
+            meta: {
+              title: '发票清单',
+              typeName: 'charge-receipt-invoice',
               activeMenu: '/charge/receipt-layout',
               isHiddenTitle: true,
             },

@@ -135,6 +135,12 @@ export default {
       },
     },
     {
+      path: '/charge/receipt/invoice',
+      meta: {
+        title: '发票清单',
+      },
+    },
+    {
       path: '/charge/receipt/seal',
       meta: {
         title: '电子印章',

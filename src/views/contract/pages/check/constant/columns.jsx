@@ -28,7 +28,7 @@ export const COLUMNS = [
   {
     label: '物业信息',
     prop: 'chargeObjectNames',
-    width: 140,
+    width: 210,
     showOverflowTooltip: true,
   },
   {
@@ -49,13 +49,13 @@ export const COLUMNS = [
     width: 140,
     showOverflowTooltip: true,
   },
-  {
-    label: '审核状态',
-    prop: 'checkStatusText',
-    width: 140,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <div>{ row.checkStatusText }</div>,
-  },
+  // {
+  //   label: '审核状态',
+  //   prop: 'checkStatusText',
+  //   width: 140,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <div>{ row.checkStatusText }</div>,
+  // },
   {
     label: '起止日期',
     width: 200,

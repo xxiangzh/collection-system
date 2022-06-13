@@ -30,6 +30,10 @@
               </template>
               <div class="collapse-content">
                 <div v-if="i.isGeneral || i.isEnergy">
+                  <div class="mb-20" v-if="!i.isGeneral && i.arrears"
+                    ><span class="mr-20 collapse-content-label">欠款</span>
+                    <span class="waring-color">{{ i.arrears }} 元</span></div
+                  >
                   <el-form-item label="预缴金额" class="advanceConfig-input pr-10">
                     <el-input-number
                       v-model="i.generalAmount"

@@ -76,6 +76,10 @@ export default {
     // 减免
     directives: [{ name: 'permission', value: 'FALSIFY_REDUCE' }],
   },
+  batchReduce: {
+    // 批量减免
+    directives: [{ name: 'permission', value: 'BATCH_REDUCE' }],
+  },
   handleUnusual: {
     // 处理异常
     directives: [{ name: 'permission', value: 'HANDLE_UNUSUAL' }],
@@ -153,6 +157,10 @@ export default {
   refund: {
     // 退款
     directives: [{ name: 'permission', value: 'REFUND' }],
+  },
+  refundDeposit: {
+    // 拥有非押金权限的退款
+    directives: [{ name: 'permission', value: 'REFUND_DEPOSIT' }],
   },
   renewal: {
     // 续签

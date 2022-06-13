@@ -21,7 +21,9 @@ const urls = {
   // 添加和删除仪表
   addRelatedMeter: 'shareRule/addRelatedMeter',
   delRelatedMeter: 'shareRule/deleteRelatedMeter',
-  handleSetWeight: 'shareRule/weight/set',
+  handleSetWeight: 'shareRule/auto/rate/set',
+  getAutoRadioSet: 'shareRule/auto/rate/query', // 获取自动计算系数设置参数
+  updateHandRate: 'shareRule/updateHandRate',
 };
 
 export default {

@@ -7,7 +7,7 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
-    <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
+    <!-- <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail> -->
     <dialog-Invoicing
       v-if="dialogInvoicingData.show"
       v-model="dialogInvoicingData.show"
@@ -24,7 +24,7 @@
   import DialogInvoicing from './component/DialogInvoicing.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
-  import DialogDetail from './component/DialogDetail.vue';
+  // import DialogDetail from './component/DialogDetail.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogVoucher from './component/DialogVoucher.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
@@ -36,7 +36,7 @@
       SearchForm,
       pageOperation,
       pageTable,
-      DialogDetail,
+      // DialogDetail,
       NoEditTable,
       DialogCheck,
       DialogInvoicing,
@@ -70,7 +70,7 @@
        * @red 红冲
        * @log 日志
        * @detail 详情
-       * @invoicing 开票
+       * @invoicing 开收据
        */
       async handleEvent(type, value) {
         switch (type) {

@@ -28,7 +28,7 @@
     </div>
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
-      <el-button type="primary" v-if="updateRow.shareRuleType === 'SHTYPE02'" @click="setRadio">设置系数</el-button>
+      <el-button type="primary" @click="setRadio">设置自动系数</el-button>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -36,7 +36,7 @@
         totalAreas || 0
       }}</span>
       ㎡
-      <div v-if="updateRow.shareRuleType === 'SHTYPE02'">
+      <div>
         | 总系数：<span class="dialog-header-num">{{ totalShareRatioBase || 0 }}</span>
       </div>
     </div>
@@ -64,7 +64,7 @@
     <radio-set-dialog
       v-if="radioVisible"
       v-model="radioVisible"
-      :selectRows="selectRows"
+      :shareRuleId="updateRow.shareRuleId"
       @refreshTable="refreshTable"
     ></radio-set-dialog>
   </el-dialog>
@@ -73,9 +73,9 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { getTableData } from '../../service/interactors';
+  import { getTableData, fetch } from '../../service/interactors';
   import { OBJECT_LIST } from '../../constant/searchFields';
-  import { COLUMNS_AREA, COLUMNS_HOME, COLUMNS_LIST_USAGE } from '../../constant/dialogColumns';
+  import columnsObj from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
   import RadioSetDialog from './RadioSetDialog.vue';
 
@@ -116,7 +116,8 @@
           fieldList: OBJECT_LIST,
         },
         /* ---------------------- table 相关 ---------------------*/
-        selectRows: [],
+        // selectRows: [],
+        handNewRate: 0,
         tableData: [],
         total: 0,
         totalAreas: 0,
@@ -129,18 +130,29 @@
     watch: {
       'updateRow.shareRuleType': {
         handler(val) {
+          if (!val) return;
+          this.columns = [...columnsObj.COLUMNS];
           switch (val) {
-            case 'SHTYPE03': // 按户分摊"
-            case 'SHTYPE02': // 按系数分摊
-              this.columns = [...COLUMNS_HOME];
-              break;
+            // case 'SHTYPE03': // 按户分摊"
+            // case 'SHTYPE02': // 按系数分摊
+            //   this.columns = [...columnsObj.COLUMNS];
+            //   break;
 
             case 'SHTYPE01': // 按面积分摊
-              console.log('SHTYPE01');
-              this.columns = [...COLUMNS_AREA];
+              const areaItem = {
+                label: '建筑面积',
+                prop: 'buildArea',
+                showOverflowTooltip: true,
+              };
+              this.columns.splice(3, 0, areaItem);
               break;
             case 'SHTYPE04': // 按户表用量分摊
-              this.columns = [...COLUMNS_LIST_USAGE];
+              const useAgeItem = {
+                label: '用量',
+                prop: 'buildArea',
+                showOverflowTooltip: true,
+              };
+              this.columns.splice(3, 0, useAgeItem);
               break;
 
             default:
@@ -165,6 +177,7 @@
       },
     },
     mounted() {
+      columnsObj.sendThis(this);
       this.init();
     },
     methods: {
@@ -189,7 +202,11 @@
         this.isLoading = true;
         const { records, total, totalAreas, totalShareRatioBase } = await getTableData(params, 'getRelatedObjPage');
         this.isLoading = false;
-        this.tableData = records;
+        // this.tableData = records;
+        this.tableData = records.map((el) => {
+          el.isEdit = false;
+          return el;
+        });
         this.total = total;
         this.totalAreas = totalAreas;
         this.totalShareRatioBase = totalShareRatioBase;
@@ -205,14 +222,22 @@
 
         this.getTableList();
       },
-
-      // 勾选框
-      handleSelectRow(selection) {
-        this.selectRows = selection;
+      async handleRate(row) {
+        console.log(row, 'row');
+        await fetch(
+          {
+            chargeObjectId: row.chargeObjectId,
+            chargeObjectType: row.chargeObjectType,
+            shareRuleId: row.shareRuleId,
+            handRate: this.handNewRate,
+          },
+          'updateHandRate'
+        );
+        this.getTableList();
       },
 
       setRadio() {
-        this.selectRows = this.tableData;
+        // this.selectRows = this.tableData;
         this.radioVisible = true;
       },
 

@@ -68,7 +68,7 @@
           <span>{{
             scope.row.lineType === '基本费'
               ? Big(scope.row.productPayableAmount).minus(scope.row.originalProductAmount).toNumber().toFixed(2)
-              : '0.00'
+              : scope.row.penalDeductionAmount
           }}</span>
         </template>
       </el-table-column>

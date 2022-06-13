@@ -25,6 +25,8 @@ const urls = {
   reduction: 'penal/reduction',
   // 应收总揽详情
   detail: 'contract/common/overView2/contractOverViewDetail',
+  // 预收余额退款
+  withdraw: 'chr/advanceaccount/withdraw/contract',
 };
 
 export default {

@@ -90,7 +90,7 @@ export const FIELD_LIST = [
     label: '收费项编码',
     value: 'code',
     type: 'input',
-    required: false,
+    required: true,
     el: {
       clearable: true,
     },
@@ -149,6 +149,13 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
     },
+  },
+  {
+    label: '是否能耗',
+    value: 'isEnergy',
+    type: 'slot',
+    required: true,
+    className: 'form-col-start-1',
   },
   {
     label: '收费计算方式',

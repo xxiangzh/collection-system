@@ -7,11 +7,23 @@
       :field-list="fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
-      @handleEvent="handleEvent"
       inline
       label-width="140px"
       label-position="top"
     >
+      <template v-slot:form-businessEmployeeName>
+        <el-autocomplete
+          style="width: 100%"
+          :disabled="$route.meta.typeName === 'detail'"
+          :value="formData.data.businessEmployeeName"
+          @input="(val) => $set(formData.data, 'businessEmployeeName', val)"
+          :fetch-suggestions="businessEmployeeSelect"
+          @select="formData.ref.SettlementTerms.validateField('businessEmployeeName')"
+          placeholder="请输入业务员"
+          :trigger-on-focus="false"
+          :clearable="true"
+        />
+      </template>
       <template v-slot:form-rentDateMonth>
         <div style="display: flex">
           <el-input
@@ -119,20 +131,21 @@
             const PromisePartaDetailsData = Api.coreApi({ id }, 'partaDetails');
             const employeeData = await PromiseEmployeeData;
             const partaDetailsData = await PromisePartaDetailsData;
-            this.listTypeInfoList.employeeList = employeeData.data;
+            this.listTypeInfoList.employeeList = employeeData.data.map((i) => {
+              return { ...i, value: i.name };
+            });
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               partaCompanyId: partaDetailsData.data.parentId,
               partaCompanyName: partaDetailsData.data.parentName,
-              // businessEmployeeId: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
+              // businessEmployeeName: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
             });
           } else {
-            this.listTypeInfoList.employeeList = [];
+            this.listTypeInfoList.employeeList = undefined;
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               partaCompanyId: '',
               partaCompanyName: '',
-              businessEmployeeId: '',
               businessEmployeeName: '',
             });
           }
@@ -170,6 +183,18 @@
             el: { ...item.el, disabled: true },
           };
         });
+      } else if (this.$route.meta.typeName === 'renew' || this.$route.meta.typeName === 'modify') {
+        // 如果是续签或者变更时
+        const disabledProps = new Set(['partaCompanyName']);
+        this.fieldList = deepClone(this.fieldList).map((item) => {
+          if (disabledProps.has(item.value)) {
+            item.el = {
+              ...item.el,
+              disabled: true,
+            };
+          }
+          return item;
+        });
       }
 
       if (this.$route.meta.typeName === 'update') {
@@ -179,44 +204,37 @@
 
       if (this.formData.data.projectId) {
         const { data } = await Api.coreApi({ projectId: this.formData.data.projectId }, 'employeeList');
-        this.$set(this.listTypeInfoList, 'employeeList', data);
+        this.$set(
+          this.listTypeInfoList,
+          'employeeList',
+          data.map((i) => {
+            return { ...i, value: i.name };
+          })
+        );
       }
     },
     methods: {
       showAutoRenewTerm(val) {
-        const len = FIELD_LIST_DETAIL_MESSAGE.length;
-        this.$set(
-          this.fieldList,
-          len,
-          val
-            ? {
-                label: '续约时长',
-                value: 'autoRenewTerm',
-                type: 'slot',
-                required: true,
-              }
-            : {
-                label: '',
-                value: '',
-              }
-        );
+        const newList = [
+          {
+            label: '续约时长',
+            value: 'autoRenewTerm',
+            type: 'slot',
+            required: true,
+          },
+          {
+            label: '',
+            value: '',
+          },
+        ];
+        this.$set(this, 'fieldList', val ? [...FIELD_LIST_DETAIL_MESSAGE, ...newList] : FIELD_LIST_DETAIL_MESSAGE);
         this.$nextTick(() => this.formData.ref.SettlementTerms.clearValidate());
       },
-      /**
-       * @businessEmployeeId 选择业务员，传businessEmployeeName
-       */
-      handleEvent(ev, val) {
-        switch (ev) {
-          case 'businessEmployeeId':
-            this.$set(
-              this.formData.data,
-              'businessEmployeeName',
-              val ? this.listTypeInfoList.employeeList.find((i) => i.id === val).name : ''
-            );
-            break;
-          default:
-            break;
-        }
+      // 业务员输入时匹配
+      async businessEmployeeSelect(queryString, cb) {
+        const currentList = this.listTypeInfoList.employeeList?.length > 0 ? this.listTypeInfoList.employeeList : [];
+        const results = queryString ? currentList.filter((i) => i.name.indexOf(queryString) !== -1) : currentList;
+        cb(results);
       },
     },
   };

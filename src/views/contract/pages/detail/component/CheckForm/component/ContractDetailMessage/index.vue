@@ -11,6 +11,9 @@
           >
         </div>
       </el-tooltip>
+      <el-button :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId" @click="dialogAddFeeShow = true"
+        >+ 添加收费项</el-button
+      >
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
     <el-form :ref="formData.ref.ContractDetailMessage" :model="formData.data">
@@ -30,22 +33,20 @@
       :projectId="formData.data.projectId"
       :contractId="formData.data.contractId"
     />
+    <dialog-form v-if="dialogAddFeeShow" v-model="dialogAddFeeShow" :form="formData.data" />
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { diffDate, numberToFixed, formatDecimal } from '@/utils/util';
-  import { isNum } from '@/utils/validate';
+  import { diffDate, multipliedByHundred } from '@/utils/util';
   import { CALCULATE_WAY } from '../../constant/fields';
   import AddChild from './component/AddChild.vue';
-  import Api from '../../service/api';
+  import DialogForm from './component/DialogForm.vue';
 
   export default {
     // 合同详细信息
-    components: {
-      AddChild,
-    },
+    components: { AddChild, DialogForm },
     props: {
       formData: {
         default: {},
@@ -54,6 +55,7 @@
     data() {
       return {
         dialogShow: false,
+        dialogAddFeeShow: false,
         selectArr: [],
         productList: {},
         columns: [],
@@ -79,12 +81,14 @@
                 <el-select
                   disabled={this.$route.meta.typeName === 'detail'}
                   type="text"
-                  value={row[column.property]}
+                  v-model={row[column.property]}
                   placeholder="请选择收费项目"
                   filterable={true}
-                  clearable={true}
                   onInput={(val) => {
-                    this.$set(row, column.property, val);
+                    const { price, penaltyRatio } = this.formData.listTypeInfoList.productList[val];
+                    this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
+                    this.$set(row, 'price', price);
+                    this.$set(row, 'feeType', 4);
                   }}
                 >
                   {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
@@ -102,7 +106,7 @@
           },
           {
             label: '起租日期',
-            width: 170,
+            width: 190,
             prop: 'startDate',
             render: (h, { $index, row, column }) => (
               <el-form-item
@@ -141,7 +145,7 @@
           },
           {
             label: '到租日期',
-            width: 170,
+            width: 190,
             prop: 'endDate',
             render: (h, { $index, row, column }) => (
               <el-form-item
@@ -192,15 +196,7 @@
                 prop={`items.${$index}.${column.property}`}
                 rules={{ required: true, message: `请选择${column.label}` }}
               >
-                <el-select
-                  value={row[column.property]}
-                  disabled={this.$route.meta.typeName === 'detail'}
-                  onChange={(val) => {
-                    this.$set(row, column.property, val);
-                    this.$set(row, 'totalPrice', '');
-                    this.$set(row, 'usageOrArea', row.feeType !== 2 ? '' : row.buildArea ? row.buildArea : row.usageOrArea);
-                  }}
-                >
+                <el-select v-model={row[column.property]} disabled={this.$route.meta.typeName === 'detail'}>
                   {CALCULATE_WAY.map((item) => (
                     <el-option label={item.label} value={item.value} />
                   ))}
@@ -215,126 +211,30 @@
             ),
           },
           {
-            label: '单价',
-            prop: 'price',
-            width: 150,
-            render: (h, { $index, row, column }) => {
-              if (row.feeType === 1) this.$set(row, column.property, '');
-              return row.feeType !== 1 ? (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
-                  <el-input
-                    disabled={this.$route.meta.typeName === 'detail'}
-                    type="text"
-                    value={row[column.property]}
-                    onBlur={(e) =>
-                      this.$set(
-                        row,
-                        column.property,
-                        numberToFixed(
-                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
-                          2
-                        )
-                      )
-                    }
-                    onInput={(val) => {
-                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
-                        this.$set(this.formData.data.items[$index], column.property, formatDecimal(val, 2, '+'));
-                        this.calPrice(row, $index);
-                      }
-                    }}
-                  />
-                </el-form-item>
-              ) : (
-                <div>-</div>
-              );
-            },
-            renderHeader: (h, { column }) => (
-              <div>
-                <span style="color: red">* </span>
-                <span>{column.label}</span>
-              </div>
-            ),
-          },
-          {
-            label: '用量/面积(m²)',
-            prop: 'usageOrArea',
-            width: 150,
-            render: (h, { $index, row, column }) => {
-              return row.feeType === 2 ? (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
-                  <el-input
-                    disabled={this.$route.meta.typeName === 'detail'}
-                    value={row[column.property]}
-                    onBlur={(e) =>
-                      this.$set(
-                        row,
-                        column.property,
-                        numberToFixed(
-                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
-                          2
-                        )
-                      )
-                    }
-                    onInput={(val) => {
-                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
-                        this.$set(this.formData.data.items[$index], column.property, formatDecimal(val, 2, '+'));
-                        this.calPrice(row, $index);
-                      }
-                    }}
-                  />
-                </el-form-item>
-              ) : (
-                <div>-</div>
-              );
-            },
-            renderHeader: (h, { column }) => (
-              <div>
-                <span style="color: red">* </span>
-                <span>{column.label}</span>
-              </div>
-            ),
+            label: '违约金比例',
+            width: 100,
+            prop: 'penalRate',
           },
           {
             label: '金额',
-            prop: 'totalPrice',
-            render: (h, { $index, row, column }) => {
-              if (row.feeType === 3) this.$set(row, column.property, '');
-              return row.feeType !== 3 ? (
-                <el-form-item
-                  prop={`items.${$index}.${column.property}`}
-                  rules={{ required: true, message: `${column.label}不能为空` }}
-                >
-                  <el-input
-                    disabled={this.$route.meta.typeName === 'detail' || row.feeType === 2}
-                    type="text"
-                    value={row[column.property]}
-                    onBlur={(e) =>
-                      this.$set(
-                        row,
-                        column.property,
-                        numberToFixed(
-                          !e.target.value ? e.target.value : Number(e.target.value) === 0 ? 0 : parseFloat(e.target.value),
-                          2
-                        )
-                      )
-                    }
-                    onInput={(val) => {
-                      if ((isNum(val) && parseFloat(val) < 100000000) || val === '') {
-                        this.$set(row, column.property, formatDecimal(val, 2, '+'));
-                      }
-                    }}
-                  />
-                </el-form-item>
-              ) : (
-                <div>-</div>
-              );
-            },
+            prop: 'price',
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`items.${$index}.${column.property}`}
+                rules={{ required: true, trigger: 'blur', message: `${column.label}不能为空` }}
+              >
+                <el-input-number
+                  disabled={this.$route.meta.typeName === 'detail'}
+                  v-model={row[column.property]}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  min={0}
+                  max={100000000}
+                />
+              </el-form-item>
+            ),
             renderHeader: (h, { column }) => (
               <div>
                 <span style="color: red">* </span>
@@ -354,7 +254,7 @@
           ...val.map((i, index) => {
             return {
               ...i,
-              feeType: 1,
+              feeType: 4,
               startDate: this.formData.data.startDate,
               endDate: this.formData.data.endDate,
               termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
@@ -367,28 +267,8 @@
       },
       async del() {
         const arr = this.formData.data.items.filter((item) => !new Set(this.selectArr.map((i) => i.uIndex)).has(item.uIndex));
-        // await Api.baseApi(
-        //   this.selectArr.map((item) => item.id),
-        //   'deleteItemId'
-        // );
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
-      },
-      async calPrice(row, index) {
-        const { feeType, price, usageOrArea } = row;
-        if (feeType && price && usageOrArea) {
-          const { data } = await Api.baseApi(
-            {
-              feeType,
-              price,
-              usageOrArea,
-            },
-            'calPrice'
-          );
-          this.$set(this.formData.data.items[index], 'totalPrice', numberToFixed(data, 2));
-        } else {
-          this.$set(this.formData.data.items[index], 'totalPrice', 0.0);
-        }
       },
     },
     watch: {
@@ -411,6 +291,7 @@
           const list = await this.getSelectData({
             apiName: 'productList',
             params: { projectId: id },
+            keepRest: true,
           });
           this.$set(this.formData.listTypeInfoList, 'productList', list);
         },

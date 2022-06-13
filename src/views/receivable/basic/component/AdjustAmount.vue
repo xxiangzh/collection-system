@@ -129,9 +129,9 @@
         dialogVisible: true,
         listTypeInfo: {},
         form: {
-          amount: undefined, // 减免金额
+          amount: undefined, // 调整金额
           description: '',
-          deductionAmount: undefined, // 减免违约金
+          deductionAmount: undefined, // 调整违约金
         },
         formRules: FORM_MODEL_RULES,
         formData: {

@@ -43,4 +43,9 @@ export const COLUMNS = [
     label: '状态',
     render: (h, { row }) => <span>{row.isEnable ? '启用' : '禁用'}</span>,
   },
+  {
+    label: '是否走表',
+    render: (h, { row }) => <span>{row.isUseMeterText ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
 ];

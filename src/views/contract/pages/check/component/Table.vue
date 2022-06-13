@@ -73,7 +73,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 100,
             fixed: 'right',
             render: (h, { row }) => {
               return (
@@ -86,6 +86,7 @@
                   >
                     查看
                   </el-button>
+                  {/*
                   {row.checkStatus === 'APPROVED' && (
                     <el-button
                       type="text"
@@ -112,7 +113,7 @@
                     >
                       审核
                     </el-button>
-                  )}
+                  )} */}
                   <el-button
                     type="text"
                     size="medium"
@@ -159,6 +160,9 @@
         await CommonApi.baseApi({ checkStatus: 'NOAPPROVE', contract: { contractId } }, type);
         useSearch();
       },
+    },
+    created() {
+      useSearch();
     },
   };
 </script>

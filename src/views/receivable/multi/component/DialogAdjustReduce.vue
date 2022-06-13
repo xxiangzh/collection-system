@@ -158,14 +158,14 @@
           <span style="color: #2d73da">{{ formData.data.penalUnpaidAmount }}</span> 元
         </el-form-item>
         <el-form-item
-          label="减免金额"
+          label="调整金额"
           prop="deductionAmount"
           :rules="[
-            { required: true, message: '请输入减免金额', trigger: ['blur', 'change'] },
+            { required: true, message: '请输入调整金额', trigger: ['blur', 'change'] },
             {
               validator: (rule, value, callback) => {
                 if (formData.data.deductionAmount < 0) {
-                  callback(`减免金额必须大于0`);
+                  callback(`调整金额必须大于0`);
                 } else if (formData.data.adjustAmount > Number(formData.data.penalUnpaidAmount)) {
                   callback(`下调金额不能超过${this.formData.data.penalUnpaidAmount}`);
                 } else {
@@ -178,7 +178,7 @@
         >
           <el-input
             style="width: 200px"
-            placeholder="请输入减免金额"
+            placeholder="请输入调整金额"
             :value="formData.data.deductionAmount"
             v-inputLimit="{ limit: 2, type: '+' }"
             @input="

@@ -45,8 +45,8 @@
       return {
         columns: [
           {
-            label: '合同编号',
-            prop: 'contractNo',
+            label: '合同名称',
+            prop: 'contractName',
             width: 200,
             showOverflowTooltip: true,
             render: (h, { row, column }) => (

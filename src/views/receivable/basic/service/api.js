@@ -34,6 +34,7 @@ const urls = {
   paymentNoticePreview: 'receivable/overview/normal/paymentnoticepreview',
   paymentNoticeGenerate: 'receivable/overview/normal/paymentnoticegenerate',
   paymentNoticePush: 'receivable/overview/normal/paymentnoticepush',
+  withdraw: 'chr/advanceaccount/withdraw',
 };
 
 export default {
