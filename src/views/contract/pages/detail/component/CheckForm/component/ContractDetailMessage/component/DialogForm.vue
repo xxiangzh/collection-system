@@ -95,6 +95,15 @@
             },
           },
           {
+            label: '收费项编码',
+            value: 'code',
+            type: 'input',
+            required: true,
+            el: {
+              clearable: true,
+            },
+          },
+          {
             label: '违约金比例',
             value: 'penaltyRatio',
             type: 'slot',
