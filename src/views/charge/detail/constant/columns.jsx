@@ -56,8 +56,8 @@ export default {
           >
             {row.show ? (
               <el-table data={[row]} class="table">
-                <el-table-column width="130" show-overflow-tooltip property="customerName" label="客户名称"></el-table-column>
-                <el-table-column width="120" property="customerMobile" label="手机号"></el-table-column>
+                <el-table-column show-overflow-tooltip property="customerName" label="客户名称"></el-table-column>
+                <el-table-column property="customerMobile" label="手机号"></el-table-column>
               </el-table>
             ) : null}
 

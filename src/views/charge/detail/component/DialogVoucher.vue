@@ -25,9 +25,11 @@
       :showPagination="false"
       :max-height="500"
       @selection-change="handleSelectionChange"
+      ref="multipleTable"
+      @select-all="handleSelectAll"
     />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick>开发票</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick :disabled="isTableDisabled">开发票</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
 
@@ -170,6 +172,7 @@
           uData: {},
         },
         multipleSelection: [],
+        isTableDisabled: false,
       };
     },
     computed: {
@@ -194,7 +197,22 @@
             residueAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
             amount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
           }));
+          this.$nextTick(() => {
+            this.handleSelectAll();
+          });
         });
+      },
+      handleSelectAll() {
+        this.isTableDisabled = !this.tableData.some((row) => row.isInvoice && row.residueAmount > 0);
+        if (this.isTableDisabled) {
+          this.$refs.multipleTable.clearSelection();
+        } else {
+          this.tableData.forEach((row) => {
+            if (row.isInvoice && row.residueAmount > 0) {
+              this.$refs.multipleTable.toggleRowSelection(row);
+            }
+          });
+        }
       },
       handleSelectionChange(val) {
         this.multipleSelection = val;
