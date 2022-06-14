@@ -169,7 +169,7 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
-              penalRate: `${Number(this.Big(i.penalRate).times(100))}%`,
+              penalRate: `${Number(this.Big(i.penalRate))}%`,
               // chargeList: chargeListsObj.data[index],
             };
           }),
