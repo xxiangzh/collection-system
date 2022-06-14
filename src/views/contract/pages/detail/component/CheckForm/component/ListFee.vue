@@ -131,12 +131,26 @@
             prop: 'adjustAmount',
             showOverflowTooltip: true,
             minWidth: '100',
-            render: (h, { row, column }) => {
+            render: (h, { $index, row, column }) => {
               return this.formData.data.contractStatus !== 'APPROVED' ? (
                 <el-input-number
                   v-model={row[column.property]}
                   onBlur={() => {
+                    const { actualTotalPrice, actualshouldPay } =
+                      this.cloneData[this.curRowIndex].contractPreviewLineList[$index];
                     this.$set(row, column.property, row[column.property] || 0);
+                    this.$set(row, 'actualTotalPrice', this.Big(actualTotalPrice).add(row[column.property]).toNumber() || 0);
+                    this.$set(row, 'actualshouldPay', this.Big(actualshouldPay).add(row[column.property]).toNumber() || 0);
+
+                    this.$set(
+                      this.formData.data.previews[this.curRowIndex],
+                      'receivableAmount',
+                      this.formData.data.previews[this.curRowIndex].contractPreviewLineList
+                        .reduce((pre, cur) => {
+                          return this.Big(pre).add(cur.actualshouldPay);
+                        }, this.Big(0))
+                        .toNumber()
+                    );
                   }}
                   controls={false}
                   clearable={true}
