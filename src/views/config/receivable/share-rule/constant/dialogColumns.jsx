@@ -50,7 +50,6 @@ export default {
                 vm.handNewRate = value;
               }}
               controls={false}
-              max={1}
               min={0}
               style={{
                 display: 'flex',
