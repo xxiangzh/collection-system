@@ -265,7 +265,7 @@
         const loading = Loading.service({
           lock: true,
           text: '支付中，请稍等',
-          background: 'rgba(0, 0, 0, 0.7)',
+          background: 'rgba(0, 0, 0, 0)',
           fullscreen: true,
         });
         try {
@@ -290,7 +290,7 @@
             this.$message.success('支付成功');
             this.dialogPayShow = false;
             this.handleCancel();
-          }, 2000);
+          }, 1000);
         } catch (error) {
           loading.close();
         }
