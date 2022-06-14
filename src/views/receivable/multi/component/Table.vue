@@ -55,7 +55,7 @@
                 size="medium"
                 on-click={() => {
                   this.$router.push({
-                    path: `/contract/check/detail/detail/${row.contractId}`,
+                    path: `/contract/${row.contractType.toLocaleLowerCase()}/detail/detail/${row.contractId}`,
                   });
                 }}
               >
