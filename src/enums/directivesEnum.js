@@ -63,6 +63,10 @@ export default {
     // 审核
     directives: [{ name: 'permission', value: 'AUDIT' }],
   },
+  pushNotice: {
+    // 审核
+    directives: [{ name: 'permission', value: 'PUSHNOTICE' }],
+  },
   invoicing: {
     // 开票
     directives: [{ name: 'permission', value: 'INVOICING' }],
