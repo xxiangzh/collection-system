@@ -71,6 +71,7 @@
 
 <script lang="jsx">
   import vueQr from 'vue-qr';
+  import { Loading } from 'element-ui';
   import { mapActions, mapState } from 'vuex';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -148,11 +149,24 @@
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
               this.$refs.formData.validate(async (valid) => {
                 if (valid) {
-                  const status = await this.createBill('WEB');
-                  if (status === 'success') {
-                    this.$message.success('支付成功');
-                    this.getTableData();
-                    this.$set(this.dialogData, 'show', false);
+                  const loading = Loading.service({
+                    lock: true,
+                    text: '支付中，请稍等',
+                    background: 'rgba(0, 0, 0, 0)',
+                    fullscreen: true,
+                  });
+                  try {
+                    const status = await this.createBill('WEB');
+                    if (status === 'success') {
+                      setTimeout(async () => {
+                        await this.getTableData();
+                        loading.close();
+                        this.$message.success('支付成功');
+                        this.$set(this.dialogData, 'show', false);
+                      }, 1000);
+                    }
+                  } catch (error) {
+                    loading.close();
                   }
                 }
               });
