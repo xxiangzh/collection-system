@@ -39,7 +39,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { diffDate, multipliedByHundred } from '@/utils/util';
+  import { diffDate } from '@/utils/util';
   import { CALCULATE_WAY } from '../../constant/fields';
   import AddChild from './component/AddChild.vue';
   import DialogForm from './component/DialogForm.vue';
@@ -86,7 +86,7 @@
                   filterable={true}
                   onInput={(val) => {
                     const { price, penaltyRatio } = this.formData.listTypeInfoList.productList[val];
-                    this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
+                    this.$set(row, 'penalRate', `${penaltyRatio}%`);
                     this.$set(row, 'price', price);
                     this.$set(row, 'feeType', 4);
                   }}
