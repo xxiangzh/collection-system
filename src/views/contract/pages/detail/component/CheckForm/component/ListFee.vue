@@ -182,6 +182,7 @@
         try {
           await Api.baseApi({ checkResult: true, contract: this.formData.data }, 'submit');
           this.$message.success('提交成功');
+          this.$router.go(-1);
         } catch (error) {
           console.log(error);
         }
