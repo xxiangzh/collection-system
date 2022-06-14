@@ -214,7 +214,7 @@
             this.$message.success('退余额成功');
             await this.getTableData();
             this.handleClick('cancel');
-          }, 1500);
+          }, 1000);
         } catch (error) {
           console.log(error);
         }
