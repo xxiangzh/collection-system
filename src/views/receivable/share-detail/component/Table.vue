@@ -162,7 +162,7 @@
       async handleRate(row) {
         await fetch(
           {
-            shareAmount: row.shareAmount,
+            shareAmount: this.shareNewAmount,
             shareMonthId: row.shareMonthId,
           },
           'updateShareAmount'

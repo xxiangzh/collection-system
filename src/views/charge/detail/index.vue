@@ -53,6 +53,7 @@
           title: '',
           data: [],
         },
+        dialogSelectData: [],
         dialogInvoicingData: {
           show: false,
           data: {},
@@ -154,17 +155,17 @@
           //     });
           //   break;
           case 'examineBatch':
-            if (this.dialogCheckData.data?.length === 0) {
+            if (this.dialogSelectData?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
             // 判读选中的数据是否都是待审核状态
-            if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'NOAPPROVE')) {
+            if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
               this.$message.warning('只可以审核未审核的数据');
               return;
             }
             this.dialogCheckData = {
-              data: this.dialogCheckData.data,
+              data: this.dialogSelectData,
               show: true,
               title: '批量审核',
               type: 'examineBatch',
@@ -180,7 +181,7 @@
             };
             break;
           case 'checked':
-            this.dialogCheckData.data = value;
+            this.dialogSelectData = value;
             break;
           case 'reExamine':
             // if (this.dialogCheckData.data?.length === 0) {
