@@ -210,9 +210,11 @@
             },
             'withdraw'
           );
-          this.$message.success('退余额成功');
-          await this.getTableData();
-          this.handleClick('cancel');
+          setTimeout(async () => {
+            this.$message.success('退余额成功');
+            await this.getTableData();
+            this.handleClick('cancel');
+          }, 1000);
         } catch (error) {
           console.log(error);
         }

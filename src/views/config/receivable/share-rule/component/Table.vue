@@ -60,6 +60,7 @@
                   <el-button
                     type="text"
                     size="medium"
+                    disabled={`${row.isUseMeter}` === '0'}
                     {...this.directives.meterDetail}
                     on-click={() => this.$emit('action', 'meter', row)}
                   >

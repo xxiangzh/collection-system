@@ -198,9 +198,6 @@
       detailRoute(type, row) {
         this.$router.push({
           path: `${this.$route.path}/detail/${type}/${row.contractId}`,
-          query: {
-            checkStatus: row.checkStatus,
-          },
         });
       },
       // 打开弹窗，历史版本和日志

@@ -7,10 +7,12 @@
     :initProjectId="true"
     ref="search"
     @handleEvent="handleEvent"
+    @handleResult="getStatisticData"
   />
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { FIELD_LIST } from '../constant/searchFields';
@@ -44,6 +46,7 @@
       this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');
     },
     methods: {
+      ...mapActions('statistics', ['getStatisticData']),
       handleEvent(type, val) {
         switch (type) {
           case 'agreeDate':

@@ -24,6 +24,11 @@
           i.label
         }}</el-radio>
       </template>
+      <template v-slot:form-isUseMeter>
+        <el-radio v-for="(i, index) in listType.orList" :key="index" v-model="formData.data.isUseMeter" :label="i.value">{{
+          i.label_1
+        }}</el-radio>
+      </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" size="small" @click="handleClick('save')">确认</el-button>
@@ -95,6 +100,7 @@
             shareRuleType: '', // 分摊方式
             productId: '', // 分摊值计入
             isEnable: 0, // 是否生效
+            isUseMeter: 0, // 是否走表
             productChargeId: undefined, // 指定项目收费项
           },
         },

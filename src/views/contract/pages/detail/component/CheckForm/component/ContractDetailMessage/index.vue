@@ -33,7 +33,7 @@
       :projectId="formData.data.projectId"
       :contractId="formData.data.contractId"
     />
-    <dialog-form v-if="dialogAddFeeShow" v-model="dialogAddFeeShow" :form="formData.data" />
+    <dialog-form v-if="dialogAddFeeShow" v-model="dialogAddFeeShow" :form="formData.data" @action="handleAddFee" />
   </div>
 </template>
 
@@ -221,7 +221,21 @@
             render: (h, { $index, row, column }) => (
               <el-form-item
                 prop={`items.${$index}.${column.property}`}
-                rules={{ required: true, trigger: 'blur', message: `${column.label}不能为空` }}
+                rules={[
+                  { required: true, trigger: 'blur', message: `${column.label}不能为空` },
+                  {
+                    validator: (rule, value, callback) => {
+                      if (Number(value) === 0) {
+                        callback('金额不能为0');
+                      } else if (Number(value) < 0) {
+                        callback('金额不能小于0');
+                      } else {
+                        callback();
+                      }
+                    },
+                    trigger: 'blur',
+                  },
+                ]}
               >
                 <el-input-number
                   disabled={this.$route.meta.typeName === 'detail'}
@@ -230,7 +244,6 @@
                   clearable={true}
                   precision={2}
                   style={{ width: '100%' }}
-                  min={0}
                   max={100000000}
                 />
               </el-form-item>
@@ -270,6 +283,24 @@
         this.$set(this.formData.data, 'items', arr);
         this.$forceUpdate();
       },
+      async handleAddFee() {
+        this.getFeeList(this.formData.data.projectId);
+      },
+      async getFeeList(id) {
+        const multiPromise = this.getSelectData({
+          apiName: 'multiProductList',
+          params: { projectId: id },
+          keepRest: true,
+        });
+        const normalPromise = this.getSelectData({
+          apiName: 'normalProductList',
+          params: { projectId: id },
+          keepRest: true,
+        });
+        const multiFeeList = await multiPromise;
+        const normalFeeList = await normalPromise;
+        this.$set(this.formData.listTypeInfoList, 'productList', { ...multiFeeList, ...normalFeeList });
+      },
     },
     watch: {
       '$route.meta.typeName': {
@@ -287,13 +318,8 @@
         },
       },
       'formData.data.projectId': {
-        async handler(id) {
-          const list = await this.getSelectData({
-            apiName: 'productList',
-            params: { projectId: id },
-            keepRest: true,
-          });
-          this.$set(this.formData.listTypeInfoList, 'productList', list);
+        handler(id) {
+          this.getFeeList(id);
         },
       },
     },

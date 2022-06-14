@@ -31,7 +31,7 @@
         </el-col>
       </el-row>
     </el-form>
-    <div style="text-align: center; margin: 15px 0 -15px 0">
+    <div style="text-align: center; margin: 15px 0 -15px 0" v-if="formData.data.contractStatus !== 'APPROVED'">
       <el-button type="primary" @click="feeSave">提交</el-button>
       <el-button @click="reset">重置</el-button>
     </div>
@@ -131,20 +131,24 @@
             prop: 'adjustAmount',
             showOverflowTooltip: true,
             minWidth: '100',
-            render: (h, { row, column }) => (
-              <el-input-number
-                v-model={row[column.property]}
-                onBlur={() => {
-                  this.$set(row, column.property, row[column.property] || 0);
-                }}
-                controls={false}
-                clearable={true}
-                precision={2}
-                style={{ width: '100%' }}
-                min={-100000000}
-                max={100000000}
-              />
-            ),
+            render: (h, { row, column }) => {
+              return this.formData.data.contractStatus !== 'APPROVED' ? (
+                <el-input-number
+                  v-model={row[column.property]}
+                  onBlur={() => {
+                    this.$set(row, column.property, row[column.property] || 0);
+                  }}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  min={-100000000}
+                  max={100000000}
+                />
+              ) : (
+                <span>{row[column.property]}</span>
+              );
+            },
           },
           {
             label: '实际租金',
@@ -178,6 +182,7 @@
         try {
           await Api.baseApi({ checkResult: true, contract: this.formData.data }, 'submit');
           this.$message.success('提交成功');
+          this.$router.go(-1);
         } catch (error) {
           console.log(error);
         }

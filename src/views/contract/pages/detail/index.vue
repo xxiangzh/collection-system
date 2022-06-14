@@ -13,8 +13,7 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick>提交</el-button>
       </template>
-      <el-button v-if="$route.path.includes('/detail/detail')" @click="btnBack">返回</el-button>
-      <el-button v-else @click="$router.replace($route.meta.activeMenu)">取消</el-button>
+      <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
     </div>
 
     <el-dialog
@@ -298,61 +297,18 @@
               break;
           }
 
-          const tips = '提交之后，物业项目、合同签订日期、乙方、甲方公司将不能修改，确认此操作吗？';
-          this.$confirm(tips, '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
-            customClass: 'danger-msg',
-            center: true,
-            roundButton: true,
-            beforeClose: async (act, instance, done) => {
-              try {
-                if (act === 'confirm') {
-                  instance.confirmButtonLoading = true;
-                  CommonApi.baseApi(params, typeName)
-                    .then(({ data }) => {
-                      this.$message.success(megStr);
-                      this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`);
-                    })
-                    .catch((err) => {
-                      console.log(err);
-                    });
-                  done();
-                  instance.confirmButtonLoading = false;
-                } else {
-                  done();
-                  instance.confirmButtonLoading = false;
-                }
-              } catch (error) {
-                console.log(error);
-                instance.confirmButtonLoading = false;
-              }
-            },
-          });
+          CommonApi.baseApi(params, typeName)
+            .then(({ data }) => {
+              this.$message.success(megStr);
+              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`);
+            })
+            .catch((err) => {
+              console.log(err);
+            });
         } catch (error) {
           console.log(error);
         }
       },
-      btnBack() {
-        // add => detail, back to modify
-        // list => detail, back to activeMenu
-        // modify/renew => detail, back to modify/renew
-        switch (this.$route.query.from) {
-          case 'add':
-            this.$router.replace(`${this.$route.meta.activeMenu}/detail/modify/${this.$route.params.id}`);
-            break;
-          case undefined:
-            this.$router.replace(this.$route.meta.activeMenu);
-            break;
-          default:
-            this.$router.replace(`${this.$route.meta.activeMenu}/detail/${this.$route.meta.typeName}/${this.$route.params.id}`);
-            break;
-        }
-      },
-    },
-    beforeRouteEnter(to, from, next) {
-      if (from.meta.typeName === 'add') to.query.from = from.meta.typeName;
-      next();
     },
   };
 </script>

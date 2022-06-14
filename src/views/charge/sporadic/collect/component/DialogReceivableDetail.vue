@@ -487,13 +487,43 @@
       },
 
       handleSearch() {
-        const receivableMonthList = this.formData.data.receivableMonthList
-          ? [
-              { receivableMonth: this.formData.data.receivableMonthList[0] },
-              { receivableMonth: this.formData.data.receivableMonthList[1] },
-            ]
-          : null;
+        const monthArray = this.formData.data.receivableMonthList;
+        const monthList = this.formData.data.receivableMonthList ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
+        const receivableMonthList = monthList.map((item) => {
+          return {
+            receivableMonth: item,
+          };
+        });
         this.getTableList('init', { ...this.formData.data, receivableMonthList });
+      },
+
+      getYearAndMonth(start, end) {
+        const result = [];
+        const starts = start.split('-');
+        const ends = end.split('-');
+        let staYear = parseInt(starts[0], 10);
+        let staMon = parseInt(starts[1], 10);
+        const endYear = parseInt(ends[0], 10);
+        const endMon = parseInt(ends[1], 10);
+        while (staYear <= endYear) {
+          if (staYear === endYear) {
+            while (staMon <= endMon) {
+              const str = `${staYear}-${staMon >= 10 ? staMon : `0${staMon}`}`;
+              result.push(str);
+              staMon++;
+            }
+            staYear++;
+          } else {
+            if (staMon > 12) {
+              staMon = 1;
+              staYear++;
+            }
+            const str = `${staYear}-${staMon >= 10 ? staMon : `0${staMon}`}`;
+            result.push(str);
+            staMon++;
+          }
+        }
+        return result;
       },
 
       handleConfirm() {
@@ -538,8 +568,8 @@
           });
         });
         // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
-        this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
-        this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
+        // this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
+        // this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
 
         // this.dialogParams = {
         //   amountTotalPending: this.amountTotalPending,

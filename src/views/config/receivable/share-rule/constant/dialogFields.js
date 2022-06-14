@@ -115,6 +115,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '是否走表',
+    value: 'isUseMeter',
+    type: 'slot',
+    className: 'form-col-start-1',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '状态',
     value: 'isEnable',
     type: 'slot',
