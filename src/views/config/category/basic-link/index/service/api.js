@@ -16,6 +16,7 @@ const urls = {
   relationAppend: 'fee/product/relation/mapper',
   relationDelete: 'fee/product/relation/mapper/singlecancel',
   subMeterList: 'spc/house/submeter/list',
+  getMeterType: 'fee/product/relation/getmetertype',
 };
 
 export default {

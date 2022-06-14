@@ -41,13 +41,14 @@
   import { useProject } from '@/hooks/event/useProject';
   import { OR } from '@/enums/commonEnum';
   import { multipliedByHundred, deepClone } from '@/utils/util';
-  import { RULES, FIELD_LIST, CATEGORY_CODE_TYPE } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import {
     feeProductDetail,
     relationAppend,
     isRelationProductTable,
     relationDelete,
     subMeterList,
+    getMeterType,
   } from '../service/interactors.js';
 
   export default {
@@ -157,7 +158,7 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return (row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy) ? (
+              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) && !row.subMeterNo ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -323,11 +324,12 @@
         // 如果是能耗类，请求多表
         if (detail.isEnergy) {
           const obj = this.feeList.find((i) => i.productId === row.productId);
+          const { meterType } = await getMeterType({ categoryId: obj.categoryId });
           meterList = await subMeterList({
             houseId: Number(this.form.chargeObjectId),
             houseType: this.form.chargeObjectType,
             projectId: this.form.projectId,
-            meterType: CATEGORY_CODE_TYPE[obj.categoryCode],
+            meterType,
           });
         }
         // 存在分表

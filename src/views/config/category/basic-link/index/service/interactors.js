@@ -87,11 +87,15 @@ export async function relationDelete(params) {
  * @meterType 仪表类型。水表：METTP01，电表：METTP02
  */
 export async function subMeterList(params) {
-  const { data } = await Api.coreApi(
-    {
-      ...params,
-    },
-    'subMeterList'
-  );
+  const { data } = await Api.coreApi(params, 'subMeterList');
+  return data;
+}
+
+/**
+ * 获取分表类型
+ * @categoryId 类别id
+ */
+export async function getMeterType(params) {
+  const { data } = await Api.baseApi(params, 'getMeterType');
   return data;
 }
