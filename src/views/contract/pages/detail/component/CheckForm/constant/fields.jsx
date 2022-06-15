@@ -168,6 +168,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     value: 'isAutoRenew',
     type: 'select',
     list: 'autoRenewList',
+    event: 'isAutoRenew',
     defaultProps: {
       label: 'label',
       value: 'value',

@@ -7,6 +7,7 @@
       :field-list="fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
+      @handleEvent="handleEvent"
       inline
       label-width="140px"
       label-position="top"
@@ -161,11 +162,6 @@
           });
         },
       },
-      'formData.data.isAutoRenew': {
-        handler(val) {
-          this.showAutoRenewTerm(val);
-        },
-      },
     },
     async created() {
       this.showAutoRenewTerm(this.formData.data.isAutoRenew);
@@ -174,7 +170,6 @@
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);
         this.$set(this.formData.data, 'contractNo', data);
       }
-
       // 详情时禁止更改
       if (this.$route.meta.typeName === 'detail') {
         this.fieldList = deepClone(this.fieldList).map((item) => {
@@ -229,6 +224,15 @@
         ];
         this.$set(this, 'fieldList', val ? [...FIELD_LIST_DETAIL_MESSAGE, ...newList] : FIELD_LIST_DETAIL_MESSAGE);
         this.$nextTick(() => this.formData.ref.SettlementTerms.clearValidate());
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'isAutoRenew':
+            this.showAutoRenewTerm(val);
+            break;
+          default:
+            break;
+        }
       },
       // 业务员输入时匹配
       async businessEmployeeSelect(queryString, cb) {
