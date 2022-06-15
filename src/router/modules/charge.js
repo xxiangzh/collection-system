@@ -1,4 +1,6 @@
 import tabsEnum from '@/enums/tabsEnum';
+import store from '@/store';
+import { findFirstTarget } from '@/utils/util';
 
 export default [
   {
@@ -34,7 +36,11 @@ export default [
       },
       {
         path: '/charge/sporadic',
-        redirect: '/charge/sporadic/collect',
+        // redirect: '/charge/sporadic/collect',
+        redirect: () => {
+          const childrenList = ['/charge/sporadic/collect', '/charge/sporadic/refund'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,

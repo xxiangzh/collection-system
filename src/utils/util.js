@@ -495,3 +495,31 @@ export function formatPrice(money, d) {
   }
   return Number(formatNum);
 }
+
+/**
+ * 从source中找出第一个含有target中的元素
+ * @param source 所有路由
+ * @param target 目标路由
+ *
+ * @return 返回值，第一个找到的target路由
+ */
+
+export function findFirstTarget(source, target) {
+  const allPathList = [];
+  const getPath = (list) => {
+    list.forEach((item) => {
+      if (item.children) {
+        getPath(item.children);
+      } else {
+        allPathList.push(item.path);
+      }
+    });
+  };
+  getPath(source);
+  const path = allPathList.find((item) => {
+    return target.some((t) => {
+      return item.indexOf(t) !== -1;
+    });
+  });
+  return path || '/error-page/404';
+}
