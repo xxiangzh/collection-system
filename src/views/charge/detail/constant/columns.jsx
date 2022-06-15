@@ -175,9 +175,9 @@ export default {
                     size="medium"
                     disabled={
                       row.checkStatus === 'APPROVED' ||
-                      row.isRed ||
+                      row.isRed || // 是否红冲
                       row.isBlue ||
-                      row.isRedHedged ||
+                      row.isRedHedged || // 是否已进行红冲
                       row.payChannel === 'DEDUCT_BALANCE' ||
                       row.disabledRed || // 请求返回之前禁用按钮
                       row.orderType === 'ADVANCE' // 订单类型为预收
