@@ -22,7 +22,7 @@ export const COLUMNS = [
   },
   {
     label: '开票类型',
-    prop: 'invoiceType',
+    prop: 'invoiceTypeText',
     showOverflowTooltip: true,
   },
   {

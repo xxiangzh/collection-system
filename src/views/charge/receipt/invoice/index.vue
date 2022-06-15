@@ -45,7 +45,7 @@
               columns: COLUMNS_DETAIL,
               showPagination: false,
               typeName: 'charge-detail',
-              type,
+              type: 'detail',
             };
             break;
           case 'print':
