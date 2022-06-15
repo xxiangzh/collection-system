@@ -89,6 +89,7 @@
                     this.$set(row, 'penalRate', `${penaltyRatio}%`);
                     this.$set(row, 'price', price);
                     this.$set(row, 'feeType', 4);
+                    this.formData.ref.ContractDetailMessage.validate(`items.${$index}.price`);
                   }}
                 >
                   {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {

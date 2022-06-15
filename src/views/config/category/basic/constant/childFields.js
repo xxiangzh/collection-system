@@ -151,7 +151,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '是否能耗',
+    label: '关联仪表',
     value: 'isEnergy',
     type: 'slot',
     required: true,
