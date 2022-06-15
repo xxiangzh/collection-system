@@ -15,7 +15,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.code || '-'}</span>,
   },
   {
-    label: '是否能耗',
+    label: '关联仪表',
     render: (h, { row }) => <span>{OR[row.isEnergy]?.label ?? '-'}</span>,
   },
   {

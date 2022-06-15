@@ -45,7 +45,7 @@ export const FIELD_LIST = [
     },
   },
   // {
-  //   label: '是否能耗项目',
+  //   label: '关联仪表项目',
   //   value: 'isEnergy',
   //   type: 'slot',
   //   required: true,
