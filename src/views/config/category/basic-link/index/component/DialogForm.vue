@@ -42,14 +42,7 @@
   import { OR } from '@/enums/commonEnum';
   import { multipliedByHundred, deepClone } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
-  import {
-    feeProductDetail,
-    relationAppend,
-    isRelationProductTable,
-    relationDelete,
-    subMeterList,
-    getMeterType,
-  } from '../service/interactors.js';
+  import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -107,6 +100,23 @@
             label: '仪表号',
             prop: 'subMeterNo',
             showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.meterNos ? (
+                <el-popover placement="right" width="400" trigger="click">
+                  <el-table data={row.meters} class="table">
+                    <el-table-column property="meterTypeText" label="类型" />
+                    <el-table-column property="name" label="名称" />
+                    <el-table-column property="no" label="表号" />
+                    <el-table-column property="magnification" label="倍率" />
+                  </el-table>
+                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+                    {row.meterNos}
+                    <i name="text" class="el-icon-tickets el-icon--right" />
+                  </el-button>
+                </el-popover>
+              ) : (
+                <span>-</span>
+              ),
           },
           {
             label: '是否托收',
@@ -263,7 +273,6 @@
         feeList: [],
         loading: false,
         selectFeeList: [], // 原始全部收费项列表
-        cloneList: [], // 备份表格数据
         copyDataList: ['magnification', 'effectStartDate', 'effectEndDate'],
       };
     },
@@ -300,7 +309,7 @@
       },
       // 筛选收费项
       getFeeList() {
-        const productIds = this.cloneList.map((i) => i.productId);
+        const productIds = this.tableData.map((i) => i.productId);
         this.feeList = this.selectFeeList.filter((i) => {
           return !productIds.includes(i.id);
         });
@@ -314,55 +323,18 @@
           });
           return row;
         });
-        this.cloneList = deepClone(this.tableData);
         this.getFeeList();
         this.loading = false;
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
-        let meterList = [];
-        // 如果是能耗类，请求多表
-        if (detail.isEnergy) {
-          const obj = this.feeList.find((i) => i.productId === row.productId);
-          const { meterType } = await getMeterType({ categoryId: obj.categoryId });
-          meterList = await subMeterList({
-            houseId: Number(this.form.chargeObjectId),
-            houseType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            meterType,
-          });
-        }
-        // 存在分表
-        if (meterList.length > 0) {
-          this.tableData = deepClone(this.cloneList);
-          meterList.forEach((item, index) => {
-            const { no, magnification } = item;
-            const newItem = {
-              ...this.rowForm,
-              ...detail,
-              magnification,
-              subMeterNo: no,
-              isDisabled: index !== 0,
-            };
-            this.copyDataList.forEach((i) => {
-              newItem[`copy_${i}`] = newItem[i];
-            });
-            this.tableData.push(newItem);
-          });
-        } else {
-          // 不存在分表
-          const _list = [...this.cloneList, this.rowForm];
-          this.tableData = deepClone(_list);
-          detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
-          this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
-        }
+        detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
+        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       // 添加一行
       addRow() {
         if (this.tableData.find((i) => i.editStatus)) return this.$message.error('请保存上一条');
-        this.cloneList = deepClone(this.tableData);
-        const _list = [...this.cloneList, this.rowForm];
-        this.tableData = deepClone(_list);
+        this.tableData = deepClone([...this.tableData, this.rowForm]);
         setTimeout(() => {
           const tableref = this.$el.querySelector('.el-table__body-wrapper');
           tableref.scrollTop = tableref.scrollHeight;
@@ -408,13 +380,12 @@
       // 删除行
       async delRow(row) {
         await relationDelete({
-          projectId: row.projectId,
-          relationId: row.id,
+          chargeObjects: [this.form],
+          productIds: [row.productId],
         });
         // 手动更新表格
         const rowIndex = this.tableData.findIndex((i) => i.id === row.id);
         this.tableData.splice(rowIndex, 1);
-        this.cloneList.splice(rowIndex, 1);
         this.getFeeList();
       },
       // 处理表单点击事件
