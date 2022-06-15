@@ -280,8 +280,8 @@
                     },
                     itemList: [
                       {
-                        amount: i.amount,
                         ...this.updateRow,
+                        amount: i.amount,
                       },
                     ],
                   })),
