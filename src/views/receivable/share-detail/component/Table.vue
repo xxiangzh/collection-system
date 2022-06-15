@@ -82,7 +82,6 @@
                       this.shareNewAmount = value;
                     }}
                     controls={false}
-                    max={1}
                     min={0}
                     precision={2}
                     style={{
