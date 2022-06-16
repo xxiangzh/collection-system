@@ -202,7 +202,7 @@
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
           const TLData = this.tableData.find((i) => i.collectionOrg === 'COMMON_UNION');
-
+          console.log(this.tableData, bankData);
           this.uData = uData?.id
             ? {
                 ...this.uData,
