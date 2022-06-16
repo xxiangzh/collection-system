@@ -36,8 +36,8 @@
               :precision="2"
               :controls="false"
               disabled
-              @blur="getRefundAmountTotal"
             ></el-input-number>
+            <!-- @blur="getRefundAmountTotal" -->
           </template>
         </el-table-column>
         <!-- <el-table-column label="备注" width="180px">
@@ -88,7 +88,6 @@
         const { productDetails } = (await fetch({ serialNo: this.dialogData.no, isQueryReceipt: true }, 'charge-detail')) || [];
         if (productDetails.length > 0) {
           productDetails.forEach((el) => {
-            //   el.availableAmount = el.totalAmount - el.receiptAmount;
             el.availableAmount = this.Big(el.totalAmount).minus(el.receiptAmount).toNumber().toFixed(2);
             el.remark = '';
           });
@@ -110,37 +109,37 @@
           el.checked = true;
           // el.refundAmount = el.availableAmount;
         });
-        this.getRefundAmountTotal();
+        // this.getRefundAmountTotal();
       },
 
-      checkRefundAmount() {
-        const cantRefund = this.tableData
-          .filter((el) => el.checked)
-          .some((el) => {
-            if (el.availableAmount > el.amount) {
-              this.$message.error('开票金额不能大于剩余可开金额');
-              return true;
-            }
-            if (!el.availableAmount) {
-              this.$message.error('请输入开票金额');
-              return true;
-            }
-            return false;
-          });
-        if (!cantRefund) {
-          this.getRefundAmountTotal();
-        }
-        return cantRefund;
-      },
+      // checkRefundAmount() {
+      //   const cantRefund = this.tableData
+      //     .filter((el) => el.checked)
+      //     .some((el) => {
+      //       if (el.availableAmount > el.totalAmount) {
+      //         this.$message.error('开收据金额不能大于剩余可开金额');
+      //         return true;
+      //       }
+      //       // if (!el.availableAmount) {
+      //       //   this.$message.error('请输入开票金额');
+      //       //   return true;
+      //       // }
+      //       return false;
+      //     });
+      //   if (!cantRefund) {
+      //     this.getRefundAmountTotal();
+      //   }
+      //   return cantRefund;
+      // },
 
-      getRefundAmountTotal() {
-        this.refundAmountTotal = this.tableData
-          .filter((el) => el.checked)
-          .reduce((prev, curr) => {
-            return this.Big(prev).plus(curr.availableAmount || 0);
-          }, this.Big(0))
-          .toNumber();
-      },
+      // getRefundAmountTotal() {
+      //   this.refundAmountTotal = this.tableData
+      //     .filter((el) => el.checked)
+      //     .reduce((prev, curr) => {
+      //       return this.Big(prev).plus(curr.availableAmount || 0);
+      //     }, this.Big(0))
+      //     .toNumber();
+      // },
 
       async handleClick(evName) {
         switch (evName) {
@@ -148,9 +147,9 @@
             this.$emit('input', false);
             break;
           case 'save':
-            if (this.checkRefundAmount()) {
-              return;
-            }
+            // if (this.checkRefundAmount()) {
+            //   return;
+            // }
             const params = {
               serialNo: this.dialogData.no,
               projectId: this.dialogData.projectId,
