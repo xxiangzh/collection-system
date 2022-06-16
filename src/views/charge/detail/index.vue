@@ -184,15 +184,6 @@
             this.dialogSelectData = value;
             break;
           case 'reExamine':
-            // if (this.dialogCheckData.data?.length === 0) {
-            //   this.$message.warning('请选择需要操作的数据');
-            //   return;
-            // }
-            // // 判读选中的数据是否都是审核通过状态
-            // if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'APPROVED')) {
-            //   this.$message.warning('只能反审审核通过的数据');
-            //   return;
-            // }
             this.dialogCheckData = {
               data: [value],
               show: true,
@@ -207,18 +198,6 @@
               show: true,
               data: value,
             };
-            // const url = this.$router.resolve({
-            //   name: 'template',
-            //   query: {
-            //     autoPrint: false,
-            //     no: value.no,
-            //     type: 'RECEIPT',
-            //     title: `电子收据${`+${value?.projectName}` || ''}${`${value?.customerName}` || ''}${`+${value?.no}` || ''}${
-            //       `+${value?.createTime}` || ''
-            //     }`,
-            //   },
-            // });
-            // window.open(url.href, '_blank');
             break;
           case 'voucher':
             this.dialogVoucher = {
