@@ -1,4 +1,6 @@
 import tabsEnum from '@/enums/tabsEnum';
+import store from '@/store';
+import { findFirstTarget } from '@/utils/util';
 
 export default [
   {
@@ -135,7 +137,11 @@ export default [
           },
           {
             path: '/config/charge/collection',
-            redirect: '/config/charge/collection/merchant',
+            // redirect: '/config/charge/collection/merchant',
+            redirect: () => {
+              const childrenList = ['/config/charge/collection/merchant', '/config/charge/collection/org'];
+              return findFirstTarget(store.state.menu.menuData, childrenList);
+            },
             component: () => import('@/layouts/horizontalLayout.vue'),
             meta: {
               isHidden: true,

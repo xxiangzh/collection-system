@@ -31,8 +31,7 @@
     },
     computed: {
       routes() {
-        const parentIndex = this.$route.matched.length - 2;
-        const routes = this.$route.matched[parentIndex].meta.tabsEnum || [];
+        const routes = this.getMenuTabs() || [];
         return routes;
       },
       activeMenu() {
@@ -44,6 +43,32 @@
       return {
         defaultSettings,
       };
+    },
+    methods: {
+      getMenuTabs() {
+        const parentIndex = this.$route.matched.length - 2;
+        const curPath = this.$route.matched[parentIndex].path;
+        const routeList = this.$store.state.menu.menuData;
+        const getPath = (routes) => {
+          for (let i = 0; i < routes.length; i++) {
+            const route = routes[i];
+            if (route.path === curPath) {
+              return route;
+            }
+            if (route.children) {
+              const result = getPath(route.children);
+              if (result) {
+                return result;
+              }
+            }
+          }
+        };
+        const roleRouteTab = getPath(routeList).children.map((item) => item.path);
+        const newTab = this.$route.matched[parentIndex].meta.tabsEnum.filter((item) => {
+          return roleRouteTab.includes(item.path);
+        });
+        return newTab;
+      },
     },
   };
 </script>

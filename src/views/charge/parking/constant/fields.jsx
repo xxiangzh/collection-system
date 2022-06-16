@@ -35,7 +35,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: ' 车牌号',
+    label: '车牌号',
     value: 'plateNo',
     type: 'input',
     required: true,

@@ -1,4 +1,6 @@
 import tabsEnum from '@/enums/tabsEnum';
+import store from '@/store';
+import { findFirstTarget } from '@/utils/util';
 
 export default [
   {
@@ -34,7 +36,11 @@ export default [
       },
       {
         path: '/charge/sporadic',
-        redirect: '/charge/sporadic/collect',
+        // redirect: '/charge/sporadic/collect',
+        redirect: () => {
+          const childrenList = ['/charge/sporadic/collect', '/charge/sporadic/refund'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -82,7 +88,11 @@ export default [
       },
       {
         path: '/charge/advance',
-        redirect: '/charge/advance/flow',
+        // redirect: '/charge/advance/flow',
+        redirect: () => {
+          const childrenList = ['/charge/advance/flow', '/charge/advance/deductionFlow', '/charge/advance/rule'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -141,7 +151,17 @@ export default [
       },
       {
         path: '/charge/collection',
-        redirect: '/charge/collection/manage',
+        // redirect: '/charge/collection/manage',
+        redirect: () => {
+          const childrenList = [
+            '/charge/collection/manage',
+            '/charge/collection/financialResult',
+            '/charge/collection/operation',
+            '/charge/collection/sign',
+            '/charge/collection/code',
+          ];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -216,7 +236,12 @@ export default [
       },
       {
         path: '/charge/receipt',
-        redirect: '/charge/receipt/list',
+        // redirect: '/charge/receipt/list',
+        redirect: () => {
+          // console.log(children, 'ren');
+          const childrenList = ['/charge/receipt/list', '/charge/receipt/invoice', '/charge/receipt/seal'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,

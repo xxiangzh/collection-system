@@ -134,10 +134,6 @@
       detailRoute(type, row) {
         this.$router.push({
           path: `${this.$route.path}/detail/${type}/${row.contractId}`,
-          query: {
-            contractType: row.contractType,
-            checkStatus: row.checkStatus,
-          },
         });
       },
       // 打开弹窗，日志

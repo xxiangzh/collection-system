@@ -89,6 +89,7 @@
                     this.$set(row, 'penalRate', `${penaltyRatio}%`);
                     this.$set(row, 'price', price);
                     this.$set(row, 'feeType', 4);
+                    this.formData.ref.ContractDetailMessage.validate(`items.${$index}.price`);
                   }}
                 >
                   {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
@@ -196,7 +197,13 @@
                 prop={`items.${$index}.${column.property}`}
                 rules={{ required: true, message: `请选择${column.label}` }}
               >
-                <el-select v-model={row[column.property]} disabled={this.$route.meta.typeName === 'detail'}>
+                <el-select
+                  v-model={row[column.property]}
+                  disabled={
+                    this.$route.meta.typeName === 'detail' ||
+                    this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy
+                  }
+                >
                   {CALCULATE_WAY.map((item) => (
                     <el-option label={item.label} value={item.value} />
                   ))}
@@ -238,7 +245,10 @@
                 ]}
               >
                 <el-input-number
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={
+                    this.$route.meta.typeName === 'detail' ||
+                    this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy
+                  }
                   v-model={row[column.property]}
                   controls={false}
                   clearable={true}

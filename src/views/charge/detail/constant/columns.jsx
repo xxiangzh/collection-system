@@ -173,16 +173,17 @@ export default {
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={
-                      row.checkStatus === 'APPROVED' ||
-                      row.isRed || // 是否红冲
-                      row.isBlue ||
-                      row.isRedHedged || // 是否已进行红冲
-                      row.payChannel === 'DEDUCT_BALANCE' ||
-                      row.disabledRed || // 请求返回之前禁用按钮
-                      row.orderType === 'ADVANCE' // 订单类型为预收
-                      // `${row.businessCode}` === '100201' // 收款类型为多经账单
-                    }
+                    disabled={!row.isRedHedgedAvailable}
+                    // disabled={
+                    //   row.checkStatus === 'APPROVED' ||
+                    //   row.isRed || // 是否红冲
+                    //   row.isBlue ||
+                    //   row.isRedHedged || // 是否已进行红冲
+                    //   row.payChannel === 'DEDUCT_BALANCE' ||
+                    //   row.disabledRed || // 请求返回之前禁用按钮
+                    //   row.orderType === 'ADVANCE' // 订单类型为预收
+                    //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
+                    // }
                     {...vm.directives.red}
                     on-click={() => vm.$emit('action', 'red', row)}
                   >
@@ -193,7 +194,7 @@ export default {
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!row.isRed || row.isBlue || row.isBlueHedged || row.disabledBlue}
+                    disabled={!row.isBlueHedgedAvailable}
                     on-click={() => vm.$emit('action', 'blue', row)}
                   >
                     蓝冲
@@ -203,6 +204,7 @@ export default {
                   <el-button
                     type="text"
                     size="medium"
+                    disabled={!row.isReceiptAvailable}
                     {...vm.directives.invoicing}
                     on-click={() => vm.$emit('action', 'invoicing', row)}
                   >
@@ -213,6 +215,7 @@ export default {
                   <el-button
                     type="text"
                     size="medium"
+                    disabled={!row.isInvoiceAvailable}
                     {...vm.directives.voucher}
                     on-click={() => vm.$emit('action', 'voucher', row)}
                   >

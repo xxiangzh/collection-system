@@ -5,9 +5,9 @@
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>
       <span slot="footer" class="flex-center">
-        <el-button type="primary" @click="handleClick('generate')">生成缴费通知单</el-button>
-        <el-button type="primary" :disabled="no" @click="handleClick('print')">打印</el-button>
-        <el-button type="primary" :disabled="no" @click="handleClick('push')">推送</el-button>
+        <el-button type="primary" :disabled="!isDisabled" @click="handleClick('generate')">生成缴费通知单</el-button>
+        <el-button type="primary" :disabled="isDisabled" @click="handleClick('print')">打印</el-button>
+        <el-button type="primary" :disabled="isDisabled" @click="handleClick('push')">推送</el-button>
         <el-button @click="handleClick('cancel')">取 消</el-button>
       </span>
     </el-dialog>
@@ -42,6 +42,11 @@
         params: { 1: 1 },
         no: '',
       };
+    },
+    computed: {
+      isDisabled() {
+        return !this.no;
+      },
     },
 
     created() {
@@ -83,7 +88,7 @@
                 no: this.no,
                 type: 'PAYMENT_NOTICE',
                 title: '收费通知单打印',
-                api: 'paymentNoticePreview',
+                // api: 'paymentNoticePreview',
                 // title: `收费通知单${`+${this.dialogData?.projectName}` || ''}${`+${this.dialogData?.customerName}` || ''}${
                 //   `+${this.dialogData?.paymentNoticeNo}` || ''
                 // }${`+${formatTime(this.dialogData.orderDate, '{y}-{m}-{d}')}` || ''}`,
