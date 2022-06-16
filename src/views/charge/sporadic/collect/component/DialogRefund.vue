@@ -219,13 +219,13 @@
         if (ev === 'refundType') {
           this.formData.fieldList.forEach((item) => {
             if (item.value === 'advanceAccountId') {
-              item.show = val === 'TO_ADVANCE' || val === 'DEDUCT_AND_ADVANCE';
+              item.show = ['TO_ADVANCE', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
             if (item.value === 'refundAmount') {
               item.show = val !== 'TO_ADVANCE' && val !== 'DEDUCT_AND_ADVANCE';
             }
             if (item.value === 'arrearsAmount') {
-              item.show = val === 'DEDUCT_AND_REFUND';
+              item.show = ['DEDUCT_AND_REFUND', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
           });
           if (val === 'REFUND') {
@@ -254,6 +254,7 @@
         this.uData = {
           chargeObjectId: this.updateRow.chargeObjectId,
           chargeObjectType: this.updateRow.chargeObjectType,
+          chargeObjectName: this.updateRow.chargeObjectName,
           projectId: this.updateRow.projectId,
         };
         this.dialogReceivableShow = true;
