@@ -300,7 +300,7 @@
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`);
+              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : this.formData.data.contractId}`);
             })
             .catch((err) => {
               console.log(err);
