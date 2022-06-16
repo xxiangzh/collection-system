@@ -275,3 +275,7 @@ $dimensions: (
 .pointer {
   cursor: pointer;
 }
+
+.el-select-dropdown__item {
+  max-width: 240px
+}
