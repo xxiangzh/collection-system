@@ -7,7 +7,6 @@
  */
 import tableApi from '@/api/tables';
 import router from '@/router';
-import { useProject } from '@/hooks/event/useProject';
 import { SET_TABLE_DATA, SET_TOTAL, SET_EXPAND } from '../mutation-types/table';
 import { SET_LOADING } from '../mutation-types/common';
 
@@ -37,11 +36,6 @@ const actions = {
         data: { records, total },
         data,
       } = await tableApi.pageList(params ? params : { ...tableQuery, ...keywords }, typeName);
-      if (keywords?.projectId) {
-        records.forEach((el) => {
-          el.projectName = el.projectName ?? useProject().projectName;
-        });
-      }
       if (records && records.length) {
         commit(SET_TABLE_DATA, records);
       } else if (data && data.length) {
