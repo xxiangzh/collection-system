@@ -26,7 +26,7 @@
           <template v-for="(item, index) in form.chargeProducts">
             <template v-if="item.feeRuleId !== '5'">
               <template v-if="item.isEnergy">
-                <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
+                <el-form-item :key="`${item.id}${item.subMeterNo}`" :prop="`chargeProducts[${index}].amountNew`">
                   <template slot="label">
                     <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
                     {{ item.name }}
@@ -180,7 +180,9 @@
     },
     watch: {
       meterData(curItem) {
-        const curIndex = this.form.chargeProducts.findIndex((item) => curItem.id === item.id);
+        const curIndex = this.form.chargeProducts.findIndex(
+          (item) => `${curItem.id}${curItem.subMeterNo}` === `${item.id}${item.subMeterNo}`
+        );
         this.form.chargeProducts[curIndex] = {
           ...this.form.chargeProducts[curIndex],
           ...curItem,
@@ -228,9 +230,9 @@
       },
       checkFeeItem(val, item) {
         val
-          ? this.checkList.push(item.id)
+          ? this.checkList.push(`${item.id}${item.subMeterNo}`)
           : this.checkList.splice(
-              this.checkList.findIndex((i) => i === item.id),
+              this.checkList.findIndex((i) => `${i.id}${i.subMeterNo}` === `${item.id}${item.subMeterNo}`),
               1
             );
       },
@@ -340,7 +342,7 @@
         }
       },
       adjustMeter(item) {
-        if (!this.isDisabled && !this.checkList.includes(item.id)) {
+        if (!this.isDisabled && !this.checkList.includes(`${item.id}${item.subMeterNo}`)) {
           this.$message.warning('请先勾选收费项');
         } else {
           this.dialogMeterShow = true;

@@ -209,7 +209,7 @@
                   'handworkInput'
                 );
                 const { amountNew, currentPeriodReadingNew, usageNew, id } = this.form;
-                this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id });
+                this.$emit('update:meterData', { amountNew, currentPeriodReadingNew, usageNew, id, subMeterNo });
                 this.$emit('input', false);
               }
             });
