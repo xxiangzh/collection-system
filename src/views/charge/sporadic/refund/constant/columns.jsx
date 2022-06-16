@@ -68,10 +68,10 @@ export default {
       render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,
     },
     {
-      label: '付款方式',
+      label: '退款方式',
       minWidth: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+      render: (h, { row }) => <span>{row.refundTypeText || '-'}</span>,
     },
     {
       label: '收款人员',

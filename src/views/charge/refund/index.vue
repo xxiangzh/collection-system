@@ -81,13 +81,13 @@
           case 'detail':
             this.dialogLogData = {
               show: true,
-              title: '收费项明细',
+              title: '退款明细',
               params: {
-                serialNo: value.chargeSerialNo,
+                serialNo: value.no,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
-              typeName: 'charge-detail',
+              typeName: 'get-refund-details',
               type: action,
             };
             break;
