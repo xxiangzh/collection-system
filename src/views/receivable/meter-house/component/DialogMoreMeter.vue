@@ -132,14 +132,20 @@
       async getSubMeterList() {
         this.loading = true;
         const data = await getSubMeterList(this.updateRow);
-        this.formData.data.tableData = data.map((row) => {
-          this.copyDataList.forEach((i) => {
-            row[`copy_${i}`] = row[i];
-          });
-          return {
-            ...row,
-            isEdit: false,
-          };
+        this.formData.data.tableData = data.map((row, index) => {
+          let newItem = {};
+          if (this.formData.data.tableData[index]?.isEdit) {
+            newItem = this.formData.data.tableData[index];
+          } else {
+            this.copyDataList.forEach((i) => {
+              row[`copy_${i}`] = row[i];
+            });
+            newItem = {
+              ...row,
+              isEdit: false,
+            };
+          }
+          return newItem;
         });
         this.loading = false;
       },
@@ -147,10 +153,8 @@
       async saveRow(row) {
         try {
           await this.updateData({ params: row });
+          await this.getSubMeterList();
           row.isEdit = false;
-          this.copyDataList.forEach((i) => {
-            row[`copy_${i}`] = row[i];
-          });
         } catch (error) {
           console.log(error);
         }

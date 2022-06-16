@@ -326,6 +326,23 @@
         this.getFeeList();
         this.loading = false;
       },
+      // 更新指定行数据
+      async refreshRow(row) {
+        this.loading = true;
+        const data = await isRelationProductTable(this.form);
+        const index = this.tableData.findIndex((i) => i.id === row.id);
+        this.$set(this.tableData, index, {
+          ...data.find((i) => i.id === row.id),
+          editMagnificationStatus: false,
+        });
+        this.copyDataList.forEach((i) => {
+          this.$set(this.tableData, index, {
+            ...this.tableData[index],
+            [`copy_${i}`]: this.tableData[index][i],
+          });
+        });
+        this.loading = false;
+      },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
         detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
@@ -352,10 +369,8 @@
           });
           // 编辑
           if (row.editMagnificationStatus) {
+            await this.refreshRow(row);
             row.editMagnificationStatus = false;
-            this.copyDataList.forEach((i) => {
-              row[`copy_${i}`] = row[i];
-            });
           } else {
             // 新增
             this.isRelationProductTable();
