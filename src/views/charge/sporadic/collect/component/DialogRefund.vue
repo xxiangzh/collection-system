@@ -219,13 +219,13 @@
         if (ev === 'refundType') {
           this.formData.fieldList.forEach((item) => {
             if (item.value === 'advanceAccountId') {
-              item.show = val === 'TO_ADVANCE' || val === 'DEDUCT_AND_ADVANCE';
+              item.show = ['TO_ADVANCE', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
             if (item.value === 'refundAmount') {
               item.show = val !== 'TO_ADVANCE' && val !== 'DEDUCT_AND_ADVANCE';
             }
             if (item.value === 'arrearsAmount') {
-              item.show = val === 'DEDUCT_AND_REFUND';
+              item.show = ['DEDUCT_AND_REFUND', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
           });
           if (val === 'REFUND') {
@@ -254,7 +254,9 @@
         this.uData = {
           chargeObjectId: this.updateRow.chargeObjectId,
           chargeObjectType: this.updateRow.chargeObjectType,
+          chargeObjectName: this.updateRow.chargeObjectName,
           projectId: this.updateRow.projectId,
+          collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
         };
         this.dialogReceivableShow = true;
       },
@@ -262,11 +264,11 @@
       getCollectParams(params) {
         console.log(params, 'params');
         this.collectParams = params;
-        this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2);
+        this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2); // 欠费金额
         this.formData.data.refundAmount = this.Big(this.formData.data.amount)
           .minus(params.amountTotalPending)
           .toNumber()
-          .toFixed(2);
+          .toFixed(2); // 退款金额
       },
 
       async handleClick(evName) {

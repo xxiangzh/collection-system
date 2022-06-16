@@ -66,6 +66,15 @@
                 clearable: true,
               },
             },
+            {
+              label: '计费对象',
+              value: 'chargeObjectNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };

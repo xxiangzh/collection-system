@@ -1,9 +1,12 @@
+import { useProject } from '@/hooks/event/useProject';
+
 export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
     fixed: 'left',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.projectName ?? useProject().projectName}</span>,
   },
   {
     label: '计费对象',

@@ -108,6 +108,7 @@
         dialogVisible: true,
         dialogPayShow: false,
         dialogAdjustAmountShow: false,
+        form: {},
         formData: {
           ref: null,
           data: {
@@ -527,6 +528,12 @@
       },
 
       handleConfirm() {
+        // 判断用于退款的金额是否大于实收金额
+        if (this.form.collectAmount / 1 < this.amountTotalPending / 1) {
+          this.$message.warning('抵扣金额不能大于实收金额，请重新勾选！');
+          return false;
+        }
+
         const payOrders = [];
         const payPenals = [];
         this.basicCheckedList = [];
@@ -567,23 +574,7 @@
             }
           });
         });
-        // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
-        // this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
-        // this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
 
-        // this.dialogParams = {
-        //   amountTotalPending: this.amountTotalPending,
-        //   payOrders,
-        //   payPenals,
-        //   // form: {
-        //   //   ...this.form,
-        //   //   accountPayRequestParam: this.accountPayRequestParam,
-        //   //   payRange: this.payRange,
-
-        //   //   // list,
-        //   //   multipleTable: this.multipleTable,
-        //   // },
-        // };
         this.$emit('confirm', {
           payOrders,
           payPenals,

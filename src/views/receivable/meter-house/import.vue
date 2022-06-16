@@ -183,9 +183,13 @@
         switch (evName) {
           case 'save':
             this.isLoading = true;
-            await importSave(this.tableData);
-            this.isLoading = false;
-            this.$emit('cancel');
+            try {
+              await importSave(this.tableData);
+              this.isLoading = false;
+              this.$emit('cancel');
+            } catch (error) {
+              this.isLoading = false;
+            }
             break;
           case 'cancel':
             // this.$router.back();

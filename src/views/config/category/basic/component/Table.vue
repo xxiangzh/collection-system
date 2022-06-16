@@ -75,6 +75,7 @@
                     size="medium"
                     {...this.directives.update}
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
+                    disabled={row.isFixed}
                   >
                     修改
                   </el-button>

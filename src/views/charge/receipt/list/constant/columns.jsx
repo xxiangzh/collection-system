@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { useProject } from '@/hooks/event/useProject';
 
 export const COLUMNS = [
   {
@@ -6,6 +7,7 @@ export const COLUMNS = [
     prop: 'projectName',
     fixed: 'left',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.projectName ?? useProject().projectName}</span>,
   },
   {
     label: '收据号',
