@@ -143,7 +143,13 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                await Api.baseApi(this.formData.data, 'addChild');
+                await Api.baseApi(
+                  {
+                    ...this.formData.data,
+                    penaltyRatio: this.Big(this.formData.data.penaltyRatio).div(100).toNumber(),
+                  },
+                  'addChild'
+                );
                 this.$message.success('添加成功');
                 this.$emit('action');
                 this.$emit('input', false);
