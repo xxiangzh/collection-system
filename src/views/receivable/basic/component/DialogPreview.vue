@@ -88,7 +88,7 @@
                 no: this.no,
                 type: 'PAYMENT_NOTICE',
                 title: '收费通知单打印',
-                api: 'paymentNoticePreview',
+                // api: 'paymentNoticePreview',
                 // title: `收费通知单${`+${this.dialogData?.projectName}` || ''}${`+${this.dialogData?.customerName}` || ''}${
                 //   `+${this.dialogData?.paymentNoticeNo}` || ''
                 // }${`+${formatTime(this.dialogData.orderDate, '{y}-{m}-{d}')}` || ''}`,
