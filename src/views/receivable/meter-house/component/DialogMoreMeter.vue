@@ -27,7 +27,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { getSubMeterList } from '../service/interactors';
+  import { getSubMeterList, calProductAmount } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -152,9 +152,10 @@
       // 每行保存
       async saveRow(row) {
         try {
-          await this.updateData({ params: row });
-          await this.getSubMeterList();
+          const amount = await calProductAmount({ ...this.updateRow, ...row });
+          await this.updateData({ params: { ...row, amount, receivableAmount: amount } });
           row.isEdit = false;
+          await this.getSubMeterList();
         } catch (error) {
           console.log(error);
         }
