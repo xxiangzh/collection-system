@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix labelWidth="90px" :field-list="formData.fieldList" :data="formData.data" @handleEvent="handleEvent" />
+  <search-form-prefix
+    ref="search"
+    labelWidth="90px"
+    :field-list="formData.fieldList"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -22,7 +28,7 @@
             },
             {
               label: '发票号',
-              value: 'invoiceNo ',
+              value: 'invoiceNo',
               type: 'input',
               hidden: true,
               el: {
@@ -59,9 +65,14 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'createTime':
-            const [createStartTime, createEndTime] = val || [];
-            this.$set(this.formData.data, 'issueDateStart', createStartTime);
-            this.$set(this.formData.data, 'issueDateEnd', createEndTime);
+            if (!val) {
+              this.$refs.search.formData.data.issueDateStart = undefined;
+              this.$refs.search.formData.data.issueDateEnd = undefined;
+            } else {
+              const [createStartTime, createEndTime] = val || [];
+              this.$refs.search.formData.data.issueDateStart = createStartTime;
+              this.$refs.search.formData.data.issueDateEnd = createEndTime;
+            }
             break;
           default:
             break;

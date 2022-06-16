@@ -24,11 +24,13 @@
       >
         <el-table-column type="selection" width="55" :selectable="(row) => row.totalAmount * 1 > row.receiptAmount * 1">
         </el-table-column>
-        <el-table-column prop="productName" label="收费项" width="120px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="receivableMonth" label="收费月份" width="120px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="totalAmount" label="实收金额" width="120px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="receiptAmount" label="已开金额" width="120px" show-overflow-tooltip></el-table-column>
-        <el-table-column label="剩余可开金额" width="180px">
+        <el-table-column prop="productName" label="收费项" minWidth="100px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="receivableMonth" label="收费月份" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="totalAmount" label="实收金额" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="receiptAmount" label="已开金额" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="availableAmount" label="剩余可开金额" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="availableAmount" label="本次开具金额" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <!-- <el-table-column label="剩余可开金额" width="180px">
           <template slot-scope="scope">
             <el-input-number
               v-model="scope.row.availableAmount"
@@ -37,9 +39,9 @@
               :controls="false"
               disabled
             ></el-input-number>
-            <!-- @blur="getRefundAmountTotal" -->
           </template>
-        </el-table-column>
+        </el-table-column> -->
+        <!-- @blur="getRefundAmountTotal" -->
         <!-- <el-table-column label="备注" width="180px">
           <template slot-scope="scope">
             <el-input v-model="scope.row.remark" :disabled="!scope.row.checked"></el-input>
