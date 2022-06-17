@@ -31,10 +31,12 @@
     },
     props: {
       fieldList: {
+        // 页面组件传来的表单项
         type: Array,
         default: () => [],
       },
       data: {
+        // 页面组件传来的默认值
         type: Object,
         default: () => {},
       },
@@ -47,16 +49,24 @@
         default: '80px',
       },
       initSearch: {
+        // 是否一进页面就搜索
         type: Boolean,
         default: true,
       },
       initProjectId: {
+        // 是否初始化物业项目，true时不默认项目
         type: Boolean,
         default: false,
       },
       resetSearchFields: {
+        // 用于重置表单项，不需要组件内的固定表单项时配置为true
         type: Boolean,
         default: false,
+      },
+      noInitParams: {
+        // 用于在重置初始化参数之后，恢复需要默认的参数值
+        type: Object,
+        default: () => {},
       },
     },
     data() {
@@ -84,6 +94,7 @@
       };
     },
     created() {
+      // 拼接默认表单项initFields与页面组件传过来的表单项fieldList
       this.fieldAllList = [
         ...this.initFields,
         ...this.fieldList,
@@ -94,6 +105,14 @@
       ];
 
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
+      this.fieldList.forEach((item) => {
+        // 若页面组件没传初始值，则遍历表单项进行初始值赋值，默认为空。
+        // 如需默认初始值，请在页面组件添加，亦或通过ref传入该组件
+        if (!Object.prototype.hasOwnProperty.call(this.data, item.value)) {
+          this.$set(this.formData.data, item.value, '');
+        }
+      });
+      // 备份初始值
       this.initParams = deepClone(this.formData.data);
       this.init();
     },
@@ -178,7 +197,13 @@
             // 重置
             await this.formData.ref.resetFields();
             // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
-            this.formData.data = deepClone(this.initParams); // for 带有日期的组件
+            // 若需要清除的属性没初始化（即不在initParams中，例如没初始化开始时间、结束时间）
+            // 则需在页面组件通过ref方式重置该组件对应属性
+            Object.keys(this.formData.data).forEach((key) => {
+              this.formData.data[key] = this.initParams[key];
+            });
+            // 恢复需要保留的参数noInitParams
+            this.formData.data = { ...this.formData.data, ...this.noInitParams };
             const result = await resetSearch(this.formData.data, this.initProjectId);
             // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});
