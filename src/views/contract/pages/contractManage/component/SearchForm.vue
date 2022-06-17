@@ -5,6 +5,7 @@
     :data="formData.data"
     :initSearch="false"
     :initProjectId="true"
+    :noInitParams="noInitParams"
     ref="search"
     @handleEvent="handleEvent"
     @handleResult="getStatisticData"
@@ -33,12 +34,14 @@
           data: {},
           fieldList: FIELD_LIST,
         },
+        noInitParams: {},
       };
     },
     watch: {
       fData: {
-        handler(v) {
-          this.formData.data = { ...this.formData.data, ...v };
+        handler({ data, noInitParams }) {
+          this.noInitParams = noInitParams;
+          this.formData.data = { ...this.formData.data, ...data };
         },
       },
     },
