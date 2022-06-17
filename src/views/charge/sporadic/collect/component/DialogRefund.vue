@@ -15,7 +15,9 @@
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
       label-position="left"
+      :show-message="false"
       label-width="auto"
+      :validate-on-rule-change="false"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
     >
@@ -78,6 +80,7 @@
           oddDetails: [],
         },
         collectParams: {}, // 收费弹窗传入的参数
+        deductAmount: 0, // 扣款金额
         formData: {
           ref: null,
           data: {
@@ -146,10 +149,10 @@
               show: false,
             },
             {
-              label: '退款金额',
+              label: '转预收金额', // 如果是refundType 是转预收和先抵扣再转预收，则显示转预收金额；其余两种方式，泽显示退款金额
               value: 'refundAmount',
               type: 'slot',
-              show: false,
+              show: true,
             },
             {
               label: '预收账户',
@@ -193,8 +196,9 @@
       }),
       ...mapActions('selects', ['getSelectData']),
       async getList() {
-        const data = (await fetch({ serialNo: this.updateRow.no }, 'getOddDetails')) || [];
+        const { productDetails: data, deductAmount } = (await fetch({ serialNo: this.updateRow.no }, 'getOddDetails')) || [];
         this.oddDetails = data;
+        this.deductAmount = deductAmount;
         this.listTypeInfo.productList = data.map((item) => ({ label: item.productName, value: item.productId }));
         // 全选所有收费项
         this.formData.data.productIds = data.map((item) => item.productId);
@@ -222,7 +226,8 @@
               item.show = ['TO_ADVANCE', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
             if (item.value === 'refundAmount') {
-              item.show = val !== 'TO_ADVANCE' && val !== 'DEDUCT_AND_ADVANCE';
+              item.label = ['DEDUCT_AND_REFUND', 'REFUND'].includes(val) ? '退款金额' : '转预收金额';
+              // item.show = val !== 'TO_ADVANCE' && val !== 'DEDUCT_AND_ADVANCE';
             }
             if (item.value === 'arrearsAmount') {
               item.show = ['DEDUCT_AND_REFUND', 'DEDUCT_AND_ADVANCE'].includes(val);
@@ -238,7 +243,7 @@
         }
       },
       getRefundAmountTotal() {
-        this.formData.data.refundAmount = this.oddDetails
+        const refundable = this.oddDetails
           .reduce((total, item) => {
             if (this.formData.data.productIds.includes(item.productId)) {
               return total.plus(item.refundAvailableAmount || 0);
@@ -247,6 +252,8 @@
           }, this.Big(0))
           .toNumber()
           .toFixed(2);
+        // 所有收费项中的可退款相加 再进去抵扣金额 = 可退款金额
+        this.formData.data.refundAmount = this.Big(refundable).minus(this.deductAmount).toNumber().toFixed(2);
       },
 
       // 修改打开弹窗
@@ -275,8 +282,14 @@
             this.$emit('input', false);
             break;
           case 'save':
-            if (this.formData.data.refundAmount * 1 <= 0) {
-              this.$message.warning('退款金额必须大于0');
+            // 转预收和退款等于或小于0时，不允许保存
+            if (['TO_ADVANCE', 'REFUND'].includes(this.formData.data.refundType) && this.formData.data.refundAmount * 1 <= 0) {
+              this.$message.error('退款金额须大于0');
+              return;
+            }
+            // 所有方式退款金额小于0时，不允许保存
+            if (this.formData.data.refundAmount * 1 < 0) {
+              this.$message.warning('抵扣金额必须大于0');
               return;
             }
             this.formData.ref.validate(async (valid) => {
