@@ -66,7 +66,7 @@
         this.getTableData();
       },
       async paymentNoticePushFn(row) {
-        await fetch({ no: row.no }, 'paymentNoticePush');
+        await fetch({ no: row.paymentNoticeNo }, 'paymentNoticePush');
         this.$message.success('推送成功');
       },
     },
