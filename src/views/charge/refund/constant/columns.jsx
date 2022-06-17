@@ -60,6 +60,11 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '抵扣金额',
+      render: (h, { row }) => <span>{row.deductAmount ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
       label: '退款方式',
       render: (h, { row }) => <span>{row.refundTypeText ?? '-'}</span>,
       showOverflowTooltip: true,

@@ -236,7 +236,7 @@
             render: (h, { row }) => {
               return (
                 <span title={row.remark}>
-                  <el-input v-model={row.remark}></el-input>
+                  <el-input maxlength="100" v-model={row.remark}></el-input>
                 </span>
               );
             },
