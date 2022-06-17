@@ -125,9 +125,9 @@ export const PAY_CHANNEL = {
     label: '非政策性减免',
     value: 'DERATE_NON_POLICY',
   },
-  TRANSFER_TO_DEVELOPER: {
+  TRANS_TO_DEVELOPER: {
     label: '转开发商',
-    value: 'TRANSFER_TO_DEVELOPER',
+    value: 'TRANS_TO_DEVELOPER',
   },
   TIANDING_PAY: {
     label: '移动支付',
