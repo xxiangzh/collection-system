@@ -33,6 +33,9 @@
                   </template>
                   <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
                   <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
+                  <div v-if="item.subMeterNo" style="font-size: 12px; color: #aaa; line-height: 2"
+                    >仪表号：{{ item.subMeterNo }}</div
+                  >
                 </el-form-item>
               </template>
               <template v-else-if="!item.isEnergy">
@@ -272,7 +275,7 @@
                             currentPeriodReadingNew,
                             usageNew,
                             subMeterNo,
-                          } = this.form.chargeProducts.find((i) => i.id === item);
+                          } = this.form.chargeProducts.find((i) => `${i.id}${i.subMeterNo}` === item);
                           return {
                             amount,
                             autoRatio,
