@@ -66,7 +66,9 @@
       noInitParams: {
         // 用于在重置初始化参数之后，恢复需要默认的参数值
         type: Object,
-        default: () => {},
+        default: () => {
+          return {};
+        },
       },
     },
     data() {
@@ -203,7 +205,9 @@
               this.formData.data[key] = this.initParams[key];
             });
             // 恢复需要保留的参数noInitParams
-            this.formData.data = { ...this.formData.data, ...this.noInitParams };
+            Object.keys(this.noInitParams).forEach((key) => {
+              this.formData.data[key] = this.noInitParams[key];
+            });
             const result = await resetSearch(this.formData.data, this.initProjectId);
             // 重置城市-重新请求项目数据
             const { projectList } = await useProjectList({});
