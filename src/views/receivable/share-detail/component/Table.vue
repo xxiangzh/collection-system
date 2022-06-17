@@ -65,7 +65,12 @@
             width: 150,
             render: (h, { row }) => {
               return `${row.isUseMeter}` === '1' || `${row.completedShare}` === '1' ? (
-                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
+                <el-button
+                  type="text"
+                  size="medium"
+                  disabled={`${row.completedShare}` === '1' && `${row.isUseMeter}` === '0'}
+                  on-click={() => this.$emit('action', 'account', row)}
+                >
                   {row.shareAmount}
                 </el-button>
               ) : row.isEdit ? (

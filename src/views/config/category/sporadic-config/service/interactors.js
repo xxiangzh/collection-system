@@ -25,6 +25,7 @@ export async function getChildTable({ categoryId, categoryName }, resolve) {
   const { data } = await Api.baseApi(
     {
       categoryId,
+      isIncludeDisabled: true,
     },
     'childrenList'
   );

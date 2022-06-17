@@ -129,7 +129,6 @@ export default {
               size="medium"
               {...vm.directives.refund}
               disabled={
-                row.checkStatus !== 'APPROVED' ||
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
                 (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
               }
