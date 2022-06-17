@@ -58,7 +58,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            receivableMonthStartAndEnd: null,
+          },
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },

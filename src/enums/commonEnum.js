@@ -109,10 +109,10 @@ export const PAY_CHANNEL = {
     label: '扫码支付',
     value: 'PAY_PING_PLUS_PLUS',
   },
-  CASH_CHINA_BANK_POS: {
-    label: 'POS机支付',
-    value: 'CASH_CHINA_BANK_POS',
-  },
+  // CASH_CHINA_BANK_POS: {
+  //   label: 'POS机支付',
+  //   value: 'CASH_CHINA_BANK_POS',
+  // },
   CHECK: {
     label: '支票',
     value: 'CHECK',
