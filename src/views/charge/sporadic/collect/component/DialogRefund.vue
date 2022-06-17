@@ -256,7 +256,7 @@
           chargeObjectType: this.updateRow.chargeObjectType,
           chargeObjectName: this.updateRow.chargeObjectName,
           projectId: this.updateRow.projectId,
-          collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
+          // collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
         };
         this.dialogReceivableShow = true;
       },
@@ -265,10 +265,8 @@
         console.log(params, 'params');
         this.collectParams = params;
         this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2); // 欠费金额
-        this.formData.data.refundAmount = this.Big(this.formData.data.amount)
-          .minus(params.amountTotalPending)
-          .toNumber()
-          .toFixed(2); // 退款金额
+        const chargeAmount = this.Big(this.formData.data.amount).minus(params.amountTotalPending).toNumber().toFixed(2);
+        this.formData.data.refundAmount = chargeAmount < 0 ? 0 : chargeAmount; // 退款金额
       },
 
       async handleClick(evName) {

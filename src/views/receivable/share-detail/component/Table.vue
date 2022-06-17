@@ -64,7 +64,7 @@
             label: '分摊金额',
             width: 150,
             render: (h, { row }) => {
-              return `${row.isUseMeter}` === '1' ? (
+              return `${row.isUseMeter}` === '1' || `${row.completedShare}` === '1' ? (
                 <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
                   {row.shareAmount}
                 </el-button>

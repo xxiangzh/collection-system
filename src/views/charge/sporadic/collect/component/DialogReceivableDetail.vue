@@ -324,11 +324,13 @@
                 detailList.push(
                   {
                     ...item,
+                    receivableMonth: i.receivableMonth,
                     lineType: '基本费',
                     isCheckBasic: !basicIsPay,
                   },
                   {
                     ...item,
+                    receivableMonth: i.receivableMonth,
                     lineType: '违约金',
                     isCheckPenalty: !penaltyIsPay,
                   }
@@ -528,12 +530,6 @@
       },
 
       handleConfirm() {
-        // 判断用于退款的金额是否大于实收金额
-        if (this.form.collectAmount / 1 < this.amountTotalPending / 1) {
-          this.$message.warning('抵扣金额不能大于实收金额，请重新勾选！');
-          return false;
-        }
-
         const payOrders = [];
         const payPenals = [];
         this.basicCheckedList = [];
@@ -544,7 +540,15 @@
           el.detailList.forEach((item) => {
             if (item.isCheckBasic) {
               // PC 端传值
-              payOrders.push(...item.unPayOrderList);
+              // 向unPayOrderList中添加 receivableMonth和productId
+              const newPayOrders = item.unPayOrderList.map((v) => {
+                return {
+                  receivableMonth: item.receivableMonth,
+                  productId: item.productId,
+                  ...v,
+                };
+              });
+              payOrders.push(...newPayOrders);
               this.basicCheckedList.push({
                 parentId: el.id,
                 childId: item.productId,
@@ -565,6 +569,7 @@
               payPenals.push({
                 penalPendingAmount: item.penalPendingAmount,
                 productId: item.productId,
+                receivableMonth: item.receivableMonth,
                 relationOrderId: item.relationOrderId,
               });
               delete item.penalPaidAmount_after;

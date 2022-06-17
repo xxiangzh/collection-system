@@ -113,13 +113,21 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
+            // if (!val) {
+            //   this.$set(this.formData.data, 'chargeTimeStart', undefined);
+            //   this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+            //   return;
+            // }
+            // this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            // this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             if (!val) {
-              this.$set(this.formData.data, 'chargeTimeStart', undefined);
-              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
-              return;
+              this.$refs.search.formData.data.chargeTimeStart = undefined;
+              this.$refs.search.formData.data.chargeTimeEnd = undefined;
+            } else {
+              // const [createStartTime, createEndTime] = val || [];
+              this.$refs.search.formData.data.chargeTimeStart = val[0];
+              this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
-            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
           default:
             break;
