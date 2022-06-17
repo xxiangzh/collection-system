@@ -156,7 +156,7 @@
                   clearable={true}
                   precision={2}
                   style={{ width: '100%' }}
-                  min={-100000000}
+                  min={this.Big(0).minus(row.price).toNumber()}
                   max={100000000}
                 />
               ) : (
