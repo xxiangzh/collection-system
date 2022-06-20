@@ -149,7 +149,7 @@
             case 'SHTYPE04': // 按户表用量分摊
               const useAgeItem = {
                 label: '用量',
-                prop: 'buildArea',
+                prop: 'useQuantity',
                 showOverflowTooltip: true,
               };
               this.columns.splice(3, 0, useAgeItem);

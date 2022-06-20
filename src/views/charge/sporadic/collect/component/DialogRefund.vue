@@ -77,7 +77,6 @@
           productList: [],
           refundTypeList: [],
           advanceAccountList: [],
-          oddDetails: [],
         },
         collectParams: {}, // 收费弹窗传入的参数
         deductAmount: 0, // 扣款金额
@@ -197,9 +196,9 @@
       ...mapActions('selects', ['getSelectData']),
       async getList() {
         const { productDetails: data, deductAmount } = (await fetch({ serialNo: this.updateRow.no }, 'getOddDetails')) || [];
-        this.oddDetails = data;
+        this.selectProducts = data;
         this.deductAmount = deductAmount;
-        this.listTypeInfo.productList = data.map((item) => ({ label: item.productName, value: item.productId }));
+        this.listTypeInfo.productList = data.map((item) => ({ label: item.productName, value: item.productId, ...item }));
         // 全选所有收费项
         this.formData.data.productIds = data.map((item) => item.productId);
         // 计算所有收费项的金额
@@ -239,11 +238,18 @@
           this.collectParams = {};
         }
         if (ev === 'productIds') {
+          this.selectProducts = this.listTypeInfo.productList.filter((el) =>
+            this.formData.data.productIds.includes(el.productId)
+          );
+          this.formData.data.amount = this.selectProducts
+            .reduce((prev, cur) => prev.plus(cur.amount), this.Big(0))
+            .toNumber()
+            .toFixed(2);
           this.getRefundAmountTotal();
         }
       },
       getRefundAmountTotal() {
-        const refundable = this.oddDetails
+        const refundable = this.selectProducts
           .reduce((total, item) => {
             if (this.formData.data.productIds.includes(item.productId)) {
               return total.plus(item.refundAvailableAmount || 0);
@@ -252,9 +258,9 @@
           }, this.Big(0))
           .toNumber()
           .toFixed(2);
-        // 所有收费项中的可退款相加 再进去抵扣金额 = 可退款金额
+        // 所有收费项中的可退款相加 再减去抵扣金额 = 可退款金额
         const chargeAmount = this.Big(refundable).minus(this.deductAmount).toNumber().toFixed(2);
-        this.formData.data.refundAmount = chargeAmount < 0 ? 0 : chargeAmount; // 退款金额
+        this.formData.data.refundAmount = chargeAmount <= 0 ? 0 : chargeAmount; // 退款金额
       },
 
       // 修改打开弹窗
@@ -270,11 +276,10 @@
       },
 
       getCollectParams(params) {
-        console.log(params, 'params');
         this.collectParams = params;
         this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2); // 欠费金额
         const chargeAmount = this.Big(this.formData.data.amount).minus(params.amountTotalPending).toNumber().toFixed(2);
-        this.formData.data.refundAmount = chargeAmount < 0 ? 0 : chargeAmount; // 退款金额
+        this.formData.data.refundAmount = chargeAmount <= 0 ? 0 : chargeAmount; // 退款金额
       },
 
       async handleClick(evName) {
@@ -298,7 +303,7 @@
                 const params = {
                   chargeSerialNo: this.updateRow.no,
                   projectId: this.updateRow.projectId,
-                  details: this.oddDetails
+                  details: this.selectProducts
                     .filter((el) => this.formData.data.productIds.includes(el.productId))
                     .map((el) => {
                       return {
