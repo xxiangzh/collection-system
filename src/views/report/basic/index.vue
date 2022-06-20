@@ -6,8 +6,11 @@
         <div style="max-height: calc(100vh - 150px - 50px); overflow-y: auto">
           <el-tree
             ref="listTree"
-            :data="data"
-            :props="defaultProps"
+            :data="menuList"
+            :props="{
+              children: 'children',
+              label: 'label',
+            }"
             :default-expand-all="true"
             @node-click="handleNodeClick"
             node-key="id"
@@ -33,7 +36,7 @@
 <script>
   import jsonp from 'fetch-jsonp';
   import { setFineToken } from '@/utils/auth';
-  import { DOMAIN_NAME, REPORT_LIST } from './constant/list.jsx';
+  import { DOMAIN_NAME, listPromise } from './constant/list.jsx';
   import Api from './service/api';
 
   export default {
@@ -42,11 +45,7 @@
         iframeUrl: '',
         iframeTitle: '',
         currentId: '',
-        data: REPORT_LIST,
-        defaultProps: {
-          children: 'children',
-          label: 'label',
-        },
+        menuList: [],
       };
     },
     methods: {
@@ -77,8 +76,21 @@
         }
       },
     },
-    mounted() {
-      this.handleNodeClick(REPORT_LIST[0].children[0]);
+    async mounted() {
+      const listData = await listPromise;
+      this.menuList = listData.default.map((item, index) => {
+        return {
+          ...item,
+          id: index,
+          children: item.children.map((it, i) => {
+            return {
+              ...it,
+              id: `${index}-${i}`,
+            };
+          }),
+        };
+      });
+      this.handleNodeClick(this.menuList[0].children[0]);
     },
   };
 </script>

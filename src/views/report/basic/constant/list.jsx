@@ -1,30 +1,20 @@
-// 当前环境
-const currentEnv = import.meta.env.VITE_MODE_API_KEY
-// 正式环境的列表
-import { PRODUCTION_REPORT_LIST } from './productionList'
-// 测试环境的列表
-import { TEST_REPORT_LIST } from './testList'
 // iframe域名
 export const DOMAIN_NAME = 'http://report.itianding.com'
-
-let report_list
+// 当前环境
+const currentEnv = import.meta.env.VITE_MODE_API_KEY
+let _list
 switch (currentEnv) {
   case 'production':
-    report_list = PRODUCTION_REPORT_LIST
+    _list = import('./productionList')
+    break;
+  case 'test':
+    _list = import('./testList')
+    break;
+  case 'uat':
+    _list = import('./uatList')
     break;
   default:
-    report_list = TEST_REPORT_LIST
+    _list = import('./testList')
     break;
 }
-export const REPORT_LIST = report_list.map((item, index) => {
-  return {
-    ...item,
-    id: index,
-    children: item.children.map((it, i) => {
-      return {
-        ...it,
-        id: `${index}-${i}`
-      }
-    })
-  }
-})
+export const listPromise = _list
