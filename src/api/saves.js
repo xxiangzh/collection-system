@@ -27,6 +27,7 @@ const urls = {
   'config-receivable-template': 'tpl/add',
   'config-news-push': 'noticePolicy/add',
   'charge-collection-sign': 'chr/collectioncontract/sign',
+  'charge-parking': 'chr/charge/chargePark',
 };
 
 export default {

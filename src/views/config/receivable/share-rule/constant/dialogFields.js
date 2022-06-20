@@ -115,6 +115,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '是否走表',
+    value: 'isUseMeter',
+    type: 'slot',
+    className: 'form-col-start-1',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '状态',
     value: 'isEnable',
     type: 'slot',
@@ -149,7 +158,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '起始系数',
-    value: 'startWeight',
+    value: 'startRate',
     type: 'inputNumber',
     required: true,
     el: {
@@ -161,7 +170,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '每递增楼层数',
-    value: 'increasingFloorQuantity',
+    value: 'incFloors',
     type: 'inputNumber',
     required: true,
     el: {
@@ -172,7 +181,7 @@ export const RADIO_FIELD_LIST = [
   },
   {
     label: '递增系数',
-    value: 'increasingWeight',
+    value: 'incRate',
     type: 'inputNumber',
     required: true,
     el: {

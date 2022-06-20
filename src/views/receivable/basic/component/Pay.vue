@@ -50,6 +50,7 @@
   import { fetch } from '../service/interactors.js';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
+  import { PAY_CHANNEL } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -71,12 +72,7 @@
           qrcode: '',
         },
         listTypeInfo: {
-          payChannelList: [
-            { label: '现金', value: 'CASH_MONEY' },
-            { label: '转账', value: 'TRANSFER' },
-            { label: '二维码', value: 'PAY_PING_PLUS_PLUS' },
-            // { label: '支票', value: 'CHECK' },
-          ],
+          payChannelList: PAY_CHANNEL,
         },
       };
     },
@@ -137,7 +133,7 @@
         ...this.form,
         ...this.updateRow,
       };
-      this.form.payChannel = this.listTypeInfo.payChannelList[0].value;
+      this.form.payChannel = Object.values(this.listTypeInfo.payChannelList)[0].value;
     },
     methods: {
       // 处理表单点击事件

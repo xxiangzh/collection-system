@@ -93,23 +93,26 @@ export default {
               message={row.status === 'enabled' ? '确认禁用该模板？' : '确认启用该模板？'}
               buttonText={row.status === 'enabled' ? '禁用' : '启用'}
               uniqueId={$index}
+              {...vm.directives.enable}
               on-confirm={() => vm.handleEnable(row)}
             />
             <el-button
               type="text"
               size="medium"
               disabled={row.status !== 'enabled'}
+              {...vm.directives.allot}
               on-click={() => vm.$emit('action', 'allot', row)}
             >
               分配
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+            <el-button type="text" size="medium" {...vm.directives.preview} on-click={() => vm.$emit('action', 'preview', row)}>
               预览
             </el-button>
             <el-button
               type="text"
               size="medium"
               disabled={row.status === 'enabled'}
+              {...vm.directives.update}
               on-click={() => vm.$emit('action', 'edit', row)}
             >
               修改
@@ -118,6 +121,7 @@ export default {
               type="delete"
               size="medium"
               disabled={row.status === 'enabled'}
+              {...vm.directives.delete}
               on-click={() => vm.deleteData({ id: row.id, text: '确认删除该模板？' })}
             >
               删除

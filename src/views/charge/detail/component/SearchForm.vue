@@ -88,6 +88,20 @@
                 clearable: true,
               },
             },
+            {
+              label: '收款类型',
+              value: 'businessCode',
+              type: 'select',
+              list: 'collectList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
@@ -99,13 +113,21 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
+            // if (!val) {
+            //   this.$set(this.formData.data, 'chargeTimeStart', undefined);
+            //   this.$set(this.formData.data, 'chargeTimeEnd', undefined);
+            //   return;
+            // }
+            // this.$set(this.formData.data, 'chargeTimeStart', val[0]);
+            // this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             if (!val) {
-              this.$set(this.formData.data, 'chargeTimeStart', undefined);
-              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
-              return;
+              this.$refs.search.formData.data.chargeTimeStart = undefined;
+              this.$refs.search.formData.data.chargeTimeEnd = undefined;
+            } else {
+              // const [createStartTime, createEndTime] = val || [];
+              this.$refs.search.formData.data.chargeTimeStart = val[0];
+              this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
-            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
           default:
             break;
@@ -113,6 +135,7 @@
       },
       async init() {
         this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.collectList = await useDictionary('CHBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');

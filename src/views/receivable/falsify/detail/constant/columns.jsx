@@ -94,7 +94,7 @@ export default {
       },
     },
     {
-      label: '减免金额',
+      label: '调整金额',
       minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.deductionAmount || '-'}</span>,
@@ -128,12 +128,13 @@ export default {
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.falsifyReduce}
               disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
               on-click={() => vm.$emit('action', 'reduction', row)}
             >
               减免
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>

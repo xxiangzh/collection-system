@@ -4,6 +4,7 @@
     <div class="table-content">
       <page-table @action="handleEvent" />
     </div>
+    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
     <dialog-product @action="handleEvent" :dialogData="dialogProductData" />
   </div>
 </template>
@@ -11,12 +12,14 @@
 <script>
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
+  import DialogPreview from './component/DialogPreview.vue';
   import DialogProduct from './component/DialogProduct.vue';
 
   export default {
     components: {
       SearchForm,
       pageTable,
+      DialogPreview,
       DialogProduct,
     },
     data() {
@@ -24,6 +27,9 @@
         dialogProductData: {
           show: false,
           data: {},
+        },
+        previewData: {
+          show: false,
         },
       };
     },
@@ -52,6 +58,15 @@
               },
             });
             window.open(url.href, '_blank');
+            break;
+          case 'preview':
+            this.previewData = {
+              show: true,
+              data: {
+                no: value?.no,
+                type: 'RECEIPT',
+              },
+            };
             break;
           default:
             console.log(value);

@@ -1,4 +1,6 @@
 import tabsEnum from '@/enums/tabsEnum';
+import store from '@/store';
+import { findFirstTarget } from '@/utils/util';
 
 export default [
   {
@@ -16,6 +18,14 @@ export default [
           typeName: 'charge-detail',
         },
       },
+      {
+        path: '/charge/parking',
+        component: () => import('@/views/charge/parking/index.vue'),
+        meta: {
+          title: '停车缴费',
+          typeName: 'charge-parking',
+        },
+      },
       // 零星收款
       {
         path: '/charge/sporadic/layout',
@@ -26,7 +36,11 @@ export default [
       },
       {
         path: '/charge/sporadic',
-        redirect: '/charge/sporadic/collect',
+        // redirect: '/charge/sporadic/collect',
+        redirect: () => {
+          const childrenList = ['/charge/sporadic/collect', '/charge/sporadic/refund'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -74,7 +88,11 @@ export default [
       },
       {
         path: '/charge/advance',
-        redirect: '/charge/advance/flow',
+        // redirect: '/charge/advance/flow',
+        redirect: () => {
+          const childrenList = ['/charge/advance/flow', '/charge/advance/deductionFlow', '/charge/advance/rule'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -133,7 +151,17 @@ export default [
       },
       {
         path: '/charge/collection',
-        redirect: '/charge/collection/manage',
+        // redirect: '/charge/collection/manage',
+        redirect: () => {
+          const childrenList = [
+            '/charge/collection/manage',
+            '/charge/collection/financialResult',
+            '/charge/collection/operation',
+            '/charge/collection/sign',
+            '/charge/collection/code',
+          ];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -179,6 +207,15 @@ export default [
               isHiddenTitle: true,
             },
           },
+          {
+            path: '/charge/collection/code',
+            component: () => import('@/views/charge/collection/code/index.vue'),
+            meta: {
+              title: '托收二维码',
+              activeMenu: '/charge/collection-layout',
+              isHiddenTitle: true,
+            },
+          },
         ],
       },
       {
@@ -194,12 +231,17 @@ export default [
         path: '/charge/receipt-layout',
         redirect: '/charge/receipt',
         meta: {
-          title: '收据管理',
+          title: '票据管理',
         },
       },
       {
         path: '/charge/receipt',
-        redirect: '/charge/receipt/list',
+        // redirect: '/charge/receipt/list',
+        redirect: () => {
+          // console.log(children, 'ren');
+          const childrenList = ['/charge/receipt/list', '/charge/receipt/invoice', '/charge/receipt/seal'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
         component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           isHidden: true,
@@ -218,6 +260,16 @@ export default [
             },
           },
           {
+            path: '/charge/receipt/invoice',
+            component: () => import('@/views/charge/receipt/invoice/index.vue'),
+            meta: {
+              title: '发票清单',
+              typeName: 'charge-receipt-invoice',
+              activeMenu: '/charge/receipt-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
             path: '/charge/receipt/seal',
             component: () => import('@/views/charge/receipt/seal/index.vue'),
             meta: {
@@ -228,6 +280,14 @@ export default [
             },
           },
         ],
+      },
+      {
+        path: '/charge/data-check',
+        component: () => import('@/views/charge/data-check/index.vue'),
+        meta: {
+          title: '数据校验',
+          typeName: 'charge-data-check',
+        },
       },
     ],
   },

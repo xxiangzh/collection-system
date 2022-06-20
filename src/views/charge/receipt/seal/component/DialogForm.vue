@@ -29,8 +29,9 @@
           @getFileList="
             (val) => {
               $set(formData.data, 'fileList', val);
-              $set(formData.data, 'attachmentUrl', val[0].url);
-              $set(formData.data, 'attachmentName', val[0].name);
+              $set(formData.data, 'attachmentUrl', val[0] ? val[0].url : '');
+              $set(formData.data, 'attachmentName', val[0] ? val[0].name : '');
+              formData.ref.validate('attachmentUrl');
             }
           "
         >

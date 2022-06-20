@@ -1,0 +1,137 @@
+<template>
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
+
+  export default {
+    name: 'SearchForm',
+    data() {
+      return {
+        listTypeInfo: {
+          parkingTypeList: [],
+          payingChannelList: [],
+          approveList: [],
+        },
+        formData: {
+          ref: null,
+          data: { chargeTimeStart: '', chargeTimeEnd: '' },
+          fieldList: [
+            // {
+            //   label: '收费项',
+            //   value: 'productId',
+            //   type: 'select',
+            //   list: 'parkingTypeList',
+            //   hidden: false,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
+            {
+              label: '审核状态',
+              value: 'checkStatus',
+              type: 'select',
+              list: 'approveList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '付款方式',
+              value: 'payChannel',
+              type: 'select',
+              list: 'payingChannelList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '收款时间',
+              value: 'chargeTime',
+              type: 'date',
+              hidden: true,
+              event: 'chargeTime',
+              el: {
+                clearable: true,
+                style: { width: '400px' },
+                type: 'daterange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
+                rangeSeparator: '至',
+                startPlaceholder: '开始日期',
+                endPlaceholder: '结束日期',
+              },
+            },
+            {
+              label: '关键字',
+              value: 'keyword',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+          ],
+        },
+      };
+    },
+    mounted() {
+      this.init();
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            this.formData.data.chargeTimeStart = val[0];
+            this.formData.data.chargeTimeEnd = val[1];
+            break;
+          case 'projectId':
+            this.getParkProduct();
+            break;
+          default:
+            break;
+        }
+      },
+      async getParkProduct() {
+        this.listTypeInfo.parkingTypeList = await this.getSelectData({
+          apiName: 'parkProduct',
+          params: {
+            projectId: useProject()?.projectId,
+          },
+          alias: { label: 'name', value: 'id' },
+        });
+      },
+      async init() {
+        this.getParkProduct();
+        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
+        this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
+        this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
+      },
+    },
+  };
+</script>

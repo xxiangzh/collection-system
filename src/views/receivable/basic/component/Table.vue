@@ -160,21 +160,49 @@
           },
           {
             label: '操作',
-            width: 250,
+            width: 320,
             fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'uncollected', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.notice}
+                    on-click={() => this.$emit('action', 'notice', row)}
+                  >
+                    通知单
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.collection}
+                    on-click={() => this.$emit('action', 'uncollected', row)}
+                  >
                     收费
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.advanceCollect}
+                    on-click={() => this.$emit('action', 'advance', row)}
+                  >
                     收预收款
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'generate-receivables', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.receivable}
+                    on-click={() => this.$emit('action', 'generate-receivables', row)}
+                  >
                     生成应收
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'recoil', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.basicRecoil}
+                    on-click={() => this.$emit('action', 'recoil', row)}
+                  >
                     反冲
                   </el-button>
                 </div>

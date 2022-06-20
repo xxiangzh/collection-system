@@ -38,12 +38,17 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{DATE[row.paymentNoticeDate]?.label}</span>,
   },
   {
-    label: '缴费日',
-    prop: 'payDate',
-    render: (h, { row }) => <span>{DATE[row.payDate]?.label}</span>,
+    label: '不计违约金天数',
+    prop: 'penalExemptionDayNum',
+    // render: (h, { row }) => <span>{DATE[row.paymentNoticeDate]?.label}</span>,
   },
   {
-    label: '结算周期',
+    label: '违约金结算周期',
+    prop: 'penalSettlePeriodText',
+    // render: (h, { row }) => <span>{DATE[row.payDate]?.label}</span>,
+  },
+  {
+    label: '应收生成周期',
     prop: 'periodText',
     showOverflowTooltip: true,
   },

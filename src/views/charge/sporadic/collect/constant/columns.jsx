@@ -67,12 +67,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundAmount || '-'}</span>,
     },
-    {
-      label: '支付方式',
-      minWidth: 130,
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
-    },
+    // {
+    //   label: '支付方式',
+    //   minWidth: 130,
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+    // },
     {
       label: '审核状态',
       minWidth: '120px',
@@ -117,20 +117,27 @@ export default {
       minWidth: 140,
       fixed: 'right',
       render: (h, { row }) => {
+        const store = vm.$store.state.menu?.buttonData || [];
+        const btnCode = store[vm.$router.currentRoute.path]?.button || [];
         return (
           <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'APPROVED' || (row.refundAmount || 0) * 1 >= row.amount * 1}
+              {...vm.directives.refund}
+              disabled={
+                (row.refundAmount || 0) * 1 >= row.amount * 1 ||
+                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+              }
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>

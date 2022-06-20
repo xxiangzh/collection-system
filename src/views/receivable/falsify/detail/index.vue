@@ -2,7 +2,7 @@
   <div>
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
     <div class="table-content">
-      <page-operation :params="exportParams" />
+      <page-operation :params="batchParams" @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
@@ -23,6 +23,7 @@
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
+  import { fetch } from './service/interactors.js';
 
   export default {
     components: {
@@ -57,7 +58,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            receivableMonthStartAndEnd: null,
+          },
           rules: {},
           btnList: [
             { label: '查询', type: 'primary', event: 'search' },
@@ -65,7 +68,9 @@
           ],
           fieldList: FIELD_LIST,
         },
-        exportParams: {},
+        batchParams: {
+          isSelected: false,
+        },
       };
     },
     mounted() {
@@ -73,10 +78,12 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       /**
        * @log 日志
        * @detail 现金详情
        * @reduction 减免
+       * @batchReduce 批量减免
        * @checked 部分勾选
        */
       handleTable(action, row) {
@@ -109,8 +116,18 @@
             this.uData = row;
             this.dialogShow = true;
             break;
+          case 'batchReduce':
+            this.$confirm('被选中的项将执行违约金全额减免，是否确认？', '批量调整违约金', {
+              customClass: 'danger-msg',
+              center: true,
+            }).then(async () => {
+              await fetch(this.batchParams, 'batchReduction');
+              this.$message.success('批量调整违约金成功');
+              this.getTableData();
+            });
+            break;
           case 'checked':
-            this.exportParams = row;
+            this.batchParams = row;
             break;
           default:
             break;
@@ -123,22 +140,9 @@
       async getSelect() {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'productList',
-          // apiName: 'normalProductList',
           params: { projectId: useProject().projectId },
         });
       },
-      // async handleEvent(ev, el) {
-      //   switch (ev) {
-      //     case 'projectId':
-      //       this.listTypeInfo.feeList = await this.getSelectData({
-      //         apiName: 'feeList',
-      //         params: { projectId: el, queryIsRelation: true, orderBuzCode: undefined },
-      //       });
-      //       break;
-      //     default:
-      //       break;
-      //   }
-      // },
     },
   };
 </script>

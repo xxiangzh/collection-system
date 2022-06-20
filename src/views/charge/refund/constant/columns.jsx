@@ -1,10 +1,10 @@
-// let vm = null;
-// const sendThis = (_this) => {
-//   vm = _this;
-// };
+let vm = null;
+const sendThis = (_this) => {
+  vm = _this;
+};
 
 export default {
-  // sendThis,
+  sendThis,
   COLUMNS: [
     {
       label: '物业项目',
@@ -60,8 +60,13 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '付款方式',
-      render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
+      label: '抵扣金额',
+      render: (h, { row }) => <span>{row.deductAmount ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '退款方式',
+      render: (h, { row }) => <span>{row.refundTypeText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
@@ -100,21 +105,33 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '基本费',
+    label: '退款金额',
     prop: 'amount',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '违约金',
-    prop: 'penal',
+    label: '说明',
+    prop: 'description',
     minWidth: 150,
     showOverflowTooltip: true,
   },
-  {
-    label: '应收小计',
-    prop: 'totalAmount',
-    minWidth: 150,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '基本费',
+  //   prop: 'amount',
+  //   minWidth: 150,
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '违约金',
+  //   prop: 'penal',
+  //   minWidth: 150,
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '应收小计',
+  //   prop: 'totalAmount',
+  //   minWidth: 150,
+  //   showOverflowTooltip: true,
+  // },
 ];

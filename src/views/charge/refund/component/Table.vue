@@ -52,25 +52,31 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 120,
+            minWidth: 100,
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                    详情
-                  </el-button>
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus !== 'NOCONFIRM'}
-                    on-click={() => this.$emit('action', 'examine', row)}
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'detail', row)}
                   >
-                    确认
+                    详情
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="medium"
+                //   {...this.directives.confirm}
+                //   disabled={row.checkStatus !== 'NOCONFIRM'}
+                //   on-click={() => this.$emit('action', 'examine', row)}
+                // >
+                //   确认
+                // </el-button>
               );
             },
           },

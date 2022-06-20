@@ -39,6 +39,17 @@
         </el-col>
       </el-row>
     </div>
+    <span slot="footer" class="dialog-footer">
+      <div class="flex-between">
+        <div class="amount">
+          合计：<span>{{ totalAmount }}</span
+          >元
+        </div>
+        <div>
+          <el-button type="primary" @click="withdraw" :disabled="totalAmount == 0">退余额</el-button>
+        </div>
+      </div>
+    </span>
   </el-dialog>
 </template>
 
@@ -109,6 +120,8 @@
         tableDetailData: [],
         loading: false,
         loadingDetail: false,
+        totalAmount: 0,
+        detailData: {},
       };
     },
     computed: {
@@ -130,15 +143,22 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
         const res = await fetch(this.form, 'advanceDetails');
+        this.detailData = res;
         this.tableData = res?.advanceAccounts || [];
+        this.totalAmount = Number(
+          this.tableData.reduce((pre, cur) => {
+            return pre.plus(cur.balance || 0);
+          }, this.Big(0))
+        );
         this.loading = false;
         // 显示默认收费项
         if (this.tableData.length) {
           this.setCurrent(this.tableData[0]);
-          this.advanceDetailsHistory(this.tableData[0]);
+          // this.advanceDetailsHistory(this.tableData[0]);
           // this.handleSelectionChange(this.tableData);
         }
       },
@@ -167,6 +187,36 @@
             break;
           default:
             break;
+        }
+      },
+      async withdraw() {
+        try {
+          const { chargeObjectId, chargeObjectType, customerId, customerType, projectId, advanceAccounts } = this.detailData;
+          await fetch(
+            {
+              chargeObjectId,
+              chargeObjectType,
+              customerId,
+              customerType,
+              projectId,
+              details: advanceAccounts.map((i) => {
+                const { accountId, accountName, balance } = i;
+                return {
+                  accountId,
+                  advanceName: accountName,
+                  withdrawAmount: balance,
+                };
+              }),
+            },
+            'withdraw'
+          );
+          setTimeout(async () => {
+            this.$message.success('退余额成功');
+            await this.getTableData();
+            this.handleClick('cancel');
+          }, 1000);
+        } catch (error) {
+          console.log(error);
         }
       },
     },

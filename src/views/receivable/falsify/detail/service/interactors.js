@@ -15,3 +15,8 @@ export async function batchTotal(params) {
   const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchTotal');
   return data?.penalAmount || 0;
 }
+
+export async function fetch(params, urlName) {
+  const { data } = await Api.baseApi(params, urlName);
+  return data;
+}

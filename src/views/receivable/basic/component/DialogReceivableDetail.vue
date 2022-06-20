@@ -16,6 +16,18 @@
           >批量减免违约金</el-button
         > -->
       </div>
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        :btnList="formData.btnList"
+        inline
+        label-position="left"
+        label-width="auto"
+        @handleClick="handleSearch"
+      />
       <el-row class="dialogReceivableDetail-table">
         <el-col :span="10">
           <elm-table
@@ -94,9 +106,9 @@
       append-to-body
     >
       <div class="dialog-liquidated">
-        <div class="dialog-liquidated-tip"><svg-icon name="warning"></svg-icon><span>确定批量减免违约金吗？</span></div>
+        <div class="dialog-liquidated-tip"><svg-icon name="warning"></svg-icon><span>确定批量调整违约金吗？</span></div>
         <div class="dialog-liquidated-des"
-          >减免金额<span>{{ liquidatedTotal }}</span
+          >调整金额<span>{{ liquidatedTotal }}</span
           >元</div
         >
       </div>
@@ -141,6 +153,50 @@
         dialogVisible: true,
         dialogPayShow: false,
         dialogAdjustAmountShow: false,
+        formData: {
+          ref: null,
+          data: {
+            productIdList: [],
+            receivableMonthList: null,
+          },
+          rules: {},
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            // { label: '重置', type: 'default', event: 'reset' },
+          ],
+          fieldList: [
+            {
+              label: '收费项',
+              value: 'productIdList',
+              type: 'select',
+              list: 'productList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                multiple: true,
+                'collapse-tags': true,
+                clearable: true,
+              },
+            },
+            {
+              label: '应收月份',
+              value: 'receivableMonthList',
+              type: 'date',
+              el: {
+                type: 'monthrange',
+                'value-format': 'yyyy-MM-dd',
+                clearable: true,
+              },
+            },
+            {
+              type: 'button',
+              className: 'form-item--btns',
+            },
+          ],
+        },
+        listTypeInfo: {},
         uData: {},
         columns: [
           {
@@ -343,6 +399,10 @@
           reserveSelection: true,
         });
       }
+      this.listTypeInfo.productList = await this.getSelectData({
+        apiName: 'productList',
+        params: { projectId: useProject().projectId },
+      });
 
       await this.getTableList('init');
     },
@@ -357,20 +417,19 @@
         this.getTableList('init');
         this.$store.dispatch(`table/getTableData`);
       },
-      async getTableList(init) {
+      async getTableList(init, param = {}) {
         this.loading = true;
         await setTimeout(
           async () => {
             this.amountTotalPending = 0;
-            const { billDetails, accountPayRequestParam } = await fetch(
-              {
-                chargeObjectId: this.form.chargeObjectId,
-                chargeObjectType: this.form.chargeObjectType,
-                projectId: this.form.projectId,
-                queryTypeEnum: this.queryTypeEnum,
-              },
-              'getReceivableMonthTotal'
-            );
+            const params = {
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              queryTypeEnum: this.queryTypeEnum,
+              ...param,
+            };
+            const { billDetails, accountPayRequestParam } = await fetch(params, 'getReceivableMonthTotal');
             // this.tableData = billDetails;
             this.accountPayRequestParam = accountPayRequestParam;
 
@@ -401,12 +460,11 @@
             });
 
             if (this.tableData.length) {
+              this.$refs.singleTable.clearSelection();
               if (init === 'init') {
                 // eslint-disable-next-line prefer-destructuring
                 this.activeRow = this.tableData[0];
                 this.$refs.singleTable.toggleAllSelection();
-              } else if (init === 'collect-refresh') {
-                this.$refs.singleTable.clearSelection();
               }
               // 获取第一个详情table数据
               const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
@@ -444,6 +502,7 @@
         });
         this.$refs.singleTable.clearSelection();
         this.amountTotalPending = 0;
+        this.$store.dispatch(`table/getTableData`);
         // this.countAmountChecked();
       },
 
@@ -536,29 +595,45 @@
         }
       },
 
-      // async refreshTable() {
-      //   await this.getTableList('collect-refresh');
-      // this.handleSelectionChange(this.multipleTable);
-      // this.tableData.forEach((el) => {
-      //   el.detailList.forEach((ev) => {
-      //     this.basicCheckedList.forEach((item) => {
-      //       if (item.parentId === el.id && item.childId === ev.productId) {
-      //         ev.isCheckBasic = true;
-      //       } else {
-      //         ev.isCheckBasic = false;
-      //       }
-      //     });
-      //     this.penalCheckedList.forEach((item) => {
-      //       if (item.parentId === el.id && item.childId === ev.productId) {
-      //         ev.isCheckPenalty = true;
-      //       } else {
-      //         ev.isCheckPenalty = false;
-      //       }
-      //     });
-      //   });
-      // });
-      // this.countAmountChecked();
-      // },
+      handleSearch() {
+        const monthArray = this.formData.data.receivableMonthList;
+        const monthList = this.formData.data.receivableMonthList ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
+        const receivableMonthList = monthList.map((item) => {
+          return {
+            receivableMonth: item,
+          };
+        });
+        this.getTableList('init', { ...this.formData.data, receivableMonthList });
+      },
+
+      getYearAndMonth(start, end) {
+        const result = [];
+        const starts = start.split('-');
+        const ends = end.split('-');
+        let staYear = parseInt(starts[0], 10);
+        let staMon = parseInt(starts[1], 10);
+        const endYear = parseInt(ends[0], 10);
+        const endMon = parseInt(ends[1], 10);
+        while (staYear <= endYear) {
+          if (staYear === endYear) {
+            while (staMon <= endMon) {
+              const str = `${staYear}-${staMon >= 10 ? staMon : `0${staMon}`}`;
+              result.push(str);
+              staMon++;
+            }
+            staYear++;
+          } else {
+            if (staMon > 12) {
+              staMon = 1;
+              staYear++;
+            }
+            const str = `${staYear}-${staMon >= 10 ? staMon : `0${staMon}`}`;
+            result.push(str);
+            staMon++;
+          }
+        }
+        return result;
+      },
 
       handlePay() {
         // const multipleTable = deepClone(this.multipleTable);

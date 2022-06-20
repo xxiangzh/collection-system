@@ -57,7 +57,13 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'meter', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={`${row.isUseMeter}` === '0'}
+                    {...this.directives.meterDetail}
+                    on-click={() => this.$emit('action', 'meter', row)}
+                  >
                     查看详情
                   </el-button>
                 </div>
@@ -70,7 +76,12 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'object', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.objectDetail}
+                    on-click={() => this.$emit('action', 'object', row)}
+                  >
                     查看详情
                   </el-button>
                 </div>
@@ -85,10 +96,15 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.update}
+                    on-click={() => this.$emit('action', 'edit', row)}
+                  >
                     编辑
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
                 </div>

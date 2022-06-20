@@ -73,7 +73,6 @@ export default {
       method: 'post',
       data: {
         ...data,
-        orderBuzCode: '01',
       },
     });
   },
@@ -301,6 +300,15 @@ export default {
     });
   },
 
+  // 合同收费项列表
+  multiProductList(data) {
+    return request({
+      url: `${base}/fee/product/multi/list`,
+      method: 'post',
+      data,
+    });
+  },
+
   // 获取楼层列表
   floorList(data) {
     return request({
@@ -332,6 +340,13 @@ export default {
   customerDetail(data) {
     return request({
       url: `${core}/psn/customer/details`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  parkProduct(data) {
+    return request({
+      url: `${base}/fee/product/park/list`,
       method: 'post',
       data: data || null,
     });

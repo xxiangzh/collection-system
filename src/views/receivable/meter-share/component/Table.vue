@@ -1,9 +1,8 @@
 <template>
   <div>
-    <!-- <div class="operate-button">
-      <el-button type="primary" @click="handleAction('lock')" v-if="status === '0'">锁定</el-button>
-      <el-button type="primary" @click="handleAction('unlock')" v-if="status === '1'">解锁</el-button>
-    </div> -->
+    <div class="operate-button">
+      <el-button type="primary" v-permission="'METER_INIT'" @click="initShareMeter">月中抄表</el-button>
+    </div>
     <div class="table" v-loading="isLoading">
       <!-- <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
@@ -36,7 +35,8 @@
   import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
-  // import { getLockNumSum, cancelLock } from '../service/interactors';
+  import { fetch } from '../service/interactors';
+  import { useProject } from '@/hooks/event/useProject.js';
 
   export default {
     name: 'PageTable',
@@ -81,7 +81,12 @@
               return (
                 <div>
                   {this.status === '4' ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      {...this.directives.update}
+                      on-click={() => this.$emit('action', 'edit', row)}
+                    >
                       修改
                     </el-button>
                   ) : (
@@ -107,39 +112,20 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('upload', ['exportFile']),
-      // 处理按钮的事件
-      // async handleAction(evName, file) {
-      //   switch (evName) {
-      //     case 'lock':
-      //       await getLockNumSum(this.ids);
-      //       break;
-      //     case 'unlock':
-      //       await cancelLock(this.ids);
-      //       break;
-      //     default:
-      //       this.$emit('behavior', evName, file);
-      //       break;
-      //   }
-      // },
       getTableList() {
         this.getTableData();
       },
-      // handleSelectionChange(rows) {
-      //   this.multipleSelection = [...rows];
-      //   this.ids = rows.map((i) => i.meterReadingId);
-      //   console.log(this.ids);
-      // },
-      // handleSelectionAll(rows) {
-      //   this.multipleSelection = [...rows];
-      //   this.$nextTick(() => {
-      //     this.$refs.multipleTable.clearSelection();
-      //     setTimeout(() => {
-      //       this.multipleSelection.forEach((row) => {
-      //         this.$refs.multipleTable.toggleRowSelection(row, true);
-      //       });
-      //     }, 100);
-      //   });
-      // },
+      async initShareMeter() {
+        const { projectId } = useProject();
+        await fetch(
+          {
+            projectId,
+          },
+          'initShareMeter'
+        );
+        this.getTableData();
+        this.$message.success('操作成功');
+      },
     },
   };
 </script>

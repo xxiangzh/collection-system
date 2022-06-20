@@ -10,6 +10,15 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '收费类别编码',
+    value: 'code',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   label: '编码',
   //   value: 'code',
@@ -20,8 +29,8 @@ export const FIELD_LIST = [
   //   },
   // },
   {
-    label: '收费类型',
-    value: 'type',
+    label: '业务类型',
+    value: 'orderBuzCode',
     type: 'select',
     list: 'feeCategoriesTypeList',
     defaultProps: {
@@ -32,18 +41,19 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       filterable: true,
+      disabled: true,
     },
   },
-  {
-    label: '是否能耗项目',
-    value: 'isEnergy',
-    type: 'slot',
-    required: true,
-    className: 'form-col-start-1',
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '关联仪表项目',
+  //   value: 'isEnergy',
+  //   type: 'slot',
+  //   required: true,
+  //   className: 'form-col-start-1',
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     type: 'button',
     className: 'form-item--btns',

@@ -1,5 +1,14 @@
 export const FIELD_LIST_BASIC_MESSAGE = [
   {
+    label: '合同名称',
+    value: 'contractName',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '物业项目',
     value: 'projectId',
     type: 'select',
@@ -87,21 +96,21 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     required: true,
   },
   {
-    label: '相关附件',
-    value: 'attachmentUrls',
-    type: 'slot',
-  },
-  {
     label: '备注',
     value: 'remark',
     type: 'input',
-    className: 'flex-grow remark',
+    className: 'remark',
     el: {
       type: 'textarea',
       'show-word-limit': true,
       maxlength: '127',
       clearable: true,
     },
+  },
+  {
+    label: '相关附件',
+    value: 'attachmentUrls',
+    type: 'slot',
   },
 ]
 export const FIELD_LIST_DETAIL_MESSAGE = [
@@ -117,19 +126,9 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
   },
   {
     label: '业务员',
-    value: 'businessEmployeeId',
-    type: 'select',
+    value: 'businessEmployeeName',
+    type: 'slot',
     required: true,
-    event: 'businessEmployeeId',
-    list: 'employeeList',
-    defaultProps: {
-      label: 'name',
-      value: 'id',
-    },
-    el: {
-      clearable: true,
-      filterable: true
-    },
   },
   {
     label: '甲方公司',
@@ -138,7 +137,7 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     required: true,
     el: {
       clearable: true,
-      disabled: true
+      // disabled: true
     },
   },
   {
@@ -159,10 +158,17 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     type: 'slot',
   },
   {
+    label: '开始计算违约金',
+    value: 'penalExceedDays',
+    type: 'slot',
+    required: true,
+  },
+  {
     label: '自动续约',
     value: 'isAutoRenew',
     type: 'select',
     list: 'autoRenewList',
+    event: 'isAutoRenew',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -171,18 +177,6 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
       clearable: true,
       type: 'number'
     },
-  },
-  {
-    label: '开始计算违约金',
-    value: 'penalExceedDays',
-    type: 'slot',
-    required: true,
-  },
-  {
-    label: '违约金比例',
-    value: 'penalRatePercent',
-    type: 'slot',
-    required: true,
   },
 ]
 export const FIELD_LIST_BANK_COLLECTION = [
@@ -377,15 +371,11 @@ export const FIELD_LIST_RENTER = [
 ]
 export const CALCULATE_WAY = [
   {
+    label: '单价',
+    value: 4
+  },
+  {
     label: '总价',
     value: 1
-  },
-  {
-    label: '按面积',
-    value: 2
-  },
-  {
-    label: '按用量',
-    value: 3
   },
 ]

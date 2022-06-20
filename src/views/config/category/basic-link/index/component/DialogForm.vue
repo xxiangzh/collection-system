@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1150px"
+    width="1440px"
   >
     <div class="pb-10 pl-30 pr-30">
       <elm-form
@@ -40,7 +40,7 @@
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { OR } from '@/enums/commonEnum';
-  import { multipliedByHundred } from '@/utils/util';
+  import { multipliedByHundred, deepClone } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
 
@@ -81,6 +81,7 @@
               return row.editStatus ? (
                 <el-select
                   v-model={row.productId}
+                  disabled={row.isDisabled}
                   placeholder="请选择收费项(必填)"
                   size="mini"
                   filterable
@@ -96,6 +97,28 @@
             },
           },
           {
+            label: '仪表号',
+            prop: 'subMeterNo',
+            showOverflowTooltip: true,
+            render: (h, { row }) =>
+              row.meterNos ? (
+                <el-popover placement="right" width="400" trigger="click">
+                  <el-table data={row.meters} class="table">
+                    <el-table-column property="meterTypeText" label="类型" />
+                    <el-table-column property="name" label="名称" />
+                    <el-table-column property="no" label="表号" />
+                    <el-table-column property="magnification" label="倍率" />
+                  </el-table>
+                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+                    {row.meterNos}
+                    <i name="text" class="el-icon-tickets el-icon--right" />
+                  </el-button>
+                </el-popover>
+              ) : (
+                <span>-</span>
+              ),
+          },
+          {
             label: '是否托收',
             prop: 'isCollection',
             showOverflowTooltip: true,
@@ -107,6 +130,7 @@
           {
             label: '违约金比例',
             prop: 'penaltyRatio',
+            width: 100,
             render: (h, { row }) => {
               return row.editStatus ? (
                 <el-input size="mini" value={`${multipliedByHundred(row.penaltyRatio)}%`} disabled />
@@ -118,6 +142,7 @@
           {
             label: '计费方式',
             prop: 'feeRuleName',
+            width: 190,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return row.editStatus ? (
@@ -143,7 +168,7 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return (row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy) ? (
+              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) && !row.subMeterNo ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -156,6 +181,52 @@
             },
           },
           {
+            label: '开始时间',
+            prop: 'effectStartDate',
+            width: 190,
+            render: (h, { row }) => {
+              return (row.editStatus && !row.isEnergy) || (row.editMagnificationStatus && !row.isEnergy) ? (
+                <el-date-picker
+                  v-model={row.effectStartDate}
+                  type="date"
+                  style={{ width: '100%' }}
+                  valueFormat="yyyy-MM-dd"
+                  placeholder="选择开始时间"
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return row.effectEndDate && time.getTime() > new Date(row.effectEndDate).getTime();
+                    },
+                  }}
+                />
+              ) : (
+                <span>{!row.isEnergy ? row.effectStartDate : '-'}</span>
+              );
+            },
+          },
+          {
+            label: '终止时间',
+            prop: 'effectEndDate',
+            width: 190,
+            render: (h, { row }) => {
+              return row.editStatus || row.editMagnificationStatus ? (
+                <el-date-picker
+                  v-model={row.effectEndDate}
+                  type="date"
+                  style={{ width: '100%' }}
+                  valueFormat="yyyy-MM-dd"
+                  placeholder="选择终止时间"
+                  picker-options={{
+                    disabledDate: (time) => {
+                      return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
+                    },
+                  }}
+                />
+              ) : (
+                <span>{row.effectEndDate}</span>
+              );
+            },
+          },
+          {
             label: '操作',
             width: 100,
             prop: 'name',
@@ -164,18 +235,19 @@
             render: (h, { $index, row }) => {
               return (
                 <div>
-                  {row.editStatus || row.editMagnificationStatus ? (
-                    <div>
-                      <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
-                        保存
-                      </el-button>
-                      <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
-                        取消
-                      </el-button>
-                    </div>
-                  ) : (
-                    <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
-                  )}
+                  {!(row.editStatus && row.isDisabled) &&
+                    (row.editStatus || row.editMagnificationStatus ? (
+                      <div>
+                        <el-button type="text" size="medium" on-click={() => this.saveRow(row)}>
+                          保存
+                        </el-button>
+                        <el-button type="delete" size="medium" on-click={() => this.cancelRow(row)}>
+                          取消
+                        </el-button>
+                      </div>
+                    ) : (
+                      <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                    ))}
                 </div>
               );
             },
@@ -194,10 +266,14 @@
           penaltyRatio: '',
           price: '',
           productId: '',
+          effectStartDate: null,
+          effectEndDate: null,
           editStatus: true,
         },
         feeList: [],
         loading: false,
+        selectFeeList: [], // 原始全部收费项列表
+        copyDataList: ['magnification', 'effectStartDate', 'effectEndDate'],
       };
     },
     computed: {
@@ -218,7 +294,11 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
       };
-      this.feeList = await this.getSelectData({ apiName: 'feeList', params: { projectId: this.form.projectId }, format: false });
+      this.selectFeeList = await this.getSelectData({
+        apiName: 'feeList',
+        params: { projectId: this.form.projectId },
+        format: false,
+      });
       this.isRelationProductTable();
     },
     methods: {
@@ -227,34 +307,51 @@
       handleDblclick(row) {
         !this.form.detail && this.$set(row, 'editMagnificationStatus', true);
       },
+      // 筛选收费项
+      getFeeList() {
+        const productIds = this.tableData.map((i) => i.productId);
+        this.feeList = this.selectFeeList.filter((i) => {
+          return !productIds.includes(i.id);
+        });
+      },
       async isRelationProductTable() {
         this.loading = true;
         const data = await isRelationProductTable(this.form);
-        this.tableData = data;
-        this.tableData = this.tableData.map((i) => {
-          i.copyMagnification = i.magnification;
-          return i;
+        this.tableData = data.map((row) => {
+          this.copyDataList.forEach((i) => {
+            row[`copy_${i}`] = row[i];
+          });
+          return row;
         });
-        const projectIds = this.tableData.map((i) => i.productId);
-        this.feeList = this.feeList.filter((i) => {
-          return !projectIds.includes(i.id);
+        this.getFeeList();
+        this.loading = false;
+      },
+      // 更新指定行数据
+      async refreshRow(row) {
+        this.loading = true;
+        const data = await isRelationProductTable(this.form);
+        const index = this.tableData.findIndex((i) => i.id === row.id);
+        this.$set(this.tableData, index, {
+          ...data.find((i) => i.id === row.id),
+          editMagnificationStatus: false,
+        });
+        this.copyDataList.forEach((i) => {
+          this.$set(this.tableData, index, {
+            ...this.tableData[index],
+            [`copy_${i}`]: this.tableData[index][i],
+          });
         });
         this.loading = false;
       },
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
-        // 能耗默认是1
-        if (detail.isEnergy) {
-          detail.magnification = 1;
-        } else {
-          detail.magnification = '';
-        }
+        detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       // 添加一行
       addRow() {
-        if (this.tableData[this.tableData.length - 1]?.editStatus) return this.$message.error('请保存上一条');
-        this.tableData.push({ ...this.rowForm });
+        if (this.tableData.find((i) => i.editStatus)) return this.$message.error('请保存上一条');
+        this.tableData = deepClone([...this.tableData, this.rowForm]);
         setTimeout(() => {
           const tableref = this.$el.querySelector('.el-table__body-wrapper');
           tableref.scrollTop = tableref.scrollHeight;
@@ -263,25 +360,35 @@
       // 每行保存
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费项');
-        await relationAppend({
-          chargeObjects: [this.form],
-          productList: [row],
-        });
-        // 编辑倍率
-        if (row.editMagnificationStatus) {
-          row.editMagnificationStatus = false;
-        } else {
-          row.editStatus = false;
-          this.isRelationProductTable();
+        // 新增（批量） : 编辑（单条）
+        const pList = row.editStatus ? this.tableData.filter((i) => i.editStatus) : [row];
+        try {
+          await relationAppend({
+            chargeObjects: [this.form],
+            productList: pList,
+          });
+          // 编辑
+          if (row.editMagnificationStatus) {
+            await this.refreshRow(row);
+            row.editMagnificationStatus = false;
+          } else {
+            // 新增
+            this.isRelationProductTable();
+          }
+        } catch (error) {
+          console.log(error);
         }
       },
       // 取消行
       cancelRow(row) {
-        // 编辑倍率
+        // 编辑
         if (row.editMagnificationStatus) {
           row.editMagnificationStatus = false;
-          row.magnification = row.copyMagnification;
+          this.copyDataList.forEach((i) => {
+            row[i] = row[`copy_${i}`];
+          });
         } else {
+          // 新增
           this.tableData = this.tableData.filter((i) => !i.editStatus);
         }
       },
@@ -291,12 +398,10 @@
           chargeObjects: [this.form],
           productIds: [row.productId],
         });
-        this.isRelationProductTable();
-        this.feeList = await this.getSelectData({
-          apiName: 'feeList',
-          params: { projectId: this.form.projectId },
-          format: false,
-        });
+        // 手动更新表格
+        const rowIndex = this.tableData.findIndex((i) => i.id === row.id);
+        this.tableData.splice(rowIndex, 1);
+        this.getFeeList();
       },
       // 处理表单点击事件
       handleClick(evName) {

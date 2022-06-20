@@ -45,8 +45,8 @@
       return {
         columns: [
           {
-            label: '合同编号',
-            prop: 'contractNo',
+            label: '合同名称',
+            prop: 'contractName',
             width: 200,
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
@@ -55,10 +55,7 @@
                 size="medium"
                 on-click={() => {
                   this.$router.push({
-                    path: `/contract/check/detail/detail/${row.contractId}`,
-                    query: {
-                      checkStatus: 'RECHECK_APPROVED',
-                    },
+                    path: `/contract/${row.contractType.toLocaleLowerCase()}/detail/detail/${row.contractId}`,
                   });
                 }}
               >
@@ -144,14 +141,23 @@
           {
             label: '操作',
             width: 120,
-            fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.collection}
+                    on-click={() => this.$emit('action', 'detail', row)}
+                  >
                     收费
                   </el-button>
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.advanceCollect}
+                    on-click={() => this.$emit('action', 'advancePay', row)}
+                  >
                     收预收款
                   </el-button>
                 </div>

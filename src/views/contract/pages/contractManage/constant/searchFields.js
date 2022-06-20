@@ -26,9 +26,6 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '签订日期',

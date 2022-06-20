@@ -68,10 +68,16 @@ export default {
       render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,
     },
     {
-      label: '付款方式',
+      label: '抵扣金额',
+      minWidth: 130,
+      render: (h, { row }) => <span>{row.deductAmount ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '退款方式',
       minWidth: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+      render: (h, { row }) => <span>{row.refundTypeText || '-'}</span>,
     },
     {
       label: '收款人员',
@@ -125,18 +131,19 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
             <el-button
               type="text"
               size="medium"
+              {...vm.directives.withdraw}
               disabled={row.checkStatus !== 'NOCONFIRM'}
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
           </div>

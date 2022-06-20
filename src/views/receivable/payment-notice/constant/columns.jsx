@@ -1,4 +1,4 @@
-import { formatTime } from '@/utils/util.js';
+// import { formatTime } from '@/utils/util.js';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -126,11 +126,14 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+            <el-button type="text" size="medium" {...vm.directives.preview} on-click={() => vm.$emit('action', 'preview', row)}>
               预览
             </el-button>
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'print', row)}>
+            <el-button type="text" size="medium" {...vm.directives.print} on-click={() => vm.$emit('action', 'print', row)}>
               打印
+            </el-button>
+            <el-button type="text" size="medium" {...vm.directives.pushNotice} on-click={() => vm.paymentNoticePushFn(row)}>
+              推送
             </el-button>
           </div>
         );

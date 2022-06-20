@@ -1,6 +1,7 @@
 <template>
   <div>
     <search-form-prefix
+      ref="search"
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
@@ -81,13 +82,13 @@
           case 'detail':
             this.dialogLogData = {
               show: true,
-              title: '收费项明细',
+              title: '退款明细',
               params: {
-                serialNo: value.chargeSerialNo,
+                serialNo: value.no,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
-              typeName: 'charge-detail',
+              typeName: 'get-refund-details',
               type: action,
             };
             break;
@@ -113,12 +114,12 @@
         switch (ev) {
           case 'collectionTime':
             if (!val) {
-              this.$set(this.formData.data, 'chargeTimeStart', undefined);
-              this.$set(this.formData.data, 'chargeTimeEnd', undefined);
-              return;
+              this.$refs.search.formData.data.chargeTimeStart = undefined;
+              this.$refs.search.formData.data.chargeTimeEnd = undefined;
+            } else {
+              this.$refs.search.formData.data.chargeTimeStart = val[0];
+              this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
-            this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             break;
           default:
             break;

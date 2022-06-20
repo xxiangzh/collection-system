@@ -13,7 +13,13 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-button type="primary" style="margin-bottom: 10px" @click="$router.push(`${$route.path}/detail/add`)">+ 新建</el-button>
+    <el-button
+      type="primary"
+      style="margin-bottom: 10px"
+      v-permission="'CREATE'"
+      @click="$router.push(`${$route.path}/detail/add`)"
+      >+ 新建</el-button
+    >
   </div>
 </template>
 
@@ -54,8 +60,11 @@
             this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
           } else {
             this.$set(this.keywords, 'contractStatus', this.curTab === 'ALL' ? null : this.curTab);
-            this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
           }
+          this.$emit('changeForm', {
+            data: { contractStatus: val || (this.curTab === 'ALL' ? null : this.curTab) },
+            noInitParams: this.curTab === 'ALL' ? {} : { contractStatus: this.curTab },
+          });
         },
       },
       '$route.query.contractStatus': {
@@ -86,7 +95,10 @@
       ...mapActions('table', ['getTableData']),
       // 设置contractStatus为默认参数，并更新搜索筛选中contractStatus
       keywordsFun() {
-        this.$emit('changeForm', { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
+        this.$emit('changeForm', {
+          data: { contractStatus: this.curTab === 'ALL' ? null : this.curTab },
+          noInitParams: this.curTab === 'ALL' ? {} : { contractStatus: this.curTab },
+        });
         this.$store.dispatch(`common/defaultQuery`, { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
       },
       tabClick() {

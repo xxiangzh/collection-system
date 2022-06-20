@@ -7,7 +7,13 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
-    <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail>
+    <!-- <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail> -->
+    <dialog-Invoicing
+      v-if="dialogInvoicingData.show"
+      v-model="dialogInvoicingData.show"
+      :dialogData="dialogInvoicingData.data"
+    ></dialog-Invoicing>
+    <dialog-voucher v-if="dialogVoucher.show" v-model="dialogVoucher.show" :updateRow="dialogVoucher.data"></dialog-voucher>
   </div>
 </template>
 
@@ -15,10 +21,12 @@
   import { mapActions } from 'vuex';
   import NoEditTable from '@/components/NoEditTable/index.vue';
   import SearchForm from './component/SearchForm.vue';
+  import DialogInvoicing from './component/DialogInvoicing.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
-  import DialogDetail from './component/DialogDetail.vue';
+  // import DialogDetail from './component/DialogDetail.vue';
   import DialogCheck from './component/DialogCheck.vue';
+  import DialogVoucher from './component/DialogVoucher.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { handleRed } from './service/interactors';
 
@@ -28,9 +36,11 @@
       SearchForm,
       pageOperation,
       pageTable,
-      DialogDetail,
+      // DialogDetail,
       NoEditTable,
       DialogCheck,
+      DialogInvoicing,
+      DialogVoucher,
     },
     data() {
       return {
@@ -43,6 +53,15 @@
           title: '',
           data: [],
         },
+        dialogSelectData: [],
+        dialogInvoicingData: {
+          show: false,
+          data: {},
+        },
+        dialogVoucher: {
+          show: false,
+          data: {},
+        },
         detailVisible: false,
       };
     },
@@ -52,6 +71,7 @@
        * @red 红冲
        * @log 日志
        * @detail 详情
+       * @invoicing 开收据
        */
       async handleEvent(type, value) {
         switch (type) {
@@ -117,35 +137,35 @@
             //   this.$set(value, 'disabledRed', undefined);
             // });
             break;
-          case 'blue':
-            this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
-              customClass: 'danger-msg',
-              center: true,
-            })
-              .then(async () => {
-                this.$set(value, 'disabledBlue', true);
-                await handleRed({
-                  serialNo: value.no,
-                  type: 'BLUEHEDGE',
-                });
-                this.getTableData();
-              })
-              .finally(() => {
-                this.$set(value, 'disabledBlue', undefined);
-              });
-            break;
+          // case 'blue':
+          //   this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
+          //     customClass: 'danger-msg',
+          //     center: true,
+          //   })
+          //     .then(async () => {
+          //       this.$set(value, 'disabledBlue', true);
+          //       await handleRed({
+          //         serialNo: value.no,
+          //         type: 'BLUEHEDGE',
+          //       });
+          //       this.getTableData();
+          //     })
+          //     .finally(() => {
+          //       this.$set(value, 'disabledBlue', undefined);
+          //     });
+          //   break;
           case 'examineBatch':
-            if (this.dialogCheckData.data?.length === 0) {
+            if (this.dialogSelectData?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
             // 判读选中的数据是否都是待审核状态
-            if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'NOAPPROVE')) {
+            if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
               this.$message.warning('只可以审核未审核的数据');
               return;
             }
             this.dialogCheckData = {
-              data: this.dialogCheckData.data,
+              data: this.dialogSelectData,
               show: true,
               title: '批量审核',
               type: 'examineBatch',
@@ -161,18 +181,9 @@
             };
             break;
           case 'checked':
-            this.dialogCheckData.data = value;
+            this.dialogSelectData = value;
             break;
           case 'reExamine':
-            // if (this.dialogCheckData.data?.length === 0) {
-            //   this.$message.warning('请选择需要操作的数据');
-            //   return;
-            // }
-            // // 判读选中的数据是否都是审核通过状态
-            // if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'APPROVED')) {
-            //   this.$message.warning('只能反审审核通过的数据');
-            //   return;
-            // }
             this.dialogCheckData = {
               data: [value],
               show: true,
@@ -180,6 +191,18 @@
               width: '300px',
               // formItemLabel: '反核条数',
               type: 'reExamine',
+            };
+            break;
+          case 'invoicing':
+            this.dialogInvoicingData = {
+              show: true,
+              data: value,
+            };
+            break;
+          case 'voucher':
+            this.dialogVoucher = {
+              show: true,
+              data: value,
             };
             break;
           default:

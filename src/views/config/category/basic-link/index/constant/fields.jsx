@@ -34,4 +34,3 @@ export const FIELD_LIST = [
     },
   },
 ];
-

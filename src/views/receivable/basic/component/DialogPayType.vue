@@ -37,6 +37,7 @@
   import { setPay, cashPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   // import Api from '../service/api';
+  import { PAY_CHANNEL } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogPayType',
@@ -50,16 +51,7 @@
         formData: {},
         form: {},
         listTypeInfo: {
-          payChannelList: [
-            { label: '现金', value: 'CASH_MONEY' },
-            { label: '转账', value: 'TRANSFER' },
-            { label: '二维码', value: 'PAY_PING_PLUS_PLUS' },
-            { label: '支票', value: 'CHECK' },
-            { label: '政策性减免', value: 'DERATE_POLICY' },
-            { label: '非政策性减免', value: 'DERATE_NON_POLICY' },
-            { label: '转开发商', value: 'TRANSFER_TO_DEVELOPER' },
-            { label: 'POS机', value: 'CASH_CHINA_BANK_POS' },
-          ],
+          payChannelList: PAY_CHANNEL,
         },
         qrcode: '',
         // multipleTable: [],
@@ -76,7 +68,7 @@
       },
     },
     mounted() {
-      this.$set(this.formData, 'payChannel', this.listTypeInfo.payChannelList[0].value);
+      this.$set(this.formData, 'payChannel', Object.values(this.listTypeInfo.payChannelList)[0].value);
       // this.formData = this.dialogData.data;
       const { form, amountTotalPending } = this.dialogData.data;
       this.form = form;

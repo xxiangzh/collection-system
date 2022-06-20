@@ -55,13 +55,16 @@
       },
       selectChange(selection) {
         const params = {};
-        if (selection.length === 0 || selection.length === this.total) {
+        if (selection.length === this.total) {
           params.isFullExport = true;
+          params.isFullReduction = true;
           params.exportSearchCondition = this.$store.state.common.keywords;
         } else {
           params.isFullExport = false;
+          params.isFullReduction = false;
           params.penalIdList = selection.map((item) => item.penalId);
         }
+        params.isSelected = selection.length > 0;
         this.$emit('action', 'checked', params);
       },
     },

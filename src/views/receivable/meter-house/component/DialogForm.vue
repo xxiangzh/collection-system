@@ -23,7 +23,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST, BTN_LIST, FIELD_BTN } from '../constant/fields.jsx';
   import { calProductAmount } from '../service/interactors';
 
   export default {
@@ -71,7 +71,7 @@
             // currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
           },
           btnList: BTN_LIST,
-          fieldList: FIELD_LIST,
+          fieldList: [],
         },
       };
     },
@@ -82,6 +82,33 @@
     },
     async created() {
       this.form = { ...this.form, ...this.updateRow };
+      this.formData.fieldList =
+        this.form.source !== 'import'
+          ? [
+              ...FIELD_LIST,
+              {
+                label: '金额',
+                value: 'amount',
+                type: 'input',
+                el: {
+                  disabled: true,
+                },
+              },
+              {
+                label: '应收金额',
+                value: 'receivableAmount',
+                type: 'inputNumber',
+                el: {
+                  precision: 2,
+                  controls: false,
+                  min: 0,
+                  placeholder: '请输入应收金额',
+                  disabled: true,
+                },
+              },
+              FIELD_BTN,
+            ]
+          : [...FIELD_LIST, FIELD_BTN];
     },
     methods: {
       ...mapActions('updates', {

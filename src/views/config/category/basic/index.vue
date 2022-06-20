@@ -72,7 +72,7 @@
             this.deleteData({ id: row.id, text: '您确定是否删除该收费类别?' });
             break;
           case 'createChild':
-            this.childRow = { categoryId: row.id, categoryName: row.name, isEnergy: row.isEnergy, resolve: row.resolve };
+            this.childRow = { categoryId: row.id, categoryName: row.name, resolve: row.resolve };
             this.childDialogShow = true;
             break;
           case 'childEdit':

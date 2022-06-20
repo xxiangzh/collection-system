@@ -8,7 +8,7 @@
  */
 const deductionAmount = (rule, value, callback) => {
   if (value <= 0) {
-    return callback(new Error('减免金额必须大于0'));
+    return callback(new Error('调整金额必须大于0'));
   }
   callback();
 };
@@ -66,7 +66,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '减免金额',
+    label: '调整金额',
     value: 'deductionAmount',
     type: 'inputNumber',
     required: true,

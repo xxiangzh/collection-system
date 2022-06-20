@@ -52,6 +52,12 @@ export default {
         title: '托收签约',
       },
     },
+    {
+      path: '/charge/collection/code',
+      meta: {
+        title: '托收二维码',
+      },
+    },
   ],
   basic: [
     {
@@ -126,6 +132,12 @@ export default {
       path: '/charge/receipt/list',
       meta: {
         title: '收据清单',
+      },
+    },
+    {
+      path: '/charge/receipt/invoice',
+      meta: {
+        title: '发票清单',
       },
     },
     {

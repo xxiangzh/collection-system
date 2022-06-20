@@ -7,31 +7,219 @@
  *  cancel 注销
  */
 export default {
+  // 常用按钮
+  download: {
+    directives: [{ name: 'permission', value: 'DOWNLOAD' }],
+  },
+  create: {
+    directives: [{ name: 'permission', value: 'CREATE' }],
+  },
   save: {
-    directives: [{ name: 'permission', value: 'save' }],
+    directives: [{ name: 'permission', value: 'SAVE' }],
   },
   update: {
-    directives: [{ name: 'permission', value: 'update' }],
+    directives: [{ name: 'permission', value: 'UPDATE' }],
   },
   delete: {
-    directives: [{ name: 'permission', value: 'delete' }],
+    directives: [{ name: 'permission', value: 'DELETE' }],
   },
-  authsetting: {
-    directives: [{ name: 'permission', value: 'authsetting' }],
+  detail: {
+    directives: [{ name: 'permission', value: 'DETAIL' }],
   },
-  offline: {
-    directives: [{ name: 'permission', value: 'offline' }],
+  export: {
+    // 导出
+    directives: [{ name: 'permission', value: 'EXPORT' }],
   },
-  subscribe: {
-    directives: [{ name: 'permission', value: 'subscribe' }],
+  import: {
+    // 导入
+    directives: [{ name: 'permission', value: 'IMPORT' }],
   },
-  unsubscribe: {
-    directives: [{ name: 'permission', value: 'unsubscribe' }],
+  log: {
+    // 日志
+    directives: [{ name: 'permission', value: 'LOG' }],
+  },
+  preview: {
+    // 预览
+    directives: [{ name: 'permission', value: 'PREVIEW' }],
+  },
+  print: {
+    // 打印
+    directives: [{ name: 'permission', value: 'PRINT' }],
+  },
+  receivable: {
+    // 生成应收
+    directives: [{ name: 'permission', value: 'RECEIVABLE' }],
+  },
+
+  allot: {
+    // 分配
+    directives: [{ name: 'permission', value: 'ALLOT' }],
+  },
+  notice: {
+    // 通知单
+    directives: [{ name: 'permission', value: 'NOTICE' }],
+  },
+  audit: {
+    // 审核
+    directives: [{ name: 'permission', value: 'AUDIT' }],
+  },
+  pushNotice: {
+    // 审核
+    directives: [{ name: 'permission', value: 'PUSHNOTICE' }],
+  },
+  invoicing: {
+    // 开票
+    directives: [{ name: 'permission', value: 'INVOICING' }],
+  },
+
+  eaudit: {
+    // 反审
+    directives: [{ name: 'permission', value: 'EAUDIT' }],
+  },
+  falsifyReduce: {
+    // 减免
+    directives: [{ name: 'permission', value: 'FALSIFY_REDUCE' }],
+  },
+  batchReduce: {
+    // 批量减免
+    directives: [{ name: 'permission', value: 'BATCH_REDUCE' }],
+  },
+  handleUnusual: {
+    // 处理异常
+    directives: [{ name: 'permission', value: 'HANDLE_UNUSUAL' }],
+  },
+  change: {
+    // 变更
+    directives: [{ name: 'permission', value: 'CHANGE' }],
+  },
+  collection: {
+    // 收费
+    directives: [{ name: 'permission', value: 'COLLECTION' }],
+  },
+  withdraw: {
+    // 撤回
+    directives: [{ name: 'permission', value: 'WITHDRAW' }],
+  },
+  confirm: {
+    // 确认
+    directives: [{ name: 'permission', value: 'CONFIRM' }],
+  },
+  enable: {
+    // 禁用/启用
+    directives: [{ name: 'permission', value: 'ENABLE' }],
+  },
+  link: {
+    // 关联
+    directives: [{ name: 'permission', value: 'LINK' }],
+  },
+  end: {
+    // 终止
+    directives: [{ name: 'permission', value: 'END' }],
+  },
+  history: {
+    // 历史版本
+    directives: [{ name: 'permission', value: 'HISTORY' }],
+  },
+  manualCheck: {
+    // 手动校验
+    directives: [{ name: 'permission', value: 'MANUAL_CHECK' }],
+  },
+  meterDetail: {
+    // 仪表详情
+    directives: [{ name: 'permission', value: 'METER_DETAIL' }],
+  },
+  objectDetail: {
+    // 分摊对象详情
+    directives: [{ name: 'permission', value: 'OBJECT_DETAIL' }],
+  },
+
+  createProduct: {
+    // 新建收费项
+    directives: [{ name: 'permission', value: 'CREATE_PRODUCT' }],
+  },
+  create_gzyl: {
+    // 编辑/新建（广州银联）
+    directives: [{ name: 'permission', value: 'CREATE_GZYL' }],
+  },
+  create_jrl: {
+    // 编辑/新建（金融联）
+    directives: [{ name: 'permission', value: 'CREATE_JRL' }],
+  },
+  create_tl: {
+    // 编辑/新建（通联）
+    directives: [{ name: 'permission', value: 'CREATE_TL' }],
+  },
+
+  recoil: {
+    // 批量反冲
+    directives: [{ name: 'permission', value: 'RECOIL' }],
+  },
+  red: {
+    // 红冲
+    directives: [{ name: 'permission', value: 'RED' }],
+  },
+  refund: {
+    // 退款
+    directives: [{ name: 'permission', value: 'REFUND' }],
+  },
+  refundDeposit: {
+    // 拥有非押金权限的退款
+    directives: [{ name: 'permission', value: 'REFUND_DEPOSIT' }],
   },
   renewal: {
-    directives: [{ name: 'permission', value: 'renewal' }],
+    // 续签
+    directives: [{ name: 'permission', value: 'RENEWAL' }],
   },
-  cancel: {
-    directives: [{ name: 'permission', value: 'cancel' }],
+  rescind: {
+    // 解约
+    directives: [{ name: 'permission', value: 'RESCIND' }],
+  },
+  settle: {
+    // 月结
+    directives: [{ name: 'permission', value: 'SETTLE' }],
+  },
+  resettle: {
+    // 反月结
+    directives: [{ name: 'permission', value: 'RESETTLE' }],
+  },
+  basicRecoil: {
+    // 反冲
+    directives: [{ name: 'permission', value: 'BASIC_RECOIL' }],
+  },
+  batchAdjust: {
+    // 批量应收调整
+    directives: [{ name: 'permission', value: 'BATCH_ADJUST' }],
+  },
+  batchAudit: {
+    // 批量审核
+    directives: [{ name: 'permission', value: 'BATCH_AUDIT' }],
+  },
+  reBatchAudit: {
+    // 批量反审核
+    directives: [{ name: 'permission', value: 'RE_BATCH_AUDIT' }],
+  },
+  batchLink: {
+    // 批量关联
+    directives: [{ name: 'permission', value: 'BATCH_LINK' }],
+  },
+  batchUnlink: {
+    // 批量取消关联
+    directives: [{ name: 'permission', value: 'BATCH_UNLINK' }],
+  },
+  batchReceivable: {
+    // 批量生成应收
+    directives: [{ name: 'permission', value: 'BATCH_RECEIVABLE' }],
+  },
+  advanceCollect: {
+    // 收预收款
+    directives: [{ name: 'permission', value: 'ADVANCE_COLLECT' }],
+  },
+  addRecord: {
+    // 添加收款记录
+    directives: [{ name: 'permission', value: 'ADD_RECORD' }],
+  },
+  voucher: {
+    // 开发票
+    directives: [{ name: 'permission', value: 'VOUCHER' }],
   },
 };

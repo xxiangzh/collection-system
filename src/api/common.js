@@ -72,3 +72,20 @@ export async function receiptPreview(data) {
     data,
   });
 }
+// 缴费通知单打印
+export async function paymentNoticePreview(data) {
+  return request({
+    url: `${base}/receivable/overview/normal/paymentnoticepreview`,
+    method: 'post',
+    data,
+  });
+}
+
+// 红冲
+export async function setRed(data) {
+  return request({
+    url: `${base}/chr/charge/redHedge`,
+    method: 'post',
+    data,
+  });
+}

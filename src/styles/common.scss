@@ -275,3 +275,7 @@ $dimensions: (
 .pointer {
   cursor: pointer;
 }
+
+.el-select-dropdown.el-popper {
+  max-width: 360px
+}

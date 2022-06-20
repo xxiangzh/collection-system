@@ -1,6 +1,7 @@
 <template>
   <div class="operate-button">
-    <el-button @click="handleAction('create')" type="primary">新增</el-button>
+    <el-button @click="handleAction('create')" type="primary" v-permission="'EXPORT'">新增</el-button>
+    <el-button @click="() => handleAction('export')" v-permission="'CREATE'">导出</el-button>
   </div>
 </template>
 

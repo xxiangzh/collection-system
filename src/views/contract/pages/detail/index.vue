@@ -142,20 +142,10 @@
         });
       },
       async getDetailForm() {
-        this.formList =
-          this.$route.meta.typeName === 'detail' && this.$route.query.checkStatus === 'RECHECK_APPROVED'
-            ? [1, 2, 3, 4, 5]
-            : [1, 2, 3, 4];
+        this.formList = this.$route.meta.typeName === 'detail' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
         const { data } = await CommonApi.baseApi({ contractId: this.$route.params.id }, 'contractDetail');
-        // const chargeListsObj = await CommonApi.baseApi(
-        //   data.items.map((i) => {
-        //     return { ...i, projectId: data.projectId };
-        //   }),
-        //   'listByChargeObjectList'
-        // );
         this.$set(this.formData, 'data', {
           ...data,
-          penalRatePercent: Number(this.Big(data.penalRate).times(100)),
           startEndDate: [new Date(data.startDate), new Date(data.endDate)],
           attachmentUrlsFileList: data.attachmentUrls
             ? data.attachmentUrls.split(',').map((item) => {
@@ -179,6 +169,7 @@
               uIndex: index,
               feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
               termStr: diffDate(i.startDate, i.endDate).str,
+              penalRate: `${this.Big(i.penalRate).times(100).toNumber()}%`,
               // chargeList: chargeListsObj.data[index],
             };
           }),
@@ -305,12 +296,11 @@
               megStr = '提交成功';
               break;
           }
+
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.$route.meta.typeName === 'add'
-                ? this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data}`)
-                : this.$router.push(this.$route.meta.activeMenu);
+              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : this.formData.data.contractId}`);
             })
             .catch((err) => {
               console.log(err);
@@ -324,6 +314,9 @@
 </script>
 
 <style lang="scss" scoped>
+  ::v-deep .el-collapse-item__content {
+    padding-bottom: 0;
+  }
   .foot-operation-check {
     background: #fff;
     border: 15px solid #fff;

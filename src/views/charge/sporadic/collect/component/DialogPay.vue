@@ -75,6 +75,24 @@
           case 'CASH_CHINA_BANK_POS':
             title = 'POS支付';
             break;
+          case 'TIANDING_PAY':
+            title = '移动支付';
+            break;
+          case 'TIANDING_BALANCE':
+            title = '余额支付';
+            break;
+          case 'TIANDING_PAYEE':
+            title = '田丁代付';
+            break;
+          case 'POS_WECHAT':
+            title = 'POS机-微信';
+            break;
+          case 'POS_ALIPAY':
+            title = 'POS机-支付宝';
+            break;
+          case 'POS_SCAN':
+            title = 'POS机-刷卡';
+            break;
           default:
             break;
         }

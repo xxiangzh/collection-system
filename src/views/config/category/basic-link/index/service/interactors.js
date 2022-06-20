@@ -55,6 +55,7 @@ export async function relationAppend(params) {
     {
       ...params,
       projectId: useProject().projectId,
+      type: 'single',
     },
     'relationAppend'
   );

@@ -37,10 +37,22 @@
         </el-col>
       </el-row>
     </div>
+    <div class="dialogAdvanceBalance-foot">
+      <div style="display: flex; align-items: center">
+        <div class="amount">
+          合计: <span>{{ totalAmount }}</span
+          >元
+        </div>
+      </div>
+      <div>
+        <el-button type="primary" @click="withdraw" :disabled="totalAmount == 0">退余额</el-button>
+      </div>
+    </div>
   </el-dialog>
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import Api from '../service/api';
 
   export default {
@@ -99,6 +111,8 @@
         tableDetailData: [],
         loading: false,
         loadingDetail: false,
+        detailData: {},
+        totalAmount: 0,
       };
     },
     watch: {
@@ -111,10 +125,17 @@
       },
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
         const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
+        this.detailData = data;
         this.tableData = data.advanceAccounts || [];
+        this.totalAmount = Number(
+          this.tableData.reduce((pre, cur) => {
+            return pre.plus(cur.balance || 0);
+          }, this.Big(0))
+        );
         this.loading = false;
         // 显示默认收费项
         if (this.tableData.length) {
@@ -129,6 +150,24 @@
         const { data } = await Api.baseApi({ ...row, projectId: this.dialogData.data.proeject }, 'advanceDetailsHistory');
         this.tableDetailData = data;
         this.loadingDetail = false;
+      },
+      async withdraw() {
+        try {
+          const { contractNo, projectId } = this.detailData;
+          await Api.baseApi(
+            {
+              contractNo,
+              projectId,
+              withdrawAmount: this.totalAmount,
+            },
+            'withdraw'
+          );
+          this.$message.success('退余额成功');
+          await this.getTableData();
+          this.$set(this.dialogData, 'show', false);
+        } catch (error) {
+          console.log(error);
+        }
       },
     },
   };

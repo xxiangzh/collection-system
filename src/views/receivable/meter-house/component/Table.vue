@@ -3,7 +3,7 @@
     <div class="operate-button">
       <!-- <el-button type="primary" @click="handleAction('lock')" v-if="status === '0'">锁定</el-button> -->
       <!-- <el-button type="primary" @click="handleAction('unlock')" v-if="status === '1'">解锁</el-button> -->
-      <el-button @click="handleAction('exportTemplate')" v-if="status === '4'">下载模板</el-button>
+      <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
         style="margin: 0 10px"
@@ -11,9 +11,9 @@
         :show-file-list="false"
         v-if="status === '4'"
       >
-        <el-button>导入</el-button>
+        <el-button v-permission="'IMPORT'">导入</el-button>
       </el-upload>
-      <el-button @click="() => handleAction('export')">导出</el-button>
+      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <!-- <div class="sub-descript">
@@ -184,35 +184,46 @@
             showOverflowTooltip: true,
             width: 100,
           },
-          // {
-          //   label: '操作',
-          //   width: 120,
-          //   prop: 'name',
-          //   fixed: 'right',
-          //   render: (h, { row }) => {
-          //     // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-          //     //   日志
-          //     // </el-button>
-          //     return (
-          //       <div>
-          //         {this.status === '4' ? (
-          //           <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-          //             修改
-          //           </el-button>
-          //         ) : (
-          //           ''
-          //         )}
-          //       </div>
-          //     );
-          //   },
-          //   // <el-button
-          //   //   type="text"
-          //   //   size="medium"
-          //   //   on-click={() => this.$emit('action', this.status === '0' ? 'lock' : 'unlock', row)}
-          //   //  >
-          //   //    {this.status === '0' ? '锁定' : '解锁'}
-          //   // </el-button>
-          // },
+          {
+            label: '操作',
+            width: 120,
+            prop: 'name',
+            fixed: 'right',
+            render: (h, { row }) => {
+              // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+              //   日志
+              // </el-button>
+              return (
+                <div>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.meterCount === 1}
+                    on-click={() => this.$emit('action', 'moreMeter', row)}
+                  >
+                    查看分表
+                  </el-button>
+                  {this.status === '4' && (
+                    <el-button
+                      type="text"
+                      size="medium"
+                      disabled={row.meterCount !== 1}
+                      on-click={() => this.$emit('action', 'edit', row)}
+                    >
+                      修改
+                    </el-button>
+                  )}
+                </div>
+              );
+            },
+            // <el-button
+            //   type="text"
+            //   size="medium"
+            //   on-click={() => this.$emit('action', this.status === '0' ? 'lock' : 'unlock', row)}
+            //  >
+            //    {this.status === '0' ? '锁定' : '解锁'}
+            // </el-button>
+          },
         ],
         ids: [],
         isSelectAll: false,

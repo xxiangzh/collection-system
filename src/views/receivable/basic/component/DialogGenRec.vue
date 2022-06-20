@@ -26,13 +26,16 @@
           <template v-for="(item, index) in form.chargeProducts">
             <template v-if="item.feeRuleId !== '5'">
               <template v-if="item.isEnergy">
-                <el-form-item :key="item.id" :prop="`chargeProducts[${index}].amountNew`">
+                <el-form-item :key="`${item.id}${item.subMeterNo}`" :prop="`chargeProducts[${index}].amountNew`">
                   <template slot="label">
                     <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" v-if="!isDisabled" />
                     {{ item.name }}
                   </template>
                   <el-input type="text" disabled v-model="form.chargeProducts[index].amountNew" />
                   <el-button type="primary" style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
+                  <div v-if="item.subMeterNo" style="font-size: 12px; color: #aaa; line-height: 2"
+                    >仪表号：{{ item.subMeterNo }}</div
+                  >
                 </el-form-item>
               </template>
               <template v-else-if="!item.isEnergy">
@@ -180,7 +183,9 @@
     },
     watch: {
       meterData(curItem) {
-        const curIndex = this.form.chargeProducts.findIndex((item) => curItem.id === item.id);
+        const curIndex = this.form.chargeProducts.findIndex(
+          (item) => `${curItem.id}${curItem.subMeterNo}` === `${item.id}${item.subMeterNo}`
+        );
         this.form.chargeProducts[curIndex] = {
           ...this.form.chargeProducts[curIndex],
           ...curItem,
@@ -228,9 +233,9 @@
       },
       checkFeeItem(val, item) {
         val
-          ? this.checkList.push(item.id)
+          ? this.checkList.push(`${item.id}${item.subMeterNo}`)
           : this.checkList.splice(
-              this.checkList.findIndex((i) => i === item.id),
+              this.checkList.findIndex((i) => `${i.id}${i.subMeterNo}` === `${item.id}${item.subMeterNo}`),
               1
             );
       },
@@ -269,7 +274,8 @@
                             amountNew,
                             currentPeriodReadingNew,
                             usageNew,
-                          } = this.form.chargeProducts.find((i) => i.id === item);
+                            subMeterNo,
+                          } = this.form.chargeProducts.find((i) => `${i.id}${i.subMeterNo}` === item);
                           return {
                             amount,
                             autoRatio,
@@ -283,6 +289,7 @@
                             amountNew,
                             currentPeriodReadingNew,
                             usageNew,
+                            subMeterNo,
                           };
                         }),
                   },
@@ -327,6 +334,7 @@
                       : amount,
                     currentPeriodReadingNew: currentPeriodReading,
                     usageNew: usage,
+                    subMeterNo: item.subMeterNo ?? '',
                   };
                 });
               }
@@ -337,7 +345,7 @@
         }
       },
       adjustMeter(item) {
-        if (!this.isDisabled && !this.checkList.includes(item.id)) {
+        if (!this.isDisabled && !this.checkList.includes(`${item.id}${item.subMeterNo}`)) {
           this.$message.warning('请先勾选收费项');
         } else {
           this.dialogMeterShow = true;

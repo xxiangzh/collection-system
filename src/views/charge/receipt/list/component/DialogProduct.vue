@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="收费项明细" lock-scroll class="normal-dialog arrearage" :visible.sync="dialogData.show" width="800px">
+  <el-dialog title="收据明细" lock-scroll class="normal-dialog arrearage" :visible.sync="dialogData.show" width="800px">
     <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" />
   </el-dialog>
 </template>
@@ -26,8 +26,8 @@
     },
     methods: {
       async getTableList() {
-        const { data } = await Api.baseApi({ serialNo: this.dialogData?.data?.serialNo }, 'productNamesDetail');
-        this.tableData = data.productDetails ?? [];
+        const { data } = await Api.baseApi({ no: this.dialogData?.data?.no }, 'productNamesDetail');
+        this.tableData = data;
       },
     },
   };

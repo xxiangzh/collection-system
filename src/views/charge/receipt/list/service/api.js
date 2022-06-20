@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  productNamesDetail: 'chr/charge/getChargeDetails',
+  productNamesDetail: 'chr/receipt/getReceiptDetails',
 };
 
 export default {

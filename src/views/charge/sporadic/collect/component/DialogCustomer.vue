@@ -38,9 +38,8 @@
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
       @select="handleSelectChange"
-      @select-all="handleSelectAll"
+      @row-click="handleRowClick"
     />
-    <!-- @row-click="handleRowClick" -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">确 定</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
@@ -140,14 +139,9 @@
           this.$refs.tableRef.toggleRowSelection(delRow, false);
         }
       },
-      // handleRowClick(row) {
-      //   this.$refs.tableRef.toggleRowSelection(row, true);
-      //   this.handleSelectRow(this.selectRow);
-      // },
-      handleSelectAll(selection) {
-        if (selection.length > 1) {
-          selection.length = 1;
-        }
+      handleRowClick(row) {
+        this.$refs.tableRef.clearSelection();
+        this.$refs.tableRef.toggleRowSelection(row, true);
       },
       async handleClick(evName) {
         switch (evName) {
@@ -179,6 +173,11 @@
   ::v-deep .selectCell {
     .cell .el-checkbox .el-checkbox__input .el-checkbox__inner {
       border-radius: 50%;
+    }
+  }
+  .normal-dialog {
+    ::v-deep .el-table__row {
+      cursor: pointer;
     }
   }
 </style>

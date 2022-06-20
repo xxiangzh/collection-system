@@ -5,6 +5,12 @@ const { base } = service;
 
 const urls = {
   'set-red': 'chr/charge/redHedge',
+  'charge-detail': 'chr/charge/getChargeDetails',
+  'create-receipt': 'chr/receipt/create',
+  'customer-list': 'chr/invoice/customer/list',
+  'charge-list': 'chr/invoice/charge/list',
+  kplogin: 'chr/aisino/kplogin',
+  'voucher-issue': 'chr/aisino/invoice/issue',
 };
 
 export default {

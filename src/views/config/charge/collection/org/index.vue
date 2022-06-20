@@ -31,10 +31,12 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.id ? collectionTime.collectionTime : '' }}</li>
+            <li>{{ uData.id ? `每月${uData.collectionDate}日` : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('org-edit')">{{ uData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
+              uData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -78,7 +80,9 @@
             <li>{{ bankData.shopperName }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('bank-edit')">{{ bankData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
+              bankData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
@@ -111,25 +115,27 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ TLData.id ? collectionTime.collectionTime : '' }}</li>
+            <li>{{ TLData.id ? `每月${TLData.collectionDate}日` : '' }}</li>
           </ul>
           <div class="collection-org-footer">
-            <el-button type="primary" @click="handleClick('tl-edit')">{{ TLData.id ? '编辑' : '新建' }}</el-button>
+            <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
+              TLData.id ? '编辑' : '新建'
+            }}</el-button>
           </div>
         </div>
       </el-col>
     </el-row>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="{ ...uData, ...collectionTime }"></dialog-form>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="{ ...uData }"></dialog-form>
     <dialog-form-bank
       v-if="dialogBankShow"
       v-model="dialogBankShow"
-      :update-row="{ ...bankData, ...collectionTime }"
+      :update-row="{ ...bankData }"
       :select-list="selectList"
     ></dialog-form-bank>
     <dialog-form-tl
       v-if="dialogTlShow"
       v-model="dialogTlShow"
-      :update-row="{ ...TLData, ...collectionTime }"
+      :update-row="{ ...TLData }"
       :select-list="selectList"
     ></dialog-form-tl>
   </div>
@@ -138,7 +144,7 @@
 <script>
   import { mapState, mapActions } from 'vuex';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
-  import { getByProject } from './service/interactors';
+  // import { getByProject } from './service/interactors';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
   import DialogFormTl from './component/DialogFormTl.vue';
@@ -169,7 +175,6 @@
           citysList: [],
           banksList: [],
         },
-        collectionTime: {},
       };
     },
     computed: {
@@ -197,7 +202,7 @@
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
           const TLData = this.tableData.find((i) => i.collectionOrg === 'COMMON_UNION');
-
+          console.log(this.tableData, bankData);
           this.uData = uData?.id
             ? {
                 ...this.uData,
@@ -232,17 +237,17 @@
       }),
       // 获取托收时间
       async init() {
-        const data = await getByProject();
-        const collectionTime = {
-          collectionDate: data.payDate, // 托收日
-          periodType: data.period, // 托收结算周期
-          collectionTime: !data.periodText
-            ? ''
-            : data.period === 'MONTH'
-            ? `每${data.periodText}${data.payDate}日`
-            : `每${data.periodText}首月${data.payDate}日`,
-        };
-        this.collectionTime = collectionTime;
+        // const data = await getByProject();
+        // const collectionTime = {
+        //   collectionDate: data.payDate, // 托收日
+        //   periodType: data.period, // 托收结算周期
+        //   collectionTime: !data.periodText
+        //     ? ''
+        //     : data.period === 'MONTH'
+        //     ? `每${data.periodText}${data.payDate}日`
+        //     : `每${data.periodText}首月${data.payDate}日`,
+        // };
+        // this.collectionTime = collectionTime;
       },
       // 启动禁用
       handleSwitchChange(obj) {

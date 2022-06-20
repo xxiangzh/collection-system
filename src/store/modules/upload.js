@@ -80,6 +80,9 @@ const actions = {
    * @typeName 必传，表示是哪个类型的列表
    */
   async exportTemplate(_, payload) {
+    console.log(payload, 'payload');
+    console.log(_, '_');
+    const { keywords } = _.rootState.common;
     const typeName = router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
@@ -87,7 +90,8 @@ const actions = {
     });
 
     try {
-      const res = await uploadApi.exportTemplate(payload, typeName);
+      const params = isEmpty(payload) ? keywords : payload;
+      const res = await uploadApi.exportTemplate({ ...params }, typeName);
       loadingInstance.close();
       downloadFile(res);
       // Message.success('下载成功');

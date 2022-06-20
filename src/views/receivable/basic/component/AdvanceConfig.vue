@@ -29,8 +29,8 @@
                 </div>
               </template>
               <div class="collapse-content">
-                <div v-if="i.isGeneral">
-                  <div class="mb-20" v-if="i.arrears"
+                <div v-if="i.isGeneral || i.isEnergy">
+                  <div class="mb-20" v-if="!i.isGeneral && i.arrears"
                     ><span class="mr-20 collapse-content-label">欠款</span>
                     <span class="waring-color">{{ i.arrears }} 元</span></div
                   >
@@ -76,7 +76,24 @@
                       ></el-input-number>
                     </div>
                   </div>
-                  <div><span class="mr-20 collapse-content-label">本次预收</span> {{ i.receivableAmount }} 元</div>
+                  <div>
+                    <el-form-item label="本次预收" class="advanceConfig-input pr-10">
+                      <el-input-number
+                        v-model="i.receivableAmount"
+                        :controls="false"
+                        placeholder="请输入预缴金额"
+                        @change="
+                          (val) => {
+                            handleInputGeneralChange(val, i);
+                            i.month = 0;
+                            i.monthNum = undefined;
+                          }
+                        "
+                        @focus="setCheckbox(i)"
+                        :min="0"
+                      />
+                    </el-form-item>
+                  </div>
                 </div>
               </div>
             </el-collapse-item>
@@ -107,6 +124,7 @@
 <script lang="jsx">
   import Big from 'big.js';
   import { mapActions, mapState } from 'vuex';
+  import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import Pay from './Pay.vue';
   import { fetch } from '../service/interactors.js';
@@ -165,7 +183,7 @@
       this.data = res?.advanceAccounts || [];
       this.data = this.data.map((i) => {
         i.amount = 0;
-        i.receivableAmount = 0;
+        i.receivableAmount = undefined;
         return i;
       });
       this.$nextTick(() => {
@@ -178,6 +196,7 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       countTotalAmount() {
         this.amount = this.data
           .reduce((pre, cur) => {
@@ -191,6 +210,7 @@
         row.receivableAmount = Big(val || 0)
           .times(row.price)
           .toNumber();
+        if (row.receivableAmount === 0) row.receivableAmount = undefined;
         console.log(val, row.price, row.receivableAmount);
         // 小计
         row.amount = Big(row.receivableAmount || 0)
@@ -214,8 +234,6 @@
       handleInputFocus(row) {
         this.setCheckbox(row);
         row.month = 0;
-        this.countRowAmount(row.monthNum, row);
-        this.countTotalAmount();
       },
       handleInputChange(val, row) {
         this.countRowAmount(val, row);
@@ -244,24 +262,38 @@
       },
       // 现金支付确认
       async handleCashPay(data) {
-        await fetch(
-          {
-            chargeDetails: this.chargeDetails,
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectName: this.form.buildFloorRoom,
-            chargeObjectType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            remark: this.remark,
-            payChannel: data.payChannel,
-            payeeUser: this.userData?.userName,
-            chargeEmployeeId: this.userData?.employeeId,
-            chargeChannel: 'WEB',
-          },
-          'advancePay'
-        );
-        this.$message.success('支付成功');
-        this.dialogPayShow = false;
-        this.handleCancel();
+        const loading = Loading.service({
+          lock: true,
+          text: '支付中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
+        try {
+          await fetch(
+            {
+              chargeDetails: this.chargeDetails,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectName: this.form.buildFloorRoom,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              remark: this.remark,
+              payChannel: data.payChannel,
+              payeeUser: this.userData?.userName,
+              chargeEmployeeId: this.userData?.employeeId,
+              chargeChannel: 'WEB',
+            },
+            'advancePay'
+          );
+          setTimeout(async () => {
+            await this.getTableData();
+            loading.close();
+            this.$message.success('支付成功');
+            this.dialogPayShow = false;
+            this.handleCancel();
+          }, 1000);
+        } catch (error) {
+          loading.close();
+        }
       },
       handleCancel() {
         this.$emit('input', false);

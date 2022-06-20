@@ -17,6 +17,7 @@ const urls = {
   // receivable: 'meter/reading/generate/receivable',
   unlock: 'meter/share/reading/unlock',
   calProductAmount: 'meter/share/reading/calProductAmount',
+  initShareMeter: 'meter/share/reading/initShareMeter',
 };
 
 export default {
