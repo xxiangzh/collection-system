@@ -28,10 +28,10 @@
         {{ formData.data.chargeTime }}
       </template>
       <template v-slot:form-amount>
-        {{ formData.data.amount }}
+        {{ amount }}
       </template>
       <template v-slot:form-refundAmount>
-        {{ formData.data.refundAmount }}
+        {{ refundAmount }}
       </template>
       <template v-slot:form-arrearsAmount>
         {{ formData.data.arrearsAmount || '0.00' }}
@@ -78,6 +78,7 @@
           refundTypeList: [],
           advanceAccountList: [],
         },
+        selectProducts: [], // 选中的收费项
         collectParams: {}, // 收费弹窗传入的参数
         deductAmount: 0, // 扣款金额
         formData: {
@@ -137,7 +138,6 @@
                 value: 'value',
               },
               el: {
-                clearable: true,
                 filterable: true,
               },
             },
@@ -189,6 +189,33 @@
       this.getList();
     },
 
+    computed: {
+      amount() {
+        return this.selectProducts
+          .reduce((prev, cur) => prev.plus(cur.amount), this.Big(0))
+          .toNumber()
+          .toFixed(2);
+      },
+      refundAmount() {
+        const refundable = this.selectProducts
+          .reduce((total, item) => {
+            if (this.formData.data.productIds.includes(item.productId)) {
+              return total.plus(item.refundAvailableAmount || 0);
+            }
+            return total;
+          }, this.Big(0))
+          .toNumber()
+          .toFixed(2);
+        // 所有收费项中的可退款相加 -抵扣金额 - (欠费金额)= 可退款金额
+        const chargeAmount = this.Big(refundable)
+          .minus(this.deductAmount)
+          .minus(this.formData.data.arrearsAmount)
+          .toNumber()
+          .toFixed(2);
+        return chargeAmount <= 0 ? 0 : chargeAmount;
+      },
+    },
+
     methods: {
       ...mapActions('updates', {
         handleUpdate: 'updateData',
@@ -201,8 +228,6 @@
         this.listTypeInfo.productList = data.map((item) => ({ label: item.productName, value: item.productId, ...item }));
         // 全选所有收费项
         this.formData.data.productIds = data.map((item) => item.productId);
-        // 计算所有收费项的金额
-        this.getRefundAmountTotal();
         this.listTypeInfo.refundTypeList = await useDictionary('RFDTP');
         const { advanceAccounts } = await fetch(
           {
@@ -226,41 +251,19 @@
             }
             if (item.value === 'refundAmount') {
               item.label = ['DEDUCT_AND_REFUND', 'REFUND'].includes(val) ? '退款金额' : '转预收金额';
-              // item.show = val !== 'TO_ADVANCE' && val !== 'DEDUCT_AND_ADVANCE';
             }
             if (item.value === 'arrearsAmount') {
               item.show = ['DEDUCT_AND_REFUND', 'DEDUCT_AND_ADVANCE'].includes(val);
             }
           });
-          if (val === 'REFUND') {
-            this.getRefundAmountTotal();
-          }
+          this.formData.data.arrearsAmount = 0;
           this.collectParams = {};
         }
         if (ev === 'productIds') {
           this.selectProducts = this.listTypeInfo.productList.filter((el) =>
             this.formData.data.productIds.includes(el.productId)
           );
-          this.formData.data.amount = this.selectProducts
-            .reduce((prev, cur) => prev.plus(cur.amount), this.Big(0))
-            .toNumber()
-            .toFixed(2);
-          this.getRefundAmountTotal();
         }
-      },
-      getRefundAmountTotal() {
-        const refundable = this.selectProducts
-          .reduce((total, item) => {
-            if (this.formData.data.productIds.includes(item.productId)) {
-              return total.plus(item.refundAvailableAmount || 0);
-            }
-            return total;
-          }, this.Big(0))
-          .toNumber()
-          .toFixed(2);
-        // 所有收费项中的可退款相加 再减去抵扣金额 = 可退款金额
-        const chargeAmount = this.Big(refundable).minus(this.deductAmount).toNumber().toFixed(2);
-        this.formData.data.refundAmount = chargeAmount <= 0 ? 0 : chargeAmount; // 退款金额
       },
 
       // 修改打开弹窗
@@ -278,8 +281,6 @@
       getCollectParams(params) {
         this.collectParams = params;
         this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2); // 欠费金额
-        const chargeAmount = this.Big(this.formData.data.amount).minus(params.amountTotalPending).toNumber().toFixed(2);
-        this.formData.data.refundAmount = chargeAmount <= 0 ? 0 : chargeAmount; // 退款金额
       },
 
       async handleClick(evName) {
