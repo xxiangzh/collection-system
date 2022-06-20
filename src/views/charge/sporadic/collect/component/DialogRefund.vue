@@ -253,7 +253,8 @@
           .toNumber()
           .toFixed(2);
         // 所有收费项中的可退款相加 再进去抵扣金额 = 可退款金额
-        this.formData.data.refundAmount = this.Big(refundable).minus(this.deductAmount).toNumber().toFixed(2);
+        const chargeAmount = this.Big(refundable).minus(this.deductAmount).toNumber().toFixed(2);
+        this.formData.data.refundAmount = chargeAmount < 0 ? 0 : chargeAmount; // 退款金额
       },
 
       // 修改打开弹窗

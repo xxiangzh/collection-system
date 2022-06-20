@@ -64,15 +64,27 @@
             label: '分摊金额',
             width: 150,
             render: (h, { row }) => {
+              // return `${row.isUseMeter}` === '1' || `${row.completedShare}` === '1' ? (
+              //   <el-button
+              //     type="text"
+              //     size="medium"
+              //     disabled={`${row.completedShare}` === '1' && `${row.isUseMeter}` === '0'}
+              //     on-click={() => this.$emit('action', 'account', row)}
+              //   >
+              //     {row.shareAmount}
+              //   </el-button>
+              // )
+
+              // 如果是未分摊completedShare = 0界面， isUseMeter = 0未走表可以编辑（不可点击弹窗），isUseMeter = 1已走表不可编辑（可点击弹窗）
+              // 如果是已分摊completedShare = 1界面， 都不可以编辑，且isUseMeter = 0 不走表，不能点击弹窗，isUseMeter = 1走表，可以点击弹窗 （待优化）
               return `${row.isUseMeter}` === '1' || `${row.completedShare}` === '1' ? (
-                <el-button
-                  type="text"
-                  size="medium"
-                  disabled={`${row.completedShare}` === '1' && `${row.isUseMeter}` === '0'}
-                  on-click={() => this.$emit('action', 'account', row)}
-                >
-                  {row.shareAmount}
-                </el-button>
+                `${row.completedShare}` === '1' && `${row.isUseMeter}` === '0' ? (
+                  <span>{row.shareAmount}</span>
+                ) : (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'account', row)}>
+                    {row.shareAmount}
+                  </el-button>
+                )
               ) : row.isEdit ? (
                 <div
                   style={{

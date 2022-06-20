@@ -35,13 +35,11 @@
       :pager-count="5"
       header-cell-class-name="headSelectCell"
       cell-class-name="selectCell"
-      @row-click="(row) => $refs.tableRef.toggleRowSelection(row)"
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
       @select="handleSelectChange"
-      @select-all="handleSelectAll"
+      @row-click="handleRowClick"
     />
-    <!-- @row-click="handleRowClick" -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')">确 定</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
@@ -141,14 +139,9 @@
           this.$refs.tableRef.toggleRowSelection(delRow, false);
         }
       },
-      // handleRowClick(row) {
-      //   this.$refs.tableRef.toggleRowSelection(row, true);
-      //   this.handleSelectRow(this.selectRow);
-      // },
-      handleSelectAll(selection) {
-        if (selection.length > 1) {
-          selection.length = 1;
-        }
+      handleRowClick(row) {
+        this.$refs.tableRef.clearSelection();
+        this.$refs.tableRef.toggleRowSelection(row, true);
       },
       async handleClick(evName) {
         switch (evName) {
