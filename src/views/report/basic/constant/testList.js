@@ -1,5 +1,5 @@
 // 测试环境的列表
-export const TEST_REPORT_LIST = [
+export default [
   {
     label: '应收款',
     children: [
