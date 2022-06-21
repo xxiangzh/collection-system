@@ -12,19 +12,23 @@
       >
       </elm-form>
     </div>
-    <div class="collection-code-qr">
-      <div class="dialog_body" ref="codeRef">
-        <div class="dialog_body_firstTitle">托收签约</div>
-        <div class="dialog_body_secondTitle">{{ formData.data.projectName || '暂无项目' }}</div>
-        <div class="dialog_body_code">
-          <vue-qr :logoSrc="logoSrc" :text="codeUrl || '暂无信息'" :size="200" :margin="10"></vue-qr><br />
+    <div v-if="isSignConfig">
+      <div class="collection-code-qr">
+        <div class="dialog_body" ref="codeRef">
+          <div class="dialog_body_firstTitle">托收签约</div>
+          <div class="dialog_body_secondTitle">{{ formData.data.projectName || '暂无项目' }}</div>
+          <div class="dialog_body_code">
+            <vue-qr :logoSrc="logoSrc" :text="codeUrl || '暂无信息'" :size="200" :margin="10"></vue-qr><br />
+          </div>
+          <div class="dialog_body_tip"> 请使用微信扫码进行托收签约 </div>
         </div>
-        <div class="dialog_body_tip"> 请使用微信扫码进行托收签约 </div>
+      </div>
+      <div class="collection-code-button">
+        <el-button type="primary" @click="handleClick('save')">下 载</el-button>
       </div>
     </div>
-    <div class="collection-code-button">
-      <el-button type="primary" @click="handleClick('save')">下 载</el-button>
-    </div>
+
+    <el-empty description="该项目未配置托收机构" v-else></el-empty>
   </div>
 </template>
 
@@ -35,6 +39,7 @@
   import logo from '@/assets/head.png';
   import { useProjectList } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
+  import Api from './service/api';
 
   export default {
     name: 'SearchForm',
@@ -85,6 +90,7 @@
         },
         logoSrc: logo,
         codeUrl: '',
+        isSignConfig: false,
       };
     },
     components: {
@@ -95,7 +101,7 @@
       this.listTypeInfoList.projectList = projectList;
       this.formData.data.projectId = projectId;
       this.formData.data.projectName = this.listTypeInfoList.projectList[projectId]?.label;
-      this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
+      this.checkSignConfig();
       // 城市列表
       const cityList = await this.getSelectData({
         apiName: 'listCitiesByCurrentEmployee',
@@ -131,10 +137,20 @@
             break;
           case 'projectId':
             this.formData.data.projectName = this.listTypeInfoList.projectList[val]?.label;
-            this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
+            this.checkSignConfig();
             break;
           default:
             break;
+        }
+      },
+      async checkSignConfig() {
+        const { data } = await Api.baseApi({ projectId: this.formData.data.projectId }, 'collectionConfigDetail');
+        if (!data || !data.length) {
+          this.codeUrl = '暂该项目未配置托收机构';
+          this.isSignConfig = false;
+        } else {
+          this.isSignConfig = true;
+          this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
         }
       },
     },
