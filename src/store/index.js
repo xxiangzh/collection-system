@@ -14,6 +14,7 @@ import dictionary from './modules/dictionary';
 import menu from './modules/menu';
 import project from './modules/project';
 import logs from './modules/logs';
+import getters from './getters';
 
 Vue.use(Vuex);
 
@@ -37,6 +38,7 @@ export default new Vuex.Store({
     project,
     logs,
   },
+  getters,
   strict: debug,
   plugins: debug ? [createLogger()] : [],
 });
