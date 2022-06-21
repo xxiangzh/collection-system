@@ -290,12 +290,12 @@
             break;
           case 'save':
             // 转预收和退款等于或小于0时，不允许保存
-            if (['TO_ADVANCE', 'REFUND'].includes(this.formData.data.refundType) && this.formData.data.refundAmount * 1 <= 0) {
+            if (['TO_ADVANCE', 'REFUND'].includes(this.formData.data.refundType) && this.refundAmount * 1 <= 0) {
               this.$message.error('退款金额须大于0');
               return;
             }
             // 所有方式退款金额小于0时，不允许保存
-            if (this.formData.data.refundAmount * 1 < 0) {
+            if (this.refundAmount * 1 < 0) {
               this.$message.warning('抵扣金额必须大于0');
               return;
             }
@@ -319,7 +319,7 @@
                   payOrders: this.collectParams?.payOrders,
                   payPenals: this.collectParams?.payPenals,
 
-                  refundAmount: this.formData.data.refundAmount,
+                  refundAmount: this.refundAmount,
                   advanceAccountId: this.formData.data.advanceAccountId,
                   refundType: this.formData.data.refundType,
                   remark: this.formData.data.remark,
