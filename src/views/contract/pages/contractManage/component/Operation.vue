@@ -26,7 +26,7 @@
 <script>
   import { mapState, mapActions } from 'vuex';
   import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
-  // import { useProject } from '@/hooks/event/useProject';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
@@ -57,7 +57,8 @@
       'keywords.contractStatus': {
         handler(val) {
           if (val) {
-            this.curTab = this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
+            this.curTab =
+              this.statistData?.length > 0 && this.statistData.map((i) => i.contractStatus).includes(val) ? val : 'ALL';
           } else {
             this.$set(this.keywords, 'contractStatus', this.curTab === 'ALL' ? null : this.curTab);
           }
@@ -99,7 +100,10 @@
           data: { contractStatus: this.curTab === 'ALL' ? null : this.curTab },
           noInitParams: this.curTab === 'ALL' ? {} : { contractStatus: this.curTab },
         });
-        this.$store.dispatch(`common/defaultQuery`, { contractStatus: this.curTab === 'ALL' ? null : this.curTab });
+        this.$store.dispatch(`common/defaultQuery`, {
+          contractStatus: this.curTab === 'ALL' ? null : this.curTab,
+          projectId: useProject().projectId,
+        });
       },
       tabClick() {
         this.keywordsFun();

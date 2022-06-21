@@ -64,6 +64,7 @@
             // this.rowData = {
             //   code,
             // };
+            this.rowData = { isEdit: false };
             this.newDialogShow = true;
             break;
           case 'edit-category':

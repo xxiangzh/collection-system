@@ -4,7 +4,6 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     :initSearch="false"
-    :initProjectId="true"
     :noInitParams="noInitParams"
     ref="search"
     @handleEvent="handleEvent"
