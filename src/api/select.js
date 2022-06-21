@@ -351,4 +351,13 @@ export default {
       data: data || null,
     });
   },
+
+  // 收费项
+  isRelationProductList(data) {
+    return request({
+      url: `${base}/fee/product/relation/details/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };
