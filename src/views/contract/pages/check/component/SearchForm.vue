@@ -3,8 +3,6 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
-    :initSearch="false"
-    :initProjectId="true"
     ref="search"
     @handleEvent="handleEvent"
   />
@@ -35,9 +33,9 @@
     created() {
       this.getSelect();
     },
-    mounted() {
-      this.$emit('update:ref', this.$refs.search);
-    },
+    // mounted() {
+    //   this.$emit('update:ref', this.$refs.search);
+    // },
     methods: {
       async getSelect() {
         this.listTypeInfo.contractStatusList = await useDictionary('CNTRST');

@@ -41,7 +41,6 @@
   import { mapState, mapActions } from 'vuex';
   import CommonApi from '@/views/contract/service/api';
   import { SET_QUERY } from '@/store/mutation-types/common';
-  import { useSearch } from '@/hooks/event/useSearch';
   import { COLUMNS, LOGS_COLUMNS } from '../constant/columns';
 
   export default {
@@ -151,14 +150,6 @@
         };
         this.$set(this.dialogData, 'dialogVisible', true);
       },
-      // 反审核
-      async handleCheck(type, contractId) {
-        await CommonApi.baseApi({ checkStatus: 'NOAPPROVE', contract: { contractId } }, type);
-        useSearch();
-      },
-    },
-    created() {
-      useSearch();
     },
   };
 </script>
