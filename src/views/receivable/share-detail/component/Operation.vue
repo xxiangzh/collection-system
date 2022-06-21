@@ -9,12 +9,12 @@
 <template>
   <div class="operate-button">
     <!-- <el-button v-show="completedShare === '0'" @click="handleAction('computed')">分摊计算</el-button> -->
-    <el-button v-permission="'EXPORT'" @click="() => exportFile()">导出</el-button>
+    <el-button v-permission="'EXPORT'" @click="handleExport">导出</el-button>
   </div>
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapActions, mapGetters } from 'vuex';
 
   export default {
     name: 'Operation',
@@ -24,11 +24,17 @@
         default: '0',
       },
     },
+    computed: {
+      ...mapGetters(['tableQuery', 'keywords']),
+    },
     methods: {
       ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
       handleAction(evName) {
         this.$emit('behavior', evName);
+      },
+      handleExport() {
+        this.exportFile({ ...this.tableQuery, ...this.keywords });
       },
     },
   };
