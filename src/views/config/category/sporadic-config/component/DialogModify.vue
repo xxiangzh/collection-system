@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="420px"
+    width="460px"
     @close="handleClick('cancel')"
   >
     <elm-form
