@@ -406,6 +406,7 @@
       this.listTypeInfo.productList = await this.getSelectData({
         apiName: 'isRelationProductList',
         params,
+        alias: { label: 'name', value: 'productId' },
       });
 
       await this.getTableList('init');
