@@ -240,7 +240,11 @@
         });
       }
       await this.$nextTick(async () => {
-        if (this.formData.data.projectId && Object.values(this.listTypeInfoList.tenantList).length === 0) {
+        if (
+          this.$route.meta.typeName !== 'add' &&
+          this.formData.data.projectId &&
+          Object.values(this.listTypeInfoList.tenantList).length === 0
+        ) {
           this.listTypeInfoList.tenantList = await this.getSelectData({
             apiName: 'getTenantList',
             params: { projectId: this.formData.data.projectId },

@@ -52,6 +52,7 @@
   import CommonApi from '@/views/contract/service/api';
   import { diffDate, formatTime } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -120,12 +121,13 @@
       },
     },
     async created() {
-      this.$route.meta.typeName === 'add' ? await this.getAddForm() : await this.getDetailForm();
+      this.$route.meta.typeName === 'add' ? this.getAddForm() : await this.getDetailForm();
       // 去掉验证
       this.$nextTick(() => {
         Object.values(this.formData.ref).forEach((item) => {
           item.clearValidate();
         });
+        this.$set(this.formData.data, 'projectId', useProject().projectId);
       });
     },
     methods: {

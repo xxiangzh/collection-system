@@ -191,21 +191,9 @@
           return item;
         });
       }
-
       if (this.$route.meta.typeName === 'update') {
         const index = this.fieldList.findIndex((item) => item.value === 'contractNo');
         this.fieldList[index].el.disabled = true;
-      }
-
-      if (this.formData.data.projectId) {
-        const { data } = await Api.coreApi({ projectId: this.formData.data.projectId }, 'employeeList');
-        this.$set(
-          this.listTypeInfoList,
-          'employeeList',
-          data.map((i) => {
-            return { ...i, value: i.name };
-          })
-        );
       }
     },
     methods: {
