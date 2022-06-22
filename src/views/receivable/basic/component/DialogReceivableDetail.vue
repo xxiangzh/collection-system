@@ -399,9 +399,13 @@
           reserveSelection: true,
         });
       }
+      const params = {
+        chargeObjects: [{ chargeObjectId: this.form.chargeObjectId, chargeObjectType: this.form.chargeObjectType }],
+        projectId: this.form.projectId,
+      };
       this.listTypeInfo.productList = await this.getSelectData({
-        apiName: 'productList',
-        params: { projectId: useProject().projectId },
+        apiName: 'isRelationProductList',
+        params,
       });
 
       await this.getTableList('init');
