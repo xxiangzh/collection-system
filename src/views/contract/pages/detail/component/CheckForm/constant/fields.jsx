@@ -128,7 +128,6 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     label: '业务员',
     value: 'businessEmployeeName',
     type: 'slot',
-    required: true,
   },
   {
     label: '甲方公司',

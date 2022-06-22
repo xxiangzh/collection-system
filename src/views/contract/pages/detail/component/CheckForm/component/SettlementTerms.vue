@@ -21,7 +21,6 @@
           :fetch-suggestions="businessEmployeeSelect"
           @select="formData.ref.SettlementTerms.validateField('businessEmployeeName')"
           placeholder="请输入业务员"
-          :trigger-on-focus="false"
           :clearable="true"
         />
       </template>
@@ -128,6 +127,7 @@
       'formData.data.projectId': {
         async handler(id) {
           if (id) {
+            this.listTypeInfoList.employeeList = undefined;
             const PromiseEmployeeData = Api.coreApi({ projectId: id }, 'employeeList');
             const PromisePartaDetailsData = Api.coreApi({ id }, 'partaDetails');
             const employeeData = await PromiseEmployeeData;
@@ -225,8 +225,7 @@
       // 业务员输入时匹配
       async businessEmployeeSelect(queryString, cb) {
         const currentList = this.listTypeInfoList.employeeList?.length > 0 ? this.listTypeInfoList.employeeList : [];
-        const results = queryString ? currentList.filter((i) => i.name.indexOf(queryString) !== -1) : currentList;
-        cb(results);
+        cb(currentList);
       },
     },
   };
