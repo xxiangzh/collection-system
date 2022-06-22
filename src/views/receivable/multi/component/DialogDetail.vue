@@ -66,6 +66,7 @@
 
 <script lang="jsx">
   import Big from 'big.js';
+  import { mapActions } from 'vuex';
   import { deepClone, formatTime } from '@/utils/util';
   import Api from '../service/api';
   import DialogAdjustReduce from './DialogAdjustReduce.vue';
@@ -264,6 +265,7 @@
       },
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
         const { data } = await Api.baseApi({ ...this.dialogData.data }, this.dialogData.type);
@@ -351,6 +353,7 @@
       async refreshDialog() {
         await this.getTableList();
         this.handleSelectionChange(this.multipleTable);
+        this.getTableData();
       },
     },
   };
