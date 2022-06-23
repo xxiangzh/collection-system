@@ -35,6 +35,33 @@
         :highlight-current-row="true"
       />
     </el-dialog>
+
+    <el-dialog
+      title="合同终止"
+      lock-scroll
+      class="normal-dialog"
+      width="500px"
+      :visible.sync="dialogDataTerminate.dialogVisible"
+      @close="dialogDataTerminate.ref.resetFields()"
+    >
+      <elm-form
+        :ref-obj.sync="dialogDataTerminate.ref"
+        :data="dialogDataTerminate.data"
+        :field-list="dialogDataTerminate.fieldList"
+        :rules="{}"
+        label-width="120px"
+      />
+      <span slot="footer" class="flex-center">
+        <el-button type="primary" @click="terminate">确认</el-button>
+        <el-button
+          @click="
+            dialogDataTerminate.ref.resetFields();
+            dialogDataTerminate.dialogVisible = false;
+          "
+          >取 消</el-button
+        >
+      </span>
+    </el-dialog>
   </div>
 </template>
 
@@ -83,6 +110,38 @@
           tableData: [],
           columns: [],
           dialogVisible: false,
+        },
+        dialogDataTerminate: {
+          data: {
+            startDate: '',
+            terminateDate: '',
+          },
+          dialogVisible: false,
+          fieldList: [
+            {
+              label: '合同开始日期',
+              value: 'startDate',
+              type: 'date',
+              required: true,
+              el: {
+                disabled: true,
+                valueFormat: 'yyyy-MM-dd',
+              },
+            },
+            {
+              label: '选择终止日期',
+              value: 'terminateDate',
+              type: 'date',
+              required: true,
+              el: {
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                clearable: false,
+                'picker-options': {
+                  disabledDate: (time) => time.getTime() < new Date(this.dialogDataTerminate.data.startDate).getTime(),
+                },
+              },
+            },
+          ],
         },
         columns: [
           ...COLUMNS,
@@ -137,7 +196,19 @@
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'RENEW') ||
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'MODIFIED')
                     }
-                    on-click={() => this.terminate(row.contractId)}
+                    on-click={() => {
+                      this.dialogDataTerminate = {
+                        ...this.dialogDataTerminate,
+                        data: {
+                          ...this.dialogDataTerminate.data,
+                          ...row,
+                        },
+                        dialogVisible: true,
+                      };
+                      this.$nextTick(() => {
+                        this.dialogDataTerminate.ref.clearValidate();
+                      });
+                    }}
                   >
                     终止
                   </el-button>
@@ -232,20 +303,34 @@
         this.$set(this.dialogData, 'dialogVisible', true);
       },
       // 终止合同
-      async terminate(contractId) {
-        this.$confirm(`确定要提前终止合同？终止后不可撤回。`, '终止合同', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          customClass: 'danger-msg',
-          center: true,
-        })
-          .then(async () => {
-            await CommonApi.baseApi({ contractId }, 'terminate');
-            useSearch(this.params);
-          })
-          .catch((err) => {
-            console.log(err);
-          });
+      async terminate() {
+        this.dialogDataTerminate.ref.validate(async (valid) => {
+          if (valid) {
+            this.$confirm(`确定要提前终止合同？终止后不可撤回。`, '终止合同', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+              beforeClose: async (act, instance, done) => {
+                if (act === 'confirm') {
+                  instance.confirmButtonLoading = true;
+                  try {
+                    await CommonApi.baseApi(this.dialogDataTerminate.data, 'terminate');
+                    useSearch(this.params);
+                    done();
+                    instance.confirmButtonLoading = false;
+                    this.dialogDataTerminate.dialogVisible = false;
+                  } catch (error) {
+                    instance.confirmButtonLoading = false;
+                  }
+                } else {
+                  done();
+                  instance.confirmButtonLoading = false;
+                }
+              },
+            });
+          }
+        });
       },
       async del(row) {
         await this.deleteData({ data: { contractId: row.contractId }, text: '是否确认删除该合同？删除后不可找回。' });
