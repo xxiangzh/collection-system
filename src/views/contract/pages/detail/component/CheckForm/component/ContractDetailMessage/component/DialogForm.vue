@@ -41,6 +41,7 @@
 <script>
   import { mapActions } from 'vuex';
   import Api from '../../../service/api';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     props: {
@@ -129,7 +130,7 @@
       this.$set(this.formData, 'data', {
         ...this.formData.data,
         projectId,
-        projectName,
+        projectName: projectName || useProject().projectName,
       });
       this.formData.listTypeInfo.categoryList = await this.getSelectData({
         apiName: 'feeCategoriesList',
