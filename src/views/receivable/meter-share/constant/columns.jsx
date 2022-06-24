@@ -56,16 +56,16 @@ export const COLUMNS = [
     prop: 'meterMagnification',
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '金额',
-  //   prop: 'amount',
-  //   showOverflowTooltip: true,
-  // },
   {
-    label: '应收金额',
-    prop: 'receivableAmount',
+    label: '金额',
+    prop: 'amount',
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '应收金额',
+  //   prop: 'receivableAmount',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '应收月份',
     prop: 'receivableMonth',

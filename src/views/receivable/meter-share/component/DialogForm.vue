@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  // import { calProductAmount } from '../service/interactors';
+  import { calProductAmount } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -61,6 +61,7 @@
           currentPeriodReading: undefined,
           receivableAmount: undefined,
           currentPeriodUsage: '',
+          amount: '',
         },
         formData: {
           ref: null,
@@ -84,6 +85,7 @@
         ...this.updateRow,
         receivableAmount:
           this.updateRow.receivableAmount || this.updateRow.receivableAmount === 0 ? this.updateRow.receivableAmount : undefined,
+        chargeObjectType: this.updateRow.spaceType,
       };
     },
     methods: {
@@ -95,7 +97,7 @@
           case 'priorPeriodReading':
           case 'currentPeriodReading':
             // 计算金额
-            // this.form.amount = await calProductAmount(this.form);
+            this.form.amount = await calProductAmount(this.form);
             // this.form.receivableAmount = this.form.amount;
             break;
           default:
