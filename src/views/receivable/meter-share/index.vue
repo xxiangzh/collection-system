@@ -16,9 +16,12 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
+  import { useProject } from '@/hooks/event/useProject.js';
+  import { fetch } from './service/interactors';
   // import { getLockNumSum, cancelLock } from './service/interactors';
 
   export default {
@@ -48,6 +51,7 @@
       };
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       /**
        * @create 新增
        * @edit 修改
@@ -58,6 +62,19 @@
           case 'edit':
             this.uData = { ...row };
             this.dialogShow = true;
+            break;
+          case 'monthMeter':
+            const { projectId } = useProject();
+            const receivableMonth = this.$refs.search.formData.data.receivableMonth;
+            await fetch(
+              {
+                projectId,
+                receivableMonth,
+              },
+              'initShareMeter'
+            );
+            this.getTableData();
+            this.$message.success('月中抄表成功');
             break;
           // case 'lock':
           //   await getLockNumSum([row.meterReadingId]);

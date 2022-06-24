@@ -1,14 +1,9 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'METER_INIT'" @click="initShareMeter">月中抄表</el-button>
+      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">月中抄表</el-button>
     </div>
     <div class="table" v-loading="isLoading">
-      <!-- <div class="sub-descript">
-        <svg-icon name="warning"></svg-icon>
-        已抄表读数 <span>{{ statistData.readCount }}</span> 条，未抄表读数<span> {{ statistData.unReadCount }}</span>
-        条
-      </div> -->
       <elm-table
         border
         @pageChange="getTableList"
@@ -24,8 +19,6 @@
         row-key="id"
         key="meterReadingId"
       />
-      <!-- @selection-change="handleSelectionChange"
-        @select-all="handleSelectionAll" -->
     </div>
   </div>
 </template>
@@ -35,8 +28,6 @@
   import { useSearch } from '@/hooks/event/useSearch';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
-  import { fetch } from '../service/interactors';
-  import { useProject } from '@/hooks/event/useProject.js';
 
   export default {
     name: 'PageTable',
@@ -49,10 +40,6 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        // statistData: (state) => ({
-        //   readCount: state.statistics.statistData?.readCount || 0,
-        //   unReadCount: state.statistics.statistData?.unReadCount || 0,
-        // }),
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
       }),
@@ -114,17 +101,6 @@
       ...mapActions('upload', ['exportFile']),
       getTableList() {
         this.getTableData();
-      },
-      async initShareMeter() {
-        const { projectId } = useProject();
-        await fetch(
-          {
-            projectId,
-          },
-          'initShareMeter'
-        );
-        this.getTableData();
-        this.$message.success('操作成功');
       },
     },
   };
