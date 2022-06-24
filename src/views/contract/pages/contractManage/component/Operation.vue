@@ -118,7 +118,7 @@
     },
     async created() {
       // 这里的逻辑是得先请求getStatisticData获取tab列表，再根据tab列表第一个获取table数据，tab列表和搜索筛选中contractStatus联动
-      await this.getStatisticData();
+      await this.getStatisticData({ params: { projectId: useProject().projectId } });
       this.curTab = this.$route.query.contractStatus || Object.values(this.statistData)[0].contractStatus;
       this.keywordsFun();
       this.getTable();
