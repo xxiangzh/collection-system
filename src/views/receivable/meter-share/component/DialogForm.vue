@@ -97,7 +97,8 @@
           case 'priorPeriodReading':
           case 'currentPeriodReading':
             // 计算金额
-            this.form.amount = await calProductAmount(this.form);
+            const amount = await calProductAmount(this.form);
+            this.form.amount = amount > 0 ? amount : 0;
             // this.form.receivableAmount = this.form.amount;
             break;
           default:
