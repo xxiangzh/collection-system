@@ -507,7 +507,10 @@
         });
         this.$refs.singleTable.clearSelection();
         this.amountTotalPending = 0;
-        this.$store.dispatch(`table/getTableData`);
+        setTimeout(() => {
+          // 后端说这里加一秒后再刷新page
+          this.$store.dispatch(`table/getTableData`);
+        }, 1000);
         // this.countAmountChecked();
       },
 

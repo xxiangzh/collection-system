@@ -34,7 +34,6 @@
 <script>
   import { mapState } from 'vuex';
   import vueQr from 'vue-qr';
-  import { Loading } from 'element-ui';
   import { setPay, cashPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   // import Api from '../service/api';
@@ -82,23 +81,12 @@
         switch (evName) {
           case 'save':
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              const loading = Loading.service({
-                lock: true,
-                text: '支付中，请稍等',
-                background: 'rgba(0, 0, 0, 0)',
-                fullscreen: true,
-              });
-              try {
-                await this.createBill();
-                setTimeout(() => {
-                  this.$message.success('支付成功');
-                  this.$emit('after');
-                  loading.close();
-                  this.$set(this.dialogData, 'show', false);
-                }, 1000);
-              } catch (error) {
-                loading.close();
-              }
+              await this.createBill();
+              // if (status === 'success') {
+              this.$message.success('支付成功');
+              this.$emit('after');
+              this.$set(this.dialogData, 'show', false);
+              // }
             } else {
               this.$emit('after');
               this.$set(this.dialogData, 'show', false);
