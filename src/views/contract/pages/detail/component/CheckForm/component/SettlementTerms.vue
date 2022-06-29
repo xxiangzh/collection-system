@@ -164,7 +164,7 @@
       },
     },
     async created() {
-      this.showAutoRenewTerm(this.formData.data.isAutoRenew);
+      // this.showAutoRenewTerm(this.formData.data.isAutoRenew);
       if (!this.$route.params.id) {
         const activeStrArr = this.$route.meta.activeMenu.split('/');
         const { data } = await Api.baseApi({}, `get-${activeStrArr[activeStrArr.length - 1]}-no`);

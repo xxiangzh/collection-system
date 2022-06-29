@@ -43,13 +43,13 @@ export const COLUMNS = [
     width: 140,
     showOverflowTooltip: true,
   },
-  {
-    label: '自动续约',
-    prop: 'isAutoRenew',
-    width: 140,
-    render: (h, { row }) => <div>{ row.isAutoRenew ? '是' : '否' }</div>,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '自动续约',
+  //   prop: 'isAutoRenew',
+  //   width: 140,
+  //   render: (h, { row }) => <div>{ row.isAutoRenew ? '是' : '否' }</div>,
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '合同状态',
     prop: 'contractStatusText',

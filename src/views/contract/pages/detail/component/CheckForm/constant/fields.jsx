@@ -162,21 +162,21 @@ export const FIELD_LIST_DETAIL_MESSAGE = [
     type: 'slot',
     required: true,
   },
-  {
-    label: '自动续约',
-    value: 'isAutoRenew',
-    type: 'select',
-    list: 'autoRenewList',
-    event: 'isAutoRenew',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-      type: 'number'
-    },
-  },
+  // {
+  //   label: '自动续约',
+  //   value: 'isAutoRenew',
+  //   type: 'select',
+  //   list: 'autoRenewList',
+  //   event: 'isAutoRenew',
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //     type: 'number'
+  //   },
+  // },
 ]
 export const FIELD_LIST_BANK_COLLECTION = [
   {

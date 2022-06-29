@@ -140,7 +140,7 @@
           attachmentUrlsFileList: [],
           invoiceAttachmentUrlsFileList: [],
           isCollection: false,
-          isAutoRenew: false,
+          // isAutoRenew: false,
         });
       },
       async getDetailForm() {
