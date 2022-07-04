@@ -72,12 +72,13 @@
         switch (evName) {
           case 'save':
             const params = {
-              checkStatus: 'NOAPPROVE',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
             if (this.dialogData.type === 'reExamine') {
+              params.checkStatus = 'APPROVED';
               await handleReCheck(params);
             } else {
+              params.checkStatus = 'NOAPPROVE';
               await handleCheck(params);
             }
             this.$message.success('操作成功');
