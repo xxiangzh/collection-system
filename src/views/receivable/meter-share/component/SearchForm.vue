@@ -22,7 +22,6 @@
         formData: {
           ref: null,
           data: {
-            spaceName: '',
             meterType: '',
             meterNo: '',
             meterBusinessType: '',
@@ -35,14 +34,6 @@
             { label: '重置', type: 'default', event: 'reset' },
           ],
           fieldList: [
-            {
-              label: '计费对象',
-              value: 'spaceName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
             {
               label: '仪表分类',
               value: 'meterType',
