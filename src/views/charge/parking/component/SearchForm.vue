@@ -44,7 +44,6 @@
               value: 'checkStatus',
               type: 'select',
               list: 'approveList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -58,7 +57,6 @@
               value: 'payChannel',
               type: 'select',
               list: 'payingChannelList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -75,13 +73,9 @@
               event: 'chargeTime',
               el: {
                 clearable: true,
-                style: { width: '400px' },
                 type: 'daterange',
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
                 'default-time': ['00:00:00', '23:59:59'],
-                rangeSeparator: '至',
-                startPlaceholder: '开始日期',
-                endPlaceholder: '结束日期',
               },
             },
             {

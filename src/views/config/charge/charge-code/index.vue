@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form-prefix labelWidth="90px" />
+    <search-form-prefix />
 
     <div class="table-content">
       <page-operation @behavior="handleAction" />

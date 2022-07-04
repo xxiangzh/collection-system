@@ -23,7 +23,6 @@
               label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
                 placeholder: '请输入计费对象',
@@ -34,7 +33,6 @@
               value: 'chargeTime',
               type: 'date',
               event: 'chargeTime',
-              hidden: true,
               el: {
                 clearable: true,
                 type: 'daterange',

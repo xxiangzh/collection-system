@@ -12,7 +12,6 @@ export const FIELD_LIST = [
     value: 'productId',
     type: 'select',
     list: 'feeList',
-    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',

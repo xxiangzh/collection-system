@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="90px" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
 </template>
 
 <script>
@@ -27,6 +27,25 @@
           data: {},
           fieldList: [
             {
+              label: '计费对象',
+              value: 'chargeObjectNo',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '应收月份',
+              value: 'receivableDate',
+              type: 'date',
+              el: {
+                clearable: true,
+                filterable: true,
+                type: 'month',
+                valueFormat: 'yyyy-MM',
+              },
+            },
+            {
               label: '异常原因',
               value: 'errorReasonCode',
               type: 'select',
@@ -41,18 +60,6 @@
               },
             },
             {
-              label: '应收月份',
-              value: 'receivableDate',
-              type: 'date',
-              hidden: true,
-              el: {
-                clearable: true,
-                filterable: true,
-                type: 'month',
-                valueFormat: 'yyyy-MM',
-              },
-            },
-            {
               label: '处理状态',
               value: 'status',
               type: 'select',
@@ -62,15 +69,6 @@
                 label: 'label',
                 value: 'value',
               },
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '计费对象',
-              value: 'chargeObjectNo',
-              type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },

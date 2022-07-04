@@ -68,54 +68,54 @@
       this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
       this.fieldAllList = [
         ...FIELD_LIST,
-        ...[
-          {
-            label: '楼栋单元',
-            value: 'buildingId',
-            type: 'select',
-            list: 'buildingsList',
-            event: 'buildingId',
-            defaultProps: {
-              label: 'label',
-              value: 'value',
-            },
-            el: {
-              clearable: true,
-              filterable: true,
-            },
+        {
+          label: '收费项',
+          value: 'productId',
+          type: 'select',
+          list: 'feeList',
+          defaultProps: {
+            label: 'label',
+            value: 'value',
           },
-          {
-            label: '房间号',
-            value: 'roomNo',
-            type: 'input',
-            el: {
-              clearable: true,
-            },
+          el: {
+            filterable: true,
           },
-          {
-            label: '收费项',
-            value: 'productId',
-            type: 'select',
-            list: 'feeList',
-            defaultProps: {
-              label: 'label',
-              value: 'value',
-            },
-            el: {
-              filterable: true,
-            },
+        },
+        {
+          label: '应收月份',
+          value: 'receivableMonth',
+          type: 'date',
+          el: {
+            type: 'month',
+            clearable: false,
+            'value-format': 'yyyy-MM',
           },
-          {
-            label: '应收月份',
-            value: 'receivableMonth',
-            type: 'date',
-            el: {
-              type: 'month',
-              clearable: false,
-              'value-format': 'yyyy-MM',
-            },
+        },
+        {
+          label: '楼栋单元',
+          value: 'buildingId',
+          type: 'select',
+          list: 'buildingsList',
+          event: 'buildingId',
+          hidden: true,
+          defaultProps: {
+            label: 'label',
+            value: 'value',
           },
-        ],
+          el: {
+            clearable: true,
+            filterable: true,
+          },
+        },
+        {
+          label: '房间号',
+          value: 'roomNo',
+          type: 'input',
+          hidden: true,
+          el: {
+            clearable: true,
+          },
+        },
         {
           type: 'button',
           className: 'form-item--btns',

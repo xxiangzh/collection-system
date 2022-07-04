@@ -22,7 +22,6 @@
         formData: {
           ref: null,
           data: {
-            spaceName: '',
             meterType: '',
             meterNo: '',
             meterBusinessType: '',
@@ -36,11 +35,13 @@
           ],
           fieldList: [
             {
-              label: '计费对象',
-              value: 'spaceName',
-              type: 'input',
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
               el: {
-                clearable: true,
+                type: 'month',
+                clearable: false,
+                'value-format': 'yyyy-MM',
               },
             },
             {
@@ -60,18 +61,9 @@
               label: '仪表号',
               value: 'meterNo',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
-              },
-            },
-            {
-              label: '应收月份',
-              value: 'receivableMonth',
-              type: 'date',
-              el: {
-                type: 'month',
-                clearable: false,
-                'value-format': 'yyyy-MM',
               },
             },
             {
@@ -79,6 +71,7 @@
               value: 'meterBusinessType',
               type: 'select',
               list: 'meterBusinessTypeList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

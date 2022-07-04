@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="90px" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
 </template>
 
 <script>
@@ -68,7 +68,6 @@
               value: 'type',
               type: 'select',
               list: 'pushTypeList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -82,7 +81,6 @@
               value: 'pushMode',
               type: 'select',
               list: 'pushWayList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
