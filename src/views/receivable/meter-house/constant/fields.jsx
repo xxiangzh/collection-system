@@ -18,7 +18,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '房号',
+    label: '房间号',
     value: 'roomNo',
     type: 'input',
     el: {
