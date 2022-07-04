@@ -7,8 +7,8 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '合同编号',
-    prop: 'contractNo',
+    label: '合同名称',
+    prop: 'contractName',
     fixed: 'left',
     width: 200,
     showOverflowTooltip: true,
