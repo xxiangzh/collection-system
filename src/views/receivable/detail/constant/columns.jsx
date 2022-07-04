@@ -2,17 +2,10 @@ import Big from 'big.js';
 
 export const COLUMNS = [
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     width: 180,
     showOverflowTooltip: true,
-  },
-  {
-    label: '应收明细单号',
-    prop: 'no',
-    width: 180,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.no || '-'}</span>,
   },
   {
     label: '计费对象',
@@ -29,7 +22,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
   },
   {
-    label: '收费客户',
+    label: '客户名称',
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.customerName || '-'}</span>,
