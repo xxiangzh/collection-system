@@ -1,20 +1,8 @@
 import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
-  // {
-  //   label: '应收明细单号',
-  //   prop: 'receivableNo',
-  //   minWidth: 140,
-  //   showOverflowTooltip: true,
-  // },
-  // {
-  //   label: '应收调整单号',
-  //   prop: 'no',
-  //   minWidth: 200,
-  //   showOverflowTooltip: true,
-  // },
   {
-    label: '物业收费项目',
+    label: '物业项目',
     prop: 'projectName',
     fixed: 'left',
     minWidth: 160,
@@ -26,12 +14,6 @@ export const COLUMNS = [
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
     minWidth: 140,
-  },
-  {
-    label: '计费对象类型',
-    prop: 'chargeObjectTypeText',
-    showOverflowTooltip: true,
-    minWidth: 170,
   },
   {
     label: '收费项',
