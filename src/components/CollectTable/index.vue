@@ -1,0 +1,183 @@
+<template>
+  <div>
+    <el-row>
+      <el-col :span="10">
+        <elm-table
+          :columns="columns"
+          :data="tableData"
+          highlight-current-row
+          :showPagination="false"
+          @current-change="handleCurrentChange"
+          height="550"
+          row-key="id"
+          class="dialogReceivableDetail-table-l"
+          ref="singleTable"
+          v-loading="loading"
+          @selection-change="handleSelectionChange"
+          @select="handleSelect"
+        />
+      </el-col>
+      <el-col :span="14">
+        <linkage-table
+          :tableData="activeRow.detailList"
+          :loading="loading"
+          v-on="$listeners"
+          @customAmount="handleParentTable"
+        ></linkage-table>
+      </el-col>
+    </el-row>
+  </div>
+</template>
+
+<script>
+  import LinkageTable from './LinkageTable.vue';
+  import { columns } from './columns.jsx';
+
+  export default {
+    name: 'CollectTable',
+    components: {
+      LinkageTable,
+    },
+
+    props: {
+      tableData: {
+        type: Array,
+        default: () => [],
+      },
+      loading: {
+        type: Boolean,
+        default: false,
+      },
+    },
+
+    data() {
+      return {
+        activeRow: {}, // 左侧表格高亮行
+        multipleTable: [], // 左侧表格选择行
+        columns,
+        initFlag: false,
+      };
+    },
+
+    mounted() {},
+
+    watch: {
+      tableData: {
+        handler() {
+          if (!this.initFlag) {
+            this.$refs.singleTable.clearSelection();
+            this.activeRow = this.tableData[0];
+            this.$refs.singleTable.toggleAllSelection();
+            this.initFlag = true;
+          }
+          this.init();
+        },
+        deep: true,
+      },
+    },
+
+    methods: {
+      init() {
+        if (this.tableData.length) {
+          // 获取第一个详情table数据
+          const activeRow = this.tableData.find((i) => i.id === this.activeRow.id);
+          this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
+        } else {
+          this.handleCurrentChange({});
+        }
+      },
+
+      // 点击或选择左边表格行
+      handleCurrentChange(row) {
+        if (!row) return false;
+        this.activeRow = row;
+        this.setCurrent(this.activeRow);
+      },
+
+      // 设置行状态
+      setCurrent(row) {
+        this.$refs.singleTable.setCurrentRow(row);
+      },
+
+      // 是否已缴
+      getStatusIsPay(paying, pending) {
+        let isPayed;
+        if (this.Big(paying).toNumber()) {
+          isPayed = true;
+        } else if (!this.Big(paying).toNumber() && !this.Big(pending).toNumber()) {
+          isPayed = true;
+        } else {
+          isPayed = false;
+        }
+        return isPayed;
+      },
+
+      // 左侧表格选中时，选中所有右侧表格
+      handleRightTableChecked(rows) {
+        if (this.tableControl !== 'right') {
+          // 当是左边表格选中时（为了区别右边控制左边继而控制右边的情况）
+          const ids = rows.map((i) => i.id);
+          this.tableData.forEach((row) => {
+            row.detailList.forEach((ev) => {
+              if (ev.lineType === '基本费') {
+                ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
+              }
+              if (ev.lineType === '违约金') {
+                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalPendingAmount);
+              }
+            });
+          });
+        }
+      },
+
+      handleParentTable() {
+        this.countAmountChecked();
+        this.tableData.forEach((item) => {
+          item.parentChecked = false;
+          item.parentChecked = item.detailList.some((el) => {
+            return el.isCheckBasic || el.isCheckPenalty;
+          });
+          this.tableControl = 'right';
+          this.$refs.singleTable.toggleRowSelection(item, item.parentChecked);
+          this.tableControl = 'left';
+        });
+      },
+
+      // 多选
+      handleSelectionChange(rows) {
+        this.handleRightTableChecked(rows);
+        this.countAmountChecked();
+        this.multipleTable = rows;
+        this.$emit('handleCheckedRow', rows);
+      },
+
+      // 勾选高亮当前行
+      handleSelect(rows, row) {
+        if (rows.map((el) => el.id).includes(row.id)) {
+          this.setCurrent(row);
+        }
+      },
+
+      countAmountChecked() {
+        let amount = 0;
+        this.tableData.forEach((item) => {
+          item.detailList.forEach((el) => {
+            if (el.isCheckBasic) {
+              amount = this.Big(amount)
+                .plus(el.productPendingAmount * 1)
+                .toNumber();
+            }
+            if (el.isCheckPenalty) {
+              amount = this.Big(amount)
+                .plus(el.penalPendingAmount * 1)
+                .toNumber();
+            }
+          });
+        });
+        this.$emit('checkedAmount', amount);
+      },
+    },
+  };
+</script>
+
+<style lang="scss" scoped></style>
