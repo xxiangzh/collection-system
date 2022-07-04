@@ -44,7 +44,6 @@
               value: 'checkStatus',
               type: 'select',
               list: 'approveList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -58,7 +57,6 @@
               value: 'payChannel',
               type: 'select',
               list: 'payingChannelList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

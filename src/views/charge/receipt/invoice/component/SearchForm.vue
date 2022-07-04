@@ -1,11 +1,5 @@
 <template>
-  <search-form-prefix
-    ref="search"
-    labelWidth="90px"
-    :field-list="formData.fieldList"
-    :data="formData.data"
-    @handleEvent="handleEvent"
-  />
+  <search-form-prefix ref="search" :field-list="formData.fieldList" :data="formData.data" @handleEvent="handleEvent" />
 </template>
 
 <script>
@@ -21,7 +15,7 @@
               label: '业务单据号',
               value: 'serialNo',
               type: 'input',
-              hidden: true,
+              className: 'el-form-label-110',
               el: {
                 clearable: true,
               },
@@ -30,7 +24,6 @@
               label: '发票号',
               value: 'invoiceNo',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },

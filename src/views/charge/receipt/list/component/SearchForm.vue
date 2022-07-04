@@ -1,6 +1,5 @@
 <template>
   <search-form-prefix
-    labelWidth="90px"
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
@@ -26,7 +25,6 @@
               label: '收据号',
               value: 'no',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },
@@ -34,8 +32,8 @@
             {
               label: '业务单据号',
               value: 'businessNo',
+              className: 'el-form-label-110',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },

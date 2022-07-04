@@ -1,31 +1,17 @@
 export const FIELD_LIST = [
-  { label: '分摊方案', value: 'shareRuleNameOrCode', hidden: true, type: 'input' },
-  {
-    label: '分摊方式',
-    value: 'shareRuleType',
-    type: 'select',
-    list: 'shareTypeList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
   {
     label: '分摊基数类型',
     value: 'shareRuleWay',
     type: 'select',
     list: 'shareWayList',
-    hidden: true,
+    className: 'el-form-label-110',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
     el: {
       clearable: true,
+      className: 'el-form-label-110',
     },
   },
   {
@@ -33,6 +19,21 @@ export const FIELD_LIST = [
     value: 'productId',
     type: 'select',
     list: 'shareValueList',
+    className: 'el-form-label-110',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  { label: '分摊方案', value: 'shareRuleNameOrCode', hidden: true, type: 'input' },
+  {
+    label: '分摊方式',
+    value: 'shareRuleType',
+    type: 'select',
+    list: 'shareTypeList',
     hidden: true,
     defaultProps: {
       label: 'label',

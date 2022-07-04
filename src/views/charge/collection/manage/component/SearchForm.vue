@@ -56,6 +56,7 @@
               value: 'collectionStatus',
               type: 'select',
               list: 'collectionStatusList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

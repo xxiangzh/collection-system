@@ -16,7 +16,6 @@
               label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
                 placeholder: '请输入计费对象',
@@ -26,7 +25,6 @@
               label: '收款时间',
               value: 'businessTime',
               type: 'date',
-              hidden: true,
               el: {
                 clearable: true,
                 type: 'daterange',

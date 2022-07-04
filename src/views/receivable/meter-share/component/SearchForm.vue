@@ -35,6 +35,16 @@
           ],
           fieldList: [
             {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              el: {
+                type: 'month',
+                clearable: false,
+                'value-format': 'yyyy-MM',
+              },
+            },
+            {
               label: '仪表分类',
               value: 'meterType',
               type: 'select',
@@ -51,18 +61,9 @@
               label: '仪表号',
               value: 'meterNo',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
-              },
-            },
-            {
-              label: '应收月份',
-              value: 'receivableMonth',
-              type: 'date',
-              el: {
-                type: 'month',
-                clearable: false,
-                'value-format': 'yyyy-MM',
               },
             },
             {
@@ -70,6 +71,7 @@
               value: 'meterBusinessType',
               type: 'select',
               list: 'meterBusinessTypeList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

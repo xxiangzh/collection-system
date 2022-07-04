@@ -11,7 +11,6 @@ export const FIELD_LIST = [
     label: '甲方',
     value: 'partaCompanyName',
     type: 'input',
-    hidden: true,
     el: {
       clearable: true,
     },

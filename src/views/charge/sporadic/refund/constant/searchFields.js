@@ -3,7 +3,6 @@ export const FIELD_LIST = [
     label: '收款时间',
     value: 'chargeTime',
     type: 'date',
-    hidden: true,
     event: 'chargeTime',
     el: {
       clearable: false,

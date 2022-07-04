@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="110px" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
 </template>
 
 <script>
@@ -30,7 +30,7 @@
               value: 'chargeObjectType',
               type: 'select',
               list: 'linkObjectList',
-              hidden: true,
+              className: 'el-form-label-110',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -43,7 +43,6 @@
               label: '计费对象',
               value: 'chargeObjectNo',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },

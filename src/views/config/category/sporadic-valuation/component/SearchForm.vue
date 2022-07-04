@@ -9,7 +9,7 @@
       :btnList="formData.btnList"
       @handleClick="handleClick"
       inline
-      label-width="90px"
+      label-width="80px"
     >
     </elm-form>
   </search-layout>

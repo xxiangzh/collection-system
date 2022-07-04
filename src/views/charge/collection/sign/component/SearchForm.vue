@@ -43,6 +43,7 @@
               value: 'contractStatus',
               type: 'select',
               list: 'contractStatusList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
