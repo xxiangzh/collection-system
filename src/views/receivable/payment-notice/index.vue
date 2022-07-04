@@ -2,6 +2,7 @@
   <div>
     <search-form />
     <div class="table-content">
+      <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
@@ -14,6 +15,7 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogPreview from './component/DialogPreview.vue';
+  import pageOperation from './component/Operation.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { formatTime } from '@/utils/util.js';
 
@@ -22,6 +24,7 @@
       pageTable,
       SearchForm,
       DialogPreview,
+      pageOperation,
     },
     data() {
       return {
@@ -38,6 +41,7 @@
       ...mapActions('isEnable', ['enableData']),
       /**
        * @print 打印
+       * @batchPrint 批量打印
        * @preview 预览
        * @detail 详情
        */
@@ -57,6 +61,8 @@
               },
             });
             window.open(url.href, '_blank');
+            break;
+          case 'batchPrint':
             break;
           case 'preview':
             this.previewData = {

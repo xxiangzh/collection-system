@@ -49,7 +49,7 @@
         },
       },
       tableHeight() {
-        return this.$store.state.table.isExpand ? '610px' : '660px';
+        return this.$store.state.table.isExpand ? '560px' : '610px';
       },
     },
     data() {
