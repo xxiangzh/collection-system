@@ -7,7 +7,7 @@
     :visible.sync="dialogData.show"
     :width="dialogData.width || '450px'"
   >
-    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch'">
+    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'">
       <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
       <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length }}</div>
@@ -47,7 +47,7 @@
     watch: {
       'dialogData.data': {
         handler() {
-          if (this.dialogData.type !== 'examineBatch' && this.dialogData.type !== 'reExamine') {
+          if (this.dialogData.type !== 'examineBatch' && this.dialogData.type !== 'reExamineBatch') {
             return;
           }
           const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
@@ -74,7 +74,7 @@
             const params = {
               serialNos: this.dialogData.data.map((item) => item.no),
             };
-            if (this.dialogData.type === 'reExamine') {
+            if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
               params.checkStatus = 'APPROVED';
               await handleReCheck(params);
             } else {

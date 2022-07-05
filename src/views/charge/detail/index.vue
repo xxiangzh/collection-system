@@ -125,35 +125,7 @@
                 }
               },
             });
-            // .then(async () => {
-            //   this.$set(value, 'disabledRed', true);
-            //   await handleRed({
-            //     serialNo: value.no,
-            //     type: 'REDHEDGE',
-            //   });
-            //   this.getTableData();
-            // })
-            // .finally(() => {
-            //   this.$set(value, 'disabledRed', undefined);
-            // });
             break;
-          // case 'blue':
-          //   this.$confirm('确定将该数据蓝冲处理？', '蓝冲确认', {
-          //     customClass: 'danger-msg',
-          //     center: true,
-          //   })
-          //     .then(async () => {
-          //       this.$set(value, 'disabledBlue', true);
-          //       await handleRed({
-          //         serialNo: value.no,
-          //         type: 'BLUEHEDGE',
-          //       });
-          //       this.getTableData();
-          //     })
-          //     .finally(() => {
-          //       this.$set(value, 'disabledBlue', undefined);
-          //     });
-          //   break;
           case 'examineBatch':
             if (this.dialogSelectData?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
@@ -184,21 +156,29 @@
             this.dialogSelectData = value;
             break;
           case 'reExamine':
-            // if (this.dialogSelectData?.length === 0) {
-            //   this.$message.warning('请选择需要操作的数据');
-            //   return;
-            // }
-            // 判读选中的数据是否都是已审核状态
-            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
-            //   this.$message.warning('只可以反审已审核的数据');
-            //   return;
-            // }
             this.dialogCheckData = {
               data: [value],
               show: true,
               title: '反审',
               type: 'reExamine',
               width: '300px',
+            };
+            break;
+          case 'reExamineBatch':
+            if (this.dialogSelectData?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            // 判读选中的数据是否都是已审核状态
+            if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
+              this.$message.warning('只可以反审已审核的数据');
+              return;
+            }
+            this.dialogCheckData = {
+              data: this.dialogSelectData,
+              show: true,
+              title: '批量反审',
+              type: 'reExamineBatch',
             };
             break;
           case 'invoicing':
