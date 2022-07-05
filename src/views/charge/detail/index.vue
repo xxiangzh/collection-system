@@ -197,7 +197,6 @@
               data: this.dialogSelectData,
               show: true,
               title: '批量反审',
-              width: '300px',
               type: 'reExamine',
             };
             break;
