@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleCancel"
-    :title="dialogTitle"
+    title="收预收款"
     lock-scroll
     class="normal-dialog advanceConfig"
     :visible.sync="dialogVisible"
@@ -9,120 +9,110 @@
     top="20px"
     height="300px"
   >
-    <!-- <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      收款金额不能低于欠款金额
-    </div> -->
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-    <div>
-      <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
-        <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount" v-if="data && data.length">
-          <el-collapse v-model="collapseActive" class="collapse">
-            <el-collapse-item :name="index" v-for="(i, index) of data" :key="index">
-              <template slot="title">
-                <div class="collapse-header">
-                  <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
-                  <div
-                    >小计：<span class="primary-color mr-5">{{ i.amount }}</span
-                    >元</div
-                  >
-                </div>
-              </template>
-              <div class="collapse-content">
-                <div v-if="i.isGeneral || i.isEnergy">
-                  <div class="mb-20" v-if="!i.isGeneral && i.arrears"
-                    ><span class="mr-20 collapse-content-label">欠款</span>
-                    <span class="waring-color">{{ i.arrears }} 元</span></div
-                  >
-                  <el-form-item label="预缴金额" class="advanceConfig-input pr-10">
-                    <el-input-number
-                      v-model="i.generalAmount"
-                      :controls="false"
-                      placeholder="请输入预缴金额"
-                      @change="(val) => handleInputGeneralChange(val, i)"
-                      @focus="setCheckbox(i)"
-                      :min="0"
-                    ></el-input-number>
-                  </el-form-item>
-                </div>
-
-                <div v-else>
-                  <div class="mb-20" v-if="i.arrears"
-                    ><span class="mr-20 collapse-content-label">欠款</span>
-                    <span class="waring-color">{{ i.arrears }} 元</span></div
-                  >
-                  <div class="mb-20"><span class="mr-20 collapse-content-label">单价</span> {{ i.price }} 元/月</div>
-                  <div class="flex-center mb-20">
-                    <span class="mr-15 collapse-content-label">选择月份</span>
-                    <div class="flex-center tag-radio">
-                      <el-radio v-model="i.month" :label="3" border size="medium" @change="() => handleRadioChange(i.month, i)"
-                        >3个月</el-radio
-                      >
-                      <el-radio v-model="i.month" :label="6" border size="medium" @change="() => handleRadioChange(i.month, i)"
-                        >6个月</el-radio
-                      >
-                      <el-radio v-model="i.month" :label="12" border size="medium" @change="() => handleRadioChange(i.month, i)"
-                        >12个月</el-radio
-                      >
-                      <el-input-number
-                        v-model="i.monthNum"
-                        :min="0"
-                        :controls="false"
-                        placeholder="其他月份"
-                        class="ml-10"
-                        @focus="handleInputFocus(i)"
-                        @change="(val) => handleInputChange(val, i)"
-                        :precision="0"
-                      ></el-input-number>
-                    </div>
-                  </div>
-                  <div>
-                    <el-form-item label="本次预收" class="advanceConfig-input pr-10">
-                      <el-input-number
-                        v-model="i.receivableAmount"
-                        :controls="false"
-                        placeholder="请输入预缴金额"
-                        @change="
-                          (val) => {
-                            handleInputGeneralChange(val, i);
-                            i.month = 0;
-                            i.monthNum = undefined;
-                          }
-                        "
-                        @focus="setCheckbox(i)"
-                        :min="0"
-                      />
-                    </el-form-item>
-                  </div>
+    <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
+      <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount" v-if="data && data.length">
+        <el-collapse v-model="collapseActive" class="collapse">
+          <el-collapse-item :name="index" v-for="(i, index) of data" :key="index">
+            <template slot="title">
+              <div class="collapse-header">
+                <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+                <div>
+                  <span>小计：</span>
+                  <span class="primary-color mr-5">{{ i.amount }}</span>
+                  <span>元</span>
                 </div>
               </div>
-            </el-collapse-item>
-          </el-collapse>
-        </el-checkbox-group>
-        <div class="advanceConfig-des">
-          <el-form-item label="备注">
-            <el-input type="textarea" v-model="remark" placeholder="请输入备注" maxlength="100" show-word-limit></el-input>
-          </el-form-item>
-        </div>
-      </el-form>
-    </div>
+            </template>
+            <div class="collapse-content">
+              <div class="mb-20" v-if="!i.isGeneral && i.arrears">
+                <span class="mr-20 collapse-content-label">欠款</span>
+                <span class="waring-color">{{ i.arrears }} 元</span>
+              </div>
+              <el-form-item v-if="i.isGeneral || i.isEnergy" label="预缴金额" class="advanceConfig-input pr-10">
+                <el-input-number
+                  v-model="i.generalAmount"
+                  :controls="false"
+                  placeholder="请输入预缴金额"
+                  @change="(val) => handleInputGeneralChange(val, i)"
+                  @focus="setCheckbox(i)"
+                  :min="0"
+                />
+              </el-form-item>
+              <div v-else>
+                <div class="mb-20">
+                  <span class="mr-20 collapse-content-label">单价</span>
+                  <span>{{ i.price }} 元/月</span>
+                </div>
+                <div class="flex-center mb-20">
+                  <span class="mr-15 collapse-content-label">选择月份</span>
+                  <div class="flex-center tag-radio">
+                    <el-radio
+                      v-for="item in monthArr"
+                      :key="item"
+                      v-model="i.month"
+                      :label="item"
+                      border
+                      size="medium"
+                      @change="() => handleRadioChange(i.month, i)"
+                    >
+                      {{ item }}个月
+                    </el-radio>
+                    <el-input-number
+                      v-model="i.monthNum"
+                      :min="0"
+                      :controls="false"
+                      placeholder="其他月份"
+                      class="ml-10"
+                      @focus="handleInputFocus(i)"
+                      @change="(val) => handleInputChange(val, i)"
+                      :precision="0"
+                    ></el-input-number>
+                  </div>
+                </div>
+                <el-form-item label="本次预收" class="advanceConfig-input pr-10">
+                  <el-input-number
+                    v-model="i.receivableAmount"
+                    :controls="false"
+                    placeholder="请输入预缴金额"
+                    @change="
+                      (val) => {
+                        handleInputGeneralChange(val, i);
+                        i.month = 0;
+                        i.monthNum = undefined;
+                      }
+                    "
+                    @focus="setCheckbox(i)"
+                    :min="0"
+                  />
+                </el-form-item>
+              </div>
+            </div>
+          </el-collapse-item>
+        </el-collapse>
+      </el-checkbox-group>
+      <div class="advanceConfig-des">
+        <el-form-item label="备注">
+          <el-input type="textarea" v-model="remark" placeholder="请输入备注" maxlength="100" show-word-limit />
+        </el-form-item>
+      </div>
+    </el-form>
     <span slot="footer" class="dialog-footer">
       <div class="flex-between">
         <div class="amount">
-          缴费总额：<span>{{ amount }}</span
-          >元</div
-        >
-        <div>
-          <el-button type="primary" @click="handleClick()" :disabled="amount == 0">支付</el-button>
+          缴费总额：
+          <span>{{ amount }}</span>
+          元
         </div>
+        <el-button type="primary" @click="handleClick()" :disabled="amount == 0">支付</el-button>
       </div>
     </span>
+
     <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import Big from 'big.js';
   import { mapActions, mapState } from 'vuex';
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
@@ -142,6 +132,7 @@
     },
     data() {
       return {
+        monthArr: [3, 6, 12],
         ruleForm: {},
         dialogVisible: true,
         dialogPayShow: false,
@@ -158,9 +149,6 @@
     },
     computed: {
       ...mapState('user', ['userData']),
-      dialogTitle() {
-        return '收预收款';
-      },
     },
     async created() {
       this.form = {
@@ -192,29 +180,23 @@
       this.collapseActive = this.data.map((_, index) => index);
     },
     methods: {
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
+      // 计算总价
       countTotalAmount() {
         this.amount = this.data
           .reduce((pre, cur) => {
             return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
-          }, Big(0))
-          .toNumber();
-        this.amount = this.amount.toFixed(2);
+          }, this.Big(0))
+          .toNumber()
+          .toFixed(2);
       },
+      // 计算小计
       countRowAmount(val, row) {
-        // 预收金额
-        row.receivableAmount = Big(val || 0)
+        row.receivableAmount = this.Big(val || 0)
           .times(row.price)
           .toNumber();
         if (row.receivableAmount === 0) row.receivableAmount = undefined;
-        console.log(val, row.price, row.receivableAmount);
-        // 小计
-        row.amount = Big(row.receivableAmount || 0)
-          // .add(row.arrears || 0)
+        row.amount = this.Big(row.receivableAmount || 0)
           .toNumber()
           .toFixed(2);
       },
@@ -223,9 +205,9 @@
           this.checkboxActive.push(row.accountId);
         }
       },
+      // 输入预收款
       handleInputGeneralChange(val, row) {
-        row.amount = Big(val || 0)
-          // .add(row.arrears || 0)
+        row.amount = this.Big(val || 0)
           .toNumber()
           .toFixed(2);
         this.countTotalAmount();
@@ -235,13 +217,13 @@
         this.setCheckbox(row);
         row.month = 0;
       },
+      // 输入其他月份数
       handleInputChange(val, row) {
         this.countRowAmount(val, row);
         this.countTotalAmount();
       },
       // 月份单选
       handleRadioChange(val, row) {
-        console.log(val, row);
         this.setCheckbox(row);
         this.countRowAmount(val, row);
         this.countTotalAmount();
@@ -301,29 +283,22 @@
     },
   };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
   .advanceConfig {
     &-des {
       padding: 15px 25px 0 15px;
       margin-top: 15px;
       border: 1px solid #dddddd;
     }
-    .el-dialog__body {
+    ::v-deep .el-dialog__body {
       position: relative;
     }
-    .sub-descript {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-      margin: 0px;
-      width: 100%;
-    }
-    .el-textarea {
+    ::v-deep .el-textarea {
       .el-textarea__inner {
         min-height: 82px !important;
       }
     }
-    .collapse {
+    ::v-deep .collapse {
       border: 1px solid #dddddd;
       &-header {
         width: 100%;
@@ -362,7 +337,7 @@
       font-weight: bolder;
     }
 
-    .el-radio {
+    ::v-deep .el-radio {
       margin-right: 5px;
       .el-radio__input {
         display: none;
