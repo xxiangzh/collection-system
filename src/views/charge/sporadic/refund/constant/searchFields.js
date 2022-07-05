@@ -1,5 +1,14 @@
 export const FIELD_LIST = [
   {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+      placeholder: '请输入计费对象',
+    },
+  },
+  {
     label: '收款时间',
     value: 'chargeTime',
     type: 'date',

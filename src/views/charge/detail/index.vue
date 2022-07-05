@@ -184,20 +184,21 @@
             this.dialogSelectData = value;
             break;
           case 'reExamine':
-            if (this.dialogSelectData?.length === 0) {
-              this.$message.warning('请选择需要操作的数据');
-              return;
-            }
+            // if (this.dialogSelectData?.length === 0) {
+            //   this.$message.warning('请选择需要操作的数据');
+            //   return;
+            // }
             // 判读选中的数据是否都是已审核状态
-            if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
-              this.$message.warning('只可以反审已审核的数据');
-              return;
-            }
+            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
+            //   this.$message.warning('只可以反审已审核的数据');
+            //   return;
+            // }
             this.dialogCheckData = {
-              data: this.dialogSelectData,
+              data: [value],
               show: true,
-              title: '批量反审',
+              title: '反审',
               type: 'reExamine',
+              width: '300px',
             };
             break;
           case 'invoicing':

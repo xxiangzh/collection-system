@@ -7,13 +7,14 @@
     :visible.sync="dialogData.show"
     :width="dialogData.width || '450px'"
   >
-    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamine'">
+    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch'">
       <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
       <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length }}</div>
       <div class="examine-dialog-item">合计金额：{{ sum }} 元</div>
     </div>
     <div v-if="dialogData.type === 'examine'"> 确定审核通过吗？ </div>
+    <div v-if="dialogData.type === 'reExamine'"> 确定反审吗？ </div>
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>
       <el-button @click="$set(dialogData, 'show', false)">取 消</el-button>
