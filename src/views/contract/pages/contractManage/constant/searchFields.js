@@ -11,7 +11,6 @@ export const FIELD_LIST = [
     label: '乙方',
     value: 'renterName',
     type: 'input',
-    hidden: true,
     el: {
       clearable: true,
     },

@@ -101,14 +101,8 @@
             width: 140,
           },
           {
-            label: '房号',
+            label: '房间号',
             prop: 'roomNo',
-            fixed: 'left',
-            width: 140,
-          },
-          {
-            label: '计费对象类型',
-            prop: 'chargeObjectTypeText',
             fixed: 'left',
             width: 140,
           },

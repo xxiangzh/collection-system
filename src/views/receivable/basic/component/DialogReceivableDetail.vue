@@ -1,4 +1,3 @@
-/* 可是一一一一一一*/
 <template>
   <el-dialog
     @close="handleClick('cancel')"
@@ -293,15 +292,6 @@
             return [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty];
           };
           const [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty] = getType();
-          // if (isAllBasic && isAllPenalty) {
-          //   return 'ALL';
-          // } else if (isNoBasic && isAllPenalty) {
-          //   return 'PENAL';
-          // } else if (isNoPenalty && isAllBasic) {
-          //   return 'BASIC';
-          // } else {
-          //   return 'CUSTOM';
-          // }
           if (isAllBasic && isNoPenalty) {
             return 'BASE';
           } else if (isAllPenalty && isNoBasic) {

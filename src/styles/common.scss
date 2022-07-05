@@ -279,3 +279,9 @@ $dimensions: (
 .el-select-dropdown.el-popper {
   max-width: 360px
 }
+
+.el-form-label-110 {
+  .el-form-item__label {
+    min-width: 110px;
+  }
+}

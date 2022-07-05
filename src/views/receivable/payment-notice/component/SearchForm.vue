@@ -19,7 +19,6 @@
               label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
                 placeholder: '请输入计费对象',
@@ -29,7 +28,6 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },

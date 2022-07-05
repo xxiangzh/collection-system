@@ -18,13 +18,11 @@
     data() {
       return {
         listTypeInfo: {
-          buildingsList: [],
           feeList: [],
         },
         formData: {
           ref: null,
           data: {
-            buildingId: '',
             roomNo: '',
             customerName: '',
             ownerName: '',
@@ -34,24 +32,9 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
                 placeholder: '请输入客户名称或手机号',
-              },
-            },
-            {
-              label: '楼栋单元',
-              value: 'buildingId',
-              type: 'select',
-              list: 'buildingsList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
               },
             },
             {
@@ -104,25 +87,16 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.getBuildingsList(useProject().projectId);
         this.getFeeList(useProject().projectId);
       },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
-            this.getBuildingsList(val);
             this.getFeeList(val);
             break;
           default:
             break;
         }
-      },
-      async getBuildingsList(val) {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: val },
-        });
-        this.$refs.search.formData.data.buildingId = '';
       },
       async getFeeList(val) {
         this.listTypeInfo.feeList = await this.getSelectData({
