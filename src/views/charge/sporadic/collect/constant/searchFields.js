@@ -89,10 +89,4 @@ export const FIELD_DIALOG_LIST = [
       controls: false,
     },
   },
-  {
-    label: '收款方式',
-    value: 'payChannel',
-    type: 'slot',
-    required: true,
-  },
 ];

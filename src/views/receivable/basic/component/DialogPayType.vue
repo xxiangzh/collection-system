@@ -13,13 +13,7 @@
         <el-input disabled :value="formData.amountTotalPending" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <el-select v-model="formData.payChannel" placeholder="请选择" style="width: 100%">
-          <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
-          </el-option>
-        </el-select>
-        <div class="pay-scan-img" style="margin-left: -17px" v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS'"
-          ><vue-qr :text="qrcode" :size="220"></vue-qr
-        ></div>
+        <payType :form.sync="formData" />
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
@@ -33,28 +27,23 @@
 
 <script>
   import { mapState } from 'vuex';
-  import vueQr from 'vue-qr';
   import { setPay, cashPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
-  // import Api from '../service/api';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import payType from '@/components/PayType/index.vue';
 
   export default {
     name: 'DialogPayType',
     props: ['dialogData'],
     components: {
-      vueQr,
+      payType,
     },
 
     data() {
       return {
-        formData: {},
-        form: {},
-        listTypeInfo: {
-          payChannelList: PAY_CHANNEL,
+        formData: {
+          qrcode: '',
         },
-        qrcode: '',
-        // multipleTable: [],
+        form: {},
       };
     },
     computed: {
@@ -68,11 +57,8 @@
       },
     },
     mounted() {
-      this.$set(this.formData, 'payChannel', Object.values(this.listTypeInfo.payChannelList)[0].value);
-      // this.formData = this.dialogData.data;
       const { form, amountTotalPending } = this.dialogData.data;
       this.form = form;
-      // this.multipleTable = multipleTable;
       this.formData.amountTotalPending = amountTotalPending;
     },
     methods: {
@@ -82,11 +68,9 @@
           case 'save':
             if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
               await this.createBill();
-              // if (status === 'success') {
               this.$message.success('支付成功');
               this.$emit('after');
               this.$set(this.dialogData, 'show', false);
-              // }
             } else {
               this.$emit('after');
               this.$set(this.dialogData, 'show', false);
@@ -108,11 +92,10 @@
         // // 操作人
         this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
         this.form.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
-        // if (evName === 'scan') {
         // 支付流水号
         this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
-        this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+        this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
 
         // 存储支付参数-移动端使用
         await setPay({
@@ -155,7 +138,6 @@
           chargeEmployeeId: this.userData?.employeeId,
           chargeChannel: 'WEB',
         });
-        // this.$message.success('支付成功');
       },
     },
   };

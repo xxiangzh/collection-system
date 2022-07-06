@@ -18,7 +18,13 @@
       label-width="120px"
       @handleClick="handleClick"
     />
-    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :updateRow="form" @pay="handlePay" />
+    <dialog-pay-confirm
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :payForm.sync="form"
+      @pay="handlePay"
+      :payChannelList="listTypeInfo.payChannelList"
+    />
   </el-dialog>
 </template>
 

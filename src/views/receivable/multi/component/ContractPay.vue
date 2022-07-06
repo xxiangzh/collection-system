@@ -17,13 +17,7 @@
         <el-input disabled :value="formData.amount" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <el-select v-model="formData.payChannel" placeholder="请选择" style="width: 100%">
-          <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
-          </el-option>
-        </el-select>
-        <div class="pay-scan-img" style="margin-left: -17px" v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS'"
-          ><vue-qr :text="qrcode" :size="220"></vue-qr
-        ></div>
+        <payType :form.sync="formData" />
       </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
@@ -35,25 +29,22 @@
 
 <script lang="jsx">
   import { mapState } from 'vuex';
-  import vueQr from 'vue-qr';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import Api from '../service/api';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import payType from '@/components/PayType/index.vue';
 
   export default {
     name: 'ContractPay',
     props: ['dialogData'],
     components: {
-      vueQr,
+      payType,
     },
     data() {
       return {
-        formData: {},
-        listTypeInfo: {
-          payChannelList: PAY_CHANNEL,
+        formData: {
+          qrcode: '',
         },
-        qrcode: '',
       };
     },
     computed: {
@@ -64,7 +55,6 @@
         handler(val) {
           if (val) {
             this.$set(this.formData, 'feeType', 'ALL');
-            this.$set(this.formData, 'payChannel', Object.values(this.listTypeInfo.payChannelList)[0].value);
           }
         },
       },
@@ -150,7 +140,7 @@
         if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS') {
           const payData = await this.createBill('WEB_2D_CODE');
           // 支付二维码
-          this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
+          this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
             payData.accountPayRequestParam?.payRequestParam?.serialNo
           }&projectId=${this.dialogData.data.projectId}`;
           // 操作人

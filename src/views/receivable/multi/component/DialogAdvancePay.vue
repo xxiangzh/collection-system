@@ -32,23 +32,7 @@
           prop="payChannel"
           :rules="[{ required: true, message: '请选择缴费方式', trigger: ['blur', 'change'] }]"
         >
-          <el-select v-model="formData.payChannel" placeholder="请选择" style="width: 100%">
-            <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
-            </el-option>
-          </el-select>
-          <div
-            v-loading="qrLoading"
-            class="advancePay-scan-img"
-            style="margin-top: 10px; width: 180px"
-            v-if="
-              formData.payChannel === 'PAY_PING_PLUS_PLUS' &&
-              !Number.isNaN(Number(this.formData.amount)) &&
-              this.formData.amount !== '' &&
-              this.formData.amount > 0
-            "
-          >
-            <vue-qr :text="qrcode" :size="180" />
-          </div>
+          <payType :form.sync="formData" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input type="textarea" rows="4" v-model="formData.remark" placeholder="请输入备注" maxlength="100" show-word-limit />
@@ -70,7 +54,6 @@
 </template>
 
 <script lang="jsx">
-  import vueQr from 'vue-qr';
   import { Loading } from 'element-ui';
   import { mapActions, mapState } from 'vuex';
   import { setPay } from '@/api/common';
@@ -78,13 +61,13 @@
   import { debounce, numberToFixed } from '@/utils/util';
   import { moreLessThanNum } from '@/utils/validate';
   import Api from '../service/api';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import payType from '@/components/PayType/index.vue';
 
   export default {
     name: 'DialogForm',
     props: ['dialogData'],
     components: {
-      vueQr,
+      payType,
     },
     data() {
       return {
@@ -92,6 +75,7 @@
         formData: {
           amount: '',
           remark: '',
+          qrcode: '',
         },
         balance: 0,
         rules: {
@@ -103,10 +87,6 @@
             },
           ],
         },
-        listTypeInfo: {
-          payChannelList: PAY_CHANNEL,
-        },
-        qrcode: '',
       };
     },
     computed: {
@@ -123,7 +103,6 @@
           if (val) {
             const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
             this.balance = Number(data.advanceAccounts[0].balance);
-            this.$set(this.formData, 'payChannel', Object.values(this.listTypeInfo.payChannelList)[0].value);
           }
         },
       },
@@ -213,7 +192,7 @@
           const payData = await this.createBill('WEB_2D_CODE');
           if (payData !== 'fail') {
             // 支付二维码
-            this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
+            this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
               payData.accountPayRequestParam?.payRequestParam?.serialNo
             }&projectId=${this.dialogData.data.projectId}`;
             // 操作人

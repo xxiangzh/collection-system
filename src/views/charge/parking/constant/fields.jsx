@@ -89,20 +89,6 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收款方式',
-    value: 'payChannel',
-    type: 'select',
-    list: 'payChannelList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },

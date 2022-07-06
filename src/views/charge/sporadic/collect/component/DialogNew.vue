@@ -41,17 +41,6 @@
             max-height="320px"
           />
         </template>
-        <template v-slot:form-payChannel>
-          <el-select v-model="formData.data.payChannel" style="width: 240px">
-            <el-option
-              v-for="{ label, value, permission } in listTypeInfo.payChannelList"
-              :label="label"
-              :value="value"
-              :key="value"
-              v-permission="permission"
-            />
-          </el-select>
-        </template>
       </elm-form>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -60,12 +49,14 @@
     </span>
     <dialog-sporadic-add v-if="addVisible" v-model="addVisible" @selectRow="handleSelectRow"></dialog-sporadic-add>
     <dialog-customer v-if="customerVisible" v-model="customerVisible" @selectRow="handleSelectCustomer"></dialog-customer>
-    <dialog-pay
-      v-if="dialogPayData.show"
+    <dialog-pay-confirm
       v-model="dialogPayData.show"
-      :update-row="dialogPayData"
+      v-if="dialogPayData.show"
+      :payForm.sync="dialogPayData"
       @pay="handleCashPay"
-    ></dialog-pay>
+      :payChannelList="listTypeInfo.payChannelList"
+      :isSelectFirst="false"
+    />
   </el-dialog>
 </template>
 
@@ -77,9 +68,9 @@
   import DialogSporadicAdd from './DialogSporadicAdd.vue';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
   import DialogCustomer from './DialogCustomer.vue';
-  import DialogPay from './DialogPay.vue';
   import { createSporadicCollect, setPay } from '../service/interactors';
   import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
   export default {
     name: 'DialogNew',
@@ -92,7 +83,7 @@
     components: {
       DialogSporadicAdd,
       DialogCustomer,
-      DialogPay,
+      DialogPayConfirm,
     },
     data() {
       return {
@@ -101,14 +92,11 @@
         customerVisible: false,
         dialogPayData: {
           show: false,
+          qrcode: '',
+          serialNo: '',
         },
         listTypeInfo: {
-          payChannelList: Object.values(PAY_CHANNEL).map((item) => {
-            return {
-              ...item,
-              permission: item.value === 'PAY_PING_PLUS_PLUS' ? 'CodeScanningCollection' : 'CashCollectionButton',
-            };
-          }),
+          payChannelList: {},
         },
         formData: {
           ref: null,
@@ -265,17 +253,53 @@
     computed: {
       ...mapState('user', ['userData']),
     },
+    watch: {
+      'dialogPayData.payChannel': {
+        async handler(payChannel) {
+          this.formData.data.payChannel = payChannel;
+          // 二维码支付
+          if (payChannel === 'PAY_PING_PLUS_PLUS') {
+            const requestParam = await this.savePay('WEB_2D_CODE');
+            const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
+            // 操作人
+            requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
+            requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
+            // 存储支付参数-移动端使用
+            await setPay({
+              paySerialNo: serialNo,
+              payingContext: {
+                curProjectInfo: {
+                  projectName: this.projectName,
+                  chargeObjectName: this.formData.data.chargeObjectName,
+                  ownerName: this.formData.data.customerName,
+                },
+                requestParam,
+                chargeType: '零星收款',
+                chargeChannel: 'WEB_2D_CODE',
+              },
+            });
+            this.dialogPayData.serialNo = serialNo;
+            this.dialogPayData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
+              this.formData.data.projectId
+            }&payTitle=零星收费支付`;
+          }
+        },
+      },
+    },
     mounted() {
-      this.init();
+      this.projectName = useProject().projectName;
+      Object.keys(PAY_CHANNEL).forEach((item) => {
+        this.listTypeInfo.payChannelList[item] = {
+          ...PAY_CHANNEL[item],
+          permission: item === 'PAY_PING_PLUS_PLUS' ? 'CodeScanningCollection' : 'CashCollectionButton',
+        };
+      });
     },
     methods: {
       // ...mapActions('updates', {
       //   handleUpdate: 'updateData',
       // }),
       ...mapActions('table', ['getTableData']),
-      init() {
-        this.projectName = useProject().projectName;
-      },
 
       // 添加过来的数据
       handleSelectRow(rows) {
@@ -423,7 +447,15 @@
                 return false;
               }
               if (valid && flag) {
-                this.handlePay();
+                this.dialogPayData = {
+                  ...this.dialogPayData,
+                  show: true,
+                  projectName: this.projectName,
+                  customerName: this.formData.data.customerName,
+                  chargeObjectName: this.formData.data.chargeObjectName,
+                  chargeAmount: this.formData.data.chargeAmount,
+                  payChannel: this.formData.data.payChannel,
+                };
               }
             });
             break;
@@ -451,60 +483,6 @@
           chargeChannel,
         });
         return requestParam;
-      },
-
-      // 支付
-      async handlePay() {
-        // 二维码支付
-        if (this.formData.data.payChannel === 'PAY_PING_PLUS_PLUS') {
-          const requestParam = await this.savePay('WEB_2D_CODE');
-          const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
-          const patTitle = '零星收费支付';
-          const payData = {
-            projectName: this.projectName,
-            customerName: this.formData.data.customerName,
-            chargeObjectName: this.formData.data.chargeObjectName,
-            chargeAmount: this.formData.data.chargeAmount,
-            payChannel: this.formData.data.payChannel,
-            serialNo,
-            qrCode: `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
-              this.formData.data.projectId
-            }&payTitle=${patTitle}`,
-          };
-          // 存储支付参数-移动端使用
-          // 操作人
-          requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-          requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
-          await setPay({
-            paySerialNo: serialNo,
-            payingContext: {
-              curProjectInfo: {
-                projectName: this.projectName,
-                chargeObjectName: this.formData.data.chargeObjectName,
-                ownerName: this.formData.data.customerName,
-              },
-              requestParam,
-              chargeType: '零星收款',
-              chargeChannel: 'WEB_2D_CODE',
-            },
-          });
-          this.dialogPayData = {
-            show: true,
-            ...payData,
-          };
-        } else {
-          const payData = {
-            projectName: this.projectName,
-            customerName: this.formData.data.customerName,
-            chargeObjectName: this.formData.data.chargeObjectName,
-            chargeAmount: this.formData.data.chargeAmount,
-            payChannel: this.formData.data.payChannel,
-          };
-          this.dialogPayData = {
-            show: true,
-            ...payData,
-          };
-        }
       },
 
       async handleCashPay() {
