@@ -16,12 +16,6 @@ export default {
       fixed: 'left',
       showOverflowTooltip: true,
     },
-    {
-      label: '业务单据号',
-      minWidth: 130,
-      render: (h, { row }) => <span>{row.no || '-'}</span>,
-      showOverflowTooltip: true,
-    },
     // {
     //   label: '收费详情',
     //   minWidth: 130,
@@ -80,7 +74,7 @@ export default {
       render: (h, { row }) => <span>{row.refundTypeText || '-'}</span>,
     },
     {
-      label: '收款人员',
+      label: '收款人',
       minWidth: 130,
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payeeUser || '-'}</span>,

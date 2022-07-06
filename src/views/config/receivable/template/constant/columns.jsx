@@ -10,12 +10,6 @@ export default {
   sendThis,
   COLUMNS: [
     {
-      label: '模板编号',
-      minWidth: '170px',
-      render: (h, { row }) => <span>{row.code ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '模板名称',
       minWidth: '180px',
       fixed: 'left',

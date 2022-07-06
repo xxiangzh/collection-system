@@ -54,12 +54,6 @@ export const COLUMNS = [
     },
   },
   {
-    label: '客户身份',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.customerIdentityText || '-'}</span>,
-  },
-  {
     label: '应收月份',
     width: 120,
     showOverflowTooltip: true,

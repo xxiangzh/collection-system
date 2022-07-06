@@ -21,12 +21,6 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '业务单据号',
-      minWidth: '150px',
-      render: (h, { row }) => <span>{row.no ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '收款类型',
       prop: 'businessTypeText',
       minWidth: '120px',
@@ -84,7 +78,7 @@ export default {
       render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
     },
     {
-      label: '收款人员',
+      label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeEmployeeName ?? '-'}</span>,

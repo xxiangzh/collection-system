@@ -15,12 +15,6 @@ export default {
       minWidth: 120,
       showOverflowTooltip: true,
     },
-    {
-      label: '业务单据号',
-      minWidth: 130,
-      render: (h, { row }) => <span>{row.no || '-'}</span>,
-      showOverflowTooltip: true,
-    },
     // {
     //   label: '收费详情',
     //   prop: 'businessTypeText',

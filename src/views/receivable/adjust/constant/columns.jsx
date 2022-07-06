@@ -28,7 +28,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{formatTime(row.receivableMonth, '{y}-{m}')}</span>,
   },
   {
-    label: '调整前应收金额',
+    label: '调整前金额',
     prop: 'receivableAmountBefore',
     showOverflowTooltip: true,
     minWidth: 140,
@@ -40,7 +40,7 @@ export const COLUMNS = [
     minWidth: 140,
   },
   {
-    label: '调整后应收金额',
+    label: '调整后金额',
     prop: 'receivableAmountAfter',
     showOverflowTooltip: true,
     minWidth: 140,
@@ -59,7 +59,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{formatTime(row.adjustDate, '{y}-{m}-{d}')}</span>,
   },
   {
-    label: '调整人',
+    label: '操作人',
     prop: 'adjuster',
     showOverflowTooltip: true,
     minWidth: 140,

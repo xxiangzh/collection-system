@@ -24,11 +24,6 @@ export const COLUMNS = [
     },
   },
   {
-    label: '业务单据号',
-    prop: 'serialNo',
-    showOverflowTooltip: true,
-  },
-  {
     label: '收款类型',
     prop: 'businessText',
     showOverflowTooltip: true,
@@ -67,7 +62,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收款人员',
+    label: '收款人',
     prop: 'chargeEmployeeName',
     showOverflowTooltip: true,
   },

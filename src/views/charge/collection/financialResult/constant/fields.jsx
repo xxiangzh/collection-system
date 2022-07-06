@@ -2,7 +2,7 @@ export const RULES = {};
 
 export const FIELD_LIST = [
   {
-    label: '所属城市',
+    label: '所在城市',
     value: 'cityCode',
     type: 'select',
     event: 'cityList',
@@ -46,7 +46,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '扣款月份',
+    label: '托收月份',
     value: 'month',
     type: 'date',
     required: true,
