@@ -237,11 +237,6 @@
                 <div>
                   <ElmPopover message="确认删除该行？" uniqueId={$index} on-confirm={() => this.handleDelete(row)} />
                 </div>
-                // <i
-                //   class="el-icon-error"
-                //   style={{ color: 'red', 'font-size': '20px', cursor: 'pointer' }}
-                //   on-click={() => this.handleDelete(row)}
-                // ></i>
               );
             },
             showOverflowTooltip: true,
@@ -318,21 +313,10 @@
         const obj = {};
         // 避免重复添加数据
         this.tableData = list.reduce((pre, cur) => {
-          console.log(obj[cur.id], 'obj[cur.id]');
           obj[cur.id] ? '' : (obj[cur.id] = true && pre.push(cur));
           return pre;
         }, []);
         this.changeAmount();
-        // this.tableData = this.tableData.map((el, index) => {
-        //   return {
-        //     ...el,
-        //     index: index + 1,
-        //     amount: 0,
-        //     remark: '',
-        //     quantity: 0,
-        //     referenceAmount: 0,
-        //   };
-        // });
       },
       handleDelete(row) {
         this.removeByValue(this.tableData, 'id', row.id);

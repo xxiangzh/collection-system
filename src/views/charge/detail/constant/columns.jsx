@@ -41,17 +41,11 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => {
         return (
-          <el-popover
-            width="400"
-            trigger="click"
-            on-show={() => {
-              vm.$set(row, 'show', true);
-            }}
-          >
+          <el-popover width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
             {row.show ? (
-              <el-table data={[row]} class="table">
-                <el-table-column show-overflow-tooltip property="customerName" label="客户名称"></el-table-column>
-                <el-table-column property="customerMobile" label="手机号"></el-table-column>
+              <el-table data={row.table} class="table">
+                <el-table-column show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+                <el-table-column property="mobile" label="手机号"></el-table-column>
               </el-table>
             ) : null}
 

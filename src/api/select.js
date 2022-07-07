@@ -344,6 +344,15 @@ export default {
       data: data || null,
     });
   },
+
+  // 获取客户信息详情(7.7新提供的接口)
+  getCustomers(data) {
+    return request({
+      url: `${core}/spc/space/getCustomers`,
+      method: 'post',
+      data: data || null,
+    });
+  },
   parkProduct(data) {
     return request({
       url: `${base}/fee/product/park/list`,

@@ -70,8 +70,8 @@
               return (
                 <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
                   {row.show ? (
-                    <el-table data={[row]} class="table">
-                      <el-table-column property="customerName" label="客户名称"></el-table-column>
+                    <el-table data={row.table} class="table">
+                      <el-table-column property="name" label="客户名称"></el-table-column>
                       <el-table-column property="mobile" label="联系电话"></el-table-column>
                       <el-table-column property="wechatNo" label="微信号"></el-table-column>
                     </el-table>
@@ -117,36 +117,6 @@
               </el-button>
             ),
           },
-          // {
-          //   label: '本月欠费',
-          //   prop: 'currentMonthPendingAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) => (
-          //     <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-current', row)}>
-          //       {row.currentMonthPendingAmount}
-          //     </span>
-          //   ),
-          // },
-          // {
-          //   label: '往月欠费',
-          //   prop: 'previousMonthPendingAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) => (
-          //     <span class="waring-color" on-click={() => this.$emit('action', 'arrearage-previous', row)}>
-          //       {row.previousMonthPendingAmount}
-          //     </span>
-          //   ),
-          // },
-          // {
-          //   label: '违约金',
-          //   prop: 'penaltyPendingAmount',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) => (
-          //     <span class="waring-color" on-click={() => this.$emit('action', 'liquidated', row)}>
-          //       {row.penaltyPendingAmount}
-          //     </span>
-          //   ),
-          // },
           {
             label: '未收合计',
             prop: 'totalPendingAmount',
@@ -210,19 +180,6 @@
             },
           },
         ],
-        // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'print', row)}>
-        //   打印通知单
-        // </el-button>
-        // <el-dropdown on-command={this.handleCommand}>
-        //   <el-button type="text" size="medium" class="el-dropdown-link ml-10">
-        //     更多<i class="el-icon-arrow-down el-icon--right"></i>
-        //   </el-button>
-        //   <el-dropdown-menu slot="dropdown">
-        //     <el-dropdown-item command={{ row, clickKey: 'wxPush' }}>公众号推送</el-dropdown-item>
-        //     <el-dropdown-item command={{ row, clickKey: 'smsPush' }}>短信推送</el-dropdown-item>
-        //     <el-dropdown-item command={{ row, clickKey: 'advance' }}>收预收款</el-dropdown-item>
-        //   </el-dropdown-menu>
-        // </el-dropdown>
         totalSummary: {
           amount: 900,
         },
@@ -275,12 +232,15 @@
       },
       async getCustomerDetail(row) {
         const data = await this.getSelectData({
-          apiName: 'customerDetail',
+          apiName: 'getCustomers',
           format: false,
-          params: { id: row.customerId, type: row.customerType },
+          params: {
+            id: row.chargeObjectId,
+            type: row.chargeObjectType,
+            projectId: this.params.projectId || this.keywords.projectId,
+          },
         });
-        this.$set(row, 'mobile', data.mobile);
-        this.$set(row, 'wechatNo', data.wechatNo);
+        this.$set(row, 'table', data);
         this.$set(row, 'show', true);
       },
     },
