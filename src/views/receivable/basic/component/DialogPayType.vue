@@ -8,16 +8,16 @@
     width="380px"
     append-to-body
   >
-    <el-form :model="formData" ref="formData" label-width="70px">
+    <el-form :model="form" ref="form" label-width="70px">
       <el-form-item label="缴费金额" prop="">
-        <el-input disabled :value="formData.amountTotalPending" />
+        <el-input disabled :value="form.amountTotalPending" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="formData" />
+        <payType :form.sync="form" @createQr="createQr" />
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
-      <el-button type="primary" @click="handleClick('save')" :disabled="!formData.amountTotalPending" v-preventReClick
+    <span slot="footer" class="dialog-footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
+      <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
         >确定</el-button
       >
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -26,10 +26,10 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
-  import { setPay, cashPay } from '@/api/common';
+  import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import payType from '@/components/PayType/index.vue';
+  import pApi from '@/api/pay';
 
   export default {
     name: 'DialogPayType',
@@ -40,46 +40,32 @@
 
     data() {
       return {
-        formData: {
+        form: {
           qrcode: '',
           serialNo: '',
         },
-        form: {},
       };
-    },
-    computed: {
-      ...mapState('user', ['userData']),
-    },
-    watch: {
-      'formData.payChannel': {
-        handler(val) {
-          if (val === 'PAY_PING_PLUS_PLUS') this.createQr();
-        },
-      },
     },
     mounted() {
       const { form, amountTotalPending } = this.dialogData.data;
-      this.form = form;
-      this.formData.amountTotalPending = amountTotalPending;
+      this.form = {
+        ...this.form,
+        ...form,
+        amountTotalPending,
+      };
     },
     methods: {
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              await this.createBill();
-              this.$message.success('支付成功');
-              this.$emit('after');
-              this.$set(this.dialogData, 'show', false);
-            } else {
-              this.$emit('after');
-              this.$set(this.dialogData, 'show', false);
-            }
+            await this.createBill();
+            this.$message.success('支付成功');
+            this.$emit('after');
+            this.$set(this.dialogData, 'show', false);
             break;
           case 'cancel':
-            this.$refs.formData.resetFields();
-            this.formData = {};
+            this.$refs.form.resetFields();
             this.$set(this.dialogData, 'show', false);
             break;
           default:
@@ -89,17 +75,14 @@
       // 支付
       async createQr() {
         // 支付金额
-        this.form.amount = this.formData.amountTotalPending;
+        this.form.amount = this.form.amountTotalPending;
         // 支付流水号
-        this.formData.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
+        this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
-        this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.formData.serialNo}&projectId=${
-          this.form.projectId
-        }`;
-
+        this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
         // 存储支付参数-移动端使用
         await setPay({
-          paySerialNo: this.formData.serialNo, // 支付流水号
+          paySerialNo: this.form.serialNo, // 支付流水号
           payingContext: {
             // 用于显示在支付页
             curProjectInfo: {
@@ -120,26 +103,23 @@
       },
       // 现金支付
       async createBill() {
-        await cashPay({
-          chargeObjectId: this.form.chargeObjectId,
-          chargeObjectType: this.form.chargeObjectType,
-          customerId: this.form.customerId,
-          customerType: this.form.customerType,
-          // isCashPay: true,
-          payChannel: this.formData.payChannel,
-          // isPayPenal: true,
-          payOrders: this.form.payOrders,
-          payPenals: this.form.payPenals,
-          payRange: this.form.payRange,
-          projectId: this.form.projectId,
-          receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
-          payeeUser: this.userData?.userName,
-          chargeEmployeeId: this.userData?.employeeId,
-          chargeChannel: 'WEB',
-        });
+        await pApi.pay(
+          {
+            chargeObjectId: this.form.chargeObjectId,
+            chargeObjectType: this.form.chargeObjectType,
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
+            payChannel: this.form.payChannel,
+            payOrders: this.form.payOrders,
+            payPenals: this.form.payPenals,
+            payRange: this.form.payRange,
+            projectId: this.form.projectId,
+            receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
+            chargeChannel: 'WEB',
+          },
+          'basicCharge'
+        );
       },
     },
   };
 </script>
-
-<style lang="scss" scoped></style>

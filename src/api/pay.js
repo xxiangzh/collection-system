@@ -5,7 +5,8 @@ import store from '@/store';
 const { base } = service;
 
 const urls = {
-  advancePay: 'chr/advanceaccount/charge',
+  basicAdvancePay: 'chr/advanceaccount/charge',
+  basicCharge: 'chr/charge/requestPayBill',
 };
 
 export default {
