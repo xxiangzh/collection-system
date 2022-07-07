@@ -94,16 +94,6 @@ export default {
         return <span>-</span>;
       },
     },
-    // {
-    //   label: '收费项',
-    //   minWidth: '120px',
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => (
-    //     <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-    //       详情
-    //     </el-button>
-    //   ),
-    // },
     {
       label: '收款时间',
       minWidth: '120px',

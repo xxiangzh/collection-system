@@ -84,10 +84,13 @@
       </el-table-column>
       <el-table-column label="未缴费" show-overflow-tooltip>
         <template slot-scope="scope">
-          <div>{{ scope.row.lineType === '基本费' ? scope.row.productPendingAmount : scope.row.penalPendingAmount }}</div>
+          <div v-if="scope.row.lineType === '基本费'" :class="{ red: scope.row.productPendingAmount / 1 > 0 }">
+            {{ scope.row.productPendingAmount }}</div
+          >
+          <div v-else :class="{ red: scope.row.penalPendingAmount / 1 > 0 }">{{ scope.row.penalPendingAmount }} </div>
         </template>
       </el-table-column>
-      <el-table-column label="状态">
+      <!-- <el-table-column label="状态">
         <template slot-scope="scope">
           <div v-if="scope.row.lineType === '基本费'">
             <ElmBadge
@@ -102,7 +105,7 @@
             />
           </div>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="操作">
         <template slot-scope="scope">
           <el-button
@@ -198,4 +201,8 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .red {
+    color: red;
+  }
+</style>
