@@ -16,7 +16,7 @@
       </div>
       <ul class="pay-detail">
         <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
-        <li><span class="mr-20">客户名称</span>{{ form.customerName }}</li>
+        <li><span class="mr-20" v-if="form.customerName">客户名称</span>{{ form.customerName }}</li>
         <li><span class="mr-20">计费对象</span>{{ form.chargeObjectName || form.plateNo }}</li>
         <li>
           <span class="mr-20">收款金额</span>

@@ -8,6 +8,7 @@
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-record v-if="dialogRecordData.show" v-model="dialogRecordData.show" />
+    <dialog-month-pay v-if="dialogMonthData.show" v-model="dialogMonthData.show" />
   </div>
 </template>
 
@@ -19,6 +20,7 @@
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRecord from './component/DialogRecord.vue';
+  import DialogMonthPay from './component/DialogMonthPay.vue';
   import { setRed } from '@/api/common';
 
   export default {
@@ -30,6 +32,7 @@
       NoEditTable,
       DialogCheck,
       DialogRecord,
+      DialogMonthPay,
     },
     data() {
       return {
@@ -43,6 +46,10 @@
           data: [],
         },
         dialogRecordData: {
+          show: false,
+          data: {},
+        },
+        dialogMonthData: {
           show: false,
           data: {},
         },
@@ -154,6 +161,9 @@
             break;
           case 'addCollectionRecord':
             this.dialogRecordData.show = true;
+            break;
+          case 'monthCardPay':
+            this.dialogMonthData.show = true;
             break;
           default:
             break;

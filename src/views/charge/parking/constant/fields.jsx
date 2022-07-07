@@ -94,6 +94,71 @@ export const FIELD_LIST = [
   },
 ];
 
+export const FIELD_LIST_MONTH = [
+  {
+    label: '物业项目',
+    value: 'projectName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '车牌号码',
+    value: 'plateNo',
+    type: 'textarea',
+    required: true,
+    event: 'plateNo',
+  },
+  {
+    label: '每月金额',
+    value: 'cardCost',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '到期时间',
+    value: 'cycleEndTime',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '缴费月数',
+    value: 'quantity',
+    type: 'select',
+    list: 'payMonthNum',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    event: 'quantity',
+  },
+  {
+    label: '缴费金额',
+    value: 'amount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '续费周期',
+    value: 'renewalPeriod',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns dialog-form-save-cancel',
+  },
+];
 export const BTN_LIST = [
   { label: '提 交', type: 'primary', event: 'save' },
   { label: '取 消', event: 'cancel' },
