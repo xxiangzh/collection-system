@@ -16,6 +16,7 @@
       label-position="left"
       label-width="auto"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-file>
         <el-upload
@@ -87,6 +88,7 @@
               required: true,
               placeholder: '请选择模板类型',
               list: 'templateTypeList',
+              event: 'templateType',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -120,6 +122,17 @@
                 },
               },
             },
+            {
+              label: '备注栏自定义',
+              value: 'templateComment',
+              type: 'input',
+              show: false,
+              el: {
+                style: {
+                  width: '100%',
+                },
+              },
+            },
           ],
         },
       };
@@ -133,6 +146,7 @@
           type,
           tplContentHtml,
         };
+        this.handleItemShow();
         if (tplContentHtml) {
           this.fileList = [
             {
@@ -207,6 +221,26 @@
           default:
             break;
         }
+      },
+
+      handleEvent(ev, val) {
+        console.log(ev, val);
+        switch (ev) {
+          case 'templateType':
+            this.handleItemShow();
+            break;
+          default:
+            break;
+        }
+      },
+
+      handleItemShow() {
+        const list = ['payment_notice', 'receipt', 'sporadic'];
+        this.formData.fieldList.forEach((item) => {
+          if (item.value === 'templateComment') {
+            item.show = list.includes(this.formData.data.type);
+          }
+        });
       },
     },
   };

@@ -61,12 +61,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundAmount || '-'}</span>,
     },
-    // {
-    //   label: '支付方式',
-    //   minWidth: 130,
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
-    // },
+    {
+      label: '未退金额',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.restAmount || '-'}</span>,
+    },
     {
       label: '审核状态',
       minWidth: '120px',
