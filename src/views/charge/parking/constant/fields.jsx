@@ -155,6 +155,18 @@ export const FIELD_LIST_MONTH = [
     },
   },
   {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'input',
+    required: true,
+  },
+  {
+    label: '客户手机号',
+    value: 'customerMobile',
+    type: 'input',
+    required: true,
+  },
+  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },

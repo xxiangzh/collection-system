@@ -26,7 +26,13 @@
         <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
         <li style="display: flex; align-items: baseline">
           <span class="mr-20">缴费方式</span>
-          <payType :form.sync="form" :qrLoading="qrLoading" :payChannelList="payChannelList" :isSelectFirst="isSelectFirst" />
+          <payType
+            :form.sync="form"
+            :qrLoading="qrLoading"
+            :payChannelList="payChannelList"
+            :isSelectFirst="isSelectFirst"
+            @createQr="$emit('createQr')"
+          />
         </li>
       </ul>
     </div>
@@ -48,7 +54,7 @@
   import payType from '@/components/PayType/index.vue';
 
   export default {
-    name: 'DialogForm',
+    name: 'DialogPayConfirm',
     props: {
       payForm: {
         type: Object,

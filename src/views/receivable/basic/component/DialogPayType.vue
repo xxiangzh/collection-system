@@ -42,6 +42,7 @@
       return {
         formData: {
           qrcode: '',
+          serialNo: '',
         },
         form: {},
       };
@@ -89,17 +90,16 @@
       async createQr() {
         // 支付金额
         this.form.amount = this.formData.amountTotalPending;
-        // // 操作人
-        this.form.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-        this.form.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
         // 支付流水号
-        this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
+        this.formData.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
-        this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+        this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.formData.serialNo}&projectId=${
+          this.form.projectId
+        }`;
 
         // 存储支付参数-移动端使用
         await setPay({
-          paySerialNo: this.form.serialNo, // 支付流水号
+          paySerialNo: this.formData.serialNo, // 支付流水号
           payingContext: {
             // 用于显示在支付页
             curProjectInfo: {
@@ -115,7 +115,6 @@
               // list: this.form.list, // 选中的账单
             },
             chargeType: '物业缴费', // 页面title
-            chargeChannel: 'WEB_2D_CODE',
           },
         });
       },

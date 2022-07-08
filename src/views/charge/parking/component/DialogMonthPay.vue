@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     :title="dialogTitle"
-    @close="handleClick('cancel')"
+    @close="handleCancel"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -15,16 +15,22 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="100px"
       @handleClick="handleClick"
       @handleEvent="handleChange"
     />
-    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :payForm.sync="form" @pay="handlePay" />
+    <dialog-pay-confirm
+      :qrLoading="qrLoading"
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :payForm.sync="form"
+      @pay="handleCashPay"
+      @createQr="createQr"
+    />
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import { mapActions } from 'vuex';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
   import { FIELD_LIST_MONTH } from '../constant/fields.jsx';
   import mixins from './mixins';
@@ -40,9 +46,7 @@
         dialogPayShow: false,
         dialogVisible: true,
         form: {
-          productId: '',
-          chargeChannel: 'WEB',
-          qrcode: '',
+          chargeObjectType: 'CARCARD',
         },
       };
     },
@@ -57,11 +61,7 @@
       this.init('parkProduct');
     },
     methods: {
-      ...mapActions('saves', {
-        handleSave: 'saveData',
-      }),
       handleChange(evName) {
-        console.log(evName, 'evName');
         switch (evName) {
           case 'plateNo':
             this.init('monthCarInfo');
@@ -78,28 +78,16 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            console.log(this.listTypeInfo.parkProduct);
+            this.form.productId = Object.values(this.listTypeInfo.parkProduct).find((i) => i.label === '月租停车费')?.value;
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 this.dialogPayShow = true;
               }
             });
             break;
-          case 'cancel':
-            this.formData.ref.resetFields();
-            this.$emit('input', false);
-            break;
           default:
             break;
         }
-      },
-      async handlePay() {
-        await this.handleSave({
-          params: {
-            ...this.form,
-          },
-        });
-        this.$emit('input', false);
       },
     },
   };

@@ -143,9 +143,6 @@
           this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
             payData.accountPayRequestParam?.payRequestParam?.serialNo
           }&projectId=${this.dialogData.data.projectId}`;
-          // 操作人
-          payData.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-          payData.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
@@ -164,7 +161,6 @@
                 list: this.dialogData.data.multipleTable, // 选中的账单
               },
               chargeType: '物业缴费', // 页面title
-              chargeChannel: 'WEB_2D_CODE',
             },
           });
         }

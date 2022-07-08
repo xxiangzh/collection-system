@@ -68,9 +68,10 @@
   import DialogSporadicAdd from './DialogSporadicAdd.vue';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
   import DialogCustomer from './DialogCustomer.vue';
-  import { createSporadicCollect, setPay } from '../service/interactors';
+  import { createSporadicCollect } from '../service/interactors';
   import { PAY_CHANNEL } from '@/enums/commonEnum';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
+  import { setPay } from '@/api/common';
 
   export default {
     name: 'DialogNew',
@@ -256,9 +257,6 @@
           if (payChannel === 'PAY_PING_PLUS_PLUS') {
             const requestParam = await this.savePay('WEB_2D_CODE');
             const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
-            // 操作人
-            requestParam.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-            requestParam.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
             // 存储支付参数-移动端使用
             await setPay({
               paySerialNo: serialNo,
@@ -270,7 +268,6 @@
                 },
                 requestParam,
                 chargeType: '零星收款',
-                chargeChannel: 'WEB_2D_CODE',
               },
             });
             this.dialogPayData.serialNo = serialNo;
