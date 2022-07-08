@@ -345,7 +345,7 @@ export default {
     });
   },
 
-  // 获取客户信息详情(7.7新提供的接口)
+  // 获取客户信息列表
   getCustomers(data) {
     return request({
       url: `${core}/spc/space/getCustomers`,
