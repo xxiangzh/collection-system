@@ -108,16 +108,26 @@
       </div>
     </span>
 
-    <pay v-if="dialogPayShow" v-model="dialogPayShow" :update-row="uData" @pay="handleCashPay"></pay>
+    <dialog-pay-confirm
+      :qrLoading="qrLoading"
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :payForm.sync="form"
+      @pay="handleCashPay"
+      @createQr="createQr"
+    />
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import { mapActions, mapState } from 'vuex';
+  import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
-  import Pay from './Pay.vue';
+  import { ownerMobileUrl } from '@/configs/baseUrl';
   import { fetch } from '../service/interactors.js';
+  import pApi from '@/api/pay';
+  import { setPay } from '@/api/common';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
   export default {
     name: 'DialogForm',
@@ -128,7 +138,7 @@
       },
     },
     components: {
-      Pay,
+      DialogPayConfirm,
     },
     data() {
       return {
@@ -142,13 +152,15 @@
         data: [],
         chargeDetails: [],
         remark: '',
-        uData: {},
+        form: {
+          payChannel: '',
+          qrcode: '',
+          serialNo: '',
+        },
         amount: 0,
         isLoading: false,
+        qrLoading: false,
       };
-    },
-    computed: {
-      ...mapState('user', ['userData']),
     },
     async created() {
       this.form = {
@@ -237,13 +249,27 @@
         });
         // 支付金额
         this.form.amount = this.amount;
-        this.form.chargeDetails = this.chargeDetails;
-        this.form.remark = this.remark;
-        this.uData = { ...this.form };
         this.dialogPayShow = true;
       },
+      // 生成订单
+      async createBill(chargeChannel) {
+        const requestParam = await pApi.pay(
+          {
+            chargeDetails: this.chargeDetails,
+            chargeObjectId: this.form.chargeObjectId,
+            chargeObjectName: this.form.buildFloorRoom,
+            chargeObjectType: this.form.chargeObjectType,
+            projectId: this.form.projectId,
+            remark: this.remark,
+            payChannel: this.form.payChannel,
+            chargeChannel,
+          },
+          'basicAdvancePay'
+        );
+        return requestParam;
+      },
       // 现金支付确认
-      async handleCashPay(data) {
+      async handleCashPay() {
         const loading = Loading.service({
           lock: true,
           text: '支付中，请稍等',
@@ -251,21 +277,7 @@
           fullscreen: true,
         });
         try {
-          await fetch(
-            {
-              chargeDetails: this.chargeDetails,
-              chargeObjectId: this.form.chargeObjectId,
-              chargeObjectName: this.form.buildFloorRoom,
-              chargeObjectType: this.form.chargeObjectType,
-              projectId: this.form.projectId,
-              remark: this.remark,
-              payChannel: data.payChannel,
-              payeeUser: this.userData?.userName,
-              chargeEmployeeId: this.userData?.employeeId,
-              chargeChannel: 'WEB',
-            },
-            'advancePay'
-          );
+          await this.createBill('WEB');
           setTimeout(async () => {
             await this.getTableData();
             loading.close();
@@ -276,6 +288,31 @@
         } catch (error) {
           loading.close();
         }
+      },
+      // 扫码支付
+      async createQr() {
+        this.qrLoading = true;
+        // 预缴费请求参数
+        const requestParam = await this.createBill('WEB_2D_CODE');
+        // 支付流水号
+        this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
+        // 支付二维码
+        this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
+        // 存储支付参数-移动端使用
+        await setPay({
+          paySerialNo: this.form.serialNo, // 支付流水号
+          // 用于显示在支付页
+          payingContext: {
+            curProjectInfo: {
+              projectName: this.form.projectName, // 项目名称
+              chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
+              customerName: this.form.customerName, // 客户名称
+            },
+            requestParam,
+            chargeType: '预缴费',
+          },
+        });
+        this.qrLoading = false;
       },
       handleCancel() {
         this.$emit('input', false);

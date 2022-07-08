@@ -8,6 +8,7 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import store from '@/store';
 
 const { base, core } = service;
 
@@ -46,17 +47,20 @@ export async function handleReCheck(data) {
   });
 }
 
-// 常规现金收款
-export async function cashPay(data) {
-  return request({
-    url: `${base}/chr/charge/requestPayBill`,
-    method: 'post',
-    data,
-  });
-}
-
 // 存储支付参数
 export async function setPay(data) {
+  // 操作人
+  const { userName, employeeId } = store.state.user.userData;
+  data.payingContext.requestParam.accountPayRequestParam.payRequestParam = {
+    ...data.payingContext.requestParam.accountPayRequestParam.payRequestParam,
+    payeeUser: userName,
+    chargeEmployeeId: employeeId,
+  };
+  // 支付方式设置为二维码
+  data.payingContext = {
+    ...data.payingContext,
+    chargeChannel: 'WEB_2D_CODE',
+  };
   return request({
     url: `${base}/chr/charge/setPaying`,
     method: 'post',

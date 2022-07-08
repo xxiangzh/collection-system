@@ -27,6 +27,7 @@
           return {
             payChannel: '',
             qrcode: '',
+            serialNo: '',
           };
         },
       },
@@ -45,6 +46,14 @@
     },
     components: {
       vueQr,
+    },
+    watch: {
+      'form.payChannel': {
+        handler(val) {
+          // 生成二维码
+          if (val === 'PAY_PING_PLUS_PLUS') this.$emit('createQr');
+        },
+      },
     },
     created() {
       this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.payChannelList)[0].value : '');

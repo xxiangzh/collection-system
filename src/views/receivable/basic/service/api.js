@@ -15,7 +15,6 @@ const urls = {
   arrearsPrint: 'arrears/print',
   advanceDetails: 'chr/advanceaccount/details',
   advanceDetailsHistory: 'chr/advanceaccount/history',
-  advancePay: 'chr/advanceaccount/charge',
   getLiquidated: 'penal/queryByChargeObject',
   getLiquidatedDetail: 'penal/amount/detail',
   getReceivableMonthTotal: 'receivable/overview/bill',
