@@ -131,6 +131,7 @@
             label: '倍率',
             prop: 'magnification',
             showOverflowTooltip: true,
+            render: (h, { row }) => <span>{row.meterCount === 1 ? row.magnification : '-'}</span>,
           },
           {
             label: '单价',
