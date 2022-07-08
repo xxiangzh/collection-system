@@ -168,7 +168,9 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) && !row.subMeterNo ? (
+              return ((row.editStatus && row.isEnergy && row.meters.length === 0) ||
+                (row.editMagnificationStatus && row.isEnergy && row.meters.length === 0)) &&
+                !row.subMeterNo ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -176,7 +178,7 @@
                   style={{ width: '100%' }}
                 ></el-input-number>
               ) : (
-                <span>{row.isEnergy ? row.magnification : '-'}</span>
+                <span>{row.isEnergy && !row.meterNos && row.meters?.length === 0 ? row.magnification : '-'}</span>
               );
             },
           },
@@ -318,10 +320,21 @@
         this.loading = true;
         const data = await isRelationProductTable(this.form);
         this.tableData = data.map((row) => {
-          this.copyDataList.forEach((i) => {
-            row[`copy_${i}`] = row[i];
-          });
-          return row;
+          let newItem = {};
+          const curItem = this.tableData.find((i) => i.id === row.id);
+          if (curItem?.editMagnificationStatus) {
+            // 如果还是编辑状态，则保留之前的数据
+            newItem = curItem;
+          } else {
+            this.copyDataList.forEach((i) => {
+              row[`copy_${i}`] = row[i];
+            });
+            newItem = {
+              ...row,
+              isEdit: false,
+            };
+          }
+          return newItem;
         });
         this.getFeeList();
         this.loading = false;
