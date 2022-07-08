@@ -225,7 +225,7 @@
               'customer-list'
             ).then((res) => {
               this.listTypeInfo.customerList = res.data
-                .filter((item) => item.type === this.form.invoiceType)
+                .filter((item) => item.invoiceType === this.form.invoiceType)
                 .map((i) => ({
                   value: i.id,
                   label: i.name,
