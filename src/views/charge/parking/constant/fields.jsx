@@ -24,7 +24,7 @@ export const FIELD_LIST = [
     label: '车场',
     value: 'chargeObjectId',
     type: 'select',
-    list: 'parkingList',
+    list: 'parkSpace',
     required: true,
     defaultProps: {
       label: 'label',
@@ -44,7 +44,7 @@ export const FIELD_LIST = [
     label: '收费项',
     value: 'productId',
     type: 'select',
-    list: 'parkingTypeList',
+    list: 'parkProduct',
     required: true,
     defaultProps: {
       label: 'label',

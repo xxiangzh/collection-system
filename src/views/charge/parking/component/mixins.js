@@ -44,7 +44,6 @@ export default {
     ...mapActions('table', ['getTableData']),
 
     initFormValue(data) {
-      console.log(data);
       data.forEach((i) => {
         if (!(i.value in this.form) && i.value) this.$set(this.form, i.value, i.type === 'inputNumber' ? undefined : '');
       });

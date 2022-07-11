@@ -45,7 +45,7 @@
       return {
         dialogPayShow: false,
         dialogVisible: true,
-        payChannelList: [],
+        payChannelList: {},
         form: {
           chargeObjectType: 'PARK',
         },
