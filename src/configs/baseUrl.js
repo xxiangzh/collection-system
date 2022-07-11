@@ -30,6 +30,7 @@ export const service = {
   config: '/bop-base',
   file: '/bop-file',
   oms: '/bop-oms',
+  ownerApp: '/bop-iot-owner-app',
 };
 
 // 统一门户地址

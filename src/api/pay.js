@@ -7,6 +7,7 @@ const { base } = service;
 const urls = {
   basicAdvancePay: 'chr/advanceaccount/charge',
   basicCharge: 'chr/charge/requestPayBill',
+  parkPay: 'chr/charge/chargePark',
 };
 
 export default {
