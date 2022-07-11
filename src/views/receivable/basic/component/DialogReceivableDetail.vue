@@ -28,6 +28,7 @@
         @handleClick="handleSearch"
       />
       <collect-table
+        ref="collectTableRef"
         :tableData="tableData"
         :columns="columns"
         :loading="loading"
@@ -337,6 +338,7 @@
               }
             });
           });
+          this.$refs.collectTableRef.countAmountChecked();
           // this.handleParentTable();
         },
       },
