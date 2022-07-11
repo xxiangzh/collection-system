@@ -85,6 +85,9 @@
               }
             });
             break;
+          case 'cancel':
+            this.handleCancel();
+            break;
           default:
             break;
         }
