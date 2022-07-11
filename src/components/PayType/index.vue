@@ -50,6 +50,7 @@
     watch: {
       'form.payChannel': {
         handler(val) {
+          this.$set(this.form, 'chargeChannel', val === 'PAY_PING_PLUS_PLUS' ? 'WEB_2D_CODE' : 'WEB');
           // 生成二维码
           if (val === 'PAY_PING_PLUS_PLUS') this.$emit('createQr');
         },
@@ -57,7 +58,6 @@
     },
     created() {
       this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.payChannelList)[0].value : '');
-      this.$set(this.form, 'chargeChannel', this.form.payChannel === 'PAY_PING_PLUS_PLUS' ? 'WEB_2D_CODE' : 'WEB');
     },
   };
 </script>
