@@ -264,7 +264,7 @@
             payChannel: this.form.payChannel,
             chargeChannel,
           },
-          'advancePay'
+          'basicAdvancePay'
         );
         return requestParam;
       },

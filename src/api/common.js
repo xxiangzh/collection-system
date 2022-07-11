@@ -47,15 +47,6 @@ export async function handleReCheck(data) {
   });
 }
 
-// 常规现金收款
-export async function cashPay(data) {
-  return request({
-    url: `${base}/chr/charge/requestPayBill`,
-    method: 'post',
-    data,
-  });
-}
-
 // 存储支付参数
 export async function setPay(data) {
   // 操作人
@@ -78,6 +69,13 @@ export async function setPay(data) {
 }
 
 // 打印
+// export async function receiptPreview(data) {
+//   return request({
+//     url: `${base}/open/electronicreceipt/testprint`,
+//     method: 'post',
+//     data,
+//   });
+// }
 export async function receiptPreview(data) {
   return request({
     url: `${base}/open/electronicreceipt/preview`,
