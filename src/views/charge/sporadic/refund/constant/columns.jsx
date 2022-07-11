@@ -56,7 +56,7 @@ export default {
       render: (h, { row }) => <span>{row.collectAmount || '-'}</span>,
     },
     {
-      label: '退款金额',
+      label: '已退金额',
       minWidth: 130,
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,

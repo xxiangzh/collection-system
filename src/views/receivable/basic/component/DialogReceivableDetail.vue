@@ -550,7 +550,6 @@
       },
 
       handleCheckedRow(row) {
-        console.log(row, 'row');
         this.multipleTable = row;
       },
 

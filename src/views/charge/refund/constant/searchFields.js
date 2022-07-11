@@ -37,18 +37,18 @@ export const FIELD_LIST = [
       type: 'month',
     },
   },
-  {
-    label: '确认状态',
-    value: 'checkStatus',
-    type: 'select',
-    list: 'approveList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '确认状态',
+  //   value: 'checkStatus',
+  //   type: 'select',
+  //   list: 'approveList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
 ];

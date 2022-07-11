@@ -26,6 +26,7 @@
           :file-list="fileList"
           :limit="1"
           :style="{ width: '200px' }"
+          :on-remove="handleRemove"
           :before-upload="beforeAvatarUpload"
         >
           <el-button size="small">选取文件</el-button>
@@ -154,6 +155,7 @@
               url: '',
             },
           ];
+          this.formData.data.file = tplContentHtml;
         }
       }
     },
@@ -185,13 +187,16 @@
         reader.readAsText(file, 'utf-8');
         reader.onload = () => {
           this.$nextTick(() => {
-            console.log(reader, 'reader.result');
-            console.log(file, 'reader.result');
             this.formData.data.file = reader.result;
             this.formData.data.tplContentHtml = reader.result;
             this.formData.data.fileName = file.name;
           });
         };
+      },
+      handleRemove() {
+        this.formData.data.file = '';
+        this.formData.data.tplContentHtml = '';
+        this.fileList = [];
       },
       // 处理表单点击事件
       async handleClick(evName) {

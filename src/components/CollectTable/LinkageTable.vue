@@ -20,7 +20,7 @@
               getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status') === 'success' &&
               getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'status') === 'success'
             "
-            :value="scope.row.isCheckBasic || tableData[scope.$index + 1].isCheckPenalty"
+            :value="scope.row.isCheckBasic || (tableData[scope.$index + 1] && tableData[scope.$index + 1].isCheckPenalty)"
             @change="(flag) => bothChange(flag, scope.row, tableData[scope.$index + 1])"
           ></el-checkbox>
           {{ scope.row.productName }}
@@ -31,6 +31,7 @@
           <div v-if="scope.row.lineType === '基本费'">
             <el-checkbox
               v-model="scope.row.isCheckBasic"
+              v-if="isExistPenal(scope.row)"
               :disabled="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status') === 'success'"
               @change="$emit('customAmount')"
             >
@@ -153,8 +154,8 @@
     mounted() {},
 
     methods: {
-      rowMerge({ rowIndex, columnIndex }) {
-        if (columnIndex === 0) {
+      rowMerge({ rowIndex, columnIndex, row }) {
+        if (this.isExistPenal(row) && columnIndex === 0) {
           if (rowIndex % 2 === 0) {
             return {
               rowspan: 2,
@@ -166,10 +167,20 @@
               colspan: 0,
             };
           }
+        } else if (!this.isExistPenal(row) && row.lineType === '基本费') {
+          return {
+            rowspan: 2,
+            colspan: 1,
+          };
+        } else if (!this.isExistPenal(row) && row.lineType === '违约金') {
+          return {
+            rowspan: 0,
+            colspan: 0,
+          };
         }
       },
-      // penalPayingAmount 违约金支付中 penalPendingAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
 
+      // penalPayingAmount 违约金支付中 penalPendingAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
       getFeeStatusStr(paying, pending, key) {
         let status = '';
         let text = '';
@@ -184,6 +195,19 @@
           text = '待缴';
         }
         return key === 'text' ? text : status;
+      },
+
+      // 判断是否有违约金，用于隐藏违约金行
+      isExistPenal(row) {
+        // 利用表格中的五个字段+违约金支付中字段是否为0，判断是否有违约金
+        const arr = [
+          Number(row.penalPayableAmount),
+          Number(row.penalDeductionAmount),
+          Number(row.penalPaidAmount),
+          Number(row.penalPendingAmount),
+          Number(row.penalPayingAmount),
+        ];
+        return arr.some((item) => item !== 0);
       },
 
       // 收费项勾选
