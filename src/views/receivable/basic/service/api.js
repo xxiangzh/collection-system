@@ -8,7 +8,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, oms } = service;
+const { base } = service;
 
 const urls = {
   arrearsDetailTable: 'arrears/detail',
@@ -43,13 +43,6 @@ export default {
       method: 'post',
       data,
       ...configParams,
-    });
-  },
-  omsReq(data, type) {
-    return request({
-      url: `${oms}/${urls[type]}`,
-      method: 'post',
-      data,
     });
   },
 };
