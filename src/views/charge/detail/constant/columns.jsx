@@ -40,6 +40,9 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
+        if (`${row.businessCode}` === '100401') {
+          return <span>{row.customerName}</span>;
+        }
         return (
           <el-popover width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
             {row.show ? (
