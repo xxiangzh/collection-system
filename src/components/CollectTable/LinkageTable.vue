@@ -11,10 +11,6 @@
     >
       <el-table-column label="收费项" min-width="100px">
         <template slot-scope="scope">
-          <!-- :indeterminate="
-              !(scope.row.isCheckBasic && tableData[scope.$index + 1].isCheckPenalty) &&
-              (scope.row.isCheckBasic || tableData[scope.$index + 1].isCheckPenalty)
-            " -->
           <el-checkbox
             :disabled="
               getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status') === 'success' &&
@@ -49,16 +45,6 @@
           </div>
         </template>
       </el-table-column>
-      <!-- <el-table-column label="计费开始时间" min-width="100px">
-        <template slot-scope="scope">
-          <span>{{ scope.row.feeStartDate || '-' }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="计费结束时间" min-width="100px">
-        <template slot-scope="scope">
-          <span>{{ scope.row.feeEndDate || '-' }}</span>
-        </template>
-      </el-table-column> -->
       <el-table-column label="调整前应收金额" min-width="100px" show-overflow-tooltip>
         <template slot-scope="scope">
           <span>{{ scope.row.lineType === '基本费' ? scope.row.originalProductAmount : scope.row.penalPayableAmount }}</span>
@@ -91,22 +77,6 @@
           <div v-else :class="{ red: scope.row.penalPendingAmount / 1 > 0 }">{{ scope.row.penalPendingAmount }} </div>
         </template>
       </el-table-column>
-      <!-- <el-table-column label="状态">
-        <template slot-scope="scope">
-          <div v-if="scope.row.lineType === '基本费'">
-            <ElmBadge
-              :status="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'status')"
-              :text="getFeeStatusStr(scope.row.productPayingAmount, scope.row.productPendingAmount, 'text')"
-            />
-          </div>
-          <div v-else>
-            <ElmBadge
-              :status="getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'status')"
-              :text="getFeeStatusStr(scope.row.penalPayingAmount, scope.row.penalPendingAmount, 'text')"
-            />
-          </div>
-        </template>
-      </el-table-column> -->
       <el-table-column label="操作">
         <template slot-scope="scope">
           <el-button
@@ -146,9 +116,7 @@
     },
 
     data() {
-      return {
-        // customAmount: 0,
-      };
+      return {};
     },
 
     mounted() {},
