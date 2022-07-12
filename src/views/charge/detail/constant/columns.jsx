@@ -40,7 +40,8 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (`${row.businessCode}` === '100401') {
+        if (['100401', '200201', '100201'].includes(`${row.businessCode}`)) {
+          // 车场账单/多经预收/多经账单 不展示弹窗
           return <span>{row.customerName}</span>;
         }
         return (
