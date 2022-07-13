@@ -3,7 +3,7 @@
     :title="dialogTitle"
     @close="handleCancel"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog page"
     :visible.sync="dialogVisible"
     width="450px"
     top="30px"
@@ -18,7 +18,11 @@
       label-width="100px"
       @handleClick="handleClick"
       @handleEvent="handleChange"
-    />
+    >
+      <template v-slot:form-des
+        ><div class="page-des">点击提交后，系统会自动为该车牌进行续费充值，实时同步至车场系统</div></template
+      >
+    </elm-form>
     <dialog-pay-confirm
       :qrLoading="qrLoading"
       v-model="dialogPayShow"
@@ -47,6 +51,8 @@
         dialogVisible: true,
         form: {
           chargeObjectType: 'CARCARD',
+          qrcode: '',
+          remark: '',
         },
       };
     },
@@ -95,3 +101,12 @@
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  .page {
+    &-des {
+      margin-left: -103px;
+      font-size: 12px;
+    }
+  }
+</style>
