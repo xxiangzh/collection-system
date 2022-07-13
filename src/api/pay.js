@@ -8,6 +8,9 @@ const urls = {
   basicAdvancePay: 'chr/advanceaccount/charge',
   basicCharge: 'chr/charge/requestPayBill',
   parkPay: 'chr/charge/chargePark',
+  multiCharge: 'chr/charge/requestPayContractBill',
+  multiAdvancePay: 'chr/advanceaccount/charge/contract',
+  createSporadicCollect: 'chr/charge/chargeOdd',
 };
 
 export default {

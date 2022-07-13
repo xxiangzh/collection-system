@@ -141,6 +141,7 @@
           this.$refs.singleTable.toggleRowSelection(item, item.parentChecked);
           this.tableControl = 'left';
         });
+        this.$emit('action', 'payRange', 'CUSTOM');
       },
 
       // 多选
@@ -149,6 +150,9 @@
         this.countAmountChecked();
         this.multipleTable = rows;
         this.$emit('handleCheckedRow', rows);
+        this.tableData.length === rows.length
+          ? this.$emit('action', 'payRange', 'ALL')
+          : this.$emit('action', 'payRange', 'CUSTOM');
       },
 
       // 勾选高亮当前行

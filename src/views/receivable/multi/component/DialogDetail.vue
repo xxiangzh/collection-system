@@ -177,7 +177,18 @@
             prop: 'baseUnpaidAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => {
-              return <div style="color: #F55023">{row.lineType === '基本费' ? row.baseUnpaidAmount : row.penalUnpaidAmount}</div>;
+              return (
+                <div
+                  style={
+                    (row.lineType === '基本费' && Number(row.baseUnpaidAmount) !== 0) ||
+                    (row.lineType !== '基本费' && Number(row.penalUnpaidAmount) !== 0)
+                      ? 'color: #F55023'
+                      : ''
+                  }
+                >
+                  {row.lineType === '基本费' ? row.baseUnpaidAmount : row.penalUnpaidAmount}
+                </div>
+              );
             },
           },
           {

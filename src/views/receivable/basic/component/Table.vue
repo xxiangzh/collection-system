@@ -125,7 +125,7 @@
               // <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
               //   {row.totalPendingAmount}
               // </span>
-              <span>{row.totalPendingAmount}</span>
+              <span class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : ''}>{row.totalPendingAmount}</span>
             ),
           },
           {
@@ -247,4 +247,8 @@
   };
 </script>
 
-<style lang="scss"></style>
+<style scoped>
+  ::v-deep .waringColor {
+    color: #f55023;
+  }
+</style>

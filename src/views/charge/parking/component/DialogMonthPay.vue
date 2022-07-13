@@ -51,6 +51,8 @@
         dialogVisible: true,
         form: {
           chargeObjectType: 'CARCARD',
+          qrcode: '',
+          remark: '',
         },
       };
     },
@@ -88,6 +90,9 @@
                 this.dialogPayShow = true;
               }
             });
+            break;
+          case 'cancel':
+            this.handleCancel();
             break;
           default:
             break;

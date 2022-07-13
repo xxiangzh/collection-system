@@ -40,6 +40,10 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
+        if (['100401', '200201', '100201'].includes(`${row.businessCode}`)) {
+          // 车场账单/多经预收/多经账单 不展示弹窗
+          return <span>{row.customerName}</span>;
+        }
         return (
           <el-popover width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
             {row.show ? (

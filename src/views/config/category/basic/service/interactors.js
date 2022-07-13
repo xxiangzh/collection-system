@@ -17,6 +17,7 @@ export async function getChildTable({ categoryId, categoryName, projectId }, res
       pageSize: 1000,
       projectId,
       isIncludeDisabled: true,
+      isFilterNoRule: false, // 这个地方不需要过滤没有配置计价方式的收费项
     },
     'feeProductList'
   );

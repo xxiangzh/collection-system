@@ -1,237 +1,166 @@
 <template>
-  <el-dialog
-    @close="handleClick('cancel')"
-    title="收预收款"
-    lock-scroll
-    class="normal-dialog advancePay"
-    :visible.sync="dialogData.show"
-    width="450px"
-  >
-    <div>
-      <div class="mb-20 advancePay-tip">
-        客户名称：<span style="font-weight: bold">{{ dialogData.data.renterName }}</span>
-      </div>
-      <el-form :model="formData" :rules="rules" ref="formData" label-width="80px" class="pay-detail">
-        <el-form-item label="当前欠款">
-          <span style="color: #f55023">{{ dialogData.data.totalPendingAmount }} </span>元
-        </el-form-item>
-        <el-form-item label="账户余额"> {{ accountBalance }} 元 </el-form-item>
-        <el-form-item label="缴费金额" prop="amount">
-          <el-input
-            :value="formData.amount"
-            v-inputLimit="{ limit: 2, type: '+' }"
-            @input="
-              (val) => {
-                if (!(val > 100000000)) $set(formData, 'amount', val);
-              }
-            "
-          />
-        </el-form-item>
-        <el-form-item
-          label="缴费方式"
-          prop="payChannel"
-          :rules="[{ required: true, message: '请选择缴费方式', trigger: ['blur', 'change'] }]"
-        >
-          <payType :form.sync="formData" />
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input type="textarea" rows="4" v-model="formData.remark" placeholder="请输入备注" maxlength="100" show-word-limit />
-        </el-form-item>
-      </el-form>
-    </div>
-    <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
-      <el-button
-        type="primary"
-        @click="formData.amount && handleClick('save')"
-        :disabled="!formData.amount || Number(formData.amount) === 0"
-        v-preventReClick
-      >
-        确定
-      </el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
-    </span>
-  </el-dialog>
+  <div>
+    <AdvancePay
+      @input="(val) => $emit('input', val)"
+      :form.sync="form"
+      :isLoading="isLoading"
+      :listData="listData"
+      @pay="handleClick"
+    />
+    <dialog-pay-confirm
+      :qrLoading="qrLoading"
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :payForm.sync="form"
+      @pay="handleCashPay"
+      @createQr="createQr"
+    />
+  </div>
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
-  import { mapActions, mapState } from 'vuex';
-  import { setPay } from '@/api/common';
+  import { useProject } from '@/hooks/event/useProject';
   import { ownerMobileUrl } from '@/configs/baseUrl';
-  import { debounce, numberToFixed } from '@/utils/util';
-  import { moreLessThanNum } from '@/utils/validate';
+  import pApi from '@/api/pay';
   import Api from '../service/api';
-  import payType from '@/components/PayType/index.vue';
+  import { setPay } from '@/api/common';
+  import AdvancePay from '@/components/AdvancePay/index.vue';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
   export default {
     name: 'DialogForm',
-    props: ['dialogData'],
+    props: {
+      updateRow: {
+        type: Object,
+        default: () => {},
+      },
+    },
     components: {
-      payType,
+      AdvancePay,
+      DialogPayConfirm,
     },
     data() {
       return {
+        dialogPayShow: false,
+        isLoading: false,
         qrLoading: false,
-        formData: {
-          amount: '',
-          remark: '',
+        chargeDetails: [],
+        listData: [],
+        form: {
+          amount: 0,
+          payChannel: '',
           qrcode: '',
-        },
-        balance: 0,
-        rules: {
-          amount: [
-            { required: true, message: '请输入缴费金额', trigger: ['blur', 'change'] },
-            {
-              validator: (rule, value, callback) => moreLessThanNum(rule, value, callback, { moreThanNum: 0, label: '缴费金额' }),
-              trigger: ['blur', 'change'],
-            },
-          ],
+          serialNo: '',
+          remark: '',
         },
       };
     },
-    computed: {
-      ...mapState('user', ['userData']),
-      accountBalance() {
-        return this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount) >= 0
-          ? numberToFixed(this.balance + Number(this.formData.amount) - Number(this.dialogData.data.totalPendingAmount), 2)
-          : 0;
-      },
-    },
-    watch: {
-      'dialogData.show': {
-        async handler(val) {
-          if (val) {
-            const { data } = await Api.baseApi(this.dialogData.data, 'advanceContractDetails');
-            this.balance = Number(data.advanceAccounts[0].balance);
-          }
+    async created() {
+      this.form = {
+        ...this.form,
+        ...this.updateRow,
+        projectName: useProject().projectName,
+        projectId: useProject().projectId,
+      };
+
+      this.isLoading = true;
+      const { data } = await Api.baseApi(
+        {
+          contractNo: this.form.contractNo,
+          projectId: this.form.projectId,
         },
-      },
-      'formData.payChannel': {
-        handler() {
-          this.createQr();
-        },
-      },
-      'formData.amount': {
-        // el-input的input事件无法加防抖，只能进行监控
-        handler: debounce(async function (val) {
-          if (val && !Number.isNaN(Number(val)) && val !== '' && Number(val) > 0) this.createQr();
-        }, 300),
-      },
+        'advanceContractDetails'
+      );
+      const _list = data?.advanceAccounts || [];
+      this.listData = _list.map((i) => {
+        i.amount = 0;
+        i.receivableAmount = undefined;
+        return i;
+      });
+      this.$nextTick(() => {
+        this.isLoading = false;
+      });
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      moreLessThanNum,
+
       // 处理表单点击事件
-      async handleClick(evName) {
-        switch (evName) {
-          case 'save':
-            if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              this.$refs.formData.validate(async (valid) => {
-                if (valid) {
-                  const loading = Loading.service({
-                    lock: true,
-                    text: '支付中，请稍等',
-                    background: 'rgba(0, 0, 0, 0)',
-                    fullscreen: true,
-                  });
-                  try {
-                    const status = await this.createBill('WEB');
-                    if (status === 'success') {
-                      setTimeout(async () => {
-                        await this.getTableData();
-                        loading.close();
-                        this.$message.success('支付成功');
-                        this.$set(this.dialogData, 'show', false);
-                      }, 1000);
-                    }
-                  } catch (error) {
-                    loading.close();
-                  }
-                }
-              });
-            } else {
-              this.$set(this.dialogData, 'show', false);
-            }
-            break;
-          case 'cancel':
-            this.$refs.formData.resetFields();
-            this.balance = 0;
-            this.$set(this.dialogData, 'show', false);
-            break;
-          default:
-            break;
-        }
+      async handleClick(checkboxActive) {
+        this.chargeDetails = this.listData.filter((i) => checkboxActive.includes(i.accountId));
+        this.chargeDetails.forEach((i) => {
+          i.monthNum ? (i.month = i.monthNum) : null;
+        });
+        this.dialogPayShow = true;
       },
-      // 生成账单
-      async createBill(chargeChannel) {
+      // 生成订单
+      async createBill() {
+        const requestParam = await pApi.pay(
+          {
+            chargeDetails: this.chargeDetails,
+            amount: this.form.amount,
+            contractNo: this.form.contractNo,
+            projectId: this.form.projectId,
+            remark: this.form.remark,
+            payChannel: this.form.payChannel,
+            chargeChannel: this.form.chargeChannel,
+          },
+          'multiAdvancePay'
+        );
+        return requestParam;
+      },
+      // 现金支付确认
+      async handleCashPay() {
+        const loading = Loading.service({
+          lock: true,
+          text: '支付中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
         try {
-          const { contractNo, projectId } = this.dialogData.data;
-          const { data } = await Api.baseApi(
-            {
-              amount: this.formData.amount,
-              contractNo,
-              projectId,
-              remark: this.formData.remark,
-              payChannel: this.formData.payChannel,
-              payeeUser: this.userData?.userName,
-              chargeEmployeeId: this.userData?.employeeId,
-              chargeChannel,
-            },
-            'advanceCharge'
-          );
-          return this.formData.payChannel === 'PAY_PING_PLUS_PLUS' ? data : 'success';
+          await this.createBill();
+          setTimeout(async () => {
+            await this.getTableData();
+            loading.close();
+            this.$message.success('支付成功');
+            this.dialogPayShow = false;
+            this.$emit('input', false);
+          }, 1000);
         } catch (error) {
-          console.log(error);
-          return 'fail';
+          loading.close();
         }
       },
-      // 生成二维码
+      // 扫码支付
       async createQr() {
-        if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS' && this.formData.amount) {
-          this.qrLoading = true;
-          const payData = await this.createBill('WEB_2D_CODE');
-          if (payData !== 'fail') {
-            // 支付二维码
-            this.formData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
-              payData.accountPayRequestParam?.payRequestParam?.serialNo
-            }&projectId=${this.dialogData.data.projectId}`;
-            // 存储支付参数-移动端使用
-            await setPay({
-              paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
-              payingContext: {
-                curProjectInfo: {
-                  projectName: this.dialogData.data.projectName, // 项目名称
-                  projectId: this.dialogData.data.projectId, // 项目ID
-                  contractNo: this.dialogData.data.contractNo, // 合同编号
-                  customerName: this.dialogData.data.renterName, // 客户名称
-                },
-                requestParam: {
-                  amount: this.formData.amount, // 支付金额
-                  accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
-                },
-                chargeType: '预缴费', // 页面title
+        this.qrLoading = true;
+        const payData = await this.createBill();
+        if (payData !== 'fail') {
+          this.form.serialNo = payData.accountPayRequestParam?.payRequestParam?.serialNo;
+          // 支付二维码
+          this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
+            payData.accountPayRequestParam?.payRequestParam?.serialNo
+          }&projectId=${this.form.projectId}`;
+          // 存储支付参数-移动端使用
+          await setPay({
+            paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
+            payingContext: {
+              curProjectInfo: {
+                projectName: this.form.projectName, // 项目名称
+                projectId: this.form.projectId, // 项目ID
+                contractNo: this.form.contractNo, // 合同编号
+                customerName: this.form.renterName, // 客户名称
               },
-            });
-            this.qrLoading = false;
-          }
+              requestParam: {
+                amount: this.form.amount, // 支付金额
+                accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
+              },
+              chargeType: '预缴费', // 页面title
+            },
+          });
+          this.qrLoading = false;
         }
       },
     },
   };
 </script>
-
-<style lang="scss" scoped>
-  .advancePay {
-    &-detail {
-      padding: 30px;
-      background: #f3f6fb;
-      border-radius: 2px;
-      font-size: 14px;
-      color: #1b355a;
-    }
-    &-tip {
-      color: #1b355a;
-      font-size: 15px;
-    }
-  }
-</style>

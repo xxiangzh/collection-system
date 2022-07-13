@@ -45,17 +45,17 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM',
     },
   },
-  {
-    label: '审核状态',
-    value: 'checkStatus',
-    type: 'select',
-    list: 'approveList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
+  // {
+  //   label: '审核状态',
+  //   value: 'checkStatus',
+  //   type: 'select',
+  //   list: 'approveList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  // },
 ];
 export const FIELD_DIALOG_LIST = [
   {

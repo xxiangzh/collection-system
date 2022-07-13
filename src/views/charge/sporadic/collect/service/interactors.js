@@ -18,12 +18,6 @@ export async function getTableData(params, urlName, type = 'base') {
   }
 }
 
-export async function createSporadicCollect(params) {
-  const { data } = await Api.baseApi(params, 'createSporadicCollect');
-  // Message.success('操作成功');
-  return data;
-}
-
 export async function fetch(params, urlName) {
   const { data } = await Api.baseApi(params, urlName);
   return data;
