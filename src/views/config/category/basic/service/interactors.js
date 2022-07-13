@@ -8,11 +8,11 @@ import Api from './api';
  * @categoryName 上级类型名称
  * @resolve 局部挂在父节点方法
  */
-export async function getChildTable({ categoryId, categoryName, projectId }, resolve) {
+export async function getChildTable({ categoryId, categoryName, projectId, orderBuzCode }, resolve) {
   const { data } = await Api.baseApi(
     {
       categoryId,
-      orderBuzCode: '01',
+      orderBuzCode,
       pageNo: 1,
       pageSize: 1000,
       projectId,
