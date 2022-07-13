@@ -77,6 +77,7 @@
       this.listData = _list.map((i) => {
         i.amount = 0;
         i.receivableAmount = undefined;
+        i.generalAmount = i.isTotalPrice ? i.price : undefined;
         return i;
       });
       this.$nextTick(() => {

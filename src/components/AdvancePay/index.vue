@@ -29,7 +29,7 @@
                 <span class="mr-20 collapse-content-label">欠款</span>
                 <span class="waring-color">{{ i.arrears }} 元</span>
               </div>
-              <el-form-item v-if="i.isGeneral || i.isEnergy" label="预缴金额" class="advanceConfig-input pr-10">
+              <el-form-item v-if="i.isGeneral || i.isEnergy || i.isTotalPrice" label="预缴金额" class="advanceConfig-input pr-10">
                 <el-input-number
                   v-model="i.generalAmount"
                   :controls="false"
@@ -229,6 +229,15 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        .el-checkbox {
+          max-width: 70%;
+          display: flex;
+          align-items: center;
+          &__label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
       }
       &-content {
         padding: 15px;
