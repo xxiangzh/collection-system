@@ -27,7 +27,6 @@
           return {
             payChannel: '',
             qrcode: '',
-            serialNo: '',
           };
         },
       },
