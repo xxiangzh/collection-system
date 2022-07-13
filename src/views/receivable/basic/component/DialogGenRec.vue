@@ -223,10 +223,9 @@
             new Date(this.form.startTime).getMonth() + 1,
             0
           ).getDate();
-          this.form.chargeProducts[index].amountNew = formatPrice(
-            (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
-            2
-          );
+          const dayNum = Number(new Date(this.form.endTime).getDate() - new Date(this.form.periodStartDate).getDate() + 1);
+          this.form.chargeProducts[index].amountNew =
+            dayNum < 0 ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayNum) / days, 2);
         } else {
           this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }
