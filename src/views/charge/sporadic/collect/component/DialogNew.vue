@@ -52,7 +52,7 @@
     <dialog-pay-confirm
       v-model="dialogPayData.show"
       v-if="dialogPayData.show"
-      :payForm.sync="dialogPayData"
+      :form.sync="dialogPayData"
       @pay="handleCashPay"
       @createQr="createQr"
       :payChannelList="listTypeInfo.payChannelList"

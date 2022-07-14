@@ -27,7 +27,7 @@
       :qrLoading="qrLoading"
       v-model="dialogPayShow"
       v-if="dialogPayShow"
-      :payForm.sync="form"
+      :form.sync="form"
       @pay="handleCashPay"
       @createQr="createQr"
     />

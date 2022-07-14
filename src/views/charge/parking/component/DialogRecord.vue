@@ -21,7 +21,7 @@
     <dialog-pay-confirm
       v-model="dialogPayShow"
       v-if="dialogPayShow"
-      :payForm.sync="form"
+      :form.sync="form"
       :payChannelList="payChannelList"
       @pay="handleCashPay"
     />
