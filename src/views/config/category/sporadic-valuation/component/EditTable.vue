@@ -195,7 +195,6 @@
       },
       changeOpenInvoice(flag, row) {
         if (!flag) {
-          row.floatType = '';
           row.taxRate = '';
           row.taxClassCode = '';
         }

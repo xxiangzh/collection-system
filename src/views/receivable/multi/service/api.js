@@ -8,17 +8,13 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, oms } = service;
+const { base } = service;
 
 const urls = {
-  // 合同多经收款-账单支付请求
-  requestPayContractBill: 'chr/charge/requestPayContractBill',
   // 查询合同预收账户详细信息
   advanceContractDetails: 'chr/advanceaccount/details/contract',
   // 查询预收账户流水
   advanceDetailsHistory: 'chr/advanceaccount/history',
-  // 合同预缴请求
-  advanceCharge: 'chr/advanceaccount/charge/contract',
   // 应收调整
   adjust: 'receivable/adjust/one/byRelationOrderId',
   // 违约金减免
@@ -33,13 +29,6 @@ export default {
   baseApi(data, type) {
     return request({
       url: `${base}/${urls[type]}`,
-      method: 'post',
-      data,
-    });
-  },
-  omsReq(data, type) {
-    return request({
-      url: `${oms}/${urls[type]}`,
       method: 'post',
       data,
     });

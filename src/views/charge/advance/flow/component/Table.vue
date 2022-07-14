@@ -49,7 +49,7 @@
         columns: [
           ...COLUMNS.slice(0, 3),
           {
-            label: '发生账户',
+            label: '账户类型',
             prop: 'productNames',
             showOverflowTooltip: true,
             render: (h, { row }) => {

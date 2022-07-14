@@ -8,14 +8,13 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, oms } = service;
+const { base } = service;
 
 const urls = {
   arrearsDetailTable: 'arrears/detail',
   arrearsPrint: 'arrears/print',
   advanceDetails: 'chr/advanceaccount/details',
   advanceDetailsHistory: 'chr/advanceaccount/history',
-  advancePay: 'chr/advanceaccount/charge',
   getLiquidated: 'penal/queryByChargeObject',
   getLiquidatedDetail: 'penal/amount/detail',
   getReceivableMonthTotal: 'receivable/overview/bill',
@@ -44,13 +43,6 @@ export default {
       method: 'post',
       data,
       ...configParams,
-    });
-  },
-  omsReq(data, type) {
-    return request({
-      url: `${oms}/${urls[type]}`,
-      method: 'post',
-      data,
     });
   },
 };

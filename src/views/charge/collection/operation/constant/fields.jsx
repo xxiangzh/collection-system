@@ -17,7 +17,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '所属城市',
+    label: '所在城市',
     value: 'cityCode',
     type: 'select',
     event: 'cityList',

@@ -7,7 +7,11 @@
     <!-- 预收余额 -->
     <dialog-advance-balance :dialogData="dialogAdvanceBalanceData" />
     <!-- 收预收款 -->
-    <dialog-advance-pay :dialogData="dialogAdvancePayData" />
+    <dialog-advance-pay
+      v-if="dialogAdvancePayData.show"
+      v-model="dialogAdvancePayData.show"
+      :update-row="dialogAdvancePayData.data"
+    />
     <!-- 合同应收详情 -->
     <dialog-detail :dialogData="dialogDetailData" />
   </div>
@@ -40,8 +44,6 @@
       });
       return {
         ...dialogOBJ,
-        dialogPrintShow: false,
-        uData: null,
       };
     },
     methods: {

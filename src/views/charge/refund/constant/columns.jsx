@@ -70,7 +70,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '收款人员',
+      label: '操作人',
       render: (h, { row }) => <span>{row.payeeUser ?? '-'}</span>,
       showOverflowTooltip: true,
     },
@@ -80,7 +80,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '创建时间',
+      label: '退款时间',
       render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
       showOverflowTooltip: true,
     },

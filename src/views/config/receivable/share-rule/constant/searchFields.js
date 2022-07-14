@@ -1,6 +1,6 @@
 export const FIELD_LIST = [
   {
-    label: '分摊基数类型',
+    label: '分摊类型',
     value: 'shareRuleWay',
     type: 'select',
     list: 'shareWayList',

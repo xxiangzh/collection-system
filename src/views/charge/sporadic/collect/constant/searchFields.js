@@ -1,5 +1,14 @@
 export const FIELD_LIST = [
   {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+      placeholder: '请输入计费对象',
+    },
+  },
+  {
     label: '收款时间',
     value: 'chargeTime',
     type: 'date',
@@ -36,17 +45,17 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM',
     },
   },
-  {
-    label: '审核状态',
-    value: 'checkStatus',
-    type: 'select',
-    list: 'approveList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
+  // {
+  //   label: '审核状态',
+  //   value: 'checkStatus',
+  //   type: 'select',
+  //   list: 'approveList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  // },
 ];
 export const FIELD_DIALOG_LIST = [
   {
@@ -79,11 +88,5 @@ export const FIELD_DIALOG_LIST = [
       precision: 2,
       controls: false,
     },
-  },
-  {
-    label: '收款方式',
-    value: 'payChannel',
-    type: 'slot',
-    required: true,
   },
 ];

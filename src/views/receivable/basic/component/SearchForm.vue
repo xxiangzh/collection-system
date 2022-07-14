@@ -21,7 +21,6 @@
         formData: {
           ref: null,
           data: {
-            customerName: '',
             chargeObjectName: '',
             customerId: '',
             customerType: '',
@@ -65,7 +64,6 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
-            this.formData.data.chargeObjectName = '';
             this.formData.data.customerId = '';
             this.formData.data.customerType = '';
             this.listTypeInfo.customerList = [];

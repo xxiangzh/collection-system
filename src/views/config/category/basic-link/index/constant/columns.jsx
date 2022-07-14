@@ -14,7 +14,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收费客户',
+    label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
   },
@@ -24,7 +24,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '最近修改用户',
+    label: '最近修改人',
     prop: 'updateBy',
     showOverflowTooltip: true,
   },

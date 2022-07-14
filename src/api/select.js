@@ -344,6 +344,15 @@ export default {
       data: data || null,
     });
   },
+
+  // 获取客户信息列表
+  getCustomers(data) {
+    return request({
+      url: `${core}/spc/space/getCustomers`,
+      method: 'post',
+      data: data || null,
+    });
+  },
   parkProduct(data) {
     return request({
       url: `${base}/fee/product/park/list`,

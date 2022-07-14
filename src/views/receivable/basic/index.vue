@@ -218,7 +218,6 @@
     }
     .waring-color {
       color: #f55023;
-      cursor: pointer;
     }
     // .success-color {
     //   color: rgb(38, 189, 183);

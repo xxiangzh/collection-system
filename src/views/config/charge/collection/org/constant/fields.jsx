@@ -59,7 +59,7 @@ export const FIELD_LIST = [
 
 export const FIELD_LIST_BANKING = [
   {
-    label: '所属城市',
+    label: '所在城市',
     value: 'bankCity',
     type: 'select',
     list: 'citysList',

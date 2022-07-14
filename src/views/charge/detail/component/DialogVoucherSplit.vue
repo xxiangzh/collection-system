@@ -217,12 +217,17 @@
         console.log(row);
         switch (ev) {
           case 'invoiceType':
-            Api.baseApi({ invoiceType: val, serialNoList: [this.updateRow.serialNo] }, 'customer-list').then((res) => {
-              this.listTypeInfo.customerList = res.data.map((i) => ({
-                value: i.sourceId,
-                label: i.name,
-                customerType: i.type,
-              }));
+            Api.coreApi(
+              { id: this.updateRow.chargeObjectId, type: this.updateRow.chargeObjectType, projectId: this.updateRow.projectId },
+              'customer-list'
+            ).then((res) => {
+              this.listTypeInfo.customerList = res.data
+                .filter((item) => item.type === this.form.invoiceType)
+                .map((i) => ({
+                  value: i.id,
+                  label: i.name,
+                  customerType: i.type,
+                }));
             });
             break;
           case 'customerId':

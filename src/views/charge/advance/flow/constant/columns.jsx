@@ -27,7 +27,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '发生金额',
+    label: '预收金额',
     prop: 'amount',
     showOverflowTooltip: true,
   },
@@ -40,12 +40,6 @@ export const COLUMNS = [
     label: '收款时间',
     prop: 'chargeTime',
     width: 160,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务单据号',
-    prop: 'no',
-    width: 200,
     showOverflowTooltip: true,
   },
   {

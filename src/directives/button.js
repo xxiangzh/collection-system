@@ -16,8 +16,7 @@ export default {
         const buttonData = store.state.menu?.buttonData;
         const btnArr = buttonData[router.currentRoute.path]?.button || [];
         const btnCode = binding.value;
-
-        if (isLocalhost) {
+        if (!btnCode || isLocalhost) {
           return true;
         }
         if (btnArr && btnArr.length && btnArr.includes(btnCode)) {

@@ -32,6 +32,7 @@
             return item;
           }),
         isLoading: (state) => state.common.isLoading,
+        keywords: (state) => state.common.keywords,
       }),
       params: {
         get() {
@@ -60,11 +61,26 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      ...mapActions('selects', ['getSelectData']),
       tableRowClassName({ row }) {
         if (row.isRed) {
           return 'table-row-red';
         }
         return '';
+      },
+      async getCustomerDetail(row) {
+        console.log(row);
+        const data = await this.getSelectData({
+          apiName: 'getCustomers',
+          format: false,
+          params: {
+            id: row.chargeObjectId,
+            type: row.chargeObjectType,
+            projectId: this.params.projectId || this.keywords.projectId,
+          },
+        });
+        this.$set(row, 'table', data);
+        this.$set(row, 'show', true);
       },
     },
   };

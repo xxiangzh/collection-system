@@ -6,8 +6,6 @@ const { base, core } = service;
 const urls = {
   getSporadicValuation: 'cal/fee/odd/product/relation/page',
   getCustomerList: 'spc/space/page',
-  createSporadicCollect: 'chr/charge/chargeOdd',
-  setPay: 'chr/charge/setPaying',
   getOddDetails: 'chr/charge/getOddDetails',
   advanceAccountList: 'chr/advanceaccount/details',
   getReceivableMonthTotal: 'receivable/overview/bill',

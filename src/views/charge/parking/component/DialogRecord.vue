@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     :title="dialogTitle"
-    @close="handleClick('cancel')"
+    @close="handleCancel"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -18,56 +18,36 @@
       label-width="120px"
       @handleClick="handleClick"
     />
-    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :updateRow="form" @pay="handlePay" />
+    <dialog-pay-confirm
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :payForm.sync="form"
+      :payChannelList="payChannelList"
+      @pay="handleCashPay"
+    />
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { FIELD_LIST } from '../constant/fields.jsx';
   import { PAY_CHANNEL } from '@/enums/commonEnum';
-  import { useProject } from '@/hooks/event/useProject';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
+  import mixins from './mixins';
 
   export default {
     name: 'DialogForm',
+    mixins: [mixins],
     components: {
       DialogPayConfirm,
-    },
-    props: {
-      updateRow: {
-        type: Object,
-        default: () => {},
-      },
     },
     data() {
       return {
         dialogPayShow: false,
         dialogVisible: true,
-        listTypeInfo: {
-          parkingTypeList: [],
-          payChannelList: {},
-          parkingList: {},
-        },
+        payChannelList: {},
         form: {
-          projectName: useProject()?.projectName,
-          projectId: useProject()?.projectId,
-          plateNo: '',
-          productId: '',
-          customerName: '',
-          customerMobile: '',
-          remark: '',
-          payChannel: '',
-          chargeObjectId: '',
           chargeObjectType: 'PARK',
-          amount: undefined,
-          chargeChannel: 'WEB',
-        },
-        formData: {
-          ref: null,
-          rules: RULES,
-          btnList: BTN_LIST,
-          fieldList: FIELD_LIST,
         },
       };
     },
@@ -77,29 +57,16 @@
       },
     },
     async created() {
+      this.formData.fieldList = FIELD_LIST;
+      this.initFormValue(this.formData.fieldList);
+
       Object.keys(PAY_CHANNEL).forEach((i) => {
-        if (!['PAY_PING_PLUS_PLUS'].includes(i)) this.listTypeInfo.payChannelList[i] = PAY_CHANNEL[i];
+        if (!['PAY_PING_PLUS_PLUS'].includes(i)) this.payChannelList[i] = PAY_CHANNEL[i];
       });
-      this.listTypeInfo.parkingTypeList = await this.getSelectData({
-        apiName: 'parkProduct',
-        params: {
-          projectId: useProject()?.projectId,
-        },
-        alias: { label: 'name', value: 'id' },
-      });
-      this.listTypeInfo.parkingList = await this.getSelectData({
-        apiName: 'parksList',
-        params: {
-          projectId: useProject()?.projectId,
-        },
-        alias: { label: 'name', value: 'id' },
-      });
-      console.log(this.listTypeInfo.parkingList);
+      this.init('parkProduct');
+      this.init('parkSpace');
     },
     methods: {
-      ...mapActions('saves', {
-        handleSave: 'saveData',
-      }),
       ...mapActions('selects', ['getSelectData']),
       // 处理表单点击事件
       handleClick(evName) {
@@ -112,20 +79,11 @@
             });
             break;
           case 'cancel':
-            this.formData.ref.resetFields();
-            this.$emit('input', false);
+            this.handleCancel();
             break;
           default:
             break;
         }
-      },
-      async handlePay() {
-        await this.handleSave({
-          params: {
-            ...this.form,
-          },
-        });
-        this.$emit('input', false);
       },
     },
   };

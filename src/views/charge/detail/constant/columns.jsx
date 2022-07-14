@@ -21,12 +21,6 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '业务单据号',
-      minWidth: '150px',
-      render: (h, { row }) => <span>{row.no ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '收款类型',
       prop: 'businessTypeText',
       minWidth: '120px',
@@ -46,18 +40,16 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
+        if (['100401', '200201', '100201'].includes(`${row.businessCode}`)) {
+          // 车场账单/多经预收/多经账单 不展示弹窗
+          return <span>{row.customerName}</span>;
+        }
         return (
-          <el-popover
-            width="400"
-            trigger="click"
-            on-show={() => {
-              vm.$set(row, 'show', true);
-            }}
-          >
+          <el-popover width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
             {row.show ? (
-              <el-table data={[row]} class="table">
-                <el-table-column show-overflow-tooltip property="customerName" label="客户名称"></el-table-column>
-                <el-table-column property="customerMobile" label="手机号"></el-table-column>
+              <el-table data={row.table} class="table">
+                <el-table-column show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+                <el-table-column property="mobile" label="手机号"></el-table-column>
               </el-table>
             ) : null}
 
@@ -84,7 +76,7 @@ export default {
       render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
     },
     {
-      label: '收款人员',
+      label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeEmployeeName ?? '-'}</span>,
@@ -100,16 +92,6 @@ export default {
         return <span>-</span>;
       },
     },
-    // {
-    //   label: '收费项',
-    //   minWidth: '120px',
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => (
-    //     <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
-    //       详情
-    //     </el-button>
-    //   ),
-    // },
     {
       label: '收款时间',
       minWidth: '120px',
