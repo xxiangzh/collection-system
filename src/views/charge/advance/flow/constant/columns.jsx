@@ -119,14 +119,14 @@ export const COLUMNS_PRODUCT = [
     prop: 'price',
     minWidth: 150,
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div>{ row.isGeneral ? '-' : row[column.property] }</div>
+    render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy  ? '-' : row[column.property] }</div>
   },
   {
     label: '应收月数',
     prop: 'month',
     minWidth: 150,
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <div>{ row.isGeneral ? '-' : row[column.property] }</div>
+    render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy ? '-' : row[column.property] }</div>
   },
   {
     label: '应收小计',
