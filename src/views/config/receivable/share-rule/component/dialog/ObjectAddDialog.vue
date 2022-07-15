@@ -162,7 +162,7 @@
         this.totalListNum = data?.length || 0;
         const relationFilter = (list) => {
           list.forEach((el) => {
-            if (el.related) {
+            if (el.isRelated) {
               this.relationList.push(el.id);
             }
             if (el?.children) {

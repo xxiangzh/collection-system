@@ -5,6 +5,7 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
+      :noInitParams="noInitParams"
       @handleEvent="handleEvent"
       @handleResult="getTableRestData"
       @init="getTableRestData"
@@ -73,11 +74,13 @@
           data: {
             shareRuleId: '',
             receivableMonth: '', // 分摊月份
+            state: '', // 分摊状态
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: FIELD_LIST,
         },
+        noInitParams: {},
         // #endregion
       };
     },
@@ -100,7 +103,9 @@
       curTab: {
         handler(val) {
           this.formData.data.state = val;
+          this.noInitParams = { state: val };
         },
+        immediate: true,
       },
     },
     methods: {
