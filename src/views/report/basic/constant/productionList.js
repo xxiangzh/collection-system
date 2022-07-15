@@ -1,63 +1,63 @@
 // 正式环境的列表
 export default [
   {
-    label: '应收款',
+    label: '02 应收款',
     children: [
       {
-        label: '应收款分户分项明细表',
+        label: '0201 应收款分户分项明细表',
         value: '/webroot/decision/v10/entry/access/b5833c7f-d478-4fa1-a084-bfd7dddcb84b?width=629&height=866',
       },
       {
-        label: '应收款分栋分项汇总表',
+        label: '0202 应收款分栋分项汇总表',
         value: '/webroot/decision/v10/entry/access/ab56cb6f-fdfa-4c19-a845-355f1c4863ed?width=629&height=866',
       },
     ],
   },
   {
-    label: '已收款',
+    label: '03 已收款',
     children: [
       {
-        label: '日收费汇总',
+        label: '0301 日收费汇总',
         value: '/webroot/decision/v10/entry/access/5e889831-5752-4dff-8373-f685b4e0ae2c?width=768&height=866',
       },
       {
-        label: '已收款分户分项明细表(往月、本月）',
+        label: '0303 已收款分户分项明细表(往月、本月）',
         value: '/webroot/decision/v10/entry/access/3e739af0-264f-4ae7-a5e4-08a0ee73550d?width=629&height=866',
       },
       {
-        label: '已收款分户分项明细表(合计)',
+        label: '0304 已收款分户分项明细表(合计)',
         value: '/webroot/decision/v10/entry/access/081cf07c-715a-42d8-ac10-872ca143cdd5?width=629&height=866',
       },
       {
-        label: '已收款分栋分项汇总表',
+        label: '0306 已收款分栋分项汇总表',
         value: '/webroot/decision/v10/entry/access/0a1061e2-0bee-4e96-9cee-70c2ff475527?width=629&height=866',
       },
       {
-        label: '客户预收款明细表',
+        label: '0310 客户预收款明细表',
         value: '/webroot/decision/v10/entry/access/580cbe5d-dff2-4a69-9a1d-9409a7625317?width=629&height=866',
       },
       {
-        label: '预收款分户分项明细表',
+        label: '0311 预收款分户分项明细表',
         value: '/webroot/decision/v10/entry/access/cf9c258a-3875-4cd4-81b1-eb990428ea2f?width=629&height=866',
       },
       {
-        label: '预收款分栋分项明细表',
+        label: '0312 预收款分栋分项明细表',
         value: '/webroot/decision/v10/entry/access/5ade06e3-61d4-43d6-9faf-ea92049db605?width=629&height=866',
       },
       {
-        label: '临时收款分户分项明细表',
+        label: '0315 零星收款分户分项明细表',
         value: '/webroot/decision/v10/entry/access/4713723a-3021-4983-a01a-34efab4d6ec8?width=1420&height=866',
       },
       {
-        label: '零星收款分户分项明细表',
+        label: '0316 异常收款单据一览',
         value: '/webroot/decision/v10/entry/access/18071892-cf56-4c58-9768-09b973678295?width=768&height=866',
       },
       {
-        label: '租赁合同收入明细表',
+        label: '0319 租赁合同收入明细表',
         value: '/webroot/decision/v10/entry/access/8c724246-cffd-45a7-ac92-d46cb50c9748?width=768&height=866',
       },
       {
-        label: '停车缴费月卡临停分项明细表',
+        label: '0323 停车缴费月卡临停分项明细表',
         value: '/webroot/decision/v10/entry/access/ef548653-f45e-4728-82f1-080930b84d49?width=768&height=866',
       },
     ],
