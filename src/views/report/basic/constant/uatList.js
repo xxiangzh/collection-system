@@ -49,6 +49,10 @@ export default [
         value: '/webroot/decision/v10/entry/access/5ed91334-f550-4bc9-9c6f-df7f3814f323?width=1453&height=866',
       },
       {
+        label: '0313 预收费用调整一览表',
+        value: '/webroot/decision/v10/entry/access/41eebf6e-c192-4088-b7fa-0f07661d9260?width=1554&height=866',
+      },
+      {
         label: '0315 零星收款分户分项明细表',
         value: '/webroot/decision/v10/entry/access/3fd42dfd-42d8-42f1-ae06-62e405fccb49?width=1453&height=866',
       },
