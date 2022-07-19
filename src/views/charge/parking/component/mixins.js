@@ -94,12 +94,19 @@ export default {
     countAmount() {
       if (this.form.quantity && this.form.cardCost) {
         this.form.amount = Big(this.form.cardCost).times(this.form.quantity).toNumber();
-        const startDate = this.form.cycleEndTime
-          ? dayjs(this.form.cycleEndTime).add(1, 'day').format('YYYY/MM/DD')
-          : dayjs().format('YYYY/MM/DD');
-        const endDate = this.form.cycleEndTime
-          ? dayjs(this.form.cycleEndTime).add(this.form.quantity, 'month').format('YYYY/MM/DD')
-          : dayjs().add(this.form.quantity, 'month').subtract(1, 'day').format('YYYY/MM/DD');
+        let startDate = '';
+        let endDate = '';
+        if (this.form.cycleEndTime) {
+          startDate = dayjs(this.form.cycleEndTime).add(1, 'day').format('YYYY/MM/DD');
+          if (dayjs(startDate).date() / 1 === 1) {
+            endDate = dayjs(startDate).add(this.form.quantity, 'month').subtract(1, 'day').format('YYYY/MM/DD');
+          } else {
+            endDate = dayjs(this.form.cycleEndTime).add(this.form.quantity, 'month').format('YYYY/MM/DD');
+          }
+        } else {
+          startDate = dayjs().format('YYYY/MM/DD');
+          endDate = dayjs().add(this.form.quantity, 'month').subtract(1, 'day').format('YYYY/MM/DD');
+        }
         this.form.renewalPeriod = `${startDate} - ${endDate}`;
         this.form.remark = `月卡续费到${endDate}`;
       }
