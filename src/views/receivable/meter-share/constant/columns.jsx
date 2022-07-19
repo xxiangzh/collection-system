@@ -50,6 +50,7 @@ export const COLUMNS = [
     label: '本期用量',
     prop: 'currentPeriodUsage',
     showOverflowTooltip: true,
+    render: (h, { row, column }) => <span class={row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold ? 'warning-color' : ''}>{row[column.property]}</span>,
   },
   {
     label: '倍率',
