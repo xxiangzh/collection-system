@@ -56,7 +56,7 @@
             ></li>
           </ul>
           <ul>
-            <li>所属城市：</li>
+            <li>所在城市：</li>
             <li>{{ bankData.bankCity }}</li>
           </ul>
           <ul>

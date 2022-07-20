@@ -8,15 +8,16 @@ import Api from './api';
  * @categoryName 上级类型名称
  * @resolve 局部挂在父节点方法
  */
-export async function getChildTable({ categoryId, categoryName, projectId }, resolve) {
+export async function getChildTable({ categoryId, categoryName, projectId, orderBuzCode }, resolve) {
   const { data } = await Api.baseApi(
     {
       categoryId,
-      orderBuzCode: '01',
+      orderBuzCode,
       pageNo: 1,
       pageSize: 1000,
       projectId,
       isIncludeDisabled: true,
+      isFilterNoRule: false, // 这个地方不需要过滤没有配置计价方式的收费项
     },
     'feeProductList'
   );

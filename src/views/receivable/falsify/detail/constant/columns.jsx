@@ -29,12 +29,6 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
-      label: '业主名称',
-      minWidth: '130',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
-    },
-    {
       label: '客户名称',
       minWidth: '130',
       showOverflowTooltip: true,

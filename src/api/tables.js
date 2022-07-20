@@ -62,7 +62,7 @@ const urls = {
 export default {
   pageList(data, type) {
     if (type === 'config-basic-config') {
-      data.orderBuzCode = '01';
+      data.orderBuzCode = '01,02';
     }
 
     return request({

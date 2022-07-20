@@ -29,7 +29,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '分摊基数类型',
+    label: '分摊类型',
     render: (h, { row }) => <span>{row.shareRuleWayText ?? '-'}</span>,
     showOverflowTooltip: true,
   },

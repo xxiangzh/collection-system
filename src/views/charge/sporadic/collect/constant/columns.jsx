@@ -15,12 +15,6 @@ export default {
       minWidth: 120,
       showOverflowTooltip: true,
     },
-    {
-      label: '业务单据号',
-      minWidth: 130,
-      render: (h, { row }) => <span>{row.no || '-'}</span>,
-      showOverflowTooltip: true,
-    },
     // {
     //   label: '收费详情',
     //   prop: 'businessTypeText',
@@ -67,12 +61,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundAmount || '-'}</span>,
     },
-    // {
-    //   label: '支付方式',
-    //   minWidth: 130,
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
-    // },
+    {
+      label: '未退金额',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.restAmount || '-'}</span>,
+    },
     {
       label: '审核状态',
       minWidth: '120px',

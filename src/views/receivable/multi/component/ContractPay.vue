@@ -7,87 +7,66 @@
     :visible.sync="dialogData.show"
     width="380px"
   >
-    <el-form :model="formData" ref="formData" label-width="70px">
+    <el-form :model="form" ref="form" label-width="70px">
       <el-form-item label="缴费金额" prop="">
-        <el-radio-group v-model="formData.feeType">
+        <el-radio-group v-model="form.feeType">
           <el-radio label="ALL">全部</el-radio>
           <el-radio label="BASE">基本费</el-radio>
           <el-radio label="PENAL">违约金</el-radio>
         </el-radio-group>
-        <el-input disabled :value="formData.amount" />
+        <el-input disabled :value="form.amount" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <el-select v-model="formData.payChannel" placeholder="请选择" style="width: 100%">
-          <el-option v-for="item in listTypeInfo.payChannelList" :key="item.value" :label="item.label" :value="item.value">
-          </el-option>
-        </el-select>
-        <div class="pay-scan-img" style="margin-left: -17px" v-if="formData.payChannel === 'PAY_PING_PLUS_PLUS'"
-          ><vue-qr :text="qrcode" :size="220"></vue-qr
-        ></div>
+        <payType :form.sync="form" @createQr="createQr" />
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer" v-if="formData.payChannel !== 'PAY_PING_PLUS_PLUS'">
-      <el-button type="primary" @click="handleClick('save')" :disabled="!formData.amount" v-preventReClick>确定</el-button>
+    <span slot="footer" class="dialog-footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
+      <el-button type="primary" @click="handleClick('save')" :disabled="!form.amount" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import { mapState } from 'vuex';
-  import vueQr from 'vue-qr';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
-  import Api from '../service/api';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import pApi from '@/api/pay';
+  import payType from '@/components/PayType/index.vue';
 
   export default {
     name: 'ContractPay',
     props: ['dialogData'],
     components: {
-      vueQr,
+      payType,
     },
     data() {
       return {
-        formData: {},
-        listTypeInfo: {
-          payChannelList: PAY_CHANNEL,
+        form: {
+          qrcode: '',
         },
-        qrcode: '',
       };
-    },
-    computed: {
-      ...mapState('user', ['userData']),
     },
     watch: {
       'dialogData.show': {
         handler(val) {
-          if (val) {
-            this.$set(this.formData, 'feeType', 'ALL');
-            this.$set(this.formData, 'payChannel', Object.values(this.listTypeInfo.payChannelList)[0].value);
-          }
+          this.$set(this.form, 'feeType', val ? 'ALL' : '');
         },
       },
-      'formData.feeType': {
+      'form.feeType': {
         handler(val) {
           switch (val) {
             case 'ALL':
-              this.formData.amount = this.dialogData.data.totalData.amountTotal;
+              this.form.amount = this.dialogData.data.totalData.amountTotal;
               break;
             case 'BASE':
-              this.formData.amount = this.dialogData.data.totalData.baseTotal;
+              this.form.amount = this.dialogData.data.totalData.baseTotal;
               break;
             case 'PENAL':
-              this.formData.amount = this.dialogData.data.totalData.penalTotal;
+              this.form.amount = this.dialogData.data.totalData.penalTotal;
               break;
             default:
               break;
           }
-          this.createQr();
-        },
-      },
-      'formData.payChannel': {
-        handler() {
           this.createQr();
         },
       },
@@ -97,21 +76,13 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.formData.payChannel !== 'PAY_PING_PLUS_PLUS') {
-              const status = await this.createBill('WEB');
-              if (status === 'success') {
-                this.$message.success('支付成功');
-                this.$emit('after');
-                this.$set(this.dialogData, 'show', false);
-              }
-            } else {
-              this.$emit('after');
-              this.$set(this.dialogData, 'show', false);
-            }
+            await this.createBill();
+            this.$message.success('支付成功');
+            this.$emit('after');
+            this.$set(this.dialogData, 'show', false);
             break;
           case 'cancel':
-            this.$refs.formData.resetFields();
-            this.formData = {};
+            this.$refs.form.resetFields();
             this.$set(this.dialogData, 'show', false);
             break;
           default:
@@ -119,43 +90,40 @@
         }
       },
       // 生成账单
-      async createBill(chargeChannel) {
+      async createBill() {
         try {
           const { chargeObjectId, chargeObjectType, contractNo, projectId, customerType, multipleTable } = this.dialogData.data;
-          const { data } = await Api.baseApi(
+          const requestParam = await pApi.pay(
             {
               chargeObjectId,
               chargeObjectType,
               contractNo,
               projectId,
               customerType,
-              payChannel: this.formData.payChannel,
-              // isPayPenal: this.formData.feeType !== 1,
-              payRange: this.formData.feeType,
+              payChannel: this.form.payChannel,
+              payRange: this.form.feeType,
               contractPreviewIds: multipleTable.map((item) => item.contractPreviewId),
-              payeeUser: this.userData?.userName,
-              chargeEmployeeId: this.userData?.employeeId,
-              chargeChannel,
+              chargeChannel: this.form.chargeChannel,
             },
-            'requestPayContractBill'
+            'multiCharge'
           );
-          return this.formData.payChannel === 'PAY_PING_PLUS_PLUS' ? data : 'success';
+          return requestParam;
         } catch (error) {
           console.log(error);
-          return 'fail';
         }
       },
       // 生成二维码
       async createQr() {
-        if (this.formData.payChannel === 'PAY_PING_PLUS_PLUS') {
-          const payData = await this.createBill('WEB_2D_CODE');
+        if (this.form.payChannel === 'PAY_PING_PLUS_PLUS') {
+          if (Number(this.form.amount) === 0) {
+            this.form.qrcode = '';
+            return;
+          }
+          const payData = await this.createBill();
           // 支付二维码
-          this.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
+          this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
             payData.accountPayRequestParam?.payRequestParam?.serialNo
           }&projectId=${this.dialogData.data.projectId}`;
-          // 操作人
-          payData.accountPayRequestParam.payRequestParam.payeeUser = this.userData.userName;
-          payData.accountPayRequestParam.payRequestParam.chargeEmployeeId = this.userData.employeeId;
           // 存储支付参数-移动端使用
           await setPay({
             paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
@@ -167,14 +135,12 @@
                 customerName: this.dialogData.data.renterName, // 客户名称
               },
               requestParam: {
-                // isPayPenal: this.formData.feeType !== 1, // 是否勾选总违约金
-                payRange: this.formData.feeType, // 支付范围
-                amount: this.formData.amount, // 支付金额
+                payRange: this.form.feeType, // 支付范围
+                amount: this.form.amount, // 支付金额
                 accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
                 list: this.dialogData.data.multipleTable, // 选中的账单
               },
               chargeType: '物业缴费', // 页面title
-              chargeChannel: 'WEB_2D_CODE',
             },
           });
         }

@@ -27,7 +27,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '发生金额',
+    label: '预收金额',
     prop: 'amount',
     showOverflowTooltip: true,
   },
@@ -40,12 +40,6 @@ export const COLUMNS = [
     label: '收款时间',
     prop: 'chargeTime',
     width: 160,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务单据号',
-    prop: 'no',
-    width: 200,
     showOverflowTooltip: true,
   },
   {
@@ -125,12 +119,14 @@ export const COLUMNS_PRODUCT = [
     prop: 'price',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy  ? '-' : row[column.property] }</div>
   },
   {
     label: '应收月数',
     prop: 'month',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy ? '-' : row[column.property] }</div>
   },
   {
     label: '应收小计',

@@ -16,6 +16,7 @@
       label-position="left"
       label-width="auto"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-file>
         <el-upload
@@ -25,6 +26,7 @@
           :file-list="fileList"
           :limit="1"
           :style="{ width: '200px' }"
+          :on-remove="handleRemove"
           :before-upload="beforeAvatarUpload"
         >
           <el-button size="small">选取文件</el-button>
@@ -87,6 +89,7 @@
               required: true,
               placeholder: '请选择模板类型',
               list: 'templateTypeList',
+              event: 'templateType',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -120,6 +123,17 @@
                 },
               },
             },
+            {
+              label: '备注栏自定义',
+              value: 'templateComment',
+              type: 'input',
+              show: false,
+              el: {
+                style: {
+                  width: '100%',
+                },
+              },
+            },
           ],
         },
       };
@@ -133,6 +147,7 @@
           type,
           tplContentHtml,
         };
+        this.handleItemShow();
         if (tplContentHtml) {
           this.fileList = [
             {
@@ -140,6 +155,7 @@
               url: '',
             },
           ];
+          this.formData.data.file = tplContentHtml;
         }
       }
     },
@@ -171,13 +187,16 @@
         reader.readAsText(file, 'utf-8');
         reader.onload = () => {
           this.$nextTick(() => {
-            console.log(reader, 'reader.result');
-            console.log(file, 'reader.result');
             this.formData.data.file = reader.result;
             this.formData.data.tplContentHtml = reader.result;
             this.formData.data.fileName = file.name;
           });
         };
+      },
+      handleRemove() {
+        this.formData.data.file = '';
+        this.formData.data.tplContentHtml = '';
+        this.fileList = [];
       },
       // 处理表单点击事件
       async handleClick(evName) {
@@ -207,6 +226,26 @@
           default:
             break;
         }
+      },
+
+      handleEvent(ev, val) {
+        console.log(ev, val);
+        switch (ev) {
+          case 'templateType':
+            this.handleItemShow();
+            break;
+          default:
+            break;
+        }
+      },
+
+      handleItemShow() {
+        const list = ['payment_notice', 'receipt', 'sporadic'];
+        this.formData.fieldList.forEach((item) => {
+          if (item.value === 'templateComment') {
+            item.show = list.includes(this.formData.data.type);
+          }
+        });
       },
     },
   };

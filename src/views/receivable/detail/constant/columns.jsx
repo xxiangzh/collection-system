@@ -45,19 +45,13 @@ export const COLUMNS = [
           'span',
           {},
           JSON.parse(row.price)
-            .map((el) => el.price)
+            .map((el) => (el.price / 1).toFixed(2))
             .join(',')
         );
       } else {
-        return h('span', {}, row.price || '-');
+        return h('span', {}, (row.price / 1).toFixed(2) || '-');
       }
     },
-  },
-  {
-    label: '客户身份',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.customerIdentityText || '-'}</span>,
   },
   {
     label: '应收月份',

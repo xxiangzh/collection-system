@@ -153,12 +153,20 @@
       },
       async withdraw() {
         try {
-          const { contractNo, projectId } = this.detailData;
+          const { contractNo, projectId, advanceAccounts } = this.detailData;
           await Api.baseApi(
             {
               contractNo,
               projectId,
               withdrawAmount: this.totalAmount,
+              details: advanceAccounts.map((i) => {
+                const { accountId, accountName, balance } = i;
+                return {
+                  accountId,
+                  advanceName: accountName,
+                  withdrawAmount: balance,
+                };
+              }),
             },
             'withdraw'
           );

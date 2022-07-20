@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    @close="handleClick('cancel')"
+    @close="$emit('input', false)"
     :title="dialogTitle"
     lock-scroll
     class="normal-dialog pay"
@@ -16,47 +16,55 @@
       </div>
       <ul class="pay-detail">
         <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
-        <li><span class="mr-20">客户名称</span>{{ form.customerName }}</li>
-        <li><span class="mr-20">计费对象</span>{{ form.chargeObjectName || form.plateNo }}</li>
-        <li
-          ><span class="mr-20">收款金额</span><span class="pay-detail-num">{{ form.chargeAmount || form.amount }}</span
-          >元</li
+        <li v-if="form.customerName || form.renterName"
+          ><span class="mr-20">客户名称</span>{{ form.customerName || form.renterName }}</li
         >
+        <li v-if="form.chargeObjectName || form.plateNo"
+          ><span class="mr-20">计费对象</span>{{ form.chargeObjectName || form.plateNo }}</li
+        >
+        <li>
+          <span class="mr-20">收款金额</span>
+          <span class="pay-detail-num">{{ form.chargeAmount || form.amount }}</span>
+          <span> 元</span>
+        </li>
         <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
-        <div class="pay-scan-img" v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"
-          ><vue-qr :text="form.qrCode" :size="160" :margin="10"></vue-qr
-        ></div>
+        <li style="display: flex; align-items: baseline">
+          <span class="mr-20">缴费方式</span>
+          <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
+        </li>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'" v-preventReClick
+      <el-button
+        type="primary"
+        :disabled="!form.payChannel"
+        @click="$emit('pay')"
+        v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'"
+        v-preventReClick
         >确定</el-button
       >
-      <el-button @click="handleClick('cancel')">返回</el-button>
+      <el-button @click="$emit('input', false)">返回</el-button>
     </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import vueQr from 'vue-qr';
+  import payType from '@/components/PayType/index.vue';
 
   export default {
-    name: 'DialogForm',
+    name: 'DialogPayConfirm',
     props: {
-      updateRow: {
+      form: {
         type: Object,
         default: () => {},
       },
     },
     components: {
-      vueQr,
+      payType,
     },
     data() {
       return {
         dialogVisible: true,
-        form: {
-          qrCode: '暂无数据',
-        },
       };
     },
     computed: {
@@ -81,32 +89,10 @@
         return title;
       },
     },
-    async created() {
-      this.form = {
-        ...this.form,
-        ...this.updateRow,
-      };
-    },
-    methods: {
-      // 处理表单点击事件
-      handleClick(evName) {
-        switch (evName) {
-          case 'save':
-            this.$emit('pay');
-            this.$emit('input', false);
-            break;
-          case 'cancel':
-            this.$emit('input', false);
-            break;
-          default:
-            break;
-        }
-      },
-    },
   };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   .pay {
     &-scan-img {
       width: 180px;

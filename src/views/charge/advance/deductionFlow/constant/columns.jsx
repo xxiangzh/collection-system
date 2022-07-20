@@ -15,12 +15,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '发生账户',
+    label: '账户类型',
     prop: 'accountNames',
     showOverflowTooltip: true,
   },
   {
-    label: '发生金额',
+    label: '抵扣金额',
     prop: 'amount',
     showOverflowTooltip: true,
   },
@@ -30,13 +30,8 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收款时间',
+    label: '抵扣时间',
     prop: 'chargeTime',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '业务单据号',
-    prop: 'no',
     showOverflowTooltip: true,
   },
   {

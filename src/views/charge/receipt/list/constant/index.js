@@ -1,10 +1,10 @@
 export const RECEIPT_STATUS = [
   {
-    label: '有效',
+    label: '已生效',
     value: true,
   },
   {
-    label: '作废',
+    label: '已作废',
     value: false,
   },
 ];
