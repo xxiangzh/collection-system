@@ -158,14 +158,6 @@ export const FIELD_LIST = [
     className: 'form-col-start-1',
   },
   {
-    label: '预警用量',
-    value: 'costWarnThreshold',
-    type: 'slot',
-    show: false,
-    className: 'form-col-start-1',
-    required: true,
-  },
-  {
     label: '收费计算方式',
     value: 'feeRuleId',
     type: 'select',
