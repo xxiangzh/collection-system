@@ -189,13 +189,13 @@
             let errorNo = '';
             data.forEach((item) => {
               if (`${item.code}` === '1') {
-                errorNo += `${item.no}、`;
+                errorNo += `${item.no} `;
               } else {
                 htmlStr += `${item.contentHtml}<div style="page-break-after:always"></div>`;
               }
             });
             if (errorNo) {
-              this.$confirm(`${errorNo}编号的单据获取失败，是否继续打印？`, '提示', {
+              this.$confirm(`${errorNo}编号单据获取失败，是否继续打印？`, '提示', {
                 confirmButtonText: '继续打印',
                 cancelButtonText: '取消',
                 type: 'warning',

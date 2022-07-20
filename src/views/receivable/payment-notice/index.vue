@@ -70,7 +70,6 @@
               return;
             }
             const params = {
-              type: 'PAYMENT_NOTICE',
               fullPrintFlag: this.dialogSelectData.isAll,
               noList: this.dialogSelectData.isAll
                 ? undefined
