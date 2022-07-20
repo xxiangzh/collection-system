@@ -229,10 +229,6 @@
             } else if (el.children) {
               roomFilter(el.children);
             }
-            if (el.id === '68606') {
-              console.log(el, 'el');
-              console.log(list, 'list');
-            }
           });
         };
         roomFilter(this.unRelationList);

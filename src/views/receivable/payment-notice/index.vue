@@ -20,6 +20,7 @@
   import { formatTime } from '@/utils/util.js';
 
   export default {
+    name: 'paymentNotice',
     components: {
       pageTable,
       SearchForm,
@@ -34,6 +35,7 @@
         previewData: {
           show: false,
         },
+        dialogSelectData: {},
         uData: null,
       };
     },
@@ -63,6 +65,48 @@
             window.open(url.href, '_blank');
             break;
           case 'batchPrint':
+            if (!this.dialogSelectData?.selectData?.length) {
+              this.$message.warning('请勾选需要打印的通知单');
+              return;
+            }
+            const params = {
+              type: 'PAYMENT_NOTICE',
+              fullPrintFlag: this.dialogSelectData.isAll,
+              noList: this.dialogSelectData.isAll
+                ? undefined
+                : this.dialogSelectData.selectData.map((item) => {
+                    return {
+                      no: item.paymentNoticeNo,
+                    };
+                  }),
+              ...this.dialogSelectData.params,
+            };
+            const urls = this.$router.resolve({
+              name: 'template',
+              query: {
+                params: JSON.stringify(params),
+                type: 'PAYMENT_NOTICE',
+                title: '收费通知单',
+                autoPrint: true,
+                batchPrint: true,
+                api: 'receiptBatchPreview',
+              },
+            });
+            if (this.dialogSelectData.selectData.length >= 100) {
+              this.$confirm('打印数量过多，可能等待时间较长', '确认', {
+                customClass: 'danger-msg',
+                center: true,
+              })
+                .then(async () => {
+                  window.open(urls.href, '_blank');
+                })
+                .catch(() => {});
+            } else {
+              window.open(urls.href, '_blank');
+            }
+            break;
+          case 'checked':
+            this.dialogSelectData = row;
             break;
           case 'preview':
             this.previewData = {
