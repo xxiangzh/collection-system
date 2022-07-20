@@ -20,7 +20,9 @@
       @handleEvent="handleChange"
     >
       <template v-slot:form-des
-        ><div class="page-des">点击提交后，系统会自动为该车牌进行续费充值，实时同步至车场系统</div></template
+        ><div class="page-des"
+          ><span :style="{ color: '#F56C6C' }">*</span>注：点击提交后，系统会自动为该车牌进行续费充值，实时同步至车场系统。</div
+        ></template
       >
     </elm-form>
     <dialog-pay-confirm
@@ -105,8 +107,9 @@
 <style lang="scss" scoped>
   .page {
     &-des {
-      margin-left: -103px;
+      margin-left: -91px;
       font-size: 12px;
+      line-height: 22px;
     }
   }
 </style>
