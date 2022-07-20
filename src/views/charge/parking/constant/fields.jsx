@@ -167,6 +167,11 @@ export const FIELD_LIST_MONTH = [
     required: true,
   },
   {
+    label: '',
+    value: 'des',
+    type: 'slot',
+  },
+  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },

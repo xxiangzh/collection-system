@@ -218,15 +218,16 @@
       ...mapActions('table', ['getTableData']),
       proportionalCal(val, index) {
         if (val) {
-          const days = new Date(
-            new Date(this.form.startTime).getFullYear(),
-            new Date(this.form.startTime).getMonth() + 1,
-            0
-          ).getDate();
-          this.form.chargeProducts[index].amountNew = formatPrice(
-            (this.form.chargeProducts[index].amount * new Date(this.form.endTime).getDate()) / days,
-            2
-          );
+          const periodStartDate = new Date(this.form.chargeProducts[index].periodStartDate || this.form.startTime);
+          const endTime = new Date(this.form.endTime);
+          const startTime = new Date(this.form.startTime);
+          const days = new Date(startTime.getFullYear(), startTime.getMonth() + 1, 0).getDate();
+          const dayNum =
+            endTime.getFullYear() === periodStartDate.getFullYear() && endTime.getMonth() === periodStartDate.getMonth()
+              ? Number(endTime.getDate() - periodStartDate.getDate() + 1)
+              : 0;
+          this.form.chargeProducts[index].amountNew =
+            dayNum < 0 ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayNum) / days, 2);
         } else {
           this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }

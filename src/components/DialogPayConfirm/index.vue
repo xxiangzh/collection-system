@@ -30,13 +30,7 @@
         <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
         <li style="display: flex; align-items: baseline">
           <span class="mr-20">缴费方式</span>
-          <payType
-            :form.sync="form"
-            :qrLoading="qrLoading"
-            :payChannelList="payChannelList"
-            :isSelectFirst="isSelectFirst"
-            @createQr="$emit('createQr')"
-          />
+          <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
         </li>
       </ul>
     </div>
@@ -60,20 +54,9 @@
   export default {
     name: 'DialogPayConfirm',
     props: {
-      payForm: {
+      form: {
         type: Object,
         default: () => {},
-      },
-      qrLoading: {
-        type: Boolean,
-        default: false,
-      },
-      payChannelList: {
-        type: Object,
-      },
-      isSelectFirst: {
-        type: Boolean,
-        default: true,
       },
     },
     components: {
@@ -82,7 +65,6 @@
     data() {
       return {
         dialogVisible: true,
-        form: {},
       };
     },
     computed: {
@@ -106,9 +88,6 @@
         }
         return title;
       },
-    },
-    created() {
-      this.form = this.payForm;
     },
   };
 </script>

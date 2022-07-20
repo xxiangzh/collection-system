@@ -128,7 +128,15 @@
       },
       async load(row, treeNode, resolve) {
         row.resolve = resolve;
-        await getChildTable({ categoryId: row.id, categoryName: row.name, projectId: useProject().projectId }, resolve);
+        await getChildTable(
+          {
+            categoryId: row.id,
+            categoryName: row.name,
+            projectId: useProject().projectId,
+            orderBuzCode: row.orderBuzCode,
+          },
+          resolve
+        );
       },
     },
   };

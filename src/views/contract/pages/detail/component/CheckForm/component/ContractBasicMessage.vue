@@ -122,7 +122,14 @@
         dialogVisible: false,
         renterformData: {
           ref: null,
-          data: {},
+          data: {
+            name: '',
+            type: '',
+            mobile: '',
+            certType: '',
+            certNo: '',
+            renterCertAddress: '',
+          },
           rules: {
             mobile: [
               {
