@@ -126,7 +126,7 @@
             this.$message.success('支付成功');
             this.dialogPayShow = false;
             this.$emit('input', false);
-          }, 2000);
+          }, 3000);
         } catch (error) {
           loading.close();
         }

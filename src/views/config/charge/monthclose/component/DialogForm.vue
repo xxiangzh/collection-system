@@ -217,8 +217,11 @@
     display: flex;
     align-items: center;
     margin-top: 25px;
-    .el-transfer-panel__filter .el-input__inner {
-      border-radius: 0;
+    .el-transfer-panel__filter {
+      width: 93.6%;
+      .el-input__inner {
+        border-radius: 0;
+      }
     }
     .el-transfer-panel {
       width: 40%;
