@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="日志" lock-scroll class="normal-dialog arrearage" :visible.sync="dialogData.show" width="800px">
+  <el-dialog title="日志" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="800px">
     <elm-table
       border
       @pageChange="getTableList"

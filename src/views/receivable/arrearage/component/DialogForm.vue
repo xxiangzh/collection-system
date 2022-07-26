@@ -180,8 +180,8 @@
   };
 </script>
 
-<style lang="scss">
-  .arrearage {
+<style lang="scss" scoped>
+  :v-deep .arrearage {
     .el-dialog__body {
       position: relative;
     }

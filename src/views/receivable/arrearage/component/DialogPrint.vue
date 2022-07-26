@@ -7,14 +7,12 @@
     :visible.sync="dialogVisible"
     width="700px"
   >
-    <div class="link-dialog">
-      <div class="block">
-        <el-carousel trigger="click" height="150px">
-          <el-carousel-item v-for="item in 4" :key="item">
-            <h3 class="small">{{ item }}</h3>
-          </el-carousel-item>
-        </el-carousel>
-      </div>
+    <div class="block">
+      <el-carousel trigger="click" height="150px">
+        <el-carousel-item v-for="item in 4" :key="item">
+          <h3 class="small">{{ item }}</h3>
+        </el-carousel-item>
+      </el-carousel>
     </div>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">{{ isBatch ? '批量打印' : '打印' }}</el-button>

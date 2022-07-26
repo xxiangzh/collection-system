@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="预收明细" lock-scroll class="normal-dialog arrearage" :visible.sync="dialogData.show" width="800px">
+  <el-dialog title="预收明细" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="800px">
     <elm-table border :columns="columns" :data="tableData" :highlight-current-row="false" />
   </el-dialog>
 </template>
