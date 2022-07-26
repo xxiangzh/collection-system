@@ -151,7 +151,7 @@
   };
 </script>
 
-<style>
+<style lang="scss" scoped>
   .link-dialog {
     padding: 0px 30px 10px 30px;
   }
