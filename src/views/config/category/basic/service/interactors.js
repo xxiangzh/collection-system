@@ -22,7 +22,7 @@ export async function getChildTable({ categoryId, categoryName, projectId, order
     'feeProductList'
   );
   if (resolve) {
-    resolve(childTableTranslators(data, { categoryName, resolve }));
+    resolve(childTableTranslators(data, { categoryName, orderBuzCode }, resolve));
   }
 }
 

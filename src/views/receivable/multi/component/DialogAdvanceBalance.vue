@@ -98,7 +98,7 @@
           },
           {
             label: '收费项',
-            prop: 'accountName',
+            prop: 'productName',
             showOverflowTooltip: true,
           },
           {

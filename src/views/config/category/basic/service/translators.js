@@ -18,10 +18,10 @@ export function formTranslators(form) {
 /**
  * 清洗子类型表格数据
  * @data 表格数据
- * @categoryName 上级类型名称
+ * @parentData 上级数据
  * @resolve 局部挂在父节点方法
  */
-export function childTableTranslators(data, { categoryName, resolve }) {
+export function childTableTranslators(data, parentData, resolve) {
   return data.map((i) => ({
     ...i,
     ladderPrice: i.ladderPrice ? JSON.parse(i.ladderPrice) : [],
@@ -31,7 +31,7 @@ export function childTableTranslators(data, { categoryName, resolve }) {
           .join(',')
       : '',
     resolve,
-    categoryName,
+    ...parentData,
   }));
 }
 

@@ -44,7 +44,7 @@
       async init() {
         this.listTypeInfo.feesCategoriesList = await this.getSelectData({
           apiName: 'feeCategoriesList',
-          params: { orderBuzCode: '01' },
+          params: { orderBuzCode: '01,02' },
         });
       },
     },

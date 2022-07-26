@@ -49,9 +49,7 @@
     watch: {
       'dialogData.show': {
         handler(val) {
-          if (val) {
-            this.$set(this.form, 'feeType', 'ALL');
-          }
+          this.$set(this.form, 'feeType', val ? 'ALL' : '');
         },
       },
       'form.feeType': {
