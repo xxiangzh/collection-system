@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <!-- <el-button @click="handleAction('printBatch')">打印缴费通知单</el-button>
+    <!-- 
     <el-button @click="handleAction('WXPushBatch')">公众号推送</el-button>
     <el-button @click="handleAction('SMSPushBatch')">短信推送</el-button> -->
     <!-- <el-button @click="handleAction('SMSPushBatch')">导出</el-button> -->
