@@ -23,14 +23,17 @@ const urls = {
   detail: 'contract/common/overView2/contractOverViewDetail',
   // 预收余额退款
   withdraw: 'chr/advanceaccount/withdraw/contract',
+  // 反冲
+  recoil: 'recoil',
 };
 
 export default {
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
     });
   },
 };

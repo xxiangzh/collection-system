@@ -140,7 +140,7 @@
           },
           {
             label: '操作',
-            width: 120,
+            width: 160,
             render: (h, { row }) => {
               return (
                 <div>
@@ -159,6 +159,14 @@
                     on-click={() => this.$emit('action', 'advancePay', row)}
                   >
                     收预收款
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.basicRecoil}
+                    on-click={() => this.$emit('action', 'recoil', row)}
+                  >
+                    反冲
                   </el-button>
                 </div>
               );
