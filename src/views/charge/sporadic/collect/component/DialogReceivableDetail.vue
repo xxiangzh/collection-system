@@ -640,6 +640,16 @@
           border: 0px;
         }
       }
+      .waring-color {
+        color: #f55023;
+      }
+      .amount {
+        color: #1b355a;
+        span {
+          color: #f55023;
+          font-weight: bolder;
+        }
+      }
     }
     &-foot {
       display: flex;
