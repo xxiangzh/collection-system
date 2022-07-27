@@ -141,6 +141,7 @@
           invoiceAttachmentUrlsFileList: [],
           isCollection: false,
           isAutoRenew: false,
+          remindDays: 30,
         });
       },
       async getDetailForm() {

@@ -3,7 +3,6 @@
     <elm-table
       v-loading="isLoading"
       border
-      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -11,6 +10,8 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :max-height="tableHeight"
+      @pageChange="getTableData"
+      @selection-change="handleSelectionChange"
     />
   </div>
 </template>
@@ -26,6 +27,7 @@
       ...mapState({
         total: (state) => state.table.total,
         isLoading: (state) => state.common.isLoading,
+        keywords: (state) => state.common.keywords,
         tableData: (state) => state.table.tableData,
       }),
       params: {
@@ -37,7 +39,7 @@
         },
       },
       tableHeight() {
-        return this.$store.state.table.isExpand ? '550px' : '600px';
+        return this.$store.state.table.isExpand ? '560px' : '610px';
       },
     },
     data() {
@@ -97,6 +99,13 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      handleSelectionChange(rows) {
+        this.$emit('action', 'checked', {
+          selectData: rows,
+          isAll: this.tableData.length === rows.length,
+          params: this.tableData.length === rows.length ? this.keywords : undefined,
+        });
+      },
     },
   };
 </script>

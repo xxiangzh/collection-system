@@ -2,6 +2,7 @@
   <div>
     <search-form />
     <div class="table-content">
+      <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
@@ -12,6 +13,7 @@
 <script>
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
   import DialogPreview from './component/DialogPreview.vue';
   import DialogProduct from './component/DialogProduct.vue';
 
@@ -21,6 +23,7 @@
       pageTable,
       DialogPreview,
       DialogProduct,
+      pageOperation,
     },
     data() {
       return {
@@ -28,6 +31,7 @@
           show: false,
           data: {},
         },
+        dialogSelectData: {},
         previewData: {
           show: false,
         },
@@ -58,6 +62,50 @@
               },
             });
             window.open(url.href, '_blank');
+            break;
+          case 'batchPrint':
+            if (!this.dialogSelectData?.selectData?.length) {
+              this.$message.warning('请勾选需要打印的通知单');
+              return;
+            }
+            const params = {
+              type: 'RECEIPT',
+              fullPrintFlag: this.dialogSelectData.isAll,
+              noList: this.dialogSelectData.isAll
+                ? undefined
+                : this.dialogSelectData.selectData.map((item) => {
+                    return {
+                      no: item.no,
+                    };
+                  }),
+              ...this.dialogSelectData.params,
+            };
+            const urls = this.$router.resolve({
+              name: 'template',
+              query: {
+                params: JSON.stringify(params),
+                type: 'RECEIPT',
+                title: '电子收据',
+                autoPrint: true,
+                batchPrint: true,
+                api: 'receiptBatchPreview',
+              },
+            });
+            if (this.dialogSelectData.selectData.length >= 100) {
+              this.$confirm('打印数量过多，可能等待时间较长', '确认', {
+                customClass: 'danger-msg',
+                center: true,
+              })
+                .then(async () => {
+                  window.open(urls.href, '_blank');
+                })
+                .catch(() => {});
+            } else {
+              window.open(urls.href, '_blank');
+            }
+            break;
+          case 'checked':
+            this.dialogSelectData = value;
             break;
           case 'preview':
             this.previewData = {

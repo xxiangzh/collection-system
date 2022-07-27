@@ -68,14 +68,15 @@ export async function setPay(data) {
   });
 }
 
+// 批量打印
+export async function receiptBatchPreview(data) {
+  return request({
+    url: `${base}/open/electronicreceipt/batchprint`,
+    method: 'post',
+    data,
+  });
+}
 // 打印
-// export async function receiptPreview(data) {
-//   return request({
-//     url: `${base}/open/electronicreceipt/testprint`,
-//     method: 'post',
-//     data,
-//   });
-// }
 export async function receiptPreview(data) {
   return request({
     url: `${base}/open/electronicreceipt/preview`,

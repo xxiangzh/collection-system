@@ -9,6 +9,11 @@ export default {
   sendThis,
   COLUMNS: [
     {
+      type: 'selection',
+      width: '40px',
+      reserveSelection: true,
+    },
+    {
       label: '物业项目',
       prop: 'projectName',
       minWidth: 120,

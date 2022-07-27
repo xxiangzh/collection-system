@@ -96,6 +96,16 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     required: true,
   },
   {
+    label: '合同到期提醒',
+    value: 'remindDays',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'number',
+    },
+  },
+  {
     label: '备注',
     value: 'remark',
     type: 'input',

@@ -1,14 +1,36 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    ref="search"
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+    @init="init"
+  />
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
+
   export default {
     name: 'SearchForm',
     components: {},
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          buildingsList: [],
+          generateTypeList: [
+            {
+              label: '手动生成',
+              value: 'MANUAL',
+            },
+            {
+              label: '自动生成',
+              value: 'AUTO',
+            },
+          ],
+        },
         formData: {
           ref: null,
           data: {},
@@ -43,10 +65,60 @@
                 'value-format': 'yyyy-MM',
               },
             },
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
+            {
+              label: '生成方式',
+              value: 'generateMode',
+              type: 'select',
+              list: 'generateTypeList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
     },
-    methods: {},
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async init() {
+        this.getBuildingsList();
+      },
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'projectId':
+            this.getBuildingsList();
+            break;
+          default:
+            break;
+        }
+      },
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: useProject().projectId },
+        });
+        this.$refs.search.formData.data.buildingIdList = [];
+      },
+    },
   };
 </script>
