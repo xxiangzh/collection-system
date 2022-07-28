@@ -2,7 +2,7 @@
 const baseUrl = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return '';
+      return 'https://gateway.itianding.com';
     case 'uat':
       return 'https://bop-gateway-uat.itianding.com';
     case 'test':
