@@ -91,8 +91,10 @@
                 api: 'receiptBatchPreview',
               },
             });
-            if (this.dialogSelectData.selectData.length >= 100) {
-              this.$confirm('打印数量过多，可能等待时间较长', '确认', {
+            if (this.dialogSelectData.selectData.length > 1) {
+              const printNum = this.dialogSelectData.isAll ? this.total : this.dialogSelectData.selectData.length;
+              const text = `批量打印${printNum || 'x'}份${printNum >= 100 ? '，可能等待时间较长' : ''}`;
+              this.$confirm(text, '确认', {
                 customClass: 'danger-msg',
                 center: true,
               })
