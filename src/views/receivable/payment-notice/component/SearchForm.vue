@@ -34,8 +34,6 @@
         formData: {
           ref: null,
           data: {},
-          rules: {},
-          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
           fieldList: [
             {
               label: '计费对象',

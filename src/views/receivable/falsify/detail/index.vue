@@ -7,7 +7,7 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :listTypeInfo="listTypeInfo"></dialog-batch>
+    <!-- <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :listTypeInfo="listTypeInfo"></dialog-batch> -->
   </div>
 </template>
 
@@ -22,14 +22,14 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogBatch from './component/DialogBatch.vue';
+  // import DialogBatch from './component/DialogBatch.vue';
   import { fetch } from './service/interactors.js';
 
   export default {
     components: {
       pageTable,
       DialogForm,
-      DialogBatch,
+      // DialogBatch,
       pageOperation,
     },
     data() {
@@ -39,7 +39,7 @@
           data: {},
         },
         dialogShow: false,
-        dialogBatchShow: false,
+        // dialogBatchShow: false,
         uData: null,
 
         // ----------------------searchForm-data-------------------------------

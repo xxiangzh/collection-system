@@ -5,9 +5,9 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1200px"
+    width="1100px"
   >
-    <div class="link-dialog">
+    <div style="padding: 0px 30px 10px 30px">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="formData.data"
@@ -215,11 +215,11 @@
   };
 </script>
 
-<style lang="scss">
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-    .el-transfer-panel {
-      width: 440px;
+<style lang="scss" scoped>
+  ::v-deep .el-transfer-panel {
+    width: 440px;
+    &__filter {
+      width: 93%;
     }
   }
 </style>

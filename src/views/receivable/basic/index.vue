@@ -23,8 +23,6 @@
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
     <!-- 通知单 -->
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData.data"></dialog-preview>
-    <!-- 打印预览 -->
-    <!-- <dialog-print v-if="dialogPrintShow" v-model="dialogPrintShow" :update-row="uData"></dialog-print> -->
     <!-- 推送弹窗 -->
     <!-- <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form> -->
   </div>
@@ -47,7 +45,6 @@
   import { fetch } from './service/interactors.js';
 
   // import DialogForm from './component/DialogForm.vue';
-  // import DialogPrint from './component/DialogPrint.vue';
 
   export default {
     components: {
@@ -61,14 +58,12 @@
       DialogBatch,
       DialogPreview,
       // DialogForm,
-      // DialogPrint,
       pageOperation,
     },
     data() {
       return {
         dialogShow: false,
         dialogArrearageShow: false,
-        dialogPrintShow: false,
         dialogAdvanceShow: false,
         dialogLiquidatedShow: false,
         dialogReceivableShow: false,
@@ -191,12 +186,6 @@
           // case 'WXPushBatch':
           //   this.uData = { ...row, pushType: action };
           //   this.dialogShow = true;
-          //   break;
-          // case 'print':
-          // case 'printBatch':
-          //   this.dialogPrintShow = true;
-          //   this.uData = { ...row, printType: action };
-          //   console.log('批量打印');
           //   break;
           default:
             break;

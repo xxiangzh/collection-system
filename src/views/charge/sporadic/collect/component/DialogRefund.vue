@@ -3,7 +3,7 @@
     title="退款"
     @close="handleClick('cancel')"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog sporadic-collect-dialog"
     :visible.sync="dialogRefundShow"
     width="450px"
   >
@@ -350,6 +350,24 @@
         font-size: 16px;
       }
       .refund-dialog-amount {
+        color: #f55023;
+        font-weight: bolder;
+      }
+    }
+  }
+  .sporadic-collect-dialog {
+    .primary-color {
+      color: #2d73da;
+    }
+    .waring-color {
+      color: #f55023;
+    }
+    // .success-color {
+    //   color: rgb(38, 189, 183);
+    // }
+    .amount {
+      color: #1b355a;
+      span {
         color: #f55023;
         font-weight: bolder;
       }

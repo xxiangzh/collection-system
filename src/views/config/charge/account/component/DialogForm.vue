@@ -7,25 +7,23 @@
     :visible.sync="dialogVisible"
     width="455px"
   >
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="form"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :btnList="formData.btnList"
-        :list-type-info="listTypeInfo"
-        label-width="120px"
-        @handleClick="handleClick"
-        @handleEvent="handleChange"
-      >
-        <template v-slot:form-isEnabled>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
-            >{{ i.label }}
-          </el-radio>
-        </template>
-      </elm-form>
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      label-width="120px"
+      @handleClick="handleClick"
+      @handleEvent="handleChange"
+    >
+      <template v-slot:form-isEnabled>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+          >{{ i.label }}
+        </el-radio>
+      </template>
+    </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>

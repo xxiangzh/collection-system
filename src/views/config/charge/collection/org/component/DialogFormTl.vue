@@ -7,48 +7,46 @@
     :visible.sync="dialogVisible"
     width="450px"
   >
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="form"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :btnList="formData.btnList"
-        label-width="110px"
-        @handleClick="handleClick"
-      >
-        <template v-slot:form-rsaPubUrl>
-          <UploadFile
-            :limit="1"
-            accept=""
-            :acceptList="[]"
-            :fileList="rsaPubUrl"
-            @getFileList="
-              (val) => {
-                $set(form, 'rsaPubUrl', val[0].url);
-              }
-            "
-          >
-            <el-button size="small" type="primary">点击上传</el-button>
-          </UploadFile>
-        </template>
-        <template v-slot:form-rsaPfxUrl>
-          <UploadFile
-            :limit="1"
-            accept=""
-            :acceptList="[]"
-            :fileList="rsaPfxUrl"
-            @getFileList="
-              (val) => {
-                $set(form, 'rsaPfxUrl', val[0].url);
-              }
-            "
-          >
-            <el-button size="small" type="primary">点击上传</el-button>
-          </UploadFile>
-        </template>
-      </elm-form>
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      label-width="110px"
+      @handleClick="handleClick"
+    >
+      <template v-slot:form-rsaPubUrl>
+        <UploadFile
+          :limit="1"
+          accept=""
+          :acceptList="[]"
+          :fileList="rsaPubUrl"
+          @getFileList="
+            (val) => {
+              $set(form, 'rsaPubUrl', val[0].url);
+            }
+          "
+        >
+          <el-button size="small" type="primary">点击上传</el-button>
+        </UploadFile>
+      </template>
+      <template v-slot:form-rsaPfxUrl>
+        <UploadFile
+          :limit="1"
+          accept=""
+          :acceptList="[]"
+          :fileList="rsaPfxUrl"
+          @getFileList="
+            (val) => {
+              $set(form, 'rsaPfxUrl', val[0].url);
+            }
+          "
+        >
+          <el-button size="small" type="primary">点击上传</el-button>
+        </UploadFile>
+      </template>
+    </elm-form>
   </el-dialog>
 </template>
 

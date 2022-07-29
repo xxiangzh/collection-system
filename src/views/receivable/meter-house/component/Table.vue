@@ -127,7 +127,13 @@
             prop: 'currentPeriodUsage',
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
-              <span class={row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold ? 'warning-color' : ''}>
+              <span
+                class={
+                  this.status === '4' && row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold
+                    ? 'warning-color'
+                    : ''
+                }
+              >
                 {row[column.property]}
               </span>
             ),

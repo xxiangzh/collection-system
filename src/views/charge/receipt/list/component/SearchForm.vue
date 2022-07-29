@@ -1,14 +1,18 @@
 <template>
   <search-form-prefix
+    ref="search"
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @init="init"
   />
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { RECEIPT_STATUS } from '../constant/index';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
@@ -16,23 +20,33 @@
       return {
         listTypeInfo: {
           receiptList: RECEIPT_STATUS,
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           fieldList: [
             {
-              label: '收据号',
-              value: 'no',
-              type: 'input',
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
               },
             },
             {
-              label: '业务单据号',
-              value: 'businessNo',
-              className: 'el-form-label-110',
+              label: '收据号',
+              value: 'no',
               type: 'input',
               el: {
                 clearable: true,
@@ -80,6 +94,7 @@
       };
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
         switch (ev) {
           case 'createTime':
@@ -87,9 +102,22 @@
             this.$set(this.formData.data, 'createStartTime', createStartTime);
             this.$set(this.formData.data, 'createEndTime', createEndTime);
             break;
+          case 'projectId':
+            this.getBuildingsList();
+            break;
           default:
             break;
         }
+      },
+      async init() {
+        this.getBuildingsList();
+      },
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: useProject().projectId },
+        });
+        this.$refs.search.formData.data.buildingIdList = [];
       },
     },
   };

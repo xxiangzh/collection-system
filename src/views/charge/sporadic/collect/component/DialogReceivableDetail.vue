@@ -30,32 +30,17 @@
         label-width="auto"
         @handleClick="handleSearch"
       />
-      <el-row class="dialogReceivableDetail-table">
-        <el-col :span="10">
-          <elm-table
-            :columns="columns"
-            :data="tableData"
-            highlight-current-row
-            :showPagination="false"
-            @current-change="handleCurrentChange"
-            height="550"
-            row-key="receivableMonth"
-            class="dialogReceivableDetail-table-l"
-            ref="singleTable"
-            v-loading="loading"
-            @selection-change="handleSelectionChange"
-            @select="handleSelect"
-          />
-        </el-col>
-        <el-col :span="14">
-          <linkage-table
-            :tableData="activeRow.detailList"
-            :loading="loading"
-            @action="handleClick"
-            @customAmount="handleParentTable"
-          ></linkage-table>
-        </el-col>
-      </el-row>
+      <collect-table
+        ref="collectTableRef"
+        class="collect-table"
+        hideOperate
+        :tableData="tableData"
+        :columns="columns"
+        :loading="loading"
+        @checkedAmount="checkedAmount"
+        @handleCheckedRow="handleCheckedRow"
+        @action="handleClick"
+      />
       <div class="dialogReceivableDetail-foot">
         <div>
           <div>
@@ -86,7 +71,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import Big from 'big.js';
-  import LinkageTable from './LinkageTable.vue';
+  // import LinkageTable from './LinkageTable.vue';
+  import CollectTable from '@/components/CollectTable/index.vue';
   import { useProject } from '@/hooks/event/useProject';
 
   import { fetch } from '../service/interactors';
@@ -100,7 +86,8 @@
       },
     },
     components: {
-      LinkageTable,
+      CollectTable,
+      // LinkageTable,
     },
     data() {
       return {
@@ -236,53 +223,6 @@
         tableControl: 'left', // 左边表格控制选择框还是右边表格控制选择框
       };
     },
-    watch: {
-      multipleTable: {
-        handler() {
-          console.log(1, '1');
-          const getType = () => {
-            if (this.multipleTable.length === 0) {
-              return [];
-            }
-            let isAllBasic = true; // 全部基本费
-            let isNoBasic = true; // 全部没有基本费
-            let isAllPenalty = true; // 全部违约金
-            let isNoPenalty = true; // 全部没有违约金
-            this.multipleTable.forEach((row) => {
-              row.detailList
-                .filter((el) => {
-                  if (el.lineType === '基本费') {
-                    return !this.getStatusIsPay(el.productPayingAmount, el.productPendingAmount);
-                  } else {
-                    return !this.getStatusIsPay(el.penalPayingAmount, el.penalPendingAmount);
-                  }
-                })
-                .forEach((item) => {
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckBasic')) {
-                    item.isCheckBasic ? (isNoBasic = false) : (isAllBasic = false);
-                  }
-                  if (Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')) {
-                    item.isCheckPenalty ? (isNoPenalty = false) : (isAllPenalty = false);
-                  }
-                });
-            });
-            return [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty];
-          };
-          const [isAllBasic, isNoBasic, isAllPenalty, isNoPenalty] = getType();
-          console.log(isAllBasic, isNoBasic, isAllPenalty, isNoPenalty);
-          if (isAllBasic && isAllPenalty) {
-            this.payRange = 'ALL';
-          } else if (isAllBasic && isNoPenalty) {
-            this.payRange = 'BASE';
-          } else if (isAllPenalty && isNoBasic) {
-            this.payRange = 'PENAL';
-          } else {
-            this.payRange = 'CUSTOM';
-          }
-        },
-        deep: true,
-      },
-    },
     async created() {
       this.form = {
         ...this.form,
@@ -314,7 +254,8 @@
             const { billDetails, accountPayRequestParam } = await fetch(params, 'getReceivableMonthTotal');
             // this.tableData = billDetails;
             this.accountPayRequestParam = accountPayRequestParam;
-
+            this.$refs.collectTableRef.initFlag = false;
+            this.tableData = [];
             this.tableData = billDetails.map((i) => {
               const detailList = [];
               i.billItems.forEach((item) => {
@@ -324,13 +265,11 @@
                 detailList.push(
                   {
                     ...item,
-                    receivableMonth: i.receivableMonth,
                     lineType: '基本费',
                     isCheckBasic: !basicIsPay,
                   },
                   {
                     ...item,
-                    receivableMonth: i.receivableMonth,
                     lineType: '违约金',
                     isCheckPenalty: !penaltyIsPay,
                   }
@@ -343,19 +282,6 @@
               };
             });
 
-            if (this.tableData.length) {
-              this.$refs.singleTable.clearSelection();
-              if (init === 'init') {
-                // eslint-disable-next-line prefer-destructuring
-                this.activeRow = this.tableData[0];
-                this.$refs.singleTable.toggleAllSelection();
-              }
-              // 获取第一个详情table数据
-              const activeRow = this.tableData.find((i) => i.receivableMonth === this.activeRow.receivableMonth);
-              this.handleCurrentChange(activeRow ?? this.tableData[0] ?? {});
-            } else {
-              this.handleCurrentChange({});
-            }
             this.loading = false;
           },
           init === 'collect-refresh' ? 3000 : 0
@@ -369,8 +295,8 @@
               switch (val) {
                 case 'ALL':
                 case 'BASE':
-                  // item.isCheckBasic = true;
-                  item.isCheckBasic = true && !this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
+                  item.isCheckBasic =
+                    this.getFeeStatusStr(item.productPayingAmount, item.productPendingAmount, 'status') !== 'success';
                   break;
                 case 'PENAL':
                 case 'CUSTOM':
@@ -384,8 +310,8 @@
               switch (val) {
                 case 'ALL':
                 case 'PENAL':
-                  // item.isCheckPenalty = true;
-                  item.isCheckPenalty = true && !this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
+                  item.isCheckPenalty =
+                    this.getFeeStatusStr(item.penalPayingAmount, item.penalPendingAmount, 'status') !== 'success';
                   break;
                 case 'BASE':
                 case 'CUSTOM':
@@ -397,27 +323,23 @@
             }
           });
         });
-        this.handleParentTable();
+        // this.handleParentTable();
       },
 
-      // 计算统计当前勾选金额
-      countAmountChecked() {
-        let amount = 0;
-        this.tableData.forEach((item) => {
-          item.detailList.forEach((el) => {
-            if (el.isCheckBasic) {
-              amount = Big(amount)
-                .plus(el.productPendingAmount * 1)
-                .toNumber();
-            }
-            if (el.isCheckPenalty) {
-              amount = Big(amount)
-                .plus(el.penalPendingAmount * 1)
-                .toNumber();
-            }
-          });
-        });
-        this.amountTotalPending = amount;
+      getFeeStatusStr(paying, pending, key) {
+        let status = '';
+        let text = '';
+        if (Big(paying).toNumber()) {
+          status = 'success';
+          text = '支付中';
+        } else if (!Big(paying).toNumber() && !Big(pending).toNumber()) {
+          status = 'success';
+          text = '已缴';
+        } else {
+          status = 'error';
+          text = '待缴';
+        }
+        return key === 'text' ? text : status;
       },
 
       // 是否已缴
@@ -433,62 +355,6 @@
         return isPayed;
       },
 
-      handleParentTable() {
-        this.countAmountChecked();
-        this.tableData.forEach((item) => {
-          item.parentChecked = false;
-          item.parentChecked = item.detailList.some((el) => {
-            return el.isCheckBasic || el.isCheckPenalty;
-          });
-          this.tableControl = 'right';
-          this.$refs.singleTable.toggleRowSelection(item, item.parentChecked);
-          this.tableControl = 'left';
-        });
-      },
-      // 单选选择
-      async handleCurrentChange(row) {
-        // to do...val调了一次为null的情况
-        if (!row) return false;
-        this.activeRow = row;
-        this.setCurrent(this.activeRow);
-      },
-
-      // 设置行状态
-      setCurrent(row) {
-        this.$refs.singleTable.setCurrentRow(row);
-      },
-
-      // 左侧表格选中时，选中所有右侧表格
-      handleRightTableChecked(rows) {
-        if (this.tableControl !== 'right') {
-          // 当是左边表格选中时（为了区别右边控制左边继而控制右边的情况）
-          const ids = rows.map((i) => i.id);
-          this.tableData.forEach((row) => {
-            row.detailList.forEach((ev) => {
-              if (ev.lineType === '基本费') {
-                ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
-              } else {
-                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalPendingAmount);
-              }
-            });
-          });
-        }
-      },
-
-      // 多选
-      handleSelectionChange(rows) {
-        this.handleRightTableChecked(rows);
-        this.countAmountChecked();
-        this.multipleTable = rows;
-      },
-
-      // 勾选高亮当前行
-      handleSelect(rows, row) {
-        if (rows.map((el) => el.id).includes(row.id)) {
-          this.setCurrent(row);
-        }
-      },
-
       handleSearch() {
         const monthArray = this.formData.data.receivableMonthList;
         const monthList = this.formData.data.receivableMonthList ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
@@ -498,6 +364,14 @@
           };
         });
         this.getTableList('init', { ...this.formData.data, receivableMonthList });
+      },
+
+      handleCheckedRow(row) {
+        this.multipleTable = row;
+      },
+
+      checkedAmount(val) {
+        this.amountTotalPending = val;
       },
 
       getYearAndMonth(start, end) {
@@ -588,16 +462,11 @@
         this.$emit('input', false);
       },
       // 处理表单点击事件
-      handleClick(evName) {
+      handleClick(evName, row) {
         switch (evName) {
-          // case 'adjust':
-          //   this.uData = { ...row, ...this.form, type: 'adjust' };
-          //   this.dialogAdjustAmountShow = true;
-          //   break;
-          // case 'liquidated':
-          //   this.uData = { ...row, ...this.form, type: 'liquidated' };
-          //   this.dialogAdjustAmountShow = true;
-          //   break;
+          case 'payRange': // 当手动勾选表格时，将勾选状态改为自定义
+            this.payRange = row;
+            break;
           case 'cancel':
             this.$emit('input', false);
             break;
@@ -643,13 +512,6 @@
       .waring-color {
         color: #f55023;
       }
-      .amount {
-        color: #1b355a;
-        span {
-          color: #f55023;
-          font-weight: bolder;
-        }
-      }
     }
     &-foot {
       display: flex;
@@ -657,6 +519,13 @@
       border: 1px solid #dddddd;
       border-top: 0px solid #dddddd;
       padding: 15px 10px;
+      .amount {
+        color: #1b355a;
+        span {
+          color: #f55023;
+          font-weight: bolder;
+        }
+      }
     }
   }
   .dialog-liquidated {
