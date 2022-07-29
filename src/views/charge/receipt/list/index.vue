@@ -11,6 +11,7 @@
 </template>
 
 <script>
+  import { mapState } from 'vuex';
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
@@ -36,6 +37,11 @@
           show: false,
         },
       };
+    },
+    computed: {
+      ...mapState({
+        total: (state) => state.table.total,
+      }),
     },
     methods: {
       /**
