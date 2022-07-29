@@ -99,6 +99,8 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     label: '合同到期提醒',
     value: 'remindDays',
     type: 'input',
+    slot: 'append',
+    slotName: '天',
     required: true,
     el: {
       clearable: true,
