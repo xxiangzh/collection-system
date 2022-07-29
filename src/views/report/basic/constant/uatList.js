@@ -89,6 +89,14 @@ export default [
         label: '0404 应收已收欠收分栋分项汇总表',
         value: '/webroot/decision/v10/entry/access/247d9511-6ff4-470f-8a8e-e560a77879ec?width=1680&height=866',
       },
+      {
+        label: '0408 客户静态欠款账龄分析表',
+        value: '/webroot/decision/v10/entry/access/6d10fecd-0b7f-4414-88f1-32f4d2b70264?width=1554&height=866',
+      },
+      {
+        label: '0409 账龄及坏账计提表',
+        value: '/webroot/decision/v10/entry/access/95d6a620-51c3-4945-8b5d-0b3b77336851?width=1554&height=866',
+      },
     ],
   },
   {

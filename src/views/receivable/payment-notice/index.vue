@@ -2,6 +2,7 @@
   <div>
     <search-form />
     <div class="table-content">
+      <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
@@ -14,14 +15,17 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogPreview from './component/DialogPreview.vue';
+  import pageOperation from './component/Operation.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { formatTime } from '@/utils/util.js';
 
   export default {
+    name: 'paymentNotice',
     components: {
       pageTable,
       SearchForm,
       DialogPreview,
+      pageOperation,
     },
     data() {
       return {
@@ -31,6 +35,7 @@
         previewData: {
           show: false,
         },
+        dialogSelectData: {},
         uData: null,
       };
     },
@@ -38,6 +43,7 @@
       ...mapActions('isEnable', ['enableData']),
       /**
        * @print 打印
+       * @batchPrint 批量打印
        * @preview 预览
        * @detail 详情
        */
@@ -57,6 +63,49 @@
               },
             });
             window.open(url.href, '_blank');
+            break;
+          case 'batchPrint':
+            if (!this.dialogSelectData?.selectData?.length) {
+              this.$message.warning('请勾选需要打印的通知单');
+              return;
+            }
+            const params = {
+              fullPrintFlag: this.dialogSelectData.isAll,
+              noList: this.dialogSelectData.isAll
+                ? undefined
+                : this.dialogSelectData.selectData.map((item) => {
+                    return {
+                      no: item.paymentNoticeNo,
+                    };
+                  }),
+              ...this.dialogSelectData.params,
+            };
+            const urls = this.$router.resolve({
+              name: 'template',
+              query: {
+                params: JSON.stringify(params),
+                type: 'PAYMENT_NOTICE',
+                title: '收费通知单',
+                autoPrint: true,
+                batchPrint: true,
+                api: 'receiptBatchPreview',
+              },
+            });
+            if (this.dialogSelectData.selectData.length >= 100) {
+              this.$confirm('打印数量过多，可能等待时间较长', '确认', {
+                customClass: 'danger-msg',
+                center: true,
+              })
+                .then(async () => {
+                  window.open(urls.href, '_blank');
+                })
+                .catch(() => {});
+            } else {
+              window.open(urls.href, '_blank');
+            }
+            break;
+          case 'checked':
+            this.dialogSelectData = row;
             break;
           case 'preview':
             this.previewData = {
