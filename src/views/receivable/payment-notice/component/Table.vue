@@ -1,14 +1,7 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <!-- <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      已缴费通知单 <span>{{ statistData.payCount || 0 }}</span> 条，已缴费<span> {{ statistData.payAmount }}</span>
-      元，未缴费通知单 <span>{{ statistData.unPayCount || 0 }}</span> 条，未缴费<span> {{ statistData.unPayAmount }}</span>
-      元，
-    </div> -->
     <elm-table
       border
-      @pageChange="getTableList"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -16,6 +9,9 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="paymentNoticeNo"
+      @pageChange="getTableList"
+      @selection-change="handleSelectionChange"
     />
   </div>
 </template>
@@ -32,12 +28,7 @@
       ...mapState({
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
-        // statistData: (state) => ({
-        //   payAmount: state.statistics.statistData?.payAmount || 0,
-        //   payCount: state.statistics.statistData?.payCount || 0,
-        //   unPayAmount: state.statistics.statistData?.unPayAmount || 0,
-        //   unPayCount: state.statistics.statistData?.unPayCount || 0,
-        // }),
+        keywords: (state) => state.common.keywords,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -49,7 +40,7 @@
         },
       },
       tableHeight() {
-        return this.$store.state.table.isExpand ? '610px' : '660px';
+        return this.$store.state.table.isExpand ? '560px' : '610px';
       },
     },
     data() {
@@ -68,6 +59,13 @@
       async paymentNoticePushFn(row) {
         await fetch({ no: row.paymentNoticeNo }, 'paymentNoticePush');
         this.$message.success('推送成功');
+      },
+      handleSelectionChange(rows) {
+        this.$emit('action', 'checked', {
+          selectData: rows,
+          isAll: this.tableData.length === rows.length,
+          params: this.tableData.length === rows.length ? this.keywords : undefined,
+        });
       },
     },
   };
