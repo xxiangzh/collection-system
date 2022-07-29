@@ -90,6 +90,29 @@
     },
     watch: {
       status() {
+        const obj = {
+          label: '本期用量',
+          prop: 'currentPeriodUsage',
+          showOverflowTooltip: true,
+        };
+        const objIndex = this.columns.findIndex((v) => v.prop === 'currentPeriodUsage');
+        this.$set(
+          this.columns,
+          objIndex,
+          this.status === '4'
+            ? {
+                ...obj,
+                render: (h, { row, column }) => (
+                  <span
+                    class={row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold ? 'warning-color' : ''}
+                  >
+                    {row[column.property]}
+                  </span>
+                ),
+              }
+            : obj
+        );
+
         useSearch({ ...this.keywords, readingStatus: this.status });
         // this.$nextTick(() => {
         //   this.$refs.multipleTable.clearSelection();

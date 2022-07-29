@@ -5,20 +5,18 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="430px"
+    width="400px"
   >
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="formData.data"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :list-type-info="listTypeInfo"
-        :btnList="formData.btnList"
-        @handleClick="handleClick"
-        label-width="auto"
-      />
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="formData.data"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :list-type-info="listTypeInfo"
+      :btnList="formData.btnList"
+      @handleClick="handleClick"
+      label-width="auto"
+    />
   </el-dialog>
 </template>
 
@@ -92,18 +90,3 @@
     },
   };
 </script>
-
-<style>
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-  }
-  .table-row-add {
-    width: 100%;
-    padding: 8px 0;
-    background: rgba(45, 115, 218, 0.1);
-    color: #2d73da;
-    text-align: center;
-    margin-top: 10px;
-    cursor: pointer;
-  }
-</style>

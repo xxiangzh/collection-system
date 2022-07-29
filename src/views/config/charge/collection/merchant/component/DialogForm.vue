@@ -7,19 +7,17 @@
     :visible.sync="dialogVisible"
     width="450px"
   >
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="form"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :btnList="formData.btnList"
-        :list-type-info="listTypeInfo"
-        label-width="120px"
-        @handleClick="handleClick"
-      >
-      </elm-form>
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      label-width="120px"
+      @handleClick="handleClick"
+    >
+    </elm-form>
   </el-dialog>
 </template>
 

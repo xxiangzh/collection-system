@@ -7,7 +7,7 @@
     width="1150px"
     @close="handleClick('cancel')"
   >
-    <div class="link-dialog">
+    <div>
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -181,10 +181,7 @@
   };
 </script>
 
-<style lang="scss">
-  .link-dialog {
-    padding: 0px 30px 10px 30px;
-  }
+<style lang="scss" scoped>
   .adjust-form {
     display: flex;
     justify-content: left;

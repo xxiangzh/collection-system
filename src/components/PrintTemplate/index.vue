@@ -179,7 +179,7 @@
           this.loading = true;
           if (batchPrint) {
             const { data } = await this.apiList[api](
-              { ...JSON.parse(params) },
+              { ...JSON.parse(params), type },
               {
                 timeout: 180 * 1000,
                 retry: 0,
@@ -216,7 +216,7 @@
               this.htmlContent = htmlStr;
               setTimeout(() => {
                 window.print();
-                // window.close();
+                window.close();
               }, 500);
             }
           } else {

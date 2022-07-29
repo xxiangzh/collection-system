@@ -3,7 +3,7 @@
     @close="handleClick('cancel')"
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog arrearage"
+    class="normal-dialog"
     :visible.sync="dialogVisible"
     width="470px"
   >
@@ -180,8 +180,8 @@
   };
 </script>
 
-<style lang="scss">
-  .arrearage {
+<style lang="scss" scoped>
+  :v-deep .normal-dialog {
     .el-dialog__body {
       position: relative;
     }

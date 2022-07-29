@@ -9,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="id"
       :max-height="tableHeight"
       @pageChange="getTableData"
       @selection-change="handleSelectionChange"

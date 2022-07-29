@@ -73,6 +73,20 @@
           >{{ i.label }}</el-radio
         >
       </template>
+      <template v-slot:form-costWarnThreshold>
+        <div style="display: flex">
+          <el-input-number
+            v-model="form.costWarnThreshold"
+            placeholder="请输入预警用量"
+            :controls="false"
+            :clearable="true"
+            :style="{ width: '195px' }"
+            :precision="2"
+            :min="0"
+          />
+          <div style="margin: 0 10px">度/吨</div>
+        </div>
+      </template>
     </elm-form>
     <div :style="{ padding: '0 30px' }" v-if="isLadderShow"
       ><ladder v-model="form.ladderPrice" ref="ladder" @getPrices="(val) => (form.ladderPriceNum = val)" :disabled="disabled"
@@ -164,6 +178,7 @@
       }
       this.getFeeRulesList();
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
+      this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = this.form.isEnergy;
     },
     mounted() {
       this.invoiceToggleStatus(this.form.isInvoice);
@@ -266,7 +281,10 @@
           this.form.isEnergy
         );
       },
-      async changeIsEnergy() {
+      async changeIsEnergy(val) {
+        this.form.costWarnThreshold = undefined;
+        this.formData.ref.clearValidate('costWarnThreshold');
+        this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = val;
         await this.getFeeRulesList();
         this.form.feeRuleId = '';
         this.feeToggleStatus(this.form.feeRuleId);
