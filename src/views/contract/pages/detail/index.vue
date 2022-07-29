@@ -82,6 +82,9 @@
                 validator: (rule, value, callback) => {
                   !this.formData.data.rentDateMonth || !this.formData.data.rentDateDay
                     ? callback(new Error('请输入交租日期'))
+                    : !/^(0|[1-9][0-9]*)$/.test(this.formData.data.rentDateMonth) ||
+                      !/^(0|[1-9][0-9]*)$/.test(this.formData.data.rentDateDay)
+                    ? callback('交租日期必须为非负整数')
                     : callback();
                 },
                 required: true,
@@ -92,6 +95,24 @@
               {
                 required: true,
                 message: '请上传附件！',
+              },
+            ],
+            remindDays: [
+              {
+                pattern: /^(0|[1-9][0-9]*)$/,
+                message: '合同到期提醒必须为非负整数',
+              },
+            ],
+            rentCycle: [
+              {
+                pattern: /^(0|[1-9][0-9]*)$/,
+                message: '交租周期必须为非负整数',
+              },
+            ],
+            penalExceedDays: [
+              {
+                pattern: /^(0|[1-9][0-9]*)$/,
+                message: '开始计算违约金必须为非负整数',
               },
             ],
           },
