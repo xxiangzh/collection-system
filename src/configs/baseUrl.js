@@ -37,7 +37,7 @@ export const service = {
 export const unifiedURI = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return 'http://portal.itianding.com/';
+      return 'https://portal.itianding.com/';
     case 'uat':
       return 'http://portal-uat.itianding.com/';
     case 'test':
@@ -56,7 +56,7 @@ export const unifiedURI = () => {
 export const ownerMobileUrl = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return 'http://portal.itianding.com/';
+      return 'https://ownerapp.itianding.com/';
     case 'uat':
       return 'https://ownerapp-uat.itianding.com/';
     case 'test':
