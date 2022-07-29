@@ -84,7 +84,7 @@
                     ? callback(new Error('请输入交租日期'))
                     : !/^(0|[1-9][0-9]*)$/.test(this.formData.data.rentDateMonth) ||
                       !/^(0|[1-9][0-9]*)$/.test(this.formData.data.rentDateDay)
-                    ? callback('交租日期必须为非负整数')
+                    ? callback('交租日期需为整数')
                     : callback();
                 },
                 required: true,
@@ -100,19 +100,19 @@
             remindDays: [
               {
                 pattern: /^(0|[1-9][0-9]*)$/,
-                message: '合同到期提醒必须为非负整数',
+                message: '到期提醒天数录入需为整数',
               },
             ],
             rentCycle: [
               {
                 pattern: /^(0|[1-9][0-9]*)$/,
-                message: '交租周期必须为非负整数',
+                message: '交租周期需为整数',
               },
             ],
             penalExceedDays: [
               {
                 pattern: /^(0|[1-9][0-9]*)$/,
-                message: '开始计算违约金必须为非负整数',
+                message: '开始计算违约金天数需为整数',
               },
             ],
           },
