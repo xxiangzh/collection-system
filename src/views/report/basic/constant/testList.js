@@ -91,12 +91,12 @@ export default [
     label: '05 月明细',
     children: [
       {
-        label: '0502 客户分户分项月收款明细表',
-        value: '/webroot/decision/v10/entry/access/d161b44e-0990-4e6a-b477-31695c57097a?width=1479&height=468',
-      },
-      {
         label: '0501 客户历史欠款月分项明细表',
         value: '/webroot/decision/v10/entry/access/32d83aef-be1d-4ffe-b2e4-82e9ae2a15ae?width=1479&height=468',
+      },
+      {
+        label: '0502 客户分户分项月收款明细表',
+        value: '/webroot/decision/v10/entry/access/d161b44e-0990-4e6a-b477-31695c57097a?width=1479&height=468',
       },
       {
         label: '0508 分摊抄表月明细表',
