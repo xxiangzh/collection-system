@@ -88,7 +88,7 @@
                   onChange={() => this.handleChange(row)}
                 >
                   {this.feeList.map((item) => {
-                    return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
+                    return <el-option key={item.id} label={`${item.name}(${item.code})`} value={item.id}></el-option>;
                   })}
                 </el-select>
               ) : (
