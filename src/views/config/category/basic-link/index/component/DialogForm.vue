@@ -156,13 +156,9 @@
             label: '计费单价',
             prop: 'priceString',
             showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return row.editStatus ? (
-                <el-input size="mini" v-model={row.priceString} disabled />
-              ) : (
-                <span>{row.priceString}</span>
-              );
-            },
+            render: (h, { row }) => (
+              <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.ladderPriceNum : row.price) || '-'}</span>
+            ),
           },
           {
             label: '倍率',
