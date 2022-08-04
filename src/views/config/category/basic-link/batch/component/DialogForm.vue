@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="500px"
+    width="550px"
     top="30px"
   >
     <div class="batch-tree" v-loading="loading">
@@ -14,6 +14,33 @@
       </el-input>
       <div class="batch-tree-content">
         <el-tree :data="data" show-checkbox node-key="id" :props="defaultProps" :filter-node-method="filterNode" ref="tree">
+          <span class="custom-tree-node" slot-scope="{ data }">
+            <div class="display-flex" style="justify-content: space-between">
+              <div class="display-flex">
+                <div class="text-overflow" style="max-width: 150px" :style="{ marginRight: data.productId ? '5px' : '' }">{{
+                  data.name
+                }}</div>
+                <template v-if="data.productId && data.code"
+                  >(<div class="text-overflow" style="max-width: 100px">{{ data.code }}</div
+                  >)</template
+                >
+              </div>
+              <div style="color: #999; margin-right: 5px; font-size: 12px" v-if="data.productId">
+                {{
+                  data.feeRuleId === 4 && data.isLadderPrice
+                    ? data.priceString
+                      ? data.priceString
+                          .split('，')
+                          .map((i) => `￥${Number(i).toFixed(2)}`)
+                          .join(',')
+                      : ''
+                    : data.price
+                    ? `￥${data.price}`
+                    : ''
+                }}
+              </div>
+            </div>
+          </span>
         </el-tree>
       </div>
     </div>
@@ -88,7 +115,7 @@
   };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   .batch-tree {
     padding: 0px 40px 10px 40px;
     &-title {
@@ -101,5 +128,19 @@
       overflow-y: auto;
       margin-top: 15px;
     }
+  }
+  .el-tree-node__content {
+    width: 100%;
+  }
+  .custom-tree-node {
+    width: 100%;
+  }
+  .display-flex {
+    display: flex;
+    align-items: center;
+  }
+  .text-overflow {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 </style>

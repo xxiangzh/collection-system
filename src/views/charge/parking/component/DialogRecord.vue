@@ -48,6 +48,7 @@
         payChannelList: {},
         form: {
           chargeObjectType: 'PARK',
+          isParking: true,
         },
       };
     },
