@@ -87,6 +87,7 @@
                     type="text"
                     size="medium"
                     {...this.directives.print}
+                    disabled={!row.isEnabled}
                     on-click={() => this.$emit('action', 'print', row)}
                   >
                     打印

@@ -36,7 +36,25 @@ const actions = {
       const { apiName, params = '', format = true, alias = { label: 'name', value: 'id' }, keepRest = false } = payload;
       try {
         const { data } = await sApi[apiName](params);
-        const formatData = format ? formatObj(data, alias, keepRest) : data;
+        let formatData = data;
+        // 收费项格式统一处理
+        const feeListFormatApi = [
+          'relationRoomFeeList',
+          'productList',
+          'isRelationProductList',
+          'multiProductList',
+          'normalProductList',
+        ];
+        if (feeListFormatApi.includes(apiName)) {
+          formatData = data.map((item) => {
+            return {
+              ...item,
+              name: `${item.name} ${item.code ? `(${item.code})` : ''}`,
+            };
+          });
+        }
+        formatData = format ? formatObj(formatData, alias, keepRest) : formatData;
+
         if (selectConfig[apiName]) {
           const commitType = selectConfig[apiName]?.commit;
           commit(commitType, formatData);
