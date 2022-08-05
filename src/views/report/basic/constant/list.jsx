@@ -14,7 +14,7 @@ switch (currentEnv) {
     _list = import('./uatList')
     break;
   default:
-    _list = import('./testList')
+    _list = import('./productionList')
     break;
 }
 export const listPromise = _list
