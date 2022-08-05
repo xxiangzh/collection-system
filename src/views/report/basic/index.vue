@@ -62,7 +62,7 @@
         // 请求获取登录信息，并跨域请求模拟登录
         try {
           const { data } = await Api.portalApi({}, 'employeeMsg');
-          const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
+          const url = `https://report.shenzhenpoly.com/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
             timeout: 3000,
           });
