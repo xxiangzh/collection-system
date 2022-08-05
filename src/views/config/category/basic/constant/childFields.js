@@ -182,6 +182,22 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '数据来源',
+    value: 'fromProductId',
+    type: 'select',
+    list: 'fromProductList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '是否阶梯单价',
     value: 'isLadderPrice',
     type: 'slot',
@@ -204,6 +220,20 @@ export const FIELD_LIST = [
       precision: 2,
       controls: false,
       placeholder: '请输入计费单价',
+    },
+  },
+  {
+    label: '计费比例',
+    value: 'fromCalculateRatio',
+    type: 'inputNumber',
+    className: 'form-col-start-1',
+    required: true,
+    show: false,
+    el: {
+      clearable: true,
+      precision: 2,
+      controls: false,
+      placeholder: '请输入计费比例',
     },
   },
   {

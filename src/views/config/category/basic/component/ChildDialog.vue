@@ -137,6 +137,7 @@
           taxRateList: TAXRATE,
           unitList: [],
           orList: OR,
+          fromProductList: [],
         },
         form: {
           categoryId: '',
@@ -158,6 +159,8 @@
           unit: '',
           isEnabled: true,
           isEnergy: true,
+          fromProductId: '',
+          fromCalculateRatio: 1,
         },
         formData: {
           ref: 'form',
@@ -179,6 +182,10 @@
       this.getFeeRulesList();
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
       this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = this.form.isEnergy;
+      this.listTypeInfo.fromProductList = await this.getSelectData({
+        apiName: 'relationRoomFeeList',
+        params: { projectId },
+      });
     },
     mounted() {
       this.invoiceToggleStatus(this.form.isInvoice);
@@ -240,17 +247,12 @@
        * @val 值
        */
       feeToggleStatus(val) {
-        // 走表和按面积才显示计费单价
-        if ([1, 4, 5, 6, 7].includes(val / 1)) {
-          // this.formData.fieldList[13].show = true;
-          this.getItemFromList('price').show = true;
-        } else {
-          // this.formData.fieldList[13].show = false;
-          this.getItemFromList('price').show = true;
-        }
         // 走表才显示阶梯计价
-        // this.formData.fieldList[12].show = val === 4;
         this.getItemFromList('isLadderPrice').show = val === 4;
+        this.getItemFromList('fromCalculateRatio').show = val === 8;
+        this.getItemFromList('fromProductId').show = val === 8;
+        this.form.fromProductId = ''
+        this.form.fromCalculateRatio = val === 8 ? 1 : ''
       },
 
       // 通过value查询数组对象中的指定对象
