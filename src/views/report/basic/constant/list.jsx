@@ -1,5 +1,5 @@
 // iframe域名
-export const DOMAIN_NAME = 'http://report.itianding.com'
+export const DOMAIN_NAME = 'https://report.itianding.com'
 // 当前环境
 const currentEnv = import.meta.env.VITE_MODE_API_KEY
 let _list
@@ -14,7 +14,7 @@ switch (currentEnv) {
     _list = import('./uatList')
     break;
   default:
-    _list = import('./testList')
+    _list = import('./productionList')
     break;
 }
 export const listPromise = _list
