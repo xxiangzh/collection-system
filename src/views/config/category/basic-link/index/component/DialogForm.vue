@@ -163,7 +163,7 @@
             prop: 'priceString',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.ladderPriceNum : row.price) || '-'}</span>
+              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? row.priceString : row.price) || '-'}</span>
             ),
           },
           {

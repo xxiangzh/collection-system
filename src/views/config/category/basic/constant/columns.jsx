@@ -34,7 +34,7 @@ export const COLUMNS = [
     label: '计费单价',
     width: 100,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.ladderPriceNum : row.price) ?? '-'}</span>,
+    render: (h, { row }) => <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.priceString : row.price) ?? '-'}</span>,
   },
   {
     label: '是否允许托收',
