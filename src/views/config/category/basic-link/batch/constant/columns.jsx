@@ -89,6 +89,12 @@ export const LINK_OBJECT_COLUMN = [
     showOverflowTooltip: true,
   },
   {
+    label: '收费项编码',
+    prop: 'code',
+    showOverflowTooltip: true,
+    render: (h, { row, column }) => <span>{row[column.property] || '-'}</span>,
+  },
+  {
     label: '是否托收',
     prop: 'isCollection',
     showOverflowTooltip: true,
