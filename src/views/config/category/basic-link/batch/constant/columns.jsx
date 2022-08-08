@@ -92,23 +92,27 @@ export const LINK_OBJECT_COLUMN = [
     label: '收费项编码',
     prop: 'code',
     showOverflowTooltip: true,
+    width: '120',
     render: (h, { row, column }) => <span>{row[column.property] || '-'}</span>,
   },
   {
     label: '是否托收',
     prop: 'isCollection',
     showOverflowTooltip: true,
+    width: '80',
     render: (h, { row }) => <span>{OR[row.isCollection]?.label ?? '-'}</span>,
   },
   {
     label: '违约金比例',
     prop: 'penaltyRatio',
     showOverflowTooltip: true,
+    width: '100',
     render: (h, { row }) => <span>{multipliedByHundred(row.penaltyRatio)}%</span>,
   },
   {
     label: '计费方式',
     prop: 'feeRuleName',
+    width: '120',
     showOverflowTooltip: true,
   },
   {
