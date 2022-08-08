@@ -223,6 +223,18 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '计费单价',
+    value: 'ladderPriceNum',
+    type: 'input',
+    className: 'form-col-start-1',
+    required: true,
+    show: false,
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
     label: '计费比例',
     value: 'fromCalculateRatio',
     type: 'inputNumber',
@@ -234,18 +246,6 @@ export const FIELD_LIST = [
       precision: 2,
       controls: false,
       placeholder: '请输入计费比例',
-    },
-  },
-  {
-    label: '计费单价',
-    value: 'ladderPriceNum',
-    type: 'input',
-    className: 'form-col-start-1',
-    required: true,
-    show: false,
-    el: {
-      clearable: true,
-      disabled: true,
     },
   },
   {

@@ -170,26 +170,24 @@
       };
     },
     async created() {
-      this.form = deepClone({ ...this.form, ...this.updateRow });
-      this.form.feeRuleId = this.form.feeRuleId / 1 ? this.form.feeRuleId : '';
-      this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       const { projectId, projectName } = await useProject();
-      this.form.projectId = projectId;
-      this.form.projectName = projectName;
+      this.listTypeInfo.fromProductList = await this.getSelectData({
+        apiName: 'normalProductList',
+        params: { projectId, isEnergy: 1, feeRuleId: 4 },
+      });
+      this.form = deepClone({ ...this.form, ...this.updateRow });
+      this.feeToggleStatus(this.form.feeRuleId);
+      this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       if (!this.form.isInvoice) {
         this.form.taxRate = '';
       }
+      this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
       this.listTypeInfo.unitList = await useDictionary('CSTUT');
       this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = this.form.isEnergy;
-      this.listTypeInfo.fromProductList = await this.getSelectData({
-        apiName: 'relationRoomFeeList',
-        params: { projectId },
-      });
     },
     mounted() {
       this.invoiceToggleStatus(this.form.isInvoice);
-      this.feeToggleStatus(this.form.feeRuleId);
     },
     watch: {
       isLadderShow: {
@@ -248,11 +246,11 @@
        */
       feeToggleStatus(val) {
         // 走表才显示阶梯计价
-        this.getItemFromList('isLadderPrice').show = val === 4;
+        this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
-        this.form.fromProductId = ''
-        this.form.fromCalculateRatio = val === 8 ? 1 : ''
+        this.form.fromProductId = !this.updateRow?.isEdit ? '' : this.updateRow.fromProductId;
+        this.form.fromCalculateRatio = val === 8 ? (!this.updateRow?.isEdit ? 1 : this.updateRow.fromCalculateRatio) : '';
       },
 
       // 通过value查询数组对象中的指定对象
