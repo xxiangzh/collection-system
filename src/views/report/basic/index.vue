@@ -22,7 +22,7 @@
       <div style="height: calc(100vh - 150px); background: #fff; padding: 15px; width: 100%">
         <div style="font-size: 20px; margin-bottom: 15px; text-align: center">{{ iframeTitle }}</div>
         <iframe
-          :src="iframeUrl"
+          :src="`${iframeUrl}&id=${employeeData.id}&tenantId=${employeeData.tenantId}`"
           frameborder="0"
           width="100%"
           height="100%"
@@ -46,6 +46,7 @@
         iframeTitle: '',
         currentId: '',
         menuList: [],
+        employeeData: {},
       };
     },
     methods: {
@@ -62,6 +63,7 @@
         // 请求获取登录信息，并跨域请求模拟登录
         try {
           const { data } = await Api.portalApi({}, 'employeeMsg');
+          this.employeeData = data;
           const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
             timeout: 3000,
