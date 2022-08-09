@@ -30,16 +30,19 @@
           >{{ i.label }}</el-radio
         >
       </template>
-      <template v-slot:form-isCollection>
-        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isCollection" :label="i.value">{{
-          i.label
-        }}</el-radio>
+      <template
+        v-for="{ key, slotName } in ['isCollection', 'isAdjust', 'isLadderPrice'].map((i) => {
+          return { key: i, slotName: `form-${i}` };
+        })"
+        #[slotName]
+      >
+        <div :key="key">
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form[key]" :label="i.value">{{
+            i.label
+          }}</el-radio>
+        </div>
       </template>
-      <template v-slot:form-isLadderPrice>
-        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isLadderPrice" :label="i.value">{{
-          i.label
-        }}</el-radio>
-      </template>
+
       <!-- <template v-slot:form-price>
         <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
       </template> -->
@@ -81,7 +84,7 @@
             :controls="false"
             :clearable="true"
             :style="{ width: '195px' }"
-            :precision="2"
+            :precision="0"
             :min="0"
           />
           <div style="margin: 0 10px">度/吨</div>
@@ -138,6 +141,7 @@
           unitList: [],
           orList: OR,
           fromProductList: [],
+          meterTypeList: [],
         },
         form: {
           categoryId: '',
@@ -147,6 +151,7 @@
           isCollection: false,
           isInvoice: false,
           isLadderPrice: false,
+          isAdjust: false,
           ladderPrice: [],
           ladderPriceNum: '',
           name: '',
@@ -161,6 +166,7 @@
           isEnergy: true,
           fromProductId: '',
           fromCalculateRatio: 1,
+          meterType: undefined,
         },
         formData: {
           ref: 'form',
@@ -171,15 +177,13 @@
     },
     async created() {
       const { projectId, projectName } = await useProject();
-      this.listTypeInfo.fromProductList = await this.getSelectData({
-        apiName: 'normalProductList',
-        params: { projectId, isEnergy: 1, feeRuleId: 4 },
-      });
+      await this.getList();
       this.form = deepClone({
         ...this.form,
         ...this.updateRow,
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
       });
+      this.isEnergyShowField(this.form.isEnergy);
       this.feeToggleStatus(this.form.feeRuleId);
       this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       if (!this.form.isInvoice) {
@@ -187,8 +191,6 @@
       }
       this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
-      this.listTypeInfo.unitList = await useDictionary('CSTUT');
-      this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = this.form.isEnergy;
     },
     mounted() {
       this.invoiceToggleStatus(this.form.isInvoice);
@@ -203,6 +205,18 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async getList() {
+        const { projectId } = await useProject();
+        const fromProductList = this.getSelectData({
+          apiName: 'normalProductList',
+          params: { projectId, isEnergy: 1, feeRuleId: 4 },
+        });
+        const unitList = useDictionary('CSTUT');
+        const meterTypeList = useDictionary('METTP');
+        this.listTypeInfo.fromProductList = await fromProductList;
+        this.listTypeInfo.unitList = await unitList;
+        this.listTypeInfo.meterTypeList = await meterTypeList;
+      },
       /**
        * @handleEvent 处理表单change事件
        * @handleClick 处理表单点击事件
@@ -286,12 +300,19 @@
         );
       },
       async changeIsEnergy(val) {
-        this.form.costWarnThreshold = undefined;
-        this.formData.ref.clearValidate('costWarnThreshold');
-        this.formData.fieldList.find((i) => i.value === 'costWarnThreshold').show = val;
         await this.getFeeRulesList();
+        this.isEnergyShowField(val);
         this.form.feeRuleId = '';
         this.feeToggleStatus(this.form.feeRuleId);
+      },
+      // 根据isEnergy来显示对应表单
+      isEnergyShowField(val) {
+        console.log(val);
+        const showList = ['costWarnThreshold', 'meterType'];
+        showList.forEach((item) => {
+          this.form[item] = undefined;
+          this.getItemFromList(item).show = val;
+        });
       },
     },
   };
