@@ -250,9 +250,16 @@
                     this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy
                   }
                   v-model={row[column.property]}
+                  onInput={() => {
+                    const curValueArr = `${row[column.property]}`.split('.');
+                    if (curValueArr[1]?.length > 10) {
+                      this.$nextTick(() => {
+                        this.$set(row, column.property, Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`));
+                      });
+                    }
+                  }}
                   controls={false}
                   clearable={true}
-                  precision={2}
                   style={{ width: '100%' }}
                   max={100000000}
                 />
