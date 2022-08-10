@@ -238,6 +238,7 @@ export const FIELD_LIST = [
     value: 'price',
     type: 'inputNumber',
     className: 'form-col-start-1',
+    event: 'price',
     required: true,
     show: true,
     el: {

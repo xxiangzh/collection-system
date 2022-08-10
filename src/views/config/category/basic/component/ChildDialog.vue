@@ -178,12 +178,12 @@
     async created() {
       const { projectId, projectName } = await useProject();
       await this.getList();
+      this.isEnergyShowField(this.updateRow?.isEdit ? this.updateRow.isEnergy : this.form.isEnergy);
       this.form = deepClone({
         ...this.form,
         ...this.updateRow,
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
       });
-      this.isEnergyShowField(this.form.isEnergy);
       this.feeToggleStatus(this.form.feeRuleId);
       this.form.penaltyRatio = this.form.penaltyRatio ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       if (!this.form.isInvoice) {
@@ -222,8 +222,20 @@
        * @handleClick 处理表单点击事件
        */
       handleEvent(ev, value) {
-        if (ev === 'feeRule') {
-          this.feeToggleStatus(value);
+        switch (ev) {
+          case 'feeRule':
+            this.feeToggleStatus(value);
+            break;
+          case 'price':
+            const curValueArr = `${this.form[ev]}`.split('.');
+            if (curValueArr[1]?.length > 10) {
+              this.$nextTick(() => {
+                this.form.price = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
+              });
+            }
+            break;
+          default:
+            break;
         }
       },
       async handleClick(evName) {
