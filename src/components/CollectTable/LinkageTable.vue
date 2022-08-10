@@ -82,7 +82,11 @@
           <el-button
             v-if="scope.row.lineType === '基本费'"
             type="text"
-            :disabled="scope.row.productPayingAmount / 1 || !(scope.row.productPendingAmount / 1)"
+            :disabled="
+              scope.row.productPayingAmount / 1 ||
+              !(scope.row.productPendingAmount / 1) ||
+              (!btnCode.includes('IS_ADJUST') && !scope.row.isAdjust)
+            "
             @click="$emit('action', 'adjust', scope.row)"
             >调整</el-button
           >
@@ -120,7 +124,10 @@
     },
 
     data() {
-      return {};
+      const store = this.$store.state.menu?.buttonData || [];
+      return {
+        btnCode: store[this.$router.currentRoute.path]?.button || [],
+      };
     },
 
     mounted() {},

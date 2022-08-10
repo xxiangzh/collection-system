@@ -127,7 +127,7 @@
         dialogProgress: false,
         isProgressComplete: false,
         listTypeInfo: {
-          feeList: [],
+          feeList: {},
         },
         form: {
           productId: '',
@@ -164,11 +164,20 @@
         projectId,
         projectName,
       };
-      this.getTableList();
-      this.listTypeInfo.feeList = await this.getSelectData({
+      const pList = await this.getSelectData({
         apiName: 'productList',
         params: { projectId, queryIsRelation: true },
+        keepRest: true,
       }); // queryIsRelation 为true表示只查已关联的收费项
+      const store = this.$store.state.menu?.buttonData || [];
+      const btnCode = store[this.$router.currentRoute.path]?.button || [];
+      Object.keys(pList).forEach((item) => {
+        if (!(!btnCode.includes('IS_ADJUST') && !pList[item].isAdjust)) {
+          this.$set(this.listTypeInfo.feeList, item, pList[item]);
+        }
+      });
+      this.form.productId = Object.values(this.listTypeInfo.feeList)[0]?.value || '';
+      this.getTableList();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
