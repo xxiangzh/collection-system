@@ -61,7 +61,11 @@
       </el-table-column>
       <el-table-column label="调整后应收金额" min-width="100px" show-overflow-tooltip>
         <template slot-scope="scope">
-          <div>{{ scope.row.lineType === '基本费' ? scope.row.productPayableAmount : scope.row.penalPayableAmount }}</div>
+          <div>{{
+            scope.row.lineType === '基本费'
+              ? scope.row.productPayableAmount
+              : Big(scope.row.penalPayableAmount).minus(scope.row.penalDeductionAmount).toNumber().toFixed(2)
+          }}</div>
         </template>
       </el-table-column>
       <el-table-column label="已收金额" show-overflow-tooltip>
