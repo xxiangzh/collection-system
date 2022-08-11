@@ -161,6 +161,7 @@
                 await Api.baseApi(
                   {
                     ...this.formData.data,
+                    feeRuleId: 3,
                     penaltyRatio: this.Big(this.formData.data.penaltyRatio).div(100).toNumber(),
                   },
                   'addChild'
