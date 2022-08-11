@@ -230,7 +230,7 @@
             const curValueArr = `${this.form[ev]}`.split('.');
             if (curValueArr[1]?.length > 10) {
               this.$nextTick(() => {
-                this.form.price = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
+                this.form[ev] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
               });
             }
             break;
