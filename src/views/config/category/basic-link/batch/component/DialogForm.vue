@@ -17,27 +17,48 @@
           <span class="custom-tree-node" slot-scope="{ data }">
             <div class="display-flex" style="justify-content: space-between">
               <div class="display-flex">
-                <div class="text-overflow" style="max-width: 150px" :style="{ marginRight: data.productId ? '5px' : '' }">{{
+                <div class="text-overflow" style="max-width: 120px" :style="{ marginRight: data.productId ? '5px' : '' }">{{
                   data.name
                 }}</div>
                 <template v-if="data.productId && data.code"
-                  >(<div class="text-overflow" style="max-width: 100px">{{ data.code }}</div
+                  >(<div class="text-overflow" style="max-width: 70px">{{ data.code }}</div
                   >)</template
                 >
               </div>
-              <div style="color: #999; margin-right: 5px; font-size: 12px" v-if="data.productId">
-                {{
-                  data.feeRuleId === 4 && data.isLadderPrice
-                    ? data.priceString
-                      ? data.priceString
-                          .split('，')
-                          .map((i) => `￥${Number(i).toFixed(2)}`)
-                          .join(',')
-                      : ''
-                    : data.price
-                    ? `￥${data.price}`
-                    : ''
-                }}
+              <div
+                style="color: #999; margin-right: 5px; font-size: 12px; width: 30%; display: flex; justify-content: flex-end"
+                v-if="data.productId"
+              >
+                <el-tooltip effect="light" placement="right">
+                  <div slot="content">
+                    {{
+                      data.feeRuleId === 4 && data.isLadderPrice
+                        ? data.priceString
+                          ? data.priceString
+                              .split('，')
+                              .map((i) => `￥${Number(i)}`)
+                              .join(',')
+                          : ''
+                        : data.price
+                        ? `￥${data.price}`
+                        : ''
+                    }}
+                  </div>
+                  <div style="overflow: hidden; text-overflow: ellipsis">
+                    {{
+                      data.feeRuleId === 4 && data.isLadderPrice
+                        ? data.priceString
+                          ? data.priceString
+                              .split('，')
+                              .map((i) => `￥${Number(i)}`)
+                              .join(',')
+                          : ''
+                        : data.price
+                        ? `￥${data.price}`
+                        : ''
+                    }}
+                  </div>
+                </el-tooltip>
               </div>
             </div>
           </span>
@@ -133,7 +154,7 @@
     width: 100%;
   }
   .custom-tree-node {
-    width: 100%;
+    width: 87%;
   }
   .display-flex {
     display: flex;
