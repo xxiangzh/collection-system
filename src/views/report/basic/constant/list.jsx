@@ -1,6 +1,6 @@
 // iframe域名
 // 当前环境
-const currentEnv = import.meta.env.VITE_MODE_API_KEY
+export const currentEnv = import.meta.env.VITE_MODE_API_KEY
 let _list, _domain_name
 switch (currentEnv) {
   case 'production':
