@@ -36,7 +36,7 @@
 <script>
   import jsonp from 'fetch-jsonp';
   import { setFineToken } from '@/utils/auth';
-  import { DOMAIN_NAME, listPromise } from './constant/list.jsx';
+  import { DOMAIN_NAME, listPromise, currentEnv } from './constant/list.jsx';
   import Api from './service/api';
 
   export default {
@@ -64,7 +64,15 @@
         try {
           const { data } = await Api.portalApi({}, 'employeeMsg');
           this.employeeData = data;
-          const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${data.employeeNo}&fine_password=${data.systemUserPwd}&validity=-1`;
+          // 若当前环境为生产环境时，固定账号密码
+          if (currentEnv === 'production') {
+            this.employeeData = {
+              ...this.employeeData,
+              employeeNo: '21091702',
+              systemUserPwd: '7t1eubir',
+            };
+          }
+          const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
             timeout: 3000,
           });
