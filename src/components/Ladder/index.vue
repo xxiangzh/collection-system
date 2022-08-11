@@ -130,6 +130,12 @@
         deep: true,
         immediate: true,
       },
+      data: {
+        handler(val) {
+          this.$emit('input', val);
+        },
+        deep: true,
+      },
     },
     methods: {
       async handleAdd() {
