@@ -279,7 +279,11 @@
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
-        this.form.fromProductId = !this.updateRow?.isEdit ? '' : this.updateRow.fromProductId;
+        this.form.fromProductId = !this.updateRow?.isEdit
+          ? ''
+          : this.updateRow.fromProductId / 1
+          ? this.updateRow.fromProductId
+          : '';
         this.form.fromCalculateRatio = val === 8 ? (!this.updateRow?.isEdit ? 1 : this.updateRow.fromCalculateRatio) : '';
       },
 

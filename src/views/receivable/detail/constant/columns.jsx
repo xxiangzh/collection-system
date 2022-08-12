@@ -49,7 +49,7 @@ export const COLUMNS = [
             .join(',')
         );
       } else {
-        return h('span', {}, (row.price / 1) || '-');
+        return h('span', {}, row.price+'' || '-');
       }
     },
   },

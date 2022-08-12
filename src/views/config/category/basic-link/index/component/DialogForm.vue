@@ -106,7 +106,7 @@
             label: '收费项编码',
             prop: 'code',
             width: 190,
-            render: (h, { row }) => <span>{row.code || '-'}</span>
+            render: (h, { row }) => <span>{row.code || '-'}</span>,
           },
           {
             label: '仪表号',
@@ -169,7 +169,7 @@
             prop: 'priceString',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? row.priceString : row.price) || '-'}</span>
+              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>
             ),
           },
           {
