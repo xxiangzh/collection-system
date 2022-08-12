@@ -77,18 +77,18 @@
                     disabled={!row.isEnabled}
                     onChange={(v) => this.handleUpdateRow(v, row)}
                   ></el-switch>
-                  <el-button
-                    type="text"
-                    size="small"
-                    style="margin-left: 15px;"
-                    disabled={!row.billCode || !row.isEnabled}
-                    onClick={() => {
-                      this.$emit('action', 'code', { ...row, flag: 'billCode' });
-                    }}
-                  >
-                    下载
-                  </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="small"
+                //   style="margin-left: 15px;"
+                //   disabled={!row.billCode || !row.isEnabled}
+                //   onClick={() => {
+                //     this.$emit('action', 'code', { ...row, flag: 'billCode' });
+                //   }}
+                // >
+                //   下载
+                // </el-button>
               );
             },
           },
@@ -102,24 +102,24 @@
                     disabled={!row.isEnabled}
                     onChange={(v) => this.handleUpdateRow(v, row)}
                   ></el-switch>
-                  <el-button
-                    type="text"
-                    size="small"
-                    style="margin-left: 15px;"
-                    disabled={!row.parkMonthCardCode || !row.isEnabled}
-                    onClick={() => {
-                      this.$emit('action', 'code', { ...row, flag: 'parkMonthCardCode' });
-                    }}
-                  >
-                    下载
-                  </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="small"
+                //   style="margin-left: 15px;"
+                //   disabled={!row.parkMonthCardCode || !row.isEnabled}
+                //   onClick={() => {
+                //     this.$emit('action', 'code', { ...row, flag: 'parkMonthCardCode' });
+                //   }}
+                // >
+                //   下载
+                // </el-button>
               );
             },
           },
           {
             label: '临停码',
-            render: (h, { row, column }) => {
+            render: (h, { row }) => {
               return (
                 <div>
                   <el-switch
@@ -127,19 +127,19 @@
                     disabled={!row.isEnabled}
                     onChange={(v) => this.handleUpdateRow(v, row)}
                   ></el-switch>
-                  <el-button
-                    type="text"
-                    size="small"
-                    style="margin-left: 15px;"
-                    disabled={!row.parkTempCode || !row.isEnabled}
-                    onClick={() => {
-                      console.log(column, 'column');
-                      this.$emit('action', 'code', { ...row, flag: 'parkTempCode' });
-                    }}
-                  >
-                    下载
-                  </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="small"
+                //   style="margin-left: 15px;"
+                //   disabled={!row.parkTempCode || !row.isEnabled}
+                //   onClick={() => {
+                //     console.log(column, 'column');
+                //     this.$emit('action', 'code', { ...row, flag: 'parkTempCode' });
+                //   }}
+                // >
+                //   下载
+                // </el-button>
               );
             },
           },
@@ -153,18 +153,18 @@
                     disabled={!row.isEnabled}
                     onChange={(v) => this.handleUpdateRow(v, row)}
                   ></el-switch>
-                  <el-button
-                    type="text"
-                    size="small"
-                    style="margin-left: 15px;"
-                    disabled={!row.exclusiveLotCode || !row.isEnabled}
-                    onClick={() => {
-                      this.$emit('action', 'code', { ...row, flag: 'exclusiveLotCode' });
-                    }}
-                  >
-                    下载
-                  </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="small"
+                //   style="margin-left: 15px;"
+                //   disabled={!row.exclusiveLotCode || !row.isEnabled}
+                //   onClick={() => {
+                //     this.$emit('action', 'code', { ...row, flag: 'exclusiveLotCode' });
+                //   }}
+                // >
+                //   下载
+                // </el-button>
               );
             },
           },
@@ -178,18 +178,18 @@
                     disabled={!row.isEnabled}
                     onChange={(v) => this.handleUpdateRow(v, row)}
                   ></el-switch>
-                  <el-button
-                    type="text"
-                    size="small"
-                    style="margin-left: 15px;"
-                    disabled={!row.meterReadingCode || !row.isEnabled}
-                    onClick={() => {
-                      this.$emit('action', 'code', { ...row, flag: 'meterReadingCode' });
-                    }}
-                  >
-                    下载
-                  </el-button>
                 </div>
+                // <el-button
+                //   type="text"
+                //   size="small"
+                //   style="margin-left: 15px;"
+                //   disabled={!row.meterReadingCode || !row.isEnabled}
+                //   onClick={() => {
+                //     this.$emit('action', 'code', { ...row, flag: 'meterReadingCode' });
+                //   }}
+                // >
+                //   下载
+                // </el-button>
               );
             },
           },

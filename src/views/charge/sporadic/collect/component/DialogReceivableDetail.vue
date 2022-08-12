@@ -417,7 +417,7 @@
               // 向unPayOrderList中添加 receivableMonth和productId
               const newPayOrders = item.unPayOrderList.map((v) => {
                 return {
-                  receivableMonth: item.receivableMonth,
+                  receivableMonth: el.receivableMonth,
                   productId: item.productId,
                   ...v,
                 };
@@ -443,7 +443,7 @@
               payPenals.push({
                 penalPendingAmount: item.penalPendingAmount,
                 productId: item.productId,
-                receivableMonth: item.receivableMonth,
+                receivableMonth: el.receivableMonth,
                 relationOrderId: item.relationOrderId,
               });
               delete item.penalPaidAmount_after;
