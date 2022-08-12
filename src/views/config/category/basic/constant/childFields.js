@@ -1,6 +1,6 @@
 const price = (rule, value, callback) => {
-  if (value <= 0) {
-    return callback(new Error('计费单价必须大于0'));
+  if (value < 0) {
+    return callback(new Error('计费单价不能为负数'));
   }
   callback();
 };
@@ -151,11 +151,36 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '是否允许调整',
+    value: 'isAdjust',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '关联仪表',
     value: 'isEnergy',
     type: 'slot',
     required: true,
     className: 'form-col-start-1',
+  },
+  {
+    label: '仪表类型',
+    value: 'meterType',
+    type: 'select',
+    list: 'meterTypeList',
+    required: true,
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
   },
   {
     label: '预警用量',
@@ -182,6 +207,22 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '数据来源',
+    value: 'fromProductId',
+    type: 'select',
+    list: 'fromProductList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '是否阶梯单价',
     value: 'isLadderPrice',
     type: 'slot',
@@ -197,11 +238,11 @@ export const FIELD_LIST = [
     value: 'price',
     type: 'inputNumber',
     className: 'form-col-start-1',
+    event: 'price',
     required: true,
     show: true,
     el: {
       clearable: true,
-      precision: 2,
       controls: false,
       placeholder: '请输入计费单价',
     },
@@ -216,6 +257,20 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       disabled: true,
+    },
+  },
+  {
+    label: '计费比例',
+    value: 'fromCalculateRatio',
+    type: 'inputNumber',
+    className: 'form-col-start-1',
+    required: true,
+    show: false,
+    el: {
+      clearable: true,
+      precision: 2,
+      controls: false,
+      placeholder: '请输入计费比例',
     },
   },
   {

@@ -103,6 +103,12 @@
             },
           },
           {
+            label: '收费项编码',
+            prop: 'code',
+            width: 190,
+            render: (h, { row }) => <span>{row.code || '-'}</span>
+          },
+          {
             label: '仪表号',
             prop: 'subMeterNo',
             showOverflowTooltip: true,

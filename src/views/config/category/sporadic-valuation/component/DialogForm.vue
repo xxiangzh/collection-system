@@ -2,7 +2,7 @@
   <el-dialog
     :title="title"
     lock-scroll
-    class="normal-dialog sporadic-valuation"
+    class="normal-dialog"
     :visible.sync="dialogVisible"
     width="632px"
     @close="handleClick('cancel')"
@@ -16,6 +16,7 @@
       @handleClick="handleClick"
       @handleEvent="handleEvent"
       label-width="120px"
+      class="sporadic-valuation"
     >
       <!-- style="width: 500px" -->
       <template v-slot:form-isEnabled>
@@ -24,7 +25,14 @@
         }}</el-radio>
       </template>
       <template v-slot:form-price>
-        <el-input placeholder="请输入内容" v-model="formData.data.price" class="input-with-select">
+        <div style="display: flex; align-items: center">
+          <el-input-number
+            placeholder="请输入内容"
+            :controls="false"
+            v-model="formData.data.price"
+            @change="handleEvent('price')"
+            class="input-with-select"
+          />
           <el-select v-model="formData.data.unit" slot="append" placeholder="请选择" class="dialog-select">
             <el-option
               v-for="(item, index) in selectList.unitList"
@@ -33,7 +41,7 @@
               :value="item.value"
             ></el-option>
           </el-select>
-        </el-input>
+        </div>
       </template>
       <template v-slot:form-ladderPrice>
         <div class="ladder-price" :style="{ padding: '0 30px' }"
@@ -87,7 +95,7 @@
             categoryId: undefined, // 收费类别
             productId: undefined, // 收费项
             valuationType: 'FIXED', // 收费项
-            price: '', // 单价
+            price: undefined, // 单价
             unit: undefined, // 单位
             isEnabled: true, // 是否启用
             ladderPrice: [], // 阶梯价格
@@ -108,6 +116,7 @@
     watch: {
       'formData.data.valuationType': {
         handler(val) {
+          this.$nextTick(() => this.formData.ref.clearValidate());
           if (val !== 'LADDER') {
             this.formData.data.ladderPrice = [];
           }
@@ -142,18 +151,33 @@
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
         // 解决重新进入显示阶梯图bug
         this.changeItemShow(this.formData.data.valuationType, FORM_FIELD_LIST);
+        this.formData.data.unit = Object.values(this.selectList.unitList)[0].value;
       },
 
       async handleEvent(ev, value) {
-        if (ev === 'categoryEvent') {
-          this.selectList.productList = await getProductList({
-            categoryId: this.formData.data.categoryId,
-            // isEnabled: true,
-            isIncludeDisabled: false,
-          });
-          this.formData.data.productId = undefined;
-        } else if (ev === 'valuationTypeEvent') {
-          this.changeItemShow(value, FORM_FIELD_LIST);
+        switch (ev) {
+          case 'categoryEvent':
+            this.selectList.productList = await getProductList({
+              categoryId: this.formData.data.categoryId,
+              // isEnabled: true,
+              isIncludeDisabled: false,
+            });
+            this.formData.data.productId = undefined;
+            break;
+          case 'valuationTypeEvent':
+            this.changeItemShow(value, FORM_FIELD_LIST);
+            break;
+          case 'price':
+          case 'minAmount':
+            const curValueArr = `${this.formData.data[ev]}`.split('.');
+            if (curValueArr[1]?.length > 10) {
+              this.$nextTick(() => {
+                this.formData.data[ev] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
+              });
+            }
+            break;
+          default:
+            break;
         }
       },
 
@@ -172,25 +196,25 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            await this.formData.ref.validate();
-            // if (valid) {
-            this.$refs.ladder ? await this.$refs.ladder.validate() : '';
-            const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
-            const paramData = {
-              params: {
-                ...this.formData.data,
-                ladderPrice,
-              },
-              typeName: 'config-sporadic-valuation',
-            };
-            if (this.updateRow?.isEdit) {
-              await this.handleUpdate(paramData);
-            } else {
-              await this.handleSave(paramData);
-            }
-            this.$emit('input', false);
-            // }
-            // });
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                this.$refs.ladder ? await this.$refs.ladder.validate() : '';
+                const ladderPrice = JSON.stringify(this.formData.data.ladderPrice);
+                const paramData = {
+                  params: {
+                    ...this.formData.data,
+                    ladderPrice,
+                  },
+                  typeName: 'config-sporadic-valuation',
+                };
+                if (this.updateRow?.isEdit) {
+                  await this.handleUpdate(paramData);
+                } else {
+                  await this.handleSave(paramData);
+                }
+                this.$emit('input', false);
+              }
+            });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
@@ -203,43 +227,43 @@
     },
   };
 </script>
-<style lang="scss">
-  .sporadic-valuation {
-    .elm-form {
-      .el-form-item {
-        &__content {
-          .el-input,
-          .el-select,
-          .el-textarea,
-          .el-cascader {
-            width: 100%;
-          }
-          .el-input-number {
-            .el-input {
-              width: inherit;
-            }
-          }
+<style lang="scss" scoped>
+  ::v-deep .elm-form.sporadic-valuation {
+    .el-form-item {
+      &__content {
+        .el-input,
+        .el-select,
+        .el-textarea,
+        .el-cascader {
+          width: 100%;
         }
+        // .el-input-number {
+        //   .el-input {
+        //     width: inherit;
+        //   }
+        // }
       }
-      .input-with-select {
-        .el-input-group__append {
-          width: 50%;
-          .dialog-select {
-            width: 128%;
-          }
-        }
-      }
-      .el-input-number.is-without-controls {
-        width: 40px;
-        margin-right: 6px;
-      }
-      .ladder-price {
-        .el-form-item__content {
-          margin-left: 0px !important;
+    }
+    .input-with-select {
+      .el-input-group__append {
+        width: 50%;
+        .dialog-select {
+          width: 128%;
         }
       }
     }
+    .el-input-number.is-without-controls {
+      width: 100%;
+      margin-right: 6px;
+      line-height: inherit;
+    }
+    .ladder-price {
+      .el-form-item__content {
+        margin-left: 0px !important;
+      }
+    }
   }
+
   // .normal-dialog {
   // }
 </style>

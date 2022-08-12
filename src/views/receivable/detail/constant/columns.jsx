@@ -45,11 +45,11 @@ export const COLUMNS = [
           'span',
           {},
           JSON.parse(row.price)
-            .map((el) => (el.price / 1).toFixed(2))
+            .map((el) => (el.price / 1))
             .join(',')
         );
       } else {
-        return h('span', {}, (row.price / 1).toFixed(2) || '-');
+        return h('span', {}, (row.price / 1) || '-');
       }
     },
   },
