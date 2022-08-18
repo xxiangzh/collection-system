@@ -29,6 +29,7 @@
           ref="collectTableRef"
           :tableData="tableData"
           :loading="loading"
+          :columnsDetail="columnsDetailMulti"
           @checkedAmount="checkedAmount"
           @handleCheckedRow="handleCheckedRow"
           @action="handleClick"
@@ -83,6 +84,7 @@
   import DialogPayType from './DialogPayType.vue';
   import CollectTable from '@/components/CollectTable/index.vue';
   import { fetch } from '../service/interactors';
+  import { columnsDetailMulti } from '@/components/CollectTable/columns.jsx';
 
   export default {
     name: 'DialogForm',
@@ -99,6 +101,7 @@
     },
     data() {
       return {
+        columnsDetailMulti,
         dialogVisible: true,
         dialogPayShow: false,
         dialogAdjustAmountShow: false,
