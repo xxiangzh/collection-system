@@ -14,6 +14,13 @@
     />
     <!-- 合同应收详情 -->
     <dialog-detail :dialogData="dialogDetailData" />
+
+    <!-- 汇总明细 -->
+    <DialogReceivableDetail
+      v-if="dialogReceivableShow"
+      v-model="dialogReceivableShow"
+      :update-row="uData"
+    ></DialogReceivableDetail>
   </div>
 </template>
 
@@ -23,6 +30,7 @@
   import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogAdvancePay from './component/DialogAdvancePay.vue';
+  import DialogReceivableDetail from './component/DialogReceivableDetail.vue';
 
   export default {
     components: {
@@ -31,6 +39,7 @@
       DialogAdvanceBalance,
       DialogDetail,
       DialogAdvancePay,
+      DialogReceivableDetail,
     },
     data() {
       const dialogOBJ = {};
@@ -44,6 +53,7 @@
       });
       return {
         ...dialogOBJ,
+        dialogReceivableShow: false,
       };
     },
     methods: {
@@ -60,12 +70,14 @@
             break;
           // 合同应收详情
           case 'detail':
-            this.dialogDetailData = {
+            this.uData = { ...value, type: 'detail' };
+            this.dialogReceivableShow = true;
+            /* this.dialogDetailData = {
               type,
               show: true,
               data: value,
               title: '合同应收详情',
-            };
+            }; */
             break;
           // 收预收款
           case 'advancePay':
