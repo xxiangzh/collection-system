@@ -1,65 +1,64 @@
 <template>
-  <el-dialog
-    @close="handleClick('cancel')"
-    :title="dialogTitle"
-    lock-scroll
-    class="normal-dialog dialogReceivableDetail"
-    :visible.sync="dialogVisible"
-    width="90%"
-    top="30px"
-  >
-    <div>
-      <div class="project mb-15 flex-between">
-        <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-        <!-- <el-button @click="handleBatchMinus" v-if="isShowAmount" :disabled="liquidatedTotal <= 0 || amountTotalPending === 0"
-          >批量减免违约金</el-button
-        > -->
-      </div>
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="formData.data"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :list-type-info="listTypeInfo"
-        :btnList="formData.btnList"
-        inline
-        label-position="left"
-        label-width="auto"
-        @handleClick="handleSearch"
-      />
-      <collect-table
-        ref="collectTableRef"
-        :tableData="tableData"
-        :columns="columns"
-        :loading="loading"
-        @checkedAmount="checkedAmount"
-        @handleCheckedRow="handleCheckedRow"
-        @action="handleClick"
-      />
-      <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
-        <div>
+  <div>
+    <el-dialog
+      @close="handleClick('cancel')"
+      :title="dialogTitle"
+      lock-scroll
+      class="normal-dialog dialogReceivableDetail"
+      :visible.sync="dialogVisible"
+      width="90%"
+      top="30px"
+    >
+      <div>
+        <div class="project mb-15 flex-between">
+          <div>{{ form.projectName }}-{{ form.chargeObjectName }}</div>
+        </div>
+        <elm-form
+          :ref-obj.sync="formData.ref"
+          :data="formData.data"
+          :field-list="formData.fieldList"
+          :rules="formData.rules"
+          :list-type-info="listTypeInfo"
+          :btnList="formData.btnList"
+          inline
+          label-position="left"
+          label-width="auto"
+          @handleClick="handleSearch"
+        />
+        <collect-table
+          ref="collectTableRef"
+          :tableData="tableData"
+          :loading="loading"
+          @checkedAmount="checkedAmount"
+          @handleCheckedRow="handleCheckedRow"
+          @action="handleClick"
+        />
+        <div class="dialogReceivableDetail-foot" v-if="isShowAmount">
           <div>
-            <el-radio-group v-model="payRange" @change="handlePayRange">
-              <el-radio label="ALL">全部</el-radio>
-              <el-radio label="BASE" :disabled="disabledRange === 'Basic' || disabledRange === 'Both'">全部基本费</el-radio>
-              <el-radio label="PENAL" :disabled="disabledRange === 'Penalty' || disabledRange === 'Both'">全部违约金</el-radio>
-              <el-radio label="CUSTOM">自定义</el-radio>
-            </el-radio-group>
+            <div>
+              <el-radio-group v-model="payRange" @change="handlePayRange">
+                <el-radio label="ALL">全部</el-radio>
+                <el-radio label="BASE" :disabled="disabledRange === 'Basic' || disabledRange === 'Both'">全部基本费</el-radio>
+                <el-radio label="PENAL" :disabled="disabledRange === 'Penalty' || disabledRange === 'Both'">全部违约金</el-radio>
+                <el-radio label="CUSTOM">自定义</el-radio>
+              </el-radio-group>
+            </div>
+            <div class="amount mt-10">
+              <ul class="dialogReceivableDetail-amount">
+                <li
+                  >合计：<span>{{ amountTotalPending }}</span
+                  >元</li
+                >
+              </ul>
+            </div>
           </div>
-          <div class="amount mt-10">
-            <ul class="dialogReceivableDetail-amount">
-              <li
-                >合计：<span>{{ amountTotalPending }}</span
-                >元</li
-              >
-            </ul>
+          <div>
+            <el-button type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
           </div>
-        </div>
-        <div>
-          <el-button type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
         </div>
       </div>
-    </div>
+    </el-dialog>
+
     <!-- 支付方式选择缴费 -->
     <dialog-pay-type
       v-if="dialogPayType.show"
@@ -73,29 +72,7 @@
       :update-row="uData"
       @afresh="handleAfresh"
     ></adjust-amount>
-    <!-- 批量减免 -->
-    <el-dialog
-      title="批量减免违约金"
-      @close="() => (dialogLiquidatedVisible = false)"
-      lock-scroll
-      class="normal-dialog"
-      :visible.sync="dialogLiquidatedVisible"
-      width="450px"
-      append-to-body
-    >
-      <div class="dialog-liquidated">
-        <div class="dialog-liquidated-tip"><svg-icon name="warning"></svg-icon><span>确定批量调整违约金吗？</span></div>
-        <div class="dialog-liquidated-des"
-          >调整金额<span>{{ liquidatedTotal }}</span
-          >元</div
-        >
-      </div>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleBatchMinus('save')">确定</el-button>
-        <el-button @click="() => (dialogLiquidatedVisible = false)">取消</el-button>
-      </span>
-    </el-dialog>
-  </el-dialog>
+  </div>
 </template>
 
 <script lang="jsx">
@@ -122,7 +99,6 @@
     },
     data() {
       return {
-        dialogLiquidatedVisible: false,
         dialogVisible: true,
         dialogPayShow: false,
         dialogAdjustAmountShow: false,
@@ -168,55 +144,6 @@
         },
         listTypeInfo: {},
         uData: {},
-        columns: [
-          {
-            label: '应收月份',
-            prop: 'receivableMonth',
-            fixed: 'left',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '客户名称',
-            prop: 'customerName',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '基本费',
-            prop: 'totalProductPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '违约金',
-            prop: 'totalPenalPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '应收小计',
-            prop: 'totalPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '已收金额',
-            prop: 'totalPaidAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
-            },
-          },
-          {
-            label: '支付中',
-            prop: 'totalPayingAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '未缴费',
-            prop: 'totalPendingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
-            },
-          },
-        ],
         tableData: [],
         loading: false,
         // amountTotal: 0, // 总金额（包括支付中和待支付）
@@ -236,7 +163,6 @@
         },
         basicCheckedList: [], // 基本费勾选的数据
         penalCheckedList: [], // 违约金勾选的数据
-        tableControl: 'left', // 左边表格控制选择框还是右边表格控制选择框
         payRange: 'ALL', // 支付范围
       };
     },
@@ -314,13 +240,6 @@
           break;
       }
 
-      if (this.isShowAmount) {
-        this.columns.unshift({
-          type: 'selection',
-          width: 50,
-          reserveSelection: true,
-        });
-      }
       const params = {
         chargeObjects: [{ chargeObjectId: this.form.chargeObjectId, chargeObjectType: this.form.chargeObjectType }],
         projectId: this.form.projectId,
@@ -621,16 +540,6 @@
             break;
           default:
             break;
-        }
-      },
-      // 批量减免违约金
-      async handleBatchMinus(key) {
-        if (key === 'save') {
-          const penalId = this.multipleTable.forEach((i) => i.billItems.map((j) => j.penalId));
-          console.log(penalId, 'penalId');
-          // await adjustBatchLiquidated()
-        } else {
-          this.dialogLiquidatedVisible = true;
         }
       },
     },

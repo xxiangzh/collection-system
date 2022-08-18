@@ -35,7 +35,6 @@
         class="collect-table"
         hideOperate
         :tableData="tableData"
-        :columns="columns"
         :loading="loading"
         @checkedAmount="checkedAmount"
         @handleCheckedRow="handleCheckedRow"
@@ -71,10 +70,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import Big from 'big.js';
-  // import LinkageTable from './LinkageTable.vue';
   import CollectTable from '@/components/CollectTable/index.vue';
   import { useProject } from '@/hooks/event/useProject';
-
   import { fetch } from '../service/interactors';
 
   export default {
@@ -87,7 +84,6 @@
     },
     components: {
       CollectTable,
-      // LinkageTable,
     },
     data() {
       return {
@@ -140,70 +136,6 @@
         },
         listTypeInfo: {},
         uData: {},
-        columns: [
-          {
-            type: 'selection',
-            width: 50,
-            reserveSelection: true,
-          },
-          {
-            label: '应收月份',
-            prop: 'receivableMonth',
-            fixed: 'left',
-            showOverflowTooltip: true,
-          },
-          // {
-          //   label: '应收开始日期',
-          //   prop: 'receivableStartDate',
-          //   showOverflowTooltip: true,
-          // },
-          // {
-          //   label: '应收截止日期',
-          //   prop: 'receivableEndDate',
-          //   showOverflowTooltip: true,
-          // },
-          {
-            label: '客户名称',
-            prop: 'customerName',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '基本费',
-            prop: 'totalProductPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '违约金',
-            prop: 'totalPenalPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '应收小计',
-            prop: 'totalPayableAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '已收金额',
-            prop: 'totalPaidAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
-            },
-          },
-          {
-            label: '支付中',
-            prop: 'totalPayingAmount',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '未缴费',
-            prop: 'totalPendingAmount',
-            showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
-            },
-          },
-        ],
         payRange: 'ALL',
         tableData: [],
         loading: false,
