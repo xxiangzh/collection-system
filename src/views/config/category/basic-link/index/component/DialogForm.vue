@@ -88,13 +88,25 @@
                   onChange={() => this.handleChange(row)}
                 >
                   {this.feeList.map((item) => {
-                    return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
+                    return (
+                      <el-option
+                        key={item.id}
+                        label={`${item.name} ${item.code ? `(${item.code})` : ''}`}
+                        value={item.id}
+                      ></el-option>
+                    );
                   })}
                 </el-select>
               ) : (
                 <span>{row.name}</span>
               );
             },
+          },
+          {
+            label: '收费项编码',
+            prop: 'code',
+            width: 190,
+            render: (h, { row }) => <span>{row.code || '-'}</span>,
           },
           {
             label: '仪表号',
@@ -156,13 +168,9 @@
             label: '计费单价',
             prop: 'priceString',
             showOverflowTooltip: true,
-            render: (h, { row }) => {
-              return row.editStatus ? (
-                <el-input size="mini" v-model={row.priceString} disabled />
-              ) : (
-                <span>{row.priceString}</span>
-              );
-            },
+            render: (h, { row }) => (
+              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>
+            ),
           },
           {
             label: '倍率',

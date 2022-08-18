@@ -8,10 +8,21 @@
           <div class="ladder-item-num first" v-if="index === 0">0</div>
           <!-- 表单 -->
           <el-form-item v-else :prop="`data.${index}.start`" class="ladder-item-num" :rules="rules.start">
-            {{ note.splitText }}<el-input-number v-model="item.start" :controls="false" :precision="2"
+            {{ note.splitText
+            }}<el-input-number
+              v-model="item.start"
+              :style="{ width: copyData[index].startWidth }"
+              :controls="false"
+              @blur="handleBlur(index, 'start')"
           /></el-form-item>
           <el-form-item :prop="`data.${index}.price`" class="ladder-item-input" :rules="rules.price">
-            单价{{ index + 1 }}<el-input-number v-model="item.price" :controls="false" :precision="2" @blur="handleBlur" />
+            单价{{ index + 1
+            }}<el-input-number
+              v-model="item.price"
+              :style="{ width: copyData[index].priceWidth }"
+              :controls="false"
+              @blur="handleBlur(index, 'price')"
+            />
           </el-form-item>
           <!-- 按钮 -->
           <div class="node node-minus" v-if="index !== 0 && data.length - 1 === index" @click="handleMinus(index)"
@@ -25,6 +36,8 @@
   </div>
 </template>
 <script>
+  import { deepClone } from '@/utils/util';
+
   export default {
     name: 'Ladder',
     props: {
@@ -97,6 +110,15 @@
       form() {
         return { data: this.data };
       },
+      copyData() {
+        return deepClone(this.data).map((item) => {
+          return {
+            ...item,
+            startWidth: `${item.start ? `${item.start}`.length * 12 : 50}px`,
+            priceWidth: `${item.price ? `${item.price}`.length * 12 : 50}px`,
+          };
+        });
+      },
     },
     watch: {
       value: {
@@ -126,7 +148,16 @@
         this.data.splice(index, 1);
         this.handleBlur();
       },
-      handleBlur() {
+      handleBlur(index = '', field = '') {
+        // 处理小数点后最多保留10位
+        if (`${index}` && `${field}`) {
+          const curValueArr = `${this.data[index][field]}`.split('.');
+          if (curValueArr[1]?.length > 10) {
+            this.$nextTick(() => {
+              this.data[index][field] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
+            });
+          }
+        }
         this.prices = this.data.map((i) => i.price).join(',');
         // 【0-用量1】单价1 ， 【用量1-用量2】单价2 ，【用量2-X】单价3
         this.$emit('getPrices', this.prices);
@@ -211,7 +242,7 @@
           justify-content: center;
         }
         .el-input--small {
-          width: 46px;
+          width: 88%;
           margin-left: 6px;
           .el-input__inner {
             height: 24px;
@@ -255,7 +286,7 @@
         background: #ffffff;
         box-shadow: 0px -1px 4px 0px rgba(188, 188, 188, 0.5);
         .el-input--small {
-          width: 40px;
+          width: 88%;
           margin-left: 6px;
           .el-input__inner {
             height: 24px;
@@ -317,6 +348,10 @@
         height: 18px;
         line-height: 17px;
       }
+    }
+    .el-input-number--small {
+      min-width: 50px;
+      max-width: 95px;
     }
   }
 </style>

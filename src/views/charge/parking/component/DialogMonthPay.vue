@@ -53,6 +53,7 @@
         dialogVisible: true,
         form: {
           chargeObjectType: 'CARCARD',
+          isParking: false,
           qrcode: '',
           remark: '',
         },

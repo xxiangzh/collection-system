@@ -3,22 +3,20 @@
     @close="handleClick('cancel')"
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog arrearage"
+    class="normal-dialog"
     :visible.sync="dialogVisible"
     width="800px"
   >
-    <div class="link-dialog">
-      <elm-table
-        border
-        @pageChange="getTableList"
-        :columns="columns"
-        :data="tableData"
-        :total="total"
-        :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
-        :highlight-current-row="false"
-      />
-    </div>
+    <elm-table
+      border
+      @pageChange="getTableList"
+      :columns="columns"
+      :data="tableData"
+      :total="total"
+      :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
+      :highlight-current-row="false"
+    />
     <span slot="footer" class="dialog-footer">
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
@@ -79,18 +77,3 @@
     },
   };
 </script>
-
-<style lang="scss">
-  .arrearage {
-    .el-dialog__body {
-      position: relative;
-    }
-    .sub-descript {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-      margin: 0px;
-      width: 100%;
-    }
-  }
-</style>

@@ -24,6 +24,7 @@
             chargeObjectName: '',
             customerId: '',
             customerType: '',
+            customerName: '',
           },
           fieldList: [
             {
@@ -66,10 +67,12 @@
           case 'projectId':
             this.formData.data.customerId = '';
             this.formData.data.customerType = '';
+            this.formData.data.customerName = '';
             this.listTypeInfo.customerList = [];
             break;
           case 'customerId':
             this.$refs.search.formData.data.customerType = this.listTypeInfo.customerList[val]?.type;
+            this.$refs.search.formData.data.customerName = this.listTypeInfo.customerList[val]?.name;
             break;
           default:
             break;

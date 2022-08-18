@@ -7,24 +7,22 @@
     :visible.sync="dialogVisible"
     width="470px"
   >
-    <div class="link-dialog">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="form"
-        :field-list="formData.fieldList"
-        :rules="formData.rules"
-        :btnList="formData.btnList"
-        :list-type-info="listTypeInfo"
-        label-width="140px"
-        @handleClick="handleClick"
-      >
-        <template v-slot:form-penalExemptionDayNum>
-          <el-input v-model.number="form.penalExemptionDayNum" v-inputLimit="{ limit: 0, type: '+' }" style="width: 240px">
-            <i slot="suffix">天</i>
-          </el-input>
-        </template>
-      </elm-form>
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      label-width="140px"
+      @handleClick="handleClick"
+    >
+      <template v-slot:form-penalExemptionDayNum>
+        <el-input v-model.number="form.penalExemptionDayNum" v-inputLimit="{ limit: 0, type: '+' }" style="width: 240px">
+          <i slot="suffix">天</i>
+        </el-input>
+      </template>
+    </elm-form>
   </el-dialog>
 </template>
 

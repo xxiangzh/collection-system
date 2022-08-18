@@ -9,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="id"
       :max-height="tableHeight"
       @pageChange="getTableData"
       @selection-change="handleSelectionChange"
@@ -86,6 +87,7 @@
                     type="text"
                     size="medium"
                     {...this.directives.print}
+                    disabled={!row.isEnabled}
                     on-click={() => this.$emit('action', 'print', row)}
                   >
                     打印

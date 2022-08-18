@@ -73,9 +73,6 @@ export const FORM_FIELD_LIST = [
     },
     event: 'categoryEvent',
     required: true,
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '收费项',
@@ -87,9 +84,6 @@ export const FORM_FIELD_LIST = [
       value: 'id',
     },
     required: true,
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '计价方式',
@@ -102,9 +96,6 @@ export const FORM_FIELD_LIST = [
       value: 'value',
     },
     required: true,
-    el: {
-      clearable: true,
-    },
   },
   /* ---------------------- 固定收费 ---------------------*/
   {
@@ -112,12 +103,14 @@ export const FORM_FIELD_LIST = [
     show_flag: 'FIXED',
     label: '单价',
     value: 'price',
-    type: 'input',
+    type: 'inputNumber',
     show: true,
     required: true,
+    event: 'price',
     el: {
+      controls: false,
       clearable: true,
-      type: 'number',
+      placeholder: '请输入单价',
     },
   },
   /* ---------------------- 单价收费 ---------------------*/
@@ -139,11 +132,14 @@ export const FORM_FIELD_LIST = [
     show_flag: 'UNIT',
     label: '最低价格',
     value: 'minAmount',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     show: false,
+    event: 'minAmount',
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入最低价格',
     },
   },
   /* ---------------------- 阶梯收费 ---------------------*/
@@ -160,9 +156,6 @@ export const FORM_FIELD_LIST = [
     },
     show: false,
     required: true,
-    el: {
-      clearable: true,
-    },
   },
   {
     // 阶梯图
@@ -182,11 +175,14 @@ export const FORM_FIELD_LIST = [
     show_flag: 'LADDER',
     label: '最低价格',
     value: 'minAmount',
-    type: 'input',
+    type: 'inputNumber',
     required: true,
     show: false,
+    event: 'minAmount',
     el: {
+      controls: false,
       clearable: true,
+      placeholder: '请输入最低价格',
     },
   },
   {
@@ -214,8 +210,8 @@ export const FORM_FIELD_LIST = [
 ];
 
 const price = (rule, value, callback) => {
-  if (value <= 0) {
-    return callback(new Error('最低价格不能小于0'));
+  if (value < 0) {
+    return callback(new Error('价格不能为负数'));
   }
   callback();
 };

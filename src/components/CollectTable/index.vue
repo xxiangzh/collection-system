@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="collect-table">
     <el-row>
       <el-col :span="10">
         <elm-table
@@ -21,6 +21,7 @@
         <linkage-table
           :tableData="activeRow.detailList"
           :loading="loading"
+          v-bind="$attrs"
           v-on="$listeners"
           @customAmount="handleParentTable"
         ></linkage-table>
@@ -184,4 +185,10 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+  .collect-table {
+    .waring-color {
+      color: #f55023;
+    }
+  }
+</style>

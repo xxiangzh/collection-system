@@ -106,18 +106,3 @@
     },
   };
 </script>
-
-<style>
-  /* .link-dialog {
-    padding: 0px 30px 10px 30px;
-  } */
-  /* .table-row-add {
-    width: 100%;
-    padding: 8px 0;
-    background: rgba(45, 115, 218, 0.1);
-    color: #2d73da;
-    text-align: center;
-    margin-top: 10px;
-    cursor: pointer;
-  } */
-</style>

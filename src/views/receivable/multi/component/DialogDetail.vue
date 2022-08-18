@@ -196,13 +196,15 @@
             width: 80,
             fixed: 'right',
             render: (h, { row }) => {
+              const store = this.$store.state.menu?.buttonData || [];
+              const btnCode = store[this.$router.currentRoute.path]?.button || [];
               return (
                 <div>
                   {row.lineType === '基本费' ? (
                     <el-button
                       type="text"
                       size="medium"
-                      disabled={Number(row.baseUnpaidAmount) === 0}
+                      disabled={Number(row.baseUnpaidAmount) === 0 || (!btnCode.includes('IS_ADJUST') && !row.isAdjust)}
                       on-click={() => {
                         this.dialogAdjustReduceData = {
                           show: true,
