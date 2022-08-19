@@ -29,7 +29,7 @@ export const FIELD_LIST = [
   },
   {
     label: '收费项',
-    value: 'receivableObjectText',
+    value: 'productName',
     type: 'input',
     el: {
       disabled: true,

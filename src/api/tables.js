@@ -18,7 +18,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter-house': 'meter/house/reading/page',
   'receivable-meter-share': 'meter/share/reading/page',
-  'receivable-check': 'receivable/error/pages',
+  'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'receivable-detail-basic': 'receivable/overview/normal/page',
   'share-rule': 'shareRule/page',
