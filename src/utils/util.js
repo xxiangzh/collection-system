@@ -1,3 +1,4 @@
+/* eslint-disable prefer-template */
 import { Message } from 'element-ui';
 import userApi from '@/api/user';
 /*
@@ -522,4 +523,99 @@ export function findFirstTarget(source, target) {
     });
   });
   return path || '/error-page/404';
+}
+
+export function checkDigit(val) {
+  // 调用案例 checkDigit({ number: " 1f发1,a.g5.1A62ag84", max: 100, min: -1 ,len: 2 })
+
+  const {
+    number = '', // 需要校验的数字；
+    len = 'all', // 保留小数点后几位( 都保留传'all' )
+    max, // 最大值
+    min, // 最小值
+  } = val;
+  let x = number + '';
+
+  x = x.replace(/\s+/g, ''); // 去除空格
+  let _negatives = false;
+  if (['0', '', '-0'].includes(x)) {
+    if (x.includes('-')) {
+      x = x.replace(/\-/gi, '');
+    }
+
+    return x;
+  } else {
+    let nums;
+
+    if (x.includes('.')) {
+      // 包含小数点
+      nums = x.replace(/[^\d|\.\-]/g, ''); // 提取出来 一定是数字
+
+      if (nums.includes('-')) {
+        // nums
+        _negatives = true;
+        nums = nums.replace(/\-/gi, '');
+      }
+
+      let strL = nums.substring(0, nums.indexOf('.'));
+      let strR = nums.substring(nums.indexOf('.') + 1);
+      strR = strR.replace(/\./gi, ''); // 去除多余小数点
+      strL = strL.replace(/\./gi, ''); // 去除多余小数点
+
+      if (strL === '' && strR === '') {
+        nums = '0'; // 有小数点，但左侧右侧都为空 默认为0
+      } else if (strL === '' && strR !== '') {
+        // 左侧为空 右侧不为空 小数
+
+        if (len !== 'all') {
+          // 需要保留几位小数
+          strR = strR.substr(0, len);
+        }
+
+        nums = '0.' + strR;
+      } else if (strL !== '' && strR === '') {
+        // 右侧为空 左侧不为空 整数
+        nums = strL;
+      } else if (strL !== '' && strR !== '') {
+        if (len !== 'all') {
+          // 需要保留几位小数
+          strR = strR.substr(0, len);
+        }
+
+        nums = strL + '.' + strR;
+      }
+    } else {
+      if (x.includes('-')) {
+        nums = x.replace(/\-/gi, '');
+        _negatives = true;
+      }
+
+      nums = x.replace(/[^\d|\.]/g, ''); // 提取出来 一定是数字
+    }
+
+    // 经过校验处理还为空 输入的值不是数字
+    if (nums === '') {
+      return nums;
+    } else {
+      nums = nums * 1 + '';
+    }
+
+    let z = nums;
+    _negatives && nums && ((z = '-' + nums), (_negatives = false));
+
+    // 手动设置了最大值
+    if (max !== Infinity && max !== undefined) {
+      z = z > max ? max : z;
+    }
+
+    // 手动设置了最小值
+    if (min !== 5e-324 && max !== undefined) {
+      z = z < min ? min : z;
+    }
+
+    x = z + '';
+  }
+
+  console.log('结果：', x);
+  return x; // 返回处理结果
 }
