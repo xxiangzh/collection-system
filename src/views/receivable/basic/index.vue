@@ -92,8 +92,6 @@
           case 'receivable-total':
           case 'receipts-total':
           case 'uncollected':
-          case 'arrearage-current':
-          case 'arrearage-previous':
             this.uData = { ...row, type: action };
             this.dialogReceivableShow = true;
             break;

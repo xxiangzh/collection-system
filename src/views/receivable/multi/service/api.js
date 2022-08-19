@@ -23,6 +23,9 @@ const urls = {
   detail: 'contract/common/overView2/contractOverViewDetail',
   // 预收余额退款
   withdraw: 'chr/advanceaccount/withdraw/contract',
+
+  adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
+  adjustLiquidated: 'penal/reduction',
 };
 
 export default {
