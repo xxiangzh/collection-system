@@ -72,6 +72,7 @@
               systemUserPwd: '7t1eubir',
             };
           }
+          console.log(this.employeeData, '==用户信息==')
           const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
             timeout: 3000,
