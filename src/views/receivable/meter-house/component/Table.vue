@@ -204,7 +204,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.meterCount === 1}
+                    disabled={row.meterCount === 0}
                     on-click={() => this.$emit('action', 'moreMeter', row)}
                   >
                     查看分表
@@ -213,7 +213,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      disabled={row.meterCount !== 1}
+                      disabled={row.meterCount > 0}
                       on-click={() => this.$emit('action', 'edit', row)}
                     >
                       修改
