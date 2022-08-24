@@ -187,16 +187,30 @@
                 };
               })
             : [],
-          items: data.items.map((i, index) => {
-            return {
-              ...i,
-              uIndex: index,
-              feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
-              termStr: diffDate(i.startDate, i.endDate).str,
-              penalRate: `${this.Big(i.penalRate).times(100).toNumber()}%`,
-              // chargeList: chargeListsObj.data[index],
-            };
-          }),
+          items: await Promise.all(
+            data.items.map(async (i, index) => {
+              const productDetail = await CommonApi.baseApi(
+                {
+                  chargeObjectId: i.chargeObjectId,
+                  chargeObjectType: i.chargeObjectType,
+                  productId: i.productId,
+                  projectId: useProject().projectId,
+                },
+                'feeProductDetail'
+              );
+              const { isEnergy, meters } = productDetail.data;
+              return {
+                ...i,
+                uIndex: index,
+                feeProductId: i.feeProductId === '0' ? '' : i.feeProductId,
+                termStr: diffDate(i.startDate, i.endDate).str,
+                penalRate: `${this.Big(i.penalRate).times(100).toNumber()}%`,
+                isEnergy,
+                meters,
+                // chargeList: chargeListsObj.data[index],
+              };
+            })
+          ),
         });
         const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data;
         this.$set(this.formData, 'data', {

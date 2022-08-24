@@ -41,6 +41,7 @@
   import { mapActions } from 'vuex';
   import { diffDate, multipliedByHundred } from '@/utils/util';
   import { CALCULATE_WAY } from '../../constant/fields';
+  import CommonApi from '@/views/contract/service/api';
   import AddChild from './component/AddChild.vue';
   import DialogForm from './component/DialogForm.vue';
 
@@ -84,13 +85,7 @@
                   v-model={row[column.property]}
                   placeholder="请选择收费项目"
                   filterable={true}
-                  onInput={(val) => {
-                    const { price, penaltyRatio } = this.formData.listTypeInfoList.productList[val];
-                    this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
-                    this.$set(row, 'price', price);
-                    this.$set(row, 'feeType', 4);
-                    this.formData.ref.ContractDetailMessage.validate(`items.${$index}.price`);
-                  }}
+                  onInput={(val) => this.productSelect(val, row, $index)}
                 >
                   {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
                     return <el-option key={value} label={label} value={value} />;
@@ -223,6 +218,56 @@
             prop: 'penalRate',
           },
           {
+            label: '倍率',
+            prop: 'magnification',
+            render: (h, { $index, row, column }) => (
+              <div>
+                {this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy ||
+                row.isEnergy ? (
+                  row?.meters?.length > 0 ? (
+                    <div>{row.meters.map((v) => v.magnification).join()}</div>
+                  ) : (
+                    <el-form-item
+                      prop={`items.${$index}.${column.property}`}
+                      rules={[
+                        { required: true, trigger: 'blur', message: `${column.label}不能为空` },
+                        {
+                          validator: (rule, value, callback) => {
+                            if (Number(value) < 1) {
+                              callback(`${column.label}不能小于1`);
+                            } else {
+                              callback();
+                            }
+                          },
+                          trigger: 'blur',
+                        },
+                      ]}
+                    >
+                      <el-input-number
+                        disabled={this.$route.meta.typeName === 'detail'}
+                        v-model={row[column.property]}
+                        controls={false}
+                        clearable={true}
+                        precision={2}
+                        style={{ width: '100%' }}
+                        max={100000000}
+                        min={0}
+                      />
+                    </el-form-item>
+                  )
+                ) : (
+                  <div>-</div>
+                )}
+              </div>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
+          },
+          {
             label: '金额',
             prop: 'price',
             render: (h, { $index, row, column }) => (
@@ -318,25 +363,33 @@
         const normalFeeList = await normalPromise;
         this.$set(this.formData.listTypeInfoList, 'productList', { ...multiFeeList, ...normalFeeList });
       },
+      async productSelect(val, row, $index) {
+        const { price, penaltyRatio, isEnergy } = this.formData.listTypeInfoList.productList[val];
+        this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
+        this.$set(row, 'price', price);
+        this.$set(row, 'feeType', 4);
+        if (isEnergy) {
+          const { data } = await CommonApi.baseApi(
+            {
+              chargeObjectId: row.chargeObjectId,
+              chargeObjectType: row.chargeObjectType,
+              productId: val,
+              projectId: row.projectId,
+            },
+            'feeProductDetail'
+          );
+          this.$set(row, 'meters', data.meters);
+          this.$set(row, 'magnification', data.meters?.length === 0 ? (row.magnification ? row.magnification : 1) : '');
+        } else {
+          this.$set(row, 'magnification', '');
+        }
+        this.formData.ref.ContractDetailMessage.validate(`items.${$index}.price`);
+      },
     },
     watch: {
-      '$route.meta.typeName': {
-        handler(val) {
-          this.columns =
-            val === 'detail'
-              ? this.COLUMNS
-              : [
-                  {
-                    type: 'selection',
-                    selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
-                  },
-                  ...this.COLUMNS,
-                ];
-        },
-      },
       'formData.data.projectId': {
-        handler(id) {
-          this.getFeeList(id);
+        async handler(id) {
+          await this.getFeeList(id);
         },
       },
     },
