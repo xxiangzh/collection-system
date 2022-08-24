@@ -284,7 +284,14 @@
           : this.updateRow.fromProductId / 1
           ? this.updateRow.fromProductId
           : '';
-        this.form.fromCalculateRatio = val === 8 ? (!this.updateRow?.isEdit ? 1 : this.updateRow.fromCalculateRatio) : '';
+        this.form.fromCalculateRatio =
+          val === 8
+            ? !this.updateRow?.isEdit
+              ? 1
+              : this.form.fromCalculateRatio === 1
+              ? 1
+              : this.updateRow.fromCalculateRatio
+            : 1;
       },
 
       // 通过value查询数组对象中的指定对象
@@ -323,7 +330,6 @@
       },
       // 根据isEnergy来显示对应表单
       isEnergyShowField(val) {
-        console.log(val);
         const showList = ['costWarnThreshold', 'meterType'];
         showList.forEach((item) => {
           this.form[item] = undefined;
