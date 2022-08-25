@@ -137,7 +137,7 @@ export default {
             <el-button type="text" size="medium" {...vm.directives.print} on-click={() => vm.$emit('action', 'print', row)}>
               打印
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.pushNotice} on-click={() => vm.paymentNoticePushFn(row)}>
+            <el-button type="text" disabled={!row.pushFlag} size="medium" {...vm.directives.pushNotice} on-click={() => vm.paymentNoticePushFn(row)}>
               推送
             </el-button>
           </div>
