@@ -85,6 +85,7 @@
 </template>
 
 <script lang="jsx">
+  import { Loading } from 'element-ui';
   import { mapActions } from 'vuex';
   import { formatTime, formatPrice } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
@@ -248,57 +249,70 @@
               if (valid && !this.isDisabled && this.checkList.length === 0) {
                 this.$message.warning('请选择收费项');
               } else if (valid) {
-                const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } =
-                  this.form;
-                await fetch(
-                  {
-                    projectId,
-                    chargeObjectId,
-                    chargeObjectName,
-                    chargeObjectType,
-                    endTime: !this.isDisabled ? endTime : '',
-                    startTime,
-                    receivableMonth: this.isDisabled ? receivableMonth : '',
-                    chargeProducts: this.isDisabled
-                      ? this.form.chargeProducts
-                      : this.checkList.map((item) => {
-                          const {
-                            amount,
-                            autoRatio,
-                            categoryId,
-                            categoryName,
-                            currentPeriodReading,
-                            priorPeriodReading,
-                            usage,
-                            productId,
-                            productName,
-                            amountNew,
-                            currentPeriodReadingNew,
-                            usageNew,
-                            subMeterNo,
-                          } = this.form.chargeProducts.find((i) => `${i.id}${i.subMeterNo}` === item);
-                          return {
-                            amount,
-                            autoRatio,
-                            categoryId,
-                            categoryName,
-                            currentPeriodReading,
-                            priorPeriodReading,
-                            usage,
-                            productId,
-                            productName,
-                            amountNew,
-                            currentPeriodReadingNew,
-                            usageNew,
-                            subMeterNo,
-                          };
-                        }),
-                  },
-                  this.isDisabled ? 'wholeCreate' : 'sectionCreate'
-                );
-                this.$message.success('生成成功');
-                this.getTableData();
-                this.$emit('input', false);
+                const loading = Loading.service({
+                  lock: true,
+                  text: '处理中，请稍等',
+                  background: 'rgba(0, 0, 0, 0)',
+                  fullscreen: true,
+                });
+                try {
+                  const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, endTime, startTime, receivableMonth } =
+                    this.form;
+                  await fetch(
+                    {
+                      projectId,
+                      chargeObjectId,
+                      chargeObjectName,
+                      chargeObjectType,
+                      endTime: !this.isDisabled ? endTime : '',
+                      startTime,
+                      receivableMonth: this.isDisabled ? receivableMonth : '',
+                      chargeProducts: this.isDisabled
+                        ? this.form.chargeProducts
+                        : this.checkList.map((item) => {
+                            const {
+                              amount,
+                              autoRatio,
+                              categoryId,
+                              categoryName,
+                              currentPeriodReading,
+                              priorPeriodReading,
+                              usage,
+                              productId,
+                              productName,
+                              amountNew,
+                              currentPeriodReadingNew,
+                              usageNew,
+                              subMeterNo,
+                            } = this.form.chargeProducts.find((i) => `${i.id}${i.subMeterNo}` === item);
+                            return {
+                              amount,
+                              autoRatio,
+                              categoryId,
+                              categoryName,
+                              currentPeriodReading,
+                              priorPeriodReading,
+                              usage,
+                              productId,
+                              productName,
+                              amountNew,
+                              currentPeriodReadingNew,
+                              usageNew,
+                              subMeterNo,
+                            };
+                          }),
+                    },
+                    this.isDisabled ? 'wholeCreate' : 'sectionCreate'
+                  );
+                  setTimeout(() => {
+                    this.$message.success('生成成功');
+                    loading.close();
+                    this.getTableData();
+                    this.$emit('input', false);
+                  }, 2000);
+                } catch (error) {
+                  loading.close();
+                }
               }
             });
             break;
