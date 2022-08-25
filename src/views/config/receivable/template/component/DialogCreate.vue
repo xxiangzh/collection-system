@@ -24,13 +24,14 @@
           :http-request="handleFileSuccess"
           accept=".html"
           :file-list="fileList"
-          :limit="1"
+          :limit="limit"
           :style="{ width: '200px' }"
           :on-remove="handleRemove"
           :before-upload="beforeAvatarUpload"
+          :on-exceed="handleExceed"
         >
           <el-button size="small">选取文件</el-button>
-          <div slot="tip" class="el-upload__tip">只能上传单个html文件</div>
+          <div slot="tip" class="el-upload__tip">只能上传{{ limit }}个html文件</div>
         </el-upload>
       </template>
     </elm-form>
@@ -56,6 +57,7 @@
     },
     data() {
       return {
+        limit: 1,
         listTypeInfo: {
           templateTypeList: TEMPLATE_TYPE_LIST,
         },
@@ -175,6 +177,9 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      handleExceed() {
+        this.$message.error(`上传文件数量不能超过${this.limit}个`);
+      },
       beforeAvatarUpload(file) {
         const fileName = file.name.substring(file.name.lastIndexOf('.') + 1);
         if (fileName !== 'html') {
