@@ -43,7 +43,6 @@ export const columns = [
   {
     label: '应收月份',
     prop: 'receivableMonth',
-    fixed: 'left',
     showOverflowTooltip: true,
   },
   {

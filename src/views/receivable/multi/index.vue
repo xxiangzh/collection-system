@@ -1,5 +1,5 @@
 <template>
-  <div class="receivable-basic">
+  <div>
     <search-form />
     <div class="table-content">
       <page-table @action="handleEvent" />
@@ -13,14 +13,9 @@
       :update-row="dialogAdvancePayData.data"
     />
     <!-- 合同应收详情 -->
-    <dialog-detail :dialogData="dialogDetailData" />
-
-    <!-- 汇总明细 -->
-    <DialogReceivableDetail
-      v-if="dialogReceivableShow"
-      v-model="dialogReceivableShow"
-      :update-row="uData"
-    ></DialogReceivableDetail>
+    <DialogDetail :dialogData="dialogDetailData" />
+    <!-- 通知单 -->
+    <DialogPreview :dialogData="previewData" />
   </div>
 </template>
 
@@ -30,7 +25,7 @@
   import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogAdvancePay from './component/DialogAdvancePay.vue';
-  import DialogReceivableDetail from './component/DialogReceivableDetail.vue';
+  import DialogPreview from './component/DialogPreview.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util';
 
@@ -41,11 +36,11 @@
       DialogAdvanceBalance,
       DialogDetail,
       DialogAdvancePay,
-      DialogReceivableDetail,
+      DialogPreview,
     },
     data() {
       const dialogOBJ = {};
-      ['dialogAdvanceBalanceData', 'dialogDetailData', 'dialogAdvancePayData'].forEach((item) => {
+      ['dialogAdvanceBalanceData', 'dialogDetailData', 'dialogAdvancePayData', 'previewData'].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -55,7 +50,6 @@
       });
       return {
         ...dialogOBJ,
-        dialogReceivableShow: false,
       };
     },
     methods: {
@@ -71,15 +65,13 @@
             };
             break;
           // 合同应收详情
-          case 'detail':
-            this.uData = { ...value, type: 'detail' };
-            this.dialogReceivableShow = true;
-            /* this.dialogDetailData = {
+          case 'multiDetail':
+            this.dialogDetailData = {
               type,
               show: true,
               data: value,
               title: '合同应收详情',
-            }; */
+            };
             break;
           // 收预收款
           case 'advancePay':
@@ -88,6 +80,13 @@
               show: true,
               data: value,
               title: '收预收款',
+            };
+            break;
+          case 'notice':
+            this.previewData = {
+              type,
+              show: true,
+              data: value,
             };
             break;
           case 'recoil':
@@ -138,30 +137,23 @@
   };
 </script>
 
-<style lang="scss">
-  .receivable-basic {
-    .project {
-      font-size: 16px;
-      font-weight: bolder;
-      color: #1b355a;
-    }
-    .primary-color {
-      color: #2d73da;
-    }
-    .waring-color {
+<style lang="scss" scoped>
+  ::v-deep .project {
+    font-size: 16px;
+    font-weight: bolder;
+    color: #1b355a;
+  }
+  ::v-deep .amount {
+    color: #1b355a;
+    span {
       color: #f55023;
-      cursor: pointer;
+      font-weight: bolder;
     }
-    .amount {
-      color: #1b355a;
-      span {
-        color: #f55023;
-        font-weight: bolder;
-      }
-    }
-    .liquidated {
-      font-size: 12px;
-      color: #5d5f64;
-    }
+  }
+  ::v-deep .normal-color {
+    color: #606266;
+  }
+  ::v-deep .waring-color {
+    color: #f55023;
   }
 </style>

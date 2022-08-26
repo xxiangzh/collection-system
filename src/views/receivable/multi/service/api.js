@@ -15,18 +15,16 @@ const urls = {
   advanceContractDetails: 'chr/advanceaccount/details/contract',
   // 查询预收账户流水
   advanceDetailsHistory: 'chr/advanceaccount/history',
-  // 应收调整
-  adjust: 'receivable/adjust/one/byRelationOrderId',
-  // 违约金减免
-  reduction: 'penal/reduction',
-  // 应收总揽详情
-  detail: 'contract/common/overView2/contractOverViewDetail',
   // 预收余额退款
   withdraw: 'chr/advanceaccount/withdraw/contract',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
   // 反冲
   recoil: 'recoil',
+  // 通知单
+  paymentNoticePreview: 'contract/common/overView2/paymentnoticepreview',
+  paymentNoticeGenerate: 'contract/common/overView2/paymentnoticegenerate',
+  paymentNoticePush: 'contract/common/overView2/paymentnoticepush',
 };
 
 export default {

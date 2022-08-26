@@ -11,8 +11,8 @@
       top="30px"
     >
       <div>
-        <div class="project mb-15 flex-between" v-if="isShowName">
-          <div>{{ dData.projectName }}-{{ dData.chargeObjectName }}</div>
+        <div class="project mb-15 flex-between">
+          <div>{{ dialogData.data.projectName }}-{{ dialogData.data.chargeObjectName || dialogData.data.contractName }}</div>
         </div>
         <elm-form
           :ref-obj.sync="formData.ref"
@@ -88,10 +88,6 @@
         default: () => {
           return {};
         },
-      },
-      isShowName: {
-        type: Boolean,
-        default: true,
       },
       listTypeInfo: {
         type: Object,

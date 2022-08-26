@@ -369,4 +369,12 @@ export default {
       data: data || null,
     });
   },
+  // 应收多经中，收费弹窗的收费项列表
+  contractProductList(data) {
+    return request({
+      url: `${base}/contract/common/overView2/prductList`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };

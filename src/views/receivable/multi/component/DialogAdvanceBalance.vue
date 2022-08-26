@@ -181,8 +181,8 @@
   };
 </script>
 
-<style lang="scss">
-  .dialogAdvanceBalance {
+<style lang="scss" scoped>
+  ::v-deep .dialogAdvanceBalance {
     &-table {
       background: #f9f9f9;
       border: 1px solid #dddddd;
