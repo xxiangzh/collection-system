@@ -171,6 +171,12 @@ $dimensions: (
   }
 }
 
+.el-form {
+  .el-form-item .el-form-item{
+    margin-bottom: 0;
+  }  
+}
+
 // 两栏表单
 .form-col-2 {
   display: grid;
