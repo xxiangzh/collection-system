@@ -3,8 +3,9 @@
     <ReceivableDetail
       ref="ReceivableDetail"
       :dialogData="dialogData"
-      :columnsDetail="columnsDetailMulti"
       :listTypeInfo="listTypeInfo"
+      v-bind="$attrs"
+      v-on="$listeners"
     />
   </div>
 </template>
@@ -12,7 +13,6 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import ReceivableDetail from '@/components/ReceivableDetail/index.vue';
-  import { columnsDetailMulti } from '@/components/CollectTable/columns.jsx';
 
   export default {
     name: 'DialogDetail',
@@ -22,7 +22,6 @@
     },
     data() {
       return {
-        columnsDetailMulti,
         listTypeInfo: {
           productList: {},
         },

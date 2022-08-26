@@ -57,7 +57,10 @@
             </div>
           </div>
           <div>
-            <el-button type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
+            <el-button v-if="hideOperate" type="primary" :disabled="amountTotalPending < 0" @click="handleConfirm"
+              >确认</el-button
+            >
+            <el-button v-else type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
           </div>
         </div>
       </div>
@@ -94,6 +97,10 @@
         default: () => {
           return {};
         },
+      },
+      hideOperate: {
+        type: Boolean,
+        default: false,
       },
     },
     components: {
@@ -380,8 +387,8 @@
             break;
         }
       },
-      // 点击支付，处理数据，并开启弹窗
-      handlePay() {
+      // 点击确认或支付按钮时，处理数据，
+      handleTableData() {
         const payOrders = [];
         const payPenals = [];
         this.basicCheckedList = [];
@@ -425,6 +432,11 @@
         this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
         this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
 
+        return { payOrders, payPenals };
+      },
+      // 点击支付,并开启弹窗
+      handlePay() {
+        const { payOrders, payPenals } = this.handleTableData();
         this.dialogPayData = {
           show: true,
           data: {
@@ -437,6 +449,16 @@
             multipleTable: this.multipleTable,
           },
         };
+      },
+      // 点击确认
+      handleConfirm() {
+        const { payOrders, payPenals } = this.handleTableData();
+        this.$emit('confirm', {
+          payOrders,
+          payPenals,
+          amountTotalPending: this.amountTotalPending,
+        });
+        this.$set(this.dialogData, 'show', false);
       },
 
       // 请求之后刷新弹窗
@@ -481,12 +503,24 @@
 
 <style lang="scss" scoped>
   .dialogReceivableDetail {
+    .project {
+      font-size: 16px;
+      font-weight: bolder;
+      color: #1b355a;
+    }
     &-foot {
       display: flex;
       justify-content: space-between;
       border: 1px solid #dddddd;
       border-top: 0px solid #dddddd;
       padding: 15px 10px;
+    }
+    .amount {
+      color: #1b355a;
+      span {
+        color: #f55023;
+        font-weight: bolder;
+      }
     }
   }
 </style>

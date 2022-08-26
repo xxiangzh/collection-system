@@ -33,14 +33,13 @@
       },
       columnsDetail: {
         type: Array,
-        default: () => [],
+        default: () => columnsDetail,
       },
     },
     computed: {
       columnsDetailList() {
         const store = this.$store.state.menu?.buttonData || [];
         const btnCode = store[this.$router.currentRoute.path]?.button || [];
-        console.log(this.columnsDetail);
         const cList = this.columnsDetail.length > 0 ? this.columnsDetail : columnsDetail;
         return this.hideOperate
           ? cList
