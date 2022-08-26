@@ -147,7 +147,7 @@
                     type="text"
                     size="medium"
                     {...this.directives.collection}
-                    on-click={() => this.$emit('action', 'uncollected', row)}
+                    on-click={() => this.$emit('action', 'basicDetail', row)}
                   >
                     收费
                   </el-button>

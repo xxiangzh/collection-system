@@ -10,6 +10,8 @@ const urls = {
   reduction: 'penal/reduction',
   // 多经收费详情
   multiDetail: 'contract/common/overView2/contractOverViewDetail',
+  // 常规收费详情
+  basicDetail: 'receivable/overview/bill',
 };
 
 export default {
