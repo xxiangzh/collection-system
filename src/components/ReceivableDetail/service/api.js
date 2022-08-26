@@ -1,0 +1,24 @@
+import request from 'configs/fetch';
+import { service } from 'configs/baseUrl';
+
+const { base } = service;
+
+const urls = {
+  // 应收调整
+  adjust: 'receivable/adjust/one/byRelationOrderId',
+  // 违约金减免
+  reduction: 'penal/reduction',
+  // 多经收费详情
+  multiDetail: 'contract/common/overView2/contractOverViewDetail',
+};
+
+export default {
+  baseApi(data, type, configParams = {}) {
+    return request({
+      url: `${base}/${urls[type]}`,
+      method: 'post',
+      data,
+      ...configParams,
+    });
+  },
+};
