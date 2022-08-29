@@ -1,33 +1,107 @@
 <template>
   <div>
-    <search-form />
+    <search-template @init="searchInit" @updateData="updateTabel"></search-template>
     <div class="table-content">
       <page-operation @behavior="handleTable('create')" />
-      <page-table @action="handleTable" />
+      <vxe-table-template
+        :table-data="tableData"
+        :page-data="pageData"
+        :total="total"
+        :is-loading="isLoading"
+        :max-height="maxHeight"
+        @pageChange="pageChange"
+      >
+        <vxe-column
+          v-for="(config, index) in tableColumn"
+          :key="index"
+          :type="config.type"
+          :field="config.field"
+          :title="config.title"
+          :width="config.width"
+          :formatter="config.formatter"
+          :cell-render="config.cellRender"
+        >
+        </vxe-column>
+        <!-- <vxe-column title="操作" width="100">
+          <template #default="{ row }">
+            <el-button type="text" size="mini" @click="handleTable('edit', row)">修改</el-button>
+          </template>
+        </vxe-column> -->
+      </vxe-table-template>
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
   </div>
 </template>
 
 <script>
+  import { VXETable } from 'vxe-table';
   import { mapActions } from 'vuex';
-  import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
-  import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
+  import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
+  import SearchTemplate from '@/components/SearchTemplate/index.vue';
+  import tableApi from '@/api/tables.js';
+  import { useProject } from '@/hooks/event/useProject';
+  import { COLUMNS } from './constant/columns2.jsx';
 
   export default {
     components: {
-      pageTable,
-      SearchForm,
       DialogForm,
       pageOperation,
+      VxeTableTemplate,
+      SearchTemplate,
     },
     data() {
       return {
         dialogShow: false,
         uData: null,
+        formData: {
+          cityCode: '',
+          projectId: '',
+        },
+        cityList: [],
+        projectList: [],
+        tableColumn: [...COLUMNS],
+        tableData: [],
+        pageData: {
+          pageNo: 1,
+          pageSize: 100,
+        },
+        total: 0,
+        isLoading: false,
+        maxHeight: 0,
       };
+    },
+    created() {},
+    mounted() {
+      const that = this;
+      setTimeout(() => {
+        VXETable.renderer.mixin({
+          changeClick: {
+            renderDefault(h, renderOpts, params) {
+              const { row } = params;
+              return [
+                h(
+                  'el-button',
+                  {
+                    props: {
+                      type: 'text',
+                      size: 'medium',
+                    },
+                    on: {
+                      click: () => {
+                        that.handleTable('edit', row);
+                      },
+                    },
+                  },
+                  '修改'
+                ),
+              ];
+            },
+          },
+        });
+        this.calcMaxHeight();
+      }, 20);
     },
     methods: {
       ...mapActions('isEnable', ['enableData']),
@@ -36,6 +110,22 @@
        * @edit 修改
        * @delete 删除
        */
+      searchInit(projectId) {
+        this.formData.projectId = projectId;
+        this.getTableData();
+      },
+      async getTableData(pageNo) {
+        this.pageData.pageNo = pageNo ? pageNo : 1;
+        const obj = { ...this.formData, ...this.pageData };
+        try {
+          this.isLoading = true;
+          const res = await tableApi.pageList(obj, 'config-receivable-date');
+          this.tableData = res.data.records || [];
+          useProject('set', this.formData.projectId);
+        } finally {
+          this.isLoading = false;
+        }
+      },
       handleTable(action, row) {
         switch (action) {
           case 'create':
@@ -49,6 +139,28 @@
           default:
             break;
         }
+      },
+      updateTabel(msg) {
+        msg.type === 'query' &&
+          ((this.formData.cityCode = msg.cityCode), (this.formData.projectId = msg.projectId), this.getTableData());
+        msg.type === 'reset' && this.resetQuery();
+      },
+      resetQuery() {
+        this.pageData.pageNo = 1;
+        this.pageData.pageSize = 100;
+        this.formData.projectId = Number(sessionStorage.getItem('projectId'));
+        this.getTableData();
+      },
+      pageChange(msg) {
+        this.pageData = { ...msg };
+        this.getTableData();
+      },
+      /* 计算maxHeight */
+      calcMaxHeight() {
+        const windowH = document.documentElement.clientHeight;
+        const topH = parseInt(document.querySelector('.page_wrap').getBoundingClientRect().top, 10);
+        // 15的table-content内边距，50分页高度
+        this.maxHeight = windowH - topH - 15 - 50;
       },
     },
   };

@@ -17,6 +17,15 @@ export function configStyleImportPlugin() {
         },
         resolveComponent: (name) => `element-ui/lib/${name}`,
       },
+      {
+        libraryName: 'vxe-table',
+        esModule: true,
+        ensureStyleFile: true,
+        resolveStyle: (name) => {
+          return `vxe-table/lib/${name}/style/style.css`;
+        },
+        resolveComponent: (name) => `vxe-table/lib/${name}`,
+      },
     ],
   });
   return styleImportPlugin;

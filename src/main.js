@@ -16,6 +16,7 @@ import store from './store';
 
 // 全局注册element常用组件
 import './plugins/elem-ui';
+import './plugins/vxe-table';
 import '@poly/elm-ui/lib/elm-ui.css';
 
 // 全局样式
