@@ -33,7 +33,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           fieldList: [
             {
               label: '计费对象',
