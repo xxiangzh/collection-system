@@ -1,4 +1,5 @@
 import { VXETable } from 'vxe-table';
+import { DATE } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -29,14 +30,15 @@ export default {
       title: '生成应收时间',
       field: 'generateTime',
       formatter: ({ cellValue }) => {
-        return `${cellValue}日`;
+        const [generateDate, generateTime] = cellValue ? cellValue.split(' ') : ['', ''];
+        return `${DATE[generateDate]?.label} ${generateTime ?? ''}`;
       },
     },
     {
       title: '通知单推送日',
       field: 'paymentNoticeDate',
       formatter: ({ cellValue }) => {
-        return `${cellValue}日`;
+        return `${DATE[cellValue]?.label}`;
       },
     },
     {
