@@ -96,8 +96,9 @@ export const columnsDetail = [
     merge: true,
     render: (h, { row, $index }) => {
       return (
-        <div>
+        <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
+            style="margin-right: 5px"
             disabled={
               getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
               getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success'
@@ -133,6 +134,7 @@ export const columnsDetail = [
             { 
               !(row.lineType === '基本费' && !isExistPenal(row)) && 
               <el-checkbox
+                style="margin-right: 5px"
                 value={row.lineType === '基本费' ? row.isCheckBasic : row.isCheckPenalty}
                 disabled={getFeeStatusStr(
                   row.lineType === '基本费' ? row.productPayingAmount : row.penalPayingAmount,
@@ -213,11 +215,13 @@ export const columnsDetailMulti = [
     label: '收费对象',
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
+    width: 180,
     merge: true,
     render: (h, { row, $index }) => {
       return (
-        <div>
+        <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
+            style="margin-right: 5px"
             disabled={
               getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
               getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success'

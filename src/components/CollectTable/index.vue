@@ -1,6 +1,6 @@
 <template>
   <el-row>
-    <el-col :span="11">
+    <el-col :span="10">
       <elm-table
         :columns="columns"
         :data="tableData"
@@ -16,7 +16,7 @@
         @select="handleSelect"
       />
     </el-col>
-    <el-col :span="13">
+    <el-col :span="14">
       <linkage-table :tableData="activeRow.detailList" :loading="loading" v-bind="$attrs" v-on="$listeners"></linkage-table>
     </el-col>
   </el-row>
