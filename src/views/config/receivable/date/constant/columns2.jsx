@@ -8,23 +8,13 @@ VXETable.renderer.mixin({
   changeClick: {
     renderDefault(h, renderOpts, params) {
       const { row } = params;
-      return [
-        h(
-          'el-button',
-          {
-            props: {
-              type: 'text',
-              size: 'medium',
-            },
-            on: {
-              click: () => {
-                vm.handleTable('edit', row);
-              },
-            },
-          },
-          '修改'
-        ),
-      ];
+      return (
+        <div>
+          <el-button type="text" size="medium" on-click={() => vm.handleTable('edit', row)}>
+            修改
+          </el-button>
+        </div>
+      );
     },
   },
 });
