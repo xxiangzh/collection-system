@@ -34,7 +34,7 @@
               type: 'input',
               el: {
                 clearable: true,
-                placeholder: '请输入客户名称或手机号',
+                placeholder: '请输入客户名称',
               },
             },
             {
