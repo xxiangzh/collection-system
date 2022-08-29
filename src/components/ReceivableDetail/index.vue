@@ -2,12 +2,12 @@
   <div>
     <el-dialog
       destroy-on-close
-      @close="$set(dialogData, 'show', false)"
+      @close="closeDialog"
       title="未收合计"
       lock-scroll
       class="normal-dialog dialogReceivableDetail"
       :visible="dialogData.show"
-      width="90%"
+      width="95%"
       top="30px"
     >
       <div>
@@ -116,7 +116,7 @@
           ref: null,
           data: {
             productIdList: [],
-            receivableMonthList: null,
+            receivableMonthList: [],
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -318,7 +318,7 @@
       // 筛选搜索
       async handleSearch() {
         const monthArray = this.formData.data.receivableMonthList;
-        const monthList = this.formData.data.receivableMonthList ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
+        const monthList = this.formData.data.receivableMonthList.length ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
         const receivableMonthList = monthList.map((item) => {
           return {
             receivableMonth: item,
@@ -496,6 +496,12 @@
           // 后端要求这里加一秒后再刷新page
           this.getTableData();
         }, 1000);
+      },
+
+      // 关闭弹窗
+      closeDialog() {
+        this.formData.ref.resetFields();
+        this.$set(this.dialogData, 'show', false);
       },
     },
   };
