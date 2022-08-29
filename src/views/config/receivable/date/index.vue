@@ -34,7 +34,6 @@
 </template>
 
 <script>
-  import { VXETable } from 'vxe-table';
   import { mapActions } from 'vuex';
   import pageOperation from './component/Operation.vue';
   import DialogForm from './component/DialogForm.vue';
@@ -42,7 +41,7 @@
   import SearchTemplate from '@/components/SearchTemplate/index.vue';
   import tableApi from '@/api/tables.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS } from './constant/columns2.jsx';
+  import columnsObj from './constant/columns2.jsx';
 
   export default {
     components: {
@@ -61,7 +60,7 @@
         },
         cityList: [],
         projectList: [],
-        tableColumn: [...COLUMNS],
+        tableColumn: columnsObj.COLUMNS,
         tableData: [],
         pageData: {
           pageNo: 1,
@@ -72,36 +71,9 @@
         maxHeight: 0,
       };
     },
-    created() {},
     mounted() {
-      const that = this;
-      setTimeout(() => {
-        VXETable.renderer.mixin({
-          changeClick: {
-            renderDefault(h, renderOpts, params) {
-              const { row } = params;
-              return [
-                h(
-                  'el-button',
-                  {
-                    props: {
-                      type: 'text',
-                      size: 'medium',
-                    },
-                    on: {
-                      click: () => {
-                        that.handleTable('edit', row);
-                      },
-                    },
-                  },
-                  '修改'
-                ),
-              ];
-            },
-          },
-        });
-        this.calcMaxHeight();
-      }, 20);
+      columnsObj.sendThis(this);
+      this.calcMaxHeight();
     },
     methods: {
       ...mapActions('isEnable', ['enableData']),

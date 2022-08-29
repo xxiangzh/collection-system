@@ -1,6 +1,12 @@
 <template>
   <div class="dashboard">
-    <vxe-table-template :max-height="maxHeight" :table-data="tableData" :page-data="pageData" @pageChange="pageChange">
+    <vxe-table-template
+      :max-height="maxHeight"
+      :table-data="tableData"
+      :page-data="pageData"
+      :is-loading="isLoading"
+      @pageChange="pageChange"
+    >
       <vxe-column type="seq" width="60"></vxe-column>
       <vxe-column field="name" title="Name"></vxe-column>
       <vxe-column
@@ -31,6 +37,7 @@
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
 
   export default {
+    name: 'home',
     components: {
       VxeTableTemplate,
     },
@@ -42,17 +49,20 @@
           currentPage: 1,
           pageSize: 100,
         },
+        isLoading: false,
         maxHeight: 0,
       };
     },
     mounted() {
-      this.$nextTick(() => {
+      this.isLoading = true;
+      setTimeout(() => {
         this.mockList(1000).then((data) => {
+          this.isLoading = false;
           this.tableData = [...data];
           this.pageData.total = data.length;
           this.calcMaxHeight();
         });
-      });
+      }, 1000);
     },
     computed: {
       ...mapState({
