@@ -6,6 +6,7 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     required: true,
     el: {
       clearable: true,
+      maxlength: 49
     },
   },
   {
