@@ -31,7 +31,7 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         ref="multipleTable"
-        max-height="540"
+        :max-height="tableHeight"
         :reserve-selection="true"
         row-key="id"
         @selection-change="handleSelectionChange"
@@ -75,6 +75,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '532px' : '580px';
       },
     },
     data() {

@@ -70,6 +70,7 @@
               value: 'buildingIdList',
               type: 'select',
               list: 'buildingsList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -86,6 +87,7 @@
               value: 'generateMode',
               type: 'select',
               list: 'generateTypeList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

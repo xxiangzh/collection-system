@@ -10,7 +10,7 @@
     :highlight-current-row="false"
     row-key="id"
     v-loading="isLoading"
-    max-height="640px"
+    max-height="680"
   />
 </template>
 

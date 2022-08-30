@@ -11,7 +11,7 @@
       :highlight-current-row="false"
       row-key="id"
       v-loading="isLoading"
-      max-height="610px"
+      max-height="633"
     />
   </div>
 </template>

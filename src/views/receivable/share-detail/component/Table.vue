@@ -23,6 +23,7 @@
       row-key="shareMonthId"
       @pageChange="getTableList"
       @selection-change="handleSelect"
+      max-height="580px"
     />
   </div>
 </template>
