@@ -215,7 +215,14 @@
         this.loading = true;
         this.amountTotalPending = 0;
         this.$refs.collectTableRef.initFlag = false;
-        const { data } = await Api.baseApi({ ...this.dialogData.data, ...params }, this.dialogData.type);
+        const { data } = await Api.baseApi(
+          {
+            ...this.dialogData.data,
+            ...params,
+            queryTypeEnum: 'TOTAL_PENDING',
+          },
+          this.dialogData.type
+        );
         this.dData = { ...this.dialogData.data, ...data };
 
         this.accountPayRequestParam = deepClone(data.accountPayRequestParam);
@@ -325,7 +332,6 @@
           };
         });
         const params = {
-          queryTypeEnum: 'TOTAL_PENDING',
           ...this.formData.data,
           receivableMonthList,
         };
