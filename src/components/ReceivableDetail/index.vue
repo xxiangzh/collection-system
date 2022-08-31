@@ -325,7 +325,9 @@
       // 筛选搜索
       async handleSearch() {
         const monthArray = this.formData.data.receivableMonthList;
-        const monthList = this.formData.data.receivableMonthList.length ? this.getYearAndMonth(monthArray[0], monthArray[1]) : [];
+        const monthList = this.formData.data.receivableMonthList?.length
+          ? this.getYearAndMonth(monthArray[0], monthArray[1])
+          : [];
         const receivableMonthList = monthList.map((item) => {
           return {
             receivableMonth: item,
