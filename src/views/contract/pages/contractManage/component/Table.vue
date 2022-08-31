@@ -15,8 +15,8 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         ref="tableRef"
-        max-height="600"
         class="myTable"
+        :max-height="tableHeight"
       />
     </div>
 
@@ -101,6 +101,9 @@
             break;
         }
         return str;
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '532px' : '580px';
       },
     },
     data() {
