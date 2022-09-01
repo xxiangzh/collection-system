@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-template @init="searchInit" @updateData="updateTabel"></search-template>
+    <search-template @init="searchInit" @updateData="updateTable"></search-template>
     <div class="table-content">
       <page-operation @behavior="handleTable('create')" />
       <vxe-table-template
@@ -112,7 +112,7 @@
             break;
         }
       },
-      updateTabel(msg) {
+      updateTable(msg) {
         msg.type === 'query' &&
           ((this.formData.cityCode = msg.cityCode), (this.formData.projectId = msg.projectId), this.getTableData());
         msg.type === 'reset' && this.resetQuery();

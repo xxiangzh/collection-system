@@ -12,8 +12,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="updateTabel('query')">查询</el-button>
-        <el-button type="default" @click="updateTabel('reset')">重置</el-button>
+        <el-button type="primary" @click="updateTable('query')">查询</el-button>
+        <el-button type="default" @click="updateTable('reset')">重置</el-button>
       </el-form-item>
     </el-form>
   </div>
@@ -68,7 +68,9 @@
           this.projectId = this.projectList.at(0).value;
         }
       },
-      updateTabel(type) {
+      updateTable(type) {
+        type === 'reset' && (this.cityCode = '');
+        this.cityChange();
         const obj = {
           type,
           cityCode: this.cityCode,
