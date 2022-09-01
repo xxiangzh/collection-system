@@ -21,4 +21,6 @@ switch (currentEnv) {
     break;
 }
 export const DOMAIN_NAME = _domain_name
+
 export const listPromise = _list
+

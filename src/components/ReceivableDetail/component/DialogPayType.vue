@@ -16,7 +16,7 @@
         <payType :form.sync="form" @createQr="createQr" />
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
+    <span slot="footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
       <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
         >确定</el-button
       >
@@ -46,13 +46,14 @@
         },
       };
     },
-    mounted() {
-      const { form, amountTotalPending } = this.dialogData.data;
-      this.form = {
-        ...this.form,
-        ...form,
-        amountTotalPending,
-      };
+    watch: {
+      'dialogData.show': {
+        handler(val) {
+          if (val) {
+            this.form = { ...this.form, ...this.dialogData.data };
+          }
+        },
+      },
     },
     methods: {
       // 处理表单点击事件
@@ -61,7 +62,7 @@
           case 'save':
             await this.createBill();
             this.$message.success('支付成功');
-            this.$emit('after');
+            this.$emit('payAfter');
             this.$set(this.dialogData, 'show', false);
             break;
           case 'cancel':

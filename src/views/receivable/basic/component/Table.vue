@@ -11,7 +11,7 @@
       :highlight-current-row="false"
       row-key="id"
       v-loading="isLoading"
-      max-height="610px"
+      max-height="633"
     />
   </div>
 </template>
@@ -147,7 +147,7 @@
                     type="text"
                     size="medium"
                     {...this.directives.collection}
-                    on-click={() => this.$emit('action', 'uncollected', row)}
+                    on-click={() => this.$emit('action', 'basicDetail', row)}
                   >
                     收费
                   </el-button>

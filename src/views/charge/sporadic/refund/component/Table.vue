@@ -36,8 +36,7 @@
         },
       },
       tableHeight() {
-        console.log(this.$store.state.table.isExpand, 'this.$store.state.table.isExpand');
-        return this.$store.state.table.isExpand ? '550px' : '600px';
+        return this.$store.state.table.isExpand ? '585px' : '633px';
       },
     },
     mounted() {

@@ -29,7 +29,7 @@
           row-key="chargeObjectId"
           :background="false"
           :pager-count="5"
-          :max-height="pageType === 'room' ? 390 : 500"
+          :max-height="pageType === 'room' ? 420 : 550"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"
@@ -177,7 +177,7 @@
             {
               label: '开始时间',
               prop: 'effectStartDate',
-              width: 190,
+              width: 165,
               render: (h, { row }) => {
                 return !row.isEnergy ? (
                   <el-date-picker
@@ -200,7 +200,7 @@
             {
               label: '终止时间',
               prop: 'effectEndDate',
-              width: 190,
+              width: 165,
               render: (h, { row }) => (
                 <el-date-picker
                   v-model={row.effectEndDate}
@@ -218,7 +218,7 @@
             },
             {
               label: '操作',
-              width: 80,
+              width: 50,
               prop: 'name',
               fixed: 'right',
               render: (h, { row }) => {

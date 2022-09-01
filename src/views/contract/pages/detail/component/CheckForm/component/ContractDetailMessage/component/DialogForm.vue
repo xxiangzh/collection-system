@@ -14,6 +14,7 @@
       :list-type-info="formData.listTypeInfo"
       :rules="formData.rules"
       label-width="100px"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-penaltyRatio>
         <div class="percent-input">
@@ -54,12 +55,25 @@
         dialogVisible: true,
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            price: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value < 0) {
+                    return callback(new Error('计费单价不能为负数'));
+                  }
+                  callback();
+                },
+                trigger: 'blur',
+              },
+            ],
+          },
           data: {
             isInvoice: false,
             isCollection: false,
             isEnabled: true,
             feeRuleId: 0,
+            price: undefined,
           },
           listTypeInfo: {
             categoryList: {},
@@ -114,10 +128,10 @@
             label: '计费单价',
             value: 'price',
             type: 'inputNumber',
+            event: 'price',
             required: true,
             el: {
               clearable: true,
-              precision: 2,
               controls: false,
               placeholder: '请输入计费单价',
             },
@@ -147,6 +161,7 @@
                 await Api.baseApi(
                   {
                     ...this.formData.data,
+                    feeRuleId: 3,
                     penaltyRatio: this.Big(this.formData.data.penaltyRatio).div(100).toNumber(),
                   },
                   'addChild'
@@ -160,6 +175,23 @@
           case 'cancel':
             this.formData.ref.resetFields();
             this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+      /**
+       * @handleEvent 处理表单change事件
+       */
+      handleEvent(ev) {
+        switch (ev) {
+          case 'price':
+            const curValueArr = `${this.formData.data[ev]}`.split('.');
+            if (curValueArr[1]?.length > 10) {
+              this.$nextTick(() => {
+                this.formData.data[ev] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
+              });
+            }
             break;
           default:
             break;

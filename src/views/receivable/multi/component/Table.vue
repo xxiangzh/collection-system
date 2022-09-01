@@ -1,19 +1,17 @@
 <template>
-  <div class="table receivable-basic">
-    <elm-table
-      border
-      @pageChange="getTableData"
-      :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
-      :queryParams="GLOBAL.queryField"
-      :highlight-current-row="false"
-      row-key="id"
-      v-loading="isLoading"
-      max-height="640px"
-    />
-  </div>
+  <elm-table
+    border
+    @pageChange="getTableData"
+    :columns="columns"
+    :data="tableData"
+    :total="total"
+    :listQuery.sync="params"
+    :queryParams="GLOBAL.queryField"
+    :highlight-current-row="false"
+    row-key="id"
+    v-loading="isLoading"
+    max-height="680"
+  />
 </template>
 
 <script lang="jsx">
@@ -70,7 +68,7 @@
             render: (h, { row }) => {
               return (
                 <el-popover placement="right" width="400" trigger="click">
-                  <el-table data={[row]} class="table">
+                  <el-table data={[row]}>
                     <el-table-column property="renterMobile" label="联系电话" />
                     <el-table-column property="address" label="联系地址" />
                   </el-table>
@@ -135,20 +133,28 @@
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              <span class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : 'normal-color'}>{row.totalPendingAmount}</span>
+              <span class={Number(row.totalPendingAmount) !== 0 ? 'waring-color' : 'normal-color'}>{row.totalPendingAmount}</span>
             ),
           },
           {
             label: '操作',
-            width: 120,
+            width: 220,
             render: (h, { row }) => {
               return (
                 <div>
                   <el-button
                     type="text"
                     size="medium"
+                    {...this.directives.notice}
+                    on-click={() => this.$emit('action', 'notice', row)}
+                  >
+                    通知单
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
                     {...this.directives.collection}
-                    on-click={() => this.$emit('action', 'detail', row)}
+                    on-click={() => this.$emit('action', 'multiDetail', row)}
                   >
                     收费
                   </el-button>
@@ -159,6 +165,14 @@
                     on-click={() => this.$emit('action', 'advancePay', row)}
                   >
                     收预收款
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.basicRecoil}
+                    on-click={() => this.$emit('action', 'recoil', row)}
+                  >
+                    反冲
                   </el-button>
                 </div>
               );
@@ -173,12 +187,3 @@
     },
   };
 </script>
-
-<style scoped>
-  ::v-deep .normal-color {
-    color: #606266;
-  }
-  ::v-deep .waringColor {
-    color: #f55023;
-  }
-</style>

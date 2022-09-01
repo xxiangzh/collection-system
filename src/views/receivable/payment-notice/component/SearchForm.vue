@@ -33,7 +33,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           fieldList: [
             {
               label: '计费对象',
@@ -68,6 +70,7 @@
               value: 'buildingIdList',
               type: 'select',
               list: 'buildingsList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -84,6 +87,7 @@
               value: 'generateMode',
               type: 'select',
               list: 'generateTypeList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',

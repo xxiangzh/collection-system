@@ -34,14 +34,14 @@
                   v-model="i.generalAmount"
                   :controls="false"
                   placeholder="请输入预缴金额"
-                  @change="(val) => handleInputGeneralChange(val, i)"
+                  @change="(val) => handleInputGeneralChange(val, i, 'generalAmount')"
                   @focus="setCheckbox(i)"
                   :min="0"
                 />
               </el-form-item>
               <div v-else>
                 <div class="mb-20">
-                  <span class="mr-20 collapse-content-label">单价</span>
+                  <span class="mr-20 collapse-content-label">费用</span>
                   <span>{{ i.price }} 元/月</span>
                 </div>
                 <div class="flex-center mb-20">
@@ -77,7 +77,7 @@
                     placeholder="请输入预缴金额"
                     @change="
                       (val) => {
-                        handleInputGeneralChange(val, i);
+                        handleInputGeneralChange(val, i, 'receivableAmount');
                         i.month = 0;
                         i.monthNum = undefined;
                       }
@@ -118,6 +118,8 @@
 </template>
 
 <script>
+  import { formatDecimal } from '@/utils/util';
+
   export default {
     // 收预收款共用组件
     name: 'AdvancePay',
@@ -171,9 +173,7 @@
           .times(row.price)
           .toNumber();
         if (row.receivableAmount === 0) row.receivableAmount = undefined;
-        row.amount = this.Big(row.receivableAmount || 0)
-          .toNumber()
-          .toFixed(2);
+        row.amount = formatDecimal(this.Big(row.receivableAmount || 0).toNumber(), 10);
       },
       setCheckbox(row) {
         if (!this.checkboxActive.includes(row.accountId)) {
@@ -181,10 +181,9 @@
         }
       },
       // 输入预收款
-      handleInputGeneralChange(val, row) {
-        row.amount = this.Big(val || 0)
-          .toNumber()
-          .toFixed(2);
+      handleInputGeneralChange(val, row, key) {
+        row[key] = formatDecimal(this.Big(val || 0).toNumber(), 10);
+        row.amount = formatDecimal(this.Big(val || 0).toNumber(), 10);
         this.countTotalAmount();
       },
       // 月份Input

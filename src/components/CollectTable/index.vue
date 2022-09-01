@@ -1,38 +1,30 @@
 <template>
-  <div class="collect-table">
-    <el-row>
-      <el-col :span="10">
-        <elm-table
-          :columns="columns"
-          :data="tableData"
-          highlight-current-row
-          :showPagination="false"
-          @current-change="handleCurrentChange"
-          height="550"
-          row-key="id"
-          class="dialogReceivableDetail-table-l"
-          ref="singleTable"
-          v-loading="loading"
-          @selection-change="handleSelectionChange"
-          @select="handleSelect"
-        />
-      </el-col>
-      <el-col :span="14">
-        <linkage-table
-          :tableData="activeRow.detailList"
-          :loading="loading"
-          v-bind="$attrs"
-          v-on="$listeners"
-          @customAmount="handleParentTable"
-        ></linkage-table>
-      </el-col>
-    </el-row>
-  </div>
+  <el-row>
+    <el-col :span="10">
+      <elm-table
+        :columns="columns"
+        :data="tableData"
+        highlight-current-row
+        :showPagination="false"
+        @current-change="handleCurrentChange"
+        height="550"
+        row-key="id"
+        class="dialogLeft"
+        ref="singleTable"
+        v-loading="loading"
+        @selection-change="handleSelectionChange"
+        @select="handleSelect"
+      />
+    </el-col>
+    <el-col :span="14">
+      <linkage-table :tableData="activeRow.detailList" :loading="loading" v-bind="$attrs" v-on="$listeners"></linkage-table>
+    </el-col>
+  </el-row>
 </template>
 
 <script>
   import LinkageTable from './LinkageTable.vue';
-  import { columns } from './columns.jsx';
+  import { sendObj, columns } from './columns.jsx';
 
   export default {
     name: 'CollectTable',
@@ -49,23 +41,29 @@
         type: Boolean,
         default: false,
       },
+      columns: {
+        type: Array,
+        default: () => columns,
+      },
     },
 
     data() {
       return {
         activeRow: {}, // 左侧表格高亮行
         multipleTable: [], // 左侧表格选择行
-        columns,
         initFlag: false,
       };
     },
 
-    mounted() {},
+    mounted() {
+      sendObj('handleParentTable', this.handleParentTable);
+    },
 
     watch: {
       tableData: {
         handler() {
           if (!this.initFlag) {
+            this.handleParentTable();
             this.$refs.singleTable.clearSelection();
             this.activeRow = this.tableData[0];
             this.$refs.singleTable.toggleAllSelection();
@@ -74,6 +72,9 @@
           this.init();
         },
         deep: true,
+      },
+      activeRow(val) {
+        sendObj('_activeRow', val);
       },
     },
 
@@ -185,10 +186,12 @@
   };
 </script>
 
-<style lang="scss">
-  .collect-table {
-    .waring-color {
-      color: #f55023;
-    }
+<style lang="scss" scoped>
+  .dialogLeft {
+    border-left: 1px solid #ebeef5;
+    border-top: 1px solid #ebeef5;
+  }
+  .waring-color {
+    color: #f55023;
   }
 </style>

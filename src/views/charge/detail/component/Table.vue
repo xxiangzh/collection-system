@@ -43,7 +43,7 @@
         },
       },
       tableHeight() {
-        return this.$store.state.table.isExpand ? '590px' : '640px';
+        return this.$store.state.table.isExpand ? '585px' : '633px';
       },
     },
     mounted() {

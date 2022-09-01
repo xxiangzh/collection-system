@@ -1,3 +1,4 @@
+/* eslint-disable prefer-template */
 import { Message } from 'element-ui';
 import userApi from '@/api/user';
 /*

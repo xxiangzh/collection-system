@@ -1,61 +1,58 @@
 <template>
-  <el-dialog
-    title="退款"
-    @close="handleClick('cancel')"
-    lock-scroll
-    class="normal-dialog sporadic-collect-dialog"
-    :visible.sync="dialogRefundShow"
-    width="450px"
-  >
-    <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      label-position="left"
-      :show-message="false"
-      label-width="auto"
-      :validate-on-rule-change="false"
-      @handleClick="handleClick"
-      @handleEvent="handleEvent"
+  <div>
+    <el-dialog
+      title="退款"
+      @close="handleClick('cancel')"
+      lock-scroll
+      class="normal-dialog sporadic-collect-dialog"
+      :visible.sync="dialogRefundShow"
+      width="450px"
     >
-      <template v-slot:form-chargeObjectName>
-        {{ formData.data.chargeObjectName }}
-      </template>
-      <template v-slot:form-chargeTime>
-        {{ formData.data.chargeTime }}
-      </template>
-      <template v-slot:form-amount>
-        {{ amount }}
-      </template>
-      <template v-slot:form-refundAmount>
-        {{ refundAmount }}
-      </template>
-      <template v-slot:form-arrearsAmount>
-        {{ formData.data.arrearsAmount || '0.00' }}
-        <el-button size="mini" style="margin-left: 10px" @click="handleCollect">修改</el-button>
-      </template>
-    </elm-form>
-    <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick>确定</el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
-    </span>
-    <dialog-receivable-detail
-      v-if="dialogReceivableShow"
-      v-model="dialogReceivableShow"
-      :update-row="uData"
-      @confirm="getCollectParams"
-    ></dialog-receivable-detail>
-  </el-dialog>
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfo"
+        :btnList="formData.btnList"
+        label-position="left"
+        :show-message="false"
+        label-width="auto"
+        :validate-on-rule-change="false"
+        @handleClick="handleClick"
+        @handleEvent="handleEvent"
+      >
+        <template v-slot:form-chargeObjectName>
+          {{ formData.data.chargeObjectName }}
+        </template>
+        <template v-slot:form-chargeTime>
+          {{ formData.data.chargeTime }}
+        </template>
+        <template v-slot:form-amount>
+          {{ amount }}
+        </template>
+        <template v-slot:form-refundAmount>
+          {{ refundAmount }}
+        </template>
+        <template v-slot:form-arrearsAmount>
+          {{ formData.data.arrearsAmount || '0.00' }}
+          <el-button size="mini" style="margin-left: 10px" @click="handleCollect">修改</el-button>
+        </template>
+      </elm-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleClick('save')" v-preventReClick>确定</el-button>
+        <el-button @click="handleClick('cancel')">取消</el-button>
+      </span>
+    </el-dialog>
+    <DialogDetail :dialogData="dialogDetailData" hideOperate @confirm="getCollectParams" />
+  </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import { fetch } from '../service/interactors';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import DialogReceivableDetail from './DialogReceivableDetail.vue';
+  import DialogDetail from '@/views/receivable/basic/component/DialogDetail.vue';
 
   export default {
     name: 'DialogRefund',
@@ -66,13 +63,17 @@
       },
     },
     components: {
-      DialogReceivableDetail,
+      DialogDetail,
     },
     data() {
       return {
+        dialogDetailData: {
+          show: false,
+          title: '',
+          type: '',
+          data: [],
+        },
         dialogRefundShow: true,
-        dialogReceivableShow: false,
-        uData: {},
         listTypeInfo: {
           productList: [],
           refundTypeList: [],
@@ -268,14 +269,19 @@
 
       // 修改打开弹窗
       handleCollect() {
-        this.uData = {
-          chargeObjectId: this.updateRow.chargeObjectId,
-          chargeObjectType: this.updateRow.chargeObjectType,
-          chargeObjectName: this.updateRow.chargeObjectName,
-          projectId: this.updateRow.projectId,
-          // collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
+        this.dialogDetailData = {
+          type: 'basicDetail',
+          show: true,
+          data: {
+            chargeObjectId: this.updateRow.chargeObjectId,
+            chargeObjectType: this.updateRow.chargeObjectType,
+            chargeObjectName: this.updateRow.chargeObjectName,
+            projectId: this.updateRow.projectId,
+            projectName: this.updateRow.projectName,
+            // collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
+          },
+          title: '常规应收详情',
         };
-        this.dialogReceivableShow = true;
       },
 
       getCollectParams(params) {

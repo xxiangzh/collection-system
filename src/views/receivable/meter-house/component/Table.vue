@@ -31,7 +31,7 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         ref="multipleTable"
-        max-height="540"
+        :max-height="tableHeight"
         :reserve-selection="true"
         row-key="id"
         @selection-change="handleSelectionChange"
@@ -75,6 +75,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '532px' : '580px';
       },
     },
     data() {
@@ -142,7 +145,7 @@
             label: '倍率',
             prop: 'magnification',
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{row.meterCount === 1 ? row.magnification : '-'}</span>,
+            render: (h, { row }) => <span>{row.meterCount === 0 ? row.magnification : '-'}</span>,
           },
           {
             label: '单价',
@@ -204,7 +207,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.meterCount === 1}
+                    disabled={row.meterCount === 0}
                     on-click={() => this.$emit('action', 'moreMeter', row)}
                   >
                     查看分表
@@ -213,7 +216,7 @@
                     <el-button
                       type="text"
                       size="medium"
-                      disabled={row.meterCount !== 1}
+                      disabled={row.meterCount > 0}
                       on-click={() => this.$emit('action', 'edit', row)}
                     >
                       修改

@@ -7,34 +7,6 @@ export default [
     },
     children: [
       {
-        path: '/contract/check',
-        component: () => import('@/views/contract/pages/check/index.vue'),
-        meta: {
-          title: '合同审核管理',
-          typeName: 'contract-check',
-        },
-      },
-      {
-        path: '/contract/check/detail/check/:id',
-        component: () => import('@/views/contract/pages/detail/index.vue'),
-        meta: {
-          isHidden: true,
-          title: '合同审核',
-          activeMenu: '/contract/check',
-          typeName: 'check',
-        },
-      },
-      {
-        path: '/contract/check/detail/recheck/:id',
-        component: () => import('@/views/contract/pages/detail/index.vue'),
-        meta: {
-          isHidden: true,
-          title: '合同复审',
-          activeMenu: '/contract/check',
-          typeName: 'recheck',
-        },
-      },
-      {
         path: '/contract/check/detail/detail/:id',
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {

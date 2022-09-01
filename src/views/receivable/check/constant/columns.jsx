@@ -44,7 +44,7 @@ export default {
       label: '收费项',
       minWidth: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.receivableObjectText ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
     },
     {
       label: '异常原因',
