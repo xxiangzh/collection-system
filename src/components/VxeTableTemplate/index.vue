@@ -76,9 +76,11 @@
       },
       pageData: {
         handler(val) {
+          console.log(val);
           this.tablePage = { ...val };
         },
         deep: true,
+        immediate: true,
       },
     },
     mounted() {
@@ -102,6 +104,7 @@
         return '';
       },
       handlePageChange({ currentPage, pageSize }) {
+        console.log(currentPage);
         this.$emit('pageChange', { pageNo: currentPage, pageSize });
       },
       headerRowCalssName() {

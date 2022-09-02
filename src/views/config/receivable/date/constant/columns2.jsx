@@ -42,14 +42,6 @@ export default {
       },
     },
     {
-      title: '不计违约金天数',
-      field: 'penalExemptionDayNum',
-    },
-    {
-      title: '违约金结算周期',
-      field: 'penalSettlePeriodText',
-    },
-    {
       title: '应收生成周期',
       field: 'periodText',
     },

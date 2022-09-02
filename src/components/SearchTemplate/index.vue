@@ -1,35 +1,70 @@
 <template>
-  <div class="el_form_wrap">
-    <el-form inline size="small" label-width="80px">
-      <el-form-item label="所在城市">
-        <el-select v-model="cityCode" filterable clearable placeholder="请选择所在城市" @change="cityChange">
-          <el-option v-for="item in cityList" :key="item.value" :value="item.value" :label="item.label"></el-option>
-        </el-select>
-      </el-form-item>
-      <el-form-item label="物业项目">
-        <el-select v-model="projectId" filterable placeholder="请选择物业项目">
-          <el-option v-for="item in projectList" :key="item.value" :value="item.value" :label="item.label"></el-option>
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="updateTable('query')">查询</el-button>
-        <el-button type="default" @click="updateTable('reset')">重置</el-button>
-      </el-form-item>
-    </el-form>
-  </div>
+  <search-wrap v-bind="$attrs" v-on="$listeners">
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="formData.data"
+      :rules="formData.rules"
+      :field-list="formData.fieldList"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      @handleEvent="handleEvent"
+      @handleClick="handleClick"
+      label-width="80px"
+      inline
+    >
+    </elm-form>
+  </search-wrap>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import { useProjectList } from '@/hooks/event/useProject';
+  import { DEFAULTLIST, BTN_LIST } from './searchForm.jsx';
+  import SearchWrap from './searchWrap.vue';
 
   export default {
+    props: {
+      outFieldList: {
+        type: Array,
+        default: () => [],
+      },
+    },
+    components: {
+      SearchWrap,
+    },
+    mounted() {
+      this.$nextTick(() => {
+        this.formData.fieldList = [
+          ...DEFAULTLIST,
+          ...this.outFieldList,
+          {
+            type: 'button',
+            className: 'form-item--btns',
+          },
+        ];
+        this.outFieldList.forEach((item) => {
+          this.$set(this.formData.data, item.value, '');
+        });
+      });
+    },
     data() {
       return {
-        cityCode: '',
-        projectId: '',
         cityList: [],
         projectList: [],
+        formData: {
+          ref: null,
+          rules: {},
+          fieldList: [],
+          data: {
+            cityCode: '', // 城市
+            projectId: '', // 物业项目
+          },
+          btnList: BTN_LIST,
+        },
+        listTypeInfo: {
+          cityList: [],
+          projectList: [],
+        },
       };
     },
     created() {
@@ -42,15 +77,15 @@
           apiName: 'listCitiesByCurrentEmployee',
           alias: { label: 'text', value: 'code' },
         });
-        this.cityList = [];
+        this.listTypeInfo.cityList = [];
         Object.values(list).forEach((item) => {
-          this.cityList.push(item);
+          this.listTypeInfo.cityList.push(item);
         });
         const { projectList, projectId } = await useProjectList({});
         Object.values(projectList).forEach((item) => {
-          this.projectList.push(item);
+          this.listTypeInfo.projectList.push(item);
         });
-        this.projectId = Number(projectId);
+        this.formData.data.projectId = Number(projectId);
         this.$emit('init', projectId);
       },
       async cityChange(val) {
@@ -60,23 +95,20 @@
           projectId: '',
         };
         const { projectList } = await useProjectList(obj);
-        this.projectList = [];
+        this.listTypeInfo.projectList = [];
         Object.values(projectList).forEach((item) => {
-          this.projectList.push(item);
+          this.listTypeInfo.projectList.push(item);
         });
         if (val) {
-          this.projectId = this.projectList.at(0).value;
+          this.formData.data.projectId = this.listTypeInfo.projectList.at(0).value;
         }
       },
-      updateTable(type) {
-        type === 'reset' && (this.cityCode = '');
-        this.cityChange();
-        const obj = {
-          type,
-          cityCode: this.cityCode,
-          projectId: this.projectId,
-        };
-        this.$emit('updateData', obj);
+      handleEvent(e) {
+        e === 'cityChange' && this.cityChange(this.formData.data.cityCode);
+      },
+      handleClick(e) {
+        e === 'reset' && (this.formData.data.cityCode = '');
+        this.$emit('updateFormData', e, this.formData.data);
       },
     },
   };
