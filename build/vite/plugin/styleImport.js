@@ -24,7 +24,7 @@ export function configStyleImportPlugin() {
         resolveStyle: (name) => {
           return `vxe-table/lib/${name}/style/style.css`;
         },
-        resolveComponent: (name) => `vxe-table/lib/${name}`,
+        resolveComponent: (name) => `vxe-table/packages/${name}`,
       },
     ],
   });
