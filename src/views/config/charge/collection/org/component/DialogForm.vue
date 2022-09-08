@@ -12,19 +12,22 @@
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
       label-width="110px"
       @handleClick="handleClick"
-    >
-    </elm-form>
+    />
+    <span slot="footer">
+      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import { FIELD_LIST } from '../constant/fields.jsx';
+  import { DATE } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -39,6 +42,7 @@
         dialogVisible: true,
         listTypeInfo: {
           banksList: [],
+          collectionDateList: DATE,
         },
         form: {
           projectId: '',
@@ -48,7 +52,7 @@
           shopperAccount: '',
           shopperPassword: '',
           shopperPasswordReset: '',
-          collectionTime: '',
+          collectionDate: '',
           collectionOrg: 'GUANGZHOU_UNION',
           isEnabled: false,
         },
@@ -67,7 +71,6 @@
               },
             ],
           },
-          btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
       };

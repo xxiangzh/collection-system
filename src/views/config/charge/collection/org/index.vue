@@ -8,12 +8,7 @@
             <li>广州银联</li>
             <li
               >{{ uData.isEnabledName
-              }}<el-switch
-                v-model="uData.isEnabled"
-                class="ml-10"
-                @change="handleSwitchChange(uData)"
-                :disabled="!uData.id || bankData.isEnabled || TLData.isEnabled"
-              >
+              }}<el-switch v-model="uData.isEnabled" class="ml-10" @change="handleSwitchChange(uData)" :disabled="!uData.id">
               </el-switch
             ></li>
           </ul>
@@ -31,7 +26,11 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.id ? `每月${uData.collectionDate}日` : '' }}</li>
+            <li>{{ uData.id && uData.collectionDate ? `每月${DATE[uData.collectionDate].label}` : '' }}</li>
+          </ul>
+          <ul>
+            <li>优先级：</li>
+            <li>{{ uData.priority }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
@@ -50,7 +49,7 @@
                 v-model="bankData.isEnabled"
                 class="ml-10"
                 @change="handleSwitchChange(bankData)"
-                :disabled="!bankData.id || TLData.isEnabled || uData.isEnabled"
+                :disabled="!bankData.id"
               >
               </el-switch
             ></li>
@@ -79,6 +78,10 @@
             <li>公司名称：</li>
             <li>{{ bankData.shopperName }}</li>
           </ul>
+          <ul>
+            <li>优先级：</li>
+            <li>{{ bankData.priority }}</li>
+          </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
               bankData.id ? '编辑' : '新建'
@@ -92,12 +95,7 @@
             <li>通联</li>
             <li
               >{{ TLData.isEnabledName }}
-              <el-switch
-                v-model="TLData.isEnabled"
-                class="ml-10"
-                @change="handleSwitchChange(TLData)"
-                :disabled="!TLData.id || bankData.isEnabled || uData.isEnabled"
-              >
+              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(TLData)" :disabled="!TLData.id">
               </el-switch
             ></li>
           </ul>
@@ -115,7 +113,11 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ TLData.id ? `每月${TLData.collectionDate}日` : '' }}</li>
+            <li>{{ TLData.id && TLData.collectionDate ? `每月${DATE[TLData.collectionDate].label}` : '' }}</li>
+          </ul>
+          <ul>
+            <li>优先级：</li>
+            <li>{{ TLData.priority }}</li>
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
@@ -143,7 +145,7 @@
 
 <script>
   import { mapState, mapActions } from 'vuex';
-  import { ISENABLEDLIST } from '@/enums/commonEnum';
+  import { ISENABLEDLIST, DATE } from '@/enums/commonEnum';
   // import { getByProject } from './service/interactors';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
@@ -157,6 +159,7 @@
     },
     data() {
       return {
+        DATE,
         listTypeInfo: {},
         formData: {
           data: {
@@ -202,7 +205,6 @@
           const uData = this.tableData.find((i) => i.collectionOrg === 'GUANGZHOU_UNION');
           const bankData = this.tableData.find((i) => i.collectionOrg === 'FINANCE_UNION');
           const TLData = this.tableData.find((i) => i.collectionOrg === 'COMMON_UNION');
-          console.log(this.tableData, bankData);
           this.uData = uData?.id
             ? {
                 ...this.uData,
