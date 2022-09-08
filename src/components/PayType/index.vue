@@ -2,14 +2,14 @@
   <div>
     <el-select :value="form.payChannel" @input="(val) => $set(form, 'payChannel', val)" placeholder="请选择" style="width: 100%">
       <el-option
-        v-for="item in payChannelList"
+        v-for="item in channelList"
         :key="item.value"
         :label="item.label"
         :value="item.value"
         v-permission="item.permission"
       />
     </el-select>
-    <div class="pay-scan-img" v-loading="qrLoading" v-if="form.payChannel === 'PAY_PING_PLUS_PLUS' && form.qrcode">
+    <div class="pay-scan-img" v-loading="qrLoading" v-if="form.payChannel === 'ONLINE_PAY' && form.qrcode">
       <vue-qr :text="form.qrcode" :size="180" />
     </div>
   </div>
@@ -17,7 +17,7 @@
 
 <script>
   import vueQr from 'vue-qr';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
+  import pApi from '@/api/pay';
 
   export default {
     props: {
@@ -31,8 +31,7 @@
         },
       },
       payChannelList: {
-        type: Object,
-        default: () => PAY_CHANNEL,
+        default: null,
       },
       qrLoading: {
         type: Boolean,
@@ -46,17 +45,23 @@
     components: {
       vueQr,
     },
+    data() {
+      return {
+        channelList: {},
+      };
+    },
     watch: {
       'form.payChannel': {
         handler(val) {
-          this.$set(this.form, 'chargeChannel', val === 'PAY_PING_PLUS_PLUS' ? 'WEB_2D_CODE' : 'WEB');
+          this.$set(this.form, 'chargeChannel', val === 'ONLINE_PAY' ? 'WEB_2D_CODE' : 'WEB');
           // 生成二维码
-          if (val === 'PAY_PING_PLUS_PLUS') this.$emit('createQr');
+          if (val === 'ONLINE_PAY') this.$emit('createQr');
         },
       },
     },
-    created() {
-      this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.payChannelList)[0].value : '');
+    async created() {
+      this.channelList = this.payChannelList || (await pApi.payChannel());
+      this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.channelList)[0]?.value : '');
     },
   };
 </script>

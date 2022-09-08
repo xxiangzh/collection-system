@@ -1,6 +1,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import store from '@/store';
+import { formatObj } from '@/utils/util';
 
 const { base } = service;
 
@@ -14,6 +15,7 @@ const urls = {
 };
 
 export default {
+  // 支付操作
   pay(params, type) {
     // 操作人
     const { userName, employeeId } = store.state.user.userData;
@@ -33,5 +35,13 @@ export default {
         reject(error);
       }
     });
+  },
+  // 获取支付方式列表
+  payChannel: async function getPayChannel() {
+    const { data } = await request({
+      url: `${base}/config/charge/org/list/payway`,
+      method: 'post',
+    });
+    return formatObj(data, { label: 'name', value: 'code' });
   },
 };

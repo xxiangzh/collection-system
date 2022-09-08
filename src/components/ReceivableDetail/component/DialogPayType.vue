@@ -13,10 +13,10 @@
         <el-input disabled :value="form.amountTotalPending" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="form" @createQr="createQr" />
+        <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" />
       </el-form-item>
     </el-form>
-    <span slot="footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
+    <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
       <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
         >确定</el-button
       >
