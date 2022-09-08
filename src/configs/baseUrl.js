@@ -11,7 +11,7 @@ const baseUrl = () => {
     case 'integration':
       return 'http://192.168.18.106:8004';
     case 'development':
-      return 'http://192.168.18.106:8004';
+      return 'http://192.168.18.108:8004';
     default:
       // return '/basic-api'; // uat
       return 'https://gateway-test.itianding.com';
