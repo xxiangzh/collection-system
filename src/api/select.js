@@ -377,4 +377,12 @@ export default {
       data: data || null,
     });
   },
+  // 支付机构列表
+  orgList(data) {
+    return request({
+      url: `${base}/config/charge/org/list/online`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };

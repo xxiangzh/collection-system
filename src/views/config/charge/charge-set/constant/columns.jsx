@@ -3,7 +3,7 @@ import ElmBadge from '@/components/Elm-badge/index.vue';
 
 export const COLUMNS = [
   {
-    label: '账户类别',
+    label: '支付机构',
     prop: 'payChannelText',
     minWidth: 120,
     showOverflowTooltip: true,
