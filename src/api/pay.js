@@ -28,6 +28,7 @@ export default {
             ...params,
             payeeUser: userName,
             chargeEmployeeId: employeeId,
+            payWay: params.payChannel,
           },
         });
         resolve(data);
