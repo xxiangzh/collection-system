@@ -53,7 +53,6 @@
     watch: {
       'form.payChannel': {
         handler(val) {
-          this.$set(this.form, 'chargeChannel', val === 'ONLINE_PAY' ? 'WEB_2D_CODE' : 'WEB');
           // 生成二维码
           if (val === 'ONLINE_PAY') this.$emit('createQr');
         },
@@ -61,6 +60,7 @@
     },
     async created() {
       this.channelList = this.payChannelList || (await pApi.payChannel());
+      this.$set(this.form, 'chargeChannel', 'WEB');
       this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.channelList)[0]?.value : '');
     },
   };

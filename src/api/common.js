@@ -1,8 +1,8 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-01-20 09:06:45
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-09-13 09:47:13
+ * @LastEditors: caihuijie
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
  */
@@ -59,7 +59,7 @@ export async function setPay(data) {
   // 支付方式设置为二维码
   data.payingContext = {
     ...data.payingContext,
-    chargeChannel: 'WEB_2D_CODE',
+    chargeChannel: 'WEB',
   };
   return request({
     url: `${base}/chr/charge/setPaying`,
