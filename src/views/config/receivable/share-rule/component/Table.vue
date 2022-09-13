@@ -22,7 +22,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import { COLUMNS, sendThis } from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -47,71 +47,12 @@
         return this.$store.state.table.isExpand ? '585px' : '633px';
       },
     },
+    mounted() {
+      sendThis(this);
+    },
     data() {
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '仪表列表',
-            width: 150,
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={`${row.isUseMeter}` === '0'}
-                    {...this.directives.meterDetail}
-                    on-click={() => this.$emit('action', 'meter', row)}
-                  >
-                    查看详情
-                  </el-button>
-                </div>
-              );
-            },
-          },
-          {
-            label: '分摊对象',
-            width: 150,
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.objectDetail}
-                    on-click={() => this.$emit('action', 'object', row)}
-                  >
-                    查看详情
-                  </el-button>
-                </div>
-              );
-            },
-          },
-          {
-            label: '操作',
-            width: 230,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.update}
-                    on-click={() => this.$emit('action', 'edit', row)}
-                  >
-                    编辑
-                  </el-button>
-                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
-                    日志
-                  </el-button>
-                </div>
-              );
-            },
-          },
-        ],
+        columns: [...COLUMNS],
       };
     },
     methods: {

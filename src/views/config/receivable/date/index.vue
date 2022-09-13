@@ -13,28 +13,13 @@
         :page-data="pageData"
         :total="total"
         :is-loading="isLoading"
-        :max-height="maxHeight"
+        :pad="15"
         @pageChange="pageChange"
+        :tableColumns="tableColumns"
       >
-        <vxe-column
-          v-for="(config, index) in tableColumn"
-          :key="index"
-          :type="config.type"
-          :field="config.field"
-          :title="config.title"
-          :width="config.width"
-          :formatter="config.formatter"
-          :cell-render="config.cellRender"
-        >
-        </vxe-column>
-        <!-- <vxe-column title="操作" width="100">
-          <template #default="{ row }">
-            <el-button type="text" size="mini" @click="handleTable('edit', row)">修改</el-button>
-          </template>
-        </vxe-column> -->
       </vxe-table-template>
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData" @updateTable="getTableData()"></dialog-form>
   </div>
 </template>
 
@@ -82,9 +67,7 @@
           cityCode: '',
           projectId: '',
         },
-        cityList: [],
-        projectList: [],
-        tableColumn: columnsObj.COLUMNS,
+        tableColumns: columnsObj.COLUMNS,
         tableData: [],
         pageData: {
           pageNo: 1,
@@ -97,7 +80,6 @@
     },
     mounted() {
       columnsObj.sendThis(this);
-      this.calcMaxHeight();
     },
     methods: {
       /**
@@ -115,7 +97,7 @@
         try {
           this.isLoading = true;
           const res = await tableApi.pageList(obj, 'config-receivable-date');
-          this.tableData = res.data.records || [];
+          this.tableData = [...res.data.records] || [];
           useProject('set', this.formData.projectId);
         } finally {
           this.isLoading = false;
@@ -158,13 +140,6 @@
           list.forEach((item) => {
             item.className = msg ? item.className.replace('is-hidden', '') : `${item.className} is-hidden`;
           });
-      },
-      /* 计算maxHeight */
-      calcMaxHeight() {
-        const windowH = document.documentElement.clientHeight;
-        const topH = parseInt(document.querySelector('.page_wrap').getBoundingClientRect().top, 10);
-        // 15的table-content内边距，50分页高度
-        this.maxHeight = windowH - topH - 15 - 50;
       },
     },
   };

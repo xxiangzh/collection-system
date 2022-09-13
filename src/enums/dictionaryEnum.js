@@ -57,6 +57,31 @@ export default {
     state: 'periodEnums',
     option: {},
   },
+  RECPERIOD: {
+    commit: 'SET_RECPERIOD_ENUMS',
+    state: 'recperiodEnums',
+    option: {},
+  },
+  STARTPERIODTYPE: {
+    commit: 'SET_STARTPERIODTYPE_ENUMS',
+    state: 'startperiodtypeEnums',
+    option: {},
+  },
+  PENALCPERIOD: {
+    commit: 'SET_PENALCPERIOD_ENUMS',
+    state: 'penalcperiodEnums',
+    option: {},
+  },
+  PENALBASETYPE: {
+    commit: 'SET_PENALBASETYPE_ENUMS',
+    state: 'penalbasetypeEnums',
+    option: {},
+  },
+  RENALSETTLEPERIOD: {
+    commit: 'SET_RENALSETTLEPERIOD_ENUMS',
+    state: 'renalsettleperiodEnums',
+    option: {},
+  },
   DUESRC: {
     commit: 'SET_SOURCE_ENUMS',
     state: 'sourceEnums',
@@ -210,6 +235,16 @@ export default {
   CHBZTP: {
     commit: 'SET_CHBZTP_TYPE',
     state: 'businessType',
+    option: {},
+  },
+  ORGSRC: {
+    commit: 'SET_ORGSRC_TYPE',
+    state: 'orgsrcEnums',
+    option: {},
+  },
+  PAYWAY: {
+    commit: 'SET_PAYWAY_TYPE',
+    state: 'paywayEnums',
     option: {},
   },
 };

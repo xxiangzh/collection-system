@@ -6,7 +6,7 @@
       lock-scroll
       class="normal-dialog sporadic-collect-dialog"
       :visible.sync="dialogRefundShow"
-      width="450px"
+      width="760px"
     >
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -15,28 +15,60 @@
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
-        label-position="left"
+        label-position="right"
         :show-message="false"
-        label-width="auto"
+        label-width="100px"
         :validate-on-rule-change="false"
         @handleClick="handleClick"
-        @handleEvent="handleEvent"
       >
         <template v-slot:form-chargeObjectName>
           {{ formData.data.chargeObjectName }}
+        </template>
+        <template v-slot:form-productIdStr>
+          {{ formData.data.productIdStr }}
         </template>
         <template v-slot:form-chargeTime>
           {{ formData.data.chargeTime }}
         </template>
         <template v-slot:form-amount>
-          {{ amount }}
+          <span class="amount">{{ amount }}</span> &nbsp;元
         </template>
-        <template v-slot:form-refundAmount>
-          {{ refundAmount }}
+        <template v-slot:form-restAmount>
+          <span class="amount">{{ formData.data.restAmount }}</span
+          >&nbsp;元
         </template>
-        <template v-slot:form-arrearsAmount>
-          {{ formData.data.arrearsAmount || '0.00' }}
-          <el-button size="mini" style="margin-left: 10px" @click="handleCollect">修改</el-button>
+        <template v-slot:form-refundType>
+          <div class="flex_wrap">
+            <el-select v-model="formData.data.refundType" placeholder="请选择退款方式" @change="refundTypeChange">
+              <el-option v-for="item in listTypeInfo.refundTypeList" :key="item.value" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+            <div class="amount_wrap">
+              <div class="amount_label">
+                <span>*</span>
+                <span>退款金额</span>
+              </div>
+              <el-input-number
+                v-model="formData.data.refundAmount"
+                v-inputLimit="{ limit: 2, type: '+' }"
+                :precision="2"
+                :controls="false"
+                @blur="refundAmountBlur"
+              ></el-input-number>
+            </div>
+          </div>
+        </template>
+        <template v-slot:form-estateTitle>
+          <div class="title_wrap">
+            <div class="icon_required">
+              <span>*</span>
+              <span>抵扣收费项</span>
+            </div>
+            <div class="line"></div>
+          </div>
+        </template>
+        <template v-slot:form-estateDetail>
+          <estate-detail :product-arrears="productArrears" @updateEstate="updateEstate"></estate-detail>
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
@@ -44,7 +76,6 @@
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
-    <DialogDetail :dialogData="dialogDetailData" hideOperate @confirm="getCollectParams" />
   </div>
 </template>
 
@@ -52,7 +83,7 @@
   import { mapActions } from 'vuex';
   import { fetch } from '../service/interactors';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import DialogDetail from '@/views/receivable/basic/component/DialogDetail.vue';
+  import EstateDetail from './EstateDetail.vue';
 
   export default {
     name: 'DialogRefund',
@@ -63,7 +94,7 @@
       },
     },
     components: {
-      DialogDetail,
+      EstateDetail,
     },
     data() {
       return {
@@ -74,8 +105,10 @@
           data: [],
         },
         dialogRefundShow: true,
+        productArrears: [],
+        productArrearsNew: [],
+        productArrearsSubmit: [],
         listTypeInfo: {
-          productList: [],
           refundTypeList: [],
           advanceAccountList: [],
         },
@@ -87,7 +120,7 @@
           data: {
             refundType: 'TO_ADVANCE',
             amount: 0,
-            arrearsAmount: 0,
+            restAmount: 0,
             refundAmount: 0,
             chargeObjectName: '11',
           },
@@ -101,21 +134,8 @@
             },
             {
               label: '收费项',
-              value: 'productIds',
-              type: 'select',
-              list: 'productList',
-              event: 'productIds',
-              required: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                multiple: true,
-                'collapse-tags': false,
-                clearable: true,
-                filterable: true,
-              },
+              value: 'productIdStr', // 原参数名productIds
+              type: 'slot',
             },
             {
               label: '收费日期',
@@ -128,47 +148,29 @@
               type: 'slot',
             },
             {
+              label: '未退金额',
+              value: 'restAmount',
+              type: 'slot',
+            },
+            {
               label: '退款方式',
               value: 'refundType',
-              type: 'select',
-              event: 'refundType',
-              list: 'refundTypeList',
-              required: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                filterable: true,
-              },
-            },
-            {
-              label: '欠费金额',
-              value: 'arrearsAmount',
               type: 'slot',
-              show: false,
+              required: true,
             },
             {
-              label: '转预收金额', // 如果是refundType 是转预收和先抵扣再转预收，则显示转预收金额；其余两种方式，泽显示退款金额
-              value: 'refundAmount',
+              label: '',
+              value: 'estateTitle',
               type: 'slot',
               show: true,
+              className: 'no_label',
             },
             {
-              label: '预收账户',
-              value: 'advanceAccountId',
-              type: 'select',
-              list: 'advanceAccountList',
-              required: true,
+              label: '',
+              value: 'estateDetail',
+              type: 'slot',
               show: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-              },
+              className: 'no_label',
             },
             {
               label: '备注',
@@ -177,8 +179,8 @@
               el: {
                 type: 'textarea',
                 rows: 3,
+                class: 'wid_100',
                 'show-word-limit': true,
-                maxlength: '255',
               },
             },
           ],
@@ -189,7 +191,6 @@
       this.formData.data = { ...this.formData.data, ...this.updateRow };
       this.getList();
     },
-
     computed: {
       amount() {
         return this.selectProducts
@@ -197,26 +198,7 @@
           .toNumber()
           .toFixed(2);
       },
-      refundAmount() {
-        const refundable = this.selectProducts
-          .reduce((total, item) => {
-            if (this.formData.data.productIds.includes(item.productId)) {
-              return total.plus(item.refundAvailableAmount || 0);
-            }
-            return total;
-          }, this.Big(0))
-          .toNumber()
-          .toFixed(2);
-        // 所有收费项中的可退款相加 -抵扣金额 - (欠费金额)= 可退款金额
-        const chargeAmount = this.Big(refundable)
-          .minus(this.deductAmount)
-          .minus(this.formData.data.arrearsAmount)
-          .toNumber()
-          .toFixed(2);
-        return chargeAmount <= 0 ? 0 : chargeAmount;
-      },
     },
-
     methods: {
       ...mapActions('updates', {
         handleUpdate: 'updateData',
@@ -226,115 +208,131 @@
         const { productDetails: data, deductAmount } = (await fetch({ serialNo: this.updateRow.no }, 'getOddDetails')) || [];
         this.selectProducts = data;
         this.deductAmount = deductAmount;
-        this.listTypeInfo.productList = data.map((item) => ({ label: item.productName, value: item.productId, ...item }));
-        // 全选所有收费项
-        this.formData.data.productIds = data.map((item) => item.productId);
+        // 收费项
+        let productIdStr = '';
+        data.forEach((item) => {
+          productIdStr += `${item.productName},`;
+        });
+        this.formData.data.productIdStr = productIdStr ? productIdStr.slice(0, -1) : '';
+
         this.listTypeInfo.refundTypeList = await useDictionary('RFDTP');
-        const { advanceAccounts } = await fetch(
-          {
-            projectId: this.updateRow.projectId,
-            chargeObjectId: this.updateRow.chargeObjectId,
-            chargeObjectType: this.updateRow.chargeObjectType,
-          },
-          'advanceAccountList'
-        );
+        const { projectId, chargeObjectId, chargeObjectName, chargeObjectType } = { ...this.updateRow };
+        const { advanceAccounts } = await fetch({ projectId, chargeObjectId, chargeObjectType }, 'advanceAccountList');
         this.listTypeInfo.advanceAccountList = advanceAccounts.map((item) => ({
           label: item.accountName,
           value: item.accountId,
         }));
+        this.productArrears = [
+          ...(await fetch({ projectId, chargeObjectId, chargeObjectName, chargeObjectType }, 'getEstateDetail')).productArrears,
+        ];
+        this.formData.data.refundAmount = 0;
       },
-
-      handleEvent(ev, val) {
-        if (ev === 'refundType') {
-          this.formData.fieldList.forEach((item) => {
-            if (item.value === 'advanceAccountId') {
-              item.show = ['TO_ADVANCE', 'DEDUCT_AND_ADVANCE'].includes(val);
-            }
-            if (item.value === 'refundAmount') {
-              item.label = ['DEDUCT_AND_REFUND', 'REFUND'].includes(val) ? '退款金额' : '转预收金额';
-            }
-            if (item.value === 'arrearsAmount') {
-              item.show = ['DEDUCT_AND_REFUND', 'DEDUCT_AND_ADVANCE'].includes(val);
-            }
+      refundTypeChange(val) {
+        this.formData.data.refundAmount = 0;
+        this.productArrearsSubmit = [];
+        const temArr = this.formData.fieldList.filter((item) => item.value.includes('estate'));
+        val === 'REFUND' &&
+          temArr.forEach((item) => {
+            item.show = false;
           });
-          this.formData.data.arrearsAmount = 0;
-          this.collectParams = {};
+        val === 'TO_ADVANCE' &&
+          temArr.forEach((item) => {
+            item.show = true;
+          });
+      },
+      refundAmountBlur() {
+        if (this.formData.data.refundAmount) {
+          const flag = this.Big(this.formData.data.restAmount).gte(this.formData.data.refundAmount);
+          !flag && (this.formData.data.refundAmount = this.Big(this.formData.data.restAmount));
+        } else {
+          this.formData.data.refundAmount = 0;
         }
-        if (ev === 'productIds') {
-          this.selectProducts = this.listTypeInfo.productList.filter((el) =>
-            this.formData.data.productIds.includes(el.productId)
-          );
-        }
       },
-
-      // 修改打开弹窗
-      handleCollect() {
-        this.dialogDetailData = {
-          type: 'basicDetail',
-          show: true,
-          data: {
-            chargeObjectId: this.updateRow.chargeObjectId,
-            chargeObjectType: this.updateRow.chargeObjectType,
-            chargeObjectName: this.updateRow.chargeObjectName,
-            projectId: this.updateRow.projectId,
-            projectName: this.updateRow.projectName,
-            // collectAmount: this.formData.data.amount, // 传入实收金额用于判断是否超额
-          },
-          title: '常规应收详情',
-        };
+      updateEstate(arr) {
+        this.productArrearsNew = [...arr];
       },
-
-      getCollectParams(params) {
-        this.collectParams = params;
-        this.formData.data.arrearsAmount = this.Big(params.amountTotalPending).toNumber().toFixed(2); // 欠费金额
+      validProduct() {
+        return new Promise((resolve, reject) => {
+          // 先校验退款金额必须大于0
+          if (this.formData.data.refundAmount <= 0) {
+            return this.$message.warning('输入的退款金额必须要大于零');
+          }
+          if (this.formData.data.refundType === 'TO_ADVANCE') {
+            if (this.productArrearsNew.length <= 0) {
+              return this.$message.warning('请先勾选需要抵扣的收费项');
+            } else {
+              let list = [];
+              list = this.productArrearsNew.filter((item) => item.isChecked);
+              if (list.length <= 0) {
+                return this.$message.warning('请先勾选需要抵扣的收费项');
+              } else {
+                let flag = false;
+                let item = null;
+                flag = list.some((tem) => {
+                  item = tem;
+                  return tem.deductAmount === undefined || tem.deductAmount === 0;
+                });
+                if (flag) {
+                  return this.$message.warning(`请输入收费项:${item.productName} 需要退款金额`);
+                }
+                const totalAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount), this.Big(0)).toNumber();
+                if (this.Big(totalAmount).lte(0)) {
+                  return this.$message.warning('输入的退款金额必须要大于零');
+                }
+                if (this.Big(totalAmount).gt(this.formData.data.refundAmount)) {
+                  return this.$message.warning('勾选的抵扣收费项总退款金额不能高于退款金额');
+                }
+                this.productArrearsSubmit = [...list];
+              }
+            }
+          }
+          resolve();
+        });
       },
-
       async handleClick(evName) {
         switch (evName) {
           case 'cancel':
             this.$emit('input', false);
             break;
           case 'save':
-            // 转预收和退款等于或小于0时，不允许保存
-            if (['TO_ADVANCE', 'REFUND'].includes(this.formData.data.refundType) && this.refundAmount * 1 <= 0) {
-              this.$message.error('退款金额须大于0');
-              return;
-            }
-            // 所有方式退款金额小于0时，不允许保存
-            if (this.refundAmount * 1 < 0) {
-              this.$message.warning('抵扣金额必须大于0');
-              return;
-            }
-            this.formData.ref.validate(async (valid) => {
+            this.formData.ref.validate((valid) => {
               if (valid) {
-                const params = {
-                  chargeSerialNo: this.updateRow.no,
-                  projectId: this.updateRow.projectId,
-                  details: this.selectProducts
-                    .filter((el) => this.formData.data.productIds.includes(el.productId))
-                    .map((el) => {
-                      return {
-                        price: el.price,
-                        productId: el.productId,
-                        productName: el.productName,
-                        quantity: el.quantity,
-                        refundAmount: el.refundAvailableAmount,
-                        remark: el.remark,
-                      };
-                    }),
-                  payOrders: this.collectParams?.payOrders,
-                  payPenals: this.collectParams?.payPenals,
-
-                  refundAmount: this.refundAmount,
-                  advanceAccountId: this.formData.data.advanceAccountId,
-                  refundType: this.formData.data.refundType,
-                  remark: this.formData.data.remark,
-                };
-                await this.handleUpdate({
-                  params,
-                  text: '退款成功',
-                });
-                this.$emit('input', false);
+                this.validProduct()
+                  .then(async () => {
+                    const params = {
+                      chargeSerialNo: this.updateRow.no,
+                      projectId: this.updateRow.projectId,
+                      details: this.selectProducts.map((el, index) => {
+                        return {
+                          price: el.price,
+                          productId: el.productId,
+                          productName: el.productName,
+                          quantity: el.quantity,
+                          remark: el.remark ?? '',
+                          refundAmount: index === 0 ? this.formData.data.refundAmount : '',
+                        };
+                      }),
+                      deductProductDetails: this.productArrearsSubmit.map((tem) => {
+                        return {
+                          deductAmount: tem.deductAmount,
+                          productId: tem.productId,
+                          productName: tem.productName,
+                          remark: tem.remark,
+                        };
+                      }),
+                      refundAmount: this.formData.data.refundAmount,
+                      refundType: this.formData.data.refundType,
+                      remark: this.formData.data.remark ?? '',
+                    };
+                    await this.handleUpdate({
+                      params,
+                      text: '退款成功',
+                    });
+                    this.$emit('input', false);
+                  })
+                  .catch((err) => {
+                    console.log(err);
+                  });
               }
             });
             break;
@@ -360,6 +358,9 @@
         font-weight: bolder;
       }
     }
+    ::v-deep.no_label .el-form-item__content {
+      margin-left: 0 !important;
+    }
   }
   .sporadic-collect-dialog {
     .primary-color {
@@ -372,11 +373,54 @@
     //   color: rgb(38, 189, 183);
     // }
     .amount {
-      color: #1b355a;
+      color: #2d73da;
       span {
         color: #f55023;
         font-weight: bolder;
       }
     }
+  }
+  .flex_wrap {
+    display: flex;
+    justify-content: space-between;
+    .amount_wrap {
+      display: flex;
+      align-items: center;
+      margin-left: 10px;
+      .amount_label {
+        display: flex;
+        align-items: center;
+        > span:first-child {
+          color: #f56c6c;
+          margin-right: 4px;
+        }
+        > span:last-child {
+          margin-right: 12px;
+        }
+      }
+    }
+  }
+  .title_wrap {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    .icon_required {
+      flex: 0 0 100px;
+      > span:first-child {
+        color: #f56c6c;
+        margin-right: 4px;
+      }
+      > span:last-child {
+        margin-right: 12px;
+      }
+    }
+    .line {
+      width: 100%;
+      height: 1px;
+      background: #eeeeee;
+    }
+  }
+  ::v-deep.elm-form .el-form-item__content .el-textarea.wid_100 {
+    width: 100%;
   }
 </style>

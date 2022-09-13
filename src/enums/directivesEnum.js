@@ -20,10 +20,6 @@ export default {
   update: {
     directives: [{ name: 'permission', value: 'UPDATE' }],
   },
-  eidt: {
-    // 将编辑于更新设置为一致
-    directives: [{ name: 'permission', value: 'UPDATE' }],
-  },
   delete: {
     directives: [{ name: 'permission', value: 'DELETE' }],
   },

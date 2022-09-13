@@ -14,7 +14,8 @@
     "build:prod": "vite build --mode production",
     "serve": "vite preview",
     "lint": "eslint ./src --ext .js,.vue",
-    "lint:fix": "eslint --fix ./src --ext .vue,.js"
+    "lint:fix": "eslint --fix ./src --ext .vue,.js",
+    "report": "rimraf dist && vite build"
   },
   "eslintConfig": {
     "root": true,
@@ -58,6 +59,7 @@
     "path-to-regexp": "^6.2.0",
     "prettier": "^2.2.1",
     "qs": "^6.10.1",
+    "rollup-plugin-visualizer": "^5.8.1",
     "sass": "~1.32.6",
     "sass-loader": "10.1.1",
     "vite": "^2.2.3",
@@ -69,7 +71,7 @@
     "vite-plugin-vue2": "^1.4.0",
     "vue-qr": "^2.5.0",
     "vue-template-compiler": "^2.6.13",
-    "vxe-table": "^3.5.9",
+    "vxe-table": "^3.6.1",
     "xe-utils": "^3.5.6"
   },
   "config": {

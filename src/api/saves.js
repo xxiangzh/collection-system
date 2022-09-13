@@ -27,6 +27,8 @@ const urls = {
   'config-receivable-template': 'tpl/add',
   'config-news-push': 'noticePolicy/add',
   'charge-collection-sign': 'chr/collectioncontract/sign',
+  'config-penalty': 'penalConfig/save',
+  'config-payment-methods': 'config/charge/org/custom/save',
 };
 
 export default {

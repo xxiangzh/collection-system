@@ -1,55 +1,66 @@
-import { VXETable } from 'vxe-table';
 import { DATE } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
   vm = _this;
 };
-VXETable.renderer.mixin({
-  changeClick: {
-    renderDefault(h, renderOpts, params) {
-      const { row } = params;
-      return (
-        <div>
-          <el-button type="text" size="medium" on-click={() => vm.handleTable('edit', row)}>
-            修改
-          </el-button>
-        </div>
-      );
-    },
-  },
-});
 export default {
   sendThis,
   COLUMNS: [
+    // {
+    //   type: 'checkbox',
+    //   width: 50,
+    // },
     {
       title: '物业项目',
       field: 'projectName',
-    },
-    {
-      title: '生成应收时间',
-      field: 'generateTime',
-      formatter: ({ cellValue }) => {
-        const [generateDate, generateTime] = cellValue ? cellValue.split(' ') : ['', ''];
-        return `${DATE[generateDate]?.label} ${generateTime ?? ''}`;
-      },
-    },
-    {
-      title: '通知单推送日',
-      field: 'paymentNoticeDate',
-      formatter: ({ cellValue }) => {
-        return `${DATE[cellValue]?.label}`;
-      },
     },
     {
       title: '应收生成周期',
       field: 'periodText',
     },
     {
+      title: '应收生成月份',
+      field: 'generateMonth',
+      formatter: ({ cellValue }) => {
+        return `第${cellValue}个月`;
+      },
+    },
+    {
+      title: '生成应收日期',
+      field: 'generateDate',
+      formatter: ({ cellValue }) => {
+        const [generateDate1, generateDate2] = cellValue ? cellValue.split(' ') : ['', ''];
+        return `${DATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
+      },
+    },
+    {
+      title: '按月生成日期',
+      field: 'meterGenerateDate',
+      formatter: ({ cellValue }) => {
+        const [generateDate1, generateDate2] = cellValue ? cellValue.split(' ') : ['', ''];
+        return `${DATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
+      },
+    },
+    {
+      title: '通知单推送日',
+      field: 'paymentNoticeDate',
+      formatter: ({ cellValue }) => {
+        return `${DATE[cellValue]?.label ?? ''}`;
+      },
+    },
+    {
       title: '操作',
       width: '100',
-      cellRender: {
-        name: 'changeClick',
+      fixed: 'right',
+      render: (h, { row }) => {
+        return (
+          <div>
+            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.handleTable('edit', row)}>
+              修改
+            </el-button>
+          </div>
+        );
       },
     },
   ],

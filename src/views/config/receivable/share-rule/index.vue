@@ -32,7 +32,6 @@
 
   export default {
     name: 'shareRule',
-
     components: {
       pageOperation,
       pageTable,
@@ -41,7 +40,6 @@
       MeterDialog,
       ObjectDialog,
     },
-
     data() {
       return {
         newDialogshow: false,
@@ -113,6 +111,9 @@
               shareRuleType: row.shareRuleType,
             };
             this.objectVisible = true;
+            break;
+          case 'delete':
+            console.log(123);
             break;
           default:
             break;

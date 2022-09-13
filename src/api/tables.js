@@ -33,6 +33,7 @@ const urls = {
   'config-sporadic-config-category': 'fee/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
+  'config-penalty': 'penalConfig/page',
   'charge-collection-manage': 'chr/charge/pageCollection',
   'charge-collection-sign': 'chr/collectioncontract/page',
   'contract-check': 'contract/common/page',
@@ -57,6 +58,7 @@ const urls = {
   'config-news-push': 'noticePolicy/queryPage',
   'config-news-push-disable': 'noticePolicy/queryPage',
   'receivable-detail-multi': 'contract/common/overView2/contractOverViewPages',
+  'payment-methods': 'config/charge/org/custom/page',
 };
 
 export default {

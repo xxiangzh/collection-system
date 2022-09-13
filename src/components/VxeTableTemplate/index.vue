@@ -11,9 +11,16 @@
       :column-config="{ resizable: true }"
       :tooltip-config="{ showAll: true, enterable: true, contentMethod: showTooltipMethod }"
       :header-row-class-name="headerRowCalssName"
-      ref="xTable1"
+      ref="xTable"
     >
-      <slot></slot>
+      <slot name="top"></slot>
+      <vxe-table-column
+        v-for="(item, index) in tableColumns"
+        :key="index"
+        :column-data="item"
+        @checkAllClick="checkAllClick"
+        @ccheckClick="ccheckClick"
+      ></vxe-table-column>
     </vxe-table>
     <div class="paging_wrap" :class="{ match_scroll: scrollFlag }">
       <div class="vxe_pager_wrap">
@@ -34,6 +41,8 @@
 </template>
 
 <script>
+  import VxeTableColumn from './vxeTableColumn.vue';
+
   export default {
     name: 'VxeTableTemplate',
     props: {
@@ -41,9 +50,14 @@
         type: String,
         default: 'left',
       },
-      maxHeight: {
+      pad: {
+        // 外容器下内边距
         type: [String, Number],
-        defalut: 1000,
+        defalut: 0,
+      },
+      tableColumns: {
+        type: Array,
+        default: null,
       },
       tableData: {
         type: Array,
@@ -58,6 +72,9 @@
         default: false,
       },
     },
+    components: {
+      VxeTableColumn,
+    },
     data() {
       return {
         vxeData: [],
@@ -67,16 +84,17 @@
         },
         total: 0,
         scrollFlag: false,
+        maxHeight: 0,
       };
     },
     watch: {
       tableData(val) {
         this.vxeData = [...val];
         this.total = val.length;
+        this.calcMaxHeight();
       },
       pageData: {
         handler(val) {
-          console.log(val);
           this.tablePage = { ...val };
         },
         deep: true,
@@ -110,6 +128,21 @@
       headerRowCalssName() {
         return 'bg-f3';
       },
+      checkAllClick() {
+        this.$refs.xTable.toggleAllCheckboxRow();
+        // console.log(this.$refs.xTable.getCheckboxRecords());
+      },
+      ccheckClick(row) {
+        this.$refs.xTable.toggleCheckboxRow(row);
+        // console.log(this.$refs.xTable.getCheckboxRecords());
+      },
+      /* 计算maxHeight */
+      calcMaxHeight() {
+        const windowH = document.documentElement.clientHeight;
+        const topH = parseInt(document.querySelector('.page_wrap').getBoundingClientRect().top, 10);
+        // 15的table-content内边距，50分页高度
+        this.maxHeight = windowH - topH - this.pad - 50;
+      },
     },
   };
 </script>
@@ -138,3 +171,4 @@
     }
   }
 </style>
+<style></style>

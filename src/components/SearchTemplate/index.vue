@@ -85,7 +85,7 @@
         Object.values(projectList).forEach((item) => {
           this.listTypeInfo.projectList.push(item);
         });
-        this.formData.data.projectId = Number(projectId);
+        this.formData.data.projectId = projectId ? Number(projectId) : projectId;
         this.$emit('init', projectId);
       },
       async cityChange(val) {
@@ -107,7 +107,7 @@
         e === 'cityChange' && this.cityChange(this.formData.data.cityCode);
       },
       handleClick(e) {
-        e === 'reset' && (this.formData.data.cityCode = '');
+        e === 'reset' && ((this.formData.data.cityCode = ''), this.cityChange(''));
         this.$emit('updateFormData', e, this.formData.data);
       },
     },

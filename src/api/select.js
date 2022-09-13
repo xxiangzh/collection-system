@@ -377,4 +377,28 @@ export default {
       data: data || null,
     });
   },
+  // 应收日期配置中的月份下拉列表
+  getGenerateMonth() {
+    return request({
+      url: `${base}/receivable/config/getGenerateMonth`,
+      method: 'post',
+      data: null,
+    });
+  },
+  // 根据违约金起计周期的起计月度
+  penalGenerateMonth() {
+    return request({
+      url: `${base}/penalConfig/getGenerateMonth`,
+      method: 'post',
+      data: null,
+    });
+  },
+  // 查询收单机构列表
+  paymentOrgList(data) {
+    return request({
+      url: `${base}/config/charge/org/list`,
+      method: 'post',
+      data,
+    });
+  },
 };

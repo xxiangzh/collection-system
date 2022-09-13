@@ -15,12 +15,12 @@ const promiseRecord = {};
 const getCache = (keyName, refresh = false) => {
   return new Promise((resolve, reject) => {
     const cacheData = sessionStorage.getItem(keyName);
-
     // console.log(`字典表类型为${keyName}的缓存数据：`, cacheData);
     const requestData = async () => {
       try {
         const { data } = await sApi.dictList({ dictCode: keyName });
         sessionStorage.setItem(keyName, JSON.stringify(data));
+
         resolve(data);
       } catch (error) {
         reject(error);

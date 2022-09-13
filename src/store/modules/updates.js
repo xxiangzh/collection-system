@@ -30,11 +30,12 @@ const actions = {
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const reqType = payload?.reqType || 'post';
     const TEXT = payload?.text || text;
+    const immediateUpdate = payload?.immediate ?? true;
     return new Promise(async (resolve, reject) => {
       try {
         await uApi.update({ ...params }, typeName, reqType);
         Message.success(TEXT);
-        dispatch('table/getTableData', { typeName }, { root: true });
+        immediateUpdate && dispatch('table/getTableData', { typeName }, { root: true });
         // dispatch('statistics/getStatisticData', { typeName }, { root: true });
         resolve(true);
       } catch (error) {

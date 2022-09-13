@@ -33,7 +33,9 @@ const urls = {
   'config-receivable-template': 'tpl/edit',
   'config-news-push-disable': 'noticePolicy/disable',
   'config-news-push': 'noticePolicy/edit',
+  'config-penalty': 'penalConfig/update',
   'receivable-check': 'receivable/error/process',
+  'config-payment-methods': 'config/charge/org/custom/update',
 };
 
 export default {
