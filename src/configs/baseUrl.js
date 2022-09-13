@@ -1,5 +1,6 @@
 // 环境的接口域名
 const baseUrl = () => {
+  console.log(import.meta.env.VITE_MODE_API_KEY);
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
       return 'https://gateway.itianding.com';
@@ -9,6 +10,8 @@ const baseUrl = () => {
       return 'https://gateway-test.itianding.com';
     case 'integration':
       return 'http://192.168.18.106:8004';
+    case 'development':
+      return 'http://192.168.18.108:8004';
     default:
       // return '/basic-api'; // uat
       // return 'https://gateway-test.itianding.com';

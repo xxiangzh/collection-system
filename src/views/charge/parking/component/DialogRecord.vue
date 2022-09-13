@@ -31,9 +31,9 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/fields.jsx';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
   import mixins from './mixins';
+  import pApi from '@/api/pay';
 
   export default {
     name: 'DialogForm',
@@ -60,9 +60,9 @@
     async created() {
       this.formData.fieldList = FIELD_LIST;
       this.initFormValue(this.formData.fieldList);
-
-      Object.keys(PAY_CHANNEL).forEach((i) => {
-        if (!['PAY_PING_PLUS_PLUS'].includes(i)) this.payChannelList[i] = PAY_CHANNEL[i];
+      const channelList = await pApi.payChannel();
+      Object.keys(channelList).forEach((i) => {
+        if (!['ONLINE_PAY'].includes(i)) this.payChannelList[i] = channelList[i];
       });
       this.init('parkProduct');
       this.init('parkSpace');

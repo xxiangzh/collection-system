@@ -11,7 +11,7 @@
     <div>
       <div class="mb-20 pay-tip">
         <svg-icon name="warning"></svg-icon>
-        <span v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'">请将如下收款码出示给客户，尽快完成支付</span>
+        <span v-if="form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
         <span v-else>确认已收取以下金额的现金吗？</span>
       </div>
       <ul class="pay-detail">
@@ -27,7 +27,7 @@
           <span class="pay-detail-num">{{ form.chargeAmount || form.amount }}</span>
           <span> 元</span>
         </li>
-        <li v-if="form.payChannel === 'PAY_PING_PLUS_PLUS'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
+        <li v-if="form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
         <li style="display: flex; align-items: baseline">
           <span class="mr-20">缴费方式</span>
           <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
@@ -39,7 +39,7 @@
         type="primary"
         :disabled="!form.payChannel"
         @click="$emit('pay')"
-        v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'"
+        v-if="form.payChannel !== 'ONLINE_PAY'"
         v-preventReClick
         >确定</el-button
       >
@@ -71,7 +71,7 @@
       dialogTitle() {
         let title = '收款确认';
         switch (this.form.payChannel) {
-          case 'PAY_PING_PLUS_PLUS':
+          case 'ONLINE_PAY':
             title = '扫码支付';
             break;
           case 'CASH_MONEY':
