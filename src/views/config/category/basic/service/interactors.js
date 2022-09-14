@@ -88,3 +88,11 @@ export async function deleteChildRow(row) {
       console.log(err);
     });
 }
+
+/**
+ * 价格历史记录列表
+ */
+export async function getPriceLog(params) {
+  const { data } = await Api.baseApi(params, 'priceLog');
+  return data;
+}
