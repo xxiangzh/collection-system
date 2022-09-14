@@ -33,12 +33,6 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '业务单据号',
-      minWidth: '150px',
-      render: (h, { row }) => <span>{row.no ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '客户名称',
       prop: 'customerName',
       minWidth: '120px',
@@ -85,10 +79,28 @@ export default {
       ),
     },
     {
+      label: '缴费入口',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
+    },
+    {
+      label: '支付机构',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+    },
+    {
       label: '付款方式',
       minWidth: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.payChannelText ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
+    },
+    {
+      label: '支付单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
       label: '收款时间',

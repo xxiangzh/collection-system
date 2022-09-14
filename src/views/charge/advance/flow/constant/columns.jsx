@@ -32,9 +32,28 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '付款方式',
-    prop: 'payChannelText',
+    label: '缴费入口',
+    minWidth: '120px',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
+  },
+  {
+    label: '支付机构',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+  },
+  {
+    label: '付款方式',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
+  },
+  {
+    label: '支付单号',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.no || '-'}</span>,
   },
   {
     label: '收款时间',

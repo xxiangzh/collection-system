@@ -68,6 +68,30 @@ export default {
       render: (h, { row }) => <span>{row.restAmount || '-'}</span>,
     },
     {
+      label: '缴费入口',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
+    },
+    {
+      label: '支付机构',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+    },
+    {
+      label: '付款方式',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
+    },
+    {
+      label: '支付单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
+    },
+    {
       label: '审核状态',
       minWidth: '120px',
       showOverflowTooltip: true,
