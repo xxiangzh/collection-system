@@ -22,10 +22,22 @@ export const COLUMNS = [
     minWidth: 160,
   },
   {
-    label: '应收月份',
+    label: '原计费月份',
     showOverflowTooltip: true,
-    minWidth: 140,
-    render: (h, { row }) => <span>{formatTime(row.receivableMonth, '{y}-{m}')}</span>,
+    minWidth: 120,
+    render: (h, { row }) => <span>{formatTime(row.originalFeeMonth, '{y}-{m}')}</span>,
+  },
+  {
+    label: '现计费月份',
+    showOverflowTooltip: true,
+    minWidth: 120,
+    render: (h, { row }) => <span>{formatTime(row.feeMonth, '{y}-{m}')}</span>,
+  },
+  {
+    label: '月结月份',
+    showOverflowTooltip: true,
+    minWidth: 120,
+    render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
   },
   {
     label: '调整前金额',

@@ -252,7 +252,7 @@
         this.productArrearsNew = [...arr];
       },
       validProduct() {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
           // 先校验退款金额必须大于0
           if (this.formData.data.refundAmount <= 0) {
             return this.$message.warning('输入的退款金额必须要大于零');

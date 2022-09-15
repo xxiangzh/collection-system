@@ -78,14 +78,17 @@
       overflow: hidden;
       box-sizing: border-box;
       ::v-deep.el-checkbox {
+        flex: 1;
         display: flex;
+        justify-content: space-between;
         align-items: center;
         .el-checkbox__input {
-          flex: 0 0 14px;
+          flex: 0 0 16px;
         }
       }
       ::v-deep.el-checkbox__label {
         max-width: 72px;
+        padding-left: 5px;
         text-overflow: ellipsis; /* 将文本溢出显示... */
         overflow: hidden; /* 超出隐藏 */
         white-space: nowrap; /* 强制一行显示 */
