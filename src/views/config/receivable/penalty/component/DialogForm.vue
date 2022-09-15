@@ -116,7 +116,7 @@
       // 违约金结算周期
       this.listTypeInfo.settleTypeList = this.dealDictionary(await useDictionary('RENALSETTLEPERIOD'));
       if (this.dialogRow?.isEdit) {
-        const startMonth = `${this.dialogRow.startMonth}`;
+        const startMonth = `${this.dialogRow.generateMonth}`;
         this.form = { ...this.dialogRow, startMonth };
       }
     },
