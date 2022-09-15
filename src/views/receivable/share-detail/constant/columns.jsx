@@ -47,7 +47,7 @@ export const COLUMNS = Object.freeze([
 export const COLUMNS_DIALOG = Object.freeze([
   {
     label: '楼栋单元',
-    prop: 'buildFloorRoom',
+    prop: 'buildingUnitName',
     // width: 50,
     showOverflowTooltip: true,
   },
