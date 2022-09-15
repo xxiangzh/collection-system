@@ -97,7 +97,7 @@
     },
     async created() {
       const list = await useDictionary('RECPERIOD');
-      this.listTypeInfo.periodList = [list.HALFYEAR, list.QUATER, list.YEAR];
+      this.listTypeInfo.periodList = [list.HALFYEAR, list.QUATER, list.YEAR, list.MONTH];
       this.delayMonthList = await this.getSelectData({
         apiName: 'getGenerateMonth',
         format: false,
