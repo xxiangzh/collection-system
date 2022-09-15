@@ -42,7 +42,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{(row.feeRuleId === 4 && row.isLadderPrice ? row.priceString : row.price) ?? '-'}</span>,
     render: (h, { row }) => 
     (row.feeRuleId === 4 && row.isLadderPrice ? row.priceString : row.price)
-    ? <el-popover placement="right" width="500" trigger="click" on-show={() => vm.getPriceDetail(row)}>
+    ? <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getPriceDetail(row)}>
         {row.show ? (
           <el-table data={row.table} class="table">
             <el-table-column property="priceSnapshot" label="计费单价"/>
