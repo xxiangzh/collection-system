@@ -6,25 +6,28 @@
       :page-data="pageData"
       :is-loading="isLoading"
       @pageChange="pageChange"
+      :pad="15"
     >
-      <vxe-column type="seq" width="60"></vxe-column>
-      <vxe-column field="name" title="Name"></vxe-column>
-      <vxe-column
-        field="sex"
-        title="Sex"
-        :filters="[
-          { value: 'Women', label: '女' },
-          { value: 'Man', label: '男' },
-        ]"
-        :formatter="formatterSex"
-      ></vxe-column>
-      <vxe-column field="age" title="Age"></vxe-column>
-      <vxe-column title="操作" fixed="right" width="200">
-        <template #default="{ row }">
-          <el-button type="text" size="mini" @click="handleClick(row)">按钮1</el-button>
-          <el-button type="text" size="mini">按钮2</el-button>
-        </template>
-      </vxe-column>
+      <template #top>
+        <vxe-column type="seq" width="60"></vxe-column>
+        <vxe-column field="name" title="Name"></vxe-column>
+        <vxe-column
+          field="sex"
+          title="Sex"
+          :filters="[
+            { value: 'Women', label: '女' },
+            { value: 'Man', label: '男' },
+          ]"
+          :formatter="formatterSex"
+        ></vxe-column>
+        <vxe-column field="age" title="Age"></vxe-column>
+        <vxe-column title="操作" fixed="right" width="200">
+          <template #default="{ row }">
+            <el-button type="text" size="mini" @click="handleClick(row)">按钮1</el-button>
+            <el-button type="text" size="mini">按钮2</el-button>
+          </template>
+        </vxe-column>
+      </template>
     </vxe-table-template>
     <!-- <h2>欢迎使用{{ systemInfo.title }}</h2>
       <img :src="bgImg" /> -->

@@ -14,8 +14,9 @@
         :total="total"
         :is-loading="isLoading"
         :pad="15"
-        @pageChange="pageChange"
         :tableColumns="tableColumns"
+        @pageChange="pageChange"
+        @selectionChange="selectionChange"
       >
       </vxe-table-template>
     </div>
@@ -94,6 +95,22 @@
       async getTableData(pageNo) {
         this.pageData.pageNo = pageNo ? pageNo : 1;
         const obj = { ...this.formData, ...this.pageData };
+        // const list = [];
+        // for (let i = 2; i < 100; i++) {
+        //   list.push(i);
+        // }
+        // this.tableData = list.map((item) => ({
+        //   generateDate: '15',
+        //   generateMonth: 3,
+        //   id: `${item}`,
+        //   meterGenerateDate: '22',
+        //   paymentNoticeDate: '28',
+        //   period: 'MONTH',
+        //   periodText: '按季度',
+        //   projectId: '73',
+        //   projectName: '保利城花园',
+        // }));
+        // return;
         try {
           this.isLoading = true;
           const res = await tableApi.pageList(obj, 'config-receivable-date');
@@ -132,6 +149,11 @@
       pageChange(msg) {
         this.pageData = { ...msg };
         this.getTableData(msg.pageNo);
+      },
+      // 多选
+      /* eslint-disable-next-line */
+      selectionChange(arr) {
+        // console.log(arr);
       },
       /* 显示更多查询按钮 */
       showMoreBtn(msg) {

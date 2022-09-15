@@ -21,7 +21,7 @@
               <el-select
                 v-model="formData.data.adjustType"
                 placeholder="请选择方案"
-                style="margin-right: 10px"
+                style="width: 120px; margin-right: 10px"
                 @input="adjustTypeInput"
               >
                 <el-option label="按比例" value="0" />
@@ -33,7 +33,7 @@
                 v-model="formData.data.increase"
                 :disabled="!formData.data.adjustType"
                 placeholder="请选择范围"
-                style="margin-right: 10px"
+                style="width: 150px; margin-right: 10px"
                 @input="increaseInput"
               >
                 <el-option label="上调" value="true" />

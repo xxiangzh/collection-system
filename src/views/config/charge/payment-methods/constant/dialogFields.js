@@ -9,7 +9,9 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    el: {},
+    el: {
+      disabled: true,
+    },
   },
   {
     label: '收单机构',

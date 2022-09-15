@@ -8,8 +8,16 @@ export default {
   sendThis,
   COLUMNS: [
     // {
-    //   type: 'checkbox',
-    //   width: 50,
+    //   type: 'expand',
+    //   width: 60,
+    //   render: (h, { row }) => {
+    //     // console.log(row);
+    //     return (
+    //       <ul>
+    //         <li>1</li>
+    //       </ul>
+    //     );
+    //   },
     // },
     {
       title: '物业项目',

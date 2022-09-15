@@ -14,8 +14,8 @@ const baseUrl = () => {
       return 'http://192.168.18.108:8004';
     default:
       // return '/basic-api'; // uat
-      // return 'https://gateway-test.itianding.com';
-      return 'http://192.168.18.108:8004';
+      return 'https://gateway-test.itianding.com';
+    // return 'http://192.168.18.108:8004';
   }
 };
 
