@@ -123,7 +123,8 @@
         handleUpdate: 'updateData',
       }),
       handleEvent(evName, val) {
-        evName === 'priodChange' && (this.listTypeInfo.generateMonthList = this.dealMonth(this.delayMonthList[val]));
+        evName === 'priodChange' &&
+          ((this.form.generateMonth = ''), (this.listTypeInfo.generateMonthList = this.dealMonth(this.delayMonthList[val])));
       },
       dealMonth(data) {
         const result = [];

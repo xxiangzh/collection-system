@@ -109,8 +109,8 @@
       async handleTable(action, row) {
         switch (action) {
           case 'create':
-            const result = await Api.baseApi({ projectId: this.formData.projectId }, 'getByProject');
-            if (!result.data)
+            const result1 = await Api.baseApi({ projectId: this.formData.projectId }, 'getByProject');
+            if (!result1.data)
               return this.$message({
                 message: `请先在应收日期配置中添加配置`,
                 type: 'error',
@@ -118,12 +118,15 @@
                 showClose: true,
               });
             this.showDialog = true;
-            this.dialogRow.startMonthPeriodType = result.data.period;
+            this.dialogRow.startMonthPeriodType = result1.data.period;
             this.dialogRow.isEdit = false;
             break;
           case 'edit':
+            const result2 = await Api.baseApi({ projectId: this.formData.projectId }, 'getByProject');
             this.showDialog = true;
             this.dialogRow = { ...row };
+            this.dialogRow.startMonthPeriodType = result2.data.period;
+            this.dialogRow.generateMonth = result2.data.generateMonth;
             this.dialogRow.isEdit = true;
             break;
           default:
