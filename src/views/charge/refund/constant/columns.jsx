@@ -18,7 +18,7 @@ export default {
     },
     {
       label: '业务类型',
-      render: (h, { row }) => <span>{row.businessCode ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     // {
