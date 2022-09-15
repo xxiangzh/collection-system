@@ -37,6 +37,12 @@
 
   export default {
     name: 'PageTable',
+    props: {
+      currentTab: {
+        type: String,
+        default: '2',
+      },
+    },
     computed: {
       ...mapState({
         total: (state) => state.table.total,
@@ -54,6 +60,35 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+    },
+    watch: {
+      currentTab: {
+        handler(val) {
+          if (val === '2') {
+            this.columns.push({
+              label: '操作',
+              width: 100,
+              render: (h, { row }) => {
+                return (
+                  <div>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      {...this.directives.delete}
+                      on-click={() => this.$emit('action', 'delete', row)}
+                    >
+                      删除
+                    </el-button>
+                  </div>
+                );
+              },
+            });
+          } else if (val === '1') {
+            this.columns = this.columns.slice(0, -1);
+          }
+        },
+        immediate: true,
       },
     },
     data() {

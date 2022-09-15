@@ -23,7 +23,7 @@
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />
-      <page-table @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
+      <page-table :current-tab="curTab" @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
     </div>
     <dialog-share-obj v-if="shareNumVisible" v-model="shareNumVisible" :update-row="rowData"></dialog-share-obj>
     <dialog-share-account v-if="shareAccountVisible" v-model="shareAccountVisible" :update-row="rowData"></dialog-share-account>
@@ -111,6 +111,7 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
+      ...mapActions('deletes', ['deleteData']),
       /**
        * @reveive 生成应收
        * @share 分摊计算
@@ -127,6 +128,9 @@
           case 'account':
             this.rowData = { ...rowData };
             this.shareAccountVisible = true;
+            break;
+          case 'delete':
+            this.deleteData({ data: { shareMonthId: rowData.shareMonthId } });
             break;
           default:
             break;

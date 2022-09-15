@@ -3,13 +3,11 @@ const sendThis = (_this) => {
   vm = _this;
 };
 const generateRender = function (h, checked, indeterminate) {
-  const result = [];
-  const genera = (str) => {
-    return h('span', { class: str }, [h('span', { class: 'el-checkbox__inner' })]);
-  };
-  checked && result.push(genera('el-checkbox__input is-checked'));
-  indeterminate && result.push(genera('el-checkbox__input is-indeterminate'));
-  !checked && !indeterminate && result.push(genera('el-checkbox__input'));
+  let result = [];
+  let nameStr = 'el-checkbox__input';
+  checked && (nameStr += ' is-checked');
+  indeterminate && (nameStr += ' is-indeterminate');
+  result = [h('span', { class: nameStr }, [h('span', { class: 'el-checkbox__inner' })])];
   return result;
 };
 export default {
@@ -32,7 +30,6 @@ export default {
       }
       return <div>{i}</div>;
     },
-    sortable: false,
   },
   // 多选
   checkbox: {
@@ -64,7 +61,5 @@ export default {
         generateRender(h, checked, indeterminate)
       );
     },
-    sortable: false,
-    resizable: false,
   },
 };

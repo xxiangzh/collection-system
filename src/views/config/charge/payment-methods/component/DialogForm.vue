@@ -50,7 +50,7 @@
       'form.orgSource': {
         handler(val) {
           if (val) {
-            FIELD_LIST[1].el.disabled = false;
+            // FIELD_LIST[1].el.disabled = false;
             // 收单机构
             this.getSelectData({
               apiName: 'paymentOrgList',
@@ -62,6 +62,7 @@
                 list.push({ label: item.name, value: item.id });
               });
               this.listTypeInfo.chargeOrgIdList = list;
+              this.form.chargeOrgId = 8;
             });
           }
         },
@@ -95,7 +96,7 @@
     async created() {
       // 支付机构来源
       this.listTypeInfo.orgSourceList = this.dealDictionary(await useDictionary('ORGSRC'));
-
+      this.form.orgSource = 'SYSTEM';
       // 系统收款方式
       this.listTypeInfo.payWayList = this.dealDictionary(await useDictionary('PAYWAY'));
 

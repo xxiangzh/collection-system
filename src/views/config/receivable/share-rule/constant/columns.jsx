@@ -18,13 +18,6 @@ export const BTN_LIST = [
     actionKey: 'log',
     name: '日志',
   },
-  {
-    type: 'text',
-    size: 'medium',
-    directivesKey: 'DELETE',
-    actionKey: 'delete',
-    name: '删除',
-  },
 ];
 /* 生成按钮标签的方法 */
 const generateRender = function (h, row, arr) {
@@ -136,7 +129,7 @@ export const COLUMNS = [
   },
   {
     label: '操作',
-    width: 230,
+    width: 150,
     prop: 'name',
     fixed: 'right',
     render: (h, { row }) => {

@@ -7,21 +7,33 @@
       border="full"
       :max-height="maxHeight + 'px'"
       v-loading="isLoading"
+      :scroll-y="{ gt: 60 }"
       :row-config="{ isHover: true }"
       :column-config="{ resizable: true }"
       :tooltip-config="{ showAll: true, enterable: true, contentMethod: showTooltipMethod }"
       :header-row-class-name="headerRowCalssName"
       ref="xTable"
+      :expand-config="{ lazy: true, loadMethod: loadContentMethod }"
     >
       <slot name="top"></slot>
-      <vxe-table-column
-        v-for="(item, index) in tableColumns"
-        :key="index"
-        :column-data="item"
-        @checkAllClick="checkAllClick"
-        @ccheckClick="ccheckClick"
-      ></vxe-table-column>
+
+      <template v-for="(item, index) in tableColumns">
+        <vxe-column :key="index" v-if="item.type === 'expand'" type="expand" :width="item.width">
+          <template #content="{ row }">
+            <row-render :scope="{ row }" :render="item.render"></row-render>
+          </template>
+        </vxe-column>
+        <vxe-table-column
+          v-else
+          :key="index"
+          :column-data="item"
+          @checkAllClick="checkAllClick"
+          @ccheckClick="ccheckClick"
+        ></vxe-table-column>
+      </template>
     </vxe-table>
+
+    <!-- 分页 -->
     <div class="paging_wrap" :class="{ match_scroll: scrollFlag }">
       <div class="vxe_pager_wrap">
         <vxe-pager
@@ -42,6 +54,7 @@
 
 <script>
   import VxeTableColumn from './vxeTableColumn.vue';
+  import RowRender from './rowRender.vue';
 
   export default {
     name: 'VxeTableTemplate',
@@ -71,9 +84,14 @@
         type: Boolean,
         default: false,
       },
+      expandData: {
+        type: [Array, Object],
+        default: null,
+      },
     },
     components: {
       VxeTableColumn,
+      RowRender,
     },
     data() {
       return {
@@ -85,6 +103,7 @@
         total: 0,
         scrollFlag: false,
         maxHeight: 0,
+        sectionArr: [],
       };
     },
     watch: {
@@ -121,8 +140,18 @@
         // 其余的单元格使用默认行为
         return '';
       },
+      loadContentMethod({ row }) {
+        /* 
+          两种方式实现：
+            1、需要展开的数据和分页数据一起返回,直接在jsx的render函数生成
+            2、需要通过接口调用展开数据就在vux中创建action,接收到数据
+            给row赋值之后再return promise
+        */
+        return new Promise((resolve) => {
+          resolve();
+        });
+      },
       handlePageChange({ currentPage, pageSize }) {
-        console.log(currentPage);
         this.$emit('pageChange', { pageNo: currentPage, pageSize });
       },
       headerRowCalssName() {
@@ -130,11 +159,17 @@
       },
       checkAllClick() {
         this.$refs.xTable.toggleAllCheckboxRow();
-        // console.log(this.$refs.xTable.getCheckboxRecords());
+        this.sectionArr = this.$refs.xTable.getCheckboxRecords();
+        this.$emit('selectionChange', this.sectionArr);
       },
+      /* https://vxetable.cn/v3/#/table/base/selection 在示例代码中找对应api或者https://vxetable.cn/v3/#/table/api */
       ccheckClick(row) {
         this.$refs.xTable.toggleCheckboxRow(row);
-        // console.log(this.$refs.xTable.getCheckboxRecords());
+        this.sectionArr = this.$refs.xTable.getCheckboxRecords();
+        this.$emit('selectionChange', this.sectionArr);
+      },
+      expendClick(row) {
+        this.$refs.xTable.setRowExpand(row, true);
       },
       /* 计算maxHeight */
       calcMaxHeight() {

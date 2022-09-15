@@ -20,11 +20,14 @@
       ></row-render>
       <span v-else>{{ column.title }}</span>
     </template>
-    <template v-if="columnData.type !== 'checkbox'" #default="{ row, column, seq, checked, indeterminate }">
-      <row-render :scope="{ row, column, seq, checked, indeterminate }" :render="innerData.render"></row-render>
-    </template>
     <template v-if="columnData.type === 'checkbox'" #checkbox="{ row, column, seq, checked, indeterminate }">
       <row-render :scope="{ row, column, seq, checked, indeterminate }" :render="innerData.render"></row-render>
+    </template>
+    <template v-if="columnData.type !== 'checkbox'" #default="{ row, column, seq }">
+      <row-render :scope="{ row, column, seq }" :render="innerData.render"></row-render>
+    </template>
+    <template v-if="columnData.children">
+      <vxe-table-column v-for="(col, index) in columnData.children" :key="index" :columnData="col"> </vxe-table-column>
     </template>
   </vxe-column>
 </template>

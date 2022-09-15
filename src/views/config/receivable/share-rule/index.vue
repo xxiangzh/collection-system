@@ -112,9 +112,6 @@
             };
             this.objectVisible = true;
             break;
-          case 'delete':
-            console.log(123);
-            break;
           default:
             break;
         }
