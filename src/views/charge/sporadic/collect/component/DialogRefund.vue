@@ -307,13 +307,26 @@
                     if (this.formData.data.refundType === 'REFUND') {
                       text = `本次直接退款金额为：<span>${toFixedNum(this.formData.data.refundAmount)}</span>元，请确认!`;
                     } else {
-                      text = `本次退款金额为：<span>${toFixedNum(this.formData.data.refundAmount)}</span>元<ul>`;
+                      text = `<div class="content_top">
+                        <i class="el-icon-warning"></i>
+                        本次退款金额为：
+                        <span>${toFixedNum(this.formData.data.refundAmount)}</span>元，
+                      各项抵扣收费项总计金额为：<span>${toFixedNum(this.totalAmount)}元</span>，请确认!</div>
+                      <ul class="detali_desc">`;
                       this.productArrearsSubmit.forEach((item) => {
-                        text += `<li>${item.productName}<span>：${toFixedNum(
-                          item.arrearsAmount
-                        )}</span>元，抵扣金额：<span>${toFixedNum(item.deductAmount)}</span>元</li>`;
+                        text += `<li>
+                          <div class="item_name" title="${item.productName.length > 7 ? item.productName : ''}">
+                            <div class="item_productName">${item.productName}</div>
+                            <div class="item_flag">：</div>
+                           </div>
+                          <div>
+                            退款金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
+                          item.deductAmount
+                        )}</span>元
+                          </div>
+                        </li>`;
                       });
-                      text += `<ul>各项抵扣收费项总计金额为：<span>${toFixedNum(this.totalAmount)}元</span>，请确认!`;
+                      text += `<ul>`;
                     }
                     this.$confirm(text, '退款确认', {
                       dangerouslyUseHTMLString: true,

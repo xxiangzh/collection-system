@@ -252,6 +252,45 @@
   }
 }
 .danger-msg.small-btn{
+  max-width: 800px;
+  .content_top{
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    .el-icon-warning{
+      color: #2D73DA;
+      font-size: 18px;
+    }
+  }
+  .detali_desc{
+    margin-top: 16px;
+    background-color: #F3F6FB;
+    padding: 20px;
+    border-radius: 5px;
+    >li{
+      display: flex;
+      margin-bottom: 16px;
+      &:last-child{
+        margin-bottom: 0;
+      }
+      .item_name{
+        flex: 0 0 140px;
+        text-align: right;
+        overflow: hidden; /* 超出隐藏 */
+        display: flex;
+        justify-content: flex-end;
+        .item_productName{
+          max-width: 120px;
+          text-overflow: ellipsis; /* 将文本溢出显示... */
+        overflow: hidden; /* 超出隐藏 */
+        white-space: nowrap; /* 强制一行显示 */
+        }
+        .item_flag{
+          flex: 0 0 16px;
+        }
+      }
+    }
+  }
   .el-message-box__btns {
     .el-button--small {
       padding: 9px 15px;
