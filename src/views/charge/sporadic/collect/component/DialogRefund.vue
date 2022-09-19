@@ -115,6 +115,7 @@
         selectProducts: [], // 选中的收费项
         collectParams: {}, // 收费弹窗传入的参数
         deductAmount: 0, // 扣款金额
+        totalAmount: 0, // 各项抵扣收费项总计
         formData: {
           ref: null,
           data: {
@@ -275,11 +276,11 @@
                 if (flag) {
                   return this.$message.warning(`请输入收费项:${item.productName} 需要退款金额`);
                 }
-                const totalAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount), this.Big(0)).toNumber();
-                if (this.Big(totalAmount).lte(0)) {
+                this.totalAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount), this.Big(0)).toNumber();
+                if (this.Big(this.totalAmount).lte(0)) {
                   return this.$message.warning('输入的退款金额必须要大于零');
                 }
-                if (this.Big(totalAmount).gt(this.formData.data.refundAmount)) {
+                if (this.Big(this.totalAmount).gt(this.formData.data.refundAmount)) {
                   return this.$message.warning('勾选的抵扣收费项总退款金额不能高于退款金额');
                 }
                 this.productArrearsSubmit = [...list];
@@ -298,37 +299,61 @@
             this.formData.ref.validate((valid) => {
               if (valid) {
                 this.validProduct()
-                  .then(async () => {
-                    const params = {
-                      chargeSerialNo: this.updateRow.no,
-                      projectId: this.updateRow.projectId,
-                      details: this.selectProducts.map((el, index) => {
-                        return {
-                          price: el.price,
-                          productId: el.productId,
-                          productName: el.productName,
-                          quantity: el.quantity,
-                          remark: el.remark ?? '',
-                          refundAmount: index === 0 ? this.formData.data.refundAmount : '',
-                        };
-                      }),
-                      deductProductDetails: this.productArrearsSubmit.map((tem) => {
-                        return {
-                          deductAmount: tem.deductAmount,
-                          productId: tem.productId,
-                          productName: tem.productName,
-                          remark: tem.remark,
-                        };
-                      }),
-                      refundAmount: this.formData.data.refundAmount,
-                      refundType: this.formData.data.refundType,
-                      remark: this.formData.data.remark ?? '',
+                  .then(() => {
+                    const toFixedNum = (val) => {
+                      return this.Big(val).toFixed(2);
                     };
-                    await this.handleUpdate({
-                      params,
-                      text: '退款成功',
-                    });
-                    this.$emit('input', false);
+                    let text = '';
+                    if (this.formData.data.refundType === 'REFUND') {
+                      text = `本次直接退款金额为：<span>${toFixedNum(this.formData.data.refundAmount)}</span>元，请确认!`;
+                    } else {
+                      text = `本次退款金额为：<span>${toFixedNum(this.formData.data.refundAmount)}</span>元<ul>`;
+                      this.productArrearsSubmit.forEach((item) => {
+                        text += `<li>${item.productName}<span>：${toFixedNum(
+                          item.arrearsAmount
+                        )}</span>元，抵扣金额：<span>${toFixedNum(item.deductAmount)}</span>元</li>`;
+                      });
+                      text += `<ul>各项抵扣收费项总计金额为：<span>${toFixedNum(this.totalAmount)}元</span>，请确认!`;
+                    }
+                    this.$confirm(text, '退款确认', {
+                      dangerouslyUseHTMLString: true,
+                      confirmButtonText: '确定',
+                      cancelButtonText: '返回',
+                      customClass: 'danger-msg small-btn',
+                    })
+                      .then(async () => {
+                        const params = {
+                          chargeSerialNo: this.updateRow.no,
+                          projectId: this.updateRow.projectId,
+                          details: this.selectProducts.map((el, index) => {
+                            return {
+                              price: el.price,
+                              productId: el.productId,
+                              productName: el.productName,
+                              quantity: el.quantity,
+                              remark: el.remark ?? '',
+                              refundAmount: index === 0 ? this.formData.data.refundAmount : '',
+                            };
+                          }),
+                          deductProductDetails: this.productArrearsSubmit.map((tem) => {
+                            return {
+                              deductAmount: tem.deductAmount,
+                              productId: tem.productId,
+                              productName: tem.productName,
+                              remark: tem.remark,
+                            };
+                          }),
+                          refundAmount: this.formData.data.refundAmount,
+                          refundType: this.formData.data.refundType,
+                          remark: this.formData.data.remark ?? '',
+                        };
+                        await this.handleUpdate({
+                          params,
+                          text: '退款成功',
+                        });
+                        this.$emit('input', false);
+                      })
+                      .catch(() => {});
                   })
                   .catch((err) => {
                     console.log(err);

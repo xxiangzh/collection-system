@@ -74,11 +74,6 @@ export const columns = [
     },
   },
   {
-    label: '支付中',
-    prop: 'totalPayingAmount',
-    showOverflowTooltip: true,
-  },
-  {
     label: '未缴费',
     prop: 'totalPendingAmount',
     showOverflowTooltip: true,

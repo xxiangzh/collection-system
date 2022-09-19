@@ -251,6 +251,13 @@
     }
   }
 }
+.danger-msg.small-btn{
+  .el-message-box__btns {
+    .el-button--small {
+      padding: 9px 15px;
+    }
+  }
+}
 
 /* Dialog */
 .normal-dialog {
