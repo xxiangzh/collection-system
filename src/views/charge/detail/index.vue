@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form ref="searchRef" />
+    <search-form />
     <div class="table-content">
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
@@ -195,7 +195,7 @@
             };
             break;
           case 'downLoad':
-            const params = this.$refs.searchRef.formData.data;
+            const params = this.$store.state.common.keywords;
             await this.exportFile({ ...params });
             break;
           default:
