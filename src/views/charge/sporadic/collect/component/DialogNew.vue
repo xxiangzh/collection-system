@@ -247,7 +247,7 @@
     },
     async mounted() {
       this.projectName = useProject().projectName;
-      const channelList = await pApi.payChannel();
+      const channelList = await pApi.payChannel({ projectId: this.formData.data.projectId });
       Object.keys(channelList).forEach((item) => {
         this.listTypeInfo.payChannelList[item] = {
           ...channelList[item],

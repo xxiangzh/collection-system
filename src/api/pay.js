@@ -42,10 +42,11 @@ export default {
     });
   },
   // 获取支付方式列表
-  payChannel: async function getPayChannel() {
+  payChannel: async function getPayChannel(params) {
     const { data } = await request({
       url: `${base}/config/charge/payway/list`,
       method: 'post',
+      data: params,
     });
     return formatObj(data, { label: 'name', value: 'code' });
   },

@@ -59,7 +59,7 @@
       },
     },
     async created() {
-      this.channelList = this.payChannelList || (await pApi.payChannel());
+      this.channelList = this.payChannelList || (await pApi.payChannel({ projectId: this.form.projectId }));
       this.$set(this.form, 'chargeChannel', 'WEB');
       this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.channelList)[0]?.value : '');
     },
