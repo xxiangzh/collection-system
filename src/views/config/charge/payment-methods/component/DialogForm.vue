@@ -21,6 +21,7 @@
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/dialogFields.js';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { baseApi } from '../service/api.js';
 
   export default {
     props: {
@@ -98,8 +99,15 @@
       this.listTypeInfo.orgSourceList = this.dealDictionary(await useDictionary('ORGSRC'));
       this.form.orgSource = 'SYSTEM';
       // 系统收款方式
-      this.listTypeInfo.payWayList = this.dealDictionary(await useDictionary('PAYWAY'));
+      const res = await baseApi({ source: 'SYSTEM', isCustomizable: true }, 'paywayList');
+      this.listTypeInfo.payWayList = res.data.map((item) => {
+        return {
+          label: item.name,
+          value: item.code,
+        };
+      });
 
+      // this.listTypeInfo.payWayList = this.dealDictionary(await useDictionary('PAYWAY'));
       // 适用范围
       const projectObj = await this.getSelectData({
         apiName: 'projectList',
@@ -130,7 +138,7 @@
       dealDictionary(obj) {
         const result = [];
         for (const key in obj) {
-          if (Object.hasOwn(obj, key)) {
+          if (Object.prototype.hasOwnProperty.call(obj, key)) {
             result.push(obj[key]);
           }
         }
