@@ -21,14 +21,18 @@ export default {
     const { userName, employeeId } = store.state.user.userData;
     return new Promise(async (resolve, reject) => {
       try {
+        const _params = {
+          ...params,
+          payWay: params.payChannel,
+        };
+        delete _params.payChannel;
         const { data } = await request({
           url: `${base}/${urls[type]}`,
           method: 'post',
           data: {
-            ...params,
+            ..._params,
             payeeUser: userName,
             chargeEmployeeId: employeeId,
-            payWay: params.payChannel,
           },
         });
         resolve(data);
