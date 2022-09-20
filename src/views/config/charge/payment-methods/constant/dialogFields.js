@@ -45,6 +45,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      maxlength: 20,
     },
   },
   {
@@ -54,6 +55,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      maxlength: 30,
     },
   },
   {

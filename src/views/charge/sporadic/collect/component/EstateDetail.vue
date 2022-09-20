@@ -11,7 +11,7 @@
         <div class="li_right_right">
           <div class="amount_label">
             <span>*</span>
-            <span>退款金额</span>
+            <span>抵扣金额</span>
           </div>
           <el-input-number
             v-model="item.deductAmount"

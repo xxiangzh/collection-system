@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="searchRef" />
     <div class="table-content">
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
@@ -67,6 +67,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      ...mapActions('upload', ['exportFile']),
       /**
        * @red 红冲
        * @log 日志
@@ -192,6 +193,10 @@
               show: true,
               data: value,
             };
+            break;
+          case 'downLoad':
+            const params = this.$refs.searchRef.formData.data;
+            await this.exportFile({ ...params });
             break;
           default:
             break;
