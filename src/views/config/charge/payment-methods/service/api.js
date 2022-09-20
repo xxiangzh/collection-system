@@ -13,6 +13,7 @@ const { base } = service;
 const urls = {
   setBanned: 'config/charge/org/custom/disable',
   removeBanned: 'config/charge/org/custom/enable',
+  paywayList: '/config/charge/payway/list',
 };
 
 export const baseApi = (data, type) => {
