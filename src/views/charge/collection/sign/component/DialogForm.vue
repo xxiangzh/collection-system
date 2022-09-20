@@ -108,6 +108,7 @@
             required: true,
           },
         ];
+        this.getSpaceList();
       }
       // 修改时，禁用表单一些栏目
       const disabledArr = ['chargeObjectId', 'customerName'];
@@ -214,16 +215,16 @@
       },
       // 计费对象输入搜索
       async getSpaceList(name) {
-        if (name !== '') {
-          this.listTypeInfo.spaceList = await this.getSelectData({
-            apiName: 'spaceList',
-            params: { projectId: this.form.projectId, isOnlyHouse: true, name },
-            keepRest: true,
-            alias: { label: 'fullName', value: 'id' },
-          });
-        } else {
-          this.listTypeInfo.spaceList = [];
-        }
+        const _item = this.formData.fieldList.find((i) => i.value === 'chargeObjectId');
+        _item.el.loading = true;
+        this.listTypeInfo.spaceList = await this.getSelectData({
+          apiName: 'spaceList',
+          params: { projectId: this.form.projectId, isOnlyHouse: true, name },
+          isCancel: true,
+          keepRest: true,
+          alias: { label: 'fullName', value: 'id' },
+        });
+        _item.el.loading = false;
       },
       async getCollectionProductList(value) {
         const { projectId, type } = this.listTypeInfo.spaceList[value];

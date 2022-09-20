@@ -319,11 +319,12 @@ export default {
   },
 
   // 计费对象列表
-  spaceList(data) {
+  spaceList(data, conf) {
     return request({
       url: `${core}/spc/space/list`,
       method: 'post',
       data: data || null,
+      ...conf,
     });
   },
 
