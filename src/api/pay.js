@@ -44,7 +44,7 @@ export default {
   // 获取支付方式列表
   payChannel: async function getPayChannel() {
     const { data } = await request({
-      url: `${base}/config/charge/org/list/payway`,
+      url: `${base}/config/charge/payway/list`,
       method: 'post',
     });
     return formatObj(data, { label: 'name', value: 'code' });
