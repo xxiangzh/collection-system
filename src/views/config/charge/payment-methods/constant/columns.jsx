@@ -18,10 +18,7 @@ export default {
     },
     {
       title: '适用范围',
-      field: 'applyProjects',
-      formatter: ({ cellValue }) => {
-        return cellValue[0].projectName;
-      },
+      field: 'applyProjectNames',
     },
   ],
 };
