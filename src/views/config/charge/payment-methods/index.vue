@@ -25,7 +25,7 @@
           <vxe-column title="操作" width="160">
             <template #default="{ row }">
               <el-button v-permission="'UPDATE'" type="text" size="mini" @click="handleTable('edit', row)">修改</el-button>
-              <el-button v-permission="'enable'" type="text" size="mini" @click="handleTable('seal', row)">{{
+              <el-button v-permission="'ENABLE'" type="text" size="mini" @click="handleTable('seal', row)">{{
                 row.isEnabled ? '封存' : '解除封存'
               }}</el-button>
               <el-button v-permission="'DELETE'" type="text" size="mini" @click="handleTable('delete', row)">删除</el-button>
