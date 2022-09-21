@@ -49,6 +49,7 @@
         listTypeInfoList: {
           cityList: {},
           projectList: [],
+          collectionOrgList: [],
         },
         formData: {
           ref: null,
@@ -56,6 +57,7 @@
             cityCode: '',
             projectId: '',
             projectName: '',
+            collectionOrg: '',
           },
           fieldList: [
             {
@@ -84,6 +86,19 @@
               },
               el: {
                 filterable: true,
+              },
+            },
+            {
+              label: '托收机构',
+              value: 'collectionOrg',
+              type: 'select',
+              list: 'collectionOrgList',
+              defaultProps: {
+                label: 'collectionOrgText',
+                value: 'collectionOrg',
+              },
+              el: {
+                disabled: true,
               },
             },
           ],
@@ -145,11 +160,14 @@
       },
       async checkSignConfig() {
         const { data } = await Api.baseApi({ projectId: this.formData.data.projectId }, 'collectionConfigDetail');
+        this.listTypeInfoList.collectionOrgList = data;
         if (!data || !data.length) {
+          this.formData.data.collectionOrg = '';
           this.codeUrl = '暂该项目未配置托收机构';
           this.isSignConfig = false;
         } else {
           this.isSignConfig = true;
+          this.formData.data.collectionOrg = data[0].collectionOrg;
           this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
         }
       },
