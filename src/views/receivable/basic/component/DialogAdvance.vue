@@ -45,8 +45,8 @@
             >元
           </div>
           <div>
-            <el-button @click="openDialog('transfer')">转预收账户</el-button>
-            <el-button type="primary" @click="openDialog('refund')">退余额</el-button>
+            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0">转预收账户</el-button>
+            <el-button type="primary" @click="openDialog('refund')" :disabled="!totalAmount > 0">退余额</el-button>
           </div>
         </div>
       </div>

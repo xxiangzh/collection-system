@@ -217,14 +217,14 @@ export const FIELD_LIST_REFUND = {
       event: 'toAccountId',
     },
     {
-      label: '转账金额',
+      label: '转移金额',
       value: 'transferAmount',
       required: true,
       type: 'inputNumber',
       el: {
         precision: 2,
         controls: false,
-        placeholder: '请输入转账金额',
+        placeholder: '请输入转移金额',
         clearable: true,
       },
     },
