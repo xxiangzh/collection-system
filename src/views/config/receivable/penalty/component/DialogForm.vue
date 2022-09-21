@@ -131,7 +131,7 @@
       dealDictionary(obj) {
         const result = [];
         for (const key in obj) {
-          if (Object.hasOwn(obj, key)) {
+          if (Object.prototype.hasOwnProperty.call(obj, key)) {
             result.push(obj[key]);
           }
         }
