@@ -72,7 +72,7 @@
                     size="medium"
                     {...this.directives.rescind}
                     on-click={() => this.$emit('action', 'cancel', row)}
-                    disabled={row.contractStatus === 'CANCELED' || row.collectionOrg !== 'FINANCE_UNION'}
+                    disabled={row.contractStatus === 'CANCELED'}
                   >
                     解绑
                   </el-button>
