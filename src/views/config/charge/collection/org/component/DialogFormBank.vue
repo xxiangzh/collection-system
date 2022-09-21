@@ -27,6 +27,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST_BANKING } from '../constant/fields.jsx';
+  import { DATE } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -46,6 +47,7 @@
         listTypeInfo: {
           citysList: [],
           banksList: [],
+          collectionDateList: DATE,
         },
         form: {
           projectId: '',

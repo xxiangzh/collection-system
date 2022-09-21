@@ -139,6 +139,20 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
+    label: '托收时间',
+    value: 'collectionDate',
+    list: 'collectionDateList',
+    type: 'select',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+    },
+  },
+  {
     label: '优先级',
     value: 'priority',
     type: 'inputNumber',

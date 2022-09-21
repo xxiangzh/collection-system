@@ -79,6 +79,10 @@
             <li>{{ bankData.shopperName }}</li>
           </ul>
           <ul>
+            <li>托收时间：</li>
+            <li>{{ bankData.id && bankData.collectionDate ? `每月${DATE[bankData.collectionDate].label}` : '' }}</li>
+          </ul>
+          <ul>
             <li>优先级：</li>
             <li>{{ bankData.priority }}</li>
           </ul>
