@@ -30,7 +30,7 @@
   import { FIELD_LIST } from '../constant/dialogFields.js';
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { DATE } from '@/enums/commonEnum';
+  import { NewDATE } from '@/enums/commonEnum';
 
   export default {
     props: {
@@ -77,7 +77,7 @@
         listTypeInfo: {
           startPeriodTypeList: [],
           startMonthList: [],
-          startDateList: DATE,
+          startDateList: NewDATE,
           baseTypeList: [],
           settleTypeList: [],
         },
