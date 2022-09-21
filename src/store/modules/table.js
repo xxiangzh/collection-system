@@ -50,6 +50,7 @@ const actions = {
       commit(SET_TABLE_DATA, []);
       commit(SET_TOTAL, 0);
       commit(`common/${SET_LOADING}`, false, { root: true });
+      return Promise.reject(error);
     }
   },
 };
