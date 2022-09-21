@@ -24,7 +24,7 @@
           </vxe-column>
           <vxe-column title="操作" width="100">
             <template #default="{ row }">
-              <el-button v-permission="'UPDATE'" type="text" size="mini" @click="handleTable('edit', row)">修改</el-button>
+              <el-button v-permission="'UPDATE'" type="text" size="medium" @click="handleTable('edit', row)">修改</el-button>
             </template>
           </vxe-column>
         </template>
