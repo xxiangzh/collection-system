@@ -85,6 +85,28 @@ export const ISENABLEDLIST = {
   },
 };
 
+const NewDATE = {};
+for (let i = 1; i <= 28; i++) {
+  NewDATE[i] = {
+    label: `${i}日`,
+    value: `${i}`,
+  };
+}
+NewDATE['-2'] = {
+  label: `倒数第3天`,
+  value: '-2',
+};
+NewDATE['-1'] = {
+  label: `倒数第2天`,
+  value: '-1',
+};
+NewDATE.L = {
+  label: `最后一天`,
+  value: 'L',
+};
+
+export { NewDATE };
+
 // export const EXAMINE_STATUS = {
 //   CHECKED: {
 //     label: '已审核',

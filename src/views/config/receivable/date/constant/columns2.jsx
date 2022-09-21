@@ -1,4 +1,4 @@
-import { DATE } from '@/enums/commonEnum';
+import { NewDATE } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -39,7 +39,7 @@ export default {
       field: 'generateDate',
       formatter: ({ cellValue }) => {
         const [generateDate1, generateDate2] = cellValue ? cellValue.split(' ') : ['', ''];
-        return `${DATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
+        return `${NewDATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
       },
     },
     {
@@ -47,14 +47,14 @@ export default {
       field: 'meterGenerateDate',
       formatter: ({ cellValue }) => {
         const [generateDate1, generateDate2] = cellValue ? cellValue.split(' ') : ['', ''];
-        return `${DATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
+        return `${NewDATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
       },
     },
     {
       title: '通知单推送日',
       field: 'paymentNoticeDate',
       formatter: ({ cellValue }) => {
-        return `${DATE[cellValue]?.label ?? ''}`;
+        return `${NewDATE[cellValue]?.label ?? ''}`;
       },
     },
     {

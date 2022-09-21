@@ -1,4 +1,4 @@
-import { DATE } from '@/enums/commonEnum';
+import { NewDATE } from '@/enums/commonEnum';
 
 export default {
   COLUMNS: [
@@ -22,7 +22,7 @@ export default {
       field: 'startDate',
       formatter: ({ cellValue }) => {
         const [generateDate1, generateDate2] = cellValue ? cellValue.split(' ') : ['', ''];
-        return `${DATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
+        return `${NewDATE[`${generateDate1}`]?.label || ''} ${generateDate2 ?? ''}`;
       },
     },
     {
