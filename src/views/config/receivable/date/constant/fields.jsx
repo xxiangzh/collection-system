@@ -1,12 +1,3 @@
-const l = {};
-for (let i = 1; i <= 15; i++) {
-  l[i] = {
-    label: `${i}日`,
-    value: `${i}`,
-  };
-}
-export const generateDateList = l;
-
 export const RULES = {};
 
 export const FIELD_LIST = [
