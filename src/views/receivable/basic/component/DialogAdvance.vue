@@ -302,6 +302,7 @@
             customerId,
             customerType,
             projectId,
+            remark: this.formData.data.remark,
             details: [this.formData.data],
           },
           'withdraw'
