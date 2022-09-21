@@ -93,15 +93,15 @@ for (let i = 1; i <= 28; i++) {
   };
 }
 NewDATE['-2'] = {
-  label: `倒数第3天`,
+  label: `月底倒数第三天`,
   value: '-2',
 };
 NewDATE['-1'] = {
-  label: `倒数第2天`,
+  label: `月底倒数第二天`,
   value: '-1',
 };
 NewDATE.L = {
-  label: `最后一天`,
+  label: `月底最后一天`,
   value: 'L',
 };
 
