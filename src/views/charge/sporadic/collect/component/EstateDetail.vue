@@ -1,7 +1,7 @@
 <template>
   <ul>
     <li v-for="(item, index) in currentList" :key="index" class="estate_item">
-      <div class="li_left" :title="item.productName.length > 4 ? item.productName : ''">
+      <div class="li_left" :title="item.productName.length > 6 ? item.productName : ''">
         <el-checkbox v-model="item.isChecked" @change="checkChange">{{ item.productName }}</el-checkbox>
       </div>
       <div class="li_right">
@@ -73,21 +73,21 @@
     .li_left {
       display: flex;
       justify-content: flex-end;
-      flex: 0 0 100px;
+      flex: 0 0 140px;
       padding-right: 12px;
       overflow: hidden;
       box-sizing: border-box;
       ::v-deep.el-checkbox {
         flex: 1;
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         align-items: center;
         .el-checkbox__input {
           flex: 0 0 16px;
         }
       }
       ::v-deep.el-checkbox__label {
-        max-width: 72px;
+        max-width: 110px;
         padding-left: 5px;
         text-overflow: ellipsis; /* 将文本溢出显示... */
         overflow: hidden; /* 超出隐藏 */

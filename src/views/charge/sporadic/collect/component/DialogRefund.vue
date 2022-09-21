@@ -6,7 +6,8 @@
       lock-scroll
       class="normal-dialog sporadic-collect-dialog"
       :visible.sync="dialogRefundShow"
-      width="760px"
+      width="800px"
+      top="40px"
     >
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -17,7 +18,7 @@
         :btnList="formData.btnList"
         label-position="right"
         :show-message="false"
-        label-width="100px"
+        label-width="140px"
         :validate-on-rule-change="false"
         @handleClick="handleClick"
       >
@@ -398,6 +399,16 @@
     }
     ::v-deep.no_label .el-form-item__content {
       margin-left: 0 !important;
+    }
+    ::v-deep.el-dialog {
+      max-height: calc(100% - 50px);
+    }
+    ::v-deep.el-dialog__body {
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+    ::v-deep.el-form-item--small.el-form-item {
+      margin-bottom: 8px;
     }
   }
   .sporadic-collect-dialog {
