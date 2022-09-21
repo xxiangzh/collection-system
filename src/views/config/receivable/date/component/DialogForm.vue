@@ -39,7 +39,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { DATE } from '@/enums/commonEnum';
+  import { NewDATE } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST, generateDateList } from '../constant/fields.jsx';
@@ -73,7 +73,7 @@
       return {
         listTypeInfo: {
           generateDateList,
-          dateList: DATE,
+          dateList: NewDATE,
           periodList: [],
           generateMonthList: [],
         },

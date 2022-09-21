@@ -120,7 +120,6 @@
       });
       if (this.dialogRow?.isEdit) {
         const applyProjectsPre = [];
-        console.log(this.dialogRow);
         this.dialogRow.applyProjects.forEach((item) => {
           applyProjectsPre.push(item.projectId);
         });
