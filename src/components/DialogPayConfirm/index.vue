@@ -11,33 +11,33 @@
     <div>
       <div class="mb-20 pay-tip">
         <svg-icon name="warning"></svg-icon>
-        <span v-if="form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
-        <span v-else>确认已收取以下金额的现金吗？</span>
+        <span v-if="payTip">{{ payTip }}</span>
+        <template v-else>
+          <span v-if="form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
+          <span v-else>确认已收取以下金额的现金吗？</span>
+        </template>
       </div>
       <ul class="pay-detail">
-        <li><span class="mr-20">物业项目</span>{{ form.projectName }}</li>
-        <li v-if="form.customerName || form.renterName"
-          ><span class="mr-20">客户名称</span>{{ form.customerName || form.renterName }}</li
-        >
-        <li v-if="form.chargeObjectName || form.plateNo"
-          ><span class="mr-20">计费对象</span>{{ form.chargeObjectName || form.plateNo }}</li
-        >
-        <li>
-          <span class="mr-20">收款金额</span>
-          <span class="pay-detail-num">{{ form.chargeAmount || form.amount }}</span>
-          <span> 元</span>
-        </li>
-        <li v-if="form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
-        <li style="display: flex; align-items: baseline">
-          <span class="mr-20">缴费方式</span>
-          <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
-        </li>
+        <template v-for="item in fieldsList">
+          <li v-if="item.value" :key="item.label">
+            <span class="mr-20 pay-detail-label">{{ item.label }}</span>
+            <span v-if="item.render" v-html="item.render" />
+            <span v-else>{{ item.value }}</span>
+          </li>
+        </template>
+        <template v-if="isPayType">
+          <li v-if="form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
+          <li style="display: flex; align-items: baseline">
+            <span class="mr-20">缴费方式</span>
+            <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
+          </li>
+        </template>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
       <el-button
         type="primary"
-        :disabled="!form.payChannel"
+        :disabled="isPayType && !form.payChannel"
         @click="$emit('pay')"
         v-if="form.payChannel !== 'ONLINE_PAY'"
         v-preventReClick
@@ -57,6 +57,20 @@
       form: {
         type: Object,
         default: () => {},
+      },
+      dTitle: {
+        type: String,
+      },
+      payTip: {
+        type: String,
+      },
+      isPayType: {
+        type: Boolean,
+        default: true,
+      },
+      fields: {
+        type: Array,
+        default: () => [],
       },
     },
     components: {
@@ -84,21 +98,42 @@
             title = 'POS支付';
             break;
           default:
+            title = this.dTitle || title;
             break;
         }
         return title;
+      },
+      fieldsList() {
+        const arr =
+          this.fields.length > 0
+            ? this.fields
+            : [
+                {
+                  label: '物业项目',
+                  value: this.form.projectName,
+                },
+                {
+                  label: '客户名称',
+                  value: this.form.customerName || this.form.renterName,
+                },
+                {
+                  label: '计费对象',
+                  value: this.form.chargeObjectName || this.form.plateNo,
+                },
+                {
+                  label: '收款金额',
+                  value: this.form.chargeAmount || this.form.amount,
+                  render: `<span class="pay-detail-num">${this.form.chargeAmount || this.form.amount}</span><span> 元</span>`,
+                },
+              ];
+        return arr;
       },
     },
   };
 </script>
 
 <style lang="scss" scoped>
-  .pay {
-    &-scan-img {
-      width: 180px;
-      height: 180px;
-      margin: auto;
-    }
+  ::v-deep .pay {
     &-detail {
       padding: 30px;
       background: #f3f6fb;
@@ -115,6 +150,11 @@
         font-size: 18px;
         color: #f55023;
         font-weight: bolder;
+      }
+      &-label {
+        min-width: 56px;
+        display: inline-block;
+        text-align: right;
       }
     }
     &-tip {
