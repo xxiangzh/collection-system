@@ -107,7 +107,7 @@
       const startMonthItem = delayStartMonthList[monthPeriodTypeItem.value];
       this.listTypeInfo.startMonthList = [];
       for (const key in startMonthItem) {
-        if (Object.hasOwn(startMonthItem, key)) {
+        if (Object.prototype.hasOwnProperty.call(startMonthItem, key)) {
           this.listTypeInfo.startMonthList.push({ label: startMonthItem[key], value: key });
         }
       }
