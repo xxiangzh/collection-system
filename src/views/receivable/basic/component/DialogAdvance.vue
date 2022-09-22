@@ -46,7 +46,7 @@
           </div>
           <div>
             <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0">转预收账户</el-button>
-            <el-button type="primary" @click="openDialog('refund')" :disabled="!totalAmount > 0">退余额</el-button>
+            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0">退余额</el-button>
           </div>
         </div>
       </div>
@@ -75,6 +75,17 @@
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
+
+    <dialog-pay-confirm
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :form.sync="form"
+      @pay="handleSave(withdraw)"
+      dTitle="退款确认"
+      :isPayType="false"
+      payTip="确认退款以下金额吗？"
+      :fields="fields"
+    />
   </div>
 </template>
 
@@ -83,8 +94,9 @@
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
-  import { deepClone } from '@/utils/util';
+  import { deepClone, formatTime } from '@/utils/util';
   import { FIELD_LIST_REFUND } from '../constant/fields';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
   const dialogFormData = {
     accountId: '',
@@ -97,6 +109,9 @@
 
   export default {
     name: 'DialogForm',
+    components: {
+      DialogPayConfirm,
+    },
     props: {
       updateRow: {
         type: Object,
@@ -105,6 +120,8 @@
     },
     data() {
       return {
+        dialogPayShow: false,
+        fields: [],
         dialogVisible: true,
         currentRow: null,
         columns: [
@@ -172,36 +189,34 @@
           ref: null,
           data: deepClone(dialogFormData),
           fieldList: [],
-          rules: {
-            transferAmount: [
-              {
-                validator: (_, value, callback) => {
-                  if (value > this.formData.data.balance) {
-                    return callback(new Error('转账金额不能超过当前账户余额'));
-                  }
-                  callback();
+          rules: (() => {
+            const rules = {};
+            const obj = { transfer: '转账', withdraw: '退款' };
+            Object.keys(obj).forEach((item) => {
+              rules[`${item}Amount`] = [
+                {
+                  validator: (_, value, callback) => {
+                    if (value > this.formData.data.balance) {
+                      return callback(new Error(`${obj[item]}金额不能超过当前账户余额`));
+                    }
+                    callback();
+                  },
+                  trigger: 'blur',
                 },
-                trigger: 'blur',
-              },
-            ],
-            withdrawAmount: [
-              {
-                validator: (_, value, callback) => {
-                  if (value > this.formData.data.balance) {
-                    return callback(new Error('退款金额不能超过当前账户余额'));
-                  }
-                  callback();
-                },
-                trigger: 'blur',
-              },
-            ],
-          },
+              ];
+            });
+            return rules;
+          })(),
         },
       };
     },
     computed: {
       dialogTitle() {
-        return this.currentDialogType === 'transfer' ? '转预收账户' : '预收退款';
+        const obj = {
+          transfer: '转预收账户',
+          withdraw: '预收退款',
+        };
+        return obj[this.currentDialogType];
       },
     },
     async created() {
@@ -247,43 +262,68 @@
           this.loadingDetail = false;
         }
       },
+      async handleSave(func) {
+        const loading = Loading.service({
+          lock: true,
+          text: '操作中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
+        try {
+          await func();
+          setTimeout(async () => {
+            await Promise.all([this.getTableList(), this.getTableData()]);
+            this.$message.success('操作成功');
+            loading.close();
+            this.handleClick('cancel');
+          }, 1000);
+        } catch (error) {
+          loading.close();
+          console.log(error);
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const loading = Loading.service({
-                  lock: true,
-                  text: '操作中，请稍等',
-                  background: 'rgba(0, 0, 0, 0)',
-                  fullscreen: true,
-                });
-                try {
-                  switch (this.currentDialogType) {
-                    case 'transfer':
-                      await fetch(this.formData.data, 'transfer');
-                      break;
-                    case 'refund':
-                      this.withdraw();
-                      break;
-                    default:
-                      break;
-                  }
-                  setTimeout(async () => {
-                    loading.close();
-                    this.$message.success('操作成功');
-                    await Promise.all([this.getTableList(), this.getTableData()]);
-                    this.handleClick('cancel');
-                  }, 1000);
-                } catch (error) {
-                  loading.close();
-                  console.log(error);
+                switch (this.currentDialogType) {
+                  case 'transfer':
+                    this.handleSave(() => fetch(this.formData.data, 'transfer'));
+                    break;
+                  case 'withdraw':
+                    this.fields = [
+                      {
+                        label: '退款日期',
+                        value: formatTime(new Date(), '{y}-{m}-{d}'),
+                      },
+                      {
+                        label: '客户名称',
+                        value: this.form.customerName,
+                      },
+                      {
+                        label: '计费对象',
+                        value: this.form.chargeObjectName,
+                      },
+                      {
+                        label: '预收款',
+                        value: this.formData.data.withdrawAmount,
+                        render: `<span class="pay-detail-num">${this.formData.data.withdrawAmount.toFixed(
+                          2
+                        )}</span><span> 元</span>`,
+                      },
+                    ];
+                    this.dialogPayShow = true;
+                    break;
+                  default:
+                    break;
                 }
               }
             });
             break;
           case 'cancel':
+            this.dialogPayShow = false;
             this.dialogVisibleRefund = false;
             this.$nextTick(() => {
               this.formData.data = deepClone(dialogFormData);
@@ -313,15 +353,9 @@
           case 'accountId':
             this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
             this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter((i) => i.accountId !== val);
-            if (this.formData.data.toAccountId === val) {
-              this.formData.data.toAccountId = '';
-            }
-            this.currentDialogType === 'transfer' &&
-              this.formData.data.transferAmount &&
-              this.formData.ref.validateField('transferAmount');
-            this.currentDialogType === 'refund' &&
-              this.formData.data.withdrawAmount &&
-              this.formData.ref.validateField('withdrawAmount');
+            if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
+            this.formData.data[`${this.currentDialogType}Amount`] &&
+              this.formData.ref.validateField(`${this.currentDialogType}Amount`);
             break;
           default:
             break;

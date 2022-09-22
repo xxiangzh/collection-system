@@ -229,7 +229,7 @@ export const FIELD_LIST_REFUND = {
       },
     },
   ],
-  refundFieldList: [
+  withdrawFieldList: [
     {
       label: '退款金额',
       value: 'withdrawAmount',
