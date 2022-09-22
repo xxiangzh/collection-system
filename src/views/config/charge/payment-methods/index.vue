@@ -32,14 +32,9 @@
                 @click="handleTable('edit', row)"
                 >修改</el-button
               >
-              <el-button
-                v-permission="'ENABLE'"
-                :disabled="row.isUsed"
-                type="text"
-                size="medium"
-                @click="handleTable('seal', row)"
-                >{{ row.isEnabled ? '封存' : '解除封存' }}</el-button
-              >
+              <el-button v-permission="'ENABLE'" type="text" size="medium" @click="handleTable('seal', row)">{{
+                row.isEnabled ? '封存' : '解除封存'
+              }}</el-button>
               <el-button
                 v-permission="'DELETE'"
                 :disabled="row.isUsed"
