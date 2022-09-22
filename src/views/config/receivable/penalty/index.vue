@@ -126,7 +126,6 @@
             this.showDialog = true;
             this.dialogRow = { ...row };
             this.dialogRow.startMonthPeriodType = result2.data.period;
-            this.dialogRow.generateMonth = result2.data.generateMonth;
             this.dialogRow.isEdit = true;
             break;
           default:
