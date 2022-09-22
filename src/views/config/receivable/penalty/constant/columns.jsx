@@ -12,10 +12,7 @@ export default {
     },
     {
       title: '起计月份',
-      field: 'startMonth',
-      formatter: ({ cellValue }) => {
-        return `第${cellValue}个月`;
-      },
+      field: 'startMonthText',
     },
     {
       title: '起计日期',
