@@ -52,6 +52,7 @@
               <el-input-number
                 v-model="formData.data.refundAmount"
                 v-inputLimit="{ limit: 2, type: '+' }"
+                :disabled="formData.data.refundType === 'TO_ADVANCE'"
                 :precision="2"
                 :controls="false"
                 @blur="refundAmountBlur"
@@ -116,7 +117,6 @@
         selectProducts: [], // 选中的收费项
         collectParams: {}, // 收费弹窗传入的参数
         deductAmount: 0, // 扣款金额
-        totalAmount: 0, // 各项抵扣收费项总计
         formData: {
           ref: null,
           data: {
@@ -244,7 +244,7 @@
       },
       refundAmountBlur() {
         if (this.formData.data.refundAmount) {
-          const flag = this.Big(this.formData.data.restAmount).gte(this.formData.data.refundAmount);
+          const flag = this.Big(this.formData.data.restAmount).gt(this.formData.data.refundAmount);
           !flag && (this.formData.data.refundAmount = this.Big(this.formData.data.restAmount));
         } else {
           this.formData.data.refundAmount = 0;
@@ -252,11 +252,22 @@
       },
       updateEstate(arr) {
         this.productArrearsNew = [...arr];
+        const list = this.productArrearsNew.filter((item) => item.isChecked);
+        if (list.length > 0) {
+          this.formData.data.refundAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount ?? 0), this.Big(0)).toNumber();
+          if (this.Big(this.formData.data.restAmount).lt(this.formData.data.refundAmount)) {
+            return this.$message.warning(
+              `各项抵扣收费项总计金额为${this.formData.data.refundAmount.toFixed(2)}超过了未退金额${
+                this.formData.data.restAmount
+              },请修改输入的抵扣金额`
+            );
+          }
+        }
       },
       validProduct() {
         return new Promise((resolve) => {
           // 先校验退款金额必须大于0
-          if (this.formData.data.refundAmount <= 0) {
+          if (this.formData.data.refundType === 'REFUND' && this.formData.data.refundAmount <= 0) {
             return this.$message.warning('输入的退款金额必须要大于零');
           }
           if (this.formData.data.refundType === 'TO_ADVANCE') {
@@ -275,14 +286,14 @@
                   return tem.deductAmount === undefined || tem.deductAmount === 0;
                 });
                 if (flag) {
-                  return this.$message.warning(`请输入收费项:${item.productName} 需要退款金额`);
+                  return this.$message.warning(`请输入收费项:${item.productName} 需要抵扣的金额`);
                 }
-                this.totalAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount), this.Big(0)).toNumber();
-                if (this.Big(this.totalAmount).lte(0)) {
-                  return this.$message.warning('输入的退款金额必须要大于零');
-                }
-                if (this.Big(this.totalAmount).gt(this.formData.data.refundAmount)) {
-                  return this.$message.warning('勾选的抵扣收费项总退款金额不能高于退款金额');
+                if (this.Big(this.formData.data.restAmount).lt(this.formData.data.refundAmount)) {
+                  return this.$message.warning(
+                    `各项抵扣收费项总计金额为${this.formData.data.refundAmount.toFixed(2)}超过了未退金额${
+                      this.formData.data.restAmount
+                    },请修改输入的抵扣金额`
+                  );
                 }
                 this.productArrearsSubmit = [...list];
               }
@@ -310,9 +321,9 @@
                     } else {
                       text = `<div class="content_top">
                         <i class="el-icon-warning"></i>
-                        本次退款金额为：
-                        <span>${toFixedNum(this.formData.data.refundAmount)}</span>元，
-                      各项抵扣收费项总计金额为：<span>${toFixedNum(this.totalAmount)}元</span>，请确认!</div>
+                      本次退款,各项抵扣收费项总计金额为：<span>${toFixedNum(
+                        this.formData.data.refundAmount
+                      )}元</span>，请确认!</div>
                       <ul class="detali_desc">`;
                       this.productArrearsSubmit.forEach((item) => {
                         text += `<li>
@@ -406,9 +417,6 @@
     ::v-deep.el-dialog__body {
       max-height: calc(100vh - 180px);
       overflow-y: auto;
-    }
-    ::v-deep.el-form-item--small.el-form-item {
-      margin-bottom: 8px;
     }
   }
   .sporadic-collect-dialog {
