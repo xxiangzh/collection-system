@@ -99,9 +99,7 @@
         Object.values(projectList).forEach((item) => {
           this.listTypeInfo.projectList.push(item);
         });
-        if (val) {
-          this.formData.data.projectId = this.listTypeInfo.projectList.at(0).value;
-        }
+        val && (this.formData.data.projectId = this.listTypeInfo.projectList[0].value);
       },
       handleEvent(e) {
         e === 'cityChange' && this.cityChange(this.formData.data.cityCode);
