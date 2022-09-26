@@ -86,6 +86,7 @@
   import { fetch } from '../service/interactors';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import EstateDetail from './EstateDetail.vue';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'DialogRefund',
@@ -128,6 +129,7 @@
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
+          openTime: '',
           fieldList: [
             {
               label: '计费对象',
@@ -228,19 +230,25 @@
           ...(await fetch({ projectId, chargeObjectId, chargeObjectName, chargeObjectType }, 'getEstateDetail')).productArrears,
         ];
         this.formData.data.refundAmount = 0;
+        // 备注信息
+        this.openTime = formatTime(new Date());
       },
       refundTypeChange(val) {
         this.formData.data.refundAmount = 0;
         this.productArrearsSubmit = [];
         const temArr = this.formData.fieldList.filter((item) => item.value.includes('estate'));
-        val === 'REFUND' &&
+        if (val === 'REFUND') {
+          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}直接退款转入`;
           temArr.forEach((item) => {
             item.show = false;
           });
-        val === 'TO_ADVANCE' &&
+        }
+        if (val === 'TO_ADVANCE') {
+          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入`;
           temArr.forEach((item) => {
             item.show = true;
           });
+        }
       },
       refundAmountBlur() {
         if (this.formData.data.refundAmount) {
@@ -261,6 +269,16 @@
                 this.formData.data.restAmount
               },请修改输入的抵扣金额`
             );
+          }
+          let str = '';
+          list.forEach((item) => {
+            if (item.deductAmount > item.arrearsAmount) {
+              str += `${item.productName}、`;
+            }
+          });
+          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入`;
+          if (str) {
+            this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入${str.slice(0, str.length - 1)}预收,`;
           }
         }
       },
@@ -320,23 +338,23 @@
                       text = `本次直接退款金额为：<span>${toFixedNum(this.formData.data.refundAmount)}</span>元，请确认!`;
                     } else {
                       text = `<div class="content_top">
-                        <i class="el-icon-warning"></i>
-                      本次退款,各项抵扣收费项总计金额为：<span>${toFixedNum(
-                        this.formData.data.refundAmount
-                      )}元</span>，请确认!</div>
-                      <ul class="detali_desc">`;
+                          <i class="el-icon-warning"></i>
+                        本次退款,各项抵扣收费项总计金额为：<span>${toFixedNum(
+                          this.formData.data.refundAmount
+                        )}元</span>，请确认!</div>
+                        <ul class="detali_desc">`;
                       this.productArrearsSubmit.forEach((item) => {
                         text += `<li>
-                          <div class="item_name" title="${item.productName.length > 7 ? item.productName : ''}">
-                            <div class="item_productName">${item.productName}</div>
-                            <div class="item_flag">：</div>
-                           </div>
-                          <div>
-                            欠费金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
+                            <div class="item_name" title="${item.productName.length > 7 ? item.productName : ''}">
+                              <div class="item_productName">${item.productName}</div>
+                              <div class="item_flag">：</div>
+                             </div>
+                            <div>
+                              欠费金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
                           item.deductAmount
                         )}</span>元
-                          </div>
-                        </li>`;
+                            </div>
+                          </li>`;
                       });
                       text += `<ul>`;
                     }
