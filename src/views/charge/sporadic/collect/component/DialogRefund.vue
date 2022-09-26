@@ -332,7 +332,7 @@
                             <div class="item_flag">：</div>
                            </div>
                           <div>
-                            退款金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
+                            欠费金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
                           item.deductAmount
                         )}</span>元
                           </div>
