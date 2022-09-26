@@ -22,7 +22,6 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      clearable: true,
       filterable: true,
       remote: true,
       loading: false,
@@ -31,14 +30,26 @@ export const FIELD_LIST = [
   {
     label: '客户名称',
     value: 'customerName',
-    type: 'input',
+    type: 'select',
+    event: 'customerName',
+    list: 'customerNameList',
     required: true,
+    defaultProps: {
+      label: 'name',
+      value: 'name',
+    },
+    el: {
+      filterable: true,
+    },
   },
   {
     label: '身份证号',
     value: 'certNo',
     type: 'input',
     required: true,
+    el: {
+      disabled: true,
+    },
   },
   {
     label: '收费项',

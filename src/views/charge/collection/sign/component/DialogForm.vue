@@ -52,6 +52,7 @@
           bankList: [],
           spaceList: {},
           collectionProductList: [],
+          customerNameList: [],
         },
         form: {
           projectName: '',
@@ -129,31 +130,26 @@
       async handleEvent(evName, value) {
         switch (evName) {
           case 'chargeObjectId':
-            if (value === '') {
-              this.listTypeInfo.spaceList = [];
-              this.form.chargeObjects = [];
-              this.listTypeInfo.collectionProductList = [];
-              this.form.products = [];
-            } else {
-              const {
-                data: [customerObj],
-              } = await Api.coreApi(this.listTypeInfo.spaceList[value], 'getCustomers');
-              this.form.customerName = customerObj?.name;
-              this.form.certNo = customerObj?.certNo;
-              const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
-              await this.getCollectionProductList(value);
-              this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
-              this.form.chargeObjects = [
-                {
-                  projectId,
-                  customerId,
-                  customerType,
-                  chargeObjectId: value,
-                  chargeObjectType: type,
-                  chargeObjectName: fullName,
-                },
-              ];
-            }
+            this.form.customerName = '';
+            this.form.certNo = '';
+            const { data: customerArr } = await Api.coreApi(this.listTypeInfo.spaceList[value], 'getCustomers');
+            this.listTypeInfo.customerNameList = customerArr;
+            const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
+            await this.getCollectionProductList(value);
+            this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
+            this.form.chargeObjects = [
+              {
+                projectId,
+                customerId,
+                customerType,
+                chargeObjectId: value,
+                chargeObjectType: type,
+                chargeObjectName: fullName,
+              },
+            ];
+            break;
+          case 'customerName':
+            this.form.certNo = this.listTypeInfo.customerNameList.find((i) => i.name === value).certNo;
             break;
           case 'bankCode':
             this.form.bankName = this.listTypeInfo.bankList[value].label;
