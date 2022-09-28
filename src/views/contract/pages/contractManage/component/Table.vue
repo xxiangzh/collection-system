@@ -222,7 +222,7 @@
                       </el-button>
                       <i class="el-icon-arrow-down el-icon--right" />
                     </span>
-                    <el-dropdown-menu slot="dropdown" class="handleMenu">
+                    <el-dropdown-menu slot="dropdown" class="handleMoreMenu">
                       <el-dropdown-item>
                         <el-button
                           type="text"
@@ -342,18 +342,6 @@
     },
   };
 </script>
-<style lang="scss">
-  .handleMenu {
-    .el-dropdown-menu__item {
-      padding: 0;
-      .el-button {
-        padding: 10px;
-        width: 100%;
-        text-align: left;
-      }
-    }
-  }
-</style>
 <style lang="scss" scoped>
   ::v-deep .el-dropdown-link {
     cursor: pointer;
