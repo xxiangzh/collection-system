@@ -20,6 +20,7 @@
           <el-form-item label="收费项" required />
           <template v-for="(item, index) in form.chargeProducts">
             <template v-if="item.feeRuleId !== '5'">
+              <!-- 能耗类 -->
               <template v-if="item.isEnergy">
                 <el-form-item :key="`${item.id}${item.subMeterNo}`" :prop="`chargeProducts[${index}].amountNew`">
                   <template slot="label">
@@ -60,6 +61,8 @@
                   </div>
                 </el-form-item>
               </template>
+
+              <!-- 非能耗类 -->
               <template v-else-if="!item.isEnergy">
                 <el-form-item :key="item.id">
                   <template slot="label">

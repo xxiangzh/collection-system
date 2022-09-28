@@ -11,8 +11,6 @@
     <advance-config v-if="advanceConfigShow" v-model="advanceConfigShow" :update-row="uData"></advance-config>
     <!-- 预收余额 -->
     <dialog-advance v-if="dialogAdvanceShow" v-model="dialogAdvanceShow" :update-row="uData"></dialog-advance>
-    <!-- 违约金 -->
-    <dialog-liquidated v-if="dialogLiquidatedShow" v-model="dialogLiquidatedShow" :update-row="uData"></dialog-liquidated>
     <!-- 生成应收 -->
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
     <!-- 批量反冲与批量生成应收 -->
@@ -32,7 +30,6 @@
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import AdvanceConfig from './component/AdvanceConfig.vue';
-  import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvance from './component/DialogAdvance.vue';
   import DialogGenRec from './component/DialogGenRec.vue';
   import DialogBatch from './component/DialogBatch.vue';
@@ -48,7 +45,6 @@
       SearchForm,
       DialogDetail,
       AdvanceConfig,
-      DialogLiquidated,
       DialogAdvance,
       DialogGenRec,
       DialogBatch,
@@ -61,7 +57,6 @@
         dialogShow: false,
         dialogArrearageShow: false,
         dialogAdvanceShow: false,
-        dialogLiquidatedShow: false,
         advanceConfigShow: false,
         dialogGenRecShow: false,
         dialogBatchShow: false,
@@ -105,11 +100,6 @@
           case 'advance':
             this.uData = { ...row };
             this.advanceConfigShow = true;
-            break;
-          // 违约金
-          case 'liquidated':
-            this.uData = { ...row };
-            this.dialogLiquidatedShow = true;
             break;
           // 通知单
           case 'notice':
