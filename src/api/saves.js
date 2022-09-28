@@ -29,6 +29,7 @@ const urls = {
   'charge-collection-sign': 'chr/collectioncontract/sign',
   'config-penalty': 'penalConfig/save',
   'config-payment-methods': 'config/charge/org/custom/save',
+  'receivable-meter-house': 'meter/house/reading/save',
 };
 
 export default {

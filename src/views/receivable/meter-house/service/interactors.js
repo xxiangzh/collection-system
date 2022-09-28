@@ -3,6 +3,11 @@ import store from '@/store';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
+let vm = null;
+export const sendThis = (_this) => {
+  vm = _this;
+};
+
 // 导入保存
 export async function importSave(rows) {
   return new Promise(async (resolve, reject) => {
@@ -165,4 +170,64 @@ export async function getSubMeterList(row) {
       reject(error);
     }
   });
+}
+
+// 上期读数修改记录列表
+export async function getReadingLog(params) {
+  const { data } = await Api.baseApi(params, 'readingLog');
+  return data;
+}
+
+// 获取上期读数
+export async function getPriorPeriodReading(params) {
+  const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = params;
+  if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+    const { data } = await Api.baseApi(params, 'getPriorPeriodReading');
+    return data || 0;
+  } else {
+    return undefined;
+  }
+}
+
+// 判断是否超过预警值，执行对应操作
+export const isOverCost = (overCostNum, costWarnThreshold, func) => {
+  const updateFun = async () => {
+    await func();
+    vm.$emit('input', false);
+  };
+  if (costWarnThreshold && overCostNum > 0) {
+    vm.$confirm(
+      `<div style="line-height: 1.5">当前用量超过预警值<span>(${costWarnThreshold})</span>，请确认抄表读数正确！<div>是否继续？</div></div>`,
+      '提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        customClass: 'danger-msg',
+        center: true,
+        roundButton: true,
+        dangerouslyUseHTMLString: true,
+        beforeClose: async (act, instance, done) => {
+          try {
+            if (act === 'confirm') {
+              instance.confirmButtonLoading = true;
+              await updateFun();
+            }
+            done();
+            instance.confirmButtonLoading = false;
+          } catch (error) {
+            console.log(error);
+            instance.confirmButtonLoading = false;
+          }
+        },
+      }
+    );
+  } else {
+    updateFun();
+  }
+};
+
+// 生成应收
+export async function getRecFun(params) {
+  const { data } = await Api.baseApi(params, 'getRec');
+  return data;
 }

@@ -18,13 +18,17 @@
       @handleClick="handleClick"
       @handleEvent="handleEvent"
     />
+    <span slot="footer">
+      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { RULES, FIELD_LIST, BTN_LIST, FIELD_BTN } from '../constant/fields.jsx';
-  import { calProductAmount } from '../service/interactors';
+  import { RULES, FIELD_LIST } from '../constant/fields.jsx';
+  import { calProductAmount, getPriorPeriodReading, sendThis, isOverCost } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -35,57 +39,80 @@
       },
     },
     data() {
-      // const priorPeriodReading = (rule, value, callback) => {
-      //   if (value > this.form.currentPeriodReading) {
-      //     callback(new Error('上期读数要小于本期读数!'));
-      //   } else {
-      //     callback();
-      //   }
-      // };
-      // const currentPeriodReading = (rule, value, callback) => {
-      //   if (value < this.form.priorPeriodReading) {
-      //     callback(new Error('本期读数要大于上期读数!'));
-      //   } else {
-      //     callback();
-      //   }
-      // };
+      const priorPeriodReading = (rule, value, callback) => {
+        if (value > this.form.currentPeriodReading) {
+          callback(new Error('上期读数要小于本期读数!'));
+        } else {
+          callback();
+        }
+      };
+      const currentPeriodReading = (rule, value, callback) => {
+        if (value < this.form.priorPeriodReading) {
+          callback(new Error('本期读数要大于上期读数!'));
+        } else {
+          callback();
+        }
+      };
       return {
         dialogVisible: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          buildingsList: [],
+          feeList: [],
+          spaceList: [],
+        },
         form: {
           projectName: '',
-          buildUnitName: '',
+          buildingId: '',
           roomNo: '',
-          productName: '',
+          productId: '',
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
           amount: '',
           receivableAmount: undefined,
           currentPeriodUsage: '',
+          readingStatus: '4',
         },
         formData: {
           ref: null,
           rules: {
             ...RULES,
-            // priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
-            // currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
+            priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
+            currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
           },
-          btnList: BTN_LIST,
+          btnList: [],
           fieldList: [],
         },
       };
     },
     computed: {
       dialogTitle() {
-        return '抄表读数修改';
+        return this.updateRow.type === 'create' ? '新增抄表' : '抄表读数修改';
       },
     },
     async created() {
+      sendThis(this);
       this.form = { ...this.form, ...this.updateRow };
+      this.listTypeInfo.buildingsList = await this.getSelectData({
+        apiName: 'buildingsList',
+        params: { projectId: this.form.projectId },
+        keepRest: true,
+      });
+      if (this.form.buildingId) this.getFeeList();
+      const disabledArr = ['buildingId', 'roomNo', 'productId', 'receivableMonth'];
       this.formData.fieldList =
         this.form.source !== 'import'
           ? [
-              ...FIELD_LIST,
+              ...FIELD_LIST.map((item) => {
+                return this.updateRow.type === 'create' && disabledArr.includes(item.value)
+                  ? {
+                      ...item,
+                      el: {
+                        ...item.el,
+                        disabled: false,
+                      },
+                    }
+                  : item;
+              }),
               {
                 label: '金额',
                 value: 'amount',
@@ -106,19 +133,67 @@
                   disabled: true,
                 },
               },
-              FIELD_BTN,
             ]
-          : [...FIELD_LIST, FIELD_BTN];
+          : FIELD_LIST;
     },
     methods: {
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
-      async handleEvent(ev) {
+      ...mapActions('updates', ['updateData']),
+      ...mapActions('saves', ['saveData']),
+      ...mapActions('selects', ['getSelectData']),
+
+      async getFeeList() {
+        this.listTypeInfo.feeList = await this.getSelectData({
+          apiName: 'relationRoomFeeList',
+          params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
+          alias: { label: 'name', value: 'id' },
+          keepRest: true,
+        });
+      },
+      async getSpaceList() {
+        this.listTypeInfo.spaceList = await this.getSelectData({
+          apiName: 'spaceList',
+          params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
+          alias: { label: 'name', value: 'name' },
+          keepRest: true,
+        });
+      },
+
+      async handleEvent(ev, val) {
         switch (ev) {
+          case 'buildingId':
+          case 'roomNo':
+          case 'productId':
+          case 'receivableMonth':
+            switch (ev) {
+              case 'buildingId':
+                if (val) {
+                  Promise.all([this.getFeeList(), this.getSpaceList()]);
+                } else {
+                  this.listTypeInfo.spaceList = [];
+                  this.listTypeInfo.feeList = [];
+                  this.form.roomNo = '';
+                  this.form.productId = '';
+                }
+                break;
+              case 'roomNo':
+                this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
+                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.id;
+                break;
+              case 'productId':
+                this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
+                break;
+              default:
+                break;
+            }
+            this.form.priorPeriodReading = await getPriorPeriodReading({
+              ...this.form,
+              readingStatus: '4',
+            });
+            break;
           case 'priorPeriodReading':
           case 'currentPeriodReading':
             // 计算金额
+            this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
             this.form.amount = await calProductAmount(this.form);
             this.form.receivableAmount = this.form.amount;
             break;
@@ -135,17 +210,23 @@
             }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const { costWarnThreshold, priorPeriodReading, currentPeriodReading } = this.form;
+                const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
-                  this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
-                  this.$emit('save', this.form);
+                  this.form.currentPeriodUsage = this.Big(currentPeriodReading).minus(priorPeriodReading).toNumber();
+                  isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', this.form));
                 } else {
-                  await this.handleUpdate({
-                    params: {
-                      ...this.form,
-                    },
-                  });
+                  switch (this.updateRow.type) {
+                    case 'create':
+                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: this.form }));
+                      break;
+                    case 'edit':
+                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: this.form }));
+                      break;
+                    default:
+                      break;
+                  }
                 }
-                this.$emit('input', false);
               }
             });
             break;

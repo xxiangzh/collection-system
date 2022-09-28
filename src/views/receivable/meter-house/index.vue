@@ -13,6 +13,7 @@
         <page-table @action="handleTable" @behavior="handleClick" :status="meterState" ref="table" />
       </div>
       <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
+      <DialogEditReading v-if="dialogEditReadingShow" v-model="dialogEditReadingShow" :update-row="uData" />
       <dialog-more-meter v-if="dialogMoreMeterShow" v-model="dialogMoreMeterShow" :update-row="uData" />
     </div>
     <import v-if="!isPage" @cancel="handleCancel" :data="importDataList" />
@@ -21,12 +22,14 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogMoreMeter from './component/DialogMoreMeter.vue';
+  import DialogEditReading from './component/DialogEditReading.vue';
   import Import from './import.vue';
-  import { getLockNumSum, cancelLock } from './service/interactors';
+  import { getRecFun } from './service/interactors';
 
   export default {
     components: {
@@ -35,12 +38,15 @@
       DialogForm,
       Import,
       DialogMoreMeter,
+      DialogEditReading,
     },
     data() {
       return {
         dialogShow: false,
+        dialogMoreMeterShow: false,
+        dialogEditReadingShow: false,
+
         uData: null,
-        dialogTipShow: false,
         meterState: '4',
         meterStatusData: [
           {
@@ -56,7 +62,6 @@
         ],
         isPage: true,
         importDataList: [],
-        dialogMoreMeterShow: false,
       };
     },
     methods: {
@@ -69,14 +74,25 @@
         if (!params.receivableMonth) return this.$message.error('请选择应收月份');
 
         switch (action) {
+          case 'create':
+            this.uData = { ...useProject(), type: action };
+            this.dialogShow = true;
+            break;
           case 'import':
-            this.$route.meta.title = '导入';
+            // this.$route.meta.title = '导入';
             const { dataList } = await this.upload({ ...params, file: data });
             this.importDataList = dataList;
             this.isPage = false;
             // this.$router.push({ path: '/receivable/meter/house/import', query: { tableData: JSON.stringify(dataList) } });
             break;
           case 'exportTemplate':
+            if (
+              new Date(params.receivableMonth).getMonth() !== new Date().getMonth() &&
+              new Date(params.receivableMonth).getMonth() !== new Date().getMonth() + 1
+            ) {
+              this.$message.error('只能下载当前月和下个月的模板');
+              return;
+            }
             this.exportTemplate(params);
             break;
           case 'export':
@@ -90,29 +106,51 @@
             break;
         }
       },
-      /**
-       * @create 新增
-       * @edit 修改
-       * @delete 删除
-       */
       async handleTable(action, row) {
         switch (action) {
           case 'edit':
-            this.uData = { ...row };
+            this.uData = { ...row, type: action };
             this.dialogShow = true;
             break;
-          case 'lock':
-            await getLockNumSum([row.meterReadingId]);
-            break;
-          case 'unlock':
-            await cancelLock([row.meterReadingId]);
-            break;
-          case 'log':
-            this.uData = { ...row };
-            break;
+          // case 'lock':
+          //   await getLockNumSum([row.meterReadingId]);
+          //   break;
+          // case 'unlock':
+          //   await cancelLock([row.meterReadingId]);
+          //   break;
           case 'moreMeter':
             this.uData = { ...row, meterState: this.meterState };
             this.dialogMoreMeterShow = true;
+            break;
+          case 'editReading':
+            this.uData = row;
+            this.dialogEditReadingShow = true;
+            break;
+          case 'getRec':
+            this.$confirm('是否确定生成应收？', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+              roundButton: true,
+              dangerouslyUseHTMLString: true,
+              beforeClose: async (act, instance, done) => {
+                try {
+                  if (act === 'confirm') {
+                    instance.confirmButtonLoading = true;
+                    const { meterReadingId, projectId } = row;
+                    await getRecFun({ meterReadingId, projectId });
+                    this.$message.success('操作成功');
+                    await this.$refs.table.getTableData();
+                  }
+                  done();
+                  instance.confirmButtonLoading = false;
+                } catch (error) {
+                  console.log(error);
+                  instance.confirmButtonLoading = false;
+                }
+              },
+            });
             break;
           default:
             break;
@@ -121,7 +159,7 @@
       handleCancel() {
         this.isPage = true;
         this.$route.meta.title = '户表抄表';
-        this.$refs.table.getTableList();
+        this.$refs.table.getTableData();
       },
     },
   };

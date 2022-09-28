@@ -85,6 +85,11 @@
             label: '本期用量',
             prop: 'currentPeriodUsage',
             showOverflowTooltip: true,
+            render: (h, { row, column }) => (
+              <span class={row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold ? 'warning-color' : ''}>
+                {row[column.property]}
+              </span>
+            ),
           },
           {
             label: '倍率',
@@ -172,11 +177,7 @@
       handleEditSave(row) {
         this.$message.success('修改成功');
         this.tableData = this.tableData.map((i) => {
-          if (i.id === row.id) {
-            // eslint-disable-next-line no-param-reassign
-            i = { ...row };
-          }
-          return i;
+          return i.id === row.id ? row : i;
         });
       },
       async handleClick(evName) {

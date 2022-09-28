@@ -54,6 +54,7 @@
             readingStatus: '',
             productId: '',
             receivableMonth: '',
+            productName: '',
           },
           rules: {},
           btnList: [
@@ -72,6 +73,7 @@
           label: '收费项',
           value: 'productId',
           type: 'select',
+          event: 'productId',
           list: 'feeList',
           defaultProps: {
             label: 'label',
@@ -148,7 +150,7 @@
           alias: { label: 'text', value: 'code' },
         });
       },
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'companyList':
           case 'cityList':
@@ -165,6 +167,9 @@
             break;
           case 'buildingId':
             await this.getFeeList();
+            break;
+          case 'productId':
+            this.formData.data.productName = this.listTypeList.feeList[val].label;
             break;
           default:
             break;
@@ -190,6 +195,7 @@
           // 收费项默认第一个
           const feeIds = Object.keys(this.listTypeList.feeList);
           this.formData.data.productId = feeIds.length ? feeIds[0] : '';
+          this.handleEvent('productId', this.formData.data.productId);
           resolve(true);
         });
       },
