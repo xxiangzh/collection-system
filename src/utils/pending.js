@@ -9,10 +9,10 @@ const pending = new Map();
  */
 export const removePending = (config) => {
   const url = [
-    config.method,
-    config.url,
-    qs.stringify(config.params),
-    qs.stringify(typeof config.data === 'string' ? JSON.parse(config.data) : config.data), // 请求的data为对象，相应的data为字符串，所以需加判断
+    config?.method,
+    config?.url,
+    qs.stringify(config?.params),
+    qs.stringify(typeof config?.data === 'string' ? JSON.parse(config?.data) : config?.data), // 请求的data为对象，相应的data为字符串，所以需加判断
   ].join('&');
   if (pending.has(url)) {
     const cancel = pending.get(url);
