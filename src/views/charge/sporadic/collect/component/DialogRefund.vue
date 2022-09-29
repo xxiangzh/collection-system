@@ -231,20 +231,20 @@
         ];
         this.formData.data.refundAmount = 0;
         // 备注信息
-        this.openTime = formatTime(new Date());
+        this.openTime = formatTime(new Date(), '{y}-{m}-{d}');
       },
       refundTypeChange(val) {
         this.formData.data.refundAmount = 0;
         this.productArrearsSubmit = [];
         const temArr = this.formData.fieldList.filter((item) => item.value.includes('estate'));
         if (val === 'REFUND') {
-          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}直接退款转入`;
+          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：直接退款，`;
           temArr.forEach((item) => {
             item.show = false;
           });
         }
         if (val === 'TO_ADVANCE') {
-          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入`;
+          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
           temArr.forEach((item) => {
             item.show = true;
           });
@@ -261,6 +261,7 @@
       updateEstate(arr) {
         this.productArrearsNew = [...arr];
         const list = this.productArrearsNew.filter((item) => item.isChecked);
+        this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
         if (list.length > 0) {
           this.formData.data.refundAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount ?? 0), this.Big(0)).toNumber();
           if (this.Big(this.formData.data.restAmount).lt(this.formData.data.refundAmount)) {
@@ -272,14 +273,16 @@
           }
           let str = '';
           list.forEach((item) => {
-            if (item.deductAmount > item.arrearsAmount) {
-              str += `${item.productName}、`;
+            if (item.deductAmount < item.arrearsAmount) {
+              str += `（${item.productName}）、`;
             }
           });
-          this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入`;
           if (str) {
-            this.formData.data.remark = `${this.openTime} ${this.updateRow.no}转物业费转入${str.slice(0, str.length - 1)}预收,`;
+            this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${
+              this.updateRow.no
+            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
           }
+          console.log(this.formData.data.remark);
         }
       },
       validProduct() {
