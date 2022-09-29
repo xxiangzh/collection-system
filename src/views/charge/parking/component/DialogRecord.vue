@@ -24,6 +24,7 @@
       :form.sync="form"
       :payChannelList="payChannelList"
       @pay="handleCashPay"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
@@ -69,6 +70,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

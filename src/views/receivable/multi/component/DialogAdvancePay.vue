@@ -14,6 +14,12 @@
       :form.sync="form"
       @pay="handleCashPay"
       @createQr="createQr"
+      @codePayAfter="
+        () => {
+          init();
+          getTableData();
+        }
+      "
     />
   </div>
 </template>
@@ -64,24 +70,7 @@
         projectName: useProject().projectName,
         projectId: useProject().projectId,
       };
-
-      this.isLoading = true;
-      const { data } = await Api.baseApi(
-        {
-          contractNo: this.form.contractNo,
-          projectId: this.form.projectId,
-        },
-        'advanceContractDetails'
-      );
-      const _list = data?.advanceAccounts || [];
-      this.listData = _list.map((i) => {
-        i.amount = 0;
-        i.receivableAmount = undefined;
-        return i;
-      });
-      this.$nextTick(() => {
-        this.isLoading = false;
-      });
+      await this.init();
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -160,6 +149,25 @@
           });
           this.qrLoading = false;
         }
+      },
+      async init() {
+        this.isLoading = true;
+        const { data } = await Api.baseApi(
+          {
+            contractNo: this.form.contractNo,
+            projectId: this.form.projectId,
+          },
+          'advanceContractDetails'
+        );
+        const _list = data?.advanceAccounts || [];
+        this.listData = _list.map((i) => {
+          i.amount = 0;
+          i.receivableAmount = undefined;
+          return i;
+        });
+        this.$nextTick(() => {
+          this.isLoading = false;
+        });
       },
     },
   };

@@ -32,11 +32,13 @@
       :form.sync="form"
       @pay="handleCashPay"
       @createQr="createQr"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
   import { FIELD_LIST_MONTH } from '../constant/fields.jsx';
   import mixins from './mixins';
@@ -70,6 +72,7 @@
       this.init('parkProduct');
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       handleChange(evName) {
         switch (evName) {
           case 'plateNo':

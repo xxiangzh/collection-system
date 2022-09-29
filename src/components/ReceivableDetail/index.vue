@@ -70,7 +70,16 @@
     <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @adjustAfter="refreshDialog" />
 
     <!-- 缴费 -->
-    <DialogPayType :dialogData="dialogPayData" @payAfter="handleTableDataSelf" />
+    <DialogPayType
+      :dialogData="dialogPayData"
+      @payAfter="handleTableDataSelf"
+      @codePayAfter="
+        () => {
+          getTableList();
+          getTableData();
+        }
+      "
+    />
   </div>
 </template>
 
