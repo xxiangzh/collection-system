@@ -272,7 +272,7 @@
           }
           let str = '';
           list.forEach((item) => {
-            if (item.deductAmount > item.arrearsAmount) {
+            if (item.deductAmount < item.arrearsAmount) {
               str += `（${item.productName}）、`;
             }
           });
