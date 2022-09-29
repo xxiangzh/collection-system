@@ -273,7 +273,7 @@
           }
           let str = '';
           list.forEach((item) => {
-            if (item.deductAmount < item.arrearsAmount) {
+            if (item.deductAmount > item.arrearsAmount) {
               str += `（${item.productName}）、`;
             }
           });
@@ -282,7 +282,6 @@
               this.updateRow.no
             }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
           }
-          console.log(this.formData.data.remark);
         }
       },
       validProduct() {
