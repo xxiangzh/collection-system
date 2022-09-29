@@ -244,7 +244,7 @@
           });
         }
         if (val === 'TO_ADVANCE') {
-          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，转入`;
+          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
           temArr.forEach((item) => {
             item.show = true;
           });
@@ -276,13 +276,10 @@
               str += `（${item.productName}）、`;
             }
           });
-          this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，转入`;
+          this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
           if (str) {
-            this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${
-              this.updateRow.no
-            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
+            this.formData.data.remark += `转入${str.slice(0, str.length - 1)}，`;
           }
-          console.log(this.formData.data.remark);
         }
       },
       validProduct() {

@@ -91,7 +91,7 @@ export default {
     },
     {
       label: '备注',
-      render: (h, { row }) => <span>{row.remark ? `${row.remark}预收流水号为：${row.no}` : '-'}</span>,
+      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
       showOverflowTooltip: true,
     },
   ],
