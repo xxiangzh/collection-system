@@ -280,7 +280,7 @@
           if (str) {
             this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${
               this.updateRow.no
-            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}，预收`;
+            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
           }
           console.log(this.formData.data.remark);
         }
