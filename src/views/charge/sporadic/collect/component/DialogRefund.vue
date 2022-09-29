@@ -261,6 +261,7 @@
       updateEstate(arr) {
         this.productArrearsNew = [...arr];
         const list = this.productArrearsNew.filter((item) => item.isChecked);
+        this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
         if (list.length > 0) {
           this.formData.data.refundAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount ?? 0), this.Big(0)).toNumber();
           if (this.Big(this.formData.data.restAmount).lt(this.formData.data.refundAmount)) {
@@ -276,10 +277,12 @@
               str += `（${item.productName}）、`;
             }
           });
-          this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
           if (str) {
-            this.formData.data.remark += `转入${str.slice(0, str.length - 1)}，`;
+            this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${
+              this.updateRow.no
+            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}，`;
           }
+          console.log(this.formData.data.remark);
         }
       },
       validProduct() {
