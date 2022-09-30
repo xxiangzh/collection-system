@@ -28,6 +28,7 @@ const urls = {
   'config-sporadic-valuation': 'cal/fee/odd/rule/update',
   'config-charge-code': 'config/charge/code/update',
   'config-charge-monthclose': 'config/charge/monthclose/update',
+  'charge-parking': 'chr/charge/refundPark',
   'charge-receipt-seal': 'chr/receipt/seal/update',
   'charge-sporadic-collect': 'chr/charge/refundOdd',
   'config-receivable-template': 'tpl/edit',

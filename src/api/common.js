@@ -101,3 +101,12 @@ export async function setRed(data) {
     data,
   });
 }
+
+// 修改备注
+export async function handleMark(data) {
+  return request({
+    url: `${base}/chr/charge/modifySerialRemark`,
+    method: 'post',
+    data,
+  });
+}

@@ -45,6 +45,22 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM',
     },
   },
+  {
+    label: '业务月份',
+    value: 'businessMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
+    },
+  },
   // {
   //   label: '审核状态',
   //   value: 'checkStatus',
@@ -68,9 +84,25 @@ export const FIELD_DIALOG_LIST = [
     label: '计费对象',
     value: 'chargeObjectName',
     type: 'input',
-    required: true,
+    // required: true,
     el: {
       disabled: true,
+    },
+  },
+  {
+    label: '业务月份',
+    value: 'businessMonth',
+    type: 'date',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
     },
   },
   {

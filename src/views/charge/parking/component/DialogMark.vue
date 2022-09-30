@@ -1,0 +1,202 @@
+<template>
+  <el-dialog
+    title="修改备注"
+    class="normal-dialog"
+    lock-scroll
+    :visible.sync="dialogVisible"
+    width="650px"
+    @close="handleClick('cancel')"
+  >
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      label-width="80px"
+      class="mark_ele"
+      inline
+    />
+    <div class="dis_flex">
+      <span>备注</span>
+      <el-input type="textarea" v-model="form.remark" placeholder="请输入备注" rows="1"></el-input>
+    </div>
+    <span slot="footer">
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>保 存</el-button>
+      <el-button @click="handleClick('cancel')">取 消</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapActions } from 'vuex';
+  import { handleMark } from '@/api/common';
+
+  export default {
+    props: {
+      dialogData: {
+        type: Object,
+        defalut: null,
+      },
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        form: {
+          remark: '',
+        },
+        formData: {
+          ref: null,
+          fieldList: [
+            {
+              label: '物业项目:',
+              value: 'projectName',
+              type: 'input',
+            },
+            {
+              label: '楼栋单元:',
+              value: 'projectName',
+              type: 'input',
+            },
+            {
+              label: '房间号:',
+              value: 'projectName',
+              type: 'input',
+            },
+            {
+              label: '收费项:',
+              value: 'productNames',
+              type: 'input',
+            },
+            {
+              label: '车牌号:',
+              value: 'chargeObjectName',
+              type: 'input',
+            },
+            {
+              label: '客户名称:',
+              value: 'customerName',
+              type: 'input',
+            },
+            {
+              label: '客户身份:',
+              value: 'projectName',
+              type: 'input',
+            },
+            {
+              label: '车场名称:',
+              value: 'parkName',
+              type: 'input',
+            },
+            {
+              label: '实收金额:',
+              value: 'amount',
+              type: 'input',
+            },
+            {
+              label: '退款金额:',
+              value: 'amount',
+              type: 'input',
+            },
+            {
+              label: '缴费类型:',
+              value: 'chargeChannelText',
+              type: 'input',
+            },
+            {
+              label: '缴费入口:',
+              value: 'chargeChannelText',
+              type: 'input',
+            },
+            {
+              label: '支付机构:',
+              value: 'payChannelText',
+              type: 'input',
+            },
+            {
+              label: '收款方式:',
+              value: 'payWayText',
+              type: 'input',
+            },
+            {
+              label: '支付单号:',
+              value: 'no',
+              type: 'input',
+            },
+            {
+              label: '收款时间:',
+              value: 'chargeTime',
+              type: 'input',
+            },
+            {
+              label: '审核状态:',
+              value: 'checkStatusText',
+              type: 'input',
+            },
+          ],
+          rules: [],
+        },
+      };
+    },
+    created() {
+      this.form = { ...this.dialogData };
+      for (const key in this.form) {
+        if (this.form[key] === null || this.form[key] === '') {
+          this.form[key] = '-';
+        }
+      }
+    },
+    methods: {
+      ...mapActions('table', ['getTableData']),
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            const params = {
+              remark: this.form.remark,
+              serialNo: this.form.no,
+            };
+            await handleMark(params);
+            this.$message.success('操作成功');
+            this.getTableData();
+            this.$emit('input', false);
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style lang="scss" scoped>
+  .mark_ele {
+    background: #f3f4f6;
+    padding: 15px 15px 10px 15px;
+    border-radius: 5px;
+    ::v-deep.el-input__inner {
+      background: #f3f4f6;
+      border: none;
+      font-size: 14px;
+      color: #1b355a;
+      padding-left: 0;
+    }
+    ::v-deep.el-form-item--small.el-form-item {
+      margin-bottom: 0;
+    }
+  }
+  ::v-deep.elm-form .el-form-item__content .el-input {
+    width: 180px;
+  }
+  .dis_flex {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    > span:first-child {
+      flex: 0 0 40px;
+    }
+  }
+</style>

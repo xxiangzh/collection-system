@@ -52,6 +52,7 @@ const urls = {
   'charge-receipt-invoice': 'chr/invoice/page',
   'charge-cash-manage': 'chr/charge/pageCash',
   'charge-sporadic-collect': 'chr/charge/pageOdd',
+  'charge-sporadic-deposit': 'chr/charge/pageOddDeposit',
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
   'config-receivable-template': 'tpl/queryPage',

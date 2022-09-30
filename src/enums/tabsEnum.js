@@ -87,6 +87,12 @@ export default {
       },
     },
     {
+      path: '/charge/sporadic/deposit',
+      meta: {
+        title: '押金列表',
+      },
+    },
+    {
       path: '/charge/sporadic/refund',
       meta: {
         title: '退款列表',

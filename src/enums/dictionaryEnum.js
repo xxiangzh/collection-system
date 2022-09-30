@@ -247,4 +247,9 @@ export default {
     state: 'paywayEnums',
     option: {},
   },
+  PKBZCD: {
+    commit: 'SET_PKBZCD_TYPE',
+    state: 'businessCodeEnums',
+    option: {},
+  },
 };

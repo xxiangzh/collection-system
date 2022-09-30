@@ -21,6 +21,13 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '楼栋单元房间号',
+      prop: 'roomFullName',
+      fixed: 'left',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+    },
+    {
       label: '收费项',
       minWidth: '130px',
       render: (h, { row }) => <span>{row.productNames ?? '-'}</span>,
@@ -65,6 +72,12 @@ export default {
       },
     },
     {
+      label: '客户身份',
+      minWidth: '120px',
+      render: (h, { row }) => <span>{row.customerType ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
       label: '车场名称',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -77,6 +90,12 @@ export default {
       render: (h, { row }) => (
         <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
       ),
+    },
+    {
+      label: '缴费类型',
+      minWidth: '100px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
     {
       label: '缴费入口',
@@ -127,11 +146,20 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 80,
+      minWidth: 200,
       fixed: 'right',
       render: (h, { row }) => {
         return (
           <div>
+            <el-button type="text" size="medium" {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
+              退款
+            </el-button>
+            <el-button type="text" size="medium" {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
+              红冲
+            </el-button>
+            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+              修改备注
+            </el-button>
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>

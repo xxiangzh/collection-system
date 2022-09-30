@@ -1,0 +1,124 @@
+export const FIELD_LIST = [
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+      placeholder: '请输入计费对象',
+    },
+  },
+  {
+    label: '收款时间',
+    value: 'chargeTime',
+    type: 'date',
+    event: 'chargeTime',
+    el: {
+      clearable: true,
+      type: 'daterange',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'default-time': ['00:00:00', '23:59:59'],
+    },
+  },
+  {
+    label: '支付方式',
+    value: 'payChannel',
+    type: 'select',
+    list: 'payingChannelList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '月结月份',
+    value: 'closeMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+    },
+  },
+  {
+    label: '业务月份',
+    value: 'businessMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
+    },
+  },
+  // {
+  //   label: '审核状态',
+  //   value: 'checkStatus',
+  //   type: 'select',
+  //   list: 'approveList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  // },
+];
+export const FIELD_DIALOG_LIST = [
+  {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    // required: true,
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '业务月份',
+    value: 'businessMonth',
+    type: 'date',
+    required: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      valueFormat: 'yyyy-MM',
+      'picker-options': {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
+    },
+  },
+  {
+    label: '计价方案',
+    value: 'details',
+    type: 'slot',
+    // required: true,
+  },
+  {
+    label: '收款金额',
+    value: 'chargeAmount',
+    type: 'inputNumber',
+    el: {
+      disabled: true,
+      precision: 2,
+      controls: false,
+    },
+  },
+];

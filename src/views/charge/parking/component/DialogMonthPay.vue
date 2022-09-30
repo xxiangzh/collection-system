@@ -5,8 +5,7 @@
     lock-scroll
     class="normal-dialog page"
     :visible.sync="dialogVisible"
-    width="450px"
-    top="30px"
+    width="800px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -15,9 +14,10 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="100px"
+      label-width="110px"
       @handleClick="handleClick"
       @handleEvent="handleChange"
+      inline
     >
       <template v-slot:form-des
         ><div class="page-des"
@@ -53,6 +53,7 @@
         dialogVisible: true,
         form: {
           chargeObjectType: 'CARCARD',
+          businessCode: '100402',
           isParking: false,
           qrcode: '',
           remark: '',
@@ -74,6 +75,7 @@
         switch (evName) {
           case 'plateNo':
             this.init('monthCarInfo');
+            this.init('customerInfo');
             break;
           case 'quantity':
             if (!this.form.cardCost) return this.$message.error('每月金额为空，请重新输入车牌');
@@ -108,9 +110,12 @@
 <style lang="scss" scoped>
   .page {
     &-des {
-      margin-left: -91px;
+      margin-left: 22px;
       font-size: 12px;
       line-height: 22px;
     }
+  }
+  .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
+    text-align: center;
   }
 </style>
