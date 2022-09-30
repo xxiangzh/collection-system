@@ -21,6 +21,10 @@
 
   export default {
     props: {
+      show: {
+        type: Boolean,
+        default: false,
+      },
       form: {
         type: Object,
         default: () => {
@@ -56,6 +60,9 @@
           // 生成二维码
           if (val === 'ONLINE_PAY') this.$emit('createQr');
         },
+      },
+      show(val) {
+        !val && this.form.payChannel === 'ONLINE_PAY' && this.$emit('codePayAfter');
       },
     },
     async created() {

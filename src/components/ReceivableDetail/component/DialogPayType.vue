@@ -4,7 +4,7 @@
     title="收费"
     lock-scroll
     class="normal-dialog"
-    :visible.sync="dialogData.show"
+    :visible.sync="dialogVisible"
     width="380px"
     append-to-body
   >
@@ -13,7 +13,7 @@
         <el-input disabled :value="form.amountTotalPending" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" />
+        <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" />
       </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
@@ -44,12 +44,14 @@
           qrcode: '',
           serialNo: '',
         },
+        dialogVisible: false, // 用于在支付方式组件监听show字段
       };
     },
     watch: {
       'dialogData.show': {
         handler(val) {
           if (val) {
+            this.dialogVisible = val;
             this.form = { ...this.form, ...this.dialogData.data };
           }
         },
@@ -67,7 +69,10 @@
             break;
           case 'cancel':
             this.$refs.form.resetFields();
-            this.$set(this.dialogData, 'show', false);
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$set(this.dialogData, 'show', false);
+            }, 500);
             break;
           default:
             break;

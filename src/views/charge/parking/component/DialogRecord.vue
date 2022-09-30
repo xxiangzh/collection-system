@@ -25,6 +25,7 @@
       :form.sync="form"
       :payChannelList="payChannelList"
       @pay="handleCashPay"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
@@ -69,7 +70,7 @@
       this.init('parkSpace');
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
       handleChange(evName) {
         switch (evName) {
           case 'plateNo':

@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    @close="$emit('input', false)"
+    @close="handleClose"
     :title="dialogTitle"
     lock-scroll
     class="normal-dialog pay"
@@ -29,7 +29,7 @@
           <li v-if="form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
           <li style="display: flex; align-items: baseline">
             <span class="mr-20">缴费方式</span>
-            <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
+            <payType :form.sync="form" :show="dialogVisible" v-bind="$attrs" v-on="$listeners" />
           </li>
         </template>
       </ul>
@@ -43,7 +43,7 @@
         v-preventReClick
         >确定</el-button
       >
-      <el-button @click="$emit('input', false)">返回</el-button>
+      <el-button @click="handleClose">返回</el-button>
     </span>
   </el-dialog>
 </template>
@@ -54,6 +54,10 @@
   export default {
     name: 'DialogPayConfirm',
     props: {
+      value: {
+        type: Boolean,
+        default: false,
+      },
       form: {
         type: Object,
         default: () => {},
@@ -75,11 +79,6 @@
     },
     components: {
       payType,
-    },
-    data() {
-      return {
-        dialogVisible: true,
-      };
     },
     computed: {
       dialogTitle() {
@@ -127,6 +126,19 @@
                 },
               ];
         return arr;
+      },
+    },
+    data() {
+      return {
+        dialogVisible: this.value, // 用于在支付方式组件监听show字段
+      };
+    },
+    methods: {
+      handleClose() {
+        this.dialogVisible = false;
+        setTimeout(() => {
+          this.$emit('input', false);
+        }, 500);
       },
     },
   };

@@ -57,6 +57,7 @@
       @createQr="createQr"
       :payChannelList="listTypeInfo.payChannelList"
       :isSelectFirst="false"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
