@@ -34,13 +34,6 @@
       },
     },
     data() {
-      const currentPeriodReading = (rule, value, callback) => {
-        if (value < this.form.priorPeriodReading) {
-          callback(new Error('修改后读数要大于上期读数!'));
-        } else {
-          callback();
-        }
-      };
       return {
         dialogVisible: true,
         form: {
@@ -49,13 +42,11 @@
           roomNo: '',
           productName: '',
           priorPeriodReading: undefined,
-          currentPeriodReading: undefined,
+          priorPeriodReadingNew: undefined,
         },
         formData: {
           ref: null,
-          rules: {
-            currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
-          },
+          rules: {},
           fieldList: [
             {
               label: '物业项目',
@@ -93,7 +84,6 @@
               label: '上期读数',
               value: 'priorPeriodReading',
               type: 'inputNumber',
-              event: 'priorPeriodReading',
               required: true,
               el: {
                 precision: 2,
@@ -105,9 +95,8 @@
             },
             {
               label: '修改后读数',
-              value: 'currentPeriodReading',
+              value: 'priorPeriodReadingNew',
               type: 'inputNumber',
-              event: 'currentPeriodReading',
               required: true,
               el: {
                 precision: 2,
@@ -135,9 +124,14 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { costWarnThreshold, priorPeriodReading, currentPeriodReading } = this.form;
-                const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
-                isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: this.form }));
+                const { costWarnThreshold, currentPeriodReading, priorPeriodReadingNew } = this.form;
+                const overCostNum = this.Big(currentPeriodReading)
+                  .minus(priorPeriodReadingNew)
+                  .minus(costWarnThreshold)
+                  .toNumber();
+                isOverCost(overCostNum, costWarnThreshold, () =>
+                  this.updateData({ params: { ...this.form, priorPeriodReading: priorPeriodReadingNew } })
+                );
               }
             });
             break;

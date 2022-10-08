@@ -40,7 +40,7 @@ export const COLUMNS = [
     prop: 'priorPeriodReading',
     showOverflowTooltip: true,
     render: (h, { row }) => 
-      row.priorPeriodReading
+      row.priorPeriodReading + ''
         ? <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row)}>
             {row.show ? (
               <el-table data={row.table} class="table" max-height="300">
@@ -166,6 +166,7 @@ export const COLUMNS = [
             <el-button
               type="text"
               size="medium"
+              disabled={row.meterCount > 0}
               on-click={() => vm.$emit('action', 'editReading', row)}
             >
               修改上期读数
