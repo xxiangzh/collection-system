@@ -46,8 +46,8 @@ export const COLUMNS = [
               <el-table data={row.table} class="table" max-height="300">
                 <el-table-column property="createBy" label="修改账号"/>
                 <el-table-column property="createTime" label="修改时间" width="180"/>
-                <el-table-column property="" label="修改前值"/>
-                <el-table-column property="" label="修改后值"/>
+                <el-table-column property="priorReadingBefore" label="修改前值"/>
+                <el-table-column property="priorReadingAfter" label="修改后值"/>
               </el-table>
             ) : null}
             <el-button slot="reference" type="text">

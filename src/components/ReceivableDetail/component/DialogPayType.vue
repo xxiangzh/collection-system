@@ -65,7 +65,10 @@
             await this.createBill();
             this.$message.success('支付成功');
             this.$emit('payAfter');
-            this.$set(this.dialogData, 'show', false);
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$set(this.dialogData, 'show', false);
+            }, 500);
             break;
           case 'cancel':
             this.$refs.form.resetFields();
