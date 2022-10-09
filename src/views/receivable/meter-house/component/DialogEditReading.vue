@@ -86,7 +86,7 @@
               type: 'inputNumber',
               required: true,
               el: {
-                precision: 2,
+                precision: 0,
                 min: 0,
                 controls: false,
                 placeholder: '请输入上期读数',
@@ -99,7 +99,7 @@
               type: 'inputNumber',
               required: true,
               el: {
-                precision: 2,
+                precision: 0,
                 min: 0,
                 controls: false,
                 placeholder: '请输入修改后读数',
