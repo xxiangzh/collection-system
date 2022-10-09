@@ -12,17 +12,25 @@
     </div>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
+    <dialog-refund
+      v-if="dialogRefundData.show"
+      v-model="dialogRefundData.show"
+      :dialogData="dialogRefundData.data"
+    ></dialog-refund>
+    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
   </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { FIELD_LIST } from './constant/searchFields';
+  import { FIELD_LIST } from './constant/fields';
   import { COLUMNS_DETAIL } from './constant/columns';
 
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
+  import DialogRefund from './component/DialogRefund.vue';
+  import DialogPreview from './component/DialogPreview.vue';
 
   export default {
     name: 'shareRule',
@@ -30,6 +38,8 @@
     components: {
       pageTable,
       DialogCheck,
+      DialogRefund,
+      DialogPreview,
     },
 
     data() {
@@ -51,6 +61,13 @@
         dialogLogData: {
           show: false,
           data: {},
+        },
+        dialogRefundData: {
+          show: false,
+          data: {},
+        },
+        previewData: {
+          show: false,
         },
       };
     },
@@ -90,6 +107,19 @@
               showPagination: false,
               typeName: 'get-refund-details',
               type: action,
+            };
+            break;
+          case 'refund':
+            this.dialogRefundData.show = true;
+            this.dialogRefundData.data = { ...value };
+            break;
+          case 'invoicing':
+            this.previewData = {
+              show: true,
+              data: {
+                no: value?.chargeSerialNo,
+                type: 'RECEIPT',
+              },
             };
             break;
           case 'examine':

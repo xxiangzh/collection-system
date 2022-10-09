@@ -9,12 +9,8 @@
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-record v-if="dialogRecordData.show" v-model="dialogRecordData.show" />
     <dialog-month-pay v-if="dialogMonthData.show" v-model="dialogMonthData.show" />
-    <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data"></dialog-mark>
-    <dialog-refund
-      v-if="dialogRefundData.show"
-      v-model="dialogRefundData.show"
-      :dialogData="dialogRefundData.data"
-    ></dialog-refund>
+    <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data" />
+    <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
   </div>
 </template>
 

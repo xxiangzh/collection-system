@@ -151,7 +151,7 @@ export default {
       render: (h, { row }) => {
         return (
           <div>
-            <el-button type="text" size="medium" {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
+            <el-button type="text" size="medium" disabled={row.checkStatus !== 'APPROVED'} {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
               退款
             </el-button>
             <el-button type="text" size="medium" {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>

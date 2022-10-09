@@ -91,13 +91,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .page {
-    &-des {
-      margin-left: 22px;
-      font-size: 12px;
-      line-height: 22px;
-    }
-  }
   .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
     text-align: center;
   }

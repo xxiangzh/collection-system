@@ -252,4 +252,9 @@ export default {
     state: 'businessCodeEnums',
     option: {},
   },
+  RFDWY: {
+    commit: 'SET_RFDWY_TYPE',
+    state: 'refundWayEnums',
+    option: {},
+  },
 };
