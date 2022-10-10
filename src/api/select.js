@@ -150,6 +150,14 @@ export default {
       },
     });
   },
+  // 项目类别列表
+  productDetailList(data) {
+    return request({
+      url: `${base}/fee/product/details/list`,
+      method: 'post',
+      data,
+    });
+  },
   // 收费计算方式
   feeRulesList(data) {
     return request({

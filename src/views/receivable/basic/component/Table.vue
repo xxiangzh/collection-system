@@ -50,11 +50,6 @@
       return {
         isLock: false,
         columns: [
-          // {
-          //   type: 'selection',
-          //   width: 50,
-          //   reserveSelection: true,
-          // },
           {
             label: '计费对象',
             prop: 'chargeObjectName',
@@ -89,23 +84,11 @@
             label: '应收总额',
             showOverflowTooltip: true,
             prop: 'totalPayableAmount',
-            render: (h, { row }) => (
-              // <el-button type="text" on-click={() => this.$emit('action', 'receivable-total', row)}>
-              //   {row.totalPayableAmount}
-              // </el-button>
-              <span>{row.totalPayableAmount}</span>
-            ),
           },
           {
             label: '实收总额',
             prop: 'totalPaidAmount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              // <el-button type="text" on-click={() => this.$emit('action', 'receipts-total', row)}>
-              //   {row.totalPaidAmount}
-              // </el-button>
-              <span>{row.totalPaidAmount}</span>
-            ),
           },
           {
             label: '预收余额',
@@ -122,67 +105,47 @@
             prop: 'totalPendingAmount',
             showOverflowTooltip: true,
             render: (h, { row }) => (
-              // <span class="waring-color" on-click={() => this.$emit('action', 'uncollected', row)}>
-              //   {row.totalPendingAmount}
-              // </span>
               <span class={Number(row.totalPendingAmount) !== 0 ? 'waringColor' : ''}>{row.totalPendingAmount}</span>
             ),
           },
           {
             label: '操作',
-            width: 320,
+            width: 230,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.notice}
-                    on-click={() => this.$emit('action', 'notice', row)}
-                  >
+              const BTN_ARR = {
+                notice: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'notice', row)}>
                     通知单
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.collection}
-                    on-click={() => this.$emit('action', 'basicDetail', row)}
-                  >
+                ),
+                collection: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'basicDetail', row)}>
                     收费
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.advanceCollect}
-                    on-click={() => this.$emit('action', 'advance', row)}
-                  >
+                ),
+                advanceCollect: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advance', row)}>
                     收预收款
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.receivable}
-                    on-click={() => this.$emit('action', 'generate-receivables', row)}
-                  >
-                    生成应收
+                ),
+                receivable: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'generate-receivables', row)}>
+                    生成不整月应收
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.basicRecoil}
-                    on-click={() => this.$emit('action', 'recoil', row)}
-                  >
-                    反冲
+                ),
+                replenishRec: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'replenish', row)}>
+                    补生成应收
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+              const SHOW_NUM = 3;
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
             },
           },
         ],
-        totalSummary: {
-          amount: 900,
-        },
       };
     },
     watch: {
@@ -222,7 +185,6 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      // ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('selects', ['getSelectData']),
       getTableList() {
         this.getTableData();
