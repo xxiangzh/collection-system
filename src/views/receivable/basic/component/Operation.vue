@@ -10,6 +10,7 @@
     <el-upload action="#" style="margin: 0 10px" :http-request="({ file }) => handleUpload(file)" :show-file-list="false">
       <el-button v-permission="'IMPORT'">初始化数据导入</el-button>
     </el-upload>
+    <el-button @click="handleAction('batchPrint')" v-permission="'BATCH_PRINT'">套打</el-button>
   </div>
 </template>
 

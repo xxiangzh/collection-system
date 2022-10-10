@@ -14,33 +14,18 @@
         :data="form"
         :field-list="formData.fieldList"
         :rules="formData.rules"
-        :list-type-info="listTypeInfo"
         @handleClick="handleClick"
         label-width="80px"
       >
         <template v-slot:form-chargeObjects>
-          <div
-            style="max-height: 336px; overflow: auto; min-height: 60px; border: 1px solid #ddd; padding: 15px 0"
-            v-loading="treeLoading"
-          >
-            <el-tree
-              v-show="!treeLoading && treeShow"
-              ref="chargeObjTree"
-              :props="props"
-              :data="treeData"
-              @check-change="checkChange"
-              node-key="id"
-              show-checkbox
-            />
-            <el-empty description="暂无数据" :image-size="100" v-if="!treeLoading && !treeShow" />
-          </div>
+          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="updateRow" />
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
         <el-button
           type="primary"
-          @click="handleClick('save')"
-          v-if="curType === 'batchGenRec'"
+          @click="handleClick(curType)"
+          v-if="curType !== 'batchRecoil'"
           :loading="btnLoading"
           v-preventReClick
           >确认</el-button
@@ -60,6 +45,7 @@
   import DialogProgress from '@/components/Dialog-progress/index.vue';
   import { formatTime } from '@/utils/util';
   import { fetch } from '../service/interactors.js';
+  import BatchTree from './BatchTree.vue';
 
   export default {
     name: 'DialogForm',
@@ -71,24 +57,17 @@
     },
     components: {
       DialogProgress,
+      BatchTree,
     },
     data() {
       return {
         dialogProgress: false,
         isProgressComplete: false,
         curProgressType: '',
-        props: {
-          label: 'name',
-          isLeaf: 'leaf',
-        },
         btnLoading: false,
-        treeLoading: true,
-        treeShow: true,
-        treeData: [],
         curType: '',
         dialogTitle: '',
         dialogVisible: true,
-        listTypeInfo: {},
         form: {
           whole: false,
           receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
@@ -108,6 +87,7 @@
               label: '应收月份',
               value: 'receivableMonth',
               type: 'date',
+              show: this.updateRow.dialogAction !== 'batchPrint',
               required: true,
               el: {
                 type: 'month',
@@ -135,6 +115,9 @@
           case 'batchGenRec':
             this.dialogTitle = '批量生成应收';
             break;
+          case 'batchPrint':
+            this.dialogTitle = '套打';
+            break;
           default:
             break;
         }
@@ -151,85 +134,21 @@
         ...this.form,
         ...this.updateRow,
       };
-
-      const buildingsListPromise = this.getSelectData({
-        apiName: 'buildingsList',
-        params: { projectId: this.updateRow.searchFormData.projectId },
-        format: false,
-      });
-      const parksListPromise = this.getSelectData({
-        apiName: 'parksList',
-        params: { projectId: this.updateRow.searchFormData.projectId },
-        format: false,
-      });
-      const buildingsList = await buildingsListPromise;
-      const parksList = await parksListPromise;
-
-      const finalBuildList = await Promise.all([
-        ...parksList.map(async (it) => {
-          const parklotList = await this.getSelectData({
-            apiName: 'parklotList',
-            params: { projectId: this.updateRow.searchFormData.projectId, parkId: it.id },
-            format: false,
-          });
-
-          return {
-            ...it,
-            children: parklotList.map((item) => {
-              return {
-                ...item,
-                name: item.no,
-                chargeObjectId: item.id,
-                chargeObjectType: 'EXCLUSIVELOT',
-                chargeObjectName: item.no,
-                leaf: true,
-              };
-            }),
-          };
-        }),
-        ...buildingsList.map(async (it) => {
-          const cList = await fetch(
-            {
-              ...it,
-              buildingId: it.id,
-            },
-            'chargeObjList'
-          );
-          return {
-            ...it,
-            children: cList.map((item) => {
-              return {
-                ...item,
-                name: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
-                chargeObjectName: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
-                leaf: true,
-              };
-            }),
-          };
-        }),
-      ]);
-      this.treeData = [{ name: '全部', id: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
-      this.$nextTick(() => {
-        this.treeLoading = false;
-        this.treeShow = finalBuildList.length !== 0;
-        this.$refs.chargeObjTree.store.nodesMap['全部'].expanded = true;
-      });
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
       checkChange(data, checked) {
         if (data.id === '全部') {
           this.form.whole = checked;
         }
-        this.form.chargeObjects = this.$refs.chargeObjTree.getCheckedNodes(true);
+        this.form.chargeObjects = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true);
         this.formData.ref.validateField('chargeObjects');
       },
       // 处理表单点击事件
       handleClick(evName) {
         this.curProgressType = evName;
         switch (evName) {
-          case 'save':
+          case 'batchGenRec':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 try {
@@ -315,6 +234,52 @@
                     }
                   },
                 });
+              }
+            });
+            break;
+          case 'batchPrint':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                try {
+                  const params = {
+                    chargeObjectList: this.form.chargeObjects.map((item) => {
+                      return {
+                        chargeObjectId: item.chargeObjectId,
+                        chargeObjectType: item.chargeObjectType,
+                      };
+                    }),
+                    projectId: this.updateRow.searchFormData.projectId,
+                  };
+                  const urls = this.$router.resolve({
+                    name: 'template',
+                    query: {
+                      params: JSON.stringify(params),
+                      type: 'PAYMENT_NOTICE',
+                      title: '收费通知单',
+                      autoPrint: true,
+                      batchPrint: true,
+                      api: 'normalNoticeBatchPrint',
+                    },
+                  });
+                  if (this.form.chargeObjects.length > 1) {
+                    const printNum = this.form.chargeObjects.length;
+                    const text = `批量打印${printNum || 'x'}份${printNum >= 100 ? '，可能等待时间较长' : ''}`;
+                    this.$confirm(text, '确认', {
+                      customClass: 'danger-msg',
+                      center: true,
+                    })
+                      .then(async () => {
+                        this.handleClick('cancel');
+                        window.open(urls.href, '_blank');
+                      })
+                      .catch(() => {});
+                  } else {
+                    this.handleClick('cancel');
+                    window.open(urls.href, '_blank');
+                  }
+                } catch (error) {
+                  console.log(error);
+                }
               }
             });
             break;

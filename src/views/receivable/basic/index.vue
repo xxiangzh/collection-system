@@ -171,6 +171,7 @@
             break;
           case 'batchRecoil': // 批量反冲
           case 'batchGenRec': // 批量生成应收
+          case 'batchPrint':
             this.uData = { ...row, dialogAction: action, searchFormData: this.searchFormData };
             this.dialogBatchShow = true;
             break;

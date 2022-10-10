@@ -8,7 +8,7 @@
 </template>
 
 <script>
-  import { receiptPreview, paymentNoticePreview, receiptBatchPreview } from '@/api/common';
+  import { receiptPreview, paymentNoticePreview, receiptBatchPreview, normalNoticeBatchPrint } from '@/api/common';
 
   export default {
     name: 'PrintTemplate',
@@ -29,6 +29,7 @@
           receiptPreview,
           paymentNoticePreview,
           receiptBatchPreview,
+          normalNoticeBatchPrint,
         },
         loading: false,
       };
