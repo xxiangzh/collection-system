@@ -173,32 +173,8 @@ export const COLUMNS = [
             </el-button>,
       }
       const SHOW_BTN_ARR = vm.getPermissionBtn(vm.status === '4' ? Object.keys(BTN_ARR) : ['detail'])
-      let ELSE_ARR = []
-      return (
-        <div>
-          {
-            SHOW_BTN_ARR.map((item, index) => {
-              if(index < 2) {
-                return BTN_ARR[item]
-              } else {
-                ELSE_ARR.push(BTN_ARR[item])
-              }
-            })
-          }
-          {
-            ELSE_ARR.length > 0 && (
-              <el-dropdown style="margin-left: 8px">
-                <el-button type="text">
-                  更多<i class="el-icon-arrow-down el-icon--right"></i>
-                </el-button>
-                <el-dropdown-menu slot="dropdown" class="handleMoreMenu">
-                  {ELSE_ARR.map(i => <el-dropdown-item>{i}</el-dropdown-item>)}
-                </el-dropdown-menu>
-              </el-dropdown>
-            )
-          }
-        </div>
-      );
+      const SHOW_NUM = 2
+      return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM)
     },
   },
 ]
