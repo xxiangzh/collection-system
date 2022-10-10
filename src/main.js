@@ -2,13 +2,15 @@ import Vue from 'vue';
 // ele二次封装
 import ElmUi from '@poly/elm-ui';
 
+// 数字加减乘除等：加 plus、减 minus、乘 times、除 div
 import Big from 'big.js';
 import directive from '@/directives/button';
 // 防止二次点击
 import preventReClick from './directives/preventReClick';
 // 数字小数输入限制
 import inputLimit from './directives/inputLimit';
-// 数字加减乘除等：加 plus、减 minus、乘 times、除 div
+// 表格右侧操作项，超出就展开更多
+import { TableHandleMore } from './components/TableHandleMore/index.jsx';
 
 import App from './App.vue';
 import router from './router';
@@ -36,6 +38,7 @@ Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 Vue.prototype.Big = Big; // 数字加减乘除等
 Vue.prototype.getPermissionBtn = directive.getPermissionBtn;
+Vue.prototype.TableHandleMore = TableHandleMore;
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
