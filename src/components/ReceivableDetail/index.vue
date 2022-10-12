@@ -197,7 +197,7 @@
               isNoBasic = false;
             }
             if (
-              this.getFeeStatusStr(item.penalPayingAmount, item.penalPendingAmount, 'status') !== 'success' && // 违约金是否已付费完成不计入勾选范围
+              this.getFeeStatusStr(item.penalPayingAmount, item.penalAmount, 'status') !== 'success' && // 违约金是否已付费完成不计入勾选范围
               Object.prototype.hasOwnProperty.call(item, 'isCheckPenalty')
             ) {
               isNoPenalty = false;
@@ -240,7 +240,7 @@
           i.billItems.forEach((item) => {
             // 若当前基本费或者违约金已支付，则不勾选
             const basicIsPay = this.getStatusIsPay(item.productPayingAmount, item.productPendingAmount);
-            const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalPendingAmount);
+            const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalAmount);
             detailList.push(
               {
                 ...item,
@@ -303,7 +303,7 @@
                 case 'ALL':
                 case 'PENAL':
                   item.isCheckPenalty =
-                    this.getFeeStatusStr(item.penalPayingAmount, item.penalPendingAmount, 'status') !== 'success';
+                    this.getFeeStatusStr(item.penalPayingAmount, item.penalAmount, 'status') !== 'success';
                   break;
                 case 'BASE':
                 case 'CUSTOM':
@@ -431,16 +431,16 @@
                 parentId: el.id,
                 childId: item.productId,
               });
-            if (item.isCheckPenalty && !!Number(item.penalPendingAmount)) {
+            if (item.isCheckPenalty && !!Number(item.penalAmount)) {
               // PC 端传值
               payPenals.push({
-                penalPendingAmount: item.penalPendingAmount,
+                penalAmount: item.penalAmount,
                 productId: item.productId,
                 relationOrderId: item.relationOrderId,
               });
               delete item.penalPaidAmount_after;
               delete item.penalPendingAmount_after;
-              item.penalPaidAmount_after = this.Big(item.penalPaidAmount).plus(item.penalPendingAmount).toNumber();
+              item.penalPaidAmount_after = this.Big(item.penalPaidAmount).plus(item.penalAmount).toNumber();
               item.penalPendingAmount_after = '0.00';
             }
           });
@@ -499,11 +499,11 @@
               el.totalPendingAmount = `${this.Big(ev.productPendingAmount).plus(el.totalPendingAmount).toNumber()}`;
             } else if (ev.lineType === '违约金') {
               ev.penalPaidAmount = ev.penalPaidAmount_after ?? ev.penalPaidAmount;
-              ev.penalPendingAmount = ev.penalPendingAmount_after ?? ev.penalPendingAmount;
+              ev.penalAmount = ev.penalPendingAmount_after ?? ev.penalAmount;
               ev.productPayingAmount = 0; // for 支付成功后禁用全部违约金按钮
               ev.isCheckPenalty = false;
               el.totalPaidAmount = `${this.Big(ev.penalPaidAmount).plus(el.totalPaidAmount).toNumber()}`;
-              el.totalPendingAmount = `${this.Big(ev.penalPendingAmount).plus(el.totalPendingAmount).toNumber()}`;
+              el.totalPendingAmount = `${this.Big(ev.penalAmount).plus(el.totalPendingAmount).toNumber()}`;
             }
           });
           el.billItems = el.detailList;

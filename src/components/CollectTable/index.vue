@@ -125,7 +125,7 @@
                 ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
               }
               if (ev.lineType === '违约金') {
-                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalPendingAmount);
+                ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalAmount);
               }
             });
           });
@@ -175,7 +175,7 @@
             }
             if (el.isCheckPenalty) {
               amount = this.Big(amount)
-                .plus(el.penalPendingAmount * 1)
+                .plus(el.penalAmount * 1)
                 .toNumber();
             }
           });

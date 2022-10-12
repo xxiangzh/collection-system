@@ -156,7 +156,7 @@ export const FORM_MODEL_RULES = {
 export const FIELD_LIST_LIQUIDATED = [
   {
     label: '违约金',
-    value: 'penalPendingAmount',
+    value: 'penalAmount',
     type: 'input',
     el: {
       disabled: true,

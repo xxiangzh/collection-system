@@ -9,7 +9,7 @@ export const sendObj = (name, val) => {
 const bothChange = (checked, row, nextRow) => {
   if (checked) {
     row.isCheckBasic = !(getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success');
-    nextRow.isCheckPenalty = !(getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success');
+    nextRow.isCheckPenalty = !(getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success');
   } else {
     row.isCheckBasic = false;
     nextRow.isCheckPenalty = false;
@@ -17,7 +17,7 @@ const bothChange = (checked, row, nextRow) => {
   obj.handleParentTable()
 }
 
-// penalPayingAmount 违约金支付中 penalPendingAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
+// penalPayingAmount 违约金支付中 penalAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
 const getFeeStatusStr = (paying, pending, key) => {
   let status = '';
   let text = '';
@@ -96,7 +96,7 @@ export const columnsDetail = [
             style="margin-right: 5px"
             disabled={
               getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
-              getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success'
+              getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
             }
             value={row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)}
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
@@ -118,7 +118,7 @@ export const columnsDetail = [
           Number(row.penalPayableAmount),
           Number(row.penalDeductionAmount),
           Number(row.penalPaidAmount),
-          Number(row.penalPendingAmount),
+          Number(row.penalAmount),
           Number(row.penalPayingAmount),
         ];
         return arr.some((item) => item !== 0);
@@ -133,7 +133,7 @@ export const columnsDetail = [
                 value={row.lineType === '基本费' ? row.isCheckBasic : row.isCheckPenalty}
                 disabled={getFeeStatusStr(
                   row.lineType === '基本费' ? row.productPayingAmount : row.penalPayingAmount,
-                  row.lineType === '基本费' ? row.productPendingAmount : row.penalPendingAmount,
+                  row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount,
                   'status'
                 ) === 'success'}
                 onChange={v => {
@@ -197,10 +197,10 @@ export const columnsDetail = [
         class={
           row.lineType === '基本费'
           ? row.productPendingAmount / 1 > 0 ? 'red' : ''
-          : row.penalPendingAmount / 1 > 0 ? 'red' : ''
+          : row.penalAmount / 1 > 0 ? 'red' : ''
         }
       >
-        { row.lineType === '基本费' ? row.productPendingAmount : row.penalPendingAmount }
+        { row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount }
       </span>
   },
 ]
@@ -219,7 +219,7 @@ export const columnsDetailMulti = [
             style="margin-right: 5px"
             disabled={
               getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
-              getFeeStatusStr(row.penalPayingAmount, row.penalPendingAmount, 'status') === 'success'
+              getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
             }
             value={row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)}
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}

@@ -86,7 +86,7 @@
       </template>
       <template v-else>
         <el-form-item label="违约金">
-          <span style="color: #2d73da">{{ formData.data.penalPendingAmount }}</span> 元
+          <span style="color: #2d73da">{{ formData.data.penalAmount }}</span> 元
         </el-form-item>
         <el-form-item label="调整金额" prop="deductionAmount">
           <el-input
@@ -176,8 +176,8 @@
               validator: (rule, value, callback) => {
                 if (this.formData.data.deductionAmount < 0) {
                   callback(`调整金额必须大于0`);
-                } else if (this.formData.data.adjustAmount > Number(this.formData.data.penalPendingAmount)) {
-                  callback(`下调金额不能超过${this.formData.data.penalPendingAmount}`);
+                } else if (this.formData.data.adjustAmount > Number(this.formData.data.penalAmount)) {
+                  callback(`下调金额不能超过${this.formData.data.penalAmount}`);
                 } else {
                   callback();
                 }
