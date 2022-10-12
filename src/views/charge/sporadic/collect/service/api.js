@@ -9,6 +9,7 @@ const urls = {
   getOddDetails: 'chr/charge/getOddDetails',
   advanceAccountList: 'chr/advanceaccount/details',
   getReceivableMonthTotal: 'receivable/overview/bill',
+  getEstateDetail: 'chr/charge/arrears/product',
 };
 
 export default {

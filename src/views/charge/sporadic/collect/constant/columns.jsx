@@ -68,6 +68,30 @@ export default {
       render: (h, { row }) => <span>{row.restAmount || '-'}</span>,
     },
     {
+      label: '缴费入口',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
+    },
+    {
+      label: '支付机构',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
+    },
+    {
+      label: '付款方式',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
+    },
+    {
+      label: '支付单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
+    },
+    {
       label: '审核状态',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -101,6 +125,12 @@ export default {
       render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
     },
     {
+      label: '业务月份',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{formatTime(row.chargeTime, '{y}-{m}')}</span>,
+    },
+    {
       label: '备注',
       minWidth: 120,
       render: (h, { row }) => <span>{row.remark || '-'}</span>,
@@ -108,7 +138,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 140,
+      minWidth: 200,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
@@ -130,7 +160,9 @@ export default {
             >
               退款
             </el-button>
-
+            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+              修改备注
+            </el-button>
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>

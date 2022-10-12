@@ -17,7 +17,6 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   getLiquidated: 'penal/queryByChargeObject',
   getLiquidatedDetail: 'penal/amount/detail',
-  getReceivableMonthTotal: 'receivable/overview/bill',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
   getInitAmount: 'receivable/getOne',
@@ -34,6 +33,7 @@ const urls = {
   paymentNoticeGenerate: 'receivable/overview/normal/paymentnoticegenerate',
   paymentNoticePush: 'receivable/overview/normal/paymentnoticepush',
   withdraw: 'chr/advanceaccount/withdraw',
+  transfer: 'chr/advanceaccount/transfer',
 };
 
 export default {

@@ -67,6 +67,7 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      ...mapActions('upload', ['exportFile']),
       /**
        * @red 红冲
        * @log 日志
@@ -192,6 +193,10 @@
               show: true,
               data: value,
             };
+            break;
+          case 'downLoad':
+            const params = this.$store.state.common.keywords;
+            await this.exportFile({ ...params });
             break;
           default:
             break;

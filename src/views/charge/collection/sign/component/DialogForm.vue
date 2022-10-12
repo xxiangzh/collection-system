@@ -51,6 +51,8 @@
           orList: OR,
           bankList: [],
           spaceList: {},
+          collectionProductList: [],
+          customerNameList: [],
         },
         form: {
           projectName: '',
@@ -62,6 +64,7 @@
           bankCode: '',
           bankAccountName: '',
           bankAccount: '',
+          products: [],
         },
         formData: {
           ref: null,
@@ -87,6 +90,9 @@
       };
       if (this.form.isEdit) {
         this.formData.fieldList = FIELD_LIST;
+        this.form.products = this.form.products?.map((item) => item.productId);
+        await this.getSpaceList(this.form.chargeObjectName);
+        await this.getCollectionProductList(this.form.chargeObjectId);
       } else {
         this.formData.fieldList = [
           ...FIELD_LIST,
@@ -103,10 +109,7 @@
             required: true,
           },
         ];
-        // this.formData.fieldList.splice(
-        //   FIELD_LIST.findIndex((i) => i.value === 'productNames'),
-        //   1
-        // );
+        this.getSpaceList();
       }
       // 修改时，禁用表单一些栏目
       const disabledArr = ['chargeObjectId', 'customerName'];
@@ -118,33 +121,35 @@
           };
         }
       }
-      this.getSpaceList(this.form.chargeObjectName);
       this.formData.fieldList.find((i) => i.value === 'chargeObjectId').el['remote-method'] = (name) => this.getSpaceList(name);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('updates', ['updateData']),
       ...mapActions('saves', ['saveData']),
-      handleEvent(evName, value) {
+      async handleEvent(evName, value) {
         switch (evName) {
           case 'chargeObjectId':
-            if (value === '') {
-              this.listTypeInfo.spaceList = [];
-              this.form.chargeObjects = [];
-            } else {
-              console.log();
-              const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
-              this.form.chargeObjects = [
-                {
-                  projectId,
-                  customerId,
-                  customerType,
-                  chargeObjectId: value,
-                  chargeObjectType: type,
-                  chargeObjectName: fullName,
-                },
-              ];
-            }
+            this.form.customerName = '';
+            this.form.certNo = '';
+            const { data: customerArr } = await Api.coreApi(this.listTypeInfo.spaceList[value], 'getCustomers');
+            this.listTypeInfo.customerNameList = customerArr;
+            const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
+            await this.getCollectionProductList(value);
+            this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
+            this.form.chargeObjects = [
+              {
+                projectId,
+                customerId,
+                customerType,
+                chargeObjectId: value,
+                chargeObjectType: type,
+                chargeObjectName: fullName,
+              },
+            ];
+            break;
+          case 'customerName':
+            this.form.certNo = this.listTypeInfo.customerNameList.find((i) => i.name === value).certNo;
             break;
           case 'bankCode':
             this.form.bankName = this.listTypeInfo.bankList[value].label;
@@ -157,6 +162,12 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
+            const products = this.form.products.map((item) => {
+              return {
+                productId: item,
+                productName: this.listTypeInfo.collectionProductList.find((i) => i.id === item).productName,
+              };
+            });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 // 修改
@@ -165,6 +176,7 @@
                     params: {
                       ...this.form,
                       id: this.updateRow.id,
+                      products,
                     },
                   });
                 } else {
@@ -181,6 +193,7 @@
                       bankAccountType: '00',
                       isNeedVerify: false,
                       verifyCode: '123456',
+                      products,
                     },
                   });
                 }
@@ -198,16 +211,28 @@
       },
       // 计费对象输入搜索
       async getSpaceList(name) {
-        if (name !== '') {
-          this.listTypeInfo.spaceList = await this.getSelectData({
-            apiName: 'spaceList',
-            params: { projectId: this.form.projectId, isOnlyHouse: true, name },
-            keepRest: true,
-            alias: { label: 'fullName', value: 'id' },
-          });
-        } else {
-          this.listTypeInfo.spaceList = [];
-        }
+        const _item = this.formData.fieldList.find((i) => i.value === 'chargeObjectId');
+        _item.el.loading = true;
+        this.listTypeInfo.spaceList = await this.getSelectData({
+          apiName: 'spaceList',
+          params: { projectId: this.form.projectId, isOnlyHouse: true, name },
+          isCancel: true,
+          keepRest: true,
+          alias: { label: 'fullName', value: 'id' },
+        });
+        _item.el.loading = false;
+      },
+      async getCollectionProductList(value) {
+        const { projectId, type } = this.listTypeInfo.spaceList[value];
+        const { data: collectionProductList } = await Api.baseApi(
+          {
+            chargeObjectId: value,
+            chargeObjectType: type,
+            projectId,
+          },
+          'collectionProductList'
+        );
+        this.listTypeInfo.collectionProductList = collectionProductList;
       },
     },
   };

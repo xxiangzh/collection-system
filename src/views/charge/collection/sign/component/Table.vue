@@ -13,6 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :max-height="tableHeight"
     />
   </div>
 </template>
@@ -37,6 +38,9 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+      tableHeight() {
+        return this.$store.state.table.isExpand ? '505px' : '553px';
       },
     },
     data() {
@@ -68,9 +72,9 @@
                     size="medium"
                     {...this.directives.rescind}
                     on-click={() => this.$emit('action', 'cancel', row)}
-                    disabled={row.contractStatus === 'CANCELED' || row.collectionOrg !== 'FINANCE_UNION'}
+                    disabled={row.contractStatus === 'CANCELED'}
                   >
-                    解约
+                    解绑
                   </el-button>
                 </div>
               );

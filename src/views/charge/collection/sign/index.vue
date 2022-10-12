@@ -57,18 +57,14 @@
         console.log(action, row);
         switch (action) {
           case 'create':
-            const projectData = useProject();
-            const _data = await Api.baseApi({ projectId: projectData.projectId }, 'collectionConfigDetail');
-            const collectionList = _data?.data;
-            if (collectionList?.length === 0 || !collectionList.find((i) => i.collectionOrg === 'FINANCE_UNION')) {
-              this.$message.warning('该项目未配置金融联');
-              return;
-            }
+            const {
+              data: [collectionObj],
+            } = (await Api.baseApi({ projectId: useProject().projectId }, 'collectionConfigDetail')) || { data: [] };
             this.uData = {
-              ...projectData,
+              ...useProject(),
               isEdit: false,
-              collectionOrg: 'FINANCE_UNION',
-              collectionOrgText: '金融联',
+              collectionOrg: collectionObj?.collectionOrg,
+              collectionOrgText: collectionObj?.collectionOrgText,
             };
             this.dialogShow = true;
             break;
@@ -83,8 +79,8 @@
             break;
           case 'cancel':
             const tips =
-              '解约后，该计费对象所关联的费用将不再通过银行自动托收扣费，请同时通知客户去银行办理托收签约解除协议；要继续吗？';
-            this.$confirm(tips, '解约', {
+              '解绑后，该计费对象所关联的费用将不再通过银行自动托收扣费，请同时通知客户去银行办理托收签约解除协议；要继续吗？';
+            this.$confirm(tips, '解绑', {
               confirmButtonText: '确定',
               cancelButtonText: '取消',
               customClass: 'danger-msg',
@@ -103,6 +99,7 @@
                       },
                       'cancel'
                     );
+                    this.$message.success('解绑成功');
                     this.getTableData();
                     done();
                     instance.confirmButtonLoading = false;

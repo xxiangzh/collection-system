@@ -17,6 +17,7 @@ const urls = {
   linkObject: 'fee/product/relation/object/page',
   linkSave: 'fee/product/relation/mapper/cover',
   deleteChildRow: 'fee/product/delete',
+  priceLog: 'fee/product/priceLog/list',
 };
 
 export default {

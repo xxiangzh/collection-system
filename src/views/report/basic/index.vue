@@ -36,7 +36,7 @@
 <script>
   import jsonp from 'fetch-jsonp';
   import { setFineToken } from '@/utils/auth';
-  import { DOMAIN_NAME, listPromise, currentEnv } from './constant/list.jsx';
+  import { DOMAIN_NAME, listPromise } from './constant/list.jsx';
   import Api from './service/api';
 
   export default {
@@ -63,14 +63,12 @@
         // 请求获取登录信息，并跨域请求模拟登录
         try {
           const { data } = await Api.portalApi({}, 'employeeMsg');
-          this.employeeData = data;
-          // 若当前环境为生产环境时，固定账号密码
           this.employeeData = {
-            ...this.employeeData,
+            ...data,
+            // 固定用管理员账户登录
             employeeNo: '21091702',
             systemUserPwd: '7t1eubir',
-           };
-          console.log(this.employeeData, '==用户信息==')
+          };
           const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
             timeout: 3000,

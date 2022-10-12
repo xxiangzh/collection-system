@@ -22,6 +22,8 @@ const urls = {
   'charge-receipt-seal': 'chr/receipt/seal/delete',
   'config-receivable-template': 'tpl/delete',
   'config-news-push': 'noticePolicy/delete',
+  'config-payment-methods': 'config/charge/org/custom/delete',
+  'receivable-share-detail': 'shareMonth/deleteShareMonths',
 };
 
 export default {

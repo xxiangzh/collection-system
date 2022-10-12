@@ -19,6 +19,9 @@ const urls = {
   importSave: 'meter/house/reading/import/save',
   calProductAmount: 'meter/house/reading/calProductAmount',
   submeterlist: 'meter/house/reading/submeterlist',
+  readingLog: 'meter/house/reading/priorPeriodReadingLog',
+  getPriorPeriodReading: 'meter/house/reading/getPriorPeriodReading',
+  getRec: 'receivable/meterReading-create',
 };
 
 export default {

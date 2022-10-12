@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="470px"
+    width="490px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -15,12 +15,23 @@
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
       label-width="140px"
+      @handleEvent="handleEvent"
       @handleClick="handleClick"
     >
-      <template v-slot:form-penalExemptionDayNum>
-        <el-input v-model.number="form.penalExemptionDayNum" v-inputLimit="{ limit: 0, type: '+' }" style="width: 240px">
-          <i slot="suffix">天</i>
-        </el-input>
+      <template v-slot:form-meterGenerateDate>
+        <div class="tips_wrap">
+          <el-select v-model="form.meterGenerateDate" placeholder="请选择按月生成日期">
+            <el-option v-for="item in listTypeInfo.dateList" :key="item.value" :label="item.label" :value="item.value">
+            </el-option>
+          </el-select>
+          <el-popover placement="right" trigger="hover" width="180" content="指能耗/分摊等固定按月生成的生成日期">
+            <div class="content_wrap" slot="reference">
+              <div class="icon_wrap">
+                <span class="question_icon">?</span>
+              </div>
+            </div>
+          </el-popover>
+        </div>
       </template>
     </elm-form>
   </el-dialog>
@@ -28,10 +39,10 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { DATE } from '@/enums/commonEnum';
+  import { NewDATE } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { RULES, FIELD_LIST, BTN_LIST, generateDateList } from '../constant/fields.jsx';
+  import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
 
   export default {
     name: 'DialogForm',
@@ -40,25 +51,40 @@
         type: Object,
         default: () => {},
       },
+      value: {
+        type: Boolean,
+        default: false,
+      },
+    },
+    computed: {
+      dialogTitle() {
+        return this.updateRow?.isEdit ? '修改配置' : '新建配置';
+      },
+      dialogVisible: {
+        get() {
+          return this.value;
+        },
+        set(val) {
+          this.$emit('input', val);
+        },
+      },
     },
     data() {
       return {
-        dialogVisible: true,
         listTypeInfo: {
-          generateDateList,
-          dateList: DATE,
+          generateDateList: NewDATE,
+          dateList: NewDATE,
           periodList: [],
-          penalList: [],
+          generateMonthList: [],
         },
         form: {
           projectId: '',
           projectName: '',
           generateDate: '',
-          // generateTime: '',
-          // billDate: '',
-          penalExemptionDayNum: '',
           period: '',
-          penalSettlePeriodType: '',
+          generateMonth: '',
+          meterGenerateDate: '',
+          paymentNoticeDate: '',
         },
         formData: {
           ref: null,
@@ -66,37 +92,27 @@
           btnList: BTN_LIST,
           fieldList: FIELD_LIST,
         },
+        delayMonthList: [],
       };
     },
-    computed: {
-      dialogTitle() {
-        return this.updateRow?.isEdit ? '修改配置' : '新建配置';
-      },
-    },
     async created() {
+      const list = await useDictionary('RECPERIOD');
+      this.listTypeInfo.periodList = [list.HALFYEAR, list.QUATER, list.YEAR, list.MONTH];
+      this.delayMonthList = await this.getSelectData({
+        apiName: 'getGenerateMonth',
+        format: false,
+        alias: { label: 'name', value: 'productId' },
+      });
       if (this.updateRow?.isEdit) {
-        const [generateDate] = this.updateRow.generateTime ? this.updateRow.generateTime.split(' ') : ['', ''];
+        this.handleEvent('priodChange', this.updateRow.period);
+        const [generateDate] = this.updateRow.generateDate ? this.updateRow.generateDate.split(' ') : ['', ''];
         this.form = { ...this.updateRow, generateDate };
+        // 转为字符串
+        this.form.generateMonth = `${this.form.generateMonth}`;
       } else {
         this.form.projectId = useProject().projectId;
         this.form.projectName = useProject().projectName;
       }
-      const list = await useDictionary('SETPRD');
-      this.listTypeInfo.periodList = list;
-      this.listTypeInfo.penalList = list;
-
-      // 违约金结算周期 目前只显示日和月
-      this.listTypeInfo.penalList = {
-        // eslint-disable-next-line dot-notation
-        DAY: this.listTypeInfo.penalList['DAY'],
-        // eslint-disable-next-line dot-notation
-        MONTH: this.listTypeInfo.penalList['MONTH'],
-      };
-      // 只显示月
-      this.listTypeInfo.periodList = {
-        // eslint-disable-next-line dot-notation
-        MONTH: this.listTypeInfo.periodList['MONTH'],
-      };
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -106,6 +122,18 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      handleEvent(evName, val) {
+        evName === 'priodChange' &&
+          ((this.form.generateMonth = ''), (this.listTypeInfo.generateMonthList = this.dealMonth(this.delayMonthList[val])));
+      },
+      dealMonth(data) {
+        const result = [];
+        // eslint-disable-next-line guard-for-in
+        for (const key in data) {
+          result.push({ label: data[key], value: key });
+        }
+        return result;
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -116,25 +144,26 @@
                   await this.handleUpdate({
                     params: {
                       ...this.form,
-                      // generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
                       id: this.updateRow.id,
                     },
+                    immediate: false,
                   });
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.form,
-                      // generateTime: `${this.form.generateDate} ${this.form.generateTime}`,
                     },
+                    immediate: false,
                   });
                 }
-                this.$emit('input', false);
+                this.dialogVisible = false;
+                this.$emit('updateTable');
               }
             });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
-            this.$emit('input', false);
+            this.dialogVisible = false;
             break;
           default:
             break;
@@ -143,3 +172,31 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .tips_wrap {
+    display: flex;
+    align-items: center;
+  }
+  .content_wrap {
+    display: flex;
+    padding: 4px;
+    margin-left: 6px;
+    .icon_wrap {
+      display: flex;
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #9da1aa;
+      border-radius: 50%;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+      cursor: pointer;
+      .question_icon {
+        color: #9da1aa;
+        font-size: 10px;
+      }
+    }
+  }
+</style>

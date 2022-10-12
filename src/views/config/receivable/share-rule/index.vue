@@ -32,7 +32,6 @@
 
   export default {
     name: 'shareRule',
-
     components: {
       pageOperation,
       pageTable,
@@ -41,7 +40,6 @@
       MeterDialog,
       ObjectDialog,
     },
-
     data() {
       return {
         newDialogshow: false,

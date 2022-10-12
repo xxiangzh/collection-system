@@ -158,15 +158,15 @@
             });
           }
         }
-        this.prices = this.data.map((i) => i.price).join(',');
-        // 【0-用量1】单价1 ， 【用量1-用量2】单价2 ，【用量2-X】单价3
-        this.$emit('getPrices', this.prices);
+        this.$nextTick(() => {
+          this.prices = this.data.map((i) => i.price).join(',');
+          // 【0-用量1】单价1 ， 【用量1-用量2】单价2 ，【用量2-X】单价3
+          this.$emit('getPrices', this.prices);
+        });
       },
       async validate() {
-        console.log(1);
         return new Promise(async (resolve, reject) => {
           try {
-            console.log(2);
             await this.$refs.ladder.validate();
             resolve(true);
           } catch (error) {

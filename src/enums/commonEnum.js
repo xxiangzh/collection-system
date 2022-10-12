@@ -85,6 +85,28 @@ export const ISENABLEDLIST = {
   },
 };
 
+const NewDATE = {};
+for (let i = 1; i <= 28; i++) {
+  NewDATE[i] = {
+    label: `${i}日`,
+    value: `${i}`,
+  };
+}
+NewDATE['-2'] = {
+  label: `月底倒数第三天`,
+  value: 'L-2',
+};
+NewDATE['-1'] = {
+  label: `月底倒数第二天`,
+  value: 'L-1',
+};
+NewDATE.L = {
+  label: `月底最后一天`,
+  value: 'L',
+};
+
+export { NewDATE };
+
 // export const EXAMINE_STATUS = {
 //   CHECKED: {
 //     label: '已审核',
@@ -95,62 +117,3 @@ export const ISENABLEDLIST = {
 //     value: false,
 //   },
 // };
-
-export const PAY_CHANNEL = {
-  CASH_MONEY: {
-    label: '现金',
-    value: 'CASH_MONEY',
-  },
-  TRANSFER: {
-    label: '转账',
-    value: 'TRANSFER',
-  },
-  PAY_PING_PLUS_PLUS: {
-    label: '扫码支付',
-    value: 'PAY_PING_PLUS_PLUS',
-  },
-  // CASH_CHINA_BANK_POS: {
-  //   label: 'POS机支付',
-  //   value: 'CASH_CHINA_BANK_POS',
-  // },
-  CHECK: {
-    label: '支票',
-    value: 'CHECK',
-  },
-  DERATE_POLICY: {
-    label: '政策性减免',
-    value: 'DERATE_POLICY',
-  },
-  DERATE_NON_POLICY: {
-    label: '非政策性减免',
-    value: 'DERATE_NON_POLICY',
-  },
-  TRANS_TO_DEVELOPER: {
-    label: '转开发商',
-    value: 'TRANS_TO_DEVELOPER',
-  },
-  TIANDING_PAY: {
-    label: '移动支付',
-    value: 'TIANDING_PAY',
-  },
-  TIANDING_BALANCE: {
-    label: '余额支付',
-    value: 'TIANDING_BALANCE',
-  },
-  TIANDING_PAYEE: {
-    label: '田丁代付',
-    value: 'TIANDING_PAYEE',
-  },
-  POS_WECHAT: {
-    label: 'POS机-微信',
-    value: 'POS_WECHAT',
-  },
-  POS_ALIPAY: {
-    label: 'POS机-支付宝',
-    value: 'POS_ALIPAY',
-  },
-  POS_SCAN: {
-    label: 'POS机-刷卡',
-    value: 'POS_SCAN',
-  },
-};

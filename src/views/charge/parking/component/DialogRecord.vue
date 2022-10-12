@@ -5,8 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
-    top="30px"
+    width="800px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -15,8 +14,10 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="110px"
       @handleClick="handleClick"
+      @handleEvent="handleChange"
+      inline
     />
     <dialog-pay-confirm
       v-model="dialogPayShow"
@@ -24,6 +25,7 @@
       :form.sync="form"
       :payChannelList="payChannelList"
       @pay="handleCashPay"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
@@ -31,9 +33,9 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/fields.jsx';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
   import mixins from './mixins';
+  import pApi from '@/api/pay';
 
   export default {
     name: 'DialogForm',
@@ -60,15 +62,24 @@
     async created() {
       this.formData.fieldList = FIELD_LIST;
       this.initFormValue(this.formData.fieldList);
-
-      Object.keys(PAY_CHANNEL).forEach((i) => {
-        if (!['PAY_PING_PLUS_PLUS'].includes(i)) this.payChannelList[i] = PAY_CHANNEL[i];
+      const channelList = await pApi.payChannel({ projectId: this.form.projectId });
+      Object.keys(channelList).forEach((i) => {
+        if (!['ONLINE_PAY'].includes(i)) this.payChannelList[i] = channelList[i];
       });
       this.init('parkProduct');
       this.init('parkSpace');
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
+      ...mapActions('table', ['getTableData']),
+      handleChange(evName) {
+        switch (evName) {
+          case 'plateNo':
+            this.init('customerInfo');
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -89,3 +100,8 @@
     },
   };
 </script>
+<style scoped>
+  .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
+    text-align: center;
+  }
+</style>

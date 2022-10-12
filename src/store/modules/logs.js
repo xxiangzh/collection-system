@@ -23,7 +23,6 @@ const actions = {
   async getlogsData(_, payload) {
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const { params } = payload;
-    console.log(payload);
     return new Promise(async (resolve, reject) => {
       try {
         const { data } = await logsApi.logs({ ...params }, typeName);

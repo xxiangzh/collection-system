@@ -1,6 +1,7 @@
 import { createVuePlugin } from 'vite-plugin-vue2';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import ViteComponents from 'vite-plugin-components';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 // import { configHtmlPlugin } from './html';
 import { configMockPlugin } from './mock';
@@ -10,12 +11,15 @@ import { configSvgIconsPlugin } from './svgSprite';
 
 export function createVitePlugins(viteEnv, isBuild) {
   const { VITE_USE_MOCK, VITE_BUILD_COMPRESS, VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE } = viteEnv;
+  const lifecycle = process.env.npm_lifecycle_event;
 
   const vitePlugins = [
     createVuePlugin(),
     vueJsx(),
     // 自动导入vite按需组件
     ViteComponents(),
+    // 打包分析
+    lifecycle === 'report' ? visualizer({ open: true, brotliSize: true, filename: 'report.html' }) : null,
   ];
 
   // vite-plugin-html

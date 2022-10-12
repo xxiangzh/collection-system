@@ -6,17 +6,11 @@
       <page-table @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
-    <dialog-receivable-detail
-      v-if="dialogReceivableShow"
-      v-model="dialogReceivableShow"
-      :update-row="uData"
-    ></dialog-receivable-detail>
+    <DialogDetail :dialogData="dialogDetailData" />
     <!-- 预收收款配置 -->
     <advance-config v-if="advanceConfigShow" v-model="advanceConfigShow" :update-row="uData"></advance-config>
     <!-- 预收余额 -->
     <dialog-advance v-if="dialogAdvanceShow" v-model="dialogAdvanceShow" :update-row="uData"></dialog-advance>
-    <!-- 违约金 -->
-    <dialog-liquidated v-if="dialogLiquidatedShow" v-model="dialogLiquidatedShow" :update-row="uData"></dialog-liquidated>
     <!-- 生成应收 -->
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
     <!-- 批量反冲与批量生成应收 -->
@@ -35,13 +29,12 @@
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
-  import DialogReceivableDetail from './component/DialogReceivableDetail.vue';
   import AdvanceConfig from './component/AdvanceConfig.vue';
-  import DialogLiquidated from './component/DialogLiquidated.vue';
   import DialogAdvance from './component/DialogAdvance.vue';
   import DialogGenRec from './component/DialogGenRec.vue';
   import DialogBatch from './component/DialogBatch.vue';
   import DialogPreview from './component/DialogPreview.vue';
+  import DialogDetail from './component/DialogDetail.vue';
   import { fetch } from './service/interactors.js';
 
   // import DialogForm from './component/DialogForm.vue';
@@ -50,9 +43,8 @@
     components: {
       pageTable,
       SearchForm,
-      DialogReceivableDetail,
+      DialogDetail,
       AdvanceConfig,
-      DialogLiquidated,
       DialogAdvance,
       DialogGenRec,
       DialogBatch,
@@ -65,8 +57,6 @@
         dialogShow: false,
         dialogArrearageShow: false,
         dialogAdvanceShow: false,
-        dialogLiquidatedShow: false,
-        dialogReceivableShow: false,
         advanceConfigShow: false,
         dialogGenRecShow: false,
         dialogBatchShow: false,
@@ -74,6 +64,12 @@
         searchFormData: {},
         previewData: {
           show: false,
+        },
+        dialogDetailData: {
+          show: false,
+          title: '',
+          type: '',
+          data: [],
         },
       };
     },
@@ -89,23 +85,21 @@
         console.log(action, row);
         switch (action) {
           // 应收
-          case 'receivable-total':
-          case 'receipts-total':
-          case 'uncollected':
-          case 'arrearage-current':
-          case 'arrearage-previous':
-            this.uData = { ...row, type: action };
-            this.dialogReceivableShow = true;
+          case 'basicDetail':
+            this.dialogDetailData = {
+              type: action,
+              show: true,
+              data: {
+                ...useProject(),
+                ...row,
+              },
+              title: '常规应收详情',
+            };
             break;
           // 预收配置
           case 'advance':
             this.uData = { ...row };
             this.advanceConfigShow = true;
-            break;
-          // 违约金
-          case 'liquidated':
-            this.uData = { ...row };
-            this.dialogLiquidatedShow = true;
             break;
           // 通知单
           case 'notice':

@@ -222,4 +222,8 @@ export default {
     // 开发票
     directives: [{ name: 'permission', value: 'VOUCHER' }],
   },
+  updatePriorPeriodReading: {
+    // 修改上期读数
+    directives: [{ name: 'permission', value: 'UPDATE_PRIOR_PERIOD_READING' }],
+  },
 };

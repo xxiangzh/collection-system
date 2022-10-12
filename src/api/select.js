@@ -319,11 +319,12 @@ export default {
   },
 
   // 计费对象列表
-  spaceList(data) {
+  spaceList(data, conf) {
     return request({
       url: `${core}/spc/space/list`,
       method: 'post',
       data: data || null,
+      ...conf,
     });
   },
 
@@ -365,6 +366,46 @@ export default {
   isRelationProductList(data) {
     return request({
       url: `${base}/fee/product/relation/details/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 应收多经中，收费弹窗的收费项列表
+  contractProductList(data) {
+    return request({
+      url: `${base}/contract/common/overView2/prductList`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 应收日期配置中的月份下拉列表
+  getGenerateMonth() {
+    return request({
+      url: `${base}/receivable/config/getGenerateMonth`,
+      method: 'post',
+      data: null,
+    });
+  },
+  // 根据违约金起计周期的起计月度
+  penalGenerateMonth() {
+    return request({
+      url: `${base}/penalConfig/getGenerateMonth`,
+      method: 'post',
+      data: null,
+    });
+  },
+  // 查询收单机构列表
+  paymentOrgList(data) {
+    return request({
+      url: `${base}/config/charge/org/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 支付机构列表
+  orgList(data) {
+    return request({
+      url: `${base}/config/charge/org/list/online`,
       method: 'post',
       data: data || null,
     });

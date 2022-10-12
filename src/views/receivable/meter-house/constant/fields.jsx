@@ -11,26 +11,68 @@ export const FIELD_LIST = [
   },
   {
     label: '楼栋单元',
-    value: 'buildUnitName',
-    type: 'input',
+    value: 'buildingId',
+    type: 'select',
+    list: 'buildingsList',
+    event: 'buildingId',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       disabled: true,
+      clearable: true,
+      filterable: true,
     },
   },
   {
     label: '房间号',
     value: 'roomNo',
-    type: 'input',
+    type: 'select',
+    list: 'spaceList',
+    event: 'roomNo',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       disabled: true,
+      clearable: true,
+      filterable: true,
     },
   },
   {
     label: '收费项',
-    value: 'productName',
-    type: 'input',
+    value: 'productId',
+    type: 'select',
+    event: 'productId',
+    list: 'feeList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       disabled: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '应收月份',
+    value: 'receivableMonth',
+    type: 'date',
+    event: 'receivableMonth',
+    required: true,
+    el: {
+      type: 'month',
+      'value-format': 'yyyy-MM',
+      clearable: false,
+      disabled: true,
+      // 'picker-options': {
+      //   disabledDate: (time) => new Date(time).getMonth() !== new Date().getMonth() && new Date(time).getMonth() !== new Date().getMonth() + 1
+      // },
     },
   },
   {
@@ -60,13 +102,4 @@ export const FIELD_LIST = [
       placeholder: '请输入本期读数',
     },
   },
-];
-export const FIELD_BTN = {
-  type: 'button',
-  className: 'form-item--btns',
-}
-
-export const BTN_LIST = [
-  { label: '保存', type: 'primary', event: 'save' },
-  { label: '取 消', event: 'cancel' },
 ];

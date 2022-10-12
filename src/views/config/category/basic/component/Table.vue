@@ -20,7 +20,7 @@
       ref="table"
       v-if="!isLoading"
       @expand-change="handleExpandChange"
-      max-height="610px"
+      max-height="633px"
     />
     <div style="height: 540px" v-if="isLoading"></div>
   </div>
@@ -30,8 +30,8 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS } from '../constant/columns';
-  import { getChildTable } from '../service/interactors';
+  import { COLUMNS, sendThis } from '../constant/columns';
+  import { getChildTable, getPriceLog } from '../service/interactors';
 
   export default {
     name: 'PageTable',
@@ -49,6 +49,9 @@
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
       },
+    },
+    mounted() {
+      sendThis(this);
     },
     data() {
       return {
@@ -137,6 +140,11 @@
           },
           resolve
         );
+      },
+      async getPriceDetail(row) {
+        const data = await getPriceLog({ id: row.productId });
+        this.$set(row, 'table', data);
+        this.$set(row, 'show', true);
       },
     },
   };

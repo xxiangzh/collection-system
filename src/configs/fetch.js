@@ -163,6 +163,7 @@ server.interceptors.response.use(
       Message.error({
         message: '网络错误，请检查网络是否正常',
       });
+      return Promise.reject();
     } else if (code === 'ECONNABORTED' || message.includes('timeout')) {
       /**
        * 请求超时处理

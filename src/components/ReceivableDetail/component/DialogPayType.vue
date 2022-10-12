@@ -4,7 +4,7 @@
     title="收费"
     lock-scroll
     class="normal-dialog"
-    :visible.sync="dialogData.show"
+    :visible.sync="dialogVisible"
     width="380px"
     append-to-body
   >
@@ -13,10 +13,10 @@
         <el-input disabled :value="form.amountTotalPending" />
       </el-form-item>
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="form" @createQr="createQr" />
+        <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" />
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer" v-if="form.payChannel !== 'PAY_PING_PLUS_PLUS'">
+    <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
       <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
         >确定</el-button
       >
@@ -44,15 +44,18 @@
           qrcode: '',
           serialNo: '',
         },
+        dialogVisible: false, // 用于在支付方式组件监听show字段
       };
     },
-    mounted() {
-      const { form, amountTotalPending } = this.dialogData.data;
-      this.form = {
-        ...this.form,
-        ...form,
-        amountTotalPending,
-      };
+    watch: {
+      'dialogData.show': {
+        handler(val) {
+          if (val) {
+            this.dialogVisible = val;
+            this.form = { ...this.form, ...this.dialogData.data };
+          }
+        },
+      },
     },
     methods: {
       // 处理表单点击事件
@@ -61,12 +64,15 @@
           case 'save':
             await this.createBill();
             this.$message.success('支付成功');
-            this.$emit('after');
+            this.$emit('payAfter');
             this.$set(this.dialogData, 'show', false);
             break;
           case 'cancel':
             this.$refs.form.resetFields();
-            this.$set(this.dialogData, 'show', false);
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$set(this.dialogData, 'show', false);
+            }, 500);
             break;
           default:
             break;

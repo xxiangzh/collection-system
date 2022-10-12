@@ -26,6 +26,7 @@ const exportUrls = {
   'receivable-share-detail': 'shareMonth/export/excel',
   'charge-collection-sign': 'chr/collectioncontract/export/excel',
   'charge-parking': 'chr/charge/export/excel/park',
+  'charge-detail': 'chr/charge/export/excel',
 };
 
 const exportTemplateUrls = {

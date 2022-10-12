@@ -22,32 +22,49 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      clearable: true,
       filterable: true,
       remote: true,
       loading: false,
     },
   },
-  // {
-  //   label: '收费项',
-  //   value: 'productNames',
-  //   type: 'input',
-  //   required: true,
-  //   el: {
-  //     disabled: true,
-  //   },
-  // },
   {
     label: '客户名称',
     value: 'customerName',
-    type: 'input',
+    type: 'select',
+    event: 'customerName',
+    list: 'customerNameList',
     required: true,
+    defaultProps: {
+      label: 'name',
+      value: 'name',
+    },
+    el: {
+      filterable: true,
+    },
   },
   {
     label: '身份证号',
     value: 'certNo',
     type: 'input',
     required: true,
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'products',
+    type: 'select',
+    list: 'collectionProductList',
+    required: true,
+    defaultProps: {
+      label: 'productName',
+      value: 'productId',
+    },
+    el: {
+      clearable: true,
+      multiple: true
+    },
   },
   {
     label: '托收机构',
@@ -90,31 +107,4 @@ export const FIELD_LIST = [
 export const BTN_LIST = [
   { label: '保存', type: 'primary', event: 'save' },
   { label: '取 消', event: 'cancel' },
-];
-
-export const FIELD_DETAIL_LIST = [
-  {
-    label: '物业项目',
-    value: 'sendTime',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '楼栋房间号',
-    value: 'receivableObjectNameNo',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '客户名称',
-    value: 'receivableObjectNameNo',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
 ];

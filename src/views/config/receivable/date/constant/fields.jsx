@@ -1,12 +1,3 @@
-const l = {};
-for (let i = 1; i <= 15; i++) {
-  l[i] = {
-    label: `${i}日`,
-    value: `${i}`,
-  };
-}
-export const generateDateList = l;
-
 export const RULES = {};
 
 export const FIELD_LIST = [
@@ -14,12 +5,36 @@ export const FIELD_LIST = [
     label: '物业项目',
     value: 'projectName',
     type: 'input',
+    required: true,
     el: {
       disabled: true,
     },
   },
   {
-    label: '生成应收时间',
+    label: '应收生成周期',
+    value: 'period',
+    type: 'select',
+    list: 'periodList',
+    required: true,
+    event: 'priodChange',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+  },
+  {
+    label: '应收生成月度',
+    value: 'generateMonth',
+    type: 'select',
+    list: 'generateMonthList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+  },
+  {
+    label: '生成应收日期',
     value: 'generateDate',
     type: 'select',
     list: 'generateDateList',
@@ -28,9 +43,12 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    el: {
-      placeholder: '请选择日期',
-    },
+  },
+  {
+    label: '按月生成日期',
+    value: 'meterGenerateDate',
+    type: 'slot',
+    required: true,
   },
   // {
   //   label: '',
@@ -39,39 +57,10 @@ export const FIELD_LIST = [
   //   type: 'slot',
   // },
   {
-    label: '缴费通知单推送日',
+    label: '通知单推送日期',
     value: 'paymentNoticeDate',
     type: 'select',
     list: 'dateList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
-  {
-    label: '不计违约金天数',
-    value: 'penalExemptionDayNum',
-    type: 'slot',
-    required: true,
-    // el: {},
-  },
-  {
-    label: '违约金结算周期',
-    value: 'penalSettlePeriodType',
-    type: 'select',
-    list: 'penalList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
-  {
-    label: '应收生成周期',
-    value: 'period',
-    type: 'select',
-    list: 'periodList',
     required: true,
     defaultProps: {
       label: 'label',

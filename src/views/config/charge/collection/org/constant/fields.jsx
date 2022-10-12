@@ -39,10 +39,28 @@ export const FIELD_LIST = [
   },
   {
     label: '托收时间',
-    value: 'collectionTime',
-    type: 'input',
+    value: 'collectionDate',
+    list: 'collectionDateList',
+    type: 'select',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
-      disabled: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '优先级',
+    value: 'priority',
+    type: 'inputNumber',
+    required: true,
+    el: {
+      min: 1,
+      precision: 0,
+      controls: false,
+      placeholder: '请输入优先级',
     },
   },
   // {
@@ -51,10 +69,6 @@ export const FIELD_LIST = [
   //   type: 'slot',
   //   required: true,
   // },
-  {
-    type: 'button',
-    className: 'form-item--btns',
-  },
 ];
 
 export const FIELD_LIST_BANKING = [
@@ -125,8 +139,30 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
-    type: 'button',
-    className: 'form-item--btns',
+    label: '托收时间',
+    value: 'collectionDate',
+    list: 'collectionDateList',
+    type: 'select',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+    },
+  },
+  {
+    label: '优先级',
+    value: 'priority',
+    type: 'inputNumber',
+    required: true,
+    el: {
+      min: 1,
+      precision: 0,
+      controls: false,
+      placeholder: '请输入优先级',
+    },
   },
 ];
 
@@ -181,18 +217,28 @@ export const FIELD_TL_LIST = [
   },
   {
     label: '托收时间',
-    value: 'collectionTime',
-    type: 'input',
+    value: 'collectionDate',
+    list: 'collectionDateList',
+    type: 'select',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
-      disabled: true,
+      filterable: true,
     },
   },
   {
-    type: 'button',
-    className: 'form-item--btns',
+    label: '优先级',
+    value: 'priority',
+    type: 'inputNumber',
+    required: true,
+    el: {
+      min: 1,
+      precision: 0,
+      controls: false,
+      placeholder: '请输入优先级',
+    },
   },
-];
-export const BTN_LIST = [
-  { label: '保 存', type: 'primary', event: 'save' },
-  { label: '取 消', event: 'cancel' },
 ];

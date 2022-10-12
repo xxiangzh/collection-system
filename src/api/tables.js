@@ -18,7 +18,7 @@ const urls = {
   'receivable-adjust': 'receivable/adjust/page',
   'receivable-meter-house': 'meter/house/reading/page',
   'receivable-meter-share': 'meter/share/reading/page',
-  'receivable-check': 'receivable/error/pages',
+  'receivable-check': 'receivable/error/page',
   'receivable-arrearage': 'arrears/page',
   'receivable-detail-basic': 'receivable/overview/normal/page',
   'share-rule': 'shareRule/page',
@@ -33,6 +33,7 @@ const urls = {
   'config-sporadic-config-category': 'fee/category/page',
   'config-sporadic-valuation': 'cal/fee/odd/rule/page',
   'config-charge-account': 'config/charge/account/page',
+  'config-penalty': 'penalConfig/page',
   'charge-collection-manage': 'chr/charge/pageCollection',
   'charge-collection-sign': 'chr/collectioncontract/page',
   'contract-check': 'contract/common/page',
@@ -51,12 +52,14 @@ const urls = {
   'charge-receipt-invoice': 'chr/invoice/page',
   'charge-cash-manage': 'chr/charge/pageCash',
   'charge-sporadic-collect': 'chr/charge/pageOdd',
+  'charge-sporadic-deposit': 'chr/charge/pageOddDeposit',
   'charge-sporadic-refund': 'chr/charge/pageOddRefund',
   'charge-refund-management': 'chr/charge/pageRefund',
   'config-receivable-template': 'tpl/queryPage',
   'config-news-push': 'noticePolicy/queryPage',
   'config-news-push-disable': 'noticePolicy/queryPage',
   'receivable-detail-multi': 'contract/common/overView2/contractOverViewPages',
+  'payment-methods': 'config/charge/org/custom/page',
 };
 
 export default {

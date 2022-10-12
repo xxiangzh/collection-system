@@ -6,6 +6,7 @@
  * @Description: 下拉选择列表模块
  */
 
+import axios from 'axios';
 import sApi from '@/api/select';
 import { formatObj } from '@/utils/util';
 /**
@@ -30,12 +31,30 @@ const state = () => states;
 
 const getters = {};
 
+let cancel;
+
 const actions = {
   async getSelectData({ commit }, payload) {
     return new Promise(async (resolve, reject) => {
-      const { apiName, params = '', format = true, alias = { label: 'name', value: 'id' }, keepRest = false } = payload;
+      const {
+        apiName,
+        params = '',
+        format = true,
+        alias = { label: 'name', value: 'id' },
+        keepRest = false,
+        isCancel = false,
+      } = payload;
       try {
-        const { data } = await sApi[apiName](params);
+        isCancel && cancel && cancel();
+        const config = isCancel
+          ? {
+              cancelToken: new axios.CancelToken(function executor(c) {
+                // executor 函数接收一个 cancel 函数作为参数
+                cancel = c;
+              }),
+            }
+          : {};
+        const { data } = await sApi[apiName](params, config);
         let formatData = data;
         // 收费项格式统一处理
         const feeListFormatApi = [

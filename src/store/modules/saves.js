@@ -29,13 +29,14 @@ const actions = {
     const { params } = payload;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
+    const immediateUpdate = payload?.immediate ?? true;
     return new Promise(async (resolve, reject) => {
       try {
         await sApi.save({ ...params }, typeName);
         if (!payload?.isNoTooltip) {
           Message.success(TEXT);
         }
-        dispatch('table/getTableData', { typeName }, { root: true });
+        immediateUpdate && dispatch('table/getTableData', { typeName }, { root: true });
         resolve(true);
       } catch (error) {
         console.log('新增报错信息：', error);

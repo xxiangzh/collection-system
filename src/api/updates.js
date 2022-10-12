@@ -28,12 +28,16 @@ const urls = {
   'config-sporadic-valuation': 'cal/fee/odd/rule/update',
   'config-charge-code': 'config/charge/code/update',
   'config-charge-monthclose': 'config/charge/monthclose/update',
+  'charge-parking': 'chr/charge/refundPark',
   'charge-receipt-seal': 'chr/receipt/seal/update',
   'charge-sporadic-collect': 'chr/charge/refundOdd',
+  'charge-refund-management': 'chr/charge/refund/refundMoney',
   'config-receivable-template': 'tpl/edit',
   'config-news-push-disable': 'noticePolicy/disable',
   'config-news-push': 'noticePolicy/edit',
+  'config-penalty': 'penalConfig/update',
   'receivable-check': 'receivable/error/process',
+  'config-payment-methods': 'config/charge/org/custom/update',
 };
 
 export default {

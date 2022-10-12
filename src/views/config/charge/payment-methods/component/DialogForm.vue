@@ -1,0 +1,197 @@
+<template>
+  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="480px">
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :list-type-info="listTypeInfo"
+      label-width="140px"
+      @handleEvent="handleEvent"
+    >
+    </elm-form>
+    <span slot="footer">
+      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { FIELD_LIST } from '../constant/dialogFields.js';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { baseApi } from '../service/api.js';
+
+  export default {
+    props: {
+      showDialog: {
+        type: Boolean,
+        default: false,
+      },
+      dialogRow: {
+        type: Object,
+        defalut: null,
+      },
+    },
+    computed: {
+      dialogVisible: {
+        get() {
+          return this.showDialog;
+        },
+        set(val) {
+          this.$emit('update:showDialog', val);
+        },
+      },
+      dialogTitle() {
+        return this.dialogRow.isEdit ? '修改配置' : '新建配置';
+      },
+    },
+    watch: {
+      'form.orgSource': {
+        handler(val) {
+          if (val) {
+            // FIELD_LIST[1].el.disabled = false;
+            // 收单机构
+            this.getSelectData({
+              apiName: 'paymentOrgList',
+              params: { orgSource: val },
+              format: false,
+            }).then((res) => {
+              const list = [];
+              res.forEach((item) => {
+                list.push({ label: item.name, value: item.id });
+              });
+              this.listTypeInfo.chargeOrgIdList = list;
+              this.form.chargeOrgId = 8;
+            });
+          }
+        },
+        immediate: true,
+      },
+    },
+    data() {
+      return {
+        formData: {
+          ref: null,
+          rules: {},
+          fieldList: FIELD_LIST,
+        },
+        form: {
+          orgSource: '', // 支付机构来源
+          chargeOrgId: '', // 收单机构
+          payWay: '', // 系统收款方式
+          name: '', // 收款方式名称
+          code: '', // 收款方式编码
+          applyProjectsPre: [],
+          applyProjects: [], // 适用范围
+        },
+        listTypeInfo: {
+          orgSourceList: [],
+          chargeOrgIdList: [],
+          payWayList: [],
+          applyProjects: [],
+        },
+      };
+    },
+    async created() {
+      // 支付机构来源
+      this.listTypeInfo.orgSourceList = this.dealDictionary(await useDictionary('ORGSRC'));
+      this.form.orgSource = 'SYSTEM';
+      // 系统收款方式
+      const res = await baseApi({ source: 'SYSTEM', isCustomizable: true }, 'paywayList');
+      this.listTypeInfo.payWayList = res.data.map((item) => {
+        return {
+          label: item.name,
+          value: item.code,
+        };
+      });
+
+      // this.listTypeInfo.payWayList = this.dealDictionary(await useDictionary('PAYWAY'));
+      // 适用范围
+      const projectObj = await this.getSelectData({
+        apiName: 'projectList',
+        alias: { label: 'name', value: 'id' },
+        format: true,
+      });
+      this.listTypeInfo.applyProjects = [];
+      Object.keys(projectObj).forEach((item) => {
+        this.listTypeInfo.applyProjects.push(projectObj[item]);
+      });
+      if (this.dialogRow?.isEdit) {
+        const applyProjectsPre = [];
+        this.dialogRow.applyProjects.forEach((item) => {
+          applyProjectsPre.push(item.projectId);
+        });
+        this.form = { ...this.dialogRow, applyProjectsPre };
+      }
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      ...mapActions('saves', {
+        handleSave: 'saveData',
+      }),
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
+      dealDictionary(obj) {
+        const result = [];
+        for (const key in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            result.push(obj[key]);
+          }
+        }
+        return result;
+      },
+      handleEvent(name, arr) {
+        const result = [];
+        if (name === 'applyChange') {
+          arr.forEach((item) => {
+            this.listTypeInfo.applyProjects.forEach((tem) => {
+              if (item === tem.value) {
+                result.push({ projectId: tem.value, projectName: tem.label });
+              }
+            });
+          });
+          this.form.applyProjects = result;
+        }
+      },
+      handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                if (this.dialogRow?.isEdit) {
+                  await this.handleUpdate({
+                    params: {
+                      ...this.form,
+                      id: this.dialogRow.id,
+                    },
+                    immediate: false,
+                  });
+                } else {
+                  await this.handleSave({
+                    params: {
+                      ...this.form,
+                    },
+                    immediate: false,
+                  });
+                }
+                this.dialogVisible = false;
+                this.$emit('updateTable');
+              }
+            });
+            break;
+          case 'cancel':
+            this.formData.ref.resetFields();
+            this.dialogVisible = false;
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style></style>

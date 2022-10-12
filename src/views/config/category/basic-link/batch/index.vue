@@ -29,7 +29,7 @@
           row-key="chargeObjectId"
           :background="false"
           :pager-count="5"
-          :max-height="pageType === 'room' ? 390 : 500"
+          :max-height="pageType === 'room' ? 420 : 550"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"

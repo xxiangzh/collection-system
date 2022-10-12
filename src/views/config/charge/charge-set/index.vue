@@ -9,6 +9,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
@@ -35,8 +36,12 @@
       this.init();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.selectList.payingChannelList = await useDictionary('PAYCHL');
+        this.selectList.payingChannelList = await this.getSelectData({
+          apiName: 'orgList',
+          alias: { label: 'name', value: 'code' },
+        });
         this.selectList.fundManageList = await useDictionary('MNYMTH');
       },
       async handleTable(action, row) {

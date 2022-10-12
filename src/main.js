@@ -16,6 +16,7 @@ import store from './store';
 
 // 全局注册element常用组件
 import './plugins/elem-ui';
+import './plugins/vxe-table';
 import '@poly/elm-ui/lib/elm-ui.css';
 
 // 全局样式
@@ -34,6 +35,7 @@ Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 Vue.prototype.Big = Big; // 数字加减乘除等
+Vue.prototype.getPermissionBtn = directive.getPermissionBtn;
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);

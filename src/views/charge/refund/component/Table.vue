@@ -40,7 +40,7 @@
         },
       },
       tableHeight() {
-        return this.$store.state.table.isExpand ? '600px' : '650px';
+        return this.$store.state.table.isExpand ? '600px' : '648px';
       },
     },
     data() {
@@ -52,7 +52,8 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 100,
+            minWidth: 200,
+            fixed: 'right',
             render: (h, { row }) => {
               return (
                 <div>
@@ -63,6 +64,23 @@
                     on-click={() => this.$emit('action', 'detail', row)}
                   >
                     详情
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.checkStatus !== 'CONFIRMED'}
+                    {...this.directives.refund}
+                    on-click={() => this.$emit('action', 'refund', row)}
+                  >
+                    退款
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.invoicing}
+                    on-click={() => this.$emit('action', 'invoicing', row)}
+                  >
+                    查看收据
                   </el-button>
                   <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志

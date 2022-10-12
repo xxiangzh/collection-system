@@ -57,6 +57,7 @@
       @createQr="createQr"
       :payChannelList="listTypeInfo.payChannelList"
       :isSelectFirst="false"
+      @codePayAfter="getTableData"
     />
   </el-dialog>
 </template>
@@ -65,7 +66,6 @@
   import { mapActions } from 'vuex';
   import pApi from '@/api/pay';
   import { ownerMobileUrl } from '@/configs/baseUrl';
-  import { PAY_CHANNEL } from '@/enums/commonEnum';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
   import { useProject } from '@/hooks/event/useProject';
   import { setPay } from '@/api/common';
@@ -112,6 +112,7 @@
             payChannel: '', // 支付方式
             projectId: useProject().projectId,
             chargeAmount: 0, // 收款总金额
+            yuejieyuefen: new Date(),
           },
           rules: {},
           fieldList: FIELD_DIALOG_LIST,
@@ -246,12 +247,13 @@
         tableData: [],
       };
     },
-    mounted() {
+    async mounted() {
       this.projectName = useProject().projectName;
-      Object.keys(PAY_CHANNEL).forEach((item) => {
+      const channelList = await pApi.payChannel({ projectId: this.formData.data.projectId });
+      Object.keys(channelList).forEach((item) => {
         this.listTypeInfo.payChannelList[item] = {
-          ...PAY_CHANNEL[item],
-          permission: item === 'PAY_PING_PLUS_PLUS' ? 'CodeScanningCollection' : 'CashCollectionButton',
+          ...channelList[item],
+          permission: item === 'ONLINE_PAY' ? 'CodeScanningCollection' : 'CashCollectionButton',
         };
       });
     },

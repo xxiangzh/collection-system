@@ -95,6 +95,14 @@ export default [
             },
           },
           {
+            path: '/config/penalty',
+            component: () => import('@/views/config/receivable/penalty/index.vue'),
+            meta: {
+              title: '违约金配置',
+              typeName: 'config-penalty',
+            },
+          },
+          {
             path: '/config/receivable/news-push',
             component: () => import('@/views/config/receivable/news-push/index.vue'),
             meta: {
@@ -125,6 +133,14 @@ export default [
             meta: {
               title: '收费设置',
               typeName: 'config-charge-set',
+            },
+          },
+          {
+            path: '/config/charge/payment-methods',
+            component: () => import('@/views/config/charge/payment-methods/index.vue'),
+            meta: {
+              title: '收款方式设置',
+              typeName: 'config-payment-methods',
             },
           },
           {

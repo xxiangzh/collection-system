@@ -1,65 +1,117 @@
 <template>
-  <el-dialog
-    @close="handleClick('cancel')"
-    :title="dialogTitle"
-    lock-scroll
-    class="normal-dialog dialogReceivableDetail"
-    :visible.sync="dialogVisible"
-    width="1200px"
-    top="30px"
-  >
-    <div>
-      <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
-      <el-row class="dialogReceivableDetail-table">
-        <el-col :span="7">
-          <elm-table
-            :columns="columns"
-            :data="tableData"
-            highlight-current-row
-            :showPagination="false"
-            @current-change="handleCurrentChange"
-            height="550"
-            key="receivableMonth"
-            class="dialogReceivableDetail-table-l"
-            ref="singleTable"
-            v-loading="loading"
-          />
-        </el-col>
-        <el-col :span="17">
-          <elm-table
-            :columns="columnsDetail"
-            :data="tableDetailData"
-            :highlight-current-row="false"
-            :showPagination="false"
-            max-height="500"
-            class="dialogReceivableDetail-table-r"
-            v-loading="loadingDetail"
-            key="receivableMonth"
-          />
-        </el-col>
-      </el-row>
-    </div>
-    <span slot="footer" class="dialog-footer">
-      <div class="flex-between">
-        <div class="amount">
-          合计：<span>{{ totalAmount }}</span
-          >元
-        </div>
-        <div>
-          <el-button type="primary" @click="withdraw" :disabled="totalAmount == 0">退余额</el-button>
+  <div>
+    <el-dialog
+      @close="$emit('input', false)"
+      title="预收余额"
+      lock-scroll
+      class="normal-dialog dialogReceivableDetail"
+      :visible.sync="dialogVisible"
+      width="1200px"
+      top="30px"
+    >
+      <div>
+        <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
+        <el-row class="dialogReceivableDetail-table">
+          <el-col :span="7">
+            <elm-table
+              :columns="columns"
+              :data="tableData"
+              highlight-current-row
+              :showPagination="false"
+              @current-change="advanceDetailsHistory"
+              height="550"
+              key="receivableMonth"
+              class="dialogReceivableDetail-table-l"
+              ref="singleTable"
+              v-loading="loading"
+            />
+          </el-col>
+          <el-col :span="17">
+            <elm-table
+              :columns="columnsDetail"
+              :data="tableDetailData"
+              :highlight-current-row="false"
+              :showPagination="false"
+              max-height="500"
+              class="dialogReceivableDetail-table-r"
+              v-loading="loadingDetail"
+              key="receivableMonth"
+            />
+          </el-col>
+        </el-row>
+        <div class="dialogReceivableDetail-foot">
+          <div class="amount">
+            合计：<span>{{ totalAmount }}</span
+            >元
+          </div>
+          <div>
+            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0">转预收账户</el-button>
+            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0">退余额</el-button>
+          </div>
         </div>
       </div>
-    </span>
-  </el-dialog>
+    </el-dialog>
+
+    <el-dialog
+      @close="handleClick('cancel')"
+      :title="dialogTitle"
+      lock-scroll
+      class="normal-dialog"
+      :visible="dialogVisibleRefund"
+      v-if="dialogVisibleRefund"
+      width="440px"
+    >
+      <elm-form
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="formData.rules"
+        :list-type-info="listTypeInfoList"
+        @handleEvent="handleEvent"
+        label-width="100px"
+      />
+      <span slot="footer">
+        <el-button type="primary" @click="handleClick('save')">确定</el-button>
+        <el-button @click="handleClick('cancel')">取消</el-button>
+      </span>
+    </el-dialog>
+
+    <dialog-pay-confirm
+      v-model="dialogPayShow"
+      v-if="dialogPayShow"
+      :form.sync="form"
+      @pay="handleSave(withdraw)"
+      dTitle="退款确认"
+      :isPayType="false"
+      payTip="确认退款以下金额吗？"
+      :fields="fields"
+    />
+  </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
+  import { deepClone, formatTime } from '@/utils/util';
+  import { FIELD_LIST_REFUND } from '../constant/fields';
+  import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
+
+  const dialogFormData = {
+    accountId: '',
+    balance: '',
+    toAccountId: '',
+    transferAmount: undefined,
+    withdrawAmount: undefined,
+    remark: '',
+  };
 
   export default {
     name: 'DialogForm',
+    components: {
+      DialogPayConfirm,
+    },
     props: {
       updateRow: {
         type: Object,
@@ -68,7 +120,10 @@
     },
     data() {
       return {
+        dialogPayShow: false,
+        fields: [],
         dialogVisible: true,
+        currentRow: null,
         columns: [
           {
             label: '余额账户',
@@ -99,11 +154,6 @@
             label: '发生金额',
             prop: 'amount',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              // 始终保持为正数
-              <span>{`${row.amount}`.replace('-', '')}</span>
-              // <span>{row.advanceType === 'ADVANCE_DEDUCT' && row.amount > 0 ? `-${row.amount}` : row.amount}</span>
-            ),
           },
           {
             label: '收费项',
@@ -122,27 +172,58 @@
         loadingDetail: false,
         totalAmount: 0,
         detailData: {},
+
+        // 转预收账户/退余额弹窗
+        dialogVisibleRefund: false,
+        currentDialogType: '',
+        listTypeInfoList: {
+          accountIdList: [],
+          toAccountIdList: [],
+        },
+        formData: {
+          ref: null,
+          data: deepClone(dialogFormData),
+          fieldList: [],
+          rules: (() => {
+            const rules = {};
+            const obj = { transfer: '转账', withdraw: '退款' };
+            Object.keys(obj).forEach((item) => {
+              rules[`${item}Amount`] = [
+                {
+                  validator: (_, value, callback) => {
+                    if (value > this.formData.data.balance) {
+                      return callback(new Error(`${obj[item]}金额不能超过当前账户余额`));
+                    }
+                    callback();
+                  },
+                  trigger: 'blur',
+                },
+              ];
+            });
+            return rules;
+          })(),
+        },
       };
     },
     computed: {
       dialogTitle() {
-        return '预收余额';
+        const obj = {
+          transfer: '转预收账户',
+          withdraw: '预收退款',
+        };
+        return obj[this.currentDialogType];
       },
     },
     async created() {
       this.form = {
         ...this.form,
         ...this.updateRow,
-        projectName: useProject().projectName,
-        projectId: useProject().projectId,
+        ...useProject(),
       };
-      this.getTableList();
+      await this.getTableList();
+      this.listTypeInfoList.accountIdList = this.tableData;
     },
     methods: {
-      ...mapActions('updates', {
-        handleUpdate: 'updateData',
-      }),
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
@@ -156,74 +237,140 @@
         );
         this.loading = false;
         // 显示默认收费项
-        if (this.tableData.length) {
-          this.setCurrent(this.tableData[0]);
-          // this.advanceDetailsHistory(this.tableData[0]);
-          // this.handleSelectionChange(this.tableData);
-        }
-      },
-      setCurrent(row) {
-        this.$refs.singleTable.setCurrentRow(row);
-      },
-      async handleCurrentChange(val) {
-        this.advanceDetailsHistory(val);
+        this.$nextTick(() => {
+          this.$refs.singleTable.setCurrentRow(
+            this.currentRow ? this.tableData.find((i) => i.accountId === this.currentRow.accountId) : this.tableData[0]
+          );
+        });
       },
       async advanceDetailsHistory(val) {
-        this.loadingDetail = true;
-        this.tableDetailData = await fetch(
-          {
-            ...val,
-            ...this.form,
-          },
-          'advanceDetailsHistory'
-        );
-        this.loadingDetail = false;
+        if (val) {
+          this.loadingDetail = true;
+          this.currentRow = val;
+          this.tableDetailData = await fetch(
+            {
+              ...val,
+              ...this.form,
+            },
+            'advanceDetailsHistory'
+          );
+          this.loadingDetail = false;
+        }
+      },
+      async handleSave(func) {
+        const loading = Loading.service({
+          lock: true,
+          text: '操作中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
+        try {
+          await func();
+          setTimeout(async () => {
+            await Promise.all([this.getTableList(), this.getTableData()]);
+            this.$message.success('操作成功');
+            loading.close();
+            this.handleClick('cancel');
+          }, 1000);
+        } catch (error) {
+          loading.close();
+          console.log(error);
+        }
       },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
+          case 'save':
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                switch (this.currentDialogType) {
+                  case 'transfer':
+                    this.handleSave(() => fetch(this.formData.data, 'transfer'));
+                    break;
+                  case 'withdraw':
+                    this.fields = [
+                      {
+                        label: '退款日期',
+                        value: formatTime(new Date(), '{y}-{m}-{d}'),
+                      },
+                      {
+                        label: '客户名称',
+                        value: this.form.customerName,
+                      },
+                      {
+                        label: '计费对象',
+                        value: this.form.chargeObjectName,
+                      },
+                      {
+                        label: '预收款',
+                        value: this.formData.data.withdrawAmount,
+                        render: `<span class="pay-detail-num">${this.formData.data.withdrawAmount.toFixed(
+                          2
+                        )}</span><span> 元</span>`,
+                      },
+                    ];
+                    this.dialogPayShow = true;
+                    break;
+                  default:
+                    break;
+                }
+              }
+            });
+            break;
           case 'cancel':
-            this.$emit('input', false);
+            this.dialogPayShow = false;
+            this.dialogVisibleRefund = false;
+            this.$nextTick(() => {
+              this.formData.data = deepClone(dialogFormData);
+            });
             break;
           default:
             break;
         }
       },
       async withdraw() {
-        try {
-          const { chargeObjectId, chargeObjectType, customerId, customerType, projectId, advanceAccounts } = this.detailData;
-          await fetch(
-            {
-              chargeObjectId,
-              chargeObjectType,
-              customerId,
-              customerType,
-              projectId,
-              details: advanceAccounts.map((i) => {
-                const { accountId, accountName, balance } = i;
-                return {
-                  accountId,
-                  advanceName: accountName,
-                  withdrawAmount: balance,
-                };
-              }),
-            },
-            'withdraw'
-          );
-          setTimeout(async () => {
-            this.$message.success('退余额成功');
-            await this.getTableData();
-            this.handleClick('cancel');
-          }, 1000);
-        } catch (error) {
-          console.log(error);
+        const { chargeObjectId, chargeObjectType, customerId, customerType, projectId } = this.detailData;
+        await fetch(
+          {
+            chargeObjectId,
+            chargeObjectType,
+            customerId,
+            customerType,
+            projectId,
+            remark: this.formData.data.remark,
+            details: [this.formData.data],
+          },
+          'withdraw'
+        );
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'accountId':
+            this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
+            this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter((i) => i.accountId !== val);
+            if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
+            this.formData.data[`${this.currentDialogType}Amount`] &&
+              this.formData.ref.validateField(`${this.currentDialogType}Amount`);
+            break;
+          default:
+            break;
         }
+      },
+      openDialog(type) {
+        this.currentDialogType = type;
+        this.dialogVisibleRefund = true;
+        this.$set(this.formData, 'fieldList', [...FIELD_LIST_REFUND.commonFieldList, ...FIELD_LIST_REFUND[`${type}FieldList`]]);
+        this.formData.data.accountId = this.currentRow.accountId;
+        this.formData.data.balance = this.currentRow.balance;
+        this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter(
+          (i) => i.accountId !== this.currentRow.accountId
+        );
       },
     },
   };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   .dialogReceivableDetail {
     &-table {
       background: #f9f9f9;
@@ -243,6 +390,7 @@
     &-foot {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       border: 1px solid #dddddd;
       border-top: 0px solid #dddddd;
       padding: 15px 10px;
