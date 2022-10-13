@@ -57,6 +57,7 @@
 
     mounted() {
       sendObj('handleParentTable', this.handleParentTable);
+      sendObj('vm', this);
     },
 
     watch: {

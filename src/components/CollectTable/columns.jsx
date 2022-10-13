@@ -1,5 +1,3 @@
-import Big from 'big.js';
-
 let obj = {};
 export const sendObj = (name, val) => {
   obj[name] = val
@@ -21,10 +19,10 @@ const bothChange = (checked, row, nextRow) => {
 const getFeeStatusStr = (paying, pending, key) => {
   let status = '';
   let text = '';
-  if (Big(paying).toNumber()) {
+  if (obj.vm.Big(paying).toNumber()) {
     status = 'success';
     text = '支付中';
-  } else if (!Big(paying).toNumber() && !Big(pending).toNumber()) {
+  } else if (!obj.vm.Big(paying).toNumber() && !obj.vm.Big(pending).toNumber()) {
     status = 'success';
     text = '已缴';
   } else {
@@ -163,7 +161,7 @@ export const columnsDetail = [
       <span>
         {
           row.lineType === '基本费'
-          ? Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
+          ? obj.vm.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
           : row.penalDeductionAmount 
         }
       </span>
@@ -178,7 +176,7 @@ export const columnsDetail = [
         {
           row.lineType === '基本费'
           ? row.productPayableAmount
-          : Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)
+          : obj.vm.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)
         }
       </span>
   },
