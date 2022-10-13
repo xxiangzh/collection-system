@@ -1,4 +1,4 @@
-import { mapActions } from 'vuex';
+import { mapActions, mapState } from 'vuex';
 import { Loading } from 'element-ui';
 import dayjs from 'dayjs';
 import { useProject } from '@/hooks/event/useProject';
@@ -28,6 +28,7 @@ export default {
         parkProduct: [], // 停车收费项
         parkSpace: {}, // 车场
         payMonthNum: getPayMonthNum(),
+        businessCodeNum: [],
       },
       formData: {
         ref: null,
@@ -37,6 +38,14 @@ export default {
       },
       qrLoading: false,
     };
+  },
+  computed: {
+    ...mapState({
+      businessCodeEnums: (state) => state.dictionary.businessCodeEnums,
+    }),
+  },
+  created() {
+    this.listTypeInfo.businessCodeNum = this.businessCodeEnums;
   },
   methods: {
     ...mapActions('selects', ['getSelectData']),
@@ -87,6 +96,22 @@ export default {
             this.form.quantity = '';
             this.form.amount = '';
             this.form.renewalPeriod = '';
+          });
+
+      key === 'customerInfo' &&
+        Api.req({ plateNo: this.form.plateNo, projectId: this.form.projectId }, 'getCarSpace')
+          .then(({ data }) => {
+            this.form.customerName = data?.[0].customerName;
+            this.form.customerType =
+              data?.[0].customerType === 'OWNER' ? '业主' : data?.[0].customerType === 'RENTER' ? '业主' : '';
+            this.form.customerMobile = data?.[0].customerMobile;
+            this.form.fullName = data?.[0].fullName;
+          })
+          .catch(() => {
+            this.form.customerName = '';
+            this.form.customerType = '';
+            this.form.customerMobile = '';
+            this.form.fullName = '';
           });
     },
 

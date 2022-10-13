@@ -133,12 +133,12 @@
           if (!val) return;
           this.columns = [...columnsObj.COLUMNS];
           switch (val) {
-            // case 'SHTYPE03': // 按户分摊"
-            // case 'SHTYPE02': // 按系数分摊
+            // case 'HOUSE': // 按户分摊"
+            // case 'WEIGHT': // 按系数分摊
             //   this.columns = [...columnsObj.COLUMNS];
             //   break;
 
-            case 'SHTYPE01': // 按面积分摊
+            case 'AREA': // 按面积分摊
               const areaItem = {
                 label: '建筑面积',
                 prop: 'buildArea',
@@ -146,7 +146,7 @@
               };
               this.columns.splice(3, 0, areaItem);
               break;
-            case 'SHTYPE04': // 按户表用量分摊
+            case 'METER_USAGE': // 按户表用量分摊
               const useAgeItem = {
                 label: '用量',
                 prop: 'useQuantity',

@@ -52,3 +52,65 @@ export const FIELD_LIST = [
   //   },
   // },
 ];
+
+export const FIELD_LIST_REFUND = [
+  {
+    label: '物业项目',
+    value: 'projectName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收款单据号',
+    value: 'chargeSerialNo',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productNames',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '退款金额',
+    value: 'amounts',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '退款方式',
+    value: 'refundWay',
+    type: 'select',
+    list: 'refundWayList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+  },
+];

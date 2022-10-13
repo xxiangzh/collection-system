@@ -9,6 +9,8 @@
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <dialog-record v-if="dialogRecordData.show" v-model="dialogRecordData.show" />
     <dialog-month-pay v-if="dialogMonthData.show" v-model="dialogMonthData.show" />
+    <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data" />
+    <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
   </div>
 </template>
 
@@ -21,6 +23,8 @@
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRecord from './component/DialogRecord.vue';
   import DialogMonthPay from './component/DialogMonthPay.vue';
+  import DialogMark from './component/DialogMark.vue';
+  import DialogRefund from './component/DialogRefund.vue';
   import { setRed } from '@/api/common';
 
   export default {
@@ -33,6 +37,8 @@
       DialogCheck,
       DialogRecord,
       DialogMonthPay,
+      DialogMark,
+      DialogRefund,
     },
     data() {
       return {
@@ -54,6 +60,14 @@
           data: {},
         },
         detailVisible: false,
+        dialogMarkData: {
+          show: false,
+          data: {},
+        },
+        dialogRefundData: {
+          show: false,
+          data: {},
+        },
       };
     },
     methods: {
@@ -164,6 +178,14 @@
             break;
           case 'monthCardPay':
             this.dialogMonthData.show = true;
+            break;
+          case 'update':
+            this.dialogMarkData.show = true;
+            this.dialogMarkData.data = { ...value };
+            break;
+          case 'refund':
+            this.dialogRefundData.show = true;
+            this.dialogRefundData.data = { ...value };
             break;
           default:
             break;

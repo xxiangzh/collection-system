@@ -13,6 +13,7 @@
     <dialog-new v-if="dialogNewShow" v-model="dialogNewShow"></dialog-new>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
+    <dialog-mark v-if="dialogMarkShow" v-model="dialogMarkShow" :dialogData="rowData"></dialog-mark>
   </div>
 </template>
 
@@ -28,6 +29,7 @@
   import pageOperation from './component/Operation.vue';
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
+  import DialogMark from './component/DialogMark.vue';
 
   export default {
     components: {
@@ -35,12 +37,14 @@
       DialogNew,
       DialogRefund,
       pageOperation,
+      DialogMark,
     },
     data() {
       return {
         dialogNewShow: false,
         dialogRefundShow: false,
         dialogRedShow: false,
+        dialogMarkShow: false,
         rowData: null,
         dialogLogData: {
           show: false,
@@ -105,6 +109,10 @@
               typeName: 'view-charge-odd-detail',
               width: '1200px',
             };
+            break;
+          case 'update':
+            this.rowData = { ...row };
+            this.dialogMarkShow = true;
             break;
           default:
             break;

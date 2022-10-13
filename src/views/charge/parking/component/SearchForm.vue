@@ -19,6 +19,7 @@
         listTypeInfo: {
           // parkingTypeList: [],
           payingChannelList: [],
+          businessCodeList: [],
           approveList: [],
         },
         formData: {
@@ -57,6 +58,20 @@
               value: 'payChannel',
               type: 'select',
               list: 'payingChannelList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '缴费类型',
+              value: 'businessCode',
+              type: 'select',
+              list: 'businessCodeList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -121,6 +136,7 @@
       async init() {
         // this.getParkProduct();
         this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.businessCodeList = await useDictionary('PKBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');

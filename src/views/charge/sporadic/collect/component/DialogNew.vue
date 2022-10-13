@@ -112,6 +112,7 @@
             payChannel: '', // 支付方式
             projectId: useProject().projectId,
             chargeAmount: 0, // 收款总金额
+            yuejieyuefen: new Date(),
           },
           rules: {},
           fieldList: FIELD_DIALOG_LIST,

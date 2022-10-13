@@ -1,0 +1,97 @@
+<template>
+  <el-dialog
+    title="退款"
+    @close="handleCancel"
+    lock-scroll
+    class="normal-dialog page"
+    :visible.sync="dialogVisible"
+    width="800px"
+  >
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      label-width="100px"
+      inline
+    >
+    </elm-form>
+    <span slot="footer">
+      <el-button type="primary" @click="handleSave" v-preventReClick>退款</el-button>
+      <el-button @click="handleCancel">取 消</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapState, mapActions } from 'vuex';
+  import { FIELD_LIST_REFUND } from '../constant/fields.jsx';
+  import { formatTime } from '@/utils/util.js';
+  import mixins from './mixins';
+
+  export default {
+    mixins: [mixins],
+    props: {
+      dialogData: {
+        type: Object,
+        defalut: null,
+      },
+    },
+    computed: {
+      ...mapState('user', ['userData']),
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        form: {
+          refundType: '-',
+          operatorTime: formatTime(new Date(), '{y}-{m}-{d}'),
+          refundStatus: '未确认状态',
+        },
+        formData: {
+          fieldList: FIELD_LIST_REFUND,
+        },
+      };
+    },
+    created() {
+      this.form = {
+        ...this.dialogData,
+        ...this.form,
+        ...{ operator: this.userData.userName, closeMonth: formatTime(this.dialogData.closeMonth, '{y}-{m}') },
+      };
+      for (const key in this.form) {
+        if (this.form[key] === null || this.form[key] === '') {
+          this.form[key] = '-';
+        }
+      }
+    },
+    methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
+      // 处理表单点击事件
+      async handleSave() {
+        this.formData.ref.validate(async (valid) => {
+          if (valid) {
+            const params = {
+              refundAmount: this.form.refundAmount,
+              chargeSerialNo: this.form.no,
+              projectId: this.form.projectId,
+            };
+            await this.handleUpdate({
+              params,
+              text: '退款成功',
+            });
+            this.$emit('input', false);
+          }
+        });
+      },
+    },
+  };
+</script>
+
+<style lang="scss" scoped>
+  .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
+    text-align: center;
+  }
+</style>

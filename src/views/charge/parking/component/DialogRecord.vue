@@ -5,8 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
-    top="30px"
+    width="800px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -15,8 +14,10 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="110px"
       @handleClick="handleClick"
+      @handleEvent="handleChange"
+      inline
     />
     <dialog-pay-confirm
       v-model="dialogPayShow"
@@ -69,8 +70,16 @@
       this.init('parkSpace');
     },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
+      handleChange(evName) {
+        switch (evName) {
+          case 'plateNo':
+            this.init('customerInfo');
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -91,3 +100,8 @@
     },
   };
 </script>
+<style scoped>
+  .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
+    text-align: center;
+  }
+</style>

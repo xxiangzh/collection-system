@@ -125,6 +125,12 @@ export default {
       render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
     },
     {
+      label: '业务月份',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{formatTime(row.chargeTime, '{y}-{m}')}</span>,
+    },
+    {
       label: '备注',
       minWidth: 120,
       render: (h, { row }) => <span>{row.remark || '-'}</span>,
@@ -132,7 +138,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 140,
+      minWidth: 200,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
@@ -154,7 +160,9 @@ export default {
             >
               退款
             </el-button>
-
+            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+              修改备注
+            </el-button>
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>

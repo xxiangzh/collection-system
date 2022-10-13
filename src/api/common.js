@@ -114,3 +114,11 @@ export async function normalNoticeBatchPrint(data, conf) {
     ...conf,
   });
 }
+
+export async function handleMark(data) {
+  return request({
+    url: `${base}/chr/charge/modifySerialRemark`,
+    method: 'post',
+    data,
+  });
+}

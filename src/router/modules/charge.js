@@ -59,6 +59,16 @@ export default [
             },
           },
           {
+            path: '/charge/sporadic/deposit',
+            component: () => import('@/views/charge/sporadic/deposit/index.vue'),
+            meta: {
+              title: '押金列表',
+              typeName: 'charge-sporadic-deposit',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
             path: '/charge/sporadic/refund',
             component: () => import('@/views/charge/sporadic/refund/index.vue'),
             meta: {

@@ -140,7 +140,7 @@
         // 其余的单元格使用默认行为
         return '';
       },
-      loadContentMethod({ row }) {
+      loadContentMethod() {
         /* 
           两种方式实现：
             1、需要展开的数据和分页数据一起返回,直接在jsx的render函数生成

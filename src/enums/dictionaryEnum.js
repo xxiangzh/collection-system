@@ -247,4 +247,14 @@ export default {
     state: 'paywayEnums',
     option: {},
   },
+  PKBZCD: {
+    commit: 'SET_PKBZCD_TYPE',
+    state: 'businessCodeEnums',
+    option: {},
+  },
+  RFDWY: {
+    commit: 'SET_RFDWY_TYPE',
+    state: 'refundWayEnums',
+    option: {},
+  },
 };
