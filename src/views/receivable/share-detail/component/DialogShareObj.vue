@@ -41,7 +41,7 @@
     watch: {
       'updateRow.shareRuleType': {
         handler(val) {
-          if (val === 'SHTYPE04') {
+          if (val === 'METER_USAGE') {
             // 指定项目用量
             this.columns = COLUMNS_PROJECT;
           } else {

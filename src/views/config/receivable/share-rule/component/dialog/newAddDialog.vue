@@ -170,7 +170,7 @@
       handleItemShow(value) {
         FIELD_LIST.forEach((item) => {
           if (item.value === 'productChargeId') {
-            item.show = value === 'SHTYPE04';
+            item.show = value === 'METER_USAGE';
           }
         });
       },

@@ -100,7 +100,7 @@
       'updateRow.shareRuleType': {
         handler(val) {
           switch (val) {
-            case 'SHTYPE04': // 按户表用量分摊
+            case 'METER_USAGE': // 按户表用量分摊
               this.columns = COLUMNS_USAGE_ADD;
               break;
             default:
