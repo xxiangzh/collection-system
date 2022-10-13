@@ -38,7 +38,6 @@
 </template>
 
 <script lang="jsx">
-  import Big from 'big.js';
   import DialogVoucherSplit from './DialogVoucherSplit.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import Api from '../service/api';
@@ -194,8 +193,8 @@
         Api.baseApi({ serialNoList: [this.updateRow.no] }, 'charge-list').then((res) => {
           this.tableData = res.data.map((i) => ({
             ...i,
-            residueAmount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
-            amount: Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
+            residueAmount: this.Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
+            amount: this.Big(i.totalPaidAmount).minus(i.invoicedAmount).toNumber(),
           }));
           this.$nextTick(() => {
             this.handleSelectAll();

@@ -156,7 +156,6 @@
 </template>
 
 <script lang="jsx">
-  import Big from 'big.js';
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import Api from '../service/api';
@@ -266,7 +265,7 @@
           case 'save':
             this.$refs.ruleForm.validate(async (valid) => {
               if (valid) {
-                const sum = this.form.columns.reduce((t, i) => t.add(i.amount), Big(0)).toNumber();
+                const sum = this.form.columns.reduce((t, i) => t.add(i.amount), this.Big(0)).toNumber();
                 if (sum > this.updateRow.residueAmount) {
                   this.$message.error(`拆分金额相加不可大于${this.updateRow.residueAmount}`);
                   return false;

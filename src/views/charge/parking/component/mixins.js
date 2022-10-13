@@ -1,6 +1,5 @@
 import { mapActions } from 'vuex';
 import { Loading } from 'element-ui';
-import Big from 'big.js';
 import dayjs from 'dayjs';
 import { useProject } from '@/hooks/event/useProject';
 import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -93,7 +92,7 @@ export default {
 
     countAmount() {
       if (this.form.quantity && this.form.cardCost) {
-        this.form.amount = Big(this.form.cardCost).times(this.form.quantity).toNumber();
+        this.form.amount = this.Big(this.form.cardCost).times(this.form.quantity).toNumber();
         let startDate = '';
         let endDate = '';
         if (this.form.cycleEndTime) {
