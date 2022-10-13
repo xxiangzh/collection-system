@@ -331,7 +331,10 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
     str = 1 + formatArr[2];
   }
   // 完整输出
-  return { y, m, d, str };
+  return {
+    y, m, d, str,
+    dayCount: parseInt((end.getTime() - begin.getTime()) / (1000 * 60 * 60 * 24) + 1)
+  };
 }
 
 /**

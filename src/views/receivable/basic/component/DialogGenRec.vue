@@ -48,10 +48,12 @@
                       end-placeholder="结束日期"
                       value-format="yyyy-MM-dd"
                       :clearable="false"
+                      :picker-options="currentMonthPickOption"
                       @change="
                         (val) => {
                           form.chargeProducts[index].periodStartDate = val[0];
                           form.chargeProducts[index].periodEndDate = val[1];
+                          proportionalCal(form.chargeProducts[index].autoRatio, index)
                         }
                       "
                     />
@@ -88,10 +90,12 @@
                         end-placeholder="结束日期"
                         value-format="yyyy-MM-dd"
                         :clearable="false"
+                        :picker-options="currentMonthPickOption"
                         @change="
                           (val) => {
                             form.chargeProducts[index].periodStartDate = val[0];
                             form.chargeProducts[index].periodEndDate = val[1];
+                            proportionalCal(form.chargeProducts[index].autoRatio, index)
                           }
                         "
                       />
@@ -102,6 +106,7 @@
                       style="margin-left: 8px"
                       v-model="form.chargeProducts[index].autoRatio"
                       @change="(v) => proportionalCal(v, index)"
+                      :disabled="form.chargeProducts[index].periodDate.length === 0"
                     >
                       <span>按实际天数计算</span>
                       <span style="font-size: 12px">
@@ -129,7 +134,7 @@
 <script lang="jsx">
   import { Loading } from 'element-ui';
   import { mapActions } from 'vuex';
-  import { formatPrice } from '@/utils/util';
+  import { formatPrice, diffDate } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -180,6 +185,14 @@
             },
           ],
         },
+        currentMonthPickOption: {
+          disabledDate: (time) => {
+            return (
+              new Date(time).getFullYear() !== new Date().getFullYear() ||
+              new Date(time).getMonth() !== new Date().getMonth()
+            );
+          },
+        }
       };
     },
     watch: {
@@ -206,16 +219,15 @@
       // 按天数计算
       proportionalCal(val, index) {
         if (val) {
-          const periodStartDate = new Date(this.form.chargeProducts[index].periodStartDate || this.form.startTime);
-          const endTime = new Date(this.form.endTime);
-          const startTime = new Date(this.form.startTime);
-          const days = new Date(startTime.getFullYear(), startTime.getMonth() + 1, 0).getDate();
-          const dayNum =
-            endTime.getFullYear() === periodStartDate.getFullYear() && endTime.getMonth() === periodStartDate.getMonth()
-              ? Number(endTime.getDate() - periodStartDate.getDate() + 1)
-              : 0;
+          const { periodStartDate, periodEndDate } = this.form.chargeProducts[index]
+          const days = new Date(
+            new Date().getFullYear(),
+            new Date().getMonth() + 1,
+            0
+          ).getDate();
+          const { dayCount } = diffDate(periodStartDate, periodEndDate)
           this.form.chargeProducts[index].amountNew =
-            dayNum < 0 ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayNum) / days, 2);
+            dayCount > days ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayCount) / days, 2);
         } else {
           this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }
