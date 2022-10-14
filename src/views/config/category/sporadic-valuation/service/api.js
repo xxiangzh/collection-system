@@ -16,7 +16,7 @@ const urls = {
   handleAddProject: 'cal/fee/odd/product/relation/save',
   handleUpdateProject: 'cal/fee/odd/product/relation/update',
   handleDeleteProject: 'cal/fee/odd/product/relation/batchDelete',
-  getLinkProjectList: 'cal/fee/odd/product/relation/relationList',
+  getLinkProjectList: 'cal/fee/odd/product/relation/list',
 };
 
 export default {
