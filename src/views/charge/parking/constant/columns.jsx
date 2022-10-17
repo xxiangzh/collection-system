@@ -154,7 +154,7 @@ export default {
             <el-button type="text" size="medium" disabled={row.checkStatus !== 'APPROVED'} {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
               退款
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
+            <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
               红冲
             </el-button>
             <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
