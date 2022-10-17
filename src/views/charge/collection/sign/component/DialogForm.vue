@@ -132,8 +132,7 @@
           case 'chargeObjectId':
             this.form.customerName = '';
             this.form.certNo = '';
-            const { data: customerArr } = await Api.coreApi(this.listTypeInfo.spaceList[value], 'getCustomers');
-            this.listTypeInfo.customerNameList = customerArr;
+            this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
             await this.getCollectionProductList(value);
             this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);

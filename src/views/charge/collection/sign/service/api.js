@@ -9,7 +9,6 @@ const urls = {
   cancel: 'chr/collectioncontract/removeHouse',
   getVerifyCode: 'chr/charge/verify/getVerifyCode',
   collectionProductList: 'fee/product/relation/product/list/collection',
-  getCustomers: '/spc/space/getCustomers',
 };
 
 export default {

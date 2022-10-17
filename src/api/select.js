@@ -355,9 +355,9 @@ export default {
   },
 
   // 获取客户信息列表
-  getCustomers(data) {
+  getCustomerDetails(data) {
     return request({
-      url: `${core}/spc/space/getCustomers`,
+      url: `${core}/spc/space/getCustomerDetails`,
       method: 'post',
       data: data || null,
     });

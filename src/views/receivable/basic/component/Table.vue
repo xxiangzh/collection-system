@@ -194,7 +194,7 @@
       },
       async getCustomerDetail(row) {
         const data = await this.getSelectData({
-          apiName: 'getCustomers',
+          apiName: 'getCustomerDetails',
           format: false,
           params: {
             id: row.chargeObjectId,
