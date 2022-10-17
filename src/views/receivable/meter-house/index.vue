@@ -86,13 +86,6 @@
             // this.$router.push({ path: '/receivable/meter/house/import', query: { tableData: JSON.stringify(dataList) } });
             break;
           case 'exportTemplate':
-            if (
-              new Date(params.receivableMonth).getMonth() !== new Date().getMonth() &&
-              new Date(params.receivableMonth).getMonth() !== new Date().getMonth() + 1
-            ) {
-              this.$message.error('只能下载当前月和下个月的模板');
-              return;
-            }
             this.exportTemplate(params);
             break;
           case 'export':
