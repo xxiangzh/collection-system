@@ -68,7 +68,6 @@
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
           amount: '',
-          receivableAmount: undefined,
           currentPeriodUsage: '',
           readingStatus: '4',
         },
@@ -118,18 +117,6 @@
                 value: 'amount',
                 type: 'input',
                 el: {
-                  disabled: true,
-                },
-              },
-              {
-                label: '应收金额',
-                value: 'receivableAmount',
-                type: 'inputNumber',
-                el: {
-                  precision: 2,
-                  controls: false,
-                  min: 0,
-                  placeholder: '请输入应收金额',
                   disabled: true,
                 },
               },
@@ -195,7 +182,6 @@
             // 计算金额
             this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
             this.form.amount = await calProductAmount(this.form);
-            this.form.receivableAmount = this.form.amount;
             break;
           default:
             break;
