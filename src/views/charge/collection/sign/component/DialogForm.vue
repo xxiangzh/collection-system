@@ -218,7 +218,7 @@
           params: { projectId: this.form.projectId, isOnlyHouse: true, name },
           isCancel: true,
           keepRest: true,
-          alias: { label: 'fullName', value: 'id' },
+          alias: { label: 'fullName', value: 'sourceId' },
         });
         _item.el.loading = false;
       },

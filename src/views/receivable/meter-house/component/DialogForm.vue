@@ -177,7 +177,7 @@
                 break;
               case 'roomNo':
                 this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
-                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.id;
+                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
