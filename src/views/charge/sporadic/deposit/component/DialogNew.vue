@@ -16,6 +16,7 @@
         :field-list="formData.fieldList"
         :list-type-info="listTypeInfo"
         :rules="formData.rules"
+        @handleEvent="handleEvent"
       >
         <template v-slot:form-customerName>
           <div v-if="formData.data.customerName"
@@ -353,6 +354,16 @@
           return el;
         });
         this.changeAmount();
+      },
+
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'businessMonth':
+            this.formData.data.businessMonth = `${val}-01`;
+            break;
+          default:
+            break;
+        }
       },
 
       // 处理表单点击事件
