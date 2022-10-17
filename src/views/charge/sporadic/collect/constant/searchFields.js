@@ -50,6 +50,7 @@ export const FIELD_LIST = [
     value: 'businessMonth',
     type: 'date',
     hidden: true,
+    event: 'businessMonth',
     el: {
       clearable: true,
       type: 'month',
@@ -94,6 +95,7 @@ export const FIELD_DIALOG_LIST = [
     value: 'businessMonth',
     type: 'date',
     required: true,
+    event: 'businessMonth',
     el: {
       clearable: true,
       type: 'month',
