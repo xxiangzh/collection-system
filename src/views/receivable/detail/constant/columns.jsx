@@ -58,6 +58,12 @@ export const COLUMNS = [
     },
   },
   {
+    label: '计费月份',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
+  },
+  {
     label: '应收月份',
     width: 120,
     showOverflowTooltip: true,
