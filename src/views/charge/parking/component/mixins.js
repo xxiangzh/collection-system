@@ -103,7 +103,7 @@ export default {
           .then(({ data }) => {
             this.form.customerName = data?.[0].customerName;
             this.form.customerType =
-              data?.[0].customerType === 'OWNER' ? '业主' : data?.[0].customerType === 'RENTER' ? '业主' : '';
+              data?.[0]?.customers[0].type === 'OWNER' ? '业主' : data?.[0]?.customers[0].type === 'RENTER' ? '业主' : '';
             this.form.customerMobile = data?.[0].customerMobile;
             this.form.fullName = data?.[0].fullName;
           })
