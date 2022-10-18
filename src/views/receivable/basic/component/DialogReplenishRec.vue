@@ -31,6 +31,11 @@
           :type="`${recWayList[form.recWay].rangeType}range`"
           :start-placeholder="`开始${recWayList[form.recWay].label}`"
           :end-placeholder="`结束${recWayList[form.recWay].label}`"
+          :picker-options="{
+            disabledDate: (time) => {
+              return time.getTime() > Date.now();
+            },
+          }"
           @change="
             (val) => {
               form[`start${recWayList[form.recWay].value}`] = val[0];

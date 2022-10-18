@@ -121,6 +121,11 @@
                 start-placeholder={`开始${this.recWayList[row.cycle]?.label || '日期'}`}
                 end-placeholder={`结束${this.recWayList[row.cycle]?.label || '日期'}`}
                 value-format="yyyy-MM-dd"
+                picker-options={{
+                  disabledDate: (time) => {
+                    return time.getTime() < Date.now();
+                  },
+                }}
                 onInput={(val) => {
                   row.startTime = val[0];
                   row.endTime = val[1];
