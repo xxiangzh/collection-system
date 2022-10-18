@@ -123,7 +123,7 @@
                 value-format="yyyy-MM-dd"
                 picker-options={{
                   disabledDate: (time) => {
-                    return time.getTime() < Date.now();
+                    return time.getTime() < Date.now() - 86400000;
                   },
                 }}
                 onInput={(val) => {
