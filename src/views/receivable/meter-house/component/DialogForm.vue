@@ -68,6 +68,7 @@
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
           amount: '',
+          receivableAmount: undefined,
           currentPeriodUsage: '',
           readingStatus: '4',
         },
@@ -117,6 +118,18 @@
                 value: 'amount',
                 type: 'input',
                 el: {
+                  disabled: true,
+                },
+              },
+              {
+                label: '应收金额',
+                value: 'receivableAmount',
+                type: 'inputNumber',
+                el: {
+                  precision: 2,
+                  controls: false,
+                  min: 0,
+                  placeholder: '请输入应收金额',
                   disabled: true,
                 },
               },
@@ -182,6 +195,7 @@
             // 计算金额
             this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
             this.form.amount = await calProductAmount(this.form);
+            this.form.receivableAmount = this.form.amount;
             break;
           default:
             break;
@@ -196,18 +210,23 @@
             }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const paramsForm = {
+                  ...this.form,
+                  receivableAmount: null,
+                };
                 const { costWarnThreshold, priorPeriodReading, currentPeriodReading } = this.form;
                 const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
                   this.form.currentPeriodUsage = this.Big(currentPeriodReading).minus(priorPeriodReading).toNumber();
-                  isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', this.form));
+                  paramsForm.currentPeriodUsage = this.form.currentPeriodUsage;
+                  isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', paramsForm));
                 } else {
                   switch (this.updateRow.type) {
                     case 'create':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: this.form }));
+                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: paramsForm }));
                       break;
                     case 'edit':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: this.form }));
+                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: paramsForm }));
                       break;
                     default:
                       break;

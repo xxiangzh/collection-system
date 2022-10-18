@@ -115,6 +115,11 @@
             showOverflowTooltip: true,
           },
           {
+            label: '应收金额',
+            prop: 'receivableAmount',
+            showOverflowTooltip: true,
+          },
+          {
             label: '应收月份',
             prop: 'receivableMonth',
             showOverflowTooltip: true,
