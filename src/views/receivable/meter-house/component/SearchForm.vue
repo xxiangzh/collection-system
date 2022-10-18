@@ -194,7 +194,7 @@
           });
           // 收费项默认第一个
           const feeIds = Object.keys(this.listTypeList.feeList);
-          this.formData.data.productId = feeIds.length ? feeIds[0] : '';
+          !feeIds.includes(this.formData.data.productId) && (this.formData.data.productId = feeIds.length ? feeIds[0] : '');
           this.handleEvent('productId', this.formData.data.productId);
           resolve(true);
         });
