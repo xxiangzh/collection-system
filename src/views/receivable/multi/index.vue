@@ -6,7 +6,11 @@
       <page-table @action="handleEvent" />
     </div>
     <!-- 预收余额 -->
-    <dialog-advance-balance :dialogData="dialogAdvanceBalanceData" />
+    <dialog-advance-balance
+      :updateRow="dialogAdvanceBalanceData.data"
+      v-model="dialogAdvanceBalanceData.show"
+      v-if="dialogAdvanceBalanceData.show"
+    />
     <!-- 收预收款 -->
     <dialog-advance-pay
       v-if="dialogAdvancePayData.show"

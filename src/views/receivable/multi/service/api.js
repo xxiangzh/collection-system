@@ -17,6 +17,7 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   // 预收余额退款
   withdraw: 'chr/advanceaccount/withdraw/contract',
+  transfer: 'chr/advanceaccount/transfer',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
   // 反冲

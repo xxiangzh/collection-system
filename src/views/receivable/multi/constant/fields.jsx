@@ -178,42 +178,79 @@ export const FIELD_LIST_LIQUIDATED = [
 ];
 
 // 预收退款
-export const FIELD_LIST_REFUND = [
-  {
-    label: '余额账户',
-    value: 'projectName',
-    type: 'input',
-    el: {
-      disabled: true,
+export const FIELD_LIST_REFUND = {
+  commonFieldList: [
+    {
+      label: '预收账户',
+      value: 'accountId',
+      type: 'select',
+      list: 'accountIdList',
+      defaultProps: {
+        label: 'accountName',
+        value: 'accountId',
+      },
+      required: true,
+      event: 'accountId',
     },
-  },
-  {
-    label: '余额',
-    value: 'projectName',
-    type: 'input',
-    el: {
-      disabled: true,
+    {
+      label: '账户余额',
+      value: 'balance',
+      type: 'input',
+      required: true,
+      el: {
+        disabled: true,
+      },
     },
-  },
-  {
-    label: '退款金额',
-    value: 'projectName',
-    required: true,
-    type: 'inputNumber',
-    el: {
-      clearable: true,
-      precision: 2,
-      controls: false,
-      placeholder: '请输入退款金额',
+  ],
+  transferFieldList: [
+    {
+      label: '转预收账户',
+      value: 'toAccountId',
+      type: 'select',
+      list: 'toAccountIdList',
+      required: true,
+      defaultProps: {
+        label: 'accountName',
+        value: 'accountId',
+      },
+      required: true,
+      event: 'toAccountId',
     },
-  },
-  {
-    label: '备注',
-    value: 'projectName',
-    type: 'input',
-    el: {
-      clearable: true,
-      type: 'textarea',
+    {
+      label: '转移金额',
+      value: 'transferAmount',
+      required: true,
+      type: 'inputNumber',
+      el: {
+        precision: 2,
+        controls: false,
+        placeholder: '请输入转移金额',
+        clearable: true,
+      },
     },
-  },
-];
+  ],
+  withdrawFieldList: [
+    {
+      label: '退款金额',
+      value: 'withdrawAmount',
+      required: true,
+      type: 'inputNumber',
+      el: {
+        precision: 2,
+        controls: false,
+        placeholder: '请输入退款金额',
+        clearable: true,
+      },
+    },
+    {
+      label: '备注',
+      value: 'remark',
+      type: 'input',
+      el: {
+        type: 'textarea',
+        clearable: true,
+      },
+    },
+  ],
+};
+
