@@ -24,7 +24,7 @@
           <el-radio v-for="item in recWayList" :key="item.value" :label="item.value"> 按{{ item.label }}生成 </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item prop="recRange" :label="`应收${recWayList[form.recWay].label}`">
+      <el-form-item prop="recRange" :label="`计费${recWayList[form.recWay].label}`">
         <el-date-picker
           :clearable="false"
           v-model="form.recRange"
