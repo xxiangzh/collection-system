@@ -153,4 +153,32 @@ export default {
       },
     },
   ],
+  falsify: [
+    {
+      path: '/receivable/falsify/detail',
+      meta: {
+        title: '违约金明细',
+      },
+    },
+    {
+      path: '/receivable/falsify/record',
+      meta: {
+        title: '调整记录',
+      },
+    },
+  ],
+  adjust: [
+    {
+      path: '/receivable/adjust/detail',
+      meta: {
+        title: '应收调整',
+      },
+    },
+    {
+      path: '/receivable/adjust/record',
+      meta: {
+        title: '调整记录',
+      },
+    },
+  ],
 };
