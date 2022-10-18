@@ -31,6 +31,11 @@ const urls = {
   mutiContract: 'contract/common/overView2/prductList/mutiContract',
   // 多经提前生成应收
   contractCreate: 'receivable/future/contract-create',
+  // 所有合同列表
+  multiList: 'contract/multi/list',
+  rentList: 'contract/rent/list',
+  // 套打
+  contractnoticebatchprint: 'contractnoticebatchprint',
 };
 
 export default {

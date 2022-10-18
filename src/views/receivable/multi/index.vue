@@ -18,7 +18,13 @@
     <!-- 通知单 -->
     <DialogPreview :dialogData="previewData" />
     <!-- 提前生成应收 -->
-    <DialogBeforehandRec :dialogData="dialogBeforehandRecData" v-model="dialogBeforehandRecData.show" v-if="dialogBeforehandRecData.show"/>
+    <DialogBeforehandRec
+      :dialogData="dialogBeforehandRecData"
+      v-model="dialogBeforehandRecData.show"
+      v-if="dialogBeforehandRecData.show"
+    />
+    <!-- 套打 -->
+    <DialogPrint :dialogData="dialogPrintData" v-model="dialogPrintData.show" v-if="dialogPrintData.show" />
   </div>
 </template>
 
@@ -31,6 +37,7 @@
   import DialogAdvancePay from './component/DialogAdvancePay.vue';
   import DialogPreview from './component/DialogPreview.vue';
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
+  import DialogPrint from './component/DialogPrint.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util';
   import { useProject } from '@/hooks/event/useProject';
@@ -44,7 +51,8 @@
       DialogAdvancePay,
       DialogPreview,
       pageOperation,
-      DialogBeforehandRec
+      DialogBeforehandRec,
+      DialogPrint,
     },
     data() {
       const dialogOBJ = {};
@@ -53,7 +61,8 @@
         'dialogDetailData',
         'dialogAdvancePayData',
         'previewData',
-        'dialogBeforehandRecData'
+        'dialogBeforehandRecData',
+        'dialogPrintData',
       ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
@@ -157,6 +166,12 @@
             break;
           // 套打
           case 'batchPrint':
+            this.dialogPrintData = {
+              type,
+              show: true,
+              data: value,
+              title: '套打',
+            };
             break;
           default:
             break;

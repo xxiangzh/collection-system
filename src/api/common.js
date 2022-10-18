@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-10-10 17:47:33
+ * @LastEditTime: 2022-10-18 10:40:08
  * @LastEditors: caihuijie
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -105,10 +105,20 @@ export async function setRed(data) {
   });
 }
 
-// 套打
+// 常规套打
 export async function normalNoticeBatchPrint(data, conf) {
   return request({
     url: `${base}/open/electronicreceipt/normalnoticebatchprint`,
+    method: 'post',
+    data,
+    ...conf,
+  });
+}
+
+// 多经套打
+export async function contractNoticeBatchPrint(data, conf) {
+  return request({
+    url: `${base}/open/electronicreceipt/contractnoticebatchprint`,
     method: 'post',
     data,
     ...conf,
