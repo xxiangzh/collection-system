@@ -27,37 +27,39 @@
                     <el-checkbox style="margin-right: 10px" @change="(val) => checkFeeItem(val, item)" />
                     {{ item.name }}
                   </template>
-                  <el-form-item
-                    inline
-                    :prop="`chargeProducts.${index}.amountNew`"
-                    :rules="checkList.includes(`${item.id}${item.subMeterNo}`) ? rules.amountNew : []"
-                  >
-                    <el-input type="text" style="width: 144px" disabled v-model="form.chargeProducts[index].amountNew" />
-                  </el-form-item>
-                  <el-button type="primary" plain style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
-                  <span style="margin: 0 15px 0 30px">计费日期</span>
-                  <el-form-item
-                    inline
-                    :prop="`chargeProducts.${index}.periodDate`"
-                    :rules="checkList.includes(`${item.id}${item.subMeterNo}`) ? rules.periodDate : []"
-                  >
-                    <el-date-picker
-                      v-model="form.chargeProducts[index].periodDate"
-                      type="daterange"
-                      start-placeholder="开始日期"
-                      end-placeholder="结束日期"
-                      value-format="yyyy-MM-dd"
-                      :clearable="false"
-                      :picker-options="currentMonthPickOption"
-                      @change="
-                        (val) => {
-                          form.chargeProducts[index].periodStartDate = val[0];
-                          form.chargeProducts[index].periodEndDate = val[1];
-                          proportionalCal(form.chargeProducts[index].autoRatio, index)
-                        }
-                      "
-                    />
-                  </el-form-item>
+                  <div style="display: flex; align-items: center">
+                    <el-form-item
+                      inline
+                      :prop="`chargeProducts.${index}.amountNew`"
+                      :rules="checkList.includes(`${item.id}${item.subMeterNo}`) ? rules.amountNew : []"
+                    >
+                      <el-input type="text" style="width: 144px" disabled v-model="form.chargeProducts[index].amountNew" />
+                      <el-button type="primary" plain style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
+                    </el-form-item>
+                    <span style="margin: 0 15px 0 30px">计费日期</span>
+                    <el-form-item
+                      inline
+                      :prop="`chargeProducts.${index}.periodDate`"
+                      :rules="checkList.includes(`${item.id}${item.subMeterNo}`) ? rules.periodDate : []"
+                    >
+                      <el-date-picker
+                        v-model="form.chargeProducts[index].periodDate"
+                        type="daterange"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期"
+                        value-format="yyyy-MM-dd"
+                        :clearable="false"
+                        :picker-options="currentMonthPickOption"
+                        @change="
+                          (val) => {
+                            form.chargeProducts[index].periodStartDate = val[0];
+                            form.chargeProducts[index].periodEndDate = val[1];
+                            proportionalCal(form.chargeProducts[index].autoRatio, index);
+                          }
+                        "
+                      />
+                    </el-form-item>
+                  </div>
                   <div v-if="item.subMeterNo" style="font-size: 12px; color: #aaa; line-height: 2">
                     仪表号：{{ item.subMeterNo }}
                   </div>
@@ -95,7 +97,7 @@
                           (val) => {
                             form.chargeProducts[index].periodStartDate = val[0];
                             form.chargeProducts[index].periodEndDate = val[1];
-                            proportionalCal(form.chargeProducts[index].autoRatio, index)
+                            proportionalCal(form.chargeProducts[index].autoRatio, index);
                           }
                         "
                       />
@@ -188,11 +190,10 @@
         currentMonthPickOption: {
           disabledDate: (time) => {
             return (
-              new Date(time).getFullYear() !== new Date().getFullYear() ||
-              new Date(time).getMonth() !== new Date().getMonth()
+              new Date(time).getFullYear() !== new Date().getFullYear() || new Date(time).getMonth() !== new Date().getMonth()
             );
           },
-        }
+        },
       };
     },
     watch: {
@@ -219,13 +220,9 @@
       // 按天数计算
       proportionalCal(val, index) {
         if (val) {
-          const { periodStartDate, periodEndDate } = this.form.chargeProducts[index]
-          const days = new Date(
-            new Date().getFullYear(),
-            new Date().getMonth() + 1,
-            0
-          ).getDate();
-          const { dayCount } = diffDate(periodStartDate, periodEndDate)
+          const { periodStartDate, periodEndDate } = this.form.chargeProducts[index];
+          const days = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+          const { dayCount } = diffDate(periodStartDate, periodEndDate);
           this.form.chargeProducts[index].amountNew =
             dayCount > days ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayCount) / days, 2);
         } else {
