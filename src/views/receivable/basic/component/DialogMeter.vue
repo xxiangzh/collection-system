@@ -173,7 +173,6 @@
               if (valid) {
                 const {
                   meterReadingId,
-                  endTime,
                   projectId,
                   buildingId,
                   chargeObjectId,
@@ -188,7 +187,6 @@
                 await fetch(
                   {
                     meterReadingId,
-                    endTime: !this.form.isDisabled ? endTime : '',
                     projectId,
                     buildingId,
                     chargeObjectId,
@@ -197,7 +195,7 @@
                     priorPeriodReading,
                     magnification,
                     amount,
-                    receivableMonth: this.form.isDisabled ? receivableMonth : '',
+                    receivableMonth,
                     currentPeriodReading: this.form.currentPeriodReadingNew,
                     currentPeriodUsage: this.form.usageNew,
                     receivableAmount: this.form.amountNew,

@@ -136,7 +136,7 @@
 <script lang="jsx">
   import { Loading } from 'element-ui';
   import { mapActions } from 'vuex';
-  import { formatPrice, diffDate } from '@/utils/util';
+  import { formatPrice, diffDate, formatTime } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -358,8 +358,14 @@
       adjustMeter(item) {
         if (!this.checkList.includes(`${item.id}${item.subMeterNo}`)) {
           this.$message.warning('请先勾选收费项');
+        } else if (item.periodDate.length === 0) {
+          this.$message.warning('请先选择计费日期');
         } else {
           this.dialogMeterShow = true;
+          const dateObj = {
+            year: new Date(item.periodDate[0]).getFullYear(),
+            month: new Date(item.periodDate[0]).getMonth(),
+          };
           this.uData = {
             ...this.form,
             ...this.updateRow,
@@ -367,6 +373,7 @@
             currentPeriodReadingNew: '',
             amountNew: '',
             usageNew: '',
+            receivableMonth: formatTime(new Date(dateObj.year, dateObj.month + 1, 1), '{y}-{m}-{d}'),
           };
         }
       },
