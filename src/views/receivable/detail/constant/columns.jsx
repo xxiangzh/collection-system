@@ -58,6 +58,12 @@ export const COLUMNS = [
     },
   },
   {
+    label: '计费周期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.generatePeriod || '-'}</span>,
+  },
+  {
     label: '计费月份',
     width: 120,
     showOverflowTooltip: true,
@@ -67,7 +73,13 @@ export const COLUMNS = [
     label: '应收月份',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.receivableDate || '-'}</span>,
+    render: (h, { row }) => <span>{row.receivableMonth || '-'}</span>,
+  },
+  {
+    label: '月结月份',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.closeMonth || '-'}</span>,
   },
   {
     label: '收费项',
@@ -93,6 +105,12 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.curAmount || '-'}</span>,
+  },
+  {
+    label: '备注',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.description || '-'}</span>,
   },
   // {
   //   label: '应收来源',
