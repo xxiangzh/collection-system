@@ -218,8 +218,7 @@
                 const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
                   this.form.currentPeriodUsage = this.Big(currentPeriodReading).minus(priorPeriodReading).toNumber();
-                  paramsForm.currentPeriodUsage = this.form.currentPeriodUsage;
-                  isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', paramsForm));
+                  isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', this.form));
                 } else {
                   switch (this.updateRow.type) {
                     case 'create':
