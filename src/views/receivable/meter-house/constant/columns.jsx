@@ -158,6 +158,12 @@ export const COLUMNS = [
             <el-button
               type="text"
               size="medium"
+              disabled={
+                new Date(row.receivableMonth).getFullYear() > new Date().getFullYear()
+                || 
+                (new Date(row.receivableMonth).getFullYear() === new Date().getFullYear()
+                && new Date(row.receivableMonth).getMonth() > new Date().getMonth())
+              }
               on-click={() => vm.$emit('action', 'getRec', row)}
             >
               生成应收
