@@ -307,7 +307,7 @@
           customerName: row.customerName,
           customerId: row.customerId,
           chargeObjectType: row.type,
-          chargeObjectId: row.id,
+          chargeObjectId: row.sourceId,
           chargeObjectName: row.fullName,
         };
         if (this.formData.data.chargeObjectId) {
