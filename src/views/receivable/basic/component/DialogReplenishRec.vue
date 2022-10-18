@@ -28,6 +28,7 @@
         <el-date-picker
           :clearable="false"
           v-model="form.recRange"
+          value-format="yyyy-MM-dd"
           :type="`${recWayList[form.recWay].rangeType}range`"
           :start-placeholder="`开始${recWayList[form.recWay].label}`"
           :end-placeholder="`结束${recWayList[form.recWay].label}`"
