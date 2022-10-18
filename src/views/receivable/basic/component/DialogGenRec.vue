@@ -224,7 +224,7 @@
           const days = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
           const { dayCount } = diffDate(periodStartDate, periodEndDate);
           this.form.chargeProducts[index].amountNew =
-            dayCount > days ? 0 : formatPrice((this.form.chargeProducts[index].amount * dayCount) / days, 2);
+            dayCount > days ? 0 : formatPrice((dayCount / days) * this.form.chargeProducts[index].amount, 2);
         } else {
           this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }

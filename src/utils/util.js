@@ -1,5 +1,6 @@
 /* eslint-disable prefer-template */
 import { Message } from 'element-ui';
+import Big from 'big.js';
 import userApi from '@/api/user';
 /*
  * @Author: LenGxin
@@ -332,8 +333,11 @@ export function diffDate(date1, date2, formatArr = ['年', '个月', '天']) {
   }
   // 完整输出
   return {
-    y, m, d, str,
-    dayCount: parseInt((end.getTime() - begin.getTime()) / (1000 * 60 * 60 * 24) + 1)
+    y,
+    m,
+    d,
+    str,
+    dayCount: parseInt((end.getTime() - begin.getTime()) / (1000 * 60 * 60 * 24) + 1, 10),
   };
 }
 
@@ -495,7 +499,12 @@ export function formatPrice(money, d) {
   let formatNum = formatDecimal(money, d);
   const num = `${money}`;
   if (formatNum.indexOf('.') !== -1 && num.split('.')[1].length > d && Number(num.split('.')[1].substring(d)) > 0) {
-    formatNum = formatDecimal(Number(formatNum) + 1 / 10 ** d, d);
+    formatNum = formatDecimal(
+      Big(formatNum + '' === '' ? 0 : Number.isNaN(Number(formatNum)) || !formatNum ? 0 : formatNum)
+        .add(1 / 10 ** d)
+        .toNumber(),
+      d
+    );
   }
   return Number(formatNum);
 }
