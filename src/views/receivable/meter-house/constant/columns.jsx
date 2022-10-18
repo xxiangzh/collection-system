@@ -135,6 +135,12 @@ export const COLUMNS = [
     prop: 'name',
     fixed: 'right',
     render: (h, { row }) => {
+      console.log(row.receivableMonth)
+      console.log(new Date())
+      console.log(new Date(row.receivableMonth).getFullYear() > new Date().getFullYear()
+      || 
+      (new Date(row.receivableMonth).getFullYear() === new Date().getFullYear()
+      && new Date(row.receivableMonth).getMonth() > new Date().getMonth()));
       const BTN_ARR = {
         detail:
           <el-button
