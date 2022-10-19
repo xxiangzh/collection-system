@@ -4,12 +4,15 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @handleResult="handleResult"
+    @init="handleResult"
     ref="search"
   />
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import { fetch } from '../service/interactors';
 
   export default {
     name: 'SearchForm',
@@ -62,6 +65,10 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async handleResult() {
+        const isBeforehandRec = await fetch({ projectId: this.$refs.search.formData.data.projectId }, 'isCurrentMonthClosed');
+        this.$emit('update:isBeforehandRec', isBeforehandRec);
+      },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':

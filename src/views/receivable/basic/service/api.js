@@ -36,6 +36,7 @@ const urls = {
   transfer: 'chr/advanceaccount/transfer',
   supplementCreate: 'receivable/supplement-create',
   futureCreate: 'receivable/future-create',
+  isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
 };
 
 export default {
