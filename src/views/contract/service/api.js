@@ -17,7 +17,6 @@ const urls = {
   modify: 'contract/common/modify',
   check: 'contract/check/check',
   recheck: 'contract/check/recheck',
-  renterSave: 'psn/renter/save',
   renterAppend: 'psn/renter/relation/append',
   // listByChargeObjectList: 'contract/common/product/listByChargeObjectList',
   feeProductDetail: 'fee/product/details',

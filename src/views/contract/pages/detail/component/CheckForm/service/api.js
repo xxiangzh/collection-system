@@ -14,7 +14,6 @@ const urls = {
   deleteByContractId: 'contract/common/deleteByContractId',
   deleteByPreviewId: 'contract/common/deleteByPreviewId',
   deleteItemId: 'contract/common/deleteItemId',
-  getOwnerName: 'spc/space/getOwner',
   calPrice: 'contract/common/calContractItemTotalPrice',
   calFeePrice: 'contract/common/calContractPreviewLineTotalPrice',
   feeUpdate: 'contract/common/preview/update',
