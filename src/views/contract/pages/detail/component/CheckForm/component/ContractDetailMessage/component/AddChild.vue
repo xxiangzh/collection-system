@@ -259,19 +259,6 @@
       selectTable(val) {
         if (this.selectionLock && !this.isPageChange) {
           this.selectionLock = false;
-          const filterArr = val.filter((i) => !Object.prototype.hasOwnProperty.call(i, 'ownerName'));
-          filterArr.forEach(async (item) => {
-            const { data } = await Api.coreApi(
-              {
-                projectId: this.formData.data.projectId,
-                spaceId: item.chargeObjectId,
-                spaceType: this.tabArr.find((it) => it.value === this.curTab).valueType,
-              },
-              'getOwnerName'
-            );
-            const index = this.selectArr.findIndex((it) => it.id === item.id);
-            this.selectArr[index].ownerName = data ? data.name : null;
-          });
           this.selectArr = deepClone(val);
           // 筛选出已关联其它合同未确认(isOnOtherContractArr)与已关联其它合同已确认过(selectConfirmArr)的子项
           this.selectConfirmArr = this.selectConfirmArr.filter((it) =>

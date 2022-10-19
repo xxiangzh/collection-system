@@ -11,6 +11,8 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
@@ -33,16 +35,14 @@
         type: '',
       };
     },
-    created() {
-      console.log(this.$store);
-    },
     methods: {
+      ...mapActions('upload', ['upload', 'exportTemplate']),
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
-      handleTable(action, row) {
+      async handleTable(action, row) {
         switch (action) {
           case 'lock':
           case 'receivable':
@@ -64,6 +64,16 @@
             this.enableData({
               params: { id: row.id },
             });
+            break;
+          case 'download':
+            this.exportTemplate();
+            break;
+          case 'import':
+            await this.upload({
+              file: row,
+              projectId: useProject().projectId,
+            });
+            this.$store.dispatch(`table/getTableData`);
             break;
           case 'detail':
             this.uData = { ...row, detail: true };

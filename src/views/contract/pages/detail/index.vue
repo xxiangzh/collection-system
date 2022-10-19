@@ -281,42 +281,23 @@
               })
             ),
           ];
-          const relations = setArr.map((item) => cacheMap.get(item));
-          // 提交的form
-          const rentForm = {
-            ...this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
-            projectId: this.formData.data.projectId,
-            relations: relations.map((item) => {
-              return {
-                ...item,
-                isCustomer: true,
-                isEnabled: true,
-                validStartTime: item.startDate,
-                validEndTime: item.endDate,
-                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId]?.type,
-                name: item.ownerName,
-                spaceId: item.chargeObjectId,
-                spaceType: item.chargeObjectType,
-              };
-            }),
-          };
-
-          // 如果该租客为自定义租客，则需先调用租客新增接口
-          if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
-            const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
-            this.formData.data.renterId = data.id;
-          } else {
-            // 如果不是，则需调用关联接口
-            rentForm.relations = rentForm.relations.map((item) => {
-              return {
-                ...item,
-                projectId: this.formData.data.projectId,
-                renterId: this.formData.data.renterId,
-                type: 'RENTER', // 统一
-              };
-            });
-            await CommonApi.coreApi(rentForm, 'renterAppend');
-          }
+          // 关联租客与空间
+          await CommonApi.coreApi(
+            {
+              renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
+              spaces: setArr.map((item) => {
+                const obj = cacheMap.get(item);
+                return {
+                  ...obj,
+                  spaceId: obj.chargeObjectId,
+                  spaceType: obj.chargeObjectType,
+                };
+              }),
+              isCustomer: true,
+              type: 'PERSONAL',
+            },
+            'renterAppend'
+          );
 
           let params;
           let megStr;
