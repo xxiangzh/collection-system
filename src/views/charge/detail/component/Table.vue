@@ -69,7 +69,6 @@
         return '';
       },
       async getCustomerDetail(row) {
-        console.log(row);
         const data = await this.getSelectData({
           apiName: 'getCustomerDetails',
           format: false,
@@ -79,7 +78,7 @@
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
-        this.$set(row, 'table', data);
+        this.$set(row, 'table', data?.customers ?? []);
         this.$set(row, 'show', true);
       },
     },
