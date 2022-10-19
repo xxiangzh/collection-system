@@ -39,22 +39,24 @@ export const COLUMNS = [
     label: '上期读数',
     prop: 'priorPeriodReading',
     showOverflowTooltip: true,
-    render: (h, { row }) => 
-      row.priorPeriodReading + ''
-        ? <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row)}>
-            {row.show ? (
-              <el-table data={row.table} class="table" max-height="300">
-                <el-table-column property="createBy" label="修改账号"/>
-                <el-table-column property="createTime" label="修改时间" width="180"/>
-                <el-table-column property="priorReadingBefore" label="修改前值"/>
-                <el-table-column property="priorReadingAfter" label="修改后值"/>
-              </el-table>
-            ) : null}
-            <el-button slot="reference" type="text">
-              {row.priorPeriodReading}
-            </el-button>
-          </el-popover> 
-        : <span>-</span>
+    render: (h, { row }) =>
+      row.priorPeriodReading + '' ? (
+        <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row)}>
+          {row.show ? (
+            <el-table data={row.table} class="table" max-height="300">
+              <el-table-column property="createBy" label="修改账号" />
+              <el-table-column property="createTime" label="修改时间" width="180" />
+              <el-table-column property="priorReadingBefore" label="修改前值" />
+              <el-table-column property="priorReadingAfter" label="修改后值" />
+            </el-table>
+          ) : null}
+          <el-button slot="reference" type="text">
+            {row.priorPeriodReading}
+          </el-button>
+        </el-popover>
+      ) : (
+        <span>-</span>
+      ),
   },
   {
     label: '本期读数',
@@ -68,9 +70,7 @@ export const COLUMNS = [
     render: (h, { row, column }) => (
       <span
         class={
-          vm.status === '4' && row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold
-            ? 'warning-color'
-            : ''
+          vm.status === '4' && row.costWarnThreshold > 0 && row.currentPeriodUsage > row.costWarnThreshold ? 'warning-color' : ''
         }
       >
         {row[column.property]}
@@ -136,7 +136,7 @@ export const COLUMNS = [
     fixed: 'right',
     render: (h, { row }) => {
       const BTN_ARR = {
-        detail:
+        detail: (
           <el-button
             type="text"
             size="medium"
@@ -144,43 +144,41 @@ export const COLUMNS = [
             on-click={() => vm.$emit('action', 'moreMeter', row)}
           >
             查看分表
-          </el-button>,
-        update:
+          </el-button>
+        ),
+        update: (
+          <el-button type="text" size="medium" disabled={row.meterCount > 0} on-click={() => vm.$emit('action', 'edit', row)}>
+            修改
+          </el-button>
+        ),
+        receivable: (
+          <el-button
+            type="text"
+            size="medium"
+            disabled={
+              new Date(row.receivableMonth).getFullYear() > new Date().getFullYear() ||
+              (new Date(row.receivableMonth).getFullYear() === new Date().getFullYear() &&
+                new Date(row.receivableMonth).getMonth() > new Date().getMonth())
+            }
+            on-click={() => vm.$emit('action', 'getRec', row)}
+          >
+            生成应收
+          </el-button>
+        ),
+        updatePriorPeriodReading: (
           <el-button
             type="text"
             size="medium"
             disabled={row.meterCount > 0}
-            on-click={() => vm.$emit('action', 'edit', row)}
+            on-click={() => vm.$emit('action', 'editReading', row)}
           >
-            修改
-          </el-button>,
-          receivable:
-            <el-button
-              type="text"
-              size="medium"
-              disabled={
-                new Date(row.receivableMonth).getFullYear() > new Date().getFullYear()
-                || 
-                (new Date(row.receivableMonth).getFullYear() === new Date().getFullYear()
-                && new Date(row.receivableMonth).getMonth() > new Date().getMonth())
-              }
-              on-click={() => vm.$emit('action', 'getRec', row)}
-            >
-              生成应收
-            </el-button>,
-          updatePriorPeriodReading:
-            <el-button
-              type="text"
-              size="medium"
-              disabled={row.meterCount > 0}
-              on-click={() => vm.$emit('action', 'editReading', row)}
-            >
-              修改上期读数
-            </el-button>,
-      }
-      const SHOW_BTN_ARR = vm.getPermissionBtn(vm.status === '4' ? Object.keys(BTN_ARR) : ['detail'])
-      const SHOW_NUM = 2
-      return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM)
+            修改上期读数
+          </el-button>
+        ),
+      };
+      const SHOW_BTN_ARR = vm.getPermissionBtn(vm.status === '4' ? Object.keys(BTN_ARR) : ['detail']);
+      const SHOW_NUM = 2;
+      return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
     },
   },
-]
+];

@@ -193,7 +193,10 @@
           case 'priorPeriodReading':
           case 'currentPeriodReading':
             // 计算金额
-            this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
+            this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
+              .minus(this.form.priorPeriodReading)
+              .times(this.form.magnification)
+              .toNumber();
             this.form.amount = await calProductAmount(this.form);
             this.form.receivableAmount = this.form.amount;
             break;
@@ -214,10 +217,13 @@
                   ...this.form,
                   receivableAmount: null,
                 };
-                const { costWarnThreshold, priorPeriodReading, currentPeriodReading } = this.form;
+                const { costWarnThreshold, priorPeriodReading, currentPeriodReading, magnification } = this.form;
                 const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
-                  this.form.currentPeriodUsage = this.Big(currentPeriodReading).minus(priorPeriodReading).toNumber();
+                  this.form.currentPeriodUsage = this.Big(currentPeriodReading)
+                    .minus(priorPeriodReading)
+                    .times(magnification)
+                    .toNumber();
                   isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', this.form));
                 } else {
                   switch (this.updateRow.type) {
