@@ -183,6 +183,9 @@
                   amount,
                   receivableMonth,
                   subMeterNo,
+                  feeMonth,
+                  feeStartDate,
+                  feeEndDate,
                 } = this.form;
                 await fetch(
                   {
@@ -203,6 +206,9 @@
                     readingSource: 'PC',
                     readingBy: this.userData.userName,
                     subMeterNo,
+                    feeMonth,
+                    feeStartDate,
+                    feeEndDate,
                   },
                   'handworkInput'
                 );
