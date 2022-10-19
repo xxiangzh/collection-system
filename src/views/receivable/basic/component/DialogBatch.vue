@@ -295,7 +295,7 @@
         this.dialogProgress = false;
         this.btnLoading = false;
         switch (this.curProgressType) {
-          case 'save':
+          case 'batchGenRec':
             this.$message.success('生成成功');
             this.$emit('input', false);
             break;
