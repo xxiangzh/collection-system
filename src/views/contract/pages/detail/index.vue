@@ -291,6 +291,7 @@
                   ...obj,
                   spaceId: obj.chargeObjectId,
                   spaceType: obj.chargeObjectType,
+                  projectId: this.formData.data.projectId,
                 };
               }),
               isCustomer: true,

@@ -11,6 +11,7 @@
     <dialog-month-pay v-if="dialogMonthData.show" v-model="dialogMonthData.show" />
     <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data" />
     <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
+    <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
   </div>
 </template>
 
@@ -25,6 +26,7 @@
   import DialogMonthPay from './component/DialogMonthPay.vue';
   import DialogMark from './component/DialogMark.vue';
   import DialogRefund from './component/DialogRefund.vue';
+  import DialogInvoicing from './component/DialogInvoicing.vue';
   import { setRed } from '@/api/common';
 
   export default {
@@ -39,6 +41,7 @@
       DialogMonthPay,
       DialogMark,
       DialogRefund,
+      DialogInvoicing,
     },
     data() {
       return {
@@ -65,6 +68,10 @@
           data: {},
         },
         dialogRefundData: {
+          show: false,
+          data: {},
+        },
+        dialogInvoicingData: {
           show: false,
           data: {},
         },
@@ -152,16 +159,14 @@
             }
             // 判读选中的数据是否都是审核通过状态
             if (this.dialogCheckData.data.some((item) => item.checkStatus !== 'APPROVED')) {
-              this.$message.warning('只能反审审核通过的数据');
+              this.$message.warning('只可以反审已审核的数据');
               return;
             }
             this.dialogCheckData = {
               data: this.dialogCheckData.data,
               show: true,
-              title: '反审',
-              width: '300px',
-              formItemLabel: '反核条数',
-              type: 'reExamine',
+              title: '批量反审',
+              type: 'reExamineBatch',
             };
             break;
           case 'reExamine':
@@ -186,6 +191,12 @@
           case 'refund':
             this.dialogRefundData.show = true;
             this.dialogRefundData.data = { ...value };
+            break;
+          case 'invoicing':
+            this.dialogInvoicingData = {
+              show: true,
+              data: value,
+            };
             break;
           default:
             break;
