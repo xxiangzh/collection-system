@@ -192,10 +192,10 @@
             break;
           case 'priorPeriodReading':
           case 'currentPeriodReading':
+            console.log(this.form.currentPeriodReading, this.form.priorPeriodReading, this.form.magnification);
             // 计算金额
             this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
               .minus(this.form.priorPeriodReading)
-              .times(this.form.magnification)
               .toNumber();
             this.form.amount = await calProductAmount(this.form);
             this.form.receivableAmount = this.form.amount;

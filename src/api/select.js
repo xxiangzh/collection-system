@@ -418,4 +418,12 @@ export default {
       data: data || null,
     });
   },
+  // 支付方式list
+  paywayList(data) {
+    return request({
+      url: `${base}/config/charge/payway/list`,
+      method: 'post',
+      data: data || null,
+    });
+  },
 };

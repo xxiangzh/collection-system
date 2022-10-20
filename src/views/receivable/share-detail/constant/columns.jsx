@@ -86,8 +86,9 @@ export const COLUMNS_DIALOG = Object.freeze([
 export const COLUMNS_PROJECT = Object.freeze([
   {
     label: '楼栋单元',
-    prop: 'buildFloorRoom',
+    prop: 'buildingUnitName',
     showOverflowTooltip: true,
+    width: 120,
   },
   {
     label: '楼层',
