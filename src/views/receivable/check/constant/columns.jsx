@@ -89,7 +89,7 @@ export default {
 
     {
       label: '操作',
-      minWidth: '200px',
+      minWidth: '120px',
       fixed: 'right',
       render: (h, { row }) => {
         return (
@@ -107,7 +107,7 @@ export default {
             >
               红冲
             </el-button> */}
-            <el-button
+            {/* <el-button
               type="text"
               size="medium"
               disabled={`${row.status}` === '1'}
@@ -115,7 +115,7 @@ export default {
               on-click={() => vm.$emit('action', 'handle', row)}
             >
               处理异常
-            </el-button>
+            </el-button> */}
             <el-button
               type="text"
               size="medium"
@@ -125,9 +125,9 @@ export default {
             >
               查看详情
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+            {/* <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志
-            </el-button>
+            </el-button> */}
           </div>
         );
       },
