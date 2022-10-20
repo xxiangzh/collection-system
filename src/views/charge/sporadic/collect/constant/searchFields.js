@@ -22,9 +22,9 @@ export const FIELD_LIST = [
   },
   {
     label: '支付方式',
-    value: 'payChannel',
+    value: 'payWay',
     type: 'select',
-    list: 'payingChannelList',
+    list: 'paywayList',
     hidden: true,
     defaultProps: {
       label: 'label',

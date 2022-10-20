@@ -8,6 +8,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
@@ -15,7 +16,7 @@
     data() {
       return {
         listTypeInfo: {
-          payingChannelList: [],
+          paywayList: [],
           approveList: [],
         },
         formData: {
@@ -70,9 +71,9 @@
             },
             {
               label: '付款方式',
-              value: 'payChannel',
+              value: 'payWay',
               type: 'select',
-              list: 'payingChannelList',
+              list: 'paywayList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -104,6 +105,7 @@
       this.init();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
@@ -128,7 +130,10 @@
         }
       },
       async init() {
-        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.paywayList = await this.getSelectData({
+          apiName: 'paywayList',
+          alias: { label: 'name', value: 'code' },
+        });
         this.listTypeInfo.collectList = await useDictionary('CHBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
