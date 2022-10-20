@@ -33,7 +33,7 @@ const exportUrls = {
 const exportTemplateUrls = {
   'config-basic-config': 'fee/product/export/template',
   'receivable-meter-house': 'meter/house/reading/export/template',
-  'receivable-detail-basic': 'receivable/export/template', // 应收明细初始化模板导出
+  'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
   'receivable-adjust': 'receivable/adjust/export/template',
 };
 
