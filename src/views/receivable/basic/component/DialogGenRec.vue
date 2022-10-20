@@ -373,7 +373,7 @@
             currentPeriodReadingNew: '',
             amountNew: '',
             usageNew: '',
-            receivableMonth: formatTime(new Date(dateObj.year, dateObj.month + 1, 1), '{y}-{m}-{d}'),
+            receivableMonth: formatTime(new Date(dateObj.year, dateObj.month, 1), '{y}-{m}-{d}'),
             feeMonth: formatTime(new Date(dateObj.year, dateObj.month, 1), '{y}-{m}-{d}'),
             feeStartDate: item.periodDate[0],
             feeEndDate: item.periodDate[1],
