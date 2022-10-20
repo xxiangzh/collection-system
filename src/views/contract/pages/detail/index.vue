@@ -282,7 +282,7 @@
             ),
           ];
           // 关联租客与空间
-          await CommonApi.coreApi(
+          const { data: renterId } = await CommonApi.coreApi(
             {
               renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
               spaces: setArr.map((item) => {
@@ -299,19 +299,21 @@
             'renterAppend'
           );
 
+          const formValue = { ...this.formData.data, renterId };
+
           let params;
           let megStr;
           switch (this.$route.meta.activeMenu) {
             case '/contract/check':
               params = {
-                contract: this.formData.data,
-                checkResult: this.formData.data.checkResult,
-                comment: this.formData.data.comment,
+                contract: formValue,
+                checkResult: formValue.checkResult,
+                comment: formValue.comment,
               };
               megStr = '审核成功';
               break;
             default:
-              params = this.formData.data;
+              params = formValue;
               megStr = '提交成功';
               break;
           }
@@ -319,7 +321,7 @@
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : this.formData.data.contractId}`);
+              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : formValue.contractId}`);
             })
             .catch((err) => {
               console.log(err);
