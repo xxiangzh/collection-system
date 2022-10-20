@@ -177,6 +177,7 @@ export const RADIO_FIELD_LIST = [
       controls: false,
       clearable: true,
       placeholder: '请输入每递增楼层数',
+      precision: 0,
     },
   },
   {
