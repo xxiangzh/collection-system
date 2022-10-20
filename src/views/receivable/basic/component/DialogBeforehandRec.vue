@@ -123,7 +123,8 @@
                 value-format="yyyy-MM-dd"
                 picker-options={{
                   disabledDate: (time) => {
-                    return time.getTime() < Date.now() - 86400000;
+                    const t = this.recWayList[row.cycle]?.rangeType === 'month' ? new Date().getDate() : 1;
+                    return time.getTime() < Date.now() - 86400000 * t;
                   },
                 }}
                 onInput={(val) => {
