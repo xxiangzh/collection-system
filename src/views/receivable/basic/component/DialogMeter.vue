@@ -172,7 +172,6 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 const {
-                  meterReadingId,
                   projectId,
                   buildingId,
                   chargeObjectId,
@@ -189,7 +188,6 @@
                 } = this.form;
                 await fetch(
                   {
-                    meterReadingId,
                     projectId,
                     buildingId,
                     chargeObjectId,
@@ -200,11 +198,8 @@
                     amount,
                     receivableMonth,
                     currentPeriodReading: this.form.currentPeriodReadingNew,
-                    currentPeriodUsage: this.form.usageNew,
                     receivableAmount: this.form.amountNew,
                     readingTime: formatTime(new Date()),
-                    readingSource: 'PC',
-                    readingBy: this.userData.userName,
                     subMeterNo,
                     feeMonth,
                     feeStartDate,
