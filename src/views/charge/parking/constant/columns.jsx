@@ -146,7 +146,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 200,
+      minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
         return (
@@ -154,26 +154,19 @@ export default {
             <el-button type="text" size="medium" disabled={row.checkStatus !== 'APPROVED'} {...vm.directives.refund} on-click={() => vm.$emit('action', 'refund', row)}>
               退款
             </el-button>
-            <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
-              红冲
-            </el-button>
-            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
-              修改备注
-            </el-button>
-            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
-              日志
-            </el-button>
-            {/* <el-button
+            <el-button
               type="text"
               size="medium"
               {...vm.directives.audit}
               disabled={row.checkStatus !== 'NOAPPROVE'}
               on-click={() => vm.$emit('action', 'examine', row)}
-              class="mr-5"
             >
               审核
-            </el-button> */}
-            {/* <el-dropdown trigger="click">
+            </el-button>
+            <el-button type="text" size="medium" style={{ marginRight: '5px' }} {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+              修改备注
+            </el-button>
+            <el-dropdown trigger="click">
               <el-button type="text">
                 更多<i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
@@ -190,26 +183,28 @@ export default {
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={
-                      row.checkStatus === 'APPROVED' ||
-                      row.isRed ||
-                      row.isBlue ||
-                      row.isRedHedged ||
-                      row.payChannel === 'DEDUCT_BALANCE' ||
-                      row.disabledRed || // 请求返回之前禁用按钮
-                      row.orderType === 'ADVANCE' // 订单类型为预收
-                    }
-                    {...vm.directives.red}
-                    on-click={() => vm.$emit('action', 'red', row)}
-                  >
+                  <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
                     红冲
                   </el-button>
                 </el-dropdown-item>
+                <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!row.isReceiptAvailable}
+                    {...vm.directives.invoicing}
+                    on-click={() => vm.$emit('action', 'invoicing', row)}
+                  >
+                    开收据
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
+                  <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+                    日志
+                  </el-button>
+                </el-dropdown-item>
               </el-dropdown-menu>
-            </el-dropdown> */}
+            </el-dropdown>
           </div>
         );
       },
