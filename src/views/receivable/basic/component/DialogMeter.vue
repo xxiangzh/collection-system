@@ -172,8 +172,6 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 const {
-                  meterReadingId,
-                  endTime,
                   projectId,
                   buildingId,
                   chargeObjectId,
@@ -184,11 +182,12 @@
                   amount,
                   receivableMonth,
                   subMeterNo,
+                  feeMonth,
+                  feeStartDate,
+                  feeEndDate,
                 } = this.form;
                 await fetch(
                   {
-                    meterReadingId,
-                    endTime: !this.form.isDisabled ? endTime : '',
                     projectId,
                     buildingId,
                     chargeObjectId,
@@ -197,14 +196,14 @@
                     priorPeriodReading,
                     magnification,
                     amount,
-                    receivableMonth: this.form.isDisabled ? receivableMonth : '',
+                    receivableMonth,
                     currentPeriodReading: this.form.currentPeriodReadingNew,
-                    currentPeriodUsage: this.form.usageNew,
                     receivableAmount: this.form.amountNew,
                     readingTime: formatTime(new Date()),
-                    readingSource: 'PC',
-                    readingBy: this.userData.userName,
                     subMeterNo,
+                    feeMonth,
+                    feeStartDate,
+                    feeEndDate,
                   },
                   'handworkInput'
                 );

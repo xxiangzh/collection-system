@@ -7,14 +7,14 @@
     :visible.sync="dialogData.show"
     :width="dialogData.width || '450px'"
   >
-    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch'">
+    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'">
       <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
       <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length }}</div>
       <div class="examine-dialog-item">合计金额：{{ sum }} 元</div>
     </div>
     <div v-if="dialogData.type === 'examine'"> 确定审核通过吗？ </div>
-    <div v-if="dialogData.type === 'reExamine'"> 确定反审该数据吗？ </div>
+    <div v-if="dialogData.type === 'reExamine'"> 确定反审吗？ </div>
     <span slot="footer" class="flex-center">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>确 认</el-button>
       <el-button @click="$set(dialogData, 'show', false)">取 消</el-button>
@@ -47,7 +47,7 @@
     watch: {
       'dialogData.data': {
         handler() {
-          if (this.dialogData.type !== 'examineBatch') {
+          if (this.dialogData.type !== 'examineBatch' && this.dialogData.type !== 'reExamineBatch') {
             return;
           }
           const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
@@ -72,12 +72,13 @@
         switch (evName) {
           case 'save':
             const params = {
-              checkStatus: 'NOAPPROVE',
               serialNos: this.dialogData.data.map((item) => item.no),
             };
-            if (this.dialogData.type === 'reExamine') {
+            if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
+              params.checkStatus = 'APPROVED';
               await handleReCheck(params);
             } else {
+              params.checkStatus = 'NOAPPROVE';
               await handleCheck(params);
             }
             this.$message.success('操作成功');

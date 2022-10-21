@@ -62,6 +62,12 @@
             ),
           },
           {
+            label: '合同编号',
+            prop: 'contractNo',
+            showOverflowTooltip: true,
+            width: 200,
+          },
+          {
             label: '客户名称',
             showOverflowTooltip: true,
             prop: 'renterName',

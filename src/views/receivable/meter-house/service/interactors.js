@@ -195,7 +195,7 @@ export const isOverCost = (overCostNum, costWarnThreshold, func) => {
     await func();
     vm.$emit('input', false);
   };
-  if (costWarnThreshold && overCostNum > 0) {
+  if (costWarnThreshold && !(overCostNum < 0)) {
     vm.$confirm(
       `<div style="line-height: 1.5">当前用量超过预警值<span>(${costWarnThreshold})</span>，请确认抄表读数正确！<div>是否继续？</div></div>`,
       '提示',

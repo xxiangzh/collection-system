@@ -127,7 +127,8 @@
     overflow: hidden;
     background: #fff;
     padding-right: 120px;
-    box-shadow: 0 5px 5px #ddd;
+    box-shadow: 0 2px 4px rgb(0, 0, 0, 7%);
+    border-left: 1px solid #eee;
   }
 
   .tags ul {

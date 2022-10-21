@@ -166,7 +166,7 @@
           isEnergy: true,
           fromProductId: '',
           fromCalculateRatio: 1,
-          meterType: undefined,
+          meterType: '',
         },
         formData: {
           ref: 'form',

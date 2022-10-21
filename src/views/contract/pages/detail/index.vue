@@ -281,56 +281,40 @@
               })
             ),
           ];
-          const relations = setArr.map((item) => cacheMap.get(item));
-          // 提交的form
-          const rentForm = {
-            ...this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
-            projectId: this.formData.data.projectId,
-            relations: relations.map((item) => {
-              return {
-                ...item,
-                isCustomer: true,
-                isEnabled: true,
-                validStartTime: item.startDate,
-                validEndTime: item.endDate,
-                type: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId]?.type,
-                name: item.ownerName,
-                spaceId: item.chargeObjectId,
-                spaceType: item.chargeObjectType,
-              };
-            }),
-          };
+          // 关联租客与空间
+          const { data: renterId } = await CommonApi.coreApi(
+            {
+              renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
+              spaces: setArr.map((item) => {
+                const obj = cacheMap.get(item);
+                return {
+                  ...obj,
+                  spaceId: obj.chargeObjectId,
+                  spaceType: obj.chargeObjectType,
+                  projectId: this.formData.data.projectId,
+                };
+              }),
+              isCustomer: true,
+              type: 'PERSONAL',
+            },
+            'renterAppend'
+          );
 
-          // 如果该租客为自定义租客，则需先调用租客新增接口
-          if (String(this.formData.data.renterId).indexOf('cache-') !== -1) {
-            const { data } = await CommonApi.coreApi(rentForm, 'renterSave');
-            this.formData.data.renterId = data.id;
-          } else {
-            // 如果不是，则需调用关联接口
-            rentForm.relations = rentForm.relations.map((item) => {
-              return {
-                ...item,
-                projectId: this.formData.data.projectId,
-                renterId: this.formData.data.renterId,
-                type: 'RENTER', // 统一
-              };
-            });
-            await CommonApi.coreApi(rentForm, 'renterAppend');
-          }
+          const formValue = { ...this.formData.data, renterId };
 
           let params;
           let megStr;
           switch (this.$route.meta.activeMenu) {
             case '/contract/check':
               params = {
-                contract: this.formData.data,
-                checkResult: this.formData.data.checkResult,
-                comment: this.formData.data.comment,
+                contract: formValue,
+                checkResult: formValue.checkResult,
+                comment: formValue.comment,
               };
               megStr = '审核成功';
               break;
             default:
-              params = this.formData.data;
+              params = formValue;
               megStr = '提交成功';
               break;
           }
@@ -338,7 +322,7 @@
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : this.formData.data.contractId}`);
+              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : formValue.contractId}`);
             })
             .catch((err) => {
               console.log(err);

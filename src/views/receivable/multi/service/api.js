@@ -17,6 +17,7 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   // 预收余额退款
   withdraw: 'chr/advanceaccount/withdraw/contract',
+  transfer: 'chr/advanceaccount/transfer',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   adjustLiquidated: 'penal/reduction',
   // 反冲
@@ -25,6 +26,17 @@ const urls = {
   paymentNoticePreview: 'contract/common/overView2/paymentnoticepreview',
   paymentNoticeGenerate: 'contract/common/overView2/paymentnoticegenerate',
   paymentNoticePush: 'contract/common/overView2/paymentnoticepush',
+  // 获取所有可生成应收合同信息（弹窗下拉列表用）
+  queryAllContract: 'contract/common/overView2/queryAllContract',
+  // 查询多合同收费项配置信息（选择下拉列表后查询展示的内容）
+  mutiContract: 'contract/common/overView2/prductList/mutiContract',
+  // 多经提前生成应收
+  contractCreate: 'receivable/future/contract-create',
+  // 所有合同列表
+  multiList: 'contract/multi/list',
+  rentList: 'contract/rent/list',
+  // 套打
+  contractnoticebatchprint: 'contractnoticebatchprint',
 };
 
 export default {

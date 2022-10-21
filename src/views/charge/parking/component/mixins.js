@@ -1,6 +1,5 @@
 import { mapActions, mapState } from 'vuex';
 import { Loading } from 'element-ui';
-import Big from 'big.js';
 import dayjs from 'dayjs';
 import { useProject } from '@/hooks/event/useProject';
 import { ownerMobileUrl } from '@/configs/baseUrl';
@@ -104,7 +103,7 @@ export default {
           .then(({ data }) => {
             this.form.customerName = data?.[0].customerName;
             this.form.customerType =
-              data?.[0].customerType === 'OWNER' ? '业主' : data?.[0].customerType === 'RENTER' ? '业主' : '';
+              data?.[0]?.customers[0].type === 'OWNER' ? '业主' : data?.[0]?.customers[0].type === 'RENTER' ? '业主' : '';
             this.form.customerMobile = data?.[0].customerMobile;
             this.form.fullName = data?.[0].fullName;
           })
@@ -118,7 +117,7 @@ export default {
 
     countAmount() {
       if (this.form.quantity && this.form.cardCost) {
-        this.form.amount = Big(this.form.cardCost).times(this.form.quantity).toNumber();
+        this.form.amount = this.Big(this.form.cardCost).times(this.form.quantity).toNumber();
         let startDate = '';
         let endDate = '';
         if (this.form.cycleEndTime) {

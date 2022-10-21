@@ -62,12 +62,6 @@ export default {
       render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,
     },
     {
-      label: '抵扣金额',
-      minWidth: 130,
-      render: (h, { row }) => <span>{row.deductAmount ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '退款方式',
       minWidth: 130,
       showOverflowTooltip: true,

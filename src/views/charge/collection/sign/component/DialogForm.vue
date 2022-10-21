@@ -132,8 +132,7 @@
           case 'chargeObjectId':
             this.form.customerName = '';
             this.form.certNo = '';
-            const { data: customerArr } = await Api.coreApi(this.listTypeInfo.spaceList[value], 'getCustomers');
-            this.listTypeInfo.customerNameList = customerArr;
+            this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
             await this.getCollectionProductList(value);
             this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
@@ -218,7 +217,7 @@
           params: { projectId: this.form.projectId, isOnlyHouse: true, name },
           isCancel: true,
           keepRest: true,
-          alias: { label: 'fullName', value: 'id' },
+          alias: { label: 'fullName', value: 'sourceId' },
         });
         _item.el.loading = false;
       },

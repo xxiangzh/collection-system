@@ -22,7 +22,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { COLUMNS } from '../constant/columns';
+  import { COLUMNS, sendObj } from '../constant/columns';
 
   export default {
     name: 'PageTable',
@@ -46,6 +46,9 @@
       tableHeight() {
         return this.$store.state.table.isExpand ? '617px' : '665px';
       },
+    },
+    created() {
+      sendObj('vm', this);
     },
     data() {
       return {

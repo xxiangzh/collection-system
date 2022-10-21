@@ -69,9 +69,8 @@
         return '';
       },
       async getCustomerDetail(row) {
-        console.log(row);
         const data = await this.getSelectData({
-          apiName: 'getCustomers',
+          apiName: 'getCustomerDetails',
           format: false,
           params: {
             id: row.chargeObjectId,
@@ -79,7 +78,7 @@
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
-        this.$set(row, 'table', data);
+        this.$set(row, 'table', data?.customers ?? []);
         this.$set(row, 'show', true);
       },
     },

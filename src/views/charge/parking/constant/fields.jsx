@@ -91,7 +91,6 @@ export const FIELD_LIST = [
     label: '客户名称',
     value: 'customerName',
     type: 'input',
-    required: true,
     el: {
       disabled: true,
     },
@@ -188,7 +187,7 @@ export const FIELD_LIST_MONTH = [
       value: 'value',
     },
     el: {
-      disabled: true,
+      // disabled: true,
     },
   },
   {
@@ -211,7 +210,6 @@ export const FIELD_LIST_MONTH = [
     label: '客户名称',
     value: 'customerName',
     type: 'input',
-    required: true,
     el: {
       disabled: true,
     },

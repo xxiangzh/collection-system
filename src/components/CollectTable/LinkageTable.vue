@@ -66,7 +66,7 @@
                     ) : (
                       <el-button
                         type="text"
-                        disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalPendingAmount / 1))}
+                        disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalAmount / 1))}
                         onClick={() => this.$emit('action', 'liquidated', row)}
                       >
                         减免
@@ -112,7 +112,7 @@
           Number(row.penalPayableAmount),
           Number(row.penalDeductionAmount),
           Number(row.penalPaidAmount),
-          Number(row.penalPendingAmount),
+          Number(row.penalAmount),
           Number(row.penalPayingAmount),
         ];
         return arr.some((item) => item !== 0);

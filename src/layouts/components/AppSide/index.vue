@@ -76,7 +76,7 @@
 <style lang="scss">
   .sidebar {
     transition: width 0.28s;
-    box-shadow: 2px 0px 6px 0px rgba(231, 231, 231, 0.5);
+    // box-shadow: 2px 0px 6px 0px rgba(231, 231, 231, 0.5);
     .sidebar-menu {
       border-right: 0px;
       .el-submenu__icon-arrow {

@@ -1,8 +1,8 @@
 <template>
   <div class="receivable-basic">
-    <search-form :searchFormData.sync="searchFormData" />
+    <search-form :searchFormData.sync="searchFormData" :isBeforehandRec.sync="isBeforehandRec" />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
+      <page-operation @behavior="handleTable" :isBeforehandRec="isBeforehandRec" />
       <page-table @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
@@ -19,6 +19,10 @@
     <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData.data"></dialog-preview>
     <!-- 推送弹窗 -->
     <!-- <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form> -->
+    <!-- 补生成应收 -->
+    <DialogReplenishRec v-if="dialogReplenishRecShow" v-model="dialogReplenishRecShow" :update-row="uData" />
+    <!-- 提前生成应收 -->
+    <DialogBeforehandRec v-if="dialogBeforehandRecShow" v-model="dialogBeforehandRecShow" :update-row="uData" />
   </div>
 </template>
 
@@ -35,6 +39,8 @@
   import DialogBatch from './component/DialogBatch.vue';
   import DialogPreview from './component/DialogPreview.vue';
   import DialogDetail from './component/DialogDetail.vue';
+  import DialogReplenishRec from './component/DialogReplenishRec.vue';
+  import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import { fetch } from './service/interactors.js';
 
   // import DialogForm from './component/DialogForm.vue';
@@ -49,17 +55,22 @@
       DialogGenRec,
       DialogBatch,
       DialogPreview,
+      DialogReplenishRec,
+      DialogBeforehandRec,
       // DialogForm,
       pageOperation,
     },
     data() {
       return {
+        isBeforehandRec: false,
         dialogShow: false,
         dialogArrearageShow: false,
         dialogAdvanceShow: false,
         advanceConfigShow: false,
         dialogGenRecShow: false,
         dialogBatchShow: false,
+        dialogReplenishRecShow: false,
+        dialogBeforehandRecShow: false,
         uData: null,
         searchFormData: {},
         previewData: {
@@ -171,8 +182,17 @@
             break;
           case 'batchRecoil': // 批量反冲
           case 'batchGenRec': // 批量生成应收
+          case 'batchPrint':
             this.uData = { ...row, dialogAction: action, searchFormData: this.searchFormData };
             this.dialogBatchShow = true;
+            break;
+          case 'replenish':
+            this.uData = { ...row, ...useProject() };
+            this.dialogReplenishRecShow = true;
+            break;
+          case 'beforehandRec': // 提前生成应收
+            this.uData = { ...row, searchFormData: this.searchFormData };
+            this.dialogBeforehandRecShow = true;
             break;
           // case 'SMSPush':
           // case 'WXPush':

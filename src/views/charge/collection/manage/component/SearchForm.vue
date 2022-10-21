@@ -22,6 +22,7 @@
             collectionStatus: '',
             collectionOrg: '',
             collectionMonth: '',
+            contractStatus: 'SIGNED',
           },
           fieldList: [
             {

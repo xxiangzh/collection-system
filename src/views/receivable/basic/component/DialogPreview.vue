@@ -5,9 +5,8 @@
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>
       <span slot="footer" class="flex-center">
-        <el-button type="primary" :disabled="!isDisabled" @click="handleClick('generate')">生成缴费通知单</el-button>
-        <el-button type="primary" :disabled="isDisabled" @click="handleClick('print')">打印</el-button>
-        <el-button type="primary" :disabled="isDisabled" @click="handleClick('push')">推送</el-button>
+        <el-button type="primary" @click="handleClick('print')">打印</el-button>
+        <el-button type="primary" @click="handleClick('push')">推送</el-button>
         <el-button @click="handleClick('cancel')">取 消</el-button>
       </span>
     </el-dialog>
@@ -43,12 +42,6 @@
         no: '',
       };
     },
-    computed: {
-      isDisabled() {
-        return !this.no;
-      },
-    },
-
     created() {
       this.init();
     },
@@ -67,21 +60,21 @@
         this.htmlContent = contentHtml;
         this.loading = false;
       },
+      async getNo() {
+        const { no } = await fetch(this.params, 'paymentNoticeGenerate');
+        this.no = no;
+      },
       // paymentNoticeGenerate
       async handleClick(type) {
         switch (type) {
-          case 'generate':
-            const { no } = await fetch(this.params, 'paymentNoticeGenerate');
-            this.no = no;
-            this.$message.success('生成成功');
-            // this.$emit('input', false);
-            break;
           case 'push':
+            await this.getNo();
             await fetch({ no: this.no }, 'paymentNoticePush');
             this.$message.success('推送成功');
             this.$emit('input', false);
             break;
           case 'print':
+            await this.getNo();
             const url = this.$router.resolve({
               name: 'template',
               query: {
@@ -107,5 +100,3 @@
     },
   };
 </script>
-
-<style lang="scss" scoped></style>

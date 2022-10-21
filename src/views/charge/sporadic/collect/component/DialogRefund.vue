@@ -192,7 +192,7 @@
       };
     },
     mounted() {
-      this.formData.data = { ...this.formData.data, ...this.updateRow };
+      this.formData.data = { ...this.formData.data, ...this.updateRow, remark: '' };
       this.getList();
     },
     computed: {

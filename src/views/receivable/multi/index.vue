@@ -2,10 +2,15 @@
   <div>
     <search-form />
     <div class="table-content">
+      <page-operation @behavior="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
     <!-- 预收余额 -->
-    <dialog-advance-balance :dialogData="dialogAdvanceBalanceData" />
+    <dialog-advance-balance
+      :updateRow="dialogAdvanceBalanceData.data"
+      v-model="dialogAdvanceBalanceData.show"
+      v-if="dialogAdvanceBalanceData.show"
+    />
     <!-- 收预收款 -->
     <dialog-advance-pay
       v-if="dialogAdvancePayData.show"
@@ -16,18 +21,30 @@
     <DialogDetail :dialogData="dialogDetailData" />
     <!-- 通知单 -->
     <DialogPreview :dialogData="previewData" />
+    <!-- 提前生成应收 -->
+    <DialogBeforehandRec
+      :dialogData="dialogBeforehandRecData"
+      v-model="dialogBeforehandRecData.show"
+      v-if="dialogBeforehandRecData.show"
+    />
+    <!-- 套打 -->
+    <DialogPrint :dialogData="dialogPrintData" v-model="dialogPrintData.show" v-if="dialogPrintData.show" />
   </div>
 </template>
 
 <script>
   import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogAdvanceBalance from './component/DialogAdvanceBalance.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogAdvancePay from './component/DialogAdvancePay.vue';
   import DialogPreview from './component/DialogPreview.vue';
+  import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
+  import DialogPrint from './component/DialogPrint.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -37,10 +54,20 @@
       DialogDetail,
       DialogAdvancePay,
       DialogPreview,
+      pageOperation,
+      DialogBeforehandRec,
+      DialogPrint,
     },
     data() {
       const dialogOBJ = {};
-      ['dialogAdvanceBalanceData', 'dialogDetailData', 'dialogAdvancePayData', 'previewData'].forEach((item) => {
+      [
+        'dialogAdvanceBalanceData',
+        'dialogDetailData',
+        'dialogAdvancePayData',
+        'previewData',
+        'dialogBeforehandRecData',
+        'dialogPrintData',
+      ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -128,6 +155,27 @@
                 }
               },
             });
+            break;
+          // 批量反冲
+          case 'batchRecoil':
+            break;
+          // 提前生成应收
+          case 'beforehandRec':
+            this.dialogBeforehandRecData = {
+              type,
+              show: true,
+              data: { ...useProject() },
+              title: '提前生成应收',
+            };
+            break;
+          // 套打
+          case 'batchPrint':
+            this.dialogPrintData = {
+              type,
+              show: true,
+              data: value,
+              title: '套打',
+            };
             break;
           default:
             break;

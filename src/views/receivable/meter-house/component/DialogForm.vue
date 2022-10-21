@@ -177,7 +177,7 @@
                 break;
               case 'roomNo':
                 this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
-                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.id;
+                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
@@ -192,8 +192,11 @@
             break;
           case 'priorPeriodReading':
           case 'currentPeriodReading':
+            console.log(this.form.currentPeriodReading, this.form.priorPeriodReading, this.form.magnification);
             // 计算金额
-            this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
+            this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
+              .minus(this.form.priorPeriodReading)
+              .toNumber();
             this.form.amount = await calProductAmount(this.form);
             this.form.receivableAmount = this.form.amount;
             break;
@@ -210,18 +213,25 @@
             }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { costWarnThreshold, priorPeriodReading, currentPeriodReading } = this.form;
+                const paramsForm = {
+                  ...this.form,
+                  receivableAmount: null,
+                };
+                const { costWarnThreshold, priorPeriodReading, currentPeriodReading, magnification } = this.form;
                 const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
-                  this.form.currentPeriodUsage = this.Big(currentPeriodReading).minus(priorPeriodReading).toNumber();
+                  this.form.currentPeriodUsage = this.Big(currentPeriodReading)
+                    .minus(priorPeriodReading)
+                    .times(magnification)
+                    .toNumber();
                   isOverCost(overCostNum, costWarnThreshold, () => this.$emit('save', this.form));
                 } else {
                   switch (this.updateRow.type) {
                     case 'create':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: this.form }));
+                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: paramsForm }));
                       break;
                     case 'edit':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: this.form }));
+                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: paramsForm }));
                       break;
                     default:
                       break;

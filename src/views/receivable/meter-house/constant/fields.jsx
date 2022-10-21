@@ -82,7 +82,7 @@ export const FIELD_LIST = [
     event: 'priorPeriodReading',
     required: true,
     el: {
-      precision: 2,
+      precision: 0,
       min: 0,
       controls: false,
       placeholder: '请输入上期读数',
@@ -96,7 +96,7 @@ export const FIELD_LIST = [
     event: 'currentPeriodReading',
     required: true,
     el: {
-      precision: 2,
+      precision: 0,
       min: 0,
       controls: false,
       placeholder: '请输入本期读数',

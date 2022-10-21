@@ -190,6 +190,7 @@
                     controls={false}
                     v-model={row.quantity}
                     on-blur={() => this.changeQty(row)}
+                    precision={2}
                   ></el-InputNumber>
                 </span>
               );
