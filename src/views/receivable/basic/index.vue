@@ -1,8 +1,8 @@
 <template>
   <div class="receivable-basic">
-    <search-form :searchFormData.sync="searchFormData" />
+    <search-form :searchFormData.sync="searchFormData" :isBeforehandRec.sync="isBeforehandRec" />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
+      <page-operation @behavior="handleTable" :isBeforehandRec="isBeforehandRec" />
       <page-table @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
@@ -62,6 +62,7 @@
     },
     data() {
       return {
+        isBeforehandRec: false,
         dialogShow: false,
         dialogArrearageShow: false,
         dialogAdvanceShow: false,
