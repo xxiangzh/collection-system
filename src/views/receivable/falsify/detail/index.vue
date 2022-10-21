@@ -7,7 +7,7 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <!-- <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :listTypeInfo="listTypeInfo"></dialog-batch> -->
+    <DialogBatch v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
   </div>
 </template>
 
@@ -22,24 +22,28 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
-  // import DialogBatch from './component/DialogBatch.vue';
-  import { fetch } from './service/interactors.js';
+  import DialogBatch from './component/DialogBatch.vue';
 
   export default {
     components: {
       pageTable,
       DialogForm,
-      // DialogBatch,
+      DialogBatch,
       pageOperation,
     },
     data() {
-      return {
-        dialogLogData: {
+      const dialogOBJ = {};
+      ['dialogLogData', 'dialogBatchData'].forEach((item) => {
+        dialogOBJ[item] = {
           show: false,
+          title: '',
+          type: '',
           data: {},
-        },
+        };
+      });
+      return {
+        ...dialogOBJ,
         dialogShow: false,
-        // dialogBatchShow: false,
         uData: null,
 
         // ----------------------searchForm-data-------------------------------
@@ -117,14 +121,11 @@
             this.dialogShow = true;
             break;
           case 'batchReduce':
-            this.$confirm('被选中的项将执行违约金全额减免，是否确认？', '批量调整违约金', {
-              customClass: 'danger-msg',
-              center: true,
-            }).then(async () => {
-              await fetch(this.batchParams, 'batchReduction');
-              this.$message.success('批量调整违约金成功');
-              this.getTableData();
-            });
+            this.dialogBatchData = {
+              ...this.dialogBatchData,
+              show: true,
+              title: '批量减免',
+            };
             break;
           case 'checked':
             this.batchParams = row;
