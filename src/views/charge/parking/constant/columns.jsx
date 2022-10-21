@@ -175,10 +175,10 @@ export default {
             >
               审核
             </el-button>
-            <el-button type="text" size="medium" style={{ marginRight: '5px' }} {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
             </el-button>
-            <el-dropdown trigger="click">
+            <el-dropdown style="margin-left: 10px">
               <el-button type="text">
                 更多<i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
