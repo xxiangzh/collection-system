@@ -234,6 +234,7 @@
                   relationOrderId,
                   deductionAmount,
                   penalId,
+                  penalCode,
                 } = this.formData.data;
                 if (this.dialogData.type === '基本费') {
                   await Api.baseApi(
@@ -241,7 +242,7 @@
                     'adjust'
                   );
                 } else {
-                  await Api.baseApi({ deductionAmount, penalId }, 'reduction');
+                  await Api.baseApi({ deductionAmount, penalId, penalCode }, 'reduction');
                 }
                 this.$emit('adjustAfter');
                 this.handleClick('cancel');
