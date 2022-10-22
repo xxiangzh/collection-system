@@ -63,7 +63,7 @@
         form: {
           projectName: '',
           buildingId: '',
-          roomNo: '',
+          chargeObjectId: '',
           productId: '',
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
@@ -98,7 +98,7 @@
         keepRest: true,
       });
       if (this.form.buildingId) this.getFeeList();
-      const disabledArr = ['buildingId', 'roomNo', 'productId', 'receivableMonth'];
+      const disabledArr = ['buildingId', 'chargeObjectId', 'productId', 'receivableMonth'];
       this.formData.fieldList =
         this.form.source !== 'import'
           ? [
@@ -153,7 +153,7 @@
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
           params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
-          alias: { label: 'name', value: 'name' },
+          alias: { label: 'fullName', value: 'sourceId' },
           keepRest: true,
         });
       },
@@ -161,7 +161,7 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'buildingId':
-          case 'roomNo':
+          case 'chargeObjectId':
           case 'productId':
           case 'receivableMonth':
             switch (ev) {
@@ -171,13 +171,12 @@
                 } else {
                   this.listTypeInfo.spaceList = [];
                   this.listTypeInfo.feeList = [];
-                  this.form.roomNo = '';
+                  this.form.chargeObjectId = '';
                   this.form.productId = '';
                 }
                 break;
-              case 'roomNo':
+              case 'chargeObjectId':
                 this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
-                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
