@@ -14,6 +14,7 @@ const urls = {
   batchTableList: 'receivable/adjust/batch/list',
   batchSave: 'receivable/adjust/batch/list/save',
   batchTotal: 'receivable/adjust/batch/statistics',
+  batchAdustList: 'receivable/adjust/batch/list',
 };
 
 export default {

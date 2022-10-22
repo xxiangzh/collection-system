@@ -7,7 +7,18 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <DialogBatch v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
+    <!-- <DialogBatch v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" /> -->
+    <BatchBySpaceDialog
+      v-if="dialogBatchData.show"
+      v-model="dialogBatchData.show"
+      :dialogData="dialogBatchData"
+      @getRightTable="getRightTable"
+      @onSubmit="onBatchSubmit"
+      :alias="{
+        adjustAmount: 'deductionAmount',
+        amount: 'penalAmount',
+      }"
+    />
   </div>
 </template>
 
@@ -17,19 +28,22 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_LOG, COLUMNS_DETAIL } from './constant/columns';
+  import Api from './service/api';
 
   // 组件
+  import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogBatch from './component/DialogBatch.vue';
+  // import DialogBatch from './component/DialogBatch.vue';
 
   export default {
     components: {
       pageTable,
       DialogForm,
-      DialogBatch,
+      // DialogBatch,
       pageOperation,
+      BatchBySpaceDialog,
     },
     data() {
       const dialogOBJ = {};
@@ -38,7 +52,9 @@
           show: false,
           title: '',
           type: '',
+          feeTypeLabel: '违约金',
           data: {},
+          rightTableData: [],
         };
       });
       return {
@@ -83,6 +99,17 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
+      async getRightTable(value) {
+        const { data } = await Api.baseApi({ ...value, projectId: useProject().projectId }, 'penalList');
+        this.dialogBatchData.rightTableData = data;
+      },
+      async onBatchSubmit(list) {
+        const params = list.filter((i) => i.penalAmount > 0 && i.deductionAmount > 0);
+        await Api.baseApi(params, 'batchReduction');
+        this.$message.success('提交成功');
+        this.dialogBatchData.show = false;
+        this.$store.dispatch(`table/getTableData`);
+      },
       /**
        * @log 日志
        * @detail 现金详情

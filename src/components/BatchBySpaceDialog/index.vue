@@ -66,8 +66,8 @@
             collapse-tags
             clearable
           />
-          <span style="margin: 0 10px">费用类型</span>
-          <el-input value="违约金" disabled style="width: 240px" />
+          <span style="margin: 0 10px" v-show="dialogData.feeTypeLabel">费用类型</span>
+          <el-input :value="dialogData.feeTypeLabel" v-show="dialogData.feeTypeLabel" disabled style="width: 240px" />
         </div>
         <VxeTableTemplate
           style="margin-top: 14px"
@@ -106,7 +106,7 @@
 
   export default {
     name: 'BatchBySpaceDialog',
-    props: ['dialogData'],
+    props: ['dialogData', 'alias'],
     components: {
       VxeTableTemplate,
     },
@@ -249,7 +249,7 @@
             },
             {
               title: '房间号',
-              field: 'room',
+              field: 'chargeObjectName',
             },
             {
               title: '客户名称',
@@ -265,11 +265,11 @@
             },
             {
               title: '金额',
-              field: 'amount',
+              field: this.alias?.amount ?? 'amount',
             },
             {
               title: '调整金额',
-              field: 'adjustAmount',
+              field: this.alias?.adjustAmount ?? 'adjustAmount',
               type: 'input',
             },
           ],
@@ -287,10 +287,19 @@
     watch: {
       query: {
         handler() {
+          this.rightTable.loading = true;
           console.log('this.query', this.query);
           this.$emit('getRightTable', this.query);
         },
         deep: true,
+      },
+      'dialogData.rightTableData': {
+        handler(val) {
+          this.rightTable.loading = false;
+          this.rightTable.tableData = JSON.parse(JSON.stringify(val));
+        },
+        deep: true,
+        immediate: true,
       },
     },
     methods: {
@@ -301,7 +310,7 @@
           this.query.chargeObjectIdList = [];
         } else {
           this.query.buildingIdList = [];
-          this.query.chargeObjectIdList = rows;
+          this.query.chargeObjectIdList = rows.map((i) => i.chargeObjectId);
         }
       },
       async customerTypeChange(val) {
@@ -333,8 +342,9 @@
         switch (evName) {
           case 'save':
             try {
-              this.$message.success('操作成功');
-              this.handleClick('cancel');
+              // this.$message.success('操作成功');
+              // this.handleClick('cancel');
+              this.$emit('onSubmit', this.rightTable.tableData);
             } catch (error) {
               console.log(error);
             }
@@ -365,17 +375,17 @@
           format: false,
         });
         this.customerTypeChange(this.customerType);
-        for (let index = 0; index < 10000; index++) {
-          this.rightTable.tableData.push({
-            projectName: '1',
-            chargeObjectName: '1',
-            roomNo: '1',
-            customerName: '1',
-            productName: '1',
-            receivableMonth: '1',
-            amount: '1',
-          });
-        }
+        // for (let index = 0; index < 10000; index++) {
+        //   this.rightTable.tableData.push({
+        //     projectName: '1',
+        //     chargeObjectName: '1',
+        //     roomNo: '1',
+        //     customerName: '1',
+        //     productName: '1',
+        //     receivableMonth: '1',
+        //     amount: '1',
+        //   });
+        // }
       });
     },
   };

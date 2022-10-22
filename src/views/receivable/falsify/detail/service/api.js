@@ -8,6 +8,7 @@ const urls = {
   batchSave: 'penal/batchReductionSave',
   batchTotal: 'penal/statistics',
   batchReduction: 'penal/batchReduction',
+  penalList: 'penal/deductlist',
 };
 
 export default {
