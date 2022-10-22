@@ -1,4 +1,6 @@
-// import tabsEnum from '@/enums/tabsEnum';
+import tabsEnum from '@/enums/tabsEnum';
+import store from '@/store';
+import { findFirstTarget } from '@/utils/util';
 
 export default [
   {
@@ -73,12 +75,46 @@ export default [
       //   ],
       // },
       {
-        path: '/receivable/falsify/detail',
-        component: () => import('@/views/receivable/falsify/detail/index.vue'),
+        path: '/receivable/falsify-layout',
+        redirect: '/receivable/falsify',
         meta: {
           title: '违约金明细',
-          typeName: 'falsify-detail',
         },
+      },
+      {
+        path: '/receivable/falsify',
+        redirect: () => {
+          const childrenList = ['/receivable/falsify/detail', '/receivable/falsify/record'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/receivable/falsify-layout',
+          tabsEnum: tabsEnum.falsify,
+        },
+        children: [
+          {
+            path: '/receivable/falsify/detail',
+            component: () => import('@/views/receivable/falsify/detail/index.vue'),
+            meta: {
+              title: '违约金明细',
+              typeName: 'falsify-detail',
+              activeMenu: '/receivable/falsify-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/receivable/falsify/record',
+            component: () => import('@/views/receivable/falsify/record/index.vue'),
+            meta: {
+              title: '调整记录',
+              typeName: 'falsify-record',
+              activeMenu: '/receivable/falsify-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/receivable/meter/house',
@@ -123,12 +159,46 @@ export default [
         },
       },
       {
-        path: '/receivable/adjust',
-        component: () => import('@/views/receivable/adjust/index.vue'),
+        path: '/receivable/adjust-layout',
+        redirect: '/receivable/adjust',
         meta: {
           title: '应收调整',
-          typeName: 'receivable-adjust',
         },
+      },
+      {
+        path: '/receivable/adjust',
+        redirect: () => {
+          const childrenList = ['/receivable/adjust/detail', '/receivable/adjust/record'];
+          return findFirstTarget(store.state.menu.menuData, childrenList);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/receivable/adjust-layout',
+          tabsEnum: tabsEnum.adjust,
+        },
+        children: [
+          {
+            path: '/receivable/adjust/detail',
+            component: () => import('@/views/receivable/adjust/detail/index.vue'),
+            meta: {
+              title: '应收调整',
+              typeName: 'receivable-adjust',
+              activeMenu: '/receivable/adjust-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/receivable/adjust/record',
+            component: () => import('@/views/receivable/adjust/record/index.vue'),
+            meta: {
+              title: '调整记录',
+              typeName: 'adjust-record',
+              activeMenu: '/receivable/adjust-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/receivable/payment-notice',

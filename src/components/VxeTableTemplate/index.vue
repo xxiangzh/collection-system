@@ -23,6 +23,7 @@
             <row-render :scope="{ row }" :render="item.render"></row-render>
           </template>
         </vxe-column>
+        <slot :name="item.field" v-else-if="item.type === 'slot'"></slot>
         <vxe-table-column
           v-else
           :key="index"
@@ -34,7 +35,7 @@
     </vxe-table>
 
     <!-- 分页 -->
-    <div class="paging_wrap" :class="{ match_scroll: scrollFlag }">
+    <div class="paging_wrap" :class="{ match_scroll: scrollFlag }" v-if="isShowPager">
       <div class="vxe_pager_wrap">
         <vxe-pager
           border
@@ -88,6 +89,14 @@
         type: [Array, Object],
         default: null,
       },
+      isShowPager: {
+        type: Boolean,
+        default: true,
+      },
+      max_height: {
+        type: Number,
+        defalut: 0,
+      },
     },
     components: {
       VxeTableColumn,
@@ -110,7 +119,7 @@
       tableData(val) {
         this.vxeData = [...val];
         this.total = val.length;
-        this.calcMaxHeight();
+        this.max_height ? (this.maxHeight = this.max_height) : this.calcMaxHeight();
       },
       pageData: {
         handler(val) {
@@ -177,6 +186,7 @@
         const topH = parseInt(document.querySelector('.page_wrap').getBoundingClientRect().top, 10);
         // 15的table-content内边距，50分页高度
         this.maxHeight = windowH - topH - this.pad - 50;
+        console.log(this.maxHeight);
       },
     },
   };

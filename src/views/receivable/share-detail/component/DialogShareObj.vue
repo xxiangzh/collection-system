@@ -24,6 +24,7 @@
 </template>
 
 <script>
+  import { useProject } from '@/hooks/event/useProject';
   import { QUERY_DATA } from '@/store/Enums';
   import { COLUMNS_DIALOG, COLUMNS_PROJECT } from '../constant/columns';
   import { getTableData } from '../service/interactors';
@@ -71,6 +72,7 @@
         const params = {
           ...this.params,
           shareMonthId: this.updateRow?.shareMonthId,
+          projectId: useProject().projectId,
         };
         this.isLoading = true;
         const { records, total, shareAmount, shareCount } = await getTableData(params, 'getObjPage');

@@ -92,11 +92,11 @@ for (let i = 1; i <= 28; i++) {
     value: `${i}`,
   };
 }
-NewDATE['-2'] = {
+NewDATE['L-2'] = {
   label: `月底倒数第三天`,
   value: 'L-2',
 };
-NewDATE['-1'] = {
+NewDATE['L-1'] = {
   label: `月底倒数第二天`,
   value: 'L-1',
 };

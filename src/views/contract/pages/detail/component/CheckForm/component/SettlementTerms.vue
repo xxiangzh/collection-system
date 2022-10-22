@@ -138,7 +138,8 @@
             this.$set(this.formData, 'data', {
               ...this.formData.data,
               partaCompanyId: partaDetailsData.data.parentId,
-              partaCompanyName: partaDetailsData.data.parentName,
+              partaCompanyName:
+                this.$route.meta.typeName === 'add' ? partaDetailsData.data.parentName : this.formData.data.partaCompanyName,
               // businessEmployeeName: this.listTypeInfoList.employeeList.find((item) => item.mobile === this.userData.mobile)?.id,
             });
           } else {

@@ -1,4 +1,8 @@
-import Big from 'big.js';
+
+let obj = {};
+export const sendObj = (name, val) => {
+  obj[name] = val
+};
 
 export const COLUMNS = [
   {
@@ -54,10 +58,28 @@ export const COLUMNS = [
     },
   },
   {
+    label: '计费周期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.generatePeriod || '-'}</span>,
+  },
+  {
+    label: '计费月份',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
+  },
+  {
     label: '应收月份',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.receivableDate || '-'}</span>,
+    render: (h, { row }) => <span>{row.receivableMonth || '-'}</span>,
+  },
+  {
+    label: '月结月份',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.closeMonth || '-'}</span>,
   },
   {
     label: '收费项',
@@ -76,13 +98,19 @@ export const COLUMNS = [
     minWidth: 110,
     showOverflowTooltip: true,
     // render: (h, { row }) => <span>{row.curAmount * 1 - row.amount * 1 ?? '-'}</span>,
-    render: (h, { row }) => <span>{Big(row.curAmount).minus(row.amount).toNumber().toFixed(2) ?? '-'}</span>,
+    render: (h, { row }) => <span>{obj.vm.Big(row.curAmount).minus(row.amount).toNumber().toFixed(2) ?? '-'}</span>,
   },
   {
     label: '调整后应收金额',
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.curAmount || '-'}</span>,
+  },
+  {
+    label: '备注',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.description || '-'}</span>,
   },
   // {
   //   label: '应收来源',

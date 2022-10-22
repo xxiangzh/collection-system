@@ -1,11 +1,13 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { ownerApp, core } = service;
+const { ownerApp, core, base } = service;
 
 const urls = {
   getCarCardInfo: `${ownerApp}/CarCard/getCarCardInfo`,
   getCarSpace: `${core}/spc/space/getCarSpace`,
+  chargeDetail: `${base}/chr/charge/getChargeDetails`,
+  createReceipt: `${base}/chr/receipt/create`,
 };
 
 export default {

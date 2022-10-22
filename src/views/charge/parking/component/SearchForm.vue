@@ -18,7 +18,7 @@
       return {
         listTypeInfo: {
           // parkingTypeList: [],
-          payingChannelList: [],
+          paywayList: [],
           businessCodeList: [],
           approveList: [],
         },
@@ -55,9 +55,9 @@
             },
             {
               label: '付款方式',
-              value: 'payChannel',
+              value: 'payWay',
               type: 'select',
-              list: 'payingChannelList',
+              list: 'paywayList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -135,7 +135,10 @@
       },
       async init() {
         // this.getParkProduct();
-        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.paywayList = await this.getSelectData({
+          apiName: 'paywayList',
+          alias: { label: 'name', value: 'code' },
+        });
         this.listTypeInfo.businessCodeList = await useDictionary('PKBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）

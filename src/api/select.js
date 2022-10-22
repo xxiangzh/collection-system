@@ -150,6 +150,14 @@ export default {
       },
     });
   },
+  // 项目类别列表
+  productDetailList(data) {
+    return request({
+      url: `${base}/fee/product/details/list`,
+      method: 'post',
+      data,
+    });
+  },
   // 收费计算方式
   feeRulesList(data) {
     return request({
@@ -347,9 +355,9 @@ export default {
   },
 
   // 获取客户信息列表
-  getCustomers(data) {
+  getCustomerDetails(data) {
     return request({
-      url: `${core}/spc/space/getCustomers`,
+      url: `${core}/spc/space/getCustomerDetails`,
       method: 'post',
       data: data || null,
     });
@@ -406,6 +414,14 @@ export default {
   orgList(data) {
     return request({
       url: `${base}/config/charge/org/list/online`,
+      method: 'post',
+      data: data || null,
+    });
+  },
+  // 支付方式list
+  paywayList(data) {
+    return request({
+      url: `${base}/config/charge/payway/list`,
       method: 'post',
       data: data || null,
     });

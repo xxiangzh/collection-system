@@ -56,7 +56,7 @@
 
         // ----------------------searchForm-data-------------------------------
         listTypeInfo: {
-          payingChannelList: [], // 支付渠道
+          paywayList: [], // 支付渠道
           approveList: [], // 审批状态
         },
         formData: {
@@ -123,7 +123,10 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
+        this.listTypeInfo.paywayList = await this.getSelectData({
+          apiName: 'paywayList',
+          alias: { label: 'name', value: 'code' },
+        });
         this.listTypeInfo.approveList = await useDictionary('APPRST');
       },
       handleEvent(ev, val) {

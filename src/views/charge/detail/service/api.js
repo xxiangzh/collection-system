@@ -8,7 +8,7 @@ const urls = {
   'charge-detail': 'chr/charge/getChargeDetails',
   'create-receipt': 'chr/receipt/create',
   // 'customer-list': 'chr/invoice/customer/list',
-  'customer-list': 'spc/space/getCustomers',
+  'customer-list': 'spc/space/getCustomerDetails',
   'charge-list': 'chr/invoice/charge/list',
   kplogin: 'chr/aisino/kplogin',
   'voucher-issue': 'chr/aisino/invoice/issue',

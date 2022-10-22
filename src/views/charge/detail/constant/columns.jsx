@@ -147,13 +147,12 @@ export default {
             <el-button
               type="text"
               size="medium"
-              style={{ marginRight: '5px' }}
               {...vm.directives.detail}
               on-click={() => vm.$emit('action', 'detail', row)}
             >
               详情
             </el-button>
-            <el-dropdown trigger="click">
+            <el-dropdown style="margin-left: 10px">
               <el-button type="text">
                 更多<i class="el-icon-arrow-down el-icon--right"></i>
               </el-button>
