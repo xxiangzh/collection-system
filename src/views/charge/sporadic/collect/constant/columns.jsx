@@ -128,7 +128,7 @@ export default {
       label: '业务月份',
       minWidth: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{formatTime(row.chargeTime, '{y}-{m}')}</span>,
+      render: (h, { row }) => <span>{row.businessMonth || '-'}</span>,
     },
     {
       label: '备注',
