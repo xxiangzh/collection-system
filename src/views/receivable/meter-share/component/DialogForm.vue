@@ -86,6 +86,7 @@
         receivableAmount:
           this.updateRow.receivableAmount || this.updateRow.receivableAmount === 0 ? this.updateRow.receivableAmount : undefined,
         chargeObjectType: this.updateRow.spaceType,
+        chargeObjectId: this.updateRow.spaceId,
       };
     },
     methods: {
@@ -96,6 +97,7 @@
         switch (ev) {
           case 'priorPeriodReading':
           case 'currentPeriodReading':
+            console.log(this.form, 'this.form');
             // 计算金额
             const amount = await calProductAmount(this.form);
             this.form.amount = amount > 0 ? amount : 0;
