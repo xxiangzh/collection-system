@@ -135,6 +135,8 @@
               show: true,
               params: {
                 penalId: row.penalId,
+                penalCode: row.penalCode,
+                projectId: useProject().projectId,
               },
               columns: COLUMNS_DETAIL,
               showPagination: false,
