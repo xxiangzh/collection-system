@@ -31,6 +31,7 @@ const urls = {
   'charge-parking': 'chr/charge/refundPark',
   'charge-receipt-seal': 'chr/receipt/seal/update',
   'charge-sporadic-collect': 'chr/charge/refundOdd',
+  'charge-sporadic-deposit': 'chr/charge/refundOdd',
   'charge-refund-management': 'chr/charge/refund/refundMoney',
   'config-receivable-template': 'tpl/edit',
   'config-news-push-disable': 'noticePolicy/disable',
