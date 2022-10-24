@@ -20,7 +20,7 @@ const urls = {
   adjustLiquidated: 'penal/reduction',
   getInitAmount: 'receivable/getOne',
   detailFeeList: 'fee/product/relation/detailForRec',
-  recoil: 'recoil',
+  batchRecoilSave: 'batch/recoil',
   chargeObjList: 'fee/product/relation/room/list',
   calProductAmount: 'meter/house/reading/calProductAmount',
   sectionCreate: 'receivable/section/create',
@@ -36,6 +36,7 @@ const urls = {
   supplementCreate: 'receivable/supplement-create',
   futureCreate: 'receivable/future-create',
   isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
+  getRecoil: 'getRecoil',
 };
 
 export default {

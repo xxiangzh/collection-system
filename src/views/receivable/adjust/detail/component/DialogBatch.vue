@@ -1,29 +1,96 @@
 <template>
-  <BatchBySpaceDialog v-bind="$attrs" v-on="$listeners" @getRightTable="getRightTable" />
+  <BatchBySpaceDialog
+    v-bind="$attrs"
+    v-on="$listeners"
+    :dialogData="dialogData"
+    :rightTable="rightTable"
+    @getRightTable="getRightTable"
+    @onSubmit="onBatchSubmit"
+  />
 </template>
 
 <script>
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
-  import { useProject } from '@/hooks/event/useProject';
   import Api from '../service/api';
 
   export default {
-    name: 'DialogForm',
+    name: 'DialogBatch',
+    props: ['dialogData'],
     components: {
       BatchBySpaceDialog,
     },
-    props: {},
 
     data() {
-      return {};
+      return {
+        rightTable: {
+          tableData: [],
+          loading: false,
+          tableColumns: [
+            {
+              title: '明细编码',
+              field: 'no',
+            },
+            {
+              title: '楼栋单元',
+              field: 'buildUnit',
+            },
+            {
+              title: '房间号',
+              field: 'room',
+            },
+            {
+              title: '客户名称',
+              field: 'customerName',
+            },
+            {
+              title: '收费项',
+              field: 'productName',
+            },
+            {
+              title: '应收月份',
+              field: 'receivableMonth',
+            },
+            {
+              title: '金额',
+              field: 'amount',
+            },
+            {
+              title: '调整金额',
+              field: 'adjustAmount',
+              type: 'input',
+              inputLimitProps: { limit: 2, type: '+-' },
+            },
+          ],
+        },
+      };
     },
     methods: {
       async getRightTable(value) {
-        console.log(value, 1111);
-        await Api.baseApi({ ...value, projectId: useProject().projectId }, 'batchAdustList');
+        if (value) {
+          const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'batchAdjustList');
+          this.rightTable.tableData = data.map((i) => {
+            return {
+              ...i,
+              id: i.receivableId,
+              adjustAmount: '',
+            };
+          });
+        } else {
+          this.rightTable.tableData = [];
+        }
+      },
+      async onBatchSubmit(list) {
+        await Api.baseApi(
+          {
+            productList: list.filter((i) => Boolean(`${i.adjustAmount}`)),
+            projectId: this.dialogData.data.projectId,
+          },
+          'batchSave'
+        );
+        this.$message.success('提交成功');
+        this.$emit('input', false);
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };
 </script>
-
-<style lang="scss" scoped></style>

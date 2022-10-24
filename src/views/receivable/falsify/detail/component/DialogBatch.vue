@@ -1,26 +1,102 @@
 <template>
-  <BatchBySpaceDialog v-bind="$attrs" v-on="$listeners" @getRightTable="getRightTable" />
+  <BatchBySpaceDialog
+    v-bind="$attrs"
+    v-on="$listeners"
+    :dialogData="dialogData"
+    :rightTable="rightTable"
+    @getRightTable="getRightTable"
+    @onSubmit="onBatchSubmit"
+  />
 </template>
 
 <script>
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
+  import Api from '../service/api';
 
   export default {
-    name: 'DialogForm',
+    name: 'DialogBatch',
+    props: ['dialogData'],
     components: {
       BatchBySpaceDialog,
     },
-    props: {},
 
     data() {
-      return {};
+      return {
+        rightTable: {
+          tableData: [],
+          loading: false,
+          tableColumns: [
+            {
+              title: '明细编码',
+              field: 'no',
+            },
+            {
+              title: '楼栋单元',
+              field: 'buildingName',
+            },
+            {
+              title: '房间号',
+              field: 'roomNo',
+            },
+            {
+              title: '客户名称',
+              field: 'customerName',
+            },
+            {
+              title: '收费项',
+              field: 'productName',
+            },
+            {
+              title: '应收月份',
+              field: 'receivableMonth',
+            },
+            {
+              title: '金额',
+              field: 'penalAmount',
+            },
+            {
+              title: '调整金额',
+              field: 'adjustAmount',
+              type: 'input',
+              inputLimitProps: { limit: 2, type: '+' },
+            },
+          ],
+        },
+      };
     },
     methods: {
-      getRightTable(value) {
-        console.log(value);
+      async getRightTable(value) {
+        if (value) {
+          const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList');
+          this.rightTable.tableData = data.map((i) => {
+            return {
+              ...i,
+              id: `${i.penalId}${i.penalCode}`,
+            };
+          });
+        } else {
+          this.rightTable.tableData = [];
+        }
+      },
+      async onBatchSubmit(list) {
+        await Api.baseApi(
+          list
+            .filter((i) => i.penalAmount > 0 && Number(i.adjustAmount) > 0)
+            .map((item) => {
+              const { penalCode, penalId, projectId, adjustAmount } = item;
+              return {
+                penalCode,
+                penalId,
+                projectId,
+                deductionAmount: adjustAmount,
+              };
+            }),
+          'batchReduction'
+        );
+        this.$message.success('提交成功');
+        this.$emit('input', false);
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };
 </script>
-
-<style lang="scss" scoped></style>
