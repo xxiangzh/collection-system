@@ -67,13 +67,19 @@
     methods: {
       async getRightTable(value) {
         if (value) {
-          const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList');
-          this.rightTable.tableData = data.map((i) => {
-            return {
-              ...i,
-              id: `${i.penalId}${i.penalCode}`,
-            };
-          });
+          try {
+            this.rightTable.loading = true;
+            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList');
+            this.rightTable.tableData = data.map((i) => {
+              return {
+                ...i,
+                id: `${i.penalId}${i.penalCode}`,
+              };
+            });
+            this.rightTable.loading = false;
+          } catch (error) {
+            this.rightTable.loading = false;
+          }
         } else {
           this.rightTable.tableData = [];
         }

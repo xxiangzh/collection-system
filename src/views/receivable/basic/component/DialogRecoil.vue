@@ -78,13 +78,19 @@
     methods: {
       async getRightTable(value) {
         if (value) {
-          const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'getRecoil');
-          this.rightTable.tableData = data.map((i) => {
-            return {
-              ...i,
-              id: i.receivableId,
-            };
-          });
+          try {
+            this.rightTable.loading = true;
+            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'getRecoil');
+            this.rightTable.tableData = data.map((i) => {
+              return {
+                ...i,
+                id: i.receivableId,
+              };
+            });
+            this.rightTable.loading = false;
+          } catch (error) {
+            this.rightTable.loading = false;
+          }
         } else {
           this.rightTable.tableData = [];
         }
@@ -97,6 +103,7 @@
               return {
                 chargeObjectId: item.chargeObjectId,
                 chargeObjectType: item.chargeObjectType,
+                receivableMonth: item.receivableMonth,
               };
             }),
             projectId: this.dialogData.data.projectId,
