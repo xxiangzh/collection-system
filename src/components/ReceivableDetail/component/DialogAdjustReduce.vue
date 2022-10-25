@@ -232,6 +232,7 @@
                   adjustAmount,
                   productId,
                   relationOrderId,
+                  projectId,
                   deductionAmount,
                   penalId,
                   penalCode,
@@ -242,7 +243,7 @@
                     'adjust'
                   );
                 } else {
-                  await Api.baseApi({ deductionAmount, penalId, penalCode }, 'reduction');
+                  await Api.baseApi({ projectId, deductionAmount, penalId, penalCode }, 'reduction');
                 }
                 this.$emit('adjustAfter');
                 this.handleClick('cancel');

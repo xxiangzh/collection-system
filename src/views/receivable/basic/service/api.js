@@ -17,7 +17,6 @@ const urls = {
   advanceDetailsHistory: 'chr/advanceaccount/history',
   getLiquidated: 'penal/queryByChargeObject',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
-  adjustLiquidated: 'penal/reduction',
   getInitAmount: 'receivable/getOne',
   detailFeeList: 'fee/product/relation/detailForRec',
   batchRecoilSave: 'batch/recoil',
