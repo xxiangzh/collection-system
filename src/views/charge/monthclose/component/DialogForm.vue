@@ -87,6 +87,7 @@
         switch (ev) {
           case 'cityList':
             const { projectList } = await useProjectList(this.formData.data);
+            this.$delete(this.listTypeInfo, 'projectList');
             this.listTypeInfo.projectList = projectList;
             this.$set(this.formData.data, 'projectId', '');
             break;
