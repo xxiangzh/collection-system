@@ -195,6 +195,7 @@
                   chargeObjectType: i.chargeObjectType,
                   productId: i.productId,
                   projectId: useProject().projectId,
+                  index,
                 },
                 'feeProductDetail'
               );
