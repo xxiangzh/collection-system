@@ -29,6 +29,8 @@
     />
     <!-- 套打 -->
     <DialogPrint :dialogData="dialogPrintData" v-model="dialogPrintData.show" v-if="dialogPrintData.show" />
+    <!-- 批量反冲 -->
+    <DialogRecoil :dialogData="dialogRecoilData" v-model="dialogRecoilData.show" v-if="dialogRecoilData.show" />
   </div>
 </template>
 
@@ -42,8 +44,7 @@
   import DialogPreview from './component/DialogPreview.vue';
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import DialogPrint from './component/DialogPrint.vue';
-  import Api from './service/api';
-  import { formatTime } from '@/utils/util';
+  import DialogRecoil from './component/DialogRecoil.vue';
   import { useProject } from '@/hooks/event/useProject';
 
   export default {
@@ -57,6 +58,7 @@
       pageOperation,
       DialogBeforehandRec,
       DialogPrint,
+      DialogRecoil,
     },
     data() {
       const dialogOBJ = {};
@@ -67,6 +69,7 @@
         'previewData',
         'dialogBeforehandRecData',
         'dialogPrintData',
+        'dialogRecoilData',
       ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
@@ -116,48 +119,14 @@
               data: value,
             };
             break;
-          case 'recoil':
-            const tips =
-              '执行反冲后，本期应收账单将作废，实收金额将冻结，并在新账单生成后转入并结算；为避免应收遗漏，请在反冲后立即调整合同预结算账单并提交，以生成新的应收，确认此操作吗？';
-            this.$confirm(tips, '提示', {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-              customClass: 'danger-msg',
-              center: true,
-              roundButton: true,
-              beforeClose: async (act, instance, done) => {
-                try {
-                  if (act === 'confirm') {
-                    instance.confirmButtonLoading = true;
-                    await Api.baseApi(
-                      {
-                        businessCode: 100201,
-                        contractNoList: [value.contractNo],
-                        projectId: value.projectId,
-                        receivableMonth: formatTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1), '{y}-{m}-{d}'),
-                      },
-                      'recoil',
-                      {
-                        timeout: 60 * 1000,
-                        retry: 0,
-                      }
-                    );
-                    this.$message.success('反冲成功');
-                    this.$router.push({
-                      path: `/contract/${value.contractType.toLocaleLowerCase()}/detail/detail/${value.contractId}`,
-                    });
-                    instance.confirmButtonLoading = false;
-                  }
-                  done();
-                } catch (error) {
-                  console.log(error);
-                  instance.confirmButtonLoading = false;
-                }
-              },
-            });
-            break;
           // 批量反冲
           case 'batchRecoil':
+            this.dialogRecoilData = {
+              type,
+              show: true,
+              data: { ...useProject() },
+              title: '批量反冲',
+            };
             break;
           // 提前生成应收
           case 'beforehandRec':

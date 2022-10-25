@@ -1,0 +1,215 @@
+<template>
+  <el-dialog
+    @close="handleClick('cancel')"
+    title="批量反冲"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogVisible"
+    width="1200px"
+  >
+    <div style="margin-bottom: 20px; display: flex; align-items: center">
+      <span style="margin-right: 10px">合同名称</span>
+      <el-select
+        style="width: 304px"
+        v-model="form.selectContractList"
+        placeholder="请选择需批量反冲的合同（多选）"
+        multiple
+        filterable
+        clearable
+        collapse-tags
+        @change="getTable"
+      >
+        <el-option
+          v-for="{ contractNo, contractName } in contractList"
+          :value="contractNo"
+          :label="contractName ? `${contractName} (${contractNo})` : contractNo"
+          :key="contractNo"
+        />
+      </el-select>
+      <span style="margin: 0 10px 0 20px">收费项</span>
+      <el-cascader
+        @change="getTable"
+        ref="productSelect"
+        style="width: 240px"
+        :options="productSelectList"
+        :props="productListProps"
+        collapse-tags
+        clearable
+      />
+    </div>
+    <elm-table border :columns="columns" :data="tableData" v-loading="isLoading" max-height="336" />
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import { mapActions } from 'vuex';
+  import { fetch } from '../service/interactors';
+
+  export default {
+    name: 'DialogBeforehandRec',
+    props: ['dialogData'],
+    data() {
+      return {
+        dialogVisible: false,
+        isLoading: false,
+        contractList: [], // 合同选项列表
+        productSelectList: [], // 收费项列表
+        productListProps: {
+          // 收费项级联配置
+          multiple: true,
+          children: 'products',
+          label: 'name',
+          value: 'id',
+        },
+        tableData: [], // 表格列表
+        columns: [
+          {
+            label: '合同名称',
+            prop: 'contractName',
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span>{row.contractName ? `${row.contractName} (${row.contractNo})` : row.contractNo}</span>,
+          },
+          {
+            label: '明细编码',
+            prop: 'no',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '计费对象',
+            prop: 'chargeObjectName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '客户名称',
+            prop: 'customerName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '收费项',
+            prop: 'name',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收月份',
+            prop: 'receivableMonth',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '计费月份',
+            prop: 'feeMonth',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '计费周期',
+            prop: 'generatePeriod',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '缴费周期',
+            prop: 'paymentPeriod',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '金额',
+            prop: 'amount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '反冲校验',
+            prop: 'failReason',
+            showOverflowTooltip: true,
+          },
+        ],
+        form: {
+          selectContractList: [], // 合同No集合（合同名称value）
+        },
+      };
+    },
+    methods: {
+      ...mapActions('table', ['getTableData']),
+      ...mapActions('selects', ['getSelectData']),
+      async getTable() {
+        this.tableData = await fetch(
+          {
+            contractNoList: this.form.selectContractList,
+            productIdList: this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value),
+            projectId: this.dialogData.data.projectId,
+          },
+          'getRecoil'
+        );
+      },
+      // 处理表单点击事件
+      async handleClick(evName) {
+        const validFun = () => {
+          let isError = false;
+          if (this.form.selectContractList.length === 0) {
+            isError = '合同选项不能为空';
+          }
+          return isError;
+        };
+        switch (evName) {
+          case 'save':
+            try {
+              const isError = validFun();
+              if (isError) {
+                this.$message.error(isError);
+                return;
+              } else {
+                await fetch(
+                  {
+                    businessCode: 100201,
+                    projectId: this.dialogData.data.projectId,
+                    contractNoList: this.form.selectContractList,
+                  },
+                  'batchRecoilSave'
+                );
+                this.$message.success('操作成功');
+                this.handleClick('cancel');
+                this.getTableData();
+              }
+            } catch (error) {
+              console.log(error);
+            }
+            break;
+          case 'cancel':
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$emit('input', false);
+            }, 500);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+    created() {
+      this.$nextTick(async () => {
+        this.dialogVisible = true;
+        this.contractList = await fetch({ projectId: this.dialogData.data.projectId }, 'queryAllContract');
+        this.productSelectList = await this.getSelectData({
+          apiName: 'feeCategoriesProducts',
+          params: { projectId: this.dialogData.data.projectId },
+          keepRest: true,
+          format: false,
+        });
+      });
+    },
+  };
+</script>
+<style lang="scss" scoped>
+  ::v-deep .el-dialog__footer {
+    margin: 0;
+  }
+  .dialogItemLabel {
+    margin: 10px 0 20px 0;
+    &::before {
+      content: '*';
+      color: #f56c6c;
+      margin-right: 4px;
+    }
+  }
+</style>

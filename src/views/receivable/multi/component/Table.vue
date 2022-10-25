@@ -172,14 +172,6 @@
                   >
                     收预收款
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.basicRecoil}
-                    on-click={() => this.$emit('action', 'recoil', row)}
-                  >
-                    反冲
-                  </el-button>
                 </div>
               );
             },

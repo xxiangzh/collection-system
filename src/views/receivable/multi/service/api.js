@@ -20,7 +20,8 @@ const urls = {
   transfer: 'chr/advanceaccount/transfer',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
   // 反冲
-  recoil: 'recoil',
+  batchRecoilSave: 'batch/recoil',
+  getRecoil: 'getRecoil',
   // 通知单
   paymentNoticePreview: 'contract/common/overView2/paymentnoticepreview',
   paymentNoticeGenerate: 'contract/common/overView2/paymentnoticegenerate',
