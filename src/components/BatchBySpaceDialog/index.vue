@@ -30,7 +30,7 @@
           </template>
           <template v-slot:form-roomNo>
             <div style="display: flex; width: 240px">
-              <el-input v-model="formData.roomNo" placeholder="请输入房号或客户名" style="margin-right: 10px" />
+              <el-input v-model="formData.data.roomNo" placeholder="请输入房号或客户名" style="margin-right: 10px" />
               <el-button type="primary" @click="handleClick('search', customerType)">查询</el-button>
             </div>
           </template>
@@ -392,6 +392,7 @@
     justify-content: flex-end;
     .el-radio-button__inner {
       width: 100px;
+      font-size: 14px;
       background-color: #f3f6fb;
     }
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {
