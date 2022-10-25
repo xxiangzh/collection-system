@@ -98,7 +98,7 @@
       async onBatchSubmit(list) {
         await Api.baseApi(
           {
-            businessCode: 0,
+            businessCode: 100201,
             chargeObjectList: list.map((item) => {
               return {
                 chargeObjectId: item.chargeObjectId,
