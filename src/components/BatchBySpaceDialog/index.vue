@@ -118,7 +118,7 @@
       },
       rightTable: {
         type: Object,
-        defalut: () => {
+        default: () => {
           return {
             tableData: [],
             loading: false,
@@ -128,7 +128,7 @@
       },
       dialogWidth: {
         type: String,
-        defalut: '1300px',
+        default: '1300px',
       },
     },
     components: {
