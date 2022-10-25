@@ -133,7 +133,10 @@
             };
             break;
           case 'checked':
-            this.batchParams = row;
+            this.batchParams = {
+              ...row,
+              projectId: useProject().projectId,
+            };
             break;
           default:
             break;
