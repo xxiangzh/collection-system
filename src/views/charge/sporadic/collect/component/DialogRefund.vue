@@ -40,7 +40,7 @@
         </template>
         <template v-slot:form-refundType>
           <div class="flex_wrap">
-            <el-select v-model="formData.data.refundType" placeholder="请选择退款方式" @change="refundTypeChange">
+            <el-select v-model="formData.data.refundType" placeholder="请选择退款类型" @change="refundTypeChange">
               <el-option v-for="item in listTypeInfo.refundTypeList" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
             </el-select>
@@ -157,7 +157,7 @@
               type: 'slot',
             },
             {
-              label: '退款方式',
+              label: '退款类型',
               value: 'refundType',
               type: 'slot',
               required: true,
@@ -238,13 +238,13 @@
         this.productArrearsSubmit = [];
         const temArr = this.formData.fieldList.filter((item) => item.value.includes('estate'));
         if (val === 'REFUND') {
-          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：直接退款，`;
+          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款类型：直接退款，`;
           temArr.forEach((item) => {
             item.show = false;
           });
         }
         if (val === 'TO_ADVANCE') {
-          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
+          this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款类型：转物业费，`;
           temArr.forEach((item) => {
             item.show = true;
           });
@@ -261,7 +261,7 @@
       updateEstate(arr) {
         this.productArrearsNew = [...arr];
         const list = this.productArrearsNew.filter((item) => item.isChecked);
-        this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款方式：转物业费，`;
+        this.formData.data.remark = ` 退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款类型：转物业费，`;
         if (list.length > 0) {
           this.formData.data.refundAmount = list.reduce((prev, cur) => prev.plus(cur.deductAmount ?? 0), this.Big(0)).toNumber();
           if (this.Big(this.formData.data.restAmount).lt(this.formData.data.refundAmount)) {
@@ -280,7 +280,7 @@
           if (str) {
             this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${
               this.updateRow.no
-            }，退款方式：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
+            }，退款类型：转物业费，转入${str.slice(0, str.length - 1)}预收，`;
           }
         }
       },

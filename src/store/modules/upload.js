@@ -37,11 +37,20 @@ const actions = {
     });
     return new Promise(async (resolve, reject) => {
       try {
-        const { data } = await uploadApi.upload(formData, typeName);
+        const res = await uploadApi.upload(formData, typeName);
         loadingInstance.close();
-        Message.success('导入成功');
-        // downloadFile(res);
-        resolve(data);
+        if (res?.data?.type === 'application/json') {
+          const reader = new FileReader();
+          reader.readAsText(res.data, 'utf-8');
+          reader.onload = function () {
+            const parseObj = JSON.parse(reader?.result ?? '');
+            Message.error(parseObj?.message);
+          };
+          return;
+        }
+        Message.success('导入结束');
+        downloadFile(res);
+        resolve(res);
         // dispatch('common/defaultQuery', {}, { root: true });
         // dispatch('table/getTableData', { typeName }, { root: true });
       } catch (error) {
