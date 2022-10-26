@@ -28,7 +28,7 @@
           tableColumns: [
             {
               title: '明细编码',
-              field: 'no',
+              field: 'penalCode',
             },
             {
               title: '楼栋单元',
