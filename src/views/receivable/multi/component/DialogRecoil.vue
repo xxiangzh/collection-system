@@ -37,7 +37,20 @@
         clearable
       />
     </div>
-    <elm-table border :columns="columns" :data="tableData" v-loading="isLoading" max-height="336" />
+    <elm-table
+      border
+      :columns="columns"
+      :data="tableData"
+      v-loading="isLoading"
+      max-height="336"
+      :span-method="
+        ({ row, column, rowIndex, columnIndex }) => {
+          if (columnIndex === 0) {
+            return [row.rowSpan, row.rowSpan ? 1 : 0];
+          }
+        }
+      "
+    />
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -90,7 +103,7 @@
           },
           {
             label: '收费项',
-            prop: 'name',
+            prop: 'productName',
             showOverflowTooltip: true,
           },
           {
@@ -120,27 +133,50 @@
           },
           {
             label: '反冲校验',
-            prop: 'failReason',
+            prop: 'reason',
             showOverflowTooltip: true,
           },
         ],
         form: {
           selectContractList: [], // 合同No集合（合同名称value）
         },
+        tableMap: new Map(),
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
       async getTable() {
-        this.tableData = await fetch(
-          {
-            contractNoList: this.form.selectContractList,
-            productIdList: this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value),
-            projectId: this.dialogData.data.projectId,
-          },
-          'getRecoil'
-        );
+        try {
+          if (this.form.selectContractList.length === 0) {
+            this.tableData = [];
+          } else {
+            this.isLoading = true;
+            const listData = await fetch(
+              {
+                contractNoList: this.form.selectContractList,
+                productIdList: this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value),
+                projectId: this.dialogData.data.projectId,
+              },
+              'getRecoil'
+            );
+            this.tableData = [];
+            listData.forEach((item) => {
+              item.recoilVOList.forEach((i, index) => {
+                const newItem = {
+                  ...item,
+                  ...i,
+                  rowSpan: index === 0 ? item.recoilVOList.length : 0,
+                };
+                this.tableData.push(newItem);
+                this.tableMap.set(i.receivableId, newItem);
+              });
+            });
+            this.isLoading = false;
+          }
+        } catch (error) {
+          this.isLoading = false;
+        }
       },
       // 处理表单点击事件
       async handleClick(evName) {
@@ -159,16 +195,34 @@
                 this.$message.error(isError);
                 return;
               } else {
-                await fetch(
+                const reasonList = await fetch(
                   {
                     businessCode: 100201,
                     projectId: this.dialogData.data.projectId,
-                    contractNoList: this.form.selectContractList,
+                    chargeObjectList: this.tableData.map((item) => {
+                      return {
+                        chargeObjectId: item.chargeObjectId,
+                        chargeObjectType: item.chargeObjectType,
+                        receivableId: item.receivableId,
+                        contractNo: item.contractNo,
+                        receivableMonth: item.receivableMonth,
+                      };
+                    }),
                   },
                   'batchRecoilSave'
                 );
+                reasonList.forEach((i) => {
+                  const currentItem = this.tableMap.get(i.receivableId);
+                  this.tableMap.set(i.receivableId, {
+                    ...currentItem,
+                    reason: i.reason,
+                  });
+                });
+                this.tableData = [];
+                this.$nextTick(() => {
+                  this.tableData = [...this.tableMap.values()];
+                });
                 this.$message.success('操作成功');
-                this.handleClick('cancel');
                 this.getTableData();
               }
             } catch (error) {
@@ -192,7 +246,10 @@
         this.contractList = await fetch({ projectId: this.dialogData.data.projectId }, 'queryAllContract');
         this.productSelectList = await this.getSelectData({
           apiName: 'feeCategoriesProducts',
-          params: { projectId: this.dialogData.data.projectId },
+          params: {
+            projectId: this.dialogData.data.projectId,
+            orderBuzCode: '01,02',
+          },
           keepRest: true,
           format: false,
         });

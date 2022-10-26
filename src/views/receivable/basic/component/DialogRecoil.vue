@@ -69,10 +69,11 @@
             },
             {
               title: '反冲校验',
-              field: 'failReason',
+              field: 'reason',
             },
           ],
         },
+        tableMap: new Map(),
       };
     },
     methods: {
@@ -80,12 +81,15 @@
         if (value) {
           try {
             this.rightTable.loading = true;
+            this.tableMap = new Map();
             const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'getRecoil');
             this.rightTable.tableData = data.map((i) => {
-              return {
+              const newItem = {
                 ...i,
                 id: i.receivableId,
               };
+              this.tableMap.set(i.receivableId, newItem);
+              return newItem;
             });
             this.rightTable.loading = false;
           } catch (error) {
@@ -96,20 +100,32 @@
         }
       },
       async onBatchSubmit(list) {
-        await Api.baseApi(
+        const { data: reasonList } = await Api.baseApi(
           {
-            businessCode: 100201,
+            businessCode: 100101,
             chargeObjectList: list.map((item) => {
               return {
                 chargeObjectId: item.chargeObjectId,
                 chargeObjectType: item.chargeObjectType,
                 receivableMonth: item.receivableMonth,
+                receivableId: item.receivableId,
               };
             }),
             projectId: this.dialogData.data.projectId,
           },
           'batchRecoilSave'
         );
+        reasonList.forEach((i) => {
+          const currentItem = this.tableMap.get(i.receivableId);
+          this.tableMap.set(i.receivableId, {
+            ...currentItem,
+            reason: i.reason,
+          });
+        });
+        this.rightTable.tableData = [];
+        this.$nextTick(() => {
+          this.rightTable.tableData = [...this.tableMap.values()];
+        });
         this.$message.success('操作成功');
         this.$store.dispatch(`table/getTableData`);
       },

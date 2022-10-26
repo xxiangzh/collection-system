@@ -35,7 +35,7 @@
       :span-method="
         ({ row, column, rowIndex, columnIndex }) => {
           if (columnIndex === 0) {
-            return [row.rowspan, row.rowspan ? 1 : 0];
+            return [row.rowSpan, row.rowSpan ? 1 : 0];
           }
         }
       "
@@ -130,14 +130,14 @@
                       const curFeeListLen = this.contractFeeMap.get(row.contractId).productDTOs.length;
                       return {
                         ...item,
-                        rowspan:
+                        rowSpan:
                           item.contractId === row.contractId
                             ? curFeeListLen > 1
-                              ? item.rowspan === 0
+                              ? item.rowSpan === 0
                                 ? 0
                                 : curFeeListLen
                               : curFeeListLen
-                            : item.rowspan,
+                            : item.rowSpan,
                       };
                     });
                 }}
@@ -190,7 +190,7 @@
                   currentId,
                   ...i,
                   receivableTime: [],
-                  rowspan: index === 0 ? item.productDTOs.length : 0,
+                  rowSpan: index === 0 ? item.productDTOs.length : 0,
                 };
                 // 如果当前收费项集合没该收费项，录入该收费项
                 !this.form.feeList.find((fItem) => fItem.currentId === currentId) && this.form.feeList.push(newItem);
