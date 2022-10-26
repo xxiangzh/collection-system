@@ -16,7 +16,7 @@
         <div style="margin-left: 20px; flex: 1">
           <div style="display: flex; justify-content: space-between; align-items: baseline">
             <div class="dialogItemLabel">请选择收费项</div>
-            <el-button type="primary" icon="el-icon-plus" @click="dialogProductsShow = true">添加收费项</el-button>
+            <el-button type="primary" icon="el-icon-plus" @click="addFee">添加收费项</el-button>
           </div>
           <elm-table border :columns="columns" :data="form.productDTOs" v-loading="isLoading" max-height="336" />
         </div>
@@ -30,7 +30,8 @@
       v-if="dialogProductsShow"
       v-model="dialogProductsShow"
       :checkedKeys="form.productDTOs.map((i) => i.productId)"
-      @getCheckedProducts="getCheckedProducts"
+      @getCheckedKeys="getCheckedKeys"
+      :treeData="treeData"
     />
   </div>
 </template>
@@ -39,6 +40,7 @@
   import { mapActions } from 'vuex';
   import { fetch } from '../service/interactors.js';
   import BatchTree from './BatchTree.vue';
+  import ApiCommon from '@/api/select';
   import DialogProducts from '@/components/DialogProducts/index.vue';
 
   export default {
@@ -154,14 +156,42 @@
           chargeObjects: [],
           productDTOs: [],
         },
+        treeData: [],
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      async feeCategoriesProducts() {
+        const { data } = await ApiCommon.feeCategoriesProducts({
+          projectId: this.updateRow.searchFormData.projectId,
+        });
+        function translators(arr) {
+          return arr.map(function (item) {
+            item.id = item.productId ? item.productId : `${item.id}-categoryId`;
+            if (item.products) {
+              // 只返回非能耗类
+              item.products = item.products.filter((i) => !i.isEnergy);
+              item.disabled = !item.products.length;
+              translators(item.products);
+            }
+            return item;
+          });
+        }
+        translators(data);
+        return data;
+      },
+      async addFee() {
+        this.dialogProductsShow = true;
+        this.treeData = await this.feeCategoriesProducts();
+      },
       checkChange() {
         this.form.chargeObjects = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true);
       },
-      async getCheckedProducts(products) {
+      async getCheckedKeys(productIds) {
+        const { data: products } = await ApiCommon.productDetailList({
+          productIds: productIds.filter((i) => !i.includes('categoryId')),
+          projectId: this.updateRow.searchFormData.projectId,
+        });
         this.form.productDTOs = products.map((i) => {
           return {
             ...i,

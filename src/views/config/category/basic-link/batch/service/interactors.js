@@ -49,6 +49,7 @@ export async function feeCategoriesProducts() {
     return arr.map(function (item) {
       item.id = item.productId ? item.productId : `${item.id}-categoryId`;
       if (item.products) {
+        item.disabled = !item.products.length;
         translators(item.products);
       }
       return item;
