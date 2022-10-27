@@ -81,7 +81,7 @@ export const COLUMNS = [
     label: '倍率',
     prop: 'magnification',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.meterCount === 0 ? row.magnification : '-'}</span>,
+    render: (h, { row }) => <span>{!row.meterCount > 1 ? row.magnification : '-'}</span>,
   },
   {
     label: '单价',
@@ -140,14 +140,14 @@ export const COLUMNS = [
           <el-button
             type="text"
             size="medium"
-            disabled={row.meterCount <= 1}
+            disabled={!row.meterCount > 1}
             on-click={() => vm.$emit('action', 'moreMeter', row)}
           >
             查看分表
           </el-button>
         ),
         update: (
-          <el-button type="text" size="medium" disabled={row.meterCount > 0} on-click={() => vm.$emit('action', 'edit', row)}>
+          <el-button type="text" size="medium" disabled={row.meterCount > 1} on-click={() => vm.$emit('action', 'edit', row)}>
             修改
           </el-button>
         ),
@@ -169,7 +169,7 @@ export const COLUMNS = [
           <el-button
             type="text"
             size="medium"
-            disabled={row.meterCount > 0}
+            disabled={row.meterCount > 1}
             on-click={() => vm.$emit('action', 'editReading', row)}
           >
             修改上期读数

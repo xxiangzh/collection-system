@@ -78,6 +78,7 @@
                     deductionAmount: this.formData.data.deductionAmount,
                     penalId: this.updateRow?.penalId,
                     penalCode: this.updateRow?.penalCode,
+                    projectId: this.updateRow?.projectId,
                   },
                 });
                 this.$emit('input', false);

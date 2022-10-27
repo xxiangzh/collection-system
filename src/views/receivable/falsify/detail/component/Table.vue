@@ -63,6 +63,7 @@
           params.isFullExport = false;
           params.isFullReduction = false;
           params.penalIdList = selection.map((item) => item.penalId);
+          params.penalCodeList = selection.map((item) => item.penalCode);
         }
         params.isSelected = selection.length > 0;
         this.$emit('action', 'checked', params);

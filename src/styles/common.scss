@@ -24,6 +24,10 @@ $dimensions: (
   }
 }
 
+body {
+  font-family: webfont;
+}
+
 #app {
   // 按钮样式
   .el-button {

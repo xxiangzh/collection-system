@@ -73,9 +73,6 @@
 </template>
 
 <script lang="jsx">
-  import { useProject } from '@/hooks/event/useProject';
-  import ApiCommon from '@/api/select';
-
   export default {
     // 收费项树状列表弹窗
     name: 'DialogProducts',
@@ -84,26 +81,31 @@
         type: Array,
         default: () => [],
       },
+      treeData: {
+        type: Array,
+        default: () => [],
+      },
+      defaultProps: {
+        type: Object,
+        default: () => {
+          return {
+            children: 'products',
+            label: 'name',
+          };
+        },
+      },
     },
     data() {
       return {
         dialogVisible: true,
-        defaultProps: {
-          children: 'products',
-          label: 'name',
-        },
         filterText: '',
         loading: false,
-        treeData: [],
       };
     },
     watch: {
       filterText(val) {
         this.$refs.tree.filter(val);
       },
-    },
-    async created() {
-      this.treeData = await this.feeCategoriesProducts();
     },
     mounted() {
       this.$nextTick(() => {
@@ -121,8 +123,7 @@
           case 'save':
             const keys = this.$refs.tree.getCheckedKeys();
             if (!keys.length) return this.$message.error('请选择收费项');
-            const products = await this.productDetailList(keys);
-            this.$emit('getCheckedProducts', products);
+            this.$emit('getCheckedKeys', keys);
             this.$emit('input', false);
             break;
           case 'cancel':
@@ -131,29 +132,6 @@
           default:
             break;
         }
-      },
-      async feeCategoriesProducts() {
-        const { data } = await ApiCommon.feeCategoriesProducts({
-          projectId: useProject().projectId,
-        });
-        function translators(arr) {
-          return arr.map(function (item) {
-            item.id = item.productId ? item.productId : `${item.id}-categoryId`;
-            if (item.products) {
-              translators(item.products);
-            }
-            return item;
-          });
-        }
-        translators(data);
-        return data;
-      },
-      async productDetailList(productIds) {
-        const { data } = await ApiCommon.productDetailList({
-          productIds: productIds.filter((i) => !i.includes('categoryId')),
-          projectId: useProject().projectId,
-        });
-        return data;
       },
     },
   };

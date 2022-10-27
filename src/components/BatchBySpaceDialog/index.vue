@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1300px"
+    :width="dialogWidth"
     top="50px"
   >
     <div style="display: flex">
@@ -30,26 +30,26 @@
           </template>
           <template v-slot:form-roomNo>
             <div style="display: flex; width: 240px">
-              <el-input v-model="formData.roomNo" placeholder="请输入房号或客户名" style="margin-right: 10px" />
-              <el-button type="primary" @click="handleClick">查询</el-button>
+              <el-input v-model="formData.data.roomNo" placeholder="请输入房号或客户名" style="margin-right: 10px" />
+              <el-button type="primary" @click="handleClick('search', customerType)">查询</el-button>
             </div>
           </template>
         </elm-form>
         <elm-table
           border
+          ref="leftTable"
           :columns="leftTableColumns"
           :data="leftTable.tableData"
           :highlight-current-row="false"
           :total="leftTable.total"
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
-          @pageChange="() => customerTypeChange(customerType)"
-          row-key="chargeObjectId"
+          @pageChange="() => handleClick('search', customerType)"
+          row-key="id"
           :background="false"
           :pager-count="5"
           :max-height="customerType === 'room' ? 485 : 585"
           @selection-change="handleSelectionChange"
-          ref="multipleTable"
           v-loading="leftTable.loading"
           :reserve-selection="true"
         />
@@ -66,22 +66,25 @@
             collapse-tags
             clearable
           />
-          <span style="margin: 0 10px" v-show="dialogData.feeTypeLabel">费用类型</span>
-          <el-input :value="dialogData.feeTypeLabel" v-show="dialogData.feeTypeLabel" disabled style="width: 240px" />
+          <template v-if="dialogData.data.feeTypeLabel">
+            <span style="margin: 0 10px">费用类型</span>
+            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 240px" />
+          </template>
         </div>
         <VxeTableTemplate
           style="margin-top: 14px"
-          :table-data="rightTable.tableData"
+          :table-data="rightTableData"
           :is-loading="rightTable.loading"
           :pad="15"
           :max_height="630"
           :isShowPager="false"
+          row-key="id"
         >
           <template #top>
             <template v-for="item in rightTable.tableColumns">
               <vxe-column v-if="item.type === 'input'" :title="item.title" :key="item.field">
                 <template #default="{ row }">
-                  <el-input v-model="row[item.field]" />
+                  <el-input v-model="row[item.field]" v-inputLimit="item.inputLimitProps" />
                 </template>
               </vxe-column>
               <vxe-column v-else :field="item.field" :title="item.title" :key="item.field" />
@@ -106,7 +109,28 @@
 
   export default {
     name: 'BatchBySpaceDialog',
-    props: ['dialogData', 'alias'],
+    props: {
+      dialogData: {
+        type: Object,
+        default: () => {
+          return {};
+        },
+      },
+      rightTable: {
+        type: Object,
+        default: () => {
+          return {
+            tableData: [],
+            loading: false,
+            tableColumns: [],
+          };
+        },
+      },
+      dialogWidth: {
+        type: String,
+        default: '1300px',
+      },
+    },
     components: {
       VxeTableTemplate,
     },
@@ -167,10 +191,11 @@
         },
       ];
       return {
+        isGetRightTable: false,
         query: {
           productIdList: [],
           buildingIdList: [],
-          chargeObjectIdList: [],
+          spaceIdList: [],
         },
         productListProps: {
           multiple: true,
@@ -197,10 +222,7 @@
         },
         formData: {
           ref: null,
-          data: {
-            buildingId: '',
-            roomNo: '',
-          },
+          data: {},
           fieldList: {
             building: [commonField],
             room: [
@@ -235,45 +257,7 @@
           },
           tableData: [],
         },
-        rightTable: {
-          tableData: [],
-          loading: false,
-          tableColumns: [
-            {
-              title: '物业项目',
-              field: 'projectName',
-            },
-            {
-              title: '楼栋单元',
-              field: 'buildUnit',
-            },
-            {
-              title: '房间号',
-              field: 'chargeObjectName',
-            },
-            {
-              title: '客户名称',
-              field: 'customerName',
-            },
-            {
-              title: '收费项',
-              field: 'productName',
-            },
-            {
-              title: '应收月份',
-              field: 'receivableMonth',
-            },
-            {
-              title: '金额',
-              field: this.alias?.amount ?? 'amount',
-            },
-            {
-              title: '调整金额',
-              field: this.alias?.adjustAmount ?? 'adjustAmount',
-              type: 'input',
-            },
-          ],
-        },
+        rightTableData: [],
       };
     },
     computed: {
@@ -287,64 +271,85 @@
     watch: {
       query: {
         handler() {
-          this.rightTable.loading = true;
-          console.log('this.query', this.query);
-          this.$emit('getRightTable', this.query);
+          const isGet =
+            this.isGetRightTable &&
+            ((this.customerType === 'room' && this.query.spaceIdList.length !== 0) ||
+              (this.customerType === 'building' && this.query.buildingIdList.length !== 0));
+          this.$emit('getRightTable', isGet ? this.query : false);
+          this.isGetRightTable = true;
         },
         deep: true,
       },
-      'dialogData.rightTableData': {
+      'rightTable.tableData': {
         handler(val) {
-          this.rightTable.loading = false;
-          this.rightTable.tableData = JSON.parse(JSON.stringify(val));
+          if (this.rightTableData.length !== 0) {
+            const existData = this.rightTableData.filter((item) => val.find((i) => i.id === item.id));
+            const newData = val.filter((item) => !existData.find((i) => i.id === item.id));
+            this.rightTableData = [...existData, ...newData];
+          } else {
+            this.rightTableData = val;
+          }
         },
-        deep: true,
-        immediate: true,
       },
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
         if (this.customerType === 'building') {
+          this.query.spaceIdList = [];
           this.query.buildingIdList = rows.map((i) => i.id);
-          this.query.chargeObjectIdList = [];
         } else {
           this.query.buildingIdList = [];
-          this.query.chargeObjectIdList = rows.map((i) => i.chargeObjectId);
+          this.query.spaceIdList = rows.map((i) => i.id);
         }
       },
-      async customerTypeChange(val) {
-        this.query.chargeObjectIdList = [];
-        this.query.buildingIdList = [];
-
-        try {
-          const { data: tableData } = await Api.baseApi(
-            {
-              ...this.params,
-              ...this.formData.data,
-              projectId: useProject().projectId,
-            },
-            val
-          );
-          this.leftTable.tableData = tableData?.records || [];
-          this.leftTable.total = tableData?.total || 0;
-        } catch (error) {
-          console.log(error);
-          this.leftTable.tableData = [];
-        }
+      async customerTypeChange(type) {
+        this.dataInit();
+        this.handleClick('search', type);
       },
       productSelectChange() {
         this.query.productIdList = this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value);
       },
+      // 数据初始化
+      dataInit() {
+        this.query.spaceIdList = [];
+        this.query.buildingIdList = [];
+        this.rightTableData = [];
+        this.leftTable.tableData.length > 0 && this.$refs.leftTable.clearSelection();
+        this.isGetRightTable = false;
+        this.params = QUERY_DATA;
+        this.formData.data = {
+          buildingId: '',
+          roomNo: '',
+        };
+      },
 
       // 处理表单点击事件
-      async handleClick(evName) {
+      async handleClick(evName, type) {
         switch (evName) {
+          case 'search':
+            try {
+              this.leftTable.loading = true;
+              const { data: tableData } = await Api.baseApi(
+                {
+                  ...this.params,
+                  ...this.formData.data,
+                  projectId: useProject().projectId,
+                },
+                type
+              );
+              this.leftTable.tableData = tableData?.records || [];
+              this.leftTable.total = tableData?.total || 0;
+              this.leftTable.loading = false;
+            } catch (error) {
+              console.log(error);
+              this.leftTable.loading = false;
+              this.leftTable.tableData = [];
+            }
+            break;
           case 'save':
             try {
-              // this.$message.success('操作成功');
-              // this.handleClick('cancel');
-              this.$emit('onSubmit', this.rightTable.tableData);
+              this.$emit('onSubmit', this.rightTableData);
             } catch (error) {
               console.log(error);
             }
@@ -363,6 +368,7 @@
     created() {
       this.$nextTick(async () => {
         this.dialogVisible = true;
+        this.dataInit();
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: useProject().projectId },
@@ -375,17 +381,6 @@
           format: false,
         });
         this.customerTypeChange(this.customerType);
-        // for (let index = 0; index < 10000; index++) {
-        //   this.rightTable.tableData.push({
-        //     projectName: '1',
-        //     chargeObjectName: '1',
-        //     roomNo: '1',
-        //     customerName: '1',
-        //     productName: '1',
-        //     receivableMonth: '1',
-        //     amount: '1',
-        //   });
-        // }
       });
     },
   };
@@ -397,6 +392,7 @@
     justify-content: flex-end;
     .el-radio-button__inner {
       width: 100px;
+      font-size: 14px;
       background-color: #f3f6fb;
     }
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {

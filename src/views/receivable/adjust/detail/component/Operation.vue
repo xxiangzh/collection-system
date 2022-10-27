@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button v-permission="'BATCH_ADJUST'" @click="handleAction('batchReduce')" type="primary">批量应收调整</el-button>
+    <el-button v-permission="'BATCH_ADJUST'" @click="handleAction('batchAdjust')" type="primary">批量应收调整</el-button>
     <el-upload
       action="#"
       style="margin: 0 10px"

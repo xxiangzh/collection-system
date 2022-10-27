@@ -1,0 +1,134 @@
+<template>
+  <BatchBySpaceDialog
+    v-bind="$attrs"
+    v-on="$listeners"
+    :dialogData="dialogData"
+    :rightTable="rightTable"
+    :dialogWidth="'1400px'"
+    @getRightTable="getRightTable"
+    @onSubmit="onBatchSubmit"
+  />
+</template>
+
+<script>
+  import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
+  import Api from '../service/api';
+
+  export default {
+    name: 'DialogRecoil',
+    props: ['dialogData'],
+    components: {
+      BatchBySpaceDialog,
+    },
+
+    data() {
+      return {
+        rightTable: {
+          tableData: [],
+          loading: false,
+          tableColumns: [
+            {
+              title: '明细编码',
+              field: 'no',
+            },
+            {
+              title: '楼栋单元',
+              field: 'buildUnit',
+            },
+            {
+              title: '房间号',
+              field: 'room',
+            },
+            {
+              title: '客户名称',
+              field: 'customerName',
+            },
+            {
+              title: '收费项',
+              field: 'productName',
+            },
+            {
+              title: '应收月份',
+              field: 'receivableMonth',
+            },
+            {
+              title: '计费月份',
+              field: 'feeMonth',
+            },
+            {
+              title: '计费周期',
+              field: 'generatePeriod',
+            },
+            {
+              title: '缴费周期',
+              field: 'paymentPeriod',
+            },
+            {
+              title: '金额',
+              field: 'amount',
+            },
+            {
+              title: '反冲校验',
+              field: 'reason',
+            },
+          ],
+        },
+        tableMap: new Map(),
+      };
+    },
+    methods: {
+      async getRightTable(value) {
+        if (value) {
+          try {
+            this.rightTable.loading = true;
+            this.tableMap = new Map();
+            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'getRecoil');
+            this.rightTable.tableData = data.map((i) => {
+              const newItem = {
+                ...i,
+                id: i.receivableId,
+              };
+              this.tableMap.set(i.receivableId, newItem);
+              return newItem;
+            });
+            this.rightTable.loading = false;
+          } catch (error) {
+            this.rightTable.loading = false;
+          }
+        } else {
+          this.rightTable.tableData = [];
+        }
+      },
+      async onBatchSubmit(list) {
+        const { data: reasonList } = await Api.baseApi(
+          {
+            businessCode: 100101,
+            chargeObjectList: list.map((item) => {
+              return {
+                chargeObjectId: item.chargeObjectId,
+                chargeObjectType: item.chargeObjectType,
+                receivableMonth: item.receivableMonth,
+                receivableId: item.receivableId,
+              };
+            }),
+            projectId: this.dialogData.data.projectId,
+          },
+          'batchRecoilSave'
+        );
+        reasonList.forEach((i) => {
+          const currentItem = this.tableMap.get(i.receivableId);
+          this.tableMap.set(i.receivableId, {
+            ...currentItem,
+            reason: i.reason,
+          });
+        });
+        this.rightTable.tableData = [];
+        this.$nextTick(() => {
+          this.rightTable.tableData = [...this.tableMap.values()];
+        });
+        this.$message.success('操作成功');
+        this.$store.dispatch(`table/getTableData`);
+      },
+    },
+  };
+</script>

@@ -47,7 +47,7 @@
             render: (h, { row }) => {
               return (
                 <div>
-                  <el-button
+                  {/* <el-button
                     type="text"
                     size="medium"
                     disabled={false}
@@ -55,6 +55,15 @@
                     on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
                   >
                     {row.isEnabled ? '反月结' : '月结'}
+                  </el-button> */}
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.isEnabled}
+                    {...this.directives.settle}
+                    on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
+                  >
+                    月结
                   </el-button>
                   <el-button
                     type="text"

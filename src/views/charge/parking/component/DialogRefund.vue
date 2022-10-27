@@ -50,6 +50,22 @@
         },
         formData: {
           fieldList: FIELD_LIST_REFUND,
+          rules: {
+            refundAmount: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value <= 0) {
+                    callback(`退款金额必须大于0`);
+                  } else if (value > this.form.amount) {
+                    callback(`退款金额不能超过实收金额`);
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: ['blur'],
+              },
+            ],
+          },
         },
       };
     },

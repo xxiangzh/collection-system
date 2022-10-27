@@ -68,28 +68,28 @@
       <el-button type="primary" @click="handleClick('save')">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </div>
-    <dialog-form
+    <DialogProducts
       v-if="dialogShow"
       v-model="dialogShow"
       @getCheckedKeys="getCheckedKeys"
       :checkedKeys="query.productIds"
-      :data="treeData"
-    ></dialog-form>
+      :treeData="treeData"
+    />
   </div>
 </template>
 
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
   // import ElmPopover from '@/components/Elm-popover/index.vue';
-  import DialogForm from './component/DialogForm.vue';
+  import DialogProducts from '@/components/DialogProducts/index.vue';
   import SearchForm from './component/SearchForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
   import { getTableList, productDetailList, feeCategoriesProducts, relation, isRelationProductList } from './service/interactors';
 
   export default {
     components: {
-      DialogForm,
       SearchForm,
+      DialogProducts,
     },
     data() {
       return {

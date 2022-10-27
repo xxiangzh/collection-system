@@ -374,7 +374,7 @@
               chargeObjectId: row.chargeObjectId,
               chargeObjectType: row.chargeObjectType,
               productId: val,
-              projectId: row.projectId,
+              projectId: this.formData.data.projectId,
             },
             'feeProductDetail'
           );

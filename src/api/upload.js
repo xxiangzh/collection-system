@@ -45,6 +45,7 @@ export default {
       method: 'post',
       data,
       dataType: 'formData',
+      responseType: 'blob',
     });
   },
   export(data, type) {

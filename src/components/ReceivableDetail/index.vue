@@ -393,7 +393,10 @@
               show: true,
               type: row.lineType,
               title: '减免违约金',
-              data: row,
+              data: {
+                ...row,
+                projectId: this.dialogData.data.projectId,
+              },
             };
             break;
           case 'payRange': // 当手动勾选表格时，将勾选状态改为自定义

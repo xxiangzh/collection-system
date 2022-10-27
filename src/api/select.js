@@ -145,8 +145,8 @@ export default {
       url: `${base}/fee/category/listAll`,
       method: 'post',
       data: {
-        ...data,
         orderBuzCode: '01',
+        ...data,
       },
     });
   },

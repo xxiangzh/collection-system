@@ -19,9 +19,9 @@ const urls = {
   withdraw: 'chr/advanceaccount/withdraw/contract',
   transfer: 'chr/advanceaccount/transfer',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
-  adjustLiquidated: 'penal/reduction',
   // 反冲
-  recoil: 'recoil',
+  batchRecoilSave: 'contract/recoil',
+  getRecoil: 'contract/getRecoil',
   // 通知单
   paymentNoticePreview: 'contract/common/overView2/paymentnoticepreview',
   paymentNoticeGenerate: 'contract/common/overView2/paymentnoticegenerate',
