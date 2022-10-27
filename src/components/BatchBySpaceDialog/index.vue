@@ -376,7 +376,10 @@
         });
         this.productSelectList = await this.getSelectData({
           apiName: 'feeCategoriesProducts',
-          params: { projectId: useProject().projectId },
+          params: {
+            projectId: useProject().projectId,
+            orderBuzCode: '01,02',
+          },
           keepRest: true,
           format: false,
         });
