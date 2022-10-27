@@ -140,7 +140,7 @@ export const COLUMNS = [
           <el-button
             type="text"
             size="medium"
-            disabled={!row.meterCount > 1}
+            disabled={row.meterCount <= 1}
             on-click={() => vm.$emit('action', 'moreMeter', row)}
           >
             查看分表
