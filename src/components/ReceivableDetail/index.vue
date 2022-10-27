@@ -229,6 +229,7 @@
             ...this.dialogData.data,
             ...params,
             queryTypeEnum: 'TOTAL_PENDING',
+            customerName: '',
           },
           this.dialogData.type
         );
