@@ -76,7 +76,7 @@
           :table-data="rightTableData"
           :is-loading="rightTable.loading"
           :pad="15"
-          :max_height="630"
+          :maxHeight="630"
           :isShowPager="false"
           row-key="id"
         >
@@ -129,6 +129,11 @@
       dialogWidth: {
         type: String,
         default: '1300px',
+      },
+      orderBuzCode: {
+        // 收费项类别，01常规，02多经
+        type: String,
+        default: '01,02',
       },
     },
     components: {
@@ -378,7 +383,7 @@
           apiName: 'feeCategoriesProducts',
           params: {
             projectId: useProject().projectId,
-            orderBuzCode: '01,02',
+            orderBuzCode: this.orderBuzCode,
           },
           keepRest: true,
           format: false,

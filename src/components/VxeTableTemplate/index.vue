@@ -5,7 +5,7 @@
       :align="align"
       :data="vxeData"
       border="full"
-      :max-height="maxHeight + 'px'"
+      :max-height="defaultMaxHeight + 'px'"
       v-loading="isLoading"
       :scroll-y="{ gt: 60 }"
       :row-config="{ isHover: true }"
@@ -93,7 +93,7 @@
         type: Boolean,
         default: true,
       },
-      max_height: {
+      maxHeight: {
         type: Number,
         defalut: 0,
       },
@@ -111,7 +111,7 @@
         },
         total: 0,
         scrollFlag: false,
-        maxHeight: 0,
+        defaultMaxHeight: 0,
         sectionArr: [],
       };
     },
@@ -119,7 +119,7 @@
       tableData(val) {
         this.vxeData = [...val];
         this.total = val.length;
-        this.max_height ? (this.maxHeight = this.max_height) : this.calcMaxHeight();
+        this.maxHeight ? (this.defaultMaxHeight = this.maxHeight) : this.calcMaxHeight();
       },
       pageData: {
         handler(val) {
@@ -185,8 +185,7 @@
         const windowH = document.documentElement.clientHeight;
         const topH = parseInt(document.querySelector('.page_wrap').getBoundingClientRect().top, 10);
         // 15的table-content内边距，50分页高度
-        this.maxHeight = windowH - topH - this.pad - 50;
-        console.log(this.maxHeight);
+        this.defaultMaxHeight = windowH - topH - this.pad - 50;
       },
     },
   };
