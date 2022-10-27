@@ -1,6 +1,11 @@
 <template>
   <div>
-    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      @handleEvent="handleEvent"
+    />
     <div class="table-content">
       <page-operation :params="batchParams" @action="handleTable" />
       <page-table @action="handleTable" />
@@ -142,15 +147,22 @@
             break;
         }
       },
-
+      handleEvent(ev, value) {
+        if (ev === 'projectId') {
+          this.getSelect(value);
+        }
+      },
       // ------------------searchForm-methods--------------
 
       // 获取下拉框数据
-      async getSelect() {
+      async getSelect(projectId) {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'productList',
-          params: { projectId: useProject().projectId },
+          params: { projectId: projectId ?? useProject().projectId },
         });
+        if (!this.listTypeInfo.feeList[this.formData.data.productId]) {
+          this.formData.data.productId = '';
+        }
       },
     },
   };
