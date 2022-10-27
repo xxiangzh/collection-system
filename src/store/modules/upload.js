@@ -44,13 +44,17 @@ const actions = {
           reader.readAsText(res.data, 'utf-8');
           reader.onload = function () {
             const parseObj = JSON.parse(reader?.result ?? '');
-            Message.error(parseObj?.message);
+            if (parseObj.errorCode === 1) {
+              Message.error(parseObj?.message);
+              reject();
+            } else {
+              Message.success('导入结束');
+              resolve(parseObj.data);
+            }
           };
           return;
         }
-        Message.success('导入结束');
         downloadFile(res);
-        resolve(res);
         // dispatch('common/defaultQuery', {}, { root: true });
         // dispatch('table/getTableData', { typeName }, { root: true });
       } catch (error) {
