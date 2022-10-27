@@ -17,7 +17,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收款时间',
+    label: '退款时间',
     value: 'collectionTime',
     type: 'date',
     event: 'collectionTime',
