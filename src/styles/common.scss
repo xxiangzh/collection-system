@@ -310,3 +310,7 @@ body {
     }
   }
 }
+
+.el-cascader-menu__list.is-empty {
+  min-height: 40px;
+}
