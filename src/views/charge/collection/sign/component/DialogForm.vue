@@ -91,7 +91,8 @@
       if (this.form.isEdit) {
         this.formData.fieldList = FIELD_LIST;
         this.form.products = this.form.products?.map((item) => item.productId);
-        await this.getSpaceList(this.form.chargeObjectName);
+        await this.getSpaceList();
+        // await this.getSpaceList(this.form.chargeObjectName);
         await this.getCollectionProductList(this.form.chargeObjectId);
       } else {
         this.formData.fieldList = [
