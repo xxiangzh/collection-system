@@ -8,7 +8,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base } = service;
+const { base, core } = service;
 
 const urls = {
   arrearsDetailTable: 'arrears/detail',
@@ -36,12 +36,21 @@ const urls = {
   futureCreate: 'receivable/future-create',
   isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
   getRecoil: 'getRecoil',
+  customerList: 'psn/customer/list',
 };
 
 export default {
   baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
+      method: 'post',
+      data,
+      ...configParams,
+    });
+  },
+  coreApi(data, type, configParams = {}) {
+    return request({
+      url: `${core}/${urls[type]}`,
       method: 'post',
       data,
       ...configParams,
