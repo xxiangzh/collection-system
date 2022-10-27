@@ -171,7 +171,8 @@ export function downloadFile(res, fileName) {
 
     document.body.removeChild(link);
   }
-  Message.success('下载成功');
+  // 下载文件成功不提示
+  // Message.success('下载成功');
 }
 
 /**
