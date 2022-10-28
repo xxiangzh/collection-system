@@ -55,6 +55,7 @@ const actions = {
           return;
         }
         downloadFile(res);
+        resolve();
         // dispatch('common/defaultQuery', {}, { root: true });
         // dispatch('table/getTableData', { typeName }, { root: true });
       } catch (error) {
