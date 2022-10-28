@@ -8,13 +8,15 @@
 </template>
 
 <script>
-  import { useDictionary } from '@/hooks/data/useDictsData';
+  import { mapActions } from 'vuex';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          paywayList: [],
+        },
         formData: {
           ref: null,
           data: {},
@@ -42,10 +44,10 @@
             },
             {
               label: '付款方式',
-              value: 'payChannel',
+              value: 'payWay',
               type: 'select',
               hidden: true,
-              list: 'payingChannelList',
+              list: 'paywayList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -60,9 +62,13 @@
       };
     },
     async created() {
-      this.$set(this.listTypeInfo, 'payingChannelList', await useDictionary('PAYCHL'));
+      this.listTypeInfo.paywayList = await this.getSelectData({
+        apiName: 'paywayList',
+        alias: { label: 'name', value: 'code' },
+      });
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
