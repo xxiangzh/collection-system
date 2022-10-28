@@ -104,7 +104,10 @@
     created() {
       this.$nextTick(async () => {
         this.dialogVisible = true;
-        const [multiList, rentList] = await Promise.all([fetch({}, 'multiList'), fetch({}, 'rentList')]);
+        const [multiList, rentList] = await Promise.all([
+          fetch({ projectId: this.dialogData.data.projectId }, 'multiList'),
+          fetch({ projectId: this.dialogData.data.projectId }, 'rentList'),
+        ]);
         this.listTypeInfo.contractIdListAll = [...multiList, ...rentList].map((item) => {
           const { contractName, contractNo } = item;
           return {

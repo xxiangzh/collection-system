@@ -142,7 +142,7 @@
             this.dialogPrintData = {
               type,
               show: true,
-              data: value,
+              data: { ...useProject() },
               title: '套打',
             };
             break;
