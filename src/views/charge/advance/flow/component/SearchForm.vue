@@ -15,7 +15,7 @@
     data() {
       return {
         listTypeInfo: {
-          payingChannelList: {},
+          paywayList: {},
         },
         formData: {
           ref: null,
@@ -44,10 +44,10 @@
             },
             {
               label: '付款方式',
-              value: 'payChannel',
+              value: 'payWay',
               type: 'select',
               hidden: true,
-              list: 'payingChannelList',
+              list: 'paywayList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -62,7 +62,7 @@
       };
     },
     async created() {
-      this.listTypeInfo.payingChannelList = await this.getSelectData({
+      this.listTypeInfo.paywayList = await this.getSelectData({
         apiName: 'paywayList',
         alias: { label: 'name', value: 'code' },
       });
