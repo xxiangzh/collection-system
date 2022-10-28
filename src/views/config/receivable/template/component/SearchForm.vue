@@ -11,7 +11,6 @@
 </template>
 
 <script>
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { TEMPLATE_TYPE_LIST } from '../constant/fields.jsx';
 
   export default {
@@ -75,16 +74,6 @@
           ],
         },
       };
-    },
-    mounted() {
-      this.init();
-    },
-    methods: {
-      handleEvent() {},
-      async init() {
-        this.listTypeInfo.payingChannelList = await useDictionary('PAYCHL');
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
-      },
     },
   };
 </script>

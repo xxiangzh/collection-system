@@ -8,13 +8,15 @@
 </template>
 
 <script>
-  import { useDictionary } from '@/hooks/data/useDictsData';
+  import { mapActions } from 'vuex';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          payingChannelList: {},
+        },
         formData: {
           ref: null,
           data: {},
@@ -60,9 +62,13 @@
       };
     },
     async created() {
-      this.$set(this.listTypeInfo, 'payingChannelList', await useDictionary('PAYCHL'));
+      this.listTypeInfo.payingChannelList = await this.getSelectData({
+        apiName: 'paywayList',
+        alias: { label: 'name', value: 'code' },
+      });
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
