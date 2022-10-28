@@ -34,7 +34,7 @@
     props: {
       dialogData: {
         type: Object,
-        defalut: null,
+        default: null,
       },
     },
     data() {

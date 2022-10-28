@@ -31,7 +31,7 @@
     props: {
       productArrears: {
         type: Array,
-        defalut: () => [],
+        default: () => [],
       },
     },
     computed: {

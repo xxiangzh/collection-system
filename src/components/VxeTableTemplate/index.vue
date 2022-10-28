@@ -67,7 +67,7 @@
       pad: {
         // 外容器下内边距
         type: [String, Number],
-        defalut: 0,
+        default: 0,
       },
       tableColumns: {
         type: Array,
@@ -95,7 +95,7 @@
       },
       maxHeight: {
         type: Number,
-        defalut: 0,
+        default: 0,
       },
     },
     components: {
