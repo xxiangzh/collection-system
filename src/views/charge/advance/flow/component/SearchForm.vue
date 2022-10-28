@@ -15,7 +15,7 @@
     data() {
       return {
         listTypeInfo: {
-          paywayList: [],
+          paywayList: {},
         },
         formData: {
           ref: null,

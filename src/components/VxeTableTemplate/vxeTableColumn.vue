@@ -40,7 +40,7 @@
     props: {
       columnData: {
         type: Object,
-        defalut: () => {},
+        default: () => {},
       },
     },
     computed: {

@@ -31,7 +31,7 @@
       },
       dialogRow: {
         type: Object,
-        defalut: null,
+        default: null,
       },
     },
     computed: {

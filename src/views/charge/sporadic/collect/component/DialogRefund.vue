@@ -367,19 +367,27 @@
                       customClass: 'danger-msg small-btn',
                     })
                       .then(async () => {
+                        const { refundAmount, refundType, remark } = this.formData.data;
+                        const details = [];
+                        let restAmount = refundAmount;
+                        for (const el of this.selectProducts) {
+                          if (restAmount <= 0) {
+                            break;
+                          }
+                          details.push({
+                            price: el.price,
+                            productId: el.productId,
+                            productName: el.productName,
+                            quantity: el.quantity,
+                            remark: el.remark ?? '',
+                            refundAmount: restAmount - el.refundAvailableAmount >= 0 ? el.refundAvailableAmount : restAmount,
+                          });
+                          restAmount = this.Big(restAmount).minus(el.refundAvailableAmount);
+                        }
                         const params = {
                           chargeSerialNo: this.updateRow.no,
                           projectId: this.updateRow.projectId,
-                          details: this.selectProducts.map((el, index) => {
-                            return {
-                              price: el.price,
-                              productId: el.productId,
-                              productName: el.productName,
-                              quantity: el.quantity,
-                              remark: el.remark ?? '',
-                              refundAmount: index === 0 ? this.formData.data.refundAmount : '',
-                            };
-                          }),
+                          details,
                           deductProductDetails: this.productArrearsSubmit.map((tem) => {
                             return {
                               deductAmount: tem.deductAmount,
@@ -388,9 +396,9 @@
                               remark: tem.remark,
                             };
                           }),
-                          refundAmount: this.formData.data.refundAmount,
-                          refundType: this.formData.data.refundType,
-                          remark: this.formData.data.remark ?? '',
+                          refundAmount,
+                          refundType,
+                          remark: remark ?? '',
                         };
                         await this.handleUpdate({
                           params,

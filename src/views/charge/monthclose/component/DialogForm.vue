@@ -26,7 +26,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProjectList } from '@/hooks/event/useProject';
   import { deepClone, formatTime } from '@/utils/util';
-  import { RULES, BTN_LIST } from '../constant/fields';
+  import { BTN_LIST } from '../constant/fields';
   import Api from '../service/api';
 
   export default {
@@ -39,7 +39,20 @@
         formData: {
           ref: null,
           data: {},
-          rules: RULES,
+          rules: {
+            periodEndTime: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value && Date.parse(value) <= Date.parse(this.formData.data.periodStartTime)) {
+                    callback(new Error('当前月结时间必须大于上次月结时间'));
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: ['change', 'blur'],
+              },
+            ],
+          },
           btnList: BTN_LIST,
         },
       };

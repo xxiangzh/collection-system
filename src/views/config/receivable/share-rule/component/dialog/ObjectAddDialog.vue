@@ -159,6 +159,7 @@
           projectId: this.updateRow.projectId,
         };
         const data = await getTableData(params, 'getOriginalObjPage');
+        this.floorSort(data);
         this.totalListNum = data?.length || 0;
         const relationFilter = (list) => {
           list.forEach((el) => {
@@ -175,7 +176,18 @@
 
         this.isLoading = false;
       },
-
+      floorSort(data) {
+        data.forEach((item) => {
+          if (item.children) {
+            const obj = {};
+            item.children.forEach((it) => {
+              obj[it.label] = it;
+            });
+            item.children = Object.values(obj);
+          }
+        });
+        console.log(data);
+      },
       // 将搜索到的数据进行置顶并标红
       handleSearchData(data) {
         const ids = [];

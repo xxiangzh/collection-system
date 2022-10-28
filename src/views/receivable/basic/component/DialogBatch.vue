@@ -206,22 +206,8 @@
                       api: 'normalNoticeBatchPrint',
                     },
                   });
-                  if (this.form.chargeObjects.length > 1) {
-                    const printNum = this.form.chargeObjects.length;
-                    const text = `批量打印${printNum || 'x'}份${printNum >= 100 ? '，可能等待时间较长' : ''}`;
-                    this.$confirm(text, '确认', {
-                      customClass: 'danger-msg',
-                      center: true,
-                    })
-                      .then(async () => {
-                        this.handleClick('cancel');
-                        window.open(urls.href, '_blank');
-                      })
-                      .catch(() => {});
-                  } else {
-                    this.handleClick('cancel');
-                    window.open(urls.href, '_blank');
-                  }
+                  this.handleClick('cancel');
+                  window.open(urls.href, '_blank');
                 } catch (error) {
                   console.log(error);
                 }

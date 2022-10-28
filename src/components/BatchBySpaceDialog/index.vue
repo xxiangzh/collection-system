@@ -30,7 +30,7 @@
           </template>
           <template v-slot:form-roomNo>
             <div style="display: flex; width: 240px">
-              <el-input v-model="formData.data.roomNo" placeholder="请输入房号或客户名" style="margin-right: 10px" />
+              <el-input v-model="formData.data.roomNo" placeholder="请输入房号" style="margin-right: 10px" />
               <el-button type="primary" @click="handleClick('search', customerType)">查询</el-button>
             </div>
           </template>
@@ -76,7 +76,7 @@
           :table-data="rightTableData"
           :is-loading="rightTable.loading"
           :pad="15"
-          :max_height="630"
+          :maxHeight="630"
           :isShowPager="false"
           row-key="id"
         >
@@ -129,6 +129,11 @@
       dialogWidth: {
         type: String,
         default: '1300px',
+      },
+      orderBuzCode: {
+        // 收费项类别，01常规，02多经
+        type: String,
+        default: '01,02',
       },
     },
     components: {
@@ -376,7 +381,10 @@
         });
         this.productSelectList = await this.getSelectData({
           apiName: 'feeCategoriesProducts',
-          params: { projectId: useProject().projectId },
+          params: {
+            projectId: useProject().projectId,
+            orderBuzCode: this.orderBuzCode,
+          },
           keepRest: true,
           format: false,
         });
