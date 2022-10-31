@@ -63,7 +63,7 @@
   import { fetch } from '../service/interactors';
 
   export default {
-    name: 'DialogBeforehandRec',
+    name: 'DialogRecoil',
     props: ['dialogData'],
     data() {
       return {
@@ -123,8 +123,10 @@
           },
           {
             label: '缴费周期',
-            prop: 'paymentPeriod',
             showOverflowTooltip: true,
+            render: (h, { row }) => (
+              <div>{!row.feeStartDate || !row.feeEndDate ? '' : `${row.feeStartDate} - ${row.feeEndDate}`}</div>
+            ),
           },
           {
             label: '金额',
@@ -143,13 +145,18 @@
         tableMap: new Map(),
       };
     },
+    watch: {
+      tableMap(val) {
+        this.tableData = [...val.values()];
+      },
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
       async getTable() {
         try {
           if (this.form.selectContractList.length === 0) {
-            this.tableData = [];
+            this.tableMap = new Map();
           } else {
             this.isLoading = true;
             const listData = await fetch(
@@ -160,18 +167,24 @@
               },
               'getRecoil'
             );
-            this.tableData = [];
+            const currentMap = new Map(this.tableMap); // 用于在更新合同选项后，删去多余的列表项
             listData.forEach((item) => {
               item.recoilVOList.forEach((i, index) => {
                 const newItem = {
                   ...item,
                   ...i,
                   rowSpan: index === 0 ? item.recoilVOList.length : 0,
+                  reason: this.tableMap.get(i.receivableId)?.reason,
                 };
-                this.tableData.push(newItem);
-                this.tableMap.set(i.receivableId, newItem);
+                const existItem = this.tableMap.get(i.receivableId);
+                this.tableMap.set(i.receivableId, existItem || newItem);
+                currentMap.delete(i.receivableId);
               });
             });
+            currentMap.forEach((_, k) => {
+              this.tableMap.delete(k);
+            });
+            this.tableData = [...this.tableMap.values()];
             this.isLoading = false;
           }
         } catch (error) {
@@ -211,16 +224,17 @@
                   },
                   'batchRecoilSave'
                 );
+                const newMap = new Map();
                 reasonList.forEach((i) => {
                   const currentItem = this.tableMap.get(i.receivableId);
-                  this.tableMap.set(i.receivableId, {
+                  newMap.set(i.receivableId, {
                     ...currentItem,
                     reason: i.reason,
                   });
                 });
-                this.tableData = [];
+                this.tableMap = new Map();
                 this.$nextTick(() => {
-                  this.tableData = [...this.tableMap.values()];
+                  this.tableMap = newMap;
                 });
                 this.$message.success('操作成功');
                 this.getTableData();
