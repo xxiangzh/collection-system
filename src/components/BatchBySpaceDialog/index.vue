@@ -9,7 +9,7 @@
     top="50px"
   >
     <div style="display: flex">
-      <div style="margin-right: 20px; width: 380px">
+      <div style="margin-right: 20px; width: 310px">
         <elm-form
           :ref-obj.sync="formData.ref"
           :data="formData.data"
@@ -17,11 +17,11 @@
           :rules="{}"
           :list-type-info="listTypeInfo"
           label-position="left"
-          label-width="135px"
+          label-width="110px"
         >
           <template v-slot:form-customerType>
             <div class="customerTypeGroup">
-              <el-radio-group v-model="customerType" @change="customerTypeChange">
+              <el-radio-group size="small" v-model="customerType" @change="customerTypeChange">
                 <el-radio-button v-for="item in customerTypeList" :key="item.value" :label="item.value">
                   {{ item.label }}
                 </el-radio-button>
@@ -29,7 +29,7 @@
             </div>
           </template>
           <template v-slot:form-roomNo>
-            <div style="display: flex; width: 240px">
+            <div style="display: flex; width: 200px">
               <el-input v-model="formData.data.roomNo" placeholder="请输入房号" style="margin-right: 10px" />
               <el-button type="primary" @click="handleClick('search', customerType)">查询</el-button>
             </div>
@@ -48,6 +48,7 @@
           row-key="id"
           :background="false"
           :pager-count="5"
+          layout="sizes, prev, pager, next"
           :max-height="customerType === 'room' ? 485 : 585"
           @selection-change="handleSelectionChange"
           v-loading="leftTable.loading"
@@ -72,25 +73,18 @@
           </template>
         </div>
         <VxeTableTemplate
+          ref="xTable"
           style="margin-top: 14px"
           :table-data="rightTableData"
+          :tableColumns="rightTable.tableColumns"
           :is-loading="rightTable.loading"
           :pad="15"
           :maxHeight="630"
           :isShowPager="false"
+          :showFooter="showFooter && sumUpFields.length > 0 && rightTableData.length > 0"
+          :sumUpFields="sumUpFields"
           row-key="id"
-        >
-          <template #top>
-            <template v-for="item in rightTable.tableColumns">
-              <vxe-column v-if="item.type === 'input'" :title="item.title" :key="item.field">
-                <template #default="{ row }">
-                  <el-input v-model="row[item.field]" v-inputLimit="item.inputLimitProps" />
-                </template>
-              </vxe-column>
-              <vxe-column v-else :field="item.field" :title="item.title" :key="item.field" />
-            </template>
-          </template>
-        </VxeTableTemplate>
+        />
       </div>
     </div>
     <span slot="footer" class="dialog-footer">
@@ -135,6 +129,13 @@
         type: String,
         default: '01,02',
       },
+      showFooter: {
+        type: Boolean,
+        default: true,
+      },
+      sumUpFields: {
+        type: Array,
+      },
     },
     components: {
       VxeTableTemplate,
@@ -152,11 +153,6 @@
           reserveSelection: true,
         },
         {
-          label: '序号',
-          type: 'index',
-          width: 50,
-        },
-        {
           label: '楼栋单元',
           showOverflowTooltip: true,
           render: (h, { row }) => (
@@ -172,11 +168,6 @@
           type: 'selection',
           width: 50,
           reserveSelection: true,
-        },
-        {
-          label: '序号',
-          type: 'index',
-          width: 50,
         },
         {
           label: '楼栋单元',
@@ -243,6 +234,7 @@
                 },
                 el: {
                   clearable: true,
+                  style: 'width: 200px',
                 },
               },
               {
@@ -389,13 +381,14 @@
           format: false,
         });
         this.customerTypeChange(this.customerType);
+        console.log(this.$refs.xTable);
       });
     },
   };
 </script>
 <style lang="scss" scoped>
   ::v-deep .customerTypeGroup {
-    width: 240px;
+    width: 200px;
     display: flex;
     justify-content: flex-end;
     .el-radio-button__inner {

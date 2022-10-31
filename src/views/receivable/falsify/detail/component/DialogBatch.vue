@@ -6,6 +6,7 @@
     :rightTable="rightTable"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
+    :sumUpFields="['penalAmount', 'adjustAmount']"
   />
 </template>
 
@@ -57,7 +58,7 @@
             {
               title: '调整金额',
               field: 'adjustAmount',
-              type: 'input',
+              type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+' },
             },
           ],
@@ -74,6 +75,7 @@
               return {
                 ...i,
                 id: `${i.penalId}${i.penalCode}`,
+                adjustAmount: '',
               };
             });
             this.rightTable.loading = false;

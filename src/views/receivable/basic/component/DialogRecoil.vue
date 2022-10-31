@@ -8,6 +8,7 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :orderBuzCode="'01'"
+    :sumUpFields="['amount']"
   />
 </template>
 
