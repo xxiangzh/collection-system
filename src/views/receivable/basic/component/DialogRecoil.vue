@@ -11,7 +11,7 @@
   />
 </template>
 
-<script>
+<script lang="jsx">
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
 
@@ -34,6 +34,7 @@
             },
             {
               title: '楼栋单元',
+              width: 95,
               field: 'buildUnit',
             },
             {
@@ -46,6 +47,7 @@
             },
             {
               title: '收费项',
+              width: 95,
               field: 'productName',
             },
             {
@@ -62,7 +64,10 @@
             },
             {
               title: '缴费周期',
-              field: 'paymentPeriod',
+              width: 180,
+              render: (h, { row }) => (
+                <div>{!row.feeStartDate || !row.feeEndDate ? '' : `${row.feeStartDate} - ${row.feeEndDate}`}</div>
+              ),
             },
             {
               title: '金额',
