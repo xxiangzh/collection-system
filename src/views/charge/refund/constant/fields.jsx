@@ -35,6 +35,7 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       type: 'month',
+      valueFormat: 'yyyy-MM',
     },
   },
   // {
