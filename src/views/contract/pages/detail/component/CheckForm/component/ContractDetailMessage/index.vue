@@ -58,7 +58,6 @@
         dialogShow: false,
         dialogAddFeeShow: false,
         selectArr: [],
-        productList: {},
         columns: [],
         COLUMNS: [
           {
@@ -348,20 +347,13 @@
       async handleAddFee() {
         this.getFeeList(this.formData.data.projectId);
       },
-      async getFeeList(id) {
-        const multiPromise = this.getSelectData({
+      async getFeeList(projectId) {
+        const productList = await this.getSelectData({
           apiName: 'multiProductList',
-          params: { projectId: id },
+          params: { projectId },
           keepRest: true,
         });
-        const normalPromise = this.getSelectData({
-          apiName: 'normalProductList',
-          params: { projectId: id },
-          keepRest: true,
-        });
-        const multiFeeList = await multiPromise;
-        const normalFeeList = await normalPromise;
-        this.$set(this.formData.listTypeInfoList, 'productList', { ...multiFeeList, ...normalFeeList });
+        this.$set(this.formData.listTypeInfoList, 'productList', productList);
       },
       async productSelect(val, row, $index) {
         const { price, penaltyRatio, isEnergy } = this.formData.listTypeInfoList.productList[val];
@@ -416,5 +408,8 @@
     .el-form-item.is-error {
       margin-bottom: 18px;
     }
+  }
+  ::v-deep .el-select.el-select--small {
+    width: auto;
   }
 </style>

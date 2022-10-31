@@ -4,7 +4,7 @@
     title="添加子项"
     lock-scroll
     class="normal-dialog"
-    width="1000px"
+    width="1250px"
     :visible.sync="dialogVisible"
   >
     <el-tabs v-model="curTab" type="card" @tab-click="tabClick">

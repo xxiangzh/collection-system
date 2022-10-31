@@ -311,7 +311,7 @@ export default {
   // 合同收费项列表
   multiProductList(data) {
     return request({
-      url: `${base}/fee/product/multi/list`,
+      url: `${base}/fee/product/contract/list`,
       method: 'post',
       data,
     });
