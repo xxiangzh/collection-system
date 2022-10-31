@@ -229,6 +229,7 @@
                   value: i.id,
                   label: i.name,
                   customerType: i.type,
+                  ...i,
                 }));
             });
             break;
@@ -236,6 +237,13 @@
             const selectI = this.listTypeInfo.customerList.find((i) => i.value === this.form.customerId);
             this.form.customerName = selectI.label;
             this.form.customerType = selectI.customerType;
+            this.form.invoiceTitle = selectI.invoiceTitle;
+            this.form.invoiceTaxIdNo = selectI.invoiceTaxIdNo;
+            this.form.invoiceBankName = selectI.invoiceBankName;
+            this.form.invoiceBankAccountNo = selectI.invoiceBankAccountNo;
+            this.form.invoiceBankAccountName = selectI.invoiceBankAccountName;
+            this.form.invoiceAddress = selectI.invoiceAddress;
+            this.form.invoicePhone = selectI.invoicePhone;
             break;
           default:
             break;
