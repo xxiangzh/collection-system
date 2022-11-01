@@ -105,7 +105,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { OR, TAXRATE } from '@/enums/commonEnum';
+  import { OR } from '@/enums/commonEnum';
   import { deepClone, divideByHundred, multipliedByHundred } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
@@ -137,7 +137,8 @@
         dialogVisible: true,
         listTypeInfo: {
           feesRulesList: [],
-          taxRateList: TAXRATE,
+          taxRateList: [],
+          taxCodeList: [],
           unitList: [],
           orList: OR,
           fromProductList: [],
@@ -212,9 +213,13 @@
           params: { projectId, isEnergy: 1, feeRuleId: 4 },
         });
         const unitList = useDictionary('CSTUT');
+        const taxRateList = useDictionary('TAXPOINT');
+        const taxCodeList = useDictionary('TAXCODE');
         const meterTypeList = useDictionary('METTP');
         this.listTypeInfo.fromProductList = await fromProductList;
         this.listTypeInfo.unitList = await unitList;
+        this.listTypeInfo.taxRateList = await taxRateList;
+        this.listTypeInfo.taxCodeList = await taxCodeList;
         this.listTypeInfo.meterTypeList = await meterTypeList;
       },
       /**

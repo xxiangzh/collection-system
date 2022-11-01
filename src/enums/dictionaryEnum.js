@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-10-12 09:58:08
- * @LastEditTime: 2022-06-07 14:30:22
+ * @LastEditTime: 2022-11-01 16:50:04
  * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\enums\dictionaryEnum.js
@@ -35,6 +35,8 @@
  *  ERRRC 异常原因
  *  ERRPM 处理方式
  *  CHBZTP 业务类型
+ *  TAXCODE 税收分类编码
+ *  TAXPOINT 发票税点
  */
 export default {
   CHRGTP: {
@@ -255,6 +257,16 @@ export default {
   RFDWY: {
     commit: 'SET_RFDWY_TYPE',
     state: 'refundWayEnums',
+    option: {},
+  },
+  TAXPOINT: {
+    commit: 'SET_TAXPOINT_ENUMS',
+    state: 'taxpointEnums',
+    option: {},
+  },
+  TAXCODE: {
+    commit: 'SET_TAXCODE_ENUMS',
+    state: 'taxcodeEnums',
     option: {},
   },
 };

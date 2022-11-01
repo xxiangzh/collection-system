@@ -55,8 +55,13 @@ export const FIELD_LIST = [
   {
     label: '税收分类编码',
     value: 'taxCode',
-    type: 'input',
+    type: 'select',
+    list: 'taxCodeList',
     required: false,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
       disabled: true,
