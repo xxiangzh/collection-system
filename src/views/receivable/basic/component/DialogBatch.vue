@@ -18,7 +18,7 @@
         label-width="80px"
       >
         <template v-slot:form-chargeObjects>
-          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="updateRow" />
+          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="{ projectId: updateRow.searchFormData.projectId }" />
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
@@ -42,7 +42,7 @@
   import DialogProgress from '@/components/Dialog-progress/index.vue';
   import { formatTime } from '@/utils/util';
   import { fetch } from '../service/interactors.js';
-  import BatchTree from './BatchTree.vue';
+  import BatchTree from '@/components/BatchTree/index.vue';
 
   export default {
     name: 'DialogForm',

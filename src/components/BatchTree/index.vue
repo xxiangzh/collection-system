@@ -18,7 +18,7 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { fetch } from '../service/interactors';
+  import Api from './service/api';
 
   export default {
     props: {
@@ -46,7 +46,7 @@
           (async () => {
             _lists[item] = await this.getSelectData({
               apiName: item,
-              params: { projectId: this.updateRow.searchFormData.projectId },
+              params: { projectId: this.updateRow.projectId },
               format: false,
             });
           })()
@@ -58,7 +58,7 @@
         ...parksList.map(async (it) => {
           const parklotList = await this.getSelectData({
             apiName: 'parklotList',
-            params: { projectId: this.updateRow.searchFormData.projectId, parkId: it.id },
+            params: { projectId: this.updateRow.projectId, parkId: it.id },
             format: false,
           });
 
@@ -77,7 +77,7 @@
           };
         }),
         ...buildingsList.map(async (it) => {
-          const cList = await fetch(
+          const { data: cList } = await Api.baseApi(
             {
               ...it,
               buildingId: it.id,

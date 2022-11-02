@@ -7,6 +7,7 @@
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <DialogBatch v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
+    <DialogDownload v-if="dialogDownloadData.show" v-model="dialogDownloadData.show" :dialogData="dialogDownloadData" />
   </div>
 </template>
 
@@ -18,6 +19,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogBatch from './component/DialogBatch.vue';
+  import DialogDownload from './component/DialogDownload.vue';
 
   export default {
     components: {
@@ -25,11 +27,12 @@
       SearchForm,
       DialogForm,
       DialogBatch,
+      DialogDownload,
       pageOperation,
     },
     data() {
       const dialogOBJ = {};
-      ['dialogBatchData'].forEach((item) => {
+      ['dialogBatchData', 'dialogDownloadData'].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -70,7 +73,14 @@
             });
             break;
           case 'download':
-            this.exportTemplate();
+            this.dialogDownloadData = {
+              ...this.dialogDownloadData,
+              data: {
+                ...useProject(),
+              },
+              show: true,
+              title: '下载模板',
+            };
             break;
           case 'import':
             await this.upload({

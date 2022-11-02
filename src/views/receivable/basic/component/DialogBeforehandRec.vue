@@ -11,7 +11,7 @@
       <div style="display: flex">
         <div style="min-width: 250px">
           <div class="dialogItemLabel">请选择计费对象</div>
-          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="updateRow" />
+          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="{ projectId: updateRow.searchFormData.projectId }" />
         </div>
         <div style="margin-left: 20px; flex: 1">
           <div style="display: flex; justify-content: space-between; align-items: baseline">
@@ -39,9 +39,9 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { fetch } from '../service/interactors.js';
-  import BatchTree from './BatchTree.vue';
   import ApiCommon from '@/api/select';
   import DialogProducts from '@/components/DialogProducts/index.vue';
+  import BatchTree from '@/components/BatchTree/index.vue';
 
   export default {
     name: 'DialogForm',
