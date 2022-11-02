@@ -73,7 +73,6 @@
           </template>
         </div>
         <VxeTableTemplate
-          ref="xTable"
           style="margin-top: 14px"
           :table-data="rightTableData"
           :tableColumns="rightTable.tableColumns"
@@ -381,7 +380,6 @@
           format: false,
         });
         this.customerTypeChange(this.customerType);
-        console.log(this.$refs.xTable);
       });
     },
   };

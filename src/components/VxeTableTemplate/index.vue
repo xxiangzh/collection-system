@@ -195,7 +195,9 @@
         const sumNum = (list, field) => {
           let count = 0;
           list.forEach((item) => {
-            count = this.Big(count).add(Number(item[field])).toNumber();
+            count = this.Big(count)
+              .add(Number(item[field]) ? item[field] : 0)
+              .toNumber();
           });
           return count.toFixed(2);
         };
