@@ -236,16 +236,6 @@
             };
             break;
           case 'save':
-            // const { data } = await CommonApi.baseApi(this.selectTotalArr, 'listByChargeObjectList');
-            // this.$emit(
-            //   'action',
-            //   this.selectTotalArr.map((item, index) => {
-            //     return {
-            //       ...item,
-            //       chargeList: data[index],
-            //     };
-            //   })
-            // );
             this.$emit('action', this.selectTotalArr);
             this.$emit('input', false);
             break;

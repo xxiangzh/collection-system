@@ -86,7 +86,7 @@
                   filterable={true}
                   onInput={(val) => this.productSelect(val, row, $index)}
                 >
-                  {Object.values(this.formData.listTypeInfoList.productList || []).map(({ label, value }) => {
+                  {Object.values(row.feeList || []).map(({ label, value }) => {
                     return <el-option key={value} label={label} value={value} />;
                   })}
                 </el-select>
@@ -195,7 +195,7 @@
                   v-model={row[column.property]}
                   disabled={
                     this.$route.meta.typeName === 'detail' ||
-                    this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy
+                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                   }
                 >
                   {CALCULATE_WAY.map((item) => (
@@ -221,7 +221,7 @@
             prop: 'magnification',
             render: (h, { $index, row, column }) => (
               <div>
-                {this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy ||
+                {row.feeList[this.formData.data.items[$index].productId]?.isEnergy ||
                 row.isEnergy ? (
                   row?.meters?.length > 0 ? (
                     <div>{row.meters.map((v) => v.magnification).join()}</div>
@@ -291,7 +291,7 @@
                 <el-input-number
                   disabled={
                     this.$route.meta.typeName === 'detail' ||
-                    this.formData.listTypeInfoList.productList[this.formData.data.items[$index].productId]?.isEnergy
+                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                   }
                   v-model={row[column.property]}
                   onInput={() => {
@@ -321,22 +321,24 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      handleAddChild(val) {
+      async handleAddChild(val) {
         if (!this.formData.data.items) this.$set(this.formData.data, 'items', []);
         this.$set(this.formData.data, 'items', [
           ...this.formData.data.items,
-          ...val.map((i, index) => {
+          ...await Promise.all(val.map(async (i, index) => {
+            const { startDate, endDate, items } = this.formData.data
             return {
               ...i,
               feeType: 4,
-              startDate: this.formData.data.startDate,
-              endDate: this.formData.data.endDate,
-              termStr: diffDate(this.formData.data.startDate, this.formData.data.endDate).str,
-              uIndex: this.formData.data.items[this.formData.data.items.length - 1]
-                ? this.formData.data.items[this.formData.data.items.length - 1].uIndex + index + 1
+              startDate,
+              endDate,
+              termStr: diffDate(startDate, endDate).str,
+              uIndex: items[items.length - 1]
+                ? items[items.length - 1].uIndex + index + 1
                 : index,
+              feeList: await this.getFeeList(i.chargeObjectId, i.chargeObjectType)
             };
-          }),
+          })),
         ]);
       },
       async del() {
@@ -345,18 +347,26 @@
         this.$forceUpdate();
       },
       async handleAddFee() {
-        this.getFeeList(this.formData.data.projectId);
+        this.$set(this.formData.data, 'items', await Promise.all(this.formData.data.items.map(async (i) => {
+          return {
+            ...i,
+            feeList: await this.getFeeList(i.chargeObjectId, i.chargeObjectType)
+          }
+        })))
       },
-      async getFeeList(projectId) {
+      async getFeeList(chargeObjectId, chargeObjectType) {
         const productList = await this.getSelectData({
           apiName: 'multiProductList',
-          params: { projectId },
+          params: { 
+            projectId: this.formData.data.projectId,
+            excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType }]
+          },
           keepRest: true,
         });
-        this.$set(this.formData.listTypeInfoList, 'productList', productList);
+        return productList
       },
       async productSelect(val, row, $index) {
-        const { price, penaltyRatio, isEnergy } = this.formData.listTypeInfoList.productList[val];
+        const { price, penaltyRatio, isEnergy } = row.feeList[val];
         this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
         this.$set(row, 'price', price);
         this.$set(row, 'feeType', 4);
@@ -376,13 +386,6 @@
           this.$set(row, 'magnification', '');
         }
         this.formData.ref.ContractDetailMessage.validate(`items.${$index}.price`);
-      },
-    },
-    watch: {
-      'formData.data.projectId': {
-        async handler(id) {
-          await this.getFeeList(id);
-        },
       },
     },
     async mounted() {
