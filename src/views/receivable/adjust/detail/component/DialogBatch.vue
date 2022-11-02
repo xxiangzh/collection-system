@@ -6,7 +6,7 @@
     :rightTable="rightTable"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
-    :sumUpFields="['amount', 'adjustAmount']"
+    :sumUpFields="['balanceAmount', 'adjustAmount']"
   />
 </template>
 
