@@ -199,10 +199,15 @@
               ...this.form,
               readingStatus: '4',
             });
+            if(this.form.priorPeriodReading === undefined) {
+              this.form.currentPeriodReading = undefined
+              this.form.amount = ''
+              this.form.receivableAmount = undefined
+
+            }
             break;
           case 'priorPeriodReading':
           case 'currentPeriodReading':
-            console.log(this.form.currentPeriodReading, this.form.priorPeriodReading, this.form.magnification);
             // 计算金额
             this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
               .minus(this.form.priorPeriodReading)
