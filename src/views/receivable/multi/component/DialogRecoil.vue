@@ -11,7 +11,7 @@
       <span style="margin-right: 10px">合同名称</span>
       <el-select
         style="width: 304px"
-        v-model="form.selectContractList"
+        v-model="form.contractNoList"
         placeholder="请选择需批量反冲的合同（多选）"
         multiple
         filterable
@@ -28,8 +28,7 @@
       </el-select>
       <span style="margin: 0 10px 0 20px">收费项</span>
       <el-cascader
-        @change="getTable"
-        ref="productSelect"
+        @change="productSelectChange"
         style="width: 240px"
         :options="productSelectList"
         :props="productListProps"
@@ -140,7 +139,8 @@
           },
         ],
         form: {
-          selectContractList: [], // 合同No集合（合同名称value）
+          contractNoList: [], // 合同No集合（合同名称value）
+          productIdList: [], // 收费项集合
         },
         tableMap: new Map(),
       };
@@ -153,16 +153,19 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
+      productSelectChange(val) {
+        this.form.productIdList = val.map(item => item[item.length-1])
+        this.getTable()
+      },
       async getTable() {
         try {
-          if (this.form.selectContractList.length === 0) {
+          if (this.form.contractNoList.length === 0) {
             this.tableMap = new Map();
           } else {
             this.isLoading = true;
             const listData = await fetch(
               {
-                contractNoList: this.form.selectContractList,
-                productIdList: this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value),
+                ...this.form,
                 projectId: this.dialogData.data.projectId,
               },
               'getRecoil'
@@ -195,7 +198,7 @@
       async handleClick(evName) {
         const validFun = () => {
           let isError = false;
-          if (this.form.selectContractList.length === 0) {
+          if (this.form.contractNoList.length === 0) {
             isError = '合同选项不能为空';
           }
           return isError;

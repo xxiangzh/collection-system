@@ -60,7 +60,6 @@
           <span style="margin-right: 10px">收费项</span>
           <el-cascader
             @change="productSelectChange"
-            ref="productSelect"
             style="width: 240px"
             :options="productSelectList"
             :props="productListProps"
@@ -266,12 +265,12 @@
     },
     watch: {
       query: {
-        handler() {
+        handler(val) {
           const isGet =
             this.isGetRightTable &&
             ((this.customerType === 'room' && this.query.spaceIdList.length !== 0) ||
               (this.customerType === 'building' && this.query.buildingIdList.length !== 0));
-          this.$emit('getRightTable', isGet ? this.query : false);
+          this.$emit('getRightTable', isGet ? val : false);
           this.isGetRightTable = true;
         },
         deep: true,
@@ -303,8 +302,8 @@
         this.dataInit();
         this.handleClick('search', type);
       },
-      productSelectChange() {
-        this.query.productIdList = this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value);
+      productSelectChange(val) {
+        this.query.productIdList = val.map(item => item[item.length-1])
       },
       // 数据初始化
       dataInit() {

@@ -21,7 +21,6 @@
       <template v-slot:form-productIdList>
         <el-cascader
           @change="productSelectChange"
-          ref="productSelect"
           style="width: 240px"
           :options="productSelectList"
           :props="productListProps"
@@ -85,8 +84,8 @@
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('upload', ['exportTemplate']),
 
-      productSelectChange() {
-        this.form.productIdList = this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value);
+      productSelectChange(val) {
+        this.form.productIdList = val.map(item => item[item.length-1])
       },
       checkChange(data, checked) {
         this.form.spaceIdList = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true).map(i => i.id);
