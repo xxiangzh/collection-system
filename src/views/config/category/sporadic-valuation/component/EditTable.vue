@@ -123,7 +123,7 @@
       <el-table-column label="税收分类编码">
         <template slot-scope="scope">
           <span v-if="!scope.row.isSave">
-            {{ scope.row.taxClassCode ? scope.row.taxClassCode : '-' }}
+            {{ scope.row.taxClassCode ? taxClassCodeList[scope.row.taxClassCode].label : '-' }}
           </span>
           <span v-if="scope.row.isSave">
             <el-select style="width: auto" v-model="scope.row.taxClassCode" :disabled="!scope.row.isOpenInvoice">
