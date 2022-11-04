@@ -39,7 +39,7 @@
     computed: {
       columnsDetailList() {
         const store = this.$store.state.menu?.buttonData || [];
-        const btnCode = store[this.$router.currentRoute.path]?.button || [];
+        const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
         const cList = this.columnsDetail.length > 0 ? this.columnsDetail : columnsDetail;
         return this.hideOperate
           ? cList
@@ -57,7 +57,7 @@
                         disabled={Boolean(
                           row.productPayingAmount / 1 ||
                             !(row.productPendingAmount / 1) ||
-                            (!btnCode.includes('IS_ADJUST') && !row.isAdjust)
+                            (!commonBtnCode.includes('IS_ADJUST') && !row.isAdjust)
                         )}
                         onClick={() => this.$emit('action', 'adjust', row)}
                       >

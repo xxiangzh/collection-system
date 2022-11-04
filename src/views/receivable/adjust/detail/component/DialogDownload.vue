@@ -98,8 +98,11 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 try {
+                  const store = this.$store.state.menu?.buttonData || {};
+                  const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
                   this.exportTemplate({
                     projectId: this.dialogData.data.projectId,
+                    isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
                     ...this.form
                   })
                   this.handleClick('cancel');
