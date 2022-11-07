@@ -52,7 +52,6 @@
   import CommonApi from '@/views/contract/service/api';
   import { diffDate, formatTime } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
-  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -147,7 +146,7 @@
         Object.values(this.formData.ref).forEach((item) => {
           item.clearValidate();
         });
-        this.$set(this.formData.data, 'projectId', useProject().projectId);
+        this.$set(this.formData.data, 'projectId', this.formData.data.projectId);
       });
     },
     methods: {
@@ -194,7 +193,7 @@
                   chargeObjectId,
                   chargeObjectType,
                   productId,
-                  projectId: useProject().projectId,
+                  projectId: data.projectId,
                   index,
                 },
                 'feeProductDetail'
@@ -211,7 +210,7 @@
                 feeList: await this.getSelectData({
                   apiName: 'multiProductList',
                   params: { 
-                    projectId: useProject().projectId,
+                    projectId: data.projectId,
                     excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType }]
                   },
                   keepRest: true,
