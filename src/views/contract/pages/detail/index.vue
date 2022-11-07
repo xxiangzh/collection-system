@@ -118,15 +118,12 @@
       };
     },
     watch: {
-      // '$route.meta.typeName': {
-      //   async handler(val) {
-      //     val === 'add' ? this.getAddForm() : this.getDetailForm();
-      //     this.formData.listTypeInfoList.productList = await this.getSelectData({
-      //       apiName: 'productList',
-      //       params: { projectId: this.formData.data.projectId },
-      //     });
-      //   },
-      // },
+      '$route.meta.typeName': {
+        async handler(val) {
+          // 详情类型变动时（用于新增成功后回显详情）
+          val === 'add' ? this.getAddForm() : this.getDetailForm();
+        },
+      },
       'formData.data': {
         handler() {
           // 监控新增跳转倒详情之后去掉验证
