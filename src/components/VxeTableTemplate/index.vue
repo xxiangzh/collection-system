@@ -10,26 +10,29 @@
       :scroll-y="{ gt: 60 }"
       :row-config="{ isHover: true }"
       :column-config="{ resizable: true }"
-      :tooltip-config="{ showAll: true, enterable: true, contentMethod: showTooltipMethod }"
       :header-row-class-name="headerRowCalssName"
       ref="xTable"
       :expand-config="{ lazy: true, loadMethod: loadContentMethod }"
+      :show-footer="showFooter"
+      :footer-method="footerMethod"
+      show-overflow="tooltip"
+      show-footer-overflow="tooltip"
     >
       <slot name="top"></slot>
-
-      <template v-for="(item, index) in tableColumns">
-        <vxe-column :key="index" v-if="item.type === 'expand'" type="expand" :width="item.width">
+      <template v-for="item in tableColumns">
+        <vxe-column :key="item.field" v-if="item.type === 'expand'" type="expand" :width="item.width">
           <template #content="{ row }">
             <row-render :scope="{ row }" :render="item.render"></row-render>
           </template>
         </vxe-column>
-        <slot :name="item.field" v-else-if="item.type === 'slot'"></slot>
+        <!-- else -->
         <vxe-table-column
           v-else
-          :key="index"
+          :key="item.field"
           :column-data="item"
           @checkAllClick="checkAllClick"
           @ccheckClick="ccheckClick"
+          @updateFooter="updateFooter"
         ></vxe-table-column>
       </template>
     </vxe-table>
@@ -97,6 +100,14 @@
         type: Number,
         default: 0,
       },
+      showFooter: {
+        type: Boolean,
+        default: false,
+      },
+      sumUpFields: {
+        type: Array,
+        default: () => [],
+      },
     },
     components: {
       VxeTableColumn,
@@ -137,18 +148,6 @@
     },
     methods: {
       /* eslint-disable-next-line */
-      showTooltipMethod({ type, column, row, items, _columnIndex }) {
-        // const { property } = column;
-        // 重写默认的提示内容
-        // if (property === 'sex') {
-        //   if (type === 'header' || type === 'footer') {
-        //     return null;
-        //   }
-        //   return row[property] ? `自定义提示内容：${row[property]}` : '';
-        // }
-        // 其余的单元格使用默认行为
-        return '';
-      },
       loadContentMethod() {
         /* 
           两种方式实现：
@@ -187,6 +186,35 @@
         // 15的table-content内边距，50分页高度
         this.defaultMaxHeight = windowH - topH - this.pad - 50;
       },
+      // 更新表尾
+      updateFooter() {
+        this.$refs.xTable.updateFooter();
+      },
+      // 合计计算
+      footerMethod({ columns, data }) {
+        const sumNum = (list, field) => {
+          let count = 0;
+          list.forEach((item) => {
+            count = this.Big(count)
+              .add(Number(item[field]) ? item[field] : 0)
+              .toNumber();
+          });
+          return count.toFixed(2);
+        };
+        const footerData = [
+          columns.map((column, columnIndex) => {
+            if (columnIndex === 0) {
+              return '合计';
+            }
+            if (this.sumUpFields.includes(column.field)) {
+              return sumNum(data, column.field);
+            }
+            return null;
+          }),
+        ];
+
+        return footerData;
+      },
     },
   };
 </script>
@@ -214,5 +242,13 @@
       }
     }
   }
+  ::v-deep .vxe-footer--row {
+    background: #f8f8f8;
+    font-weight: bold;
+  }
 </style>
-<style></style>
+<style>
+  .vxe-table--tooltip-wrapper {
+    z-index: 10000 !important;
+  }
+</style>

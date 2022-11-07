@@ -1,13 +1,12 @@
 <template>
   <div class="operate-button">
+    <el-button type="primary" v-permission="'BATCH_REDUCE'" @click="handleAction('batchReduce')">批量减免</el-button>
     <el-button
-      type="primary"
       v-permission="'EXPORT'"
       :disabled="!params.isSelected"
       @click="() => exportFile({ exportSearchCondition: this.$store.state.common.keywords, isFullExport: true, ...this.params })"
       >导出</el-button
     >
-    <el-button type="primary" v-permission="'BATCH_REDUCE'" @click="handleAction('batchReduce')">批量减免</el-button>
   </div>
 </template>
 

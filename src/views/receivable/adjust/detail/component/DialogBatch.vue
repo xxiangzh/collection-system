@@ -6,6 +6,7 @@
     :rightTable="rightTable"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
+    :sumUpFields="['balanceAmount', 'adjustAmount']"
   />
 </template>
 
@@ -52,12 +53,12 @@
             },
             {
               title: '金额',
-              field: 'amount',
+              field: 'balanceAmount',
             },
             {
               title: '调整金额',
               field: 'adjustAmount',
-              type: 'input',
+              type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+-' },
             },
           ],
@@ -69,7 +70,16 @@
         if (value) {
           try {
             this.rightTable.loading = true;
-            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'batchAdjustList');
+            const store = this.$store.state.menu?.buttonData || {};
+            const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
+            const { data } = await Api.baseApi(
+              {
+                ...value,
+                projectId: this.dialogData.data.projectId,
+                isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
+              },
+              'batchAdjustList'
+            );
             this.rightTable.tableData = data.map((i) => {
               return {
                 ...i,

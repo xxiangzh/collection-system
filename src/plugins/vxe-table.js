@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import XEUtils from 'xe-utils';
-import { VXETable, Icon, Header, Pager, Select, Option, Input, Column, Tooltip, Table } from 'vxe-table';
+import { VXETable, Icon, Header, Pager, Select, Option, Input, Column, Tooltip, Table, Footer } from 'vxe-table';
 // import 'vxe-table/lib/style.css';
 import zhCN from 'vxe-table/lib/locale/lang/zh-CN';
 
@@ -23,3 +23,4 @@ Vue.use(Tooltip);
 Vue.use(Column);
 // 导入表格
 Vue.use(Table);
+Vue.use(Footer);

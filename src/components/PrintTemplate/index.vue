@@ -109,15 +109,14 @@
             if (autoPrint) {
               setTimeout(() => {
                 window.print();
+                if (type === 'RECEIPT') window.localStorage.setItem('isPrint', true);
                 // window.close();
               }, 500);
             }
           }
         } catch (error) {
           this.loading = false;
-          // setTimeout(() => {
-          //   window.close();
-          // }, 1000);
+          if (!batchPrint && type === 'RECEIPT') window.localStorage.setItem('isPrint', true);
         }
       },
     },

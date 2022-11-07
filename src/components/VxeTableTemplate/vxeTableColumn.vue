@@ -23,7 +23,16 @@
     <template v-if="columnData.type === 'checkbox'" #checkbox="{ row, column, seq, checked, indeterminate }">
       <row-render :scope="{ row, column, seq, checked, indeterminate }" :render="innerData.render"></row-render>
     </template>
-    <template v-if="columnData.type !== 'checkbox'" #default="{ row, column, seq }">
+    <!-- inputNumber -->
+    <template v-else-if="columnData.type === 'inputNumber'" #default="{ row }">
+      <el-input v-model="row[columnData.field]" v-inputLimit="columnData.inputLimitProps" @input="$emit('updateFooter')" />
+    </template>
+    <!-- slot -->
+    <template v-else-if="columnData.type === 'slot'">
+      <slot :name="columnData.field"></slot>
+    </template>
+    <!-- render -->
+    <template v-else #default="{ row, column, seq }">
       <row-render :scope="{ row, column, seq }" :render="innerData.render"></row-render>
     </template>
     <template v-if="columnData.children">
@@ -57,7 +66,7 @@
             };
             return;
           }
-          if (this.innerData.type) {
+          if (this.innerData.type && this.innerData?.renderHeader && this.innerData?.render) {
             this.innerData.renderHeader = forced[this.innerData.type].renderHeader;
             this.innerData.render = this.innerData.render || forced[this.innerData.type].renderCell;
             return;

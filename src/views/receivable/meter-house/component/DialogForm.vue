@@ -97,7 +97,8 @@
         params: { projectId: this.form.projectId },
         keepRest: true,
       });
-      if (this.form.buildingId) this.getFeeList();
+      if (this.form.buildingId) await this.getSpaceList();
+      if (this.form.buildingId && this.form.chargeObjectId) await this.getFeeList();
       const disabledArr = ['buildingId', 'chargeObjectId', 'productId', 'receivableMonth'];
       this.formData.fieldList =
         this.form.source !== 'import'
@@ -144,7 +145,11 @@
       async getFeeList() {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'relationRoomFeeList',
-          params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
+          params: {
+            projectId: this.form.projectId,
+            buildingId: this.form.buildingId,
+            roomNo: this.listTypeInfo.spaceList[this.form.chargeObjectId]?.name,
+          },
           alias: { label: 'name', value: 'id' },
           keepRest: true,
         });
@@ -166,17 +171,23 @@
           case 'receivableMonth':
             switch (ev) {
               case 'buildingId':
+                this.form.chargeObjectId = '';
+                this.form.productId = '';
                 if (val) {
-                  Promise.all([this.getFeeList(), this.getSpaceList()]);
+                  this.getSpaceList();
                 } else {
                   this.listTypeInfo.spaceList = [];
                   this.listTypeInfo.feeList = [];
-                  this.form.chargeObjectId = '';
-                  this.form.productId = '';
                 }
                 break;
               case 'chargeObjectId':
-                this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
+                this.form.productId = '';
+                if (val) {
+                  this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
+                  this.getFeeList();
+                } else {
+                  this.listTypeInfo.feeList = [];
+                }
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
@@ -188,10 +199,14 @@
               ...this.form,
               readingStatus: '4',
             });
+            if (this.form.priorPeriodReading === undefined) {
+              this.form.currentPeriodReading = undefined;
+              this.form.amount = '';
+              this.form.receivableAmount = undefined;
+            }
             break;
           case 'priorPeriodReading':
           case 'currentPeriodReading':
-            console.log(this.form.currentPeriodReading, this.form.priorPeriodReading, this.form.magnification);
             // 计算金额
             this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
               .minus(this.form.priorPeriodReading)

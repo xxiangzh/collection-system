@@ -37,7 +37,7 @@ Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
 Vue.prototype.directives = directivesEnum; // 自定义指令
 Vue.prototype.Big = function (num) {
-  return Big(`${num}` === '' ? 0 : Number.isNaN(Number(num)) || !num ? 0 : num);
+  return Big(Number(num) ? num : 0);
 }; // 数字加减乘除等
 Vue.prototype.getPermissionBtn = directive.getPermissionBtn;
 Vue.prototype.TableHandleMore = TableHandleMore;

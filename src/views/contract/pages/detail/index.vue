@@ -52,7 +52,6 @@
   import CommonApi from '@/views/contract/service/api';
   import { diffDate, formatTime } from '@/utils/util';
   import checkForm from './component/CheckForm/index.vue';
-  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -66,7 +65,6 @@
         formData: {
           listTypeInfoList: {
             tenantList: {},
-            productList: {},
           },
           ref: {
             ContractBasicMessage: 'ContractBasicMessage',
@@ -122,11 +120,8 @@
     watch: {
       '$route.meta.typeName': {
         async handler(val) {
+          // 详情类型变动时（用于新增成功后回显详情）
           val === 'add' ? this.getAddForm() : this.getDetailForm();
-          this.formData.listTypeInfoList.productList = await this.getSelectData({
-            apiName: 'productList',
-            params: { projectId: this.formData.data.projectId },
-          });
         },
       },
       'formData.data': {
@@ -148,7 +143,7 @@
         Object.values(this.formData.ref).forEach((item) => {
           item.clearValidate();
         });
-        this.$set(this.formData.data, 'projectId', useProject().projectId);
+        this.$set(this.formData.data, 'projectId', this.formData.data.projectId);
       });
     },
     methods: {
@@ -189,12 +184,13 @@
             : [],
           items: await Promise.all(
             data.items.map(async (i, index) => {
+              const { chargeObjectId, chargeObjectType, productId } = i;
               const productDetail = await CommonApi.baseApi(
                 {
-                  chargeObjectId: i.chargeObjectId,
-                  chargeObjectType: i.chargeObjectType,
-                  productId: i.productId,
-                  projectId: useProject().projectId,
+                  chargeObjectId,
+                  chargeObjectType,
+                  productId,
+                  projectId: data.projectId,
                   index,
                 },
                 'feeProductDetail'
@@ -208,7 +204,14 @@
                 penalRate: `${this.Big(i.penalRate).times(100).toNumber()}%`,
                 isEnergy,
                 meters,
-                // chargeList: chargeListsObj.data[index],
+                feeList: await this.getSelectData({
+                  apiName: 'multiProductList',
+                  params: {
+                    projectId: data.projectId,
+                    excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType }],
+                  },
+                  keepRest: true,
+                }),
               };
             })
           ),
@@ -290,6 +293,7 @@
                 const obj = cacheMap.get(item);
                 return {
                   ...obj,
+                  feeList: [],
                   spaceId: obj.chargeObjectId,
                   spaceType: obj.chargeObjectType,
                   projectId: this.formData.data.projectId,
@@ -301,7 +305,16 @@
             'renterAppend'
           );
 
-          const formValue = { ...this.formData.data, renterId };
+          const formValue = {
+            ...this.formData.data,
+            items: this.formData.data.items.map((i) => {
+              return {
+                ...i,
+                feeList: [],
+              };
+            }),
+            renterId,
+          };
 
           let params;
           let megStr;
