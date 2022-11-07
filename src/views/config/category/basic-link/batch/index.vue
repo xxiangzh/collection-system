@@ -44,7 +44,7 @@
           <el-button type="text" @click="handleClear">清空</el-button>
         </div>
       </el-col>
-      <el-col :style="{ flex: 1 }">
+      <el-col :style="{ flex: 1, width: '100px' }">
         <div class="flex-between pt-15 pb-15">
           <div v-if="isCancel">请选择要取消关联的收费项：</div>
           <div v-else>请选择收费项：</div>
