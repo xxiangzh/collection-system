@@ -40,17 +40,16 @@
     <!-- 分页 -->
     <div class="paging_wrap" :class="{ match_scroll: scrollFlag }" v-if="isShowPager">
       <div class="vxe_pager_wrap">
-        <vxe-pager
-          border
+        <el-pagination
           background
-          :current-page="tablePage.pageNo"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          :current-page.sync="tablePage.pageNo"
           :page-size="tablePage.pageSize"
+          :page-sizes="GLOBAL.pageSizes"
+          layout="total, sizes, prev, pager, next, jumper"
           :total="total"
-          :layouts="['PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total']"
-          :page-sizes="[100, 200, 300, 400, 500]"
-          @page-change="handlePageChange"
-        >
-        </vxe-pager>
+        />
       </div>
     </div>
   </div>
@@ -159,9 +158,6 @@
           resolve();
         });
       },
-      handlePageChange({ currentPage, pageSize }) {
-        this.$emit('pageChange', { pageNo: currentPage, pageSize });
-      },
       headerRowCalssName() {
         return 'bg-f3';
       },
@@ -214,6 +210,14 @@
         ];
 
         return footerData;
+      },
+      handleSizeChange(pageSize) {
+        // 设置每页多少条
+        this.$emit('pageChange', { pageNo: 1, pageSize });
+      },
+      handleCurrentChange(currentPage) {
+        // 跳转第几页
+        this.$emit('pageChange', { pageNo: currentPage, pageSize: this.tablePage.pageSize });
       },
     },
   };
