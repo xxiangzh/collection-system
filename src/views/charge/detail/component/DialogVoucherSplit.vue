@@ -170,15 +170,21 @@
           voucherList: [],
           customerList: [],
         },
+        customerForm: {
+          mobile: '',
+          address: '',
+          invoiceTitle: '',
+          invoiceTaxIdNo: '',
+          invoiceBankName: '',
+          invoiceBankAccountNo: '',
+          invoiceBankAccountName: '',
+          invoiceAddress: '',
+          invoicePhone: '',
+        },
         row: {
           amount: undefined,
           invoiceType: '',
           customerId: '',
-          invoiceTaxIdNo: '',
-          invoiceBankName: '',
-          invoiceBankAccountNo: '',
-          address: '',
-          invoicePhone: '',
           remark: '',
           customerList: [],
         },
@@ -198,6 +204,7 @@
       },
     },
     async created() {
+      this.row = { ...this.row, ...this.customerForm };
       this.form.columns = [{ ...this.row }, { ...this.row }];
       this.init();
     },
@@ -217,7 +224,7 @@
         console.log(row);
         switch (ev) {
           case 'invoiceType':
-            ['customerId', 'invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'address'].forEach((i) => {
+            Object.keys(this.customerForm).forEach((i) => {
               row[i] = '';
             });
             row.customerList = this.listTypeInfo.customerList
@@ -231,7 +238,7 @@
             break;
           case 'customerId':
             const selectI = row.customerList.find((i) => i.value === val);
-            ['invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'address'].forEach((i) => {
+            Object.keys(this.customerForm).forEach((i) => {
               row[i] = selectI[i];
             });
 
@@ -274,6 +281,13 @@
                       customerName: i.customerName,
                       customerType: i.customerType,
                       invoiceType: i.invoiceType,
+                      invoiceTitle: i.invoiceTitle,
+                      invoiceTaxIdNo: i.invoiceTaxIdNo,
+                      invoiceBankName: i.invoiceBankName,
+                      invoiceBankAccountNo: i.invoiceBankAccountNo,
+                      invoiceBankAccountName: i.invoiceBankAccountName,
+                      invoiceAddress: i.invoiceAddress,
+                      invoicePhone: i.invoicePhone,
                       remark: i.remark,
                     },
                     itemList: [
