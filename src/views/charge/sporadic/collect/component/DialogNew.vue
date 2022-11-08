@@ -65,6 +65,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { Loading } from 'element-ui';
   import pApi from '@/api/pay';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
@@ -446,10 +447,23 @@
       },
 
       async handleCashPay() {
-        await this.savePay();
-        this.$message.success('支付成功');
-        this.getTableData();
-        this.dialogVisible = false;
+        const loading = Loading.service({
+          lock: true,
+          text: '支付中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
+        try {
+          await this.savePay();
+          setTimeout(async () => {
+            await this.getTableData();
+            loading.close();
+            this.$message.success('支付成功');
+            this.dialogVisible = false;
+          }, 1000);
+        } catch (error) {
+          loading.close();
+        }
       },
 
       async createQr() {
