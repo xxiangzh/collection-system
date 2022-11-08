@@ -208,7 +208,7 @@
                   apiName: 'multiProductList',
                   params: {
                     projectId: data.projectId,
-                    excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType }],
+                    excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType, index }],
                   },
                   keepRest: true,
                 }),

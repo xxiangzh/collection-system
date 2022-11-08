@@ -332,7 +332,11 @@
                 endDate,
                 termStr: diffDate(startDate, endDate).str,
                 uIndex: items[items.length - 1] ? items[items.length - 1].uIndex + index + 1 : index,
-                feeList: await this.getFeeList(i.chargeObjectId, i.chargeObjectType),
+                feeList: await this.getFeeList({
+                  chargeObjectId: i.chargeObjectId,
+                  chargeObjectType: i.chargeObjectType,
+                  index,
+                }),
               };
             })
           )),
@@ -348,21 +352,25 @@
           this.formData.data,
           'items',
           await Promise.all(
-            this.formData.data.items.map(async (i) => {
+            this.formData.data.items.map(async (i, index) => {
               return {
                 ...i,
-                feeList: await this.getFeeList(i.chargeObjectId, i.chargeObjectType),
+                feeList: await this.getFeeList({
+                  chargeObjectId: i.chargeObjectId,
+                  chargeObjectType: i.chargeObjectType,
+                  index,
+                }),
               };
             })
           )
         );
       },
-      async getFeeList(chargeObjectId, chargeObjectType) {
+      async getFeeList(chargeOBJ) {
         const productList = await this.getSelectData({
           apiName: 'multiProductList',
           params: {
             projectId: this.formData.data.projectId,
-            excludeRelatedChargeObjects: [{ chargeObjectId, chargeObjectType }],
+            excludeRelatedChargeObjects: [chargeOBJ],
           },
           keepRest: true,
         });
