@@ -6,7 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
     :width="dialogWidth"
-    top="50px"
+    top="30px"
   >
     <div style="display: flex">
       <div style="margin-right: 20px; width: 310px">
@@ -49,7 +49,7 @@
           :background="false"
           :pager-count="5"
           layout="sizes, prev, pager, next"
-          :max-height="customerType === 'room' ? 485 : 585"
+          :max-height="customerType === 'room' ? 479 : 581"
           @selection-change="handleSelectionChange"
           v-loading="leftTable.loading"
           :reserve-selection="true"
@@ -72,12 +72,12 @@
           </template>
         </div>
         <VxeTableTemplate
-          style="margin-top: 14px"
+          style="margin-top: 20px"
           :table-data="rightTableData"
           :tableColumns="rightTable.tableColumns"
           :is-loading="rightTable.loading"
           :pad="15"
-          :maxHeight="630"
+          :maxHeight="580"
           :isShowPager="false"
           :showFooter="showFooter && sumUpFields.length > 0 && rightTableData.length > 0"
           :sumUpFields="sumUpFields"
