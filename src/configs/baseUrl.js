@@ -59,7 +59,7 @@ export const unifiedURI = () => {
 export const ownerMobileUrl = () => {
   switch (import.meta.env.VITE_MODE_API_KEY) {
     case 'production':
-      return 'https://ownerapp.itianding.com/';
+      return 'https://ownerapp-cdn.itianding.com/';
     case 'uat':
       return 'https://ownerapp-uat.itianding.com/';
     case 'test':
