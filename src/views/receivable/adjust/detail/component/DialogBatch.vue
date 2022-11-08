@@ -89,9 +89,13 @@
             });
             this.rightTable.loading = false;
           } catch (error) {
-            this.rightTable.loading = false;
+            if (`${error}`.indexOf('cancel') === -1) {
+              this.rightTable.loading = false;
+            }
           }
         } else {
+          Api.cancel();
+          this.rightTable.loading = false;
           this.rightTable.tableData = [];
         }
       },
