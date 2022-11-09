@@ -1,17 +1,18 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base } = service;
+const { base, core } = service;
 
 const urls = {
-  building: 'fee/product/relation/building/page',
-  room: 'fee/product/relation/room/page',
+  building: `${base}/fee/product/relation/building/page`,
+  space: `${base}/fee/product/relation/room/page`,
+  park: `${core}/spc/parklot/page`,
 };
 
 export default {
-  baseApi(data, type) {
+  fetch(data, type) {
     return request({
-      url: `${base}/${urls[type]}`,
+      url: urls[type],
       method: 'post',
       data,
     });

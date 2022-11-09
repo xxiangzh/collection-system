@@ -1,0 +1,120 @@
+const BUILDING_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '楼栋单元',
+    showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <span>
+        {row.name}
+        {row.unitName}
+      </span>
+    ),
+  },
+];
+
+const SPACE_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '楼栋单元',
+    prop: 'buildingUnitName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '房间号',
+    prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+];
+
+const PARK_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '车场',
+    prop: 'parkName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '车位号',
+    prop: 'no',
+    showOverflowTooltip: true,
+  },
+]
+
+export const COLUMNS = {
+  building: BUILDING_COLUMNS,
+  space: SPACE_COLUMNS,
+  park: PARK_COLUMNS,
+}
+
+const COMMON_FIELD = [
+  {
+    label: '请选择客户群',
+    value: 'customerType',
+    type: 'select',
+    list: 'customerTypeList',
+    event: 'customerType',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      style: 'width: 200px',
+    },
+  }
+]
+
+const SPACE_FIELD = [
+  {
+    label: '楼栋单元',
+    value: 'buildingId',
+    type: 'select',
+    list: 'buildingsList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      style: 'width: 200px',
+    },
+  },
+  {
+    label: '房间号',
+    value: 'roomNo',
+    type: 'slot',
+  },
+]
+
+export const FIELD_LIST = {
+  building: COMMON_FIELD,
+  space: [...COMMON_FIELD, ...SPACE_FIELD],
+  park: COMMON_FIELD,
+}
+
+export const CUSTOMER_TYPE_LIST = {
+  building: {
+    label: '楼栋单元',
+    value: 'building',
+  },
+  space: {
+    label: '房间',
+    value: 'space',
+  },
+  park: {
+    label: '车位',
+    value: 'park',
+  }
+}
+
