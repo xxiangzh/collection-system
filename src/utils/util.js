@@ -172,7 +172,7 @@ export function downloadFile(res, fileName) {
     document.body.removeChild(link);
   }
   // 下载文件成功不提示
-  Message.success('下载成功');
+  // Message.success('下载成功');
 }
 
 /**
