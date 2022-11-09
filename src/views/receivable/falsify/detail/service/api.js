@@ -17,7 +17,6 @@ const cancelList = ['penalList'];
 
 export default {
   cancel: () => {},
-
   baseApi(data, type) {
     cancelList.includes(type) && this.cancel && this.cancel();
     const cancelConfig = cancelObj(type, cancelList, this);

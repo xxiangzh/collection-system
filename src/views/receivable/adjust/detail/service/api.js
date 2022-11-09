@@ -20,6 +20,7 @@ const urls = {
 const cancelList = ['batchAdjustList'];
 
 export default {
+  cancel: () => {},
   baseApi(data, type, configParams = {}) {
     cancelList.includes(type) && this.cancel && this.cancel();
     const cancelConfig = cancelObj(type, cancelList, this);
