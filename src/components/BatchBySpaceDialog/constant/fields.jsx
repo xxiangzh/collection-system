@@ -34,7 +34,7 @@ const SPACE_COLUMNS = [
   },
 ];
 
-const PARK_COLUMNS = [
+const PARKLOT_COLUMNS = [
   {
     type: 'selection',
     width: 50,
@@ -55,7 +55,7 @@ const PARK_COLUMNS = [
 export const COLUMNS = {
   building: BUILDING_COLUMNS,
   space: SPACE_COLUMNS,
-  park: PARK_COLUMNS,
+  parkLot: PARKLOT_COLUMNS,
 }
 
 const COMMON_FIELD = [
@@ -100,7 +100,7 @@ const SPACE_FIELD = [
 export const FIELD_LIST = {
   building: COMMON_FIELD,
   space: [...COMMON_FIELD, ...SPACE_FIELD],
-  park: COMMON_FIELD,
+  parkLot: COMMON_FIELD,
 }
 
 export const CUSTOMER_TYPE_LIST = {
@@ -112,9 +112,9 @@ export const CUSTOMER_TYPE_LIST = {
     label: '房间',
     value: 'space',
   },
-  park: {
+  parkLot: {
     label: '车位',
-    value: 'park',
+    value: 'parkLot',
   }
 }
 

@@ -155,7 +155,7 @@
           productIdList: [],
           buildingIdList: [],
           spaceIdList: [],
-          parkIdList: [],
+          parkLotIdList: [],
         },
         productListProps: {
           multiple: true,

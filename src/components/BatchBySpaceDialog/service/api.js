@@ -6,7 +6,7 @@ const { base, core } = service;
 const urls = {
   building: `${base}/fee/product/relation/building/page`,
   space: `${base}/fee/product/relation/room/page`,
-  park: `${core}/spc/parklot/page`,
+  parkLot: `${core}/spc/parklot/page`,
 };
 
 export default {
