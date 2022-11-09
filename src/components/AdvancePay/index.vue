@@ -111,7 +111,7 @@
           <span>{{ form.amount }}</span>
           元
         </div>
-        <el-button type="primary" @click="$emit('pay', checkboxActive)" :disabled="form.amount === 0">支付</el-button>
+        <el-button type="primary" @click="$emit('pay', checkboxActive)" :disabled="Number(form.amount) === 0">支付</el-button>
       </div>
     </span>
   </el-dialog>
@@ -142,6 +142,10 @@
     watch: {
       listData(val) {
         this.collapseActive = val.map((_, index) => index);
+      },
+      isLoading() {
+        this.checkboxActive = [];
+        this.$set(this.form, 'amount', 0);
       },
     },
     data() {
