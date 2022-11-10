@@ -99,18 +99,18 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.actualPenalAmount || '-'}</span>,
     },
-    {
-      label: '状态',
-      minWidth: '90',
-      render: (h, { row }) => {
-        return (
-          <ElmBadge
-            status={`${row.penalStatus}` === '1' ? 'success' : 'error'}
-            text={`${row.penalStatus}` === '1' ? '已缴' : '未缴'}
-          />
-        );
-      },
-    },
+    // {
+    //   label: '状态',
+    //   minWidth: '90',
+    //   render: (h, { row }) => {
+    //     return (
+    //       <ElmBadge
+    //         status={`${row.penalStatus}` === '1' ? 'success' : 'error'}
+    //         text={`${row.penalStatus}` === '1' ? '已缴' : '未缴'}
+    //       />
+    //     );
+    //   },
+    // },
     {
       label: '操作',
       minWidth: '120',

@@ -21,7 +21,6 @@
       <template v-slot:form-productIdList>
         <el-cascader
           @change="productSelectChange"
-          ref="productSelect"
           style="width: 240px"
           :options="productSelectList"
           :props="productListProps"
@@ -59,7 +58,7 @@
         },
         form: {
           spaceIdList: [],
-          productIdList: []
+          productIdList: [],
         },
         formData: {
           ref: null,
@@ -85,11 +84,11 @@
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('upload', ['exportTemplate']),
 
-      productSelectChange() {
-        this.form.productIdList = this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value);
+      productSelectChange(val) {
+        this.form.productIdList = val.map((item) => item[item.length - 1]);
       },
-      checkChange(data, checked) {
-        this.form.spaceIdList = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true).map(i => i.id);
+      checkChange() {
+        this.form.spaceIdList = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true).map((i) => i.id);
         this.formData.ref.validateField('spaceIdList');
       },
       // 处理表单点击事件
@@ -99,22 +98,25 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 try {
+                  const store = this.$store.state.menu?.buttonData || {};
+                  const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
                   this.exportTemplate({
                     projectId: this.dialogData.data.projectId,
-                    ...this.form
-                  })
+                    isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
+                    ...this.form,
+                  });
                   this.handleClick('cancel');
                 } catch (error) {
                   console.log(error);
                 }
               }
-            })
+            });
             break;
           case 'cancel':
-            this.dialogVisible = false
+            this.dialogVisible = false;
             setTimeout(() => {
               this.$emit('input', false);
-            }, 500)
+            }, 500);
             break;
           default:
             break;
@@ -123,7 +125,7 @@
     },
     created() {
       this.$nextTick(async () => {
-        this.dialogVisible = true
+        this.dialogVisible = true;
         this.productSelectList = await this.getSelectData({
           apiName: 'feeCategoriesProducts',
           params: {
@@ -133,8 +135,7 @@
           keepRest: true,
           format: false,
         });
-      })
-    }
+      });
+    },
   };
 </script>
-

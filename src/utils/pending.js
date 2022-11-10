@@ -50,3 +50,21 @@ export const clearPending = () => {
     resolve(true);
   });
 };
+
+/**
+ * 返回取消请求配置对象
+ * @param {Sting} type 接口名
+ * @param {Array} cancelList  需要请求上次请求的接口集合
+ * @param {Object} _this 当前的对象
+ * @returns
+ */
+export function cancelObj(type, cancelList, _this) {
+  return cancelList.includes(type)
+    ? {
+        cancelToken: new axios.CancelToken(function executor(c) {
+          // executor 函数接收一个 cancel 函数作为参数
+          _this.cancel = c;
+        }),
+      }
+    : {};
+}

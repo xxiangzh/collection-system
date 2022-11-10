@@ -70,7 +70,16 @@
         if (value) {
           try {
             this.rightTable.loading = true;
-            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'batchAdjustList');
+            const store = this.$store.state.menu?.buttonData || {};
+            const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
+            const { data } = await Api.baseApi(
+              {
+                ...value,
+                projectId: this.dialogData.data.projectId,
+                isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
+              },
+              'batchAdjustList'
+            );
             this.rightTable.tableData = data.map((i) => {
               return {
                 ...i,
@@ -80,9 +89,13 @@
             });
             this.rightTable.loading = false;
           } catch (error) {
-            this.rightTable.loading = false;
+            if (`${error}`.indexOf('cancel') === -1) {
+              this.rightTable.loading = false;
+            }
           }
         } else {
+          Api.cancel();
+          this.rightTable.loading = false;
           this.rightTable.tableData = [];
         }
       },

@@ -97,7 +97,7 @@
         params: { projectId: this.form.projectId },
         keepRest: true,
       });
-      if (this.form.buildingId) await this.getSpaceList()
+      if (this.form.buildingId) await this.getSpaceList();
       if (this.form.buildingId && this.form.chargeObjectId) await this.getFeeList();
       const disabledArr = ['buildingId', 'chargeObjectId', 'productId', 'receivableMonth'];
       this.formData.fieldList =
@@ -145,7 +145,7 @@
       async getFeeList() {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'relationRoomFeeList',
-          params: { 
+          params: {
             projectId: this.form.projectId,
             buildingId: this.form.buildingId,
             roomNo: this.listTypeInfo.spaceList[this.form.chargeObjectId]?.name,
@@ -174,7 +174,7 @@
                 this.form.chargeObjectId = '';
                 this.form.productId = '';
                 if (val) {
-                  this.getSpaceList()
+                  this.getSpaceList();
                 } else {
                   this.listTypeInfo.spaceList = [];
                   this.listTypeInfo.feeList = [];
@@ -184,7 +184,7 @@
                 this.form.productId = '';
                 if (val) {
                   this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
-                  this.getFeeList()
+                  this.getFeeList();
                 } else {
                   this.listTypeInfo.feeList = [];
                 }
@@ -199,11 +199,10 @@
               ...this.form,
               readingStatus: '4',
             });
-            if(this.form.priorPeriodReading === undefined) {
-              this.form.currentPeriodReading = undefined
-              this.form.amount = ''
-              this.form.receivableAmount = undefined
-
+            if (this.form.priorPeriodReading === undefined) {
+              this.form.currentPeriodReading = undefined;
+              this.form.amount = '';
+              this.form.receivableAmount = undefined;
             }
             break;
           case 'priorPeriodReading':

@@ -104,12 +104,7 @@
                 placeholder="请选择客户名称"
                 @change="(val) => handleChange('customerId', val, i)"
               >
-                <el-option
-                  :label="item.label"
-                  :value="item.value"
-                  v-for="item in listTypeInfo.customerList"
-                  :key="item.value"
-                ></el-option>
+                <el-option :label="item.label" :value="item.value" v-for="item in i.customerList" :key="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -175,16 +170,23 @@
           voucherList: [],
           customerList: [],
         },
+        customerForm: {
+          mobile: '',
+          address: '',
+          invoiceTitle: '',
+          invoiceTaxIdNo: '',
+          invoiceBankName: '',
+          invoiceBankAccountNo: '',
+          invoiceBankAccountName: '',
+          invoiceAddress: '',
+          invoicePhone: '',
+        },
         row: {
           amount: undefined,
           invoiceType: '',
           customerId: '',
-          invoiceTaxIdNo: '',
-          invoiceBankName: '',
-          invoiceBankAccountNo: '',
-          address: '',
-          invoicePhone: '',
           remark: '',
+          customerList: [],
         },
         form: { columns: [] },
         validator: (rule, value, callback) => {
@@ -202,6 +204,7 @@
       },
     },
     async created() {
+      this.row = { ...this.row, ...this.customerForm };
       this.form.columns = [{ ...this.row }, { ...this.row }];
       this.init();
     },
@@ -211,33 +214,32 @@
         useDictionary('INVCTP').then((data) => {
           this.listTypeInfo.voucherList = data;
         });
+        const { data: customerList } = await Api.coreApi(
+          { id: this.updateRow.chargeObjectId, type: this.updateRow.chargeObjectType, projectId: this.updateRow.projectId },
+          'customer-list'
+        );
+        this.listTypeInfo.customerList = customerList;
       },
       async handleChange(ev, val, row) {
         console.log(row);
         switch (ev) {
           case 'invoiceType':
-            Api.coreApi(
-              { id: this.updateRow.chargeObjectId, type: this.updateRow.chargeObjectType, projectId: this.updateRow.projectId },
-              'customer-list'
-            ).then((res) => {
-              this.listTypeInfo.customerList = res.data
-                .filter((item) => item.type === this.form.invoiceType)
-                .map((i) => ({
-                  value: i.id,
-                  label: i.name,
-                  customerType: i.type,
-                }));
+            Object.keys(this.customerForm).forEach((i) => {
+              row[i] = '';
             });
+            row.customerList = this.listTypeInfo.customerList
+              .filter((item) => item.invoiceType === val)
+              .map((i) => ({
+                ...i,
+                value: i.id,
+                label: i.name,
+                customerType: i.type,
+              }));
             break;
           case 'customerId':
-            const selectI = this.listTypeInfo.customerList.find((i) => i.value === val);
-            const detail = await this.getSelectData({
-              apiName: 'customerDetail',
-              format: false,
-              params: { id: selectI.value, type: selectI.customerType },
-            });
-            ['invoiceTaxIdNo', 'mobile', 'invoiceBankAccountNo', 'invoiceBankName', 'address'].forEach((i) => {
-              row[i] = detail[i];
+            const selectI = row.customerList.find((i) => i.value === val);
+            Object.keys(this.customerForm).forEach((i) => {
+              row[i] = selectI[i];
             });
 
             row.customerName = selectI.label;
@@ -270,7 +272,6 @@
                   this.$message.error(`拆分金额相加不可大于${this.updateRow.residueAmount}`);
                   return false;
                 }
-                console.log(this.form.columns);
 
                 const params = {
                   projectId: this.updateRow.projectId,
@@ -280,6 +281,13 @@
                       customerName: i.customerName,
                       customerType: i.customerType,
                       invoiceType: i.invoiceType,
+                      invoiceTitle: i.invoiceTitle,
+                      invoiceTaxIdNo: i.invoiceTaxIdNo,
+                      invoiceBankName: i.invoiceBankName,
+                      invoiceBankAccountNo: i.invoiceBankAccountNo,
+                      invoiceBankAccountName: i.invoiceBankAccountName,
+                      invoiceAddress: i.invoiceAddress,
+                      invoicePhone: i.invoicePhone,
                       remark: i.remark,
                     },
                     itemList: [

@@ -7,23 +7,30 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import { cancelObj } from '@/utils/pending';
 
 const { base } = service;
 
 const urls = {
-  batchTableList: 'receivable/adjust/batch/list',
   batchSave: 'receivable/adjust/batch/list/save',
-  batchTotal: 'receivable/adjust/batch/statistics',
   batchAdjustList: 'receivable/adjust/batch/list',
 };
 
+// 需要请求上次请求的接口集合
+const cancelList = ['batchAdjustList'];
+
 export default {
+  cancel: () => {},
   baseApi(data, type, configParams = {}) {
+    cancelList.includes(type) && this.cancel && this.cancel();
+    const cancelConfig = cancelObj(type, cancelList, this);
+
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
       ...configParams,
+      ...cancelConfig,
     });
   },
 };

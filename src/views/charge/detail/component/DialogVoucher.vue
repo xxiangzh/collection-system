@@ -59,6 +59,7 @@
         listTypeInfo: {
           voucherList: [],
           customerList: [],
+          allCustomerList: [],
         },
         form: {
           invoiceType: '',
@@ -184,10 +185,15 @@
       this.getTable();
     },
     methods: {
-      init() {
+      async init() {
         useDictionary('INVCTP').then((data) => {
           this.listTypeInfo.voucherList = data;
         });
+        const { data: allCustomerList } = await Api.coreApi(
+          { id: this.updateRow.chargeObjectId, type: this.updateRow.chargeObjectType, projectId: this.updateRow.projectId },
+          'customer-list'
+        );
+        this.listTypeInfo.allCustomerList = allCustomerList;
       },
       getTable() {
         Api.baseApi({ serialNoList: [this.updateRow.no] }, 'charge-list').then((res) => {
@@ -219,19 +225,28 @@
       async handleChange(ev) {
         switch (ev) {
           case 'invoiceType':
-            Api.coreApi(
-              { id: this.updateRow.chargeObjectId, type: this.updateRow.chargeObjectType, projectId: this.updateRow.projectId },
-              'customer-list'
-            ).then((res) => {
-              this.listTypeInfo.customerList = res.data
-                .filter((item) => item.invoiceType === this.form.invoiceType)
-                .map((i) => ({
-                  value: i.id,
-                  label: i.name,
-                  customerType: i.type,
-                  ...i,
-                }));
+            [
+              'customerId',
+              'customerName',
+              'customerType',
+              'invoiceTitle',
+              'invoiceTaxIdNo',
+              'invoiceBankAccountName',
+              'invoiceBankAccountNo',
+              'invoiceBankName',
+              'invoiceAddress',
+              'invoicePhone',
+            ].forEach((i) => {
+              this.form[i] = '';
             });
+            this.listTypeInfo.customerList = this.listTypeInfo.allCustomerList
+              .filter((item) => item.invoiceType === this.form.invoiceType)
+              .map((i) => ({
+                value: i.id,
+                label: i.name,
+                customerType: i.type,
+                ...i,
+              }));
             break;
           case 'customerId':
             const selectI = this.listTypeInfo.customerList.find((i) => i.value === this.form.customerId);
@@ -286,7 +301,12 @@
       },
       handleRowClick(row) {
         this.dialog.show = true;
-        this.dialog.uData = { ...row, projectName: this.updateRow.projectName, projectId: this.updateRow.projectId };
+        this.dialog.uData = {
+          ...row,
+          projectName: this.updateRow.projectName,
+          projectId: this.updateRow.projectId,
+          ...this.updateRow,
+        };
       },
     },
   };

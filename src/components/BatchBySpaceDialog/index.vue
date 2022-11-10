@@ -6,18 +6,19 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
     :width="dialogWidth"
-    top="50px"
+    top="30px"
   >
     <div style="display: flex">
       <div style="margin-right: 20px; width: 310px">
         <elm-form
           :ref-obj.sync="formData.ref"
           :data="formData.data"
-          :field-list="fieldList"
+          :field-list="formData.fieldList[formData.data.customerType]"
           :rules="{}"
           :list-type-info="listTypeInfo"
           label-position="left"
           label-width="110px"
+          @handleEvent="handleEvent"
         >
           <template v-slot:form-customerType>
             <div class="customerTypeGroup">
@@ -31,36 +32,42 @@
           <template v-slot:form-roomNo>
             <div style="display: flex; width: 200px">
               <el-input v-model="formData.data.roomNo" placeholder="请输入房号" style="margin-right: 10px" />
-              <el-button type="primary" @click="handleClick('search', customerType)">查询</el-button>
+              <el-button type="primary" @click="handleClick('search', formData.data.customerType)">查询</el-button>
             </div>
           </template>
         </elm-form>
         <elm-table
           border
           ref="leftTable"
-          :columns="leftTableColumns"
+          :columns="leftTable.columns[formData.data.customerType]"
           :data="leftTable.tableData"
           :highlight-current-row="false"
           :total="leftTable.total"
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
-          @pageChange="() => handleClick('search', customerType)"
+          @pageChange="getLeftTable"
           row-key="id"
           :background="false"
           :pager-count="5"
           layout="sizes, prev, pager, next"
-          :max-height="customerType === 'room' ? 485 : 585"
+          :max-height="formData.data.customerType === 'space' ? 479 : 581"
           @selection-change="handleSelectionChange"
           v-loading="leftTable.loading"
           :reserve-selection="true"
         />
+        <div class="flex-between batch-left-operate">
+          <div>
+            已选{{ listTypeInfo.customerTypeList[formData.data.customerType].label }}数:
+            <span>{{ checkedKeysLength }}</span>
+          </div>
+          <el-button type="text" @click="handleClear">清空</el-button>
+        </div>
       </div>
       <div style="flex: 1">
         <div style="display: flex; align-items: center">
           <span style="margin-right: 10px">收费项</span>
           <el-cascader
             @change="productSelectChange"
-            ref="productSelect"
             style="width: 240px"
             :options="productSelectList"
             :props="productListProps"
@@ -73,12 +80,12 @@
           </template>
         </div>
         <VxeTableTemplate
-          style="margin-top: 14px"
+          style="margin-top: 20px"
           :table-data="rightTableData"
           :tableColumns="rightTable.tableColumns"
           :is-loading="rightTable.loading"
           :pad="15"
-          :maxHeight="630"
+          :maxHeight="580"
           :isShowPager="false"
           :showFooter="showFooter && sumUpFields.length > 0 && rightTableData.length > 0"
           :sumUpFields="sumUpFields"
@@ -97,6 +104,7 @@
   import { mapActions } from 'vuex';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
+  import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST } from './constant/fields';
   import Api from './service/api';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
 
@@ -140,57 +148,14 @@
       VxeTableTemplate,
     },
     data() {
-      const commonField = {
-        label: '请选择客户群',
-        value: 'customerType',
-        type: 'slot',
-      };
-      const BUILDING_COLUMNS = [
-        {
-          type: 'selection',
-          width: 50,
-          reserveSelection: true,
-        },
-        {
-          label: '楼栋单元',
-          showOverflowTooltip: true,
-          render: (h, { row }) => (
-            <span>
-              {row.name}
-              {row.unitName}
-            </span>
-          ),
-        },
-      ];
-      const ROOM_COLUMNS = [
-        {
-          type: 'selection',
-          width: 50,
-          reserveSelection: true,
-        },
-        {
-          label: '楼栋单元',
-          prop: 'buildingName',
-          showOverflowTooltip: true,
-          render: (h, { row }) => (
-            <span>
-              {row.buildingName}
-              {row.buildingUnitName}
-            </span>
-          ),
-        },
-        {
-          label: '房间号',
-          prop: 'roomNo',
-          showOverflowTooltip: true,
-        },
-      ];
       return {
+        checkedKeysLength: 0,
         isGetRightTable: false,
         query: {
           productIdList: [],
           buildingIdList: [],
           spaceIdList: [],
+          parkLotIdList: [],
         },
         productListProps: {
           multiple: true,
@@ -200,78 +165,32 @@
         },
         productSelectList: [],
         dialogVisible: false,
-        customerType: 'building',
         params: QUERY_DATA,
-        customerTypeList: {
-          building: {
-            label: '楼栋单元号',
-            value: 'building',
-          },
-          room: {
-            label: '房间号',
-            value: 'room',
-          },
-        },
         listTypeInfo: {
           buildingsList: [],
+          customerTypeList: CUSTOMER_TYPE_LIST,
         },
         formData: {
           ref: null,
-          data: {},
-          fieldList: {
-            building: [commonField],
-            room: [
-              commonField,
-              {
-                label: '楼栋单元',
-                value: 'buildingId',
-                type: 'select',
-                list: 'buildingsList',
-                defaultProps: {
-                  label: 'label',
-                  value: 'value',
-                },
-                el: {
-                  clearable: true,
-                  style: 'width: 200px',
-                },
-              },
-              {
-                label: '房间号',
-                value: 'roomNo',
-                type: 'slot',
-              },
-            ],
+          data: {
+            customerType: Object.values(CUSTOMER_TYPE_LIST)[0].value,
           },
+          fieldList: FIELD_LIST,
         },
         leftTable: {
           total: 0,
           loading: false,
-          columns: {
-            building: BUILDING_COLUMNS,
-            room: ROOM_COLUMNS,
-          },
+          columns: COLUMNS,
           tableData: [],
         },
         rightTableData: [],
       };
     },
-    computed: {
-      fieldList() {
-        return this.formData.fieldList[`${this.customerType}`];
-      },
-      leftTableColumns() {
-        return this.leftTable.columns[`${this.customerType}`];
-      },
-    },
     watch: {
       query: {
-        handler() {
-          const isGet =
-            this.isGetRightTable &&
-            ((this.customerType === 'room' && this.query.spaceIdList.length !== 0) ||
-              (this.customerType === 'building' && this.query.buildingIdList.length !== 0));
-          this.$emit('getRightTable', isGet ? this.query : false);
+        handler(val) {
+          const isGet = this.isGetRightTable && this.query[`${this.formData.data.customerType}IdList`].length !== 0;
+          this.$emit('getRightTable', isGet ? val : false);
           this.isGetRightTable = true;
         },
         deep: true,
@@ -291,57 +210,76 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
-        if (this.customerType === 'building') {
-          this.query.spaceIdList = [];
-          this.query.buildingIdList = rows.map((i) => i.id);
-        } else {
-          this.query.buildingIdList = [];
-          this.query.spaceIdList = rows.map((i) => i.id);
+        this.checkedKeysLength = rows.length;
+        const curIdList = `${this.formData.data.customerType}IdList`;
+        Object.keys(this.query).forEach((key) => {
+          if (key !== 'productIdList' && key !== curIdList) this.query[key] = [];
+        });
+        this.query[`${this.formData.data.customerType}IdList`] = rows.map((i) => i.id);
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'customerType':
+            this.leftDataInit();
+            this.handleClick('search', val);
+            break;
+          default:
+            break;
         }
       },
-      async customerTypeChange(type) {
-        this.dataInit();
-        this.handleClick('search', type);
-      },
-      productSelectChange() {
-        this.query.productIdList = this.$refs.productSelect.getCheckedNodes(true).map((item) => item.value);
+      productSelectChange(val) {
+        this.query.productIdList = val.map((item) => item[item.length - 1]);
       },
       // 数据初始化
-      dataInit() {
-        this.query.spaceIdList = [];
-        this.query.buildingIdList = [];
+      leftDataInit() {
+        Object.keys(this.query).forEach((key) => {
+          if (key !== 'productIdList') this.query[key] = [];
+        });
         this.rightTableData = [];
-        this.leftTable.tableData.length > 0 && this.$refs.leftTable.clearSelection();
+        this.leftTable.tableData.length > 0 && this.handleClear();
         this.isGetRightTable = false;
         this.params = QUERY_DATA;
         this.formData.data = {
+          ...this.formData.data,
           buildingId: '',
           roomNo: '',
         };
       },
-
+      async getLeftTable() {
+        try {
+          this.leftTable.loading = true;
+          // 如果是房间时的搜索入参
+          const _form =
+            this.formData.data.customerType !== 'space'
+              ? {}
+              : {
+                  buildingId: this.formData.data.buildingId,
+                  roomNo: this.formData.data.roomNo,
+                  isExcludeParkLot: true,
+                };
+          const { data: tableData } = await Api.fetch(
+            {
+              ...this.params,
+              ..._form,
+              projectId: useProject().projectId,
+            },
+            this.formData.data.customerType
+          );
+          this.leftTable.tableData = tableData?.records || [];
+          this.leftTable.total = tableData?.total || 0;
+          this.leftTable.loading = false;
+        } catch (error) {
+          console.log(error);
+          this.leftTable.loading = false;
+          this.leftTable.tableData = [];
+        }
+      },
       // 处理表单点击事件
-      async handleClick(evName, type) {
+      async handleClick(evName) {
         switch (evName) {
           case 'search':
-            try {
-              this.leftTable.loading = true;
-              const { data: tableData } = await Api.baseApi(
-                {
-                  ...this.params,
-                  ...this.formData.data,
-                  projectId: useProject().projectId,
-                },
-                type
-              );
-              this.leftTable.tableData = tableData?.records || [];
-              this.leftTable.total = tableData?.total || 0;
-              this.leftTable.loading = false;
-            } catch (error) {
-              console.log(error);
-              this.leftTable.loading = false;
-              this.leftTable.tableData = [];
-            }
+            this.$set(this.params, 'pageNo', 1);
+            this.getLeftTable();
             break;
           case 'save':
             try {
@@ -360,11 +298,15 @@
             break;
         }
       },
+      // 清空
+      handleClear() {
+        this.$refs.leftTable.clearSelection();
+      },
     },
     created() {
       this.$nextTick(async () => {
         this.dialogVisible = true;
-        this.dataInit();
+        this.leftDataInit();
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: useProject().projectId },
@@ -379,7 +321,7 @@
           keepRest: true,
           format: false,
         });
-        this.customerTypeChange(this.customerType);
+        this.handleEvent('customerType', this.formData.data.customerType);
       });
     },
   };

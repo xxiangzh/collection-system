@@ -161,7 +161,7 @@
       // 勾选高亮当前行
       handleSelect(rows, row) {
         if (rows.map((el) => el.id).includes(row.id)) {
-          this.setCurrent(row);
+          // this.setCurrent(row);
         }
       },
 

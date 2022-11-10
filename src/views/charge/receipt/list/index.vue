@@ -11,7 +11,7 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import SearchForm from './component/SearchForm.vue';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
@@ -28,6 +28,7 @@
     },
     data() {
       return {
+        timer: null,
         dialogProductData: {
           show: false,
           data: {},
@@ -43,7 +44,13 @@
         total: (state) => state.table.total,
       }),
     },
+    beforeRouteLeave(to, from, next) {
+      this.timer && clearInterval(this.timer);
+      next();
+    },
     methods: {
+      ...mapActions('table', ['getTableData']),
+
       /**
        * @productNamesDetail 收费项明细
        * @print 打印
@@ -56,6 +63,7 @@
             this.dialogProductData.show = true;
             break;
           case 'print':
+            window.localStorage.removeItem('isPrint');
             const url = this.$router.resolve({
               name: 'template',
               query: {
@@ -68,6 +76,13 @@
               },
             });
             window.open(url.href, '_blank');
+            this.timer = setInterval(async () => {
+              if (window.localStorage.getItem('isPrint')) {
+                window.localStorage.removeItem('isPrint');
+                await this.getTableData();
+                clearInterval(this.timer);
+              }
+            }, 1000);
             break;
           case 'batchPrint':
             if (!this.dialogSelectData?.selectData?.length) {

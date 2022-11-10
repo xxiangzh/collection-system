@@ -16,6 +16,7 @@ export default [
         meta: {
           title: '应收总览-常规',
           typeName: 'receivable-detail-basic',
+          rootPath: '/receivable',
         },
       },
       {
@@ -24,6 +25,7 @@ export default [
         meta: {
           title: '应收总览-多经',
           typeName: 'receivable-detail-multi',
+          rootPath: '/receivable',
         },
       },
       {
@@ -186,6 +188,7 @@ export default [
               typeName: 'receivable-adjust',
               activeMenu: '/receivable/adjust-layout',
               isHiddenTitle: true,
+              rootPath: '/receivable',
             },
           },
           {

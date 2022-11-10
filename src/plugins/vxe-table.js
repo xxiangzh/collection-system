@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import XEUtils from 'xe-utils';
-import { VXETable, Icon, Header, Pager, Select, Option, Input, Column, Tooltip, Table, Footer } from 'vxe-table';
+import { VXETable, Icon, Header, Select, Option, Input, Column, Tooltip, Table, Footer } from 'vxe-table';
 // import 'vxe-table/lib/style.css';
 import zhCN from 'vxe-table/lib/locale/lang/zh-CN';
 
@@ -15,7 +15,6 @@ VXETable.setup({
 // 按需导入依赖的模块
 Vue.use(Icon);
 Vue.use(Header);
-Vue.use(Pager);
 Vue.use(Select);
 Vue.use(Option);
 Vue.use(Input);

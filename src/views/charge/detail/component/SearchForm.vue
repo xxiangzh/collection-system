@@ -1,5 +1,6 @@
 <template>
   <search-form-prefix
+    ref="search"
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"

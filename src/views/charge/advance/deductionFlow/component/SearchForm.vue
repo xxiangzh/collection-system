@@ -1,5 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -22,9 +27,10 @@
               },
             },
             {
-              label: '收款时间',
-              value: 'businessTime',
+              label: '抵扣时间',
+              value: 'chargeTime',
               type: 'date',
+              event: 'chargeTime',
               el: {
                 clearable: true,
                 type: 'daterange',
@@ -33,7 +39,7 @@
             },
             {
               label: '月结月份',
-              value: 'yuejieyuefen',
+              value: 'closeMonth',
               type: 'date',
               hidden: true,
               el: {
@@ -45,6 +51,19 @@
           ],
         },
       };
+    },
+    methods: {
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'chargeTime':
+            const [chargeTimeStart, chargeTimeEnd] = val || [];
+            this.$set(this.formData.data, 'chargeTimeStart', chargeTimeStart);
+            this.$set(this.formData.data, 'chargeTimeEnd', chargeTimeEnd);
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
