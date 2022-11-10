@@ -30,20 +30,20 @@ export default {
     {
       label: '客户名称',
       prop: 'customerName',
-      minWidth: 120,
+      minWidth: 130,
       showOverflowTooltip: true,
     },
     {
       label: '缴费通知单号',
       prop: 'paymentNoticeNo',
-      minWidth: 270,
-      render: (h, { row }) => {
-        return (
-          <el-button type="text" size="medium" onClick={() => vm.$emit('action', 'detail', row)}>
-            {row.paymentNoticeNo || ''}
-          </el-button>
-        );
-      },
+      minWidth: 200,
+      // render: (h, { row }) => {
+      //   return (
+      //     <el-button type="text" size="medium" onClick={() => vm.$emit('action', 'detail', row)}>
+      //       {row.paymentNoticeNo || ''}
+      //     </el-button>
+      //   );
+      // },
       showOverflowTooltip: true,
     },
     {
