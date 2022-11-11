@@ -20,20 +20,20 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '状态',
-    value: 'penalStatus',
-    type: 'select',
-    list: 'penalStatusList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '状态',
+  //   value: 'penalStatus',
+  //   type: 'select',
+  //   list: 'penalStatusList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '客户名称',
     value: 'customerName',
