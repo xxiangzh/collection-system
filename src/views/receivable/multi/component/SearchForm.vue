@@ -3,38 +3,24 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
-  import { useProject } from '@/hooks/event/useProject';
-
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {
-          customerList: [],
-        },
+        listTypeInfo: {},
         formData: {
           ref: null,
           data: {
+            contractNo: '',
             renterName: '',
           },
           fieldList: [
             {
               label: '客户名称',
               value: 'renterName',
-              type: 'select',
-              list: 'customerList',
-              event: 'renterName',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
+              type: 'input',
               el: {
                 clearable: true,
-                filterable: true,
-                remote: true,
-                loading: false,
-                'remote-method': (name) => this.getCustomerList(name),
               },
             },
             {
@@ -48,22 +34,6 @@
           ],
         },
       };
-    },
-    methods: {
-      ...mapActions('selects', ['getSelectData']),
-      async getCustomerList(name) {
-        if (name !== '') {
-          this.listTypeInfo.customerList = await this.getSelectData({
-            apiName: 'customerList',
-            params: { projectId: useProject().projectId, name },
-            keepRest: true,
-            alias: { label: 'name', value: 'name' },
-          });
-        } else {
-          this.listTypeInfo.customerList = [];
-        }
-        this.$refs.search.formData.data.renterName = '';
-      },
     },
   };
 </script>
