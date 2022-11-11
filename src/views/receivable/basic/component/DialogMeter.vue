@@ -124,6 +124,7 @@
               buildingId,
               meterReadingId,
               subMeterNo,
+              magnification,
             } = this.form;
             const data = await fetch(
               {
@@ -137,6 +138,7 @@
                 meterReadingId,
                 currentPeriodReading: val,
                 subMeterNo,
+                magnification,
               },
               'calProductAmount'
             );
