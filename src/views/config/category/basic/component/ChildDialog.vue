@@ -192,8 +192,6 @@
       }
       this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
-    },
-    mounted() {
       this.invoiceToggleStatus(this.form.isInvoice);
     },
     watch: {
