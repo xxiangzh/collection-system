@@ -106,7 +106,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { OR } from '@/enums/commonEnum';
-  import { deepClone, divideByHundred, multipliedByHundred } from '@/utils/util';
+  import { deepClone, multipliedByHundred } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/childFields.js';
   import { saveChild } from '../service/interactors.js';
   import { feesRulesListTranslators } from '../service/translators.js';
@@ -245,9 +245,11 @@
         switch (evName) {
           case 'save':
             await this.formData.ref.validate();
-            this.form.penaltyRatio = divideByHundred(this.form.penaltyRatio);
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
-            await saveChild(this.form);
+            await saveChild({
+              ...this.form,
+              penaltyRatio: this.Big(this.form.penaltyRatio).div(100).toNumber(),
+            });
             this.$emit('input', false);
             break;
           case 'cancel':
