@@ -191,6 +191,7 @@
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
+                this.form.magnification = this.listTypeInfo.feeList[val]?.magnification;
                 break;
               default:
                 break;

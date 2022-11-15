@@ -153,7 +153,7 @@ export default {
               size="medium"
               {...vm.directives.refund}
               disabled={
-                (row.refundAmount || 0) * 1 >= row.amount * 1 || !btnCode.includes('REFUND_DEPOSIT') // 非押金退款只有非押金类的人才能退款
+                (row.refundAmount || 0) * 1 >= row.amount * 1 || !btnCode.includes('REFUND') // 非押金退款只有非押金类的人才能退款
               }
               on-click={() => vm.$emit('action', 'refund', row)}
             >

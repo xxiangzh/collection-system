@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-10-18 10:40:08
+ * @LastEditTime: 2022-11-15 14:57:54
  * @LastEditors: caihuijie
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -56,11 +56,11 @@ export async function setPay(data) {
     payeeUser: userName,
     chargeEmployeeId: employeeId,
   };
-  // 支付方式设置为二维码
-  data.payingContext = {
+  // 支付方式设置为二维码，且按入参要求序列化
+  data.payingContext = JSON.stringify({
     ...data.payingContext,
     chargeChannel: 'WEB',
-  };
+  });
   return request({
     url: `${base}/chr/charge/setPaying`,
     method: 'post',
