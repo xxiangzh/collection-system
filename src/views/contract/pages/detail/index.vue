@@ -215,6 +215,17 @@
               };
             })
           ),
+          previews: data.previews.map((it) => {
+            return {
+              ...it,
+              contractPreviewLineList: it.contractPreviewLineList.map((i) => {
+                return {
+                  ...i,
+                  lastActualTotalPrice: this.Big(i.actualTotalPrice).minus(i.adjustAmount).toNumber(),
+                };
+              }),
+            };
+          }),
         });
         const { renterId, renterMobile, renterCertType, renterCertNo, renterCertAddress, items, projectId } = this.formData.data;
         this.$set(this.formData, 'data', {

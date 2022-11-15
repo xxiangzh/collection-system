@@ -136,11 +136,10 @@
                 <el-input-number
                   v-model={row[column.property]}
                   onBlur={() => {
-                    const { actualTotalPrice, actualshouldPay } =
-                      this.cloneData[this.curRowIndex].contractPreviewLineList[$index];
+                    const { lastActualTotalPrice } = this.cloneData[this.curRowIndex].contractPreviewLineList[$index];
                     this.$set(row, column.property, row[column.property] || 0);
-                    this.$set(row, 'actualTotalPrice', this.Big(actualTotalPrice).add(row[column.property]).toNumber() || 0);
-                    this.$set(row, 'actualshouldPay', this.Big(actualshouldPay).add(row[column.property]).toNumber() || 0);
+                    this.$set(row, 'actualTotalPrice', this.Big(lastActualTotalPrice).add(row[column.property]).toNumber() || 0);
+                    this.$set(row, 'actualshouldPay', this.Big(lastActualTotalPrice).add(row[column.property]).toNumber() || 0);
 
                     this.$set(
                       this.formData.data.previews[this.curRowIndex],
@@ -156,7 +155,7 @@
                   clearable={true}
                   precision={2}
                   style={{ width: '100%' }}
-                  min={this.Big(0).minus(row.price).toNumber()}
+                  min={this.Big(0).minus(row.lastActualTotalPrice).toNumber()}
                   max={100000000}
                 />
               ) : (
@@ -169,12 +168,14 @@
             prop: 'actualTotalPrice',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row, column }) => <span>{this.Big(row[column.property]).toFixed(2)}</span>,
           },
           {
             label: '实际应缴',
             prop: 'actualshouldPay',
             showOverflowTooltip: true,
             minWidth: '100',
+            render: (h, { row, column }) => <span>{this.Big(row[column.property]).toFixed(2)}</span>,
           },
         ],
       };
