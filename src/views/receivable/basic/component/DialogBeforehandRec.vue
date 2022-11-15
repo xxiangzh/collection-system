@@ -230,8 +230,14 @@
                       };
                     }),
                     productDTOs: this.form.productDTOs.map((item) => {
-                      const { endTime, isEnergy, productId, startTime } = item;
-                      return { endTime, isEnergy, productId, startTime };
+                      const { endTime, isEnergy, productId, startTime, cycle } = item;
+                      return {
+                        endTime,
+                        isEnergy,
+                        productId,
+                        startTime,
+                        type: cycle === 'Time' ? 0 : 1, // type  "提前生成应收类型: 0 按日,1 按月"
+                      };
                     }),
                     projectId: this.updateRow.searchFormData.projectId,
                   },
