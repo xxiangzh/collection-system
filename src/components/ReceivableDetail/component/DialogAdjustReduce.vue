@@ -4,7 +4,7 @@
     :title="dialogData.title"
     lock-scroll
     class="normal-dialog"
-    :visible.sync="dialogData.show"
+    :visible.sync="dialogVisible"
     :width="dialogData.type === '基本费' ? '600px' : '360px'"
   >
     <el-form :model="formData.data" :rules="formRules" ref="formData" label-width="80px">
@@ -119,8 +119,17 @@
     props: ['dialogData'],
     data() {
       return {
+        dialogVisible: false,
         formData: {
-          data: {},
+          data: {
+            adjustType: '',
+            adjustRatio: '',
+            adjustRatioPercent: '',
+            adjustAmount: '',
+            increase: '',
+            description: '',
+            deductionAmount: '',
+          },
         },
         formRules: {
           adjustRatioPercent: [
@@ -176,7 +185,7 @@
               validator: (rule, value, callback) => {
                 if (this.formData.data.deductionAmount < 0) {
                   callback(`调整金额必须大于0`);
-                } else if (this.formData.data.adjustAmount > Number(this.formData.data.penalAmount)) {
+                } else if (this.formData.data.deductionAmount > Number(this.formData.data.penalAmount)) {
                   callback(`下调金额不能超过${this.formData.data.penalAmount}`);
                 } else {
                   callback();
@@ -188,18 +197,14 @@
         },
       };
     },
-    watch: {
-      'dialogData.show': {
-        handler(val) {
-          if (val) {
-            this.formData.data = {
-              ...this.formData.data,
-              ...deepClone(this.dialogData.data),
-              adjustRatioPercent: '',
-            };
-          }
-        },
-      },
+    created() {
+      this.$nextTick(async () => {
+        this.dialogVisible = true;
+        this.formData.data = {
+          ...deepClone(this.dialogData.data),
+          ...this.formData.data,
+        };
+      });
     },
     methods: {
       increaseInput(v) {
@@ -251,8 +256,10 @@
             });
             break;
           case 'cancel':
-            this.$refs.formData.resetFields();
-            this.$set(this.dialogData, 'show', false);
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$emit('input', false);
+            }, 500);
             break;
           default:
             break;

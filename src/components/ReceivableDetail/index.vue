@@ -67,11 +67,18 @@
     </el-dialog>
 
     <!-- 调整和减免 -->
-    <DialogAdjustReduce :dialogData="dialogAdjustReduceData" @adjustAfter="refreshDialog" />
+    <DialogAdjustReduce
+      :dialogData="dialogAdjustReduceData"
+      v-if="dialogAdjustReduceData.show"
+      v-model="dialogAdjustReduceData.show"
+      @adjustAfter="refreshDialog"
+    />
 
     <!-- 缴费 -->
     <DialogPayType
       :dialogData="dialogPayData"
+      v-if="dialogPayData.show"
+      v-model="dialogPayData.show"
       @payAfter="handleTableDataSelf"
       @codePayAfter="
         () => {
