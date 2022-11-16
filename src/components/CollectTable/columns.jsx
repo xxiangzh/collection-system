@@ -60,7 +60,7 @@ export const columns = [
   },
   {
     label: '应收小计',
-    prop: 'totalPayableAmount',
+    prop: 'totalPendingAmount',
     showOverflowTooltip: true,
   },
   {
