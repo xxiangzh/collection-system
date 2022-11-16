@@ -221,8 +221,8 @@
 
         this.listTypeInfo.refundTypeList = await useDictionary('RFDTP');
         const { projectId, chargeObjectId, chargeObjectName, chargeObjectType } = { ...this.updateRow };
-        const { advanceAccounts } = await fetch({ projectId, chargeObjectId, chargeObjectType }, 'advanceAccountList');
-        this.listTypeInfo.advanceAccountList = advanceAccounts.map((item) => ({
+        const advanceAccountsData = await fetch({ projectId, chargeObjectId, chargeObjectType }, 'advanceAccountList');
+        this.listTypeInfo.advanceAccountList = advanceAccountsData?.advanceAccounts.map((item) => ({
           label: item.accountName,
           value: item.accountId,
         }));
