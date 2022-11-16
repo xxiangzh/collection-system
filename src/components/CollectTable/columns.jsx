@@ -55,7 +55,7 @@ export const columns = [
   },
   {
     label: '违约金',
-    prop: 'totalPenalPayableAmount',
+    prop: 'totalPenalPendingAmount',
     showOverflowTooltip: true,
   },
   {
