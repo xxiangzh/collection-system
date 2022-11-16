@@ -47,15 +47,11 @@
         dialogVisible: false, // 用于在支付方式组件监听show字段
       };
     },
-    watch: {
-      'dialogData.show': {
-        handler(val) {
-          if (val) {
-            this.dialogVisible = val;
-            this.form = { ...this.form, ...this.dialogData.data };
-          }
-        },
-      },
+    created() {
+      this.$nextTick(async () => {
+        this.dialogVisible = true;
+        this.form = { ...this.form, ...this.dialogData.data };
+      });
     },
     methods: {
       // 处理表单点击事件
@@ -65,16 +61,12 @@
             await this.createBill();
             this.$message.success('支付成功');
             this.$emit('payAfter');
-            this.dialogVisible = false;
-            setTimeout(() => {
-              this.$set(this.dialogData, 'show', false);
-            }, 500);
+            this.handleClick('cancel');
             break;
           case 'cancel':
-            this.$refs.form.resetFields();
             this.dialogVisible = false;
             setTimeout(() => {
-              this.$set(this.dialogData, 'show', false);
+              this.$emit('input', false);
             }, 500);
             break;
           default:
