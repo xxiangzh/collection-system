@@ -55,7 +55,7 @@ export const columns = [
   },
   {
     label: '违约金',
-    prop: 'totalPenalPendingAmount',
+    prop: 'totalPenalPayableAmount',
     showOverflowTooltip: true,
   },
   {
@@ -63,7 +63,7 @@ export const columns = [
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{ obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPendingAmount).toNumber().toFixed(2) }</span>;
+      return <span>{ obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2) }</span>;
     },
   },
   {
