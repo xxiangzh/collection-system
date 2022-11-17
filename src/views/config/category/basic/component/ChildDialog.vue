@@ -183,6 +183,7 @@
       this.form = deepClone({
         ...this.form,
         ...this.updateRow,
+        taxRate: `${this.updateRow.taxRate}`,
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
       });
       this.feeToggleStatus(this.form.feeRuleId);
@@ -205,20 +206,21 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getList() {
-        const { projectId } = await useProject();
-        const fromProductList = this.getSelectData({
-          apiName: 'normalProductList',
-          params: { projectId, isEnergy: 1, feeRuleId: 4 },
-        });
-        const unitList = useDictionary('CSTUT');
-        const taxRateList = useDictionary('TAXPOINT');
-        const taxCodeList = useDictionary('TAXCODE');
-        const meterTypeList = useDictionary('METTP');
-        this.listTypeInfo.fromProductList = await fromProductList;
-        this.listTypeInfo.unitList = await unitList;
-        this.listTypeInfo.taxRateList = await taxRateList;
-        this.listTypeInfo.taxCodeList = await taxCodeList;
-        this.listTypeInfo.meterTypeList = await meterTypeList;
+        const [fromProductList, unitList, taxRateList, taxCodeList, meterTypeList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'normalProductList',
+            params: { projectId: useProject().projectId, isEnergy: 1, feeRuleId: 4 },
+          }),
+          useDictionary('CSTUT'),
+          useDictionary('TAXPOINT'),
+          useDictionary('TAXCODE'),
+          useDictionary('METTP'),
+        ]);
+        this.listTypeInfo.fromProductList = fromProductList;
+        this.listTypeInfo.unitList = unitList;
+        this.listTypeInfo.taxRateList = taxRateList;
+        this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
+        this.listTypeInfo.meterTypeList = meterTypeList;
       },
       /**
        * @handleEvent 处理表单change事件

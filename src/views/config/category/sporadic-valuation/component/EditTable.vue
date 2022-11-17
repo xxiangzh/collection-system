@@ -183,7 +183,8 @@
     computed: {},
     async mounted() {
       this.priceList = await useDictionary('PFLTTP');
-      this.taxClassCodeList = await useDictionary('TAXCODE');
+      const taxClassCodeList = await useDictionary('TAXCODE');
+      this.taxClassCodeList = Object.values(taxClassCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
     },
     methods: {
       // 当是否浮动和是否开票为否时，不传值
