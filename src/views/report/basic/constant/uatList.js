@@ -197,12 +197,12 @@ export default [
     label: '欠费统计',
     children: [
       {
-        label: '欠费原因审核表',
-        value: '/webroot/decision/v10/entry/access/d775df7b-0555-47c9-85db-bffd7cb132af?width=163&height=866',
+        label: '项目欠费原因汇总表',
+        value: '/webroot/decision/v10/entry/access/d775df7b-0555-47c9-85db-bffd7cb132af?width=518&height=866',
       },
       {
-        label: '项目欠费原因汇总表',
-        value: '/webroot/decision/v10/entry/access/314c6d7e-8394-42c8-ba07-4875d961be39?width=163&height=866',
+        label: '欠费原因审核表',
+        value: '/webroot/decision/v10/entry/access/314c6d7e-8394-42c8-ba07-4875d961be39?width=1367&height=866',
       },
     ],
   },
