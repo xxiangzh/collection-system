@@ -271,7 +271,7 @@
             this.$message.success('操作成功');
             loading.close();
             this.handleClick('cancel');
-          }, 1000);
+          }, 3000);
         } catch (error) {
           loading.close();
           console.log(error);

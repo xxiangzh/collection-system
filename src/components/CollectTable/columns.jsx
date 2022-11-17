@@ -62,6 +62,9 @@ export const columns = [
     label: '应收小计',
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{ obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2) }</span>;
+    },
   },
   {
     label: '已收金额',
