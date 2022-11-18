@@ -1,19 +1,19 @@
 let obj = {};
 export const sendObj = (name, val) => {
-  obj[name] = val
+  obj[name] = val;
 };
 
 // 收费项勾选
 const bothChange = (checked, row, nextRow) => {
   if (checked) {
-    row.isCheckBasic = !(getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success');
+    row.isCheckBasic = true;
     nextRow.isCheckPenalty = !(getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success');
   } else {
     row.isCheckBasic = false;
     nextRow.isCheckPenalty = false;
   }
-  obj.handleParentTable()
-}
+  obj.handleParentTable();
+};
 
 // penalPayingAmount 违约金支付中 penalAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
 const getFeeStatusStr = (paying, pending, key) => {
@@ -30,7 +30,7 @@ const getFeeStatusStr = (paying, pending, key) => {
     text = '待缴';
   }
   return key === 'text' ? text : status;
-}
+};
 
 export const columns = [
   {
@@ -63,7 +63,7 @@ export const columns = [
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{ obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2) }</span>;
+      return <span>{obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2)}</span>;
     },
   },
   {
@@ -95,16 +95,14 @@ export const columnsDetail = [
         <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
             style="margin-right: 5px"
-            disabled={
-              getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
-              getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
+            value={
+              row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)
             }
-            value={row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)}
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
           />
-          { row.productName }
+          {row.productName}
         </div>
-      )
+      );
     },
   },
   {
@@ -123,88 +121,82 @@ export const columnsDetail = [
           Number(row.penalPayingAmount),
         ];
         return arr.some((item) => item !== 0);
-      }
+      };
       return (
         <div>
           <div>
-            { 
-              !(row.lineType === '基本费' && !isExistPenal(row)) && 
+            {!(row.lineType === '基本费' && !isExistPenal(row)) && (
               <el-checkbox
                 style="margin-right: 5px"
                 value={row.lineType === '基本费' ? row.isCheckBasic : row.isCheckPenalty}
-                disabled={getFeeStatusStr(
-                  row.lineType === '基本费' ? row.productPayingAmount : row.penalPayingAmount,
-                  row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount,
-                  'status'
-                ) === 'success'}
-                onChange={v => {
-                  row.lineType === '基本费' ? row.isCheckBasic = v : row.isCheckPenalty = v
-                  obj.handleParentTable()
+                disabled={
+                  row.lineType === '基本费'
+                    ? false
+                    : getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
+                }
+                onChange={(v) => {
+                  row.lineType === '基本费' ? (row.isCheckBasic = v) : (row.isCheckPenalty = v);
+                  obj.handleParentTable();
                 }}
               />
-            }
-            { row.lineType }
+            )}
+            {row.lineType}
           </div>
         </div>
-      )
-    }
+      );
+    },
   },
   {
     label: '调整前应收金额',
     prop: 'originalProductAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{ row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount }</span>
+    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount}</span>,
   },
   {
     label: '调整金额',
     prop: 'penalDeductionAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) =>
+    render: (h, { row }) => (
       <span>
-        {
-          row.lineType === '基本费'
+        {row.lineType === '基本费'
           ? obj.vm.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
-          : row.penalDeductionAmount 
-        }
+          : row.penalDeductionAmount}
       </span>
+    ),
   },
   {
     label: '调整后应收金额',
     prop: 'productPayableAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) =>
+    render: (h, { row }) => (
       <span>
-        {
-          row.lineType === '基本费'
+        {row.lineType === '基本费'
           ? row.productPayableAmount
-          : obj.vm.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)
-        }
+          : obj.vm.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)}
       </span>
+    ),
   },
   {
     label: '已收金额',
     prop: 'productPaidAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{ row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount }</span>
+    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount}</span>,
   },
   {
     label: '未缴费',
     prop: 'productPendingAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) =>
+    render: (h, { row }) => (
       <span
-        class={
-          row.lineType === '基本费'
-          ? row.productPendingAmount / 1 > 0 ? 'red' : ''
-          : row.penalAmount / 1 > 0 ? 'red' : ''
-        }
+        class={row.lineType === '基本费' ? (row.productPendingAmount / 1 > 0 ? 'red' : '') : row.penalAmount / 1 > 0 ? 'red' : ''}
       >
-        { row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount }
+        {row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount}
       </span>
+    ),
   },
-]
+];
 
 export const columnsDetailMulti = [
   {
@@ -222,19 +214,21 @@ export const columnsDetailMulti = [
               getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
               getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
             }
-            value={row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)}
+            value={
+              row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)
+            }
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
           />
-          { row.chargeObjectName }
+          {row.chargeObjectName}
         </div>
-      )
+      );
     },
   },
   {
     label: '收费项',
     prop: 'productName',
     showOverflowTooltip: true,
-    merge: true
+    merge: true,
   },
-  ...columnsDetail.filter(i => i.prop !== 'productName')
-]
+  ...columnsDetail.filter((i) => i.prop !== 'productName'),
+];

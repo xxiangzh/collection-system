@@ -123,7 +123,7 @@
           this.tableData.forEach((row) => {
             row.detailList.forEach((ev) => {
               if (ev.lineType === '基本费') {
-                ev.isCheckBasic = ids.includes(row.id) && !this.getStatusIsPay(ev.productPayingAmount, ev.productPendingAmount);
+                ev.isCheckBasic = ids.includes(row.id);
               }
               if (ev.lineType === '违约金') {
                 ev.isCheckPenalty = ids.includes(row.id) && !this.getStatusIsPay(ev.penalPayingAmount, ev.penalAmount);

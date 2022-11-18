@@ -295,8 +295,7 @@
               switch (val) {
                 case 'ALL':
                 case 'BASE':
-                  item.isCheckBasic =
-                    this.getFeeStatusStr(item.productPayingAmount, item.productPendingAmount, 'status') !== 'success';
+                  item.isCheckBasic = true;
                   break;
                 case 'PENAL':
                 case 'CUSTOM':
