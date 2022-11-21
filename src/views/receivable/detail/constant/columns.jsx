@@ -70,6 +70,18 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
   },
   {
+    label: '计费开始日期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeStartDate || '-'}</span>,
+  },
+  {
+    label: '计费结束日期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeEndDate || '-'}</span>,
+  },
+  {
     label: '应收月份',
     width: 120,
     showOverflowTooltip: true,
