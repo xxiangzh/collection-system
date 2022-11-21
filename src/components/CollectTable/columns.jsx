@@ -210,10 +210,6 @@ export const columnsDetailMulti = [
         <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
             style="margin-right: 5px"
-            disabled={
-              getFeeStatusStr(row.productPayingAmount, row.productPendingAmount, 'status') === 'success' &&
-              getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
-            }
             value={
               row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)
             }
