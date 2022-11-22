@@ -185,6 +185,8 @@
         ...this.updateRow,
         taxRate: `${this.updateRow.taxRate}`,
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
+        ladderPrice: this.updateRow.isLadderPrice ? this.updateRow.ladderPrice : [],
+        ladderPriceNum: this.updateRow.isLadderPrice ? this.updateRow.ladderPriceNum : '',
       });
       this.feeToggleStatus(this.form.feeRuleId);
       this.form.penaltyRatio = `${this.form.penaltyRatio}` ? multipliedByHundred(this.form.penaltyRatio) : undefined;
