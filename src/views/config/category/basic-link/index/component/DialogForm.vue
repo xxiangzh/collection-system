@@ -28,7 +28,6 @@
         v-loading="loading"
         :max-height="500"
         ref="table"
-        @cell-dblclick="handleDblclick"
       />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
     </div>
@@ -254,7 +253,12 @@
                         </el-button>
                       </div>
                     ) : (
-                      <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                      <div>
+                        <el-button type="text" size="medium" on-click={() => this.handleDblclick(row)}>
+                          编辑
+                        </el-button>
+                        <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                      </div>
                     ))}
                 </div>
               );
