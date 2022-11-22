@@ -286,6 +286,7 @@
       feeToggleStatus(val) {
         // 走表才显示阶梯计价
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
+        this.form.isLadderPrice = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
         this.form.fromProductId = !this.updateRow?.isEdit
