@@ -168,9 +168,7 @@
             label: '计费单价',
             prop: 'priceString',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>
-            ),
+            render: (h, { row }) => <span>{(row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>,
           },
           {
             label: '倍率',

@@ -216,7 +216,7 @@
           useDictionary('TAXCODE'),
           useDictionary('METTP'),
         ]);
-        this.listTypeInfo.fromProductList = fromProductList;
+        this.listTypeInfo.fromProductList = Object.values(fromProductList).filter((i) => i.value !== this.updateRow.productId);
         this.listTypeInfo.unitList = unitList;
         this.listTypeInfo.taxRateList = taxRateList;
         this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
