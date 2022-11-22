@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="修改上期读数"
+    :title="dialogTitle"
     @close="handleClick('cancel')"
     lock-scroll
     class="normal-dialog"
@@ -23,7 +23,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { sendThis, isOverCost } from '../service/interactors';
+  import { sendThis, isOverCost, adjustMeter } from '../service/interactors';
 
   export default {
     name: 'DialogEditReading',
@@ -31,6 +31,11 @@
       updateRow: {
         type: Object,
         default: () => {},
+      },
+    },
+    computed: {
+      dialogTitle() {
+        return this.updateRow.type === 'editReading' ? '修改上期读数' : '读数调整';
       },
     },
     data() {
@@ -94,6 +99,19 @@
               },
             },
             {
+              label: '本期读数',
+              value: 'currentPeriodReading',
+              type: 'inputNumber',
+              required: true,
+              el: {
+                precision: 0,
+                min: 0,
+                controls: false,
+                placeholder: '请输入本期读数',
+                disabled: true,
+              },
+            },
+            {
               label: '修改后读数',
               value: 'priorPeriodReadingNew',
               type: 'inputNumber',
@@ -125,13 +143,23 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 const { costWarnThreshold, currentPeriodReading, priorPeriodReadingNew } = this.form;
-                const overCostNum = this.Big(currentPeriodReading)
-                  .minus(priorPeriodReadingNew)
-                  .minus(costWarnThreshold)
-                  .toNumber();
-                isOverCost(overCostNum, costWarnThreshold, () =>
-                  this.updateData({ params: { ...this.form, priorPeriodReading: priorPeriodReadingNew } })
-                );
+                if (this.updateRow.type === 'editReading') {
+                  const overCostNum = this.Big(currentPeriodReading)
+                    .minus(priorPeriodReadingNew)
+                    .minus(costWarnThreshold)
+                    .toNumber();
+                  isOverCost(overCostNum, costWarnThreshold, () =>
+                    this.updateData({ params: { ...this.form, priorPeriodReading: priorPeriodReadingNew } })
+                  );
+                } else {
+                  try {
+                    await adjustMeter({ ...this.form, currentPeriodReading: priorPeriodReadingNew });
+                    this.$message.success('提交成功');
+                    this.handleClick('cancel');
+                  } catch (error) {
+                    console.log(error);
+                  }
+                }
               }
             });
             break;

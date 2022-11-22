@@ -22,6 +22,7 @@ const urls = {
   readingLog: 'meter/house/reading/priorPeriodReadingLog',
   getPriorPeriodReading: 'meter/house/reading/getPriorPeriodReading',
   getRec: 'receivable/meterReading-create',
+  adjustMeter: 'meter/house/reading/updateV2',
 };
 
 export default {

@@ -175,8 +175,16 @@ export const COLUMNS = [
             修改上期读数
           </el-button>
         ),
+        adjustMeter: (
+          <el-button type="text" size="medium" disabled={row.meterCount > 1} on-click={() => vm.$emit('action', 'adjustMeter', row)}>
+            读数调整
+          </el-button>
+        )
       };
-      const SHOW_BTN_ARR = vm.getPermissionBtn(vm.status === '4' ? Object.keys(BTN_ARR) : ['detail']);
+      const SHOW_BTN_ARR = vm.getPermissionBtn(
+        vm.status === '4'
+        ? ['detail', 'update', 'receivable', 'updatePriorPeriodReading']
+        : ['detail', 'adjustMeter']);
       const SHOW_NUM = 2;
       return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
     },

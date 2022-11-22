@@ -231,3 +231,9 @@ export async function getRecFun(params) {
   const { data } = await Api.baseApi(params, 'getRec');
   return data;
 }
+
+// 读数调整
+export async function adjustMeter(params) {
+  const { data } = await Api.baseApi(params, 'adjustMeter');
+  return data;
+}

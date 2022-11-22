@@ -230,4 +230,8 @@ export default {
     // 补生成应收
     directives: [{ name: 'permission', value: 'REPLENISH_REC' }],
   },
+  adjustMeter: {
+    // 读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_METER' }],
+  },
 };
