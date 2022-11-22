@@ -32,7 +32,7 @@
                 <el-tooltip effect="light" placement="right">
                   <div slot="content">
                     {{
-                      data.feeRuleId === 4 && data.isLadderPrice
+                      data.isLadderPrice
                         ? data.priceString
                           ? data.priceString
                               .split('，')
@@ -46,7 +46,7 @@
                   </div>
                   <div style="overflow: hidden; text-overflow: ellipsis">
                     {{
-                      data.feeRuleId === 4 && data.isLadderPrice
+                      data.isLadderPrice
                         ? data.priceString
                           ? data.priceString
                               .split('，')
