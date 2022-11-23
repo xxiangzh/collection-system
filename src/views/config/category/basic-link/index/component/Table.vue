@@ -55,7 +55,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 100,
+            width: 200,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -76,6 +76,14 @@
                     on-click={() => this.$emit('action', 'edit', row)}
                   >
                     关联
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.editStartTime}
+                    on-click={() => this.$emit('action', 'editStartTime', row)}
+                  >
+                    修改开始时间
                   </el-button>
                 </div>
               );

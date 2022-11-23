@@ -50,7 +50,7 @@
             });
             break;
           case 'edit':
-            this.uData = { ...row, isEdit: true };
+            this.uData = { ...row, isEdit: true, action };
             this.dialogShow = true;
             break;
           case 'delete':
@@ -59,7 +59,11 @@
             });
             break;
           case 'detail':
-            this.uData = { ...row, detail: true };
+            this.uData = { ...row, action };
+            this.dialogShow = true;
+            break;
+          case 'editStartTime':
+            this.uData = { ...row, action };
             this.dialogShow = true;
             break;
           default:

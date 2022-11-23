@@ -234,4 +234,8 @@ export default {
     // 读数调整
     directives: [{ name: 'permission', value: 'ADJUST_METER' }],
   },
+  editStartTime: {
+    // 修改开始时间
+    directives: [{ name: 'permission', value: 'EDIT_START_TIME' }],
+  },
 };
