@@ -187,6 +187,7 @@
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
         ladderPrice: this.updateRow.isLadderPrice ? this.updateRow.ladderPrice : [],
         ladderPriceNum: this.updateRow.isLadderPrice ? this.updateRow.ladderPriceNum : '',
+        price: this.updateRow.isLadderPrice ? undefined : this.updateRow.price,
       });
       this.feeToggleStatus(this.form.feeRuleId);
       this.form.penaltyRatio = `${this.form.penaltyRatio}` ? multipliedByHundred(this.form.penaltyRatio) : undefined;
@@ -286,9 +287,9 @@
       feeToggleStatus(val) {
         // 走表才显示阶梯计价
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
-        this.form.isLadderPrice = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
+        this.form.isLadderPrice = this.updateRow?.isEdit ? this.form.isLadderPrice : val === 4 || val === 8;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
           : this.updateRow.fromProductId / 1
