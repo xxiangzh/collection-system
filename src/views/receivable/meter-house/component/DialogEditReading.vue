@@ -156,6 +156,7 @@
                     await adjustMeter({ ...this.form, currentPeriodReading: priorPeriodReadingNew });
                     this.$message.success('提交成功');
                     this.handleClick('cancel');
+                    await this.getTableData();
                   } catch (error) {
                     console.log(error);
                   }
