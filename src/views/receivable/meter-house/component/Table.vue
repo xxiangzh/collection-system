@@ -127,8 +127,8 @@
           return i;
         });
       },
-      async getReadingDetail(row) {
-        const data = await getReadingLog({ id: row.meterReadingId });
+      async getReadingDetail(row, type) {
+        const data = await getReadingLog({ meterReadingId: row.meterReadingId, type });
         this.$set(row, 'table', data);
         this.$set(row, 'show', true);
       },
