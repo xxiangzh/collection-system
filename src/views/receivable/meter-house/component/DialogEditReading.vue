@@ -5,14 +5,14 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="480px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      label-width="110px"
+      label-width="130px"
     />
     <span slot="footer">
       <el-button type="primary" @click="handleClick('save')">确定</el-button>
@@ -112,7 +112,7 @@
               },
             },
             {
-              label: '修改后读数',
+              label: `修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
               value: 'priorPeriodReadingNew',
               type: 'inputNumber',
               required: true,
@@ -120,7 +120,7 @@
                 precision: 0,
                 min: 0,
                 controls: false,
-                placeholder: '请输入修改后读数',
+                placeholder: `请输入修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
               },
             },
           ],
