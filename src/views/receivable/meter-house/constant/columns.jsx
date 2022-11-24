@@ -196,7 +196,16 @@ export const COLUMNS = [
           </el-button>
         ),
         adjustMeter: (
-          <el-button type="text" size="medium" disabled={row.meterCount > 1} on-click={() => vm.$emit('action', 'adjustMeter', row)}>
+          <el-button
+            type="text"
+            size="medium"
+            disabled={
+              !(new Date(row.receivableMonth).getFullYear() === new Date().getFullYear()
+              && new Date(row.receivableMonth).getMonth() === new Date().getMonth()
+              && row.meterCount <= 1)
+            }
+            on-click={() => vm.$emit('action', 'adjustMeter', row)}
+          >
             读数调整
           </el-button>
         )
