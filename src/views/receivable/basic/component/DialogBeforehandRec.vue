@@ -42,6 +42,7 @@
   import ApiCommon from '@/api/select';
   import DialogProducts from '@/components/DialogProducts/index.vue';
   import BatchTree from '@/components/BatchTree/index.vue';
+  import { loadingFun } from '@/utils/util';
 
   export default {
     name: 'DialogForm',
@@ -221,35 +222,40 @@
                 this.$message.error(isError);
                 return;
               } else {
-                await fetch(
-                  {
-                    chargeObjects: this.form.chargeObjects.map((item) => {
-                      return {
-                        chargeObjectId: item.chargeObjectId,
-                        chargeObjectType: item.chargeObjectType,
-                      };
-                    }),
-                    productDTOs: this.form.productDTOs.map((item) => {
-                      const { endTime, isEnergy, productId, startTime, cycle } = item;
-                      return {
-                        endTime,
-                        isEnergy,
-                        productId,
-                        startTime,
-                        type: cycle === 'Time' ? 0 : 1, // type  "提前生成应收类型: 0 按日,1 按月"
-                      };
-                    }),
-                    projectId: this.updateRow.searchFormData.projectId,
-                  },
-                  'futureCreate',
-                  {
-                    timeout: 180 * 1000,
-                    retry: 0,
+                loadingFun(
+                  () =>
+                    fetch(
+                      {
+                        chargeObjects: this.form.chargeObjects.map((item) => {
+                          return {
+                            chargeObjectId: item.chargeObjectId,
+                            chargeObjectType: item.chargeObjectType,
+                          };
+                        }),
+                        productDTOs: this.form.productDTOs.map((item) => {
+                          const { endTime, isEnergy, productId, startTime, cycle } = item;
+                          return {
+                            endTime,
+                            isEnergy,
+                            productId,
+                            startTime,
+                            type: cycle === 'Time' ? 0 : 1, // type  "提前生成应收类型: 0 按日,1 按月"
+                          };
+                        }),
+                        projectId: this.updateRow.searchFormData.projectId,
+                      },
+                      'futureCreate',
+                      {
+                        timeout: 180 * 1000,
+                        retry: 0,
+                      }
+                    ),
+                  () => {
+                    // this.$message.success('操作成功');
+                    this.$emit('input', false);
+                    this.getTableData();
                   }
                 );
-                this.$message.success('操作成功');
-                this.$emit('input', false);
-                this.getTableData();
               }
             } catch (error) {
               console.log(error);
