@@ -9,7 +9,7 @@
         v-permission="item.permission"
       />
     </el-select>
-    <div class="pay-scan-img" v-loading="qrLoading" v-if="form.payChannel === 'ONLINE_PAY' && form.qrcode">
+    <div class="pay-scan-img" v-loading="qrLoading" v-if="showCode && form.payChannel === 'ONLINE_PAY' && form.qrcode">
       <vue-qr :text="form.qrcode" :size="180" />
     </div>
   </div>
@@ -45,6 +45,11 @@
         type: Boolean,
         default: true,
       },
+      showCode: {
+        // 是否显示二维码，如果不显示二维码的话就和其他一致
+        type: Boolean,
+        default: true,
+      },
     },
     components: {
       vueQr,
@@ -58,11 +63,11 @@
       'form.payChannel': {
         handler(val) {
           // 生成二维码
-          if (val === 'ONLINE_PAY') this.$emit('createQr');
+          if (this.showCode && val === 'ONLINE_PAY') this.$emit('createQr');
         },
       },
       show(val) {
-        !val && this.form.payChannel === 'ONLINE_PAY' && this.$emit('codePayAfter');
+        !val && this.showCode && this.form.payChannel === 'ONLINE_PAY' && this.$emit('codePayAfter');
       },
     },
     async created() {

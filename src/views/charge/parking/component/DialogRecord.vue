@@ -24,6 +24,7 @@
       v-if="dialogPayShow"
       :form.sync="form"
       :payChannelList="payChannelList"
+      :showCode="false"
       @pay="handleCashPay"
       @codePayAfter="getTableData"
     />
@@ -62,10 +63,7 @@
     async created() {
       this.formData.fieldList = FIELD_LIST;
       this.initFormValue(this.formData.fieldList);
-      const channelList = await pApi.payChannel({ projectId: this.form.projectId });
-      Object.keys(channelList).forEach((i) => {
-        if (!['ONLINE_PAY'].includes(i)) this.payChannelList[i] = channelList[i];
-      });
+      this.payChannelList = await pApi.payChannel({ projectId: this.form.projectId });
       this.init('parkProduct');
       this.init('parkSpace');
     },
