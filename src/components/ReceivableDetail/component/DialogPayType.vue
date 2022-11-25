@@ -15,6 +15,9 @@
       <el-form-item label="缴费方式" prop="payChannel">
         <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" />
       </el-form-item>
+      <el-form-item v-if="form.payChannel !== 'ONLINE_PAY'" label="备注" prop="remark">
+        <el-input v-model="form.remark" type="textarea" />
+      </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
       <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
@@ -117,6 +120,7 @@
             projectId: this.form.projectId,
             receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
             chargeChannel: 'WEB',
+            remark: this.form.remark,
           },
           'basicCharge'
         );

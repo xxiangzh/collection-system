@@ -129,6 +129,12 @@ export default {
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
     {
+      label: '备注',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+    },
+    {
       label: '操作',
       minWidth: 160,
       fixed: 'right',
