@@ -24,7 +24,7 @@
           :accept="'.png'"
           :acceptList="['image/png']"
           :acceptListMessage="'附件只允许.png格式'"
-          :maxSize="200 / 1024"
+          :maxSize="800 / 1024"
           :fileList="formData.data.fileList"
           @getFileList="
             (val) => {
