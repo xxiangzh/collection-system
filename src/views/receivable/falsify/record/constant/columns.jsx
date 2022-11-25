@@ -44,4 +44,9 @@ export const COLUMNS = [
     prop: 'adjustTime',
     showOverflowTooltip: true,
   },
+  {
+    label: '调整人',
+    prop: 'createBy',
+    showOverflowTooltip: true,
+  },
 ];

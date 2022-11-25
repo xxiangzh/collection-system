@@ -76,6 +76,11 @@ export const COLUMNS = [
     render: (h, { row }) => <div>{ row.agreeDate.split(' ')[0] }</div>,
     showOverflowTooltip: true,
   },
+  {
+    label: '创建人',
+    prop: 'createBy',
+    showOverflowTooltip: true,
+  },
 ];
 
 export const LOGS_COLUMNS = [
