@@ -85,7 +85,6 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     label: '合同签订日期',
     value: 'agreeDate',
     type: 'date',
-    required: true,
     el: {
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
     },
