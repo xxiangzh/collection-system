@@ -52,7 +52,7 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 150,
+            minWidth: 200,
             fixed: 'right',
             render: (h, { row }) => {
               return (
@@ -74,14 +74,14 @@
                   >
                     退款
                   </el-button>
-                  {/* <el-button
+                  <el-button
                     type="text"
                     size="medium"
                     {...this.directives.invoicing}
                     on-click={() => this.$emit('action', 'invoicing', row)}
                   >
                     查看收据
-                  </el-button> */}
+                  </el-button>
                   <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>

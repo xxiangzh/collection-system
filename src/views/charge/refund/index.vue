@@ -117,7 +117,7 @@
             this.previewData = {
               show: true,
               data: {
-                no: value?.chargeSerialNo,
+                no: value?.no,
                 type: 'RECEIPT',
               },
             };
