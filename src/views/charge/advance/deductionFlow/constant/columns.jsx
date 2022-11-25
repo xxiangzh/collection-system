@@ -39,4 +39,9 @@ export const COLUMNS = [
     prop: 'closeMonth',
     showOverflowTooltip: true,
   },
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
 ];
