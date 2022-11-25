@@ -327,7 +327,7 @@
               const { startDate, endDate, items } = this.formData.data;
               return {
                 ...i,
-                feeType: 4,
+                feeType: 1,
                 startDate,
                 endDate,
                 termStr: diffDate(startDate, endDate).str,
@@ -380,7 +380,7 @@
         const { price, penaltyRatio, isEnergy } = row.feeList[val];
         this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
         this.$set(row, 'price', price);
-        this.$set(row, 'feeType', 4);
+        this.$set(row, 'feeType', 1);
         if (isEnergy) {
           const { data } = await CommonApi.baseApi(
             {
