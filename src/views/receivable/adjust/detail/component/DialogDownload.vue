@@ -87,7 +87,7 @@
               event: 'receivableMonth',
               el: {
                 clearable: true,
-                type: 'daterange',
+                type: 'monthrange',
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
               },
             },
