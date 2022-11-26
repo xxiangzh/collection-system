@@ -90,6 +90,7 @@
 </template>
 
 <script lang="jsx">
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
@@ -105,6 +106,7 @@
     transferAmount: undefined,
     withdrawAmount: undefined,
     remark: '',
+    refundWay: ''
   };
 
   export default {
@@ -179,6 +181,7 @@
         listTypeInfoList: {
           accountIdList: [],
           toAccountIdList: [],
+          refundWayList: {}
         },
         formData: {
           ref: null,
@@ -336,6 +339,7 @@
             projectId,
             remark: this.formData.data.remark,
             details: [this.formData.data],
+            refundWay: this.formData.data.refundWay
           },
           'withdraw'
         );
@@ -353,7 +357,7 @@
             break;
         }
       },
-      openDialog(type) {
+      async openDialog(type) {
         this.currentDialogType = type;
         this.dialogVisibleRefund = true;
         this.$set(this.formData, 'fieldList', [...FIELD_LIST_REFUND.commonFieldList, ...FIELD_LIST_REFUND[`${type}FieldList`]]);
@@ -362,6 +366,9 @@
         this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter(
           (i) => i.accountId !== this.currentRow.accountId
         );
+        if(type === 'withdraw') {
+          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
+        }
       },
     },
   };

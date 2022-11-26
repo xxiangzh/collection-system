@@ -243,6 +243,18 @@ export const FIELD_LIST_REFUND = {
       },
     },
     {
+      label: '退款方式',
+      value: 'refundWay',
+      type: 'select',
+      list: 'refundWayList',
+      required: true,
+      defaultProps: {
+        label: 'label',
+        value: 'value',
+      },
+      required: true,
+    },
+    {
       label: '备注',
       value: 'remark',
       type: 'input',
