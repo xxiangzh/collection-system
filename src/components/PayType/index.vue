@@ -1,13 +1,7 @@
 <template>
   <div>
     <el-select :value="form.payChannel" @input="(val) => $set(form, 'payChannel', val)" placeholder="请选择" style="width: 100%">
-      <el-option
-        v-for="item in channelList"
-        :key="item.value"
-        :label="item.label"
-        :value="item.value"
-        v-permission="item.permission"
-      />
+      <el-option v-for="item in channelList" :key="item.value" :label="item.label" :value="item.value" />
     </el-select>
     <div class="pay-scan-img" v-loading="qrLoading" v-if="showCode && form.payChannel === 'ONLINE_PAY' && form.qrcode">
       <vue-qr :text="form.qrcode" :size="180" />
@@ -18,6 +12,8 @@
 <script>
   import vueQr from 'vue-qr';
   import pApi from '@/api/pay';
+
+  const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 
   export default {
     props: {
@@ -40,10 +36,6 @@
       qrLoading: {
         type: Boolean,
         default: false,
-      },
-      isSelectFirst: {
-        type: Boolean,
-        default: true,
       },
       showCode: {
         // 是否显示二维码，如果不显示二维码的话就和其他一致
@@ -71,9 +63,12 @@
       },
     },
     async created() {
-      this.channelList = this.payChannelList || (await pApi.payChannel({ projectId: this.form.projectId }));
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.meta.rootPath]?.button || [];
+      const channelList = await pApi.payChannel({ projectId: this.form.projectId });
+      this.channelList =
+        this.payChannelList || isLocalhost ? channelList : channelList.filter((i) => btnArr?.includes(i.baseCode));
       this.$set(this.form, 'chargeChannel', 'WEB');
-      this.$set(this.form, 'payChannel', this.isSelectFirst ? Object.values(this.channelList)[0]?.value : '');
+      this.$set(this.form, 'payChannel', this.channelList[0]?.value);
     },
   };
 </script>

@@ -23,7 +23,6 @@
       v-model="dialogPayShow"
       v-if="dialogPayShow"
       :form.sync="form"
-      :payChannelList="payChannelList"
       :showCode="false"
       @pay="handleCashPay"
       @codePayAfter="getTableData"
@@ -36,7 +35,6 @@
   import { FIELD_LIST } from '../constant/fields.jsx';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
   import mixins from './mixins';
-  import pApi from '@/api/pay';
 
   export default {
     name: 'DialogForm',
@@ -48,7 +46,6 @@
       return {
         dialogPayShow: false,
         dialogVisible: true,
-        payChannelList: {},
         form: {
           chargeObjectType: 'PARK',
           isParking: true,
@@ -63,7 +60,6 @@
     async created() {
       this.formData.fieldList = FIELD_LIST;
       this.initFormValue(this.formData.fieldList);
-      this.payChannelList = await pApi.payChannel({ projectId: this.form.projectId });
       this.init('parkProduct');
       this.init('parkSpace');
     },

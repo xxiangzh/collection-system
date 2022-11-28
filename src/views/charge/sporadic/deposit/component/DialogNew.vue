@@ -56,8 +56,6 @@
       :form.sync="dialogPayData"
       @pay="handleCashPay"
       @createQr="createQr"
-      :payChannelList="listTypeInfo.payChannelList"
-      :isSelectFirst="false"
       @codePayAfter="getTableData"
     />
   </el-dialog>
@@ -98,9 +96,7 @@
           qrcode: '',
           serialNo: '',
         },
-        listTypeInfo: {
-          payChannelList: {},
-        },
+        listTypeInfo: {},
         formData: {
           ref: null,
           data: {
@@ -251,13 +247,6 @@
     },
     async mounted() {
       this.projectName = useProject().projectName;
-      const channelList = await pApi.payChannel({ projectId: this.formData.data.projectId });
-      Object.keys(channelList).forEach((item) => {
-        this.listTypeInfo.payChannelList[item] = {
-          ...channelList[item],
-          permission: item === 'ONLINE_PAY' ? 'CodeScanningCollection' : 'CashCollectionButton',
-        };
-      });
     },
     methods: {
       ...mapActions('table', ['getTableData']),
