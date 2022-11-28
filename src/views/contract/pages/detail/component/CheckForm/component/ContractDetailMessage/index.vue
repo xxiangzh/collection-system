@@ -380,7 +380,7 @@
         const { price, penaltyRatio, isEnergy } = row.feeList[val];
         this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
         this.$set(row, 'price', price);
-        this.$set(row, 'feeType', 1);
+        this.$set(row, 'feeType', isEnergy ? 4 : 1);
         if (isEnergy) {
           const { data } = await CommonApi.baseApi(
             {
