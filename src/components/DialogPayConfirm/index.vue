@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleClose"
-    :title="dialogTitle"
+    title="收款确认"
     lock-scroll
     class="normal-dialog pay"
     :visible.sync="dialogVisible"
@@ -86,27 +86,6 @@
       payType,
     },
     computed: {
-      dialogTitle() {
-        let title = '收款确认';
-        switch (this.form.payChannel) {
-          case 'ONLINE_PAY':
-            title = '扫码支付';
-            break;
-          case 'CASH_MONEY':
-            title = '现金收款';
-            break;
-          case 'TRANSFER':
-            title = '转账收款';
-            break;
-          case 'CASH_CHINA_BANK_POS':
-            title = 'POS支付';
-            break;
-          default:
-            title = this.dTitle || title;
-            break;
-        }
-        return title;
-      },
       fieldsList() {
         const arr =
           this.fields.length > 0
