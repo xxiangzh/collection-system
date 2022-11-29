@@ -2,6 +2,7 @@ import defaultSettings from 'configs/defaultSettings';
 import Api from '@/api/user';
 import router from '@/router';
 import { getSystemId } from '@/utils/auth';
+import { deepClone } from '@/utils/util';
 
 function getMenuPath(tree) {
   // 无需做权限path
@@ -55,6 +56,7 @@ const state = () => ({
     title: defaultSettings.title,
     logoUrl: defaultSettings.logoUrl,
   },
+  fullMenuData: [],
 });
 
 const getters = {};
@@ -77,6 +79,7 @@ const actions = {
     return new Promise(async (resolve, reject) => {
       try {
         const { data } = await Api.menuData({ appId: getSystemId() });
+        commit('SET_FULL_MENU_DATA', deepClone(data[0].children));
         const { title, logoUrl, children } = entities(data);
         const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
         const menuPath = getMenuPath(children); // 菜单权限
@@ -123,6 +126,9 @@ const mutations = {
   SET_SYSTEM_INFO(state, payload) {
     document.title = payload.title;
     state.systemInfo = payload;
+  },
+  SET_FULL_MENU_DATA(state, payload) {
+    state.fullMenuData = payload;
   },
 };
 
