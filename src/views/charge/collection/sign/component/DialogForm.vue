@@ -83,6 +83,7 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        protocolNo: this.updateRow.signCode,
       };
       this.listTypeInfo = {
         ...this.listTypeInfo,
@@ -100,12 +101,6 @@
           {
             label: '手机号',
             value: 'mobile',
-            type: 'input',
-            required: true,
-          },
-          {
-            label: '协议号',
-            value: 'protocolNo',
             type: 'input',
             required: true,
           },

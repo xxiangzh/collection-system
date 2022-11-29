@@ -102,6 +102,12 @@ export const FIELD_LIST = [
     type: 'input',
     required: true,
   },
+  {
+    label: '协议号',
+    value: 'protocolNo',
+    type: 'input',
+    required: true,
+  },
 ];
 
 export const BTN_LIST = [
