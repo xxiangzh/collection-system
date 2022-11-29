@@ -15,6 +15,7 @@
       :list-type-info="listTypeInfo"
       label-width="110px"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
     />
     <span slot="footer">
       <el-button type="primary" @click="handleClick('save')">确定</el-button>
@@ -87,6 +88,9 @@
         projectId: useProject().projectId,
         projectName: useProject().projectName,
         shopperPasswordReset: this.updateRow.shopperPassword,
+        collectionDateArr: [this.updateRow.collectionDate, this.updateRow.collectionDate2, this.updateRow.collectionDate3].filter(
+          (i) => i
+        ),
       };
     },
     methods: {
@@ -94,6 +98,21 @@
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
+      handleEvent(ev) {
+        switch (ev) {
+          case 'collectionDateArr':
+            const [collectionDate, collectionDate2, collectionDate3] = this.form.collectionDateArr;
+            this.form = {
+              ...this.form,
+              collectionDate,
+              collectionDate2,
+              collectionDate3,
+            };
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
