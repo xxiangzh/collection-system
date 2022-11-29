@@ -24,8 +24,17 @@
       <row-render :scope="{ row, column, seq, checked, indeterminate }" :render="innerData.render"></row-render>
     </template>
     <!-- inputNumber -->
+    <!-- 字段： -->
+    <!-- minOppositeField 取该字段的值的相反数为最小值 -->
+    <!-- inputLimitProps 输入限制参数 -->
     <template v-else-if="columnData.type === 'inputNumber'" #default="{ row }">
-      <el-input v-model="row[columnData.field]" v-inputLimit="columnData.inputLimitProps" @input="$emit('updateFooter')" />
+      <el-input-number
+        :controls="false"
+        :min="columnData.minOppositeField ? Big(0).minus(row[columnData.minOppositeField]).toNumber() : columnData.el.min"
+        v-model="row[columnData.field]"
+        v-inputLimit="columnData.inputLimitProps"
+        @input="$emit('updateFooter')"
+      />
     </template>
     <!-- slot -->
     <template v-else-if="columnData.type === 'slot'">
@@ -89,4 +98,8 @@
   };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+  .vxe-cell .el-input-number--small {
+    width: 100%;
+  }
+</style>
