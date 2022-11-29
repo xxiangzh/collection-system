@@ -56,10 +56,15 @@
               field: 'amount',
             },
             {
+              title: '欠费金额',
+              field: 'balanceAmount',
+            },
+            {
               title: '调整金额',
               field: 'adjustAmount',
               type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+-' },
+              minOppositeField: 'balanceAmount',
             },
           ],
         },
@@ -84,7 +89,7 @@
               return {
                 ...i,
                 id: i.receivableId,
-                adjustAmount: '',
+                adjustAmount: undefined,
               };
             });
             this.rightTable.loading = false;
@@ -102,7 +107,7 @@
       async onBatchSubmit(list) {
         await Api.baseApi(
           {
-            productList: list.filter((i) => Boolean(`${i.adjustAmount}`)),
+            productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
             projectId: this.dialogData.data.projectId,
           },
           'batchSave'
