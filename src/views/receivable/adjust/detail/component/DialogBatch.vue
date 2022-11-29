@@ -52,7 +52,7 @@
               field: 'receivableMonth',
             },
             {
-              title: '金额',
+              title: '应收金额',
               field: 'amount',
             },
             {
