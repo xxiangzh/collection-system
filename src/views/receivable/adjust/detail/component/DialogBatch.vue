@@ -53,7 +53,7 @@
             },
             {
               title: '金额',
-              field: 'balanceAmount',
+              field: 'amount',
             },
             {
               title: '调整金额',
