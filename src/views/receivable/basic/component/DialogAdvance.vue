@@ -45,8 +45,12 @@
             >元
           </div>
           <div>
-            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0">转预收账户</el-button>
-            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0">退余额</el-button>
+            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0" v-permission="'TRANFER_ACCOUNT'"
+              >转预收账户</el-button
+            >
+            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0" v-permission="'REFUND_ADVANCE'"
+              >退余额</el-button
+            >
           </div>
         </div>
       </div>
@@ -90,9 +94,9 @@
 </template>
 
 <script lang="jsx">
-  import { useDictionary } from '@/hooks/data/useDictsData';
   import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
   import { deepClone, formatTime } from '@/utils/util';
@@ -106,7 +110,7 @@
     transferAmount: undefined,
     withdrawAmount: undefined,
     remark: '',
-    refundWay: ''
+    refundWay: '',
   };
 
   export default {
@@ -181,7 +185,7 @@
         listTypeInfoList: {
           accountIdList: [],
           toAccountIdList: [],
-          refundWayList: {}
+          refundWayList: {},
         },
         formData: {
           ref: null,
@@ -342,7 +346,7 @@
             projectId,
             remark: this.formData.data.remark,
             details: [this.formData.data],
-            refundWay: this.formData.data.refundWay
+            refundWay: this.formData.data.refundWay,
           },
           'withdraw'
         );
@@ -369,7 +373,7 @@
         this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter(
           (i) => i.accountId !== this.currentRow.accountId
         );
-        if(type === 'withdraw') {
+        if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
         }
       },

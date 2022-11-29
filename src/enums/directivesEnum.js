@@ -238,4 +238,12 @@ export default {
     // 修改开始时间
     directives: [{ name: 'permission', value: 'EDIT_START_TIME' }],
   },
+  tranferAccount: {
+    // 转预收账户
+    directives: [{ name: 'permission', value: 'TRANFER_ACCOUNT' }],
+  },
+  refundAdvance: {
+    // 退余额
+    directives: [{ name: 'permission', value: 'REFUND_ADVANCE' }],
+  },
 };
