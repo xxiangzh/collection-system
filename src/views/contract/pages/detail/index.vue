@@ -299,6 +299,7 @@
           // 关联租客与空间
           const { data: renterId } = await CommonApi.coreApi(
             {
+              projectId: this.formData.data.projectId,
               renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
               spaces: setArr.map((item) => {
                 const obj = cacheMap.get(item);
