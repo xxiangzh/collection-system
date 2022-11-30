@@ -153,7 +153,7 @@
       async saveRow(row) {
         try {
           const amount = await calProductAmount({ ...this.updateRow, ...row });
-          await this.updateData({ params: { ...row, amount, receivableAmount: amount } });
+          await this.updateData({ params: { dataItemList: [{ ...row, amount, receivableAmount: amount }] } });
           row.isEdit = false;
           await this.getSubMeterList();
         } catch (error) {

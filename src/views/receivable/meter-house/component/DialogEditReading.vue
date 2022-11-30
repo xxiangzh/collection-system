@@ -149,7 +149,7 @@
                     .minus(costWarnThreshold)
                     .toNumber();
                   isOverCost(overCostNum, costWarnThreshold, () =>
-                    this.updateData({ params: { ...this.form, priorPeriodReading: priorPeriodReadingNew } })
+                    this.updateData({ params: { dataItemList: [{ ...this.form, priorPeriodReading: priorPeriodReadingNew }] } })
                   );
                 } else {
                   try {
