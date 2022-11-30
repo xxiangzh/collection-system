@@ -17,7 +17,7 @@
       v-model="dialogRefundData.show"
       :dialogData="dialogRefundData.data"
     ></dialog-refund>
-    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
   </div>
 </template>
 
@@ -30,7 +30,7 @@
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
-  import DialogPreview from '@/components/DialogPreview/index.vue';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
 
   export default {
     name: 'shareRule',
@@ -39,7 +39,7 @@
       pageTable,
       DialogCheck,
       DialogRefund,
-      DialogPreview,
+      DialogRefundPreview,
     },
 
     data() {
