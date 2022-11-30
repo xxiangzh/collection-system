@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-11-15 14:57:54
+ * @LastEditTime: 2022-11-30 10:02:50
  * @LastEditors: caihuijie
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -80,7 +80,7 @@ export async function receiptBatchPreview(data, conf) {
 // 打印
 export async function receiptPreview(data, conf) {
   return request({
-    url: `${base}/open/electronicreceipt/preview`,
+    url: `${base}/open/electronicreceipt/previewBySN`,
     method: 'post',
     data,
     ...conf,
