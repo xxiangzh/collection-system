@@ -63,7 +63,7 @@
       },
     },
     async created() {
-      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.meta.rootPath]?.button || [];
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
       const channelList = await pApi.payChannel({ projectId: this.form.projectId });
       this.channelList =
         this.payChannelList || isLocalhost ? channelList : channelList.filter((i) => btnArr?.includes(i.baseCode));
