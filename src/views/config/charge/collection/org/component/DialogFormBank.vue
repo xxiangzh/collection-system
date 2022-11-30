@@ -101,7 +101,7 @@
       handleEvent(ev) {
         switch (ev) {
           case 'collectionDateArr':
-            const [collectionDate, collectionDate2, collectionDate3] = this.form.collectionDateArr;
+            const [collectionDate = '', collectionDate2 = '', collectionDate3 = ''] = this.form.collectionDateArr;
             this.form = {
               ...this.form,
               collectionDate,
