@@ -83,7 +83,6 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
-        protocolNo: this.updateRow.signCode,
       };
       this.listTypeInfo = {
         ...this.listTypeInfo,
