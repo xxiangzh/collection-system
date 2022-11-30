@@ -12,6 +12,7 @@
 <script>
   import vueQr from 'vue-qr';
   import pApi from '@/api/pay';
+  import { useProject } from '@/hooks/event/useProject';
 
   const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 
@@ -64,7 +65,7 @@
     },
     async created() {
       const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
-      const channelList = await pApi.payChannel({ projectId: this.form.projectId });
+      const channelList = await pApi.payChannel({ projectId: this.form.projectId || useProject().projectId });
       this.channelList =
         this.payChannelList || isLocalhost ? channelList : channelList.filter((i) => btnArr?.includes(i.baseCode));
       this.$set(this.form, 'chargeChannel', 'WEB');
