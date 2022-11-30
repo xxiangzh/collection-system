@@ -114,7 +114,7 @@
         listTypeInfo: {
           refundTypeList: [],
           advanceAccountList: [],
-          refundWayList: {}
+          refundWayList: {},
         },
         selectProducts: [], // 选中的收费项
         collectParams: {}, // 收费弹窗传入的参数
@@ -127,7 +127,7 @@
             restAmount: 0,
             refundAmount: 0,
             chargeObjectName: '11',
-            refundWay: ''
+            refundWay: '',
           },
           rules: {},
           btnList: [{ label: '查询', type: 'primary', event: 'search' }],
@@ -159,6 +159,17 @@
               type: 'slot',
             },
             {
+              label: '退款方式',
+              value: 'refundWay',
+              type: 'select',
+              list: 'refundWayList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+            },
+            {
               label: '退款类型',
               value: 'refundType',
               type: 'slot',
@@ -177,19 +188,6 @@
               type: 'slot',
               show: true,
               className: 'no_label',
-            },
-            {
-              label: '退款方式',
-              value: 'refundWay',
-              type: 'select',
-              list: 'refundWayList',
-              required: true,
-              show: false,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              required: true,
             },
             {
               label: '备注',
@@ -247,6 +245,7 @@
         this.formData.data.refundAmount = 0;
         // 备注信息
         this.openTime = formatTime(new Date(), '{y}-{m}-{d}');
+        this.listTypeInfo.refundWayList = await useDictionary('RFDWY');
       },
       async refundTypeChange(val) {
         this.formData.data.refundAmount = 0;
@@ -257,15 +256,12 @@
           temArr.forEach((item) => {
             item.show = false;
           });
-          this.formData.fieldList.find(i => i.value === 'refundWay').show = true
-          this.listTypeInfo.refundWayList = await useDictionary('RFDWY')
         }
         if (val === 'TO_ADVANCE') {
           this.formData.data.remark = `退款日期：${this.openTime}，零星收款单号：${this.updateRow.no}，退款类型：转物业费，`;
           temArr.forEach((item) => {
             item.show = true;
           });
-          this.formData.fieldList.find(i => i.value === 'refundWay').show = false
         }
       },
       refundAmountBlur() {
@@ -409,7 +405,7 @@
                           refundAmount: this.formData.data.refundAmount,
                           refundType: this.formData.data.refundType,
                           remark: this.formData.data.remark ?? '',
-                          refundWay: this.formData.data.refundWay
+                          refundWay: this.formData.data.refundWay,
                         };
                         await this.handleUpdate({
                           params,
