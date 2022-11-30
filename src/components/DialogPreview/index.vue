@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog title="查看收据" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
+    <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
       <div v-loading="loading">
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>

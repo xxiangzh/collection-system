@@ -30,7 +30,7 @@
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
-  import DialogPreview from './component/DialogPreview.vue';
+  import DialogPreview from '@/components/DialogPreview/index.vue';
 
   export default {
     name: 'shareRule',
@@ -119,6 +119,7 @@
               data: {
                 no: value?.no,
                 type: 'RECEIPT',
+                title: '查看收据',
               },
             };
             break;
