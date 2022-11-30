@@ -9,7 +9,7 @@
 </template>
 
 <script>
-  import { receiptRefund } from '@/api/common';
+  import { receiptPreview } from '@/api/common';
   import PrintTemplate from '@/components/PrintTemplate/index.vue';
 
   export default {
@@ -38,7 +38,7 @@
         this.loading = true;
         const {
           data: { contentHtml },
-        } = await receiptRefund({ ...this.dialogData.data });
+        } = await receiptPreview({ ...this.dialogData.data });
         this.htmlContent = contentHtml;
         this.loading = false;
       },
