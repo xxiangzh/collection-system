@@ -53,6 +53,7 @@
           this.form[key] = '-';
         }
       }
+      this.form.remark = ''
     },
     data() {
       return {
