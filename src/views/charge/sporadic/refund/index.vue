@@ -11,6 +11,7 @@
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogShow" v-model="dialogShow" :update-row="rowData"></dialog-refund>
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
   </div>
 </template>
 
@@ -25,11 +26,13 @@
   // 组件
   import pageTable from './component/Table.vue';
   import DialogRefund from './component/DialogRefund.vue';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
 
   export default {
     components: {
       pageTable,
       DialogRefund,
+      DialogRefundPreview,
     },
     data() {
       return {
@@ -38,6 +41,9 @@
         dialogLogData: {
           show: false,
           data: {},
+        },
+        previewData: {
+          show: false,
         },
 
         // ----------------------searchForm-data-------------------------------
@@ -100,6 +106,16 @@
               });
               await this.getTableData();
             });
+            break;
+          case 'invoicing':
+            this.previewData = {
+              show: true,
+              title: '查看收据',
+              data: {
+                no: row?.no,
+                type: 'RECEIPT',
+              },
+            };
             break;
           default:
             break;

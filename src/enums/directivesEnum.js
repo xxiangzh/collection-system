@@ -246,4 +246,12 @@ export default {
     // 退余额
     directives: [{ name: 'permission', value: 'REFUND_ADVANCE' }],
   },
+  collectionInvoicing: {
+    // 查看收款收据
+    directives: [{ name: 'permission', value: 'COLLECTION_INVOICING' }],
+  },
+  refundInvoicing: {
+    // 查看退款收据
+    directives: [{ name: 'permission', value: 'REFUND_INVOICING' }],
+  },
 };

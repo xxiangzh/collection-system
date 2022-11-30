@@ -138,7 +138,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 200,
+      minWidth: 270,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
@@ -159,6 +159,14 @@ export default {
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款
+            </el-button>
+            <el-button
+              type="text"
+              size="medium"
+              {...vm.directives.invoicing}
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              查看收据
             </el-button>
             <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
               修改备注

@@ -116,10 +116,10 @@
           case 'invoicing':
             this.previewData = {
               show: true,
+              title: '查看收据',
               data: {
                 no: value?.no,
                 type: 'RECEIPT',
-                title: '查看收据',
               },
             };
             break;

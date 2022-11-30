@@ -12,6 +12,7 @@
     <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data" />
     <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
   </div>
 </template>
 
@@ -27,6 +28,7 @@
   import DialogMark from './component/DialogMark.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogInvoicing from './component/DialogInvoicing.vue';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
   import { setRed } from '@/api/common';
 
   export default {
@@ -42,6 +44,7 @@
       DialogMark,
       DialogRefund,
       DialogInvoicing,
+      DialogRefundPreview,
     },
     data() {
       return {
@@ -74,6 +77,9 @@
         dialogInvoicingData: {
           show: false,
           data: {},
+        },
+        previewData: {
+          show: false,
         },
       };
     },
@@ -196,6 +202,26 @@
             this.dialogInvoicingData = {
               show: true,
               data: value,
+            };
+            break;
+          case 'collectionInvoicing':
+            this.previewData = {
+              show: true,
+              title: '查看收款收据',
+              data: {
+                no: value?.no,
+                type: 'RECEIPT',
+              },
+            };
+            break;
+          case 'refundInvoicing':
+            this.previewData = {
+              show: true,
+              title: '查看退款收据',
+              data: {
+                no: value?.refundSerialNo,
+                type: 'RECEIPT',
+              },
             };
             break;
           default:
