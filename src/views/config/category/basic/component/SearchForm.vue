@@ -37,11 +37,11 @@
       };
     },
     async created() {
-      this.init();
+      this.getFeesCategoriesList();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async init() {
+      async getFeesCategoriesList() {
         this.listTypeInfo.feesCategoriesList = await this.getSelectData({
           apiName: 'feeCategoriesList',
           params: { orderBuzCode: '01,02' },
