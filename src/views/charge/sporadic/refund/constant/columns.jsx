@@ -114,7 +114,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 140,
+      minWidth: 200,
       fixed: 'right',
       render: (h, { row }) => {
         return (
@@ -130,6 +130,14 @@ export default {
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
+            </el-button>
+            <el-button
+              type="text"
+              size="medium"
+              {...vm.directives.invoicing}
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              查看收据
             </el-button>
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志

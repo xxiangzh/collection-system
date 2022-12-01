@@ -121,6 +121,7 @@
             receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
             chargeChannel: 'WEB',
             remark: this.form.remark,
+            payAmount: this.form.amount, // 支付金额
           },
           'basicCharge'
         );

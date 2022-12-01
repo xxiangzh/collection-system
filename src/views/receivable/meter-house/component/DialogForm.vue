@@ -243,10 +243,12 @@
                 } else {
                   switch (this.updateRow.type) {
                     case 'create':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: paramsForm }));
+                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: { dataItemList: [paramsForm] } }));
                       break;
                     case 'edit':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.updateData({ params: paramsForm }));
+                      isOverCost(overCostNum, costWarnThreshold, () =>
+                        this.updateData({ params: { dataItemList: [paramsForm] } })
+                      );
                       break;
                     default:
                       break;

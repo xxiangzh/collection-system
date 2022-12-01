@@ -37,7 +37,7 @@
         >
           <el-button size="small">选择文件</el-button>
         </UploadFile>
-        <div style="color: #9da1aa; font-size: 14px">请选择png格式图片，200kb以内。</div>
+        <div style="color: #9da1aa; font-size: 14px">请选择png格式图片，800kb以内。</div>
       </template>
     </elm-form>
   </el-dialog>

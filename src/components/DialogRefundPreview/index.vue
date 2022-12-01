@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog title="查看收据" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
+    <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
       <div v-loading="loading">
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>
@@ -9,7 +9,7 @@
 </template>
 
 <script>
-  import { receiptPreview } from '@/api/common';
+  import { receiptRefundPreview } from '@/api/common';
   import PrintTemplate from '@/components/PrintTemplate/index.vue';
 
   export default {
@@ -38,7 +38,7 @@
         this.loading = true;
         const {
           data: { contentHtml },
-        } = await receiptPreview({ ...this.dialogData.data });
+        } = await receiptRefundPreview({ ...this.dialogData.data });
         this.htmlContent = contentHtml;
         this.loading = false;
       },
@@ -46,4 +46,8 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  ::v-deep .normal-dialog .el-dialog__body {
+    padding-bottom: 70px;
+  }
+</style>

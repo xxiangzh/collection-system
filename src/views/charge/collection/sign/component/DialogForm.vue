@@ -83,7 +83,6 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
-        protocolNo: this.updateRow.signCode,
       };
       this.listTypeInfo = {
         ...this.listTypeInfo,
@@ -129,14 +128,12 @@
             this.form.customerName = '';
             this.form.certNo = '';
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
-            const { projectId, customerId, customerType, type, fullName } = this.listTypeInfo.spaceList[value];
+            const { projectId, type, fullName } = this.listTypeInfo.spaceList[value];
             await this.getCollectionProductList(value);
             this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
             this.form.chargeObjects = [
               {
                 projectId,
-                customerId,
-                customerType,
                 chargeObjectId: value,
                 chargeObjectType: type,
                 chargeObjectName: fullName,
@@ -144,7 +141,19 @@
             ];
             break;
           case 'customerName':
-            this.form.certNo = this.listTypeInfo.customerNameList.find((i) => i.name === value).certNo;
+            const {
+              certNo,
+              id: customerId,
+              type: customerType,
+            } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
+            this.form.certNo = certNo;
+            this.form.chargeObjects = [
+              {
+                ...this.form.chargeObjects[0],
+                customerId,
+                customerType,
+              },
+            ];
             break;
           case 'bankCode':
             this.form.bankName = this.listTypeInfo.bankList[value].label;

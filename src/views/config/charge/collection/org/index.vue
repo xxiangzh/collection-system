@@ -26,7 +26,14 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ uData.id && uData.collectionDate ? `每月${DATE[uData.collectionDate].label}` : '' }}</li>
+            <li>
+              <template v-if="uData.id && uData.collectionDateArr.length > 0">
+                <span>每月</span
+                ><span v-for="(item, index) in uData.collectionDateArr" :key="index"
+                  >{{ DATE[item].label }}{{ index + 1 !== uData.collectionDateArr.length ? '、' : '' }}</span
+                >
+              </template>
+            </li>
           </ul>
           <ul>
             <li>优先级：</li>
@@ -80,7 +87,14 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ bankData.id && bankData.collectionDate ? `每月${DATE[bankData.collectionDate].label}` : '' }}</li>
+            <li>
+              <template v-if="bankData.id && bankData.collectionDateArr.length > 0">
+                <span>每月</span
+                ><span v-for="(item, index) in bankData.collectionDateArr" :key="index"
+                  >{{ DATE[item].label }}{{ index + 1 !== bankData.collectionDateArr.length ? '、' : '' }}</span
+                >
+              </template>
+            </li>
           </ul>
           <ul>
             <li>优先级：</li>
@@ -117,7 +131,14 @@
           </ul>
           <ul>
             <li>托收时间：</li>
-            <li>{{ TLData.id && TLData.collectionDate ? `每月${DATE[TLData.collectionDate].label}` : '' }}</li>
+            <li>
+              <template v-if="TLData.id && TLData.collectionDateArr.length > 0">
+                <span>每月</span
+                ><span v-for="(item, index) in TLData.collectionDateArr" :key="index"
+                  >{{ DATE[item].label }}{{ index + 1 !== TLData.collectionDateArr.length ? '、' : '' }}</span
+                >
+              </template>
+            </li>
           </ul>
           <ul>
             <li>优先级：</li>
@@ -214,6 +235,7 @@
                 ...this.uData,
                 ...uData,
                 isEnabledName: ISENABLEDLIST[uData?.isEnabled]?.label || '',
+                collectionDateArr: [uData.collectionDate, uData.collectionDate2, uData.collectionDate3].filter((i) => i),
               }
             : {};
 
@@ -222,6 +244,7 @@
                 ...this.bankData,
                 ...bankData,
                 isEnabledName: ISENABLEDLIST[bankData?.isEnabled]?.label || '',
+                collectionDateArr: [bankData.collectionDate, bankData.collectionDate2, bankData.collectionDate3].filter((i) => i),
               }
             : {};
 
@@ -230,6 +253,7 @@
                 ...this.TLData,
                 ...TLData,
                 isEnabledName: ISENABLEDLIST[TLData?.isEnabled]?.label || '',
+                collectionDateArr: [TLData.collectionDate, TLData.collectionDate2, TLData.collectionDate3].filter((i) => i),
               }
             : {};
         },

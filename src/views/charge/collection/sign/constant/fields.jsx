@@ -104,7 +104,7 @@ export const FIELD_LIST = [
   },
   {
     label: '协议号',
-    value: 'protocolNo',
+    value: 'signCode',
     type: 'input',
     required: true,
   },

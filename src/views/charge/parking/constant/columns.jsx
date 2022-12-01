@@ -211,6 +211,26 @@ export default {
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...vm.directives.collectionInvoicing}
+                    on-click={() => vm.$emit('action', 'collectionInvoicing', row)}
+                  >
+                    查看收款收据
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...vm.directives.refundInvoicing}
+                    on-click={() => vm.$emit('action', 'refundInvoicing', row)}
+                  >
+                    查看退款收据
+                  </el-button>
+                </el-dropdown-item>
+                <el-dropdown-item>
                   <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
                     日志
                   </el-button>
