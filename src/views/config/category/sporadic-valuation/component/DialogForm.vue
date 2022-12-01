@@ -202,15 +202,15 @@
       async init() {
         // 返回的ladderPrice未字符串格式
         const { isEdit, valuationType, unitPriceList, ladderPrice } = this.updateRow;
-        if (isEdit && valuationType === 'LADDER') {
-          this.formData.data = { ...this.formData.data, ...this.updateRow, ladderPrice: JSON.parse(ladderPrice) };
-        } else {
+        if (isEdit) {
           this.formData.data = {
             ...this.formData.data,
             ...this.updateRow,
             unitPriceList: unitPriceList && unitPriceList.length ? unitPriceList : this.formData.data.unitPriceList,
+            ladderPrice: valuationType === 'LADDER' ? JSON.parse(ladderPrice) : ladderPrice,
           };
         }
+
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
 
         // 解决重新进入显示阶梯图bug
