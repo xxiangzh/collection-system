@@ -25,6 +25,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '预收流水号',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.no || '-'}</span>,
+  },
+  {
     label: '收费项',
     prop: 'productNames',
     showOverflowTooltip: true,
