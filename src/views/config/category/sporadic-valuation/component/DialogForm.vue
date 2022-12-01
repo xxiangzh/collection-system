@@ -31,8 +31,8 @@
             placeholder="请输入单价"
             :controls="false"
             v-model="formData.data.price"
-            @change="handleEvent('price')"
             class="input-with-select"
+            v-inputLimit="{ limit: 10, type: '+' }"
           />
           <el-select v-model="formData.data.unit" slot="append" placeholder="请选择" class="dialog-select">
             <el-option
@@ -75,7 +75,12 @@
                   ]"
                   label="单价"
                 >
-                  <el-input-number placeholder="请输入单价" :controls="false" v-model="scope.row.price" />
+                  <el-input-number
+                    placeholder="请输入单价"
+                    :controls="false"
+                    v-model="scope.row.price"
+                    v-inputLimit="{ limit: 10, type: '+' }"
+                  />
                 </el-form-item>
               </el-col>
               <el-col :span="10">
@@ -181,7 +186,8 @@
         },
       },
     },
-    mounted() {
+
+    created() {
       this.init();
     },
     methods: {
@@ -195,28 +201,31 @@
 
       async init() {
         // 返回的ladderPrice未字符串格式
-        if (this.updateRow?.isEdit && this.updateRow.valuationType === 'LADDER') {
-          this.formData.data = { ...this.formData.data, ...this.updateRow, ladderPrice: JSON.parse(this.updateRow.ladderPrice) };
+        const { isEdit, valuationType, unitPriceList, ladderPrice } = this.updateRow;
+        if (isEdit && valuationType === 'LADDER') {
+          this.formData.data = { ...this.formData.data, ...this.updateRow, ladderPrice: JSON.parse(ladderPrice) };
         } else {
-          this.formData.data = { ...this.formData.data, ...this.updateRow };
+          this.formData.data = {
+            ...this.formData.data,
+            ...this.updateRow,
+            unitPriceList: unitPriceList && unitPriceList.length ? unitPriceList : this.formData.data.unitPriceList,
+          };
         }
-        this.selectList.productList = await getProductList({
-          categoryId: this.formData.data.categoryId,
-          // isEnabled: true,
-          isIncludeDisabled: false,
-        });
-
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
+
         // 解决重新进入显示阶梯图bug
         this.changeItemShow(this.formData.data.valuationType, FORM_FIELD_LIST);
-        this.selectList.valuationTypeList.MULT_UNIT = {
-          value: 'MULTI_UNIT',
-          label: '多单价收费',
-        };
-        console.log(this.selectList.valuationTypeList);
+
         this.unitDefault = Object.values(this.selectList.unitList)[0].value;
         this.formData.data.unit = this.unitDefault;
-        this.formData.data.unitPriceList[0].type = this.unitDefault;
+        if (this.formData.data.unitPriceList && this.formData.data.unitPriceList.length) {
+          this.formData.data.unitPriceList[0].type = this.unitDefault;
+        }
+
+        this.selectList.productList = await getProductList({
+          categoryId: this.formData.data.categoryId,
+          isIncludeDisabled: false,
+        });
       },
 
       async handleEvent(ev, value) {
@@ -224,22 +233,12 @@
           case 'categoryEvent':
             this.selectList.productList = await getProductList({
               categoryId: this.formData.data.categoryId,
-              // isEnabled: true,
               isIncludeDisabled: false,
             });
             this.formData.data.productId = undefined;
             break;
           case 'valuationTypeEvent':
             this.changeItemShow(value, FORM_FIELD_LIST);
-            break;
-          case 'price':
-          case 'minAmount':
-            const curValueArr = `${this.formData.data[ev]}`.split('.');
-            if (curValueArr[1]?.length > 10) {
-              this.$nextTick(() => {
-                this.formData.data[ev] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
-              });
-            }
             break;
           default:
             break;

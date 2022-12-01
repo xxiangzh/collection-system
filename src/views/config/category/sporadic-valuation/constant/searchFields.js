@@ -187,6 +187,7 @@ export const FORM_FIELD_LIST = [
     required: true,
     show: false,
     event: 'minAmount',
+    inputLimitProps: { limit: 2, type: '+' },
     el: {
       controls: false,
       clearable: true,
