@@ -154,6 +154,7 @@
           },
           {
             label: '单价',
+            minWidth: 100,
             render: (h, { row }) => {
               if (row.valuationType === 'LADDER') {
                 return (
@@ -162,6 +163,17 @@
                       .map((item) => item.price)
                       .join(',') || '-'}
                   </span>
+                );
+              }
+              if (row.valuationType === 'MULTI_UNIT') {
+                row.price = row?.unitPriceList?.length ? row.unitPriceList[0]?.price : 0;
+                return (
+                  <el-select v-model={row.price} onChange={() => this.changeQty(row)} style={{ width: '70px' }}>
+                    {row?.unitPriceList?.length &&
+                      row.unitPriceList.map((item, index) => (
+                        <el-option key={index} label={item.price} value={item.price}></el-option>
+                      ))}
+                  </el-select>
                 );
               }
               return <span>{row.price || '-'}</span>;
@@ -272,6 +284,7 @@
           obj[cur.id] ? '' : (obj[cur.id] = true && pre.push(cur));
           return pre;
         }, []);
+        console.log(this.tableData);
         this.changeAmount();
       },
       handleDelete(row) {
@@ -321,13 +334,7 @@
         this.tableData.map((el) => {
           if (row.id === el.id) {
             if (row.valuationType === 'LADDER') {
-              // el.amount = row.quantity * row.price;
               const ladderPrice = JSON.parse(row?.ladderPrice || '[]');
-              // const ladderPrice = [
-              //   { start: 0, price: 100 },
-              //   { start: 3, price: 200 },
-              //   { start: 7, price: 300 },
-              // ];
               let qty = row.quantity;
               el.amount = ladderPrice.reduceRight((pre, cur) => {
                 if (qty >= cur.start) {
