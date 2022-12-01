@@ -30,7 +30,7 @@
     <template v-else-if="columnData.type === 'inputNumber'" #default="{ row }">
       <el-input-number
         :controls="false"
-        :min="columnData.minOppositeField ? Big(0).minus(row[columnData.minOppositeField]).toNumber() : columnData.el.min"
+        :min="columnData.minOppositeField ? Big(0).minus(row[columnData.minOppositeField]).toNumber() : columnData.el ? columnData.el.min : -Infinity"
         v-model="row[columnData.field]"
         v-inputLimit="columnData.inputLimitProps"
         @input="$emit('updateFooter')"
