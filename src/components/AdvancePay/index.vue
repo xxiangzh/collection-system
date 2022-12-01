@@ -177,7 +177,12 @@
           .times(row.price)
           .toNumber();
         if (row.receivableAmount === 0) row.receivableAmount = undefined;
-        row.amount = formatDecimal(this.Big(row.receivableAmount || 0).toNumber(), 10);
+        row.amount = formatDecimal(
+          this.Big(row.receivableAmount || 0)
+            .add(row.arrears)
+            .toNumber(),
+          10
+        );
       },
       setCheckbox(row) {
         if (!this.checkboxActive.includes(row.accountId)) {
@@ -187,7 +192,12 @@
       // 输入预收款
       handleInputGeneralChange(val, row, key) {
         row[key] = formatDecimal(this.Big(val || 0).toNumber(), 10);
-        row.amount = formatDecimal(this.Big(val || 0).toNumber(), 10);
+        row.amount = formatDecimal(
+          this.Big(val || 0)
+            .add(row.arrears)
+            .toNumber(),
+          10
+        );
         this.countTotalAmount();
       },
       // 月份Input
