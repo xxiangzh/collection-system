@@ -46,4 +46,8 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  ::v-deep .normal-dialog .el-dialog__body {
+    padding-bottom: 70px;
+  }
+</style>
