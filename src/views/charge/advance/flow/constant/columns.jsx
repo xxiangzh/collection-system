@@ -52,7 +52,7 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
   },
   {
-    label: '支付单号',
+    label: '预收流水号',
     minWidth: '120px',
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.no || '-'}</span>,

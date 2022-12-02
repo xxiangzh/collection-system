@@ -225,6 +225,7 @@ export default {
                     type="text"
                     size="medium"
                     {...vm.directives.refundInvoicing}
+                    disabled={!row.refundSerialNo}
                     on-click={() => vm.$emit('action', 'refundInvoicing', row)}
                   >
                     查看退款收据
