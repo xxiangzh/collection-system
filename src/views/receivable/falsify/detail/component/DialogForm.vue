@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="违约金减免"
+    title="违约金调整"
     @close="handleClick('cancel')"
     lock-scroll
     class="normal-dialog"

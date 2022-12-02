@@ -77,11 +77,11 @@ export default {
     directives: [{ name: 'permission', value: 'EAUDIT' }],
   },
   falsifyReduce: {
-    // 减免
+    // 违约金调整
     directives: [{ name: 'permission', value: 'FALSIFY_REDUCE' }],
   },
   batchReduce: {
-    // 批量减免
+    // 违约金批量调整
     directives: [{ name: 'permission', value: 'BATCH_REDUCE' }],
   },
   handleUnusual: {

@@ -399,7 +399,7 @@
             this.dialogAdjustReduceData = {
               show: true,
               type: row.lineType,
-              title: '减免违约金',
+              title: '违约金调整',
               data: {
                 ...row,
                 projectId: this.dialogData.data.projectId,

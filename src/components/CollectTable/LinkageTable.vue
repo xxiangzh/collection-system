@@ -69,7 +69,7 @@
                         disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalAmount / 1))}
                         onClick={() => this.$emit('action', 'liquidated', row)}
                       >
-                        减免
+                        调整
                       </el-button>
                     )}
                   </div>

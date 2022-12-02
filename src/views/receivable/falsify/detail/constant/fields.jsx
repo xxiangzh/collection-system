@@ -73,7 +73,7 @@ export const FIELD_LIST = [
     el: {
       controls: false,
       precision: 2,
-      placeholder: '请输入减免金额',
+      placeholder: '请输入调整金额',
     },
   },
   {
