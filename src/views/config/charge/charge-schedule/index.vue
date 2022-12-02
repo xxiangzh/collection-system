@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-template @init="searchInit" @updateFormData="updateFormData"></search-template>
+    <!-- <search-template @init="searchInit" @updateFormData="updateFormData"></search-template> -->
     <div class="table-content">
       <page-operation @behavior="handleTable('create')" />
       <vxe-table-template
@@ -26,7 +26,7 @@
             <template #default="{ row }">
               <el-button
                 v-permission="'UPDATE'"
-                :disabled="row.isUsed"
+                :disabled="row.isEnabled"
                 type="text"
                 size="medium"
                 @click="handleTable('edit', row)"
@@ -37,7 +37,7 @@
               }}</el-button>
               <el-button
                 v-permission="'DELETE'"
-                :disabled="row.isUsed"
+                :disabled="row.isEnabled"
                 type="text"
                 size="medium"
                 @click="handleTable('delete', row)"
@@ -54,27 +54,22 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import SearchTemplate from '@/components/SearchTemplate/index.vue';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
   import pageOperation from './component/Operation.vue';
   import DialogForm from './component/DialogForm.vue';
   import columnsObj from './constant/columns.jsx';
   import tableApi from '@/api/tables.js';
   import { baseApi } from './service/api.js';
-  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
-      SearchTemplate,
       VxeTableTemplate,
       pageOperation,
       DialogForm,
     },
     data() {
       return {
-        formData: {
-          projectId: '',
-        },
+        formData: {},
         pageData: {
           pageNo: 1,
           pageSize: 100,
@@ -90,13 +85,12 @@
         },
       };
     },
+    created() {
+      this.resetQuery();
+    },
     mounted() {},
     methods: {
       ...mapActions('deletes', ['deleteData']),
-      searchInit(projectId) {
-        this.formData.projectId = projectId;
-        this.getTableData();
-      },
       async getTableData(pageNo) {
         this.pageData.pageNo = pageNo ? pageNo : 1;
         const obj = { ...this.formData, ...this.pageData };
@@ -104,20 +98,18 @@
           this.isLoading = true;
           const res = await tableApi.pageList(obj, 'config-charge-schedule');
           this.tableData = res?.data?.records || [];
-          useProject('set', this.formData.projectId);
         } finally {
           this.isLoading = false;
         }
       },
-      updateFormData(type, msg) {
-        this.formData.projectId = msg.projectId;
-        type === 'search' && this.getTableData();
-        type === 'reset' && this.resetQuery();
-      },
+      // updateFormData(type, msg) {
+      //   this.formData.projectId = msg.projectId;
+      //   type === 'search' && this.getTableData();
+      //   type === 'reset' && this.resetQuery();
+      // },
       resetQuery() {
         this.pageData.pageNo = 1;
         this.pageData.pageSize = 100;
-        this.formData.projectId = Number(sessionStorage.getItem('projectId'));
         this.getTableData();
       },
       pageChange(msg) {

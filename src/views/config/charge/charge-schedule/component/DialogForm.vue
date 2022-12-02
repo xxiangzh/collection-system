@@ -83,9 +83,10 @@
       }).then((data) => {
         this.listTypeInfo.applyProjectsList = data;
       });
-
+      console.log(this.dialogRow.projects);
       if (this.dialogRow?.isEdit) {
-        this.form = { ...this.dialogRow, projectIds: this.dialogRow.projects.map((i) => i.projectId) };
+        this.form = { ...this.dialogRow, applyProjects: this.dialogRow.projectIds.map((i) => i / 1) };
+        this.$findItem(this.formData.fieldList, 'applyProjects').show = !!(this.form.score === 'PROJECT');
       }
     },
     methods: {
