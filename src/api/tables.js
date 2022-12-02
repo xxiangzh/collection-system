@@ -62,6 +62,7 @@ const urls = {
   'config-news-push-disable': 'noticePolicy/queryPage',
   'receivable-detail-multi': 'contract/common/overView2/contractOverViewPages',
   'payment-methods': 'config/charge/org/custom/page',
+  'config-charge-schedule': 'config/charge/bill/page',
 };
 
 export default {

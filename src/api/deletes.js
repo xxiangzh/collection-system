@@ -24,6 +24,7 @@ const urls = {
   'config-news-push': 'noticePolicy/delete',
   'config-payment-methods': 'config/charge/org/custom/delete',
   'receivable-share-detail': 'shareMonth/deleteShareMonths',
+  'config-charge-schedule': 'config/charge/bill/delete',
 };
 
 export default {

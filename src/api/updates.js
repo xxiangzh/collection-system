@@ -39,6 +39,7 @@ const urls = {
   'config-penalty': 'penalConfig/update',
   'receivable-check': 'receivable/error/process',
   'config-payment-methods': 'config/charge/org/custom/update',
+  'config-charge-schedule': 'config/charge/bill/update',
 };
 
 export default {

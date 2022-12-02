@@ -41,6 +41,9 @@ Vue.prototype.Big = function (num) {
 }; // 数字加减乘除等
 Vue.prototype.getPermissionBtn = directive.getPermissionBtn;
 Vue.prototype.TableHandleMore = TableHandleMore;
+Vue.prototype.$findItem = function (data, key) {
+  return data.find((item) => item.value === key);
+};
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
