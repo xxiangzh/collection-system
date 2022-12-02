@@ -76,7 +76,18 @@
           />
           <template v-if="dialogData.data.feeTypeLabel">
             <span style="margin: 0 10px">费用类型</span>
-            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 240px" />
+            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 222px" />
+          </template>
+          <template v-if="percentObj.show">
+            <span style="margin: 0 10px">{{ percentObj.title }}</span>
+            <el-input
+              v-inputLimit="{ min: -100, max: 99999999 }"
+              v-model="adjustPercent"
+              @input="percentChange"
+              style="width: 222px"
+            >
+              <el-button slot="append">%</el-button>
+            </el-input>
           </template>
         </div>
         <VxeTableTemplate
@@ -107,6 +118,7 @@
   import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST } from './constant/fields';
   import Api from './service/api';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
+  import { debounce } from '@/utils/util';
 
   export default {
     name: 'BatchBySpaceDialog',
@@ -143,12 +155,22 @@
       sumUpFields: {
         type: Array,
       },
+      percentObj: {
+        type: Object,
+        default: () => ({
+          show: false,
+          title: '',
+          fromField: '',
+          toField: '',
+        }),
+      },
     },
     components: {
       VxeTableTemplate,
     },
     data() {
       return {
+        adjustPercent: '',
         checkedKeysLength: 0,
         isGetRightTable: false,
         query: {
@@ -208,6 +230,7 @@
       },
     },
     methods: {
+      debounce,
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
         this.checkedKeysLength = rows.length;
@@ -302,6 +325,16 @@
       handleClear() {
         this.$refs.leftTable.clearSelection();
       },
+      percentChange: debounce(function (v) {
+        if (!Number.isNaN(Number(v))) {
+          this.rightTableData = this.rightTableData.map((item) => {
+            return {
+              ...item,
+              [this.percentObj.toField]: this.Big(item[this.percentObj.fromField]).times(Number(v)).times(0.01).toFixed(2),
+            };
+          });
+        }
+      }),
     },
     created() {
       this.$nextTick(async () => {

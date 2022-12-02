@@ -479,7 +479,7 @@ export function formatDecimal(num, d, type = '+-') {
 }
 
 // 防抖
-export function debounce(func, time) {
+export function debounce(func, time = 300) {
   let timer = null;
   return function (...args) {
     clearTimeout(timer);

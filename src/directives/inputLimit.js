@@ -2,14 +2,15 @@
  * 限制输入框只能输入n为小数
  */
 import Vue from 'vue';
+import Big from 'big.js';
 import { formatDecimal } from '@/utils/util';
 import { isNum } from '@/utils/validate';
 
 const inputLimit = Vue.directive('inputLimit', {
   bind(el, binding) {
     let flag = true;
-    const defaultObj = { limit: 99999999999, type: '+-' };
-    const { limit, type } = { ...defaultObj, ...binding.value };
+    const defaultObj = { limit: 99999999999, type: '+-', min: '', max: '' };
+    const { limit, type, min, max } = { ...defaultObj, ...binding.value };
     const target = el instanceof HTMLInputElement ? el : el.querySelector('input');
     target.addEventListener('compositionstart', () => {
       flag = false;
@@ -39,6 +40,25 @@ const inputLimit = Vue.directive('inputLimit', {
         } else {
           // e.target.value = e.target.value.replace(/[^\-?\d.]/g,'');
           e.target.value = formatDecimal(e.target.value, limit, type);
+        }
+
+        if (
+          min !== '' &&
+          e.target.value !== '' &&
+          !Number.isNaN(Number(min)) &&
+          !Number.isNaN(Number(e.target.value)) &&
+          Big(min).minus(Number(e.target.value)).toNumber() > 0
+        ) {
+          e.target.value = min;
+        }
+        if (
+          max !== '' &&
+          e.target.value !== '' &&
+          !Number.isNaN(Number(max)) &&
+          !Number.isNaN(Number(e.target.value)) &&
+          Big(max).minus(Number(e.target.value)).toNumber() < 0
+        ) {
+          e.target.value = max;
         }
       }
       setTimeout(function () {

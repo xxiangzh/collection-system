@@ -7,6 +7,12 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['penalAmount', 'adjustAmount']"
+    :percentObj="{
+      show: true,
+      fromField: 'penalAmount',
+      toField: 'adjustAmount',
+      title: '调整金额',
+    }"
   />
 </template>
 
@@ -59,7 +65,8 @@
               title: '调整金额',
               field: 'adjustAmount',
               type: 'inputNumber',
-              inputLimitProps: { limit: 2, type: '+' },
+              inputLimitProps: { limit: 2, type: '+-' },
+              minOppositeField: 'penalAmount',
             },
           ],
         },
@@ -75,7 +82,7 @@
               return {
                 ...i,
                 id: `${i.penalId}${i.penalCode}`,
-                adjustAmount: '',
+                adjustAmount: undefined,
               };
             });
             this.rightTable.loading = false;

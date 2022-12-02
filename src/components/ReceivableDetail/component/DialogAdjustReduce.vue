@@ -93,7 +93,7 @@
             style="width: 200px"
             placeholder="请输入调整金额"
             :value="formData.data.deductionAmount"
-            v-inputLimit="{ limit: 2, type: '+' }"
+            v-inputLimit="{ limit: 2, type: '+-', min: Big(0).minus(formData.data.penalAmount).toNumber() }"
             @input="
               (val) => {
                 if (!(val > 100000000)) $set(formData.data, 'deductionAmount', val);
@@ -179,21 +179,7 @@
             },
           ],
           description: [{ required: true, message: '请输入调整原因', trigger: ['blur', 'change'] }],
-          deductionAmount: [
-            { required: true, message: '请输入调整金额', trigger: ['blur', 'change'] },
-            {
-              validator: (rule, value, callback) => {
-                if (this.formData.data.deductionAmount < 0) {
-                  callback(`调整金额必须大于0`);
-                } else if (this.formData.data.deductionAmount > Number(this.formData.data.penalAmount)) {
-                  callback(`下调金额不能超过${this.formData.data.penalAmount}`);
-                } else {
-                  callback();
-                }
-              },
-              trigger: ['blur', 'change'],
-            },
-          ],
+          deductionAmount: [{ required: true, message: '请输入调整金额', trigger: ['blur', 'change'] }],
         },
       };
     },

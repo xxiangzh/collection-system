@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" v-permission="'BATCH_REDUCE'" @click="handleAction('batchReduce')">批量减免</el-button>
+    <el-button type="primary" v-permission="'BATCH_REDUCE'" @click="handleAction('batchReduce')">批量调整</el-button>
     <el-button
       v-permission="'EXPORT'"
       :disabled="!params.isSelected"

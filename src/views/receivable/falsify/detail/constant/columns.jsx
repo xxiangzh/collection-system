@@ -126,7 +126,7 @@ export default {
               disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
               on-click={() => vm.$emit('action', 'reduction', row)}
             >
-              减免
+              调整
             </el-button>
             <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
               日志

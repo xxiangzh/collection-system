@@ -8,7 +8,7 @@ export async function batchTableList(params) {
 }
 export async function batchSave(params) {
   const { data } = await Api.baseApi({ ...params, ratio: params.ratio / 100 }, 'batchSave');
-  Message.success('批量减免成功');
+  Message.success('批量调整成功');
   return data;
 }
 export async function batchTotal(params) {

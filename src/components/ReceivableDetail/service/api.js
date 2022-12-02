@@ -6,7 +6,7 @@ const { base } = service;
 const urls = {
   // 应收调整
   adjust: 'receivable/adjust/one/byRelationOrderId',
-  // 违约金减免
+  // 违约金调整
   reduction: 'penal/reduction',
   // 多经收费详情
   multiDetail: 'contract/common/overView2/contractOverViewDetail',
