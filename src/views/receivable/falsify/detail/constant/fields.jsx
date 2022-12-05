@@ -1,20 +1,12 @@
 /*
  * @Author: your name
  * @Date: 2022-01-15 15:52:41
- * @LastEditTime: 2022-01-25 17:34:38
- * @LastEditors: your name
+ * @LastEditTime: 2022-12-02 18:01:40
+ * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\receivable\falsify\detail\constant\fields.jsx
  */
-const deductionAmount = (rule, value, callback) => {
-  if (value <= 0) {
-    return callback(new Error('调整金额必须大于0'));
-  }
-  callback();
-};
-export const RULES = {
-  deductionAmount: [{ validator: deductionAmount, trigger: 'blur' }],
-};
+export const RULES = {};
 
 export const FIELD_LIST = [
   {

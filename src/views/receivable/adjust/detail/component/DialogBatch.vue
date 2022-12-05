@@ -7,6 +7,11 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['balanceAmount', 'adjustAmount']"
+    :monthRangeObj="{
+      show: true,
+      field: ['receivableMonthStart', 'receivableMonthEnd'],
+      title: '调整金额',
+    }"
   />
 </template>
 
