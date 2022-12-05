@@ -148,11 +148,11 @@
           data: {
             name: '', // 计价方案名称
             code: '', // 计价方案编码
-            categoryId: undefined, // 收费类别
-            productId: undefined, // 收费项
+            categoryId: '', // 收费类别
+            productId: '', // 收费项
             valuationType: 'FIXED', // 收费项
             price: undefined, // 单价
-            unit: undefined, // 单位
+            unit: '', // 单位
             isEnabled: true, // 是否启用
             ladderPrice: [], // 阶梯价格
             ladderPriceNum: 0, // 阶梯价格数量
@@ -235,7 +235,7 @@
               categoryId: this.formData.data.categoryId,
               isIncludeDisabled: false,
             });
-            this.formData.data.productId = undefined;
+            this.formData.data.productId = '';
             break;
           case 'valuationTypeEvent':
             this.changeItemShow(value, FORM_FIELD_LIST);
