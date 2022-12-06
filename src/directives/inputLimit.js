@@ -41,6 +41,21 @@ const inputLimit = Vue.directive('inputLimit', {
           // e.target.value = e.target.value.replace(/[^\-?\d.]/g,'');
           e.target.value = formatDecimal(e.target.value, limit, type);
         }
+      }
+      setTimeout(function () {
+        e.target && e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
+      }, 0);
+    });
+    target.addEventListener('blur', (e) => {
+      if (flag) {
+        if (e.target.value === '-' || e.target.value === '.') {
+          e.target.value = '';
+        } else if (e.target.value === '-0') {
+          e.target.value = 0;
+        } else if (e.target.value.indexOf('.') !== -1 && e.target.value.split('.')[1].length === 0) {
+          /* eslint-disable prefer-destructuring */
+          e.target.value = e.target.value.split('.')[0];
+        }
 
         if (
           min !== '' &&
@@ -60,21 +75,7 @@ const inputLimit = Vue.directive('inputLimit', {
         ) {
           e.target.value = max;
         }
-      }
-      setTimeout(function () {
-        e.target && e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
-      }, 0);
-    });
-    target.addEventListener('blur', (e) => {
-      if (flag) {
-        if (e.target.value === '-' || e.target.value === '.') {
-          e.target.value = '';
-        } else if (e.target.value === '-0') {
-          e.target.value = 0;
-        } else if (e.target.value.indexOf('.') !== -1 && e.target.value.split('.')[1].length === 0) {
-          /* eslint-disable prefer-destructuring */
-          e.target.value = e.target.value.split('.')[0];
-        }
+
         setTimeout(function () {
           e.target && e.target.dispatchEvent(new Event('input')); // 手动更新v-model值
         }, 0);

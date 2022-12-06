@@ -178,7 +178,10 @@ body {
 .el-form {
   .el-form-item .el-form-item{
     margin-bottom: 0;
-  }  
+  }
+  .el-form-item.is-error {
+    margin-bottom: 18px;
+  }
 }
 
 // 两栏表单
