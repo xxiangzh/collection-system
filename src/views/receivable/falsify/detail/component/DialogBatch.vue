@@ -98,18 +98,21 @@
         }
       },
       async onBatchSubmit(list) {
+        const arr = list.filter((i) => i.adjustAmount || i.adjustAmount === 0);
+        if (arr.length === 0) {
+          this.$message.error('请输入至少一个调整金额');
+          return;
+        }
         await Api.baseApi(
-          list
-            .filter((i) => Number(i.penalAmount) > 0)
-            .map((item) => {
-              const { penalCode, penalId, projectId, adjustAmount } = item;
-              return {
-                penalCode,
-                penalId,
-                projectId,
-                deductionAmount: adjustAmount,
-              };
-            }),
+          arr.map((item) => {
+            const { penalCode, penalId, projectId, adjustAmount } = item;
+            return {
+              penalCode,
+              penalId,
+              projectId,
+              deductionAmount: adjustAmount,
+            };
+          }),
           'batchReduction'
         );
         this.$message.success('提交成功');
