@@ -100,7 +100,7 @@
       async onBatchSubmit(list) {
         await Api.baseApi(
           list
-            .filter((i) => i.penalAmount > 0 && Number(i.adjustAmount) > 0)
+            .filter((i) => Number(i.penalAmount) > 0)
             .map((item) => {
               const { penalCode, penalId, projectId, adjustAmount } = item;
               return {
