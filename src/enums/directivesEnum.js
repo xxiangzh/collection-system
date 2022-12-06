@@ -254,4 +254,8 @@ export default {
     // 查看退款收据
     directives: [{ name: 'permission', value: 'REFUND_INVOICING' }],
   },
+  transferOtherRoom: {
+    // 转其他房间
+    directives: [{ name: 'permission', value: 'TRANFER_OTHER_ROOM' }],
+  },
 };

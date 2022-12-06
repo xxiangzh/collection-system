@@ -45,6 +45,9 @@
             >元
           </div>
           <div>
+            <el-button @click="openDialog('transferOtherRoom')" :disabled="!totalAmount > 0" v-permission="'TRANFER_OTHER_ROOM'"
+              >转其他房间</el-button
+            >
             <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0" v-permission="'TRANFER_ACCOUNT'"
               >转预收账户</el-button
             >
@@ -63,9 +66,11 @@
       class="normal-dialog"
       :visible="dialogVisibleRefund"
       v-if="dialogVisibleRefund"
-      width="440px"
+      :width="dialogWidth"
+      top="40px"
     >
       <elm-form
+        v-loading="isLoading"
         :ref-obj.sync="formData.ref"
         :data="formData.data"
         :field-list="formData.fieldList"
@@ -73,7 +78,66 @@
         :list-type-info="listTypeInfoList"
         @handleEvent="handleEvent"
         label-width="100px"
-      />
+      >
+        <template v-slot:form-accountIdMulti>
+          <el-select
+            v-model="formData.data.accountIdMulti"
+            placeholder="请选择预收账户"
+            multiple
+            filterable
+            clearable
+            collapse-tags
+            value-key="accountId"
+          >
+            <el-option
+              v-for="item in listTypeInfoList.accountIdList"
+              :value="item"
+              :label="item.accountName"
+              :key="item.accountId"
+            />
+          </el-select>
+          <elm-table
+            style="margin-top: 20px"
+            border
+            :columns="accountIdMultiColumns"
+            :data="formData.data.accountIdMulti"
+            max-height="336"
+          />
+        </template>
+        <template v-slot:form-chargeObj>
+          <el-select
+            :value="formData.data.chargeObj"
+            @change="chargeObjChange"
+            placeholder="请选择计费对象"
+            multiple
+            filterable
+            clearable
+            collapse-tags
+            value-key="id"
+          >
+            <el-option
+              v-for="item in listTypeInfoList.chargeObjList"
+              :value="item"
+              :label="item.fullName"
+              :key="item.id"
+            />
+          </el-select>
+          <elm-table
+            style="margin-top: 20px"
+            border
+            :columns="chargeObjColumns"
+            :data="formData.data.chargeObjTableData"
+            max-height="336"
+            :span-method="
+              ({ row, column, rowIndex, columnIndex }) => {
+                if (columnIndex === 0 || columnIndex === 1) {
+                  return [row.rowSpan, row.rowSpan ? 1 : 0];
+                }
+              }
+            "
+          />
+        </template>
+      </elm-form>
       <span slot="footer">
         <el-button type="primary" @click="handleClick('save')">确定</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
@@ -99,6 +163,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
+  import Api from '../service/api';
   import { deepClone, formatTime } from '@/utils/util';
   import { FIELD_LIST_REFUND } from '../constant/fields';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
@@ -111,6 +176,8 @@
     withdrawAmount: undefined,
     remark: '',
     refundWay: '',
+    chargeObj: [],
+    chargeObjTableData: [],
   };
 
   export default {
@@ -179,13 +246,14 @@
         totalAmount: 0,
         detailData: {},
 
-        // 转预收账户/退余额弹窗
+        // 转预收账户/退余额弹窗/转其他房间
         dialogVisibleRefund: false,
         currentDialogType: '',
         listTypeInfoList: {
           accountIdList: [],
           toAccountIdList: [],
           refundWayList: {},
+          chargeObjList: [],
         },
         formData: {
           ref: null,
@@ -210,6 +278,99 @@
             return rules;
           })(),
         },
+
+        // 退余额弹窗
+        accountIdMultiColumns: [
+          {
+            label: '预收账户',
+            prop: 'accountName',
+            minWidth: '90',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '账户余额',
+            prop: 'balance',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '退款金额',
+            prop: 'withdrawAmount',
+            showOverflowTooltip: true,
+            render: (h , { $index, row, column }) => (
+              <el-form-item
+                prop={`accountIdMulti.${$index}.${column.property}`}
+                rules={[ { required: true, trigger: 'blur', message: `${column.label}不能为空` } ]}
+              >
+                <el-input-number
+                  v-model={row[column.property]}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  max={Number(row.balance)}
+                  min={0}
+                />
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
+          },
+        ],
+
+        // 转其他房间
+        isLoading: false,
+        chargeObjTableData: [],
+        chargeObjColumns: [
+          {
+            label: '计费对象',
+            prop: 'chargeObjectName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '业主姓名',
+            prop: 'customerName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '收费项',
+            prop: 'accountName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '欠费金额',
+            prop: 'arrears',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '转入金额',
+            prop: 'transferAmount',
+            showOverflowTooltip: true,
+            render: (h , { $index, row, column }) => (
+              <el-form-item prop={`chargeObjTableData.${$index}.${column.property}`}>
+                <el-input-number
+                  v-model={row[column.property]}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  max={
+                    this.Big(Number(this.formData.data.balance))
+                      .plus(Number(row[column.property] || 0))
+                      .minus(
+                        this.formData.data.chargeObjTableData.reduce((pv, cv) => pv.plus(cv.transferAmount || 0), this.Big(0)).toNumber()
+                      )
+                      .toNumber()
+                  }
+                  min={0}
+                />
+              </el-form-item>
+            ),
+          },
+        ]
       };
     },
     computed: {
@@ -217,9 +378,18 @@
         const obj = {
           transfer: '转预收账户',
           withdraw: '预收退款',
+          transferOtherRoom: '转其他房间',
         };
         return obj[this.currentDialogType];
       },
+      dialogWidth() {
+        const obj = {
+          transfer: '420px',
+          withdraw: '600px',
+          transferOtherRoom: '1000px',
+        };
+        return obj[this.currentDialogType];
+      }
     },
     async created() {
       this.form = {
@@ -228,7 +398,6 @@
         ...useProject(),
       };
       await this.getTableList();
-      this.listTypeInfoList.accountIdList = this.tableData;
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -249,6 +418,7 @@
             this.currentRow ? this.tableData.find((i) => i.accountId === this.currentRow.accountId) : this.tableData[0]
           );
         });
+        this.listTypeInfoList.accountIdList = this.tableData.filter(i => Number(i.balance));
       },
       async advanceDetailsHistory(val) {
         if (val) {
@@ -292,7 +462,25 @@
               if (valid) {
                 switch (this.currentDialogType) {
                   case 'transfer':
-                    this.handleSave(() => fetch(this.formData.data, 'transfer'));
+                    const { accountId, remark } = this.formData.data
+                    this.handleSave(() => fetch({
+                      accountId, remark,
+                      transferToDetails: [this.formData.data]
+                    }, 'transfer'));
+                    break;
+                  case 'transferOtherRoom':
+                    const arr = this.formData.data.chargeObjTableData.filter(item => item.transferAmount)
+                    if(arr.length === 0) {
+                      this.$message.error('请输入至少一个转入金额')
+                      return
+                    }
+                    this.handleSave(() => fetch({
+                      accountId: this.formData.data.accountId,
+                      transferToDetails: arr.map(i => ({
+                        toAccountId: i.accountId,
+                        transferAmount: i.transferAmount
+                      }))
+                    }, 'transferOtherRoom'));
                     break;
                   case 'withdraw':
                     this.fields = [
@@ -310,10 +498,8 @@
                       },
                       {
                         label: '预收款',
-                        value: this.formData.data.withdrawAmount,
-                        render: `<span class="pay-detail-num">${this.formData.data.withdrawAmount.toFixed(
-                          2
-                        )}</span><span> 元</span>`,
+                        value: this.formData.data.accountIdMulti.reduce((pv, cv) => pv.plus(cv.withdrawAmount), this.Big(0)).toNumber().toFixed(2),
+                        render: `<span class="pay-detail-num">${this.formData.data.accountIdMulti.reduce((pv, cv) => pv.plus(cv.withdrawAmount), this.Big(0)).toNumber().toFixed(2)}</span><span> 元</span>`,
                       },
                     ];
                     this.dialogPayShow = true;
@@ -345,7 +531,7 @@
             customerType,
             projectId,
             remark: this.formData.data.remark,
-            details: [this.formData.data],
+            details: this.formData.data.accountIdMulti,
             refundWay: this.formData.data.refundWay,
           },
           'withdraw'
@@ -355,7 +541,7 @@
         switch (ev) {
           case 'accountId':
             this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
-            this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter((i) => i.accountId !== val);
+            this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== val);
             if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
             this.formData.data[`${this.currentDialogType}Amount`] &&
               this.formData.ref.validateField(`${this.currentDialogType}Amount`);
@@ -367,16 +553,72 @@
       async openDialog(type) {
         this.currentDialogType = type;
         this.dialogVisibleRefund = true;
-        this.$set(this.formData, 'fieldList', [...FIELD_LIST_REFUND.commonFieldList, ...FIELD_LIST_REFUND[`${type}FieldList`]]);
+        this.$set(this.formData, 'fieldList', FIELD_LIST_REFUND[`${type}FieldList`]);
         this.formData.data.accountId = this.currentRow.accountId;
         this.formData.data.balance = this.currentRow.balance;
-        this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter(
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter(
           (i) => i.accountId !== this.currentRow.accountId
         );
         if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
         }
+        if (type === 'transferOtherRoom') {
+          this.isLoading = true
+           const { data: chargeObjList } = await Api.coreApi({
+            type: 'OWNER',
+            id: this.detailData.ownerId,
+            projectId: this.detailData.projectId
+           }, 'listByCustomer')
+           this.listTypeInfoList.chargeObjList = await Promise.all(
+            chargeObjList
+            .filter(i => i.sourceId !== this.updateRow.chargeObjectId && i.type !== this.updateRow.chargeObjectType)
+            .map(async i => {
+              const res = await fetch({
+                chargeObjectId: i.sourceId,
+                chargeObjectType: i.type,
+                projectId: i.projectId,
+              }, 'advanceDetails');
+              let newData = deepClone(res)
+              delete newData.advanceAccounts
+              return {
+                ...i,
+                products: res.advanceAccounts.map((item, index) => ({
+                  ...newData,  
+                  ...item,
+                  rowSpan: index === 0 ? res.advanceAccounts.length : 0,
+                }))
+              }
+            })
+          )
+          this.isLoading = false
+        }
       },
+      chargeObjChange(items) {
+        const ADDARR = items.filter(item => !this.formData.data.chargeObj.find(it => item.sourceId === it.sourceId && item.type === it.type))
+        const DELARR = this.formData.data.chargeObj.filter(item => !items.find(it => item.sourceId === it.sourceId && item.type === it.type))
+        
+        // 添加
+        if(ADDARR.length > 0) {
+          ADDARR.forEach(it => {
+            it.products.forEach(i => {
+              this.formData.data.chargeObjTableData.push(i)
+            })
+          })
+        }
+        // 删除
+        else if (DELARR.length > 0) {
+          this.formData.data.chargeObj.forEach(item => {
+            if(DELARR.find(i => item.sourceId === i.sourceId && item.type === i.type)) {
+              item.products = item.products.map(it => ({
+                ...it,
+                transferAmount: undefined
+              }))
+            }
+          })
+          this.formData.data.chargeObjTableData = this.formData.data.chargeObjTableData.filter(item => !DELARR.find(it => item.chargeObjectId === it.sourceId && item.chargeObjectType === it.type))
+        }
+        this.formData.data.chargeObj = items
+      }
     },
   };
 </script>
