@@ -9,6 +9,7 @@
       width="820px"
       top="40px"
     >
+      <div class="chargeObjectName">计费对象：{{ updateRow.chargeObjectName }}</div>
       <el-form ref="form" :model="form" label-width="80px">
         <elm-table
           border
@@ -51,7 +52,7 @@
               </el-form-item>
             </el-col>
           </el-row>
-          <el-form-item label="退款方式" :required="true">
+          <el-form-item label="退款方式" :required="true" v-if="!isTransferFee">
             <el-select v-model="form.refundWay" placeholder="请选择退款方式">
               <el-option v-for="item in listTypeInfo.refundWayList" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
@@ -173,12 +174,14 @@
               );
             },
           },
+        ],
+        operatColumns: [
           {
             label: '退款金额',
             prop: 'refundAmount',
             maxWidth: 150,
             render: (h, { row, $index }) => {
-              return row.isEdit ? (
+              return (
                 <el-form-item
                   prop={`productDetails.${$index}.refundAmount`}
                   rules={[
@@ -202,13 +205,9 @@
                 >
                   <el-input-number size="mini" controls={false} v-model={row.refundAmount} />
                 </el-form-item>
-              ) : (
-                <span>{row.refundAmount}</span>
               );
             },
           },
-        ],
-        operatColumns: [
           {
             label: '操作',
             width: 100,
@@ -329,8 +328,8 @@
       showRowAdd() {
         return (
           this.unSelectedProductDetails?.length &&
-          this.form.productDetails?.length &&
-          !this.form.productDetails[this.form.productDetails.length - 1]?.isEdit
+          ((this.form.productDetails?.length && !this.form.productDetails[this.form.productDetails.length - 1]?.isEdit) ||
+            !this.form.productDetails?.length)
         );
       },
     },
@@ -366,13 +365,17 @@
       async init() {
         // 收费项列表
         fetch({ serialNo: this.updateRow.no }, 'getOddDetails').then((data) => {
-          this.form.productDetails =
-            data?.productDetails?.map((i) => ({
-              ...i,
-              refundAmount: i.refundAvailableAmount,
-              chargeTime: this.updateRow.chargeTime,
-              isEdit: false,
-            })) ?? [];
+          this.form.productDetails = data?.productDetails.reduce((pre, i) => {
+            if (i.refundAvailableAmount > 0) {
+              pre.push({
+                ...i,
+                refundAmount: i.refundAvailableAmount,
+                chargeTime: this.updateRow.chargeTime,
+                isEdit: false,
+              });
+            }
+            return pre;
+          }, []);
         });
 
         const { projectId, chargeObjectId, chargeObjectName, chargeObjectType } = this.updateRow;
@@ -393,7 +396,6 @@
       validateField(index) {
         let result = true;
         for (const item of this.$refs.form.fields) {
-          console.log(item.prop.split('.')[1], index);
           if (item.prop.split('.')[1] / 1 === index) {
             // eslint-disable-next-line no-loop-func
             this.$refs.form.validateField(item.prop, (error) => {
@@ -423,6 +425,9 @@
       },
       validProduct() {
         return new Promise((resolve) => {
+          if (!this.form.productDetails.length) {
+            return this.$message.warning('收费项不能为空');
+          }
           if (this.form.refundType === 'TO_ADVANCE') {
             if (this.selectProductArrears.length <= 0) {
               return this.$message.warning('请先勾选需要抵扣的收费项');
@@ -442,6 +447,31 @@
           }
           resolve();
         });
+      },
+      // 抵扣的物业费 分到各项
+      dealRefundAmountItem(data, total) {
+        const list = JSON.parse(JSON.stringify(data));
+        let sum = total;
+        let result = [];
+        if (this.isTransferFee) {
+          list.forEach((cur) => {
+            if (sum === 0) {
+              cur.refundAmount = 0;
+              return false;
+            }
+            if (cur.refundAvailableAmount >= sum) {
+              cur.refundAmount = sum;
+              sum = 0;
+            } else {
+              cur.refundAmount = cur.refundAvailableAmount;
+              sum = this.Big(sum).minus(cur.refundAvailableAmount).toNumber();
+            }
+            result.push(cur);
+          });
+        } else {
+          result = list;
+        }
+        return result;
       },
       async handleClick(evName) {
         switch (evName) {
@@ -490,7 +520,7 @@
                         const params = {
                           chargeSerialNo: this.updateRow.no,
                           projectId: this.updateRow.projectId,
-                          details: this.form.productDetails,
+                          details: this.dealRefundAmountItem(this.form.productDetails, this.refundAmount),
                           deductProductDetails: this.selectProductArrears.map((tem) => {
                             return {
                               deductAmount: tem.deductAmount,
@@ -527,6 +557,12 @@
 </script>
 
 <style lang="scss" scoped>
+  .chargeObjectName {
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: bolder;
+    color: #1b355a;
+  }
   .normal-dialog {
     .table-row-add {
       width: 100%;
