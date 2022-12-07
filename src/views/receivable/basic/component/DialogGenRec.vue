@@ -55,7 +55,6 @@
                           (val) => {
                             form.chargeProducts[index].periodStartDate = val[0];
                             form.chargeProducts[index].periodEndDate = val[1];
-                            proportionalCal(form.chargeProducts[index].autoRatio, index);
                           }
                         "
                       />
