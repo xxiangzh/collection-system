@@ -2,8 +2,8 @@
 import { Message } from 'element-ui';
 import Api from './api';
 
-export async function handleRed(params) {
-  await Api.baseApi(params, 'set-red');
+export async function handleSave(params, type) {
+  await Api.baseApi(params, type);
   Message.success('操作成功');
 }
 

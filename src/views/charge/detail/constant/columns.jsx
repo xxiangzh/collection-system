@@ -94,6 +94,12 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
+      label: '原单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.no || '-'}</span>,
+    },
+    {
       label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -195,6 +201,28 @@ export default {
                     红冲
                   </el-button>
                 </el-dropdown-item>
+                {row.chargeBusinessType !== 'ODD' && <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!row.isBlueHedgedAvailable}
+                    {...vm.directives.cancelRed}
+                    on-click={() => vm.$emit('action', 'cancelRed', row)}
+                  >
+                    取消红冲
+                  </el-button>
+                </el-dropdown-item>}
+                {row.chargeBusinessType !== 'ODD' && <el-dropdown-item>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!row.isInvalidAvailable}
+                    {...vm.directives.cancel}
+                    on-click={() => vm.$emit('action', 'cancel', row)}
+                  >
+                    作废
+                  </el-button>
+                </el-dropdown-item>}
                 {/* <el-dropdown-item>
                   <el-button
                     type="text"
@@ -303,6 +331,29 @@ export const COLUMNS_DETAIL = [
     label: '应收小计',
     prop: 'totalAmount',
     minWidth: 150,
+    showOverflowTooltip: true,
+  },
+];
+
+export const COLUMNS_CANCEL = [
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '欠费金额',
+    prop: 'orderLinePayAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '反核销金额',
+    prop: 'orderLineRedHedgeAmount',
     showOverflowTooltip: true,
   },
 ];
