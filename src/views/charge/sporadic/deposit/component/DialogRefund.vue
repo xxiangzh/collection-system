@@ -8,6 +8,7 @@
       :visible.sync="dialogRefundShow"
       width="820px"
       top="40px"
+      v-loading="loading"
     >
       <div class="chargeObjectName">计费对象：{{ updateRow.chargeObjectName }}</div>
       <el-form ref="form" :model="form" label-width="80px">
@@ -17,7 +18,6 @@
           :data="form.productDetails"
           :highlight-current-row="false"
           :showPagination="false"
-          v-loading="loading"
           :max-height="500"
           class="poly-table-form"
         />
@@ -516,6 +516,7 @@
                       customClass: 'danger-msg small-btn',
                     })
                       .then(async () => {
+                        this.loading = true;
                         const { refundAmount, refundType, remark, refundWay } = this.form;
                         const params = {
                           chargeSerialNo: this.updateRow.no,
@@ -534,11 +535,16 @@
                           refundWay,
                           remark: remark ?? '',
                         };
-                        await this.handleUpdate({
-                          params,
-                          text: '退款成功',
-                        });
-                        this.$emit('input', false);
+                        try {
+                          await this.handleUpdate({
+                            params,
+                            text: '退款成功',
+                          });
+                          this.loading = false;
+                          this.$emit('input', false);
+                        } catch (error) {
+                          this.loading = false;
+                        }
                       })
                       .catch(() => {});
                   })

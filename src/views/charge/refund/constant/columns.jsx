@@ -13,7 +13,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '业务单据号',
+      label: '原单号',
       prop: 'chargeSerialNo',
       minWidth: 130,
       showOverflowTooltip: true,
