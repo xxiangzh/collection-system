@@ -1,6 +1,23 @@
-let obj = {};
+const obj = {};
 export const sendObj = (name, val) => {
   obj[name] = val;
+};
+
+// penalPayingAmount 违约金支付中 penalAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
+const getFeeStatusStr = (paying, pending, key) => {
+  let status = '';
+  let text = '';
+  if (obj.vm?.Big(paying).toNumber()) {
+    status = 'success';
+    text = '支付中';
+  } else if (!obj.vm?.Big(paying).toNumber() && !obj.vm?.Big(pending).toNumber()) {
+    status = 'success';
+    text = '已缴';
+  } else {
+    status = 'error';
+    text = '待缴';
+  }
+  return key === 'text' ? text : status;
 };
 
 // 收费项勾选
@@ -13,23 +30,6 @@ const bothChange = (checked, row, nextRow) => {
     nextRow.isCheckPenalty = false;
   }
   obj.handleParentTable();
-};
-
-// penalPayingAmount 违约金支付中 penalAmount 违约金待缴  productPayingAmount 基本费支付中  productPendingAmount 基本费待支付
-const getFeeStatusStr = (paying, pending, key) => {
-  let status = '';
-  let text = '';
-  if (obj.vm.Big(paying).toNumber()) {
-    status = 'success';
-    text = '支付中';
-  } else if (!obj.vm.Big(paying).toNumber() && !obj.vm.Big(pending).toNumber()) {
-    status = 'success';
-    text = '已缴';
-  } else {
-    status = 'error';
-    text = '待缴';
-  }
-  return key === 'text' ? text : status;
 };
 
 export const columns = [
@@ -63,7 +63,7 @@ export const columns = [
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{obj.vm.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2)}</span>;
+      return <span>{obj.vm?.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2)}</span>;
     },
   },
   {
@@ -95,6 +95,7 @@ export const columnsDetail = [
         <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
             style="margin-right: 5px"
+            disabled={obj.vm?.configRules?.productRule === 'ALL' || obj.vm?.configRules?.penalRule === 'MUST'}
             value={
               row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)
             }
@@ -111,14 +112,14 @@ export const columnsDetail = [
     width: 100,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      const isExistPenal = (row) => {
+      const isExistPenal = (rowData) => {
         // 利用表格中的五个字段+违约金支付中字段是否为0，判断是否有违约金
         const arr = [
-          Number(row.penalPayableAmount),
-          Number(row.penalDeductionAmount),
-          Number(row.penalPaidAmount),
-          Number(row.penalAmount),
-          Number(row.penalPayingAmount),
+          Number(rowData.penalPayableAmount),
+          Number(rowData.penalDeductionAmount),
+          Number(rowData.penalPaidAmount),
+          Number(rowData.penalAmount),
+          Number(rowData.penalPayingAmount),
         ];
         return arr.some((item) => item !== 0);
       };
@@ -131,8 +132,9 @@ export const columnsDetail = [
                 value={row.lineType === '基本费' ? row.isCheckBasic : row.isCheckPenalty}
                 disabled={
                   row.lineType === '基本费'
-                    ? false
-                    : getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
+                    ? obj.vm?.configRules?.productRule === 'ALL'
+                    : obj.vm?.configRules?.penalRule === 'MUST' ||
+                      getFeeStatusStr(row.penalPayingAmount, row.penalAmount, 'status') === 'success'
                 }
                 onChange={(v) => {
                   row.lineType === '基本费' ? (row.isCheckBasic = v) : (row.isCheckPenalty = v);
@@ -160,7 +162,7 @@ export const columnsDetail = [
     render: (h, { row }) => (
       <span>
         {row.lineType === '基本费'
-          ? obj.vm.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
+          ? obj.vm?.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
           : row.penalDeductionAmount}
       </span>
     ),
@@ -174,7 +176,7 @@ export const columnsDetail = [
       <span>
         {row.lineType === '基本费'
           ? row.productPayableAmount
-          : obj.vm.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)}
+          : obj.vm?.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)}
       </span>
     ),
   },
@@ -210,6 +212,7 @@ export const columnsDetailMulti = [
         <div style="overflow: hidden; text-overflow: ellipsis;">
           <el-checkbox
             style="margin-right: 5px"
+            disabled={obj.vm?.configRules?.productRule === 'ALL' || obj.vm?.configRules?.penalRule === 'MUST'}
             value={
               row.isCheckBasic || (obj._activeRow.detailList[$index + 1] && obj._activeRow.detailList[$index + 1].isCheckPenalty)
             }

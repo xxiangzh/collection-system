@@ -2,7 +2,7 @@
   <el-row>
     <el-col :span="10">
       <elm-table
-        :columns="columns"
+        :columns="tableColumns"
         :data="tableData"
         highlight-current-row
         :showPagination="false"
@@ -22,7 +22,7 @@
   </el-row>
 </template>
 
-<script>
+<script lang="jsx">
   import LinkageTable from './LinkageTable.vue';
   import { sendObj, columns } from './columns.jsx';
 
@@ -45,6 +45,10 @@
         type: Array,
         default: () => columns,
       },
+      configRules: {
+        type: Object,
+        default: () => ({}),
+      },
     },
 
     data() {
@@ -52,6 +56,7 @@
         activeRow: {}, // 左侧表格高亮行
         multipleTable: [], // 左侧表格选择行
         initFlag: false,
+        tableColumns: [],
       };
     },
 
@@ -76,6 +81,28 @@
       },
       activeRow(val) {
         sendObj('_activeRow', val);
+      },
+      configRules() {
+        this.tableColumns = this.columns.map((i) => {
+          let newItem = i;
+          // 月份规则为 全选 时，禁用左边选择
+          if (i.type === 'selection') {
+            newItem =
+              this.configRules?.monthRule === 'ALL'
+                ? {
+                    type: '',
+                    width: 50,
+                    render: (h) => {
+                      return <el-checkbox checked disabled />;
+                    },
+                    renderHeader: (h) => {
+                      return <el-checkbox checked disabled />;
+                    },
+                  }
+                : i;
+          }
+          return newItem;
+        });
       },
     },
 
@@ -160,8 +187,24 @@
 
       // 勾选高亮当前行
       handleSelect(rows, row) {
-        if (rows.map((el) => el.id).includes(row.id)) {
-          // this.setCurrent(row);
+        // 如果当前为 由早及晚
+        if (this.configRules?.monthRule === 'MOR_TO_NIG') {
+          // 处理左边的表格
+          const isChecked = rows.findIndex((i) => i.id === row.id) !== -1;
+          const currentIndex = this.tableData.findIndex((i) => i.id === row.id);
+          this.tableData.forEach((item, index) => {
+            if (index >= currentIndex) {
+              this.$refs.singleTable.toggleRowSelection(item, isChecked);
+            }
+          });
+          // 根据左边的选中状态，处理右边的表格
+          setTimeout(() => {
+            // 由于【由早及晚】处理的集合
+            const morToNigArr = this.tableData.filter((_, index) => index >= currentIndex);
+            // 除去【由早及晚】集合的已选集合
+            const otherRows = rows.filter((it) => !morToNigArr.find((i) => it.id === i.id));
+            this.handleSelectionChange(isChecked ? [...morToNigArr, ...otherRows] : otherRows);
+          }, 0);
         }
       },
 

@@ -5,24 +5,76 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="380px"
+    width="440px"
     append-to-body
   >
-    <el-form :model="form" ref="form" label-width="70px">
-      <el-form-item label="缴费金额" prop="">
-        <el-input disabled :value="form.amountTotalPending" />
-      </el-form-item>
+    <el-form :model="form" ref="form" label-width="100px">
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="form" @createQr="createQr" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" />
+        <payType
+          :form.sync="form"
+          @createQr="createQr"
+          v-if="dialogData.show"
+          :show="dialogVisible"
+          v-on="$listeners"
+          :codeStyle="'margin: 0 0 -18px -17px'"
+        />
+      </el-form-item>
+      <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="form.payChannel === 'DEDUCT'">
+        <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
+          <el-option v-for="item in oddSerialNoList" :key="item.id" :label="item.no" :value="item.no" />
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="form.payChannel === 'DEDUCT'" label="未退金额">
+        <el-input disabled :value="form.refundAvailableAmount" />
+        <div class="dialog" v-if="overAmount">
+          <div>
+            提示: 转入未退金额
+            <span class="colorPrimary">{{ form.refundAvailableAmount }}</span>
+            元, 中核销欠款金额为
+            <span class="colorPrimary">{{ form.inputTotal }}</span>
+            元, 剩余
+            <span class="colorPrimary">
+              {{
+                Big(Number(form.refundAvailableAmount || 0))
+                  .minus(Number(form.inputTotal || 0))
+                  .toNumber()
+              }}
+            </span>
+            元。
+          </div>
+          <div>请选择转入收费项，转入预收账户！</div>
+        </div>
+      </el-form-item>
+      <el-form-item v-else label="缴费金额" prop="">
+        <el-input disabled :value="form.inputTotal" />
+        <div class="dialog" v-if="overAmount">
+          <div>
+            提示: 缴费金额
+            <span class="colorPrimary">{{ form.amountTotalPending }}</span>
+            元, 剩余
+            <span class="colorPrimary">
+              {{
+                Big(Number(form.inputTotal || 0))
+                  .minus(Number(form.amountTotalPending || 0))
+                  .toNumber()
+              }}
+            </span>
+            元。
+          </div>
+          <div>请选择转入收费项，转入预收账户！</div>
+        </div>
+      </el-form-item>
+      <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
+        <el-select v-model="form.toAdvanceProductId" style="width: 100%">
+          <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
+        </el-select>
       </el-form-item>
       <el-form-item v-if="form.payChannel !== 'ONLINE_PAY'" label="备注" prop="remark">
         <el-input v-model="form.remark" type="textarea" />
       </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
-      <el-button type="primary" @click="handleClick('save')" :disabled="!form.amountTotalPending" v-preventReClick
-        >确定</el-button
-      >
+      <el-button type="primary" @click="handleClick('save')" :disabled="!form.inputTotal" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -33,6 +85,7 @@
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import payType from '@/components/PayType/index.vue';
   import pApi from '@/api/pay';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogPayType',
@@ -46,17 +99,62 @@
         form: {
           qrcode: '',
           serialNo: '',
+          toAdvanceProductId: '',
+          oddSerialNo: '',
+          refundAvailableAmount: '',
         },
         dialogVisible: false, // 用于在支付方式组件监听show字段
+        toAdvanceProductList: [],
+        oddSerialNoList: [],
       };
+    },
+    computed: {
+      overAmount() {
+        return this.form.payChannel === 'DEDUCT'
+          ? Number(this.form.refundAvailableAmount) > Number(this.form.inputTotal)
+          : Number(this.form.inputTotal) > Number(this.form.amountTotalPending);
+      },
+    },
+    watch: {
+      'form.payChannel': {
+        async handler(val) {
+          if (val === 'DEDUCT') {
+            const { projectId, chargeObjectId, chargeObjectType } = this.form;
+            const { data: oddSerialNoList } = await Api.baseApi(
+              { projectId, chargeObjectId, chargeObjectType },
+              'listRefundingOdd'
+            );
+            this.oddSerialNoList = oddSerialNoList;
+            const { no: oddSerialNo, restAmount: refundAvailableAmount } = oddSerialNoList[0];
+            this.form.oddSerialNo = oddSerialNo;
+            this.form.refundAvailableAmount = refundAvailableAmount;
+          } else {
+            this.form.oddSerialNo = '';
+          }
+        },
+      },
     },
     created() {
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
+        if (this.overAmount) {
+          this.toAdvanceProductList = [];
+          this.form.multipleTable.forEach((item) => {
+            item.detailList.forEach(({ isCheckBasic, isCheckPenalty, productId, productName }) => {
+              if (!this.toAdvanceProductList.find((i) => i.value === productId) && (isCheckBasic || isCheckPenalty)) {
+                this.toAdvanceProductList.push({ value: productId, label: productName });
+              }
+            });
+          });
+        }
       });
     },
     methods: {
+      oddSerialNoChange(v) {
+        const { restAmount: refundAvailableAmount } = this.oddSerialNoList.find((i) => i.no === v);
+        this.form.refundAvailableAmount = refundAvailableAmount;
+      },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
@@ -79,7 +177,10 @@
       // 支付
       async createQr() {
         // 支付金额
-        this.form.amount = this.form.amountTotalPending;
+        this.form.amount =
+          this.form.payChannel === 'DEDUCT'
+            ? Math.min(Number(this.form.inputTotal), Number(this.form.refundAvailableAmount))
+            : this.form.inputTotal;
         // 支付流水号
         this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
@@ -122,6 +223,8 @@
             chargeChannel: 'WEB',
             remark: this.form.remark,
             payAmount: this.form.amount, // 支付金额
+            toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
+            oddSerialNo: this.form.oddSerialNo, // 零星收款单号
           },
           'basicCharge'
         );
@@ -129,3 +232,27 @@
     },
   };
 </script>
+<style scoped>
+  .dialog {
+    position: relative;
+    margin-top: 15px;
+    padding: 5px 10px;
+    line-height: 1.5;
+    background: rgba(234, 241, 249);
+    color: #666;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .dialog::before {
+    content: '';
+    position: absolute;
+    border: 8px solid;
+    border-color: transparent transparent rgba(234, 241, 249) transparent;
+    left: 12px;
+    top: -14px;
+  }
+  .colorPrimary {
+    color: #2d73da;
+  }
+</style>
