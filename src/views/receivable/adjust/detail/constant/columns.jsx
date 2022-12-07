@@ -2,6 +2,13 @@ import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
+    label: '应收调整编码',
+    prop: 'receivableAdjustNo',
+    width: 150,
+    fixed: 'left',
+    showOverflowTooltip: true,
+  },
+  {
     label: '物业项目',
     prop: 'projectName',
     fixed: 'left',

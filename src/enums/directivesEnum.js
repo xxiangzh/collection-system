@@ -262,4 +262,8 @@ export default {
     // 作废/删除
     directives: [{ name: 'permission', value: 'CANCEL' }],
   },
+  transferOtherRoom: {
+    // 转其他房间
+    directives: [{ name: 'permission', value: 'TRANFER_OTHER_ROOM' }],
+  },
 };

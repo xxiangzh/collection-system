@@ -1,4 +1,4 @@
-import { mapActions, mapState } from 'vuex';
+import { mapActions } from 'vuex';
 import { Loading } from 'element-ui';
 import dayjs from 'dayjs';
 import { useProject } from '@/hooks/event/useProject';
@@ -7,6 +7,7 @@ import { RULES, BTN_LIST } from '../constant/fields.jsx';
 import Api from '../service';
 import pApi from '@/api/pay';
 import { setPay } from '@/api/common';
+import { parkCollectionTypes } from '@/enums/commonEnum';
 
 function getPayMonthNum() {
   const data = [];
@@ -28,7 +29,7 @@ export default {
         parkProduct: [], // 停车收费项
         parkSpace: {}, // 车场
         payMonthNum: getPayMonthNum(),
-        businessCodeNum: [],
+        businessTypeList: parkCollectionTypes,
       },
       formData: {
         ref: null,
@@ -38,14 +39,6 @@ export default {
       },
       qrLoading: false,
     };
-  },
-  computed: {
-    ...mapState({
-      businessCodeEnums: (state) => state.dictionary.businessCodeEnums,
-    }),
-  },
-  created() {
-    this.listTypeInfo.businessCodeNum = this.businessCodeEnums;
   },
   methods: {
     ...mapActions('selects', ['getSelectData']),

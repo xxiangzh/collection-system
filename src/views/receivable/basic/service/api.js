@@ -33,11 +33,13 @@ const urls = {
   paymentNoticePush: 'receivable/overview/normal/paymentnoticepush',
   withdraw: 'chr/advanceaccount/withdraw',
   transfer: 'chr/advanceaccount/transfer',
+  transferOtherRoom: 'chr/advanceaccount/crossRoomTransfer',
   supplementCreate: 'receivable/supplement-create',
   futureCreate: 'receivable/future-create',
   isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
   getRecoil: 'getRecoil',
   customerList: 'psn/customer/list',
+  listByCustomer: '/spc/space/listByCustomer',
 };
 
 // 需要请求上次请求的接口集合

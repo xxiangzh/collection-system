@@ -11,6 +11,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { collectionTypes } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -19,6 +20,7 @@
         listTypeInfo: {
           paywayList: [],
           approveList: [],
+          collectList: collectionTypes,
         },
         formData: {
           ref: null,
@@ -86,7 +88,7 @@
             },
             {
               label: '收款类型',
-              value: 'businessCode',
+              value: 'businessType',
               type: 'select',
               list: 'collectList',
               hidden: true,
@@ -110,18 +112,10 @@
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':
-            // if (!val) {
-            //   this.$set(this.formData.data, 'chargeTimeStart', undefined);
-            //   this.$set(this.formData.data, 'chargeTimeEnd', undefined);
-            //   return;
-            // }
-            // this.$set(this.formData.data, 'chargeTimeStart', val[0]);
-            // this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
             if (!val) {
               this.$refs.search.formData.data.chargeTimeStart = undefined;
               this.$refs.search.formData.data.chargeTimeEnd = undefined;
             } else {
-              // const [createStartTime, createEndTime] = val || [];
               this.$refs.search.formData.data.chargeTimeStart = val[0];
               this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
@@ -135,7 +129,6 @@
           apiName: 'paywayList',
           alias: { label: 'name', value: 'code' },
         });
-        this.listTypeInfo.collectList = await useDictionary('CHBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
