@@ -6,7 +6,7 @@ export const sendObj = (name, val) => {
 
 export const COLUMNS = [
   {
-    label: '编码',
+    label: '应收明细编码',
     prop: 'no',
     width: 150,
     showOverflowTooltip: true,

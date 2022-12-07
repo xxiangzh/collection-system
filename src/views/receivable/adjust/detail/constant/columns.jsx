@@ -2,7 +2,7 @@ import { formatTime } from '@/utils/util.js';
 
 export const COLUMNS = [
   {
-    label: '编码',
+    label: '应收调整编码',
     prop: 'receivableAdjustNo',
     width: 150,
     fixed: 'left',

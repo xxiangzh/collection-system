@@ -15,7 +15,7 @@ export default {
       minWidth: 50,
     },
     {
-      label: '编码',
+      label: '违约金明细编码',
       prop: 'penalCode',
       width: 150,
       fixed: 'left',
