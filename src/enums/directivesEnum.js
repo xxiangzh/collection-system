@@ -158,6 +158,10 @@ export default {
     // 红冲
     directives: [{ name: 'permission', value: 'RED' }],
   },
+  cancelRed: {
+    // 取消红冲
+    directives: [{ name: 'permission', value: 'CANCEL_RED' }],
+  },
   refund: {
     // 退款
     directives: [{ name: 'permission', value: 'REFUND' }],
@@ -253,6 +257,10 @@ export default {
   refundInvoicing: {
     // 查看退款收据
     directives: [{ name: 'permission', value: 'REFUND_INVOICING' }],
+  },
+  cancel: {
+    // 作废/删除
+    directives: [{ name: 'permission', value: 'CANCEL' }],
   },
   transferOtherRoom: {
     // 转其他房间

@@ -14,7 +14,9 @@
       :dialogData="dialogInvoicingData.data"
     ></dialog-Invoicing>
     <dialog-voucher v-if="dialogVoucher.show" v-model="dialogVoucher.show" :updateRow="dialogVoucher.data"></dialog-voucher>
-    <DialogRed v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialog-red-new v-if="dialogNewRedData.show" v-model="dialogNewRedData.show" :dialogData="dialogNewRedData" />
+    <dialog-cancel-red v-if="dialogCancelRedData.show" v-model="dialogCancelRedData.show" :dialogData="dialogCancelRedData" />
   </div>
 </template>
 
@@ -29,6 +31,8 @@
   import DialogCheck from './component/DialogCheck.vue';
   import DialogVoucher from './component/DialogVoucher.vue';
   import DialogRed from './component/DialogRed.vue';
+  import DialogRedNew from './component/DialogRedNew.vue';
+  import DialogCancelRed from './component/DialogCancelRed.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
 
   export default {
@@ -43,6 +47,8 @@
       DialogInvoicing,
       DialogVoucher,
       DialogRed,
+      DialogRedNew,
+      DialogCancelRed,
     },
     data() {
       return {
@@ -65,6 +71,14 @@
           data: {},
         },
         dialogVoucher: {
+          show: false,
+          data: {},
+        },
+        dialogNewRedData: {
+          show: false,
+          data: {},
+        },
+        dialogCancelRedData: {
           show: false,
           data: {},
         },
@@ -106,10 +120,34 @@
             };
             break;
           case 'red':
-            this.dialogRedData = {
+            if (value.chargeBusinessType === 'ODD') {
+              this.dialogRedData = {
+                data: value,
+                show: true,
+                title: '红冲确认',
+              };
+            } else {
+              this.dialogNewRedData = {
+                data: value,
+                show: true,
+                title: '红冲确认',
+                type: 'redHedgePage',
+              };
+            }
+            break;
+          case 'cancel':
+            this.dialogNewRedData = {
               data: value,
               show: true,
-              title: '红冲确认',
+              title: '作废',
+              type: 'invalidPage',
+            };
+            break;
+          case 'cancelRed':
+            this.dialogCancelRedData = {
+              data: value,
+              show: true,
+              title: '取消红冲',
             };
             break;
           case 'examineBatch':

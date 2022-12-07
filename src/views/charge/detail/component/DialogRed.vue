@@ -21,7 +21,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { handleRed } from '../service/interactors';
+  import { handleSave } from '../service/interactors';
 
   export default {
     name: '',
@@ -43,16 +43,18 @@
           case 'save':
             try {
               this.$set(this.dialogData.data, 'disabledRed', true);
-              await handleRed({
-                ...this.form,
-                serialNo: this.dialogData.data.no,
-                type: 'REDHEDGE',
-              });
+              await handleSave(
+                {
+                  ...this.form,
+                  serialNo: this.dialogData.data.no,
+                  type: 'REDHEDGE',
+                },
+                'set-red'
+              );
               this.handleClick('cancel');
               this.getTableData();
             } catch (error) {
               this.$set(this.dialogData.data, 'disabledRed', undefined);
-              console.log(error);
             } finally {
               this.$set(this.dialogData.data, 'disabledRed', undefined);
             }

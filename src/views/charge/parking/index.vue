@@ -13,6 +13,7 @@
     <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
   </div>
 </template>
 
@@ -29,7 +30,7 @@
   import DialogRefund from './component/DialogRefund.vue';
   import DialogInvoicing from './component/DialogInvoicing.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
-  import { setRed } from '@/api/common';
+  import DialogRed from '../detail/component/DialogRed.vue';
 
   export default {
     name: 'chargeDetail',
@@ -45,6 +46,7 @@
       DialogRefund,
       DialogInvoicing,
       DialogRefundPreview,
+      DialogRed,
     },
     data() {
       return {
@@ -81,6 +83,10 @@
         previewData: {
           show: false,
         },
+        dialogRedData: {
+          show: false,
+          data: {},
+        },
       };
     },
     methods: {
@@ -103,31 +109,11 @@
             };
             break;
           case 'red':
-            this.$confirm('确定将该数据红冲处理？', '红冲确认', {
-              customClass: 'danger-msg',
-              center: true,
-              beforeClose: async (act, instance, done) => {
-                if (act === 'confirm') {
-                  instance.confirmButtonLoading = true;
-                  try {
-                    this.$set(value, 'disabledRed', true);
-                    await setRed({
-                      serialNo: value.no,
-                      type: 'REDHEDGE',
-                    });
-                    this.getTableData();
-                  } finally {
-                    this.$set(value, 'disabledRed', undefined);
-                    instance.confirmButtonLoading = false;
-                  }
-                  done();
-                  instance.confirmButtonLoading = false;
-                } else {
-                  done();
-                  instance.confirmButtonLoading = false;
-                }
-              },
-            });
+            this.dialogRedData = {
+              data: value,
+              show: true,
+              title: '红冲确认',
+            };
             break;
           case 'examineBatch':
             if (this.dialogCheckData.data?.length === 0) {

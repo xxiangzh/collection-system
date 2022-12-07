@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base, core } = service;
 
 const urls = {
-  'set-red': 'chr/charge/redHedge',
+  'set-red': 'chr/redHedgePageOther',
   'charge-detail': 'chr/charge/getChargeDetails',
   'create-receipt': 'chr/receipt/create',
   // 'customer-list': 'chr/invoice/customer/list',
@@ -12,6 +12,12 @@ const urls = {
   'charge-list': 'chr/invoice/charge/list',
   kplogin: 'chr/aisino/kplogin',
   'voucher-issue': 'chr/aisino/invoice/issue',
+  redHedgePage: 'chr/redHedgePage',
+  redHedgeConfirm: 'chr/redHedgeConfirm',
+  invalidPage: 'chr/invalidPage',
+  invalidConfirm: 'chr/invalidConfirm',
+  cancelRedHedgePage: 'chr/cancelRedHedgePage',
+  cancelRedHedgeConfirm: 'chr/cancelRedHedgeConfirm',
 };
 
 export default {
