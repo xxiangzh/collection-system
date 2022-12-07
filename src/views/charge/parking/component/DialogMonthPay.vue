@@ -55,7 +55,7 @@
         dialogVisible: true,
         form: {
           chargeObjectType: 'CARCARD',
-          businessCode: '100402',
+          businessType: 'CAR_CARD',
           isParking: false,
           qrcode: '',
           remark: '',
