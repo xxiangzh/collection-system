@@ -30,7 +30,7 @@
           <div>
             提示: 转入未退金额
             <span class="colorPrimary">{{ form.refundAvailableAmount }}</span>
-            元, 中核销欠款金额为
+            元中核销欠款金额为
             <span class="colorPrimary">{{ form.inputTotal }}</span>
             元, 剩余
             <span class="colorPrimary">
