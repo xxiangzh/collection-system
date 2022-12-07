@@ -68,7 +68,7 @@
     display: flex;
     margin-bottom: 14px;
     ::v-deep.el-input.el-input--small {
-      width: 240px;
+      width: 220px;
     }
     .li_left {
       display: flex;
@@ -97,9 +97,10 @@
     .li_right {
       width: 100%;
       display: flex;
-      justify-content: space-between;
+      // justify-content: space-between;
       .li_right_right {
         display: flex;
+        margin-left: 20px;
         .amount_label {
           display: flex;
           align-items: center;
