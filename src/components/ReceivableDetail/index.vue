@@ -49,12 +49,16 @@
                 <el-radio label="ALL">全部</el-radio>
                 <el-radio
                   label="BASE"
-                  :disabled="configRules.penalRule === 'MUST' || disabledRange === 'Basic' || disabledRange === 'Both'"
+                  :disabled="
+                    (configRules && configRules.penalRule === 'MUST') || disabledRange === 'Basic' || disabledRange === 'Both'
+                  "
                   >全部基本费</el-radio
                 >
                 <el-radio
                   label="PENAL"
-                  :disabled="configRules.productRule === 'ALL' || disabledRange === 'Penalty' || disabledRange === 'Both'"
+                  :disabled="
+                    (configRules && configRules.productRule === 'ALL') || disabledRange === 'Penalty' || disabledRange === 'Both'
+                  "
                   >全部违约金</el-radio
                 >
                 <el-radio label="CUSTOM">自定义</el-radio>
@@ -146,7 +150,11 @@
     data() {
       return {
         loading: false,
-        configRules: {},
+        configRules: {
+          monthRule: '',
+          penalRule: '',
+          productRule: '',
+        },
         dData: {},
         formData: {
           ref: null,
@@ -248,7 +256,6 @@
       'dialogData.show': {
         async handler(val) {
           if (val) {
-            // monthRule, penalRule, productRule
             const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
             this.configRules = configRules;
           }
