@@ -317,3 +317,10 @@ body {
 .el-cascader-menu__list.is-empty {
   min-height: 40px;
 }
+
+.text-ellipsis {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -40,8 +40,8 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (['100401', '200201', '100201'].includes(`${row.businessCode}`)) {
-          // 车场账单/多经预收/多经账单 不展示弹窗
+        if (['MULTI'].includes(`${row.chargeBusinessType}`)) {
+          // 多经预收/多经账单 不展示弹窗
           return <span>{row.customerName}</span>;
         }
         return (
@@ -53,7 +53,7 @@ export default {
               </el-table>
             ) : null}
 
-            <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+            <el-button slot="reference" type="text" style={{ color: '#5D5F64' }} class="text-ellipsis">
               {row.customerName}
               {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
             </el-button>
@@ -92,6 +92,12 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.no || '-'}</span>,
+    },
+    {
+      label: '原单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.sourceSerialNo || '-'}</span>,
     },
     {
       label: '收款人',
@@ -150,12 +156,7 @@ export default {
             >
               审核
             </el-button>
-            <el-button
-              type="text"
-              size="medium"
-              {...vm.directives.detail}
-              on-click={() => vm.$emit('action', 'detail', row)}
-            >
+            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
             <el-dropdown style="margin-left: 10px">
