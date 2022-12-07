@@ -6,6 +6,12 @@ export const sendObj = (name, val) => {
 
 export const COLUMNS = [
   {
+    label: '编码',
+    prop: 'no',
+    width: 150,
+    showOverflowTooltip: true,
+  },
+  {
     label: '物业项目',
     prop: 'projectName',
     width: 180,

@@ -15,6 +15,13 @@ export default {
       minWidth: 50,
     },
     {
+      label: '编码',
+      prop: 'penalCode',
+      width: 150,
+      fixed: 'left',
+      showOverflowTooltip: true,
+    },
+    {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
