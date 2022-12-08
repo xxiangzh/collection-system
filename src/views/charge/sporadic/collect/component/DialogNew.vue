@@ -428,6 +428,7 @@
             remark: el.remark,
             productId: el.productId,
             productRuleId: el.productRuleId,
+            price: el.price,
           };
         });
         const requestParam = await pApi.pay(
