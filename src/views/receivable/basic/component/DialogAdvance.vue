@@ -569,9 +569,10 @@
         this.currentDialogType = type;
         this.dialogVisibleRefund = true;
         this.$set(this.formData, 'fieldList', FIELD_LIST_REFUND[`${type}FieldList`]);
-        this.formData.data.accountId = this.currentRow.accountId;
-        this.formData.data.balance = this.currentRow.balance;
-        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.currentRow.accountId);
+        const currentObj = this.listTypeInfoList.accountIdList.find((i) => i.accountId === this.currentRow.accountId);
+        this.formData.data.accountId = currentObj ? this.currentRow.accountId : this.listTypeInfoList.accountIdList[0].accountId;
+        this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
         if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
         }
@@ -587,11 +588,11 @@
           );
           this.listTypeInfoList.chargeObjList = await Promise.all(
             chargeObjList
-              .filter((i) => i.sourceId !== this.updateRow.chargeObjectId && i.type !== this.updateRow.chargeObjectType)
+              .filter((i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType)
               .map(async (i) => {
                 const res = await fetch(
                   {
-                    chargeObjectId: i.sourceId,
+                    chargeObjectId: `${i.sourceId}`,
                     chargeObjectType: i.type,
                     projectId: i.projectId,
                   },
@@ -639,7 +640,7 @@
             }
           });
           this.formData.data.chargeObjTableData = this.formData.data.chargeObjTableData.filter(
-            (item) => !DELARR.find((it) => item.chargeObjectId === it.sourceId && item.chargeObjectType === it.type)
+            (item) => !DELARR.find((it) => `${item.chargeObjectId}` === `${it.sourceId}` && item.chargeObjectType === it.type)
           );
         }
         this.formData.data.chargeObj = items;

@@ -60,18 +60,8 @@
                     min={0}
                     precision={2}
                     controls={false}
-                    onInput={(val) => {
-                      let total = 0;
-                      this.data.advanceAccountList.forEach((item) => {
-                        if (item.productRedHedgeAmount) {
-                          total = this.Big(total).plus(item.productRedHedgeAmount).toNumber();
-                        }
-                      });
-                      if (total > this.data.redHedgeAccountAmount) {
-                        this.$message.warning('总输入金额已超出总冲减预收金额');
-                      }
-                      this.$set(row, column.property, total > this.data.redHedgeAccountAmount ? 0 : val);
-                    }}
+                    disabled={!row[column.property] && row.disabled}
+                    onInput={(val) => this.calculateAmount(row, column, val)}
                   />
                 </div>
               );
@@ -79,6 +69,7 @@
           },
         ],
         data: {},
+        total: 0,
       };
     },
     async created() {
@@ -86,19 +77,41 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      calculateAmount(row, column, val) {
+        this.total = 0;
+        const { advanceAccountList, redHedgeAccountAmount } = this.data;
+        advanceAccountList.forEach((item) => {
+          if (item.productRedHedgeAmount) {
+            this.total = this.Big(this.total).plus(item.productRedHedgeAmount).toNumber();
+          }
+        });
+        const diff = this.Big(redHedgeAccountAmount).minus(this.total).toNumber();
+        if (diff > 0) {
+          this.data.advanceAccountList = advanceAccountList.map((item) => {
+            item.disabled = false;
+            return item;
+          });
+          this.$set(row, column.property, val);
+        } else {
+          this.data.advanceAccountList = advanceAccountList.map((item) => {
+            item.disabled = true;
+            return item;
+          });
+          this.$set(row, column.property, val ? this.Big(diff).plus(val).toNumber() : val);
+          this.total = redHedgeAccountAmount;
+        }
+      },
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
           case 'save':
             const advanceAccountList = [];
-            let total = 0;
             this.data.advanceAccountList.forEach((item) => {
               if (item.productRedHedgeAmount && item.productRedHedgeAmount > 0) {
                 advanceAccountList.push({ productId: item.productId, productRedHedgeAmount: item.productRedHedgeAmount });
-                total = this.Big(total).plus(item.productRedHedgeAmount).toNumber();
               }
             });
-            if (total !== this.data.redHedgeAccountAmount) {
+            if (this.total !== this.data.redHedgeAccountAmount) {
               this.$message.warning('总输入金额不等于总冲减预收金额');
               return;
             }

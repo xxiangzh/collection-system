@@ -343,7 +343,7 @@ export const COLUMNS_CANCEL = [
   },
   {
     label: '欠费金额',
-    prop: 'orderLinePayAmount',
+    prop: 'orderLineBalanceAmount',
     showOverflowTooltip: true,
   },
   {

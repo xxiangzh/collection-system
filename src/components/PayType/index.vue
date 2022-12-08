@@ -3,7 +3,12 @@
     <el-select :value="form.payChannel" @input="(val) => $set(form, 'payChannel', val)" placeholder="请选择" style="width: 100%">
       <el-option v-for="item in channelList" :key="item.value" :label="item.label" :value="item.value" />
     </el-select>
-    <div class="pay-scan-img" v-loading="qrLoading" v-if="showCode && form.payChannel === 'ONLINE_PAY' && form.qrcode">
+    <div
+      class="pay-scan-img"
+      :style="codeStyle"
+      v-loading="qrLoading"
+      v-if="showCode && form.payChannel === 'ONLINE_PAY' && form.qrcode"
+    >
       <vue-qr :text="form.qrcode" :size="180" />
     </div>
   </div>
@@ -42,6 +47,10 @@
         // 是否显示二维码，如果不显示二维码的话就和其他一致
         type: Boolean,
         default: true,
+      },
+      codeStyle: {
+        type: String,
+        default: '',
       },
     },
     components: {

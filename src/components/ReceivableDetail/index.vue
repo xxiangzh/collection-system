@@ -10,7 +10,7 @@
       width="95%"
       top="30px"
     >
-      <div>
+      <div v-loading="loading">
         <div class="project mb-15 flex-between">
           <div>{{ dialogData.data.projectName }}-{{ dialogData.data.chargeObjectName || dialogData.data.contractName }}</div>
         </div>
@@ -29,8 +29,15 @@
         <collect-table
           ref="collectTableRef"
           :tableData="tableData"
+          :columns="tableColumns"
           :loading="loading"
-          @checkedAmount="(val) => (amountTotalPending = val)"
+          :configRules="configRules"
+          @checkedAmount="
+            (val) => {
+              amountTotalPending = val;
+              inputTotal = val;
+            }
+          "
           @handleCheckedRow="(row) => (multipleTable = row)"
           v-bind="$attrs"
           v-on="$listeners"
@@ -41,8 +48,20 @@
             <div>
               <el-radio-group v-model="payRange" @change="handlePayRange">
                 <el-radio label="ALL">全部</el-radio>
-                <el-radio label="BASE" :disabled="disabledRange === 'Basic' || disabledRange === 'Both'">全部基本费</el-radio>
-                <el-radio label="PENAL" :disabled="disabledRange === 'Penalty' || disabledRange === 'Both'">全部违约金</el-radio>
+                <el-radio
+                  label="BASE"
+                  :disabled="
+                    (configRules && configRules.penalRule === 'MUST') || disabledRange === 'Basic' || disabledRange === 'Both'
+                  "
+                  >全部基本费</el-radio
+                >
+                <el-radio
+                  label="PENAL"
+                  :disabled="
+                    (configRules && configRules.productRule === 'ALL') || disabledRange === 'Penalty' || disabledRange === 'Both'
+                  "
+                  >全部违约金</el-radio
+                >
                 <el-radio label="CUSTOM">自定义</el-radio>
               </el-radio-group>
             </div>
@@ -50,17 +69,26 @@
               <ul class="dialogReceivableDetail-amount">
                 <li>
                   合计：
-                  <span>{{ amountTotalPending }}</span>
-                  元
+                  <el-input-number
+                    v-if="payRange === 'CUSTOM'"
+                    :controls="false"
+                    :min="amountTotalPending"
+                    v-inputLimit="{ limit: 2, type: '+' }"
+                    v-model="inputTotal"
+                    size="mini"
+                    class="append_unit"
+                    data-unit="元"
+                  />
+                  <template v-else>
+                    <span>{{ amountTotalPending }}</span>
+                    元
+                  </template>
                 </li>
               </ul>
             </div>
           </div>
           <div>
-            <el-button v-if="hideOperate" type="primary" :disabled="amountTotalPending < 0" @click="handleConfirm"
-              >确认</el-button
-            >
-            <el-button v-else type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
+            <el-button type="primary" @click="handlePay" :disabled="inputTotal <= 0 || amountTotalPending <= 0">收费</el-button>
           </div>
         </div>
       </div>
@@ -96,6 +124,7 @@
   import Api from './service/api';
 
   import CollectTable from '@/components/CollectTable/index.vue';
+  import { columns } from '@/components/CollectTable/columns.jsx';
   import DialogAdjustReduce from './component/DialogAdjustReduce.vue';
   import DialogPayType from './component/DialogPayType.vue';
 
@@ -114,10 +143,6 @@
           return {};
         },
       },
-      hideOperate: {
-        type: Boolean,
-        default: false,
-      },
     },
     components: {
       CollectTable,
@@ -127,6 +152,12 @@
     data() {
       return {
         loading: false,
+        configRules: {
+          monthRule: '',
+          penalRule: '',
+          productRule: '',
+        },
+        tableColumns: [],
         dData: {},
         formData: {
           ref: null,
@@ -170,11 +201,12 @@
         },
         tableData: [],
         amountTotalPending: 0, // 待支付(总金额)
+        inputTotal: 0, // 自定义输入
         accountPayRequestParam: null,
         multipleTable: [],
         basicCheckedList: [], // 基本费勾选的数据
         penalCheckedList: [], // 违约金勾选的数据
-        payRange: 'ALL', // 支付范围
+        payRange: '', // 支付范围
 
         // 调整和减免
         dialogAdjustReduceData: {
@@ -221,6 +253,36 @@
         } else {
           return '';
         }
+      },
+    },
+    watch: {
+      'dialogData.show': {
+        async handler(val) {
+          if (val) {
+            const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
+            this.configRules = configRules;
+            this.tableColumns = columns.map((i) => {
+              let newItem = i;
+              // 月份规则为 全选 时，禁用左边选择
+              if (i.type === 'selection') {
+                newItem =
+                  this.configRules?.monthRule === 'ALL'
+                    ? {
+                        type: '',
+                        width: 50,
+                        render: () => {
+                          return <el-checkbox checked disabled />;
+                        },
+                        renderHeader: () => {
+                          return <el-checkbox checked disabled />;
+                        },
+                      }
+                    : i;
+              }
+              return newItem;
+            });
+          }
+        },
       },
     },
     methods: {
@@ -298,7 +360,6 @@
                   item.isCheckBasic = true;
                   break;
                 case 'PENAL':
-                case 'CUSTOM':
                   item.isCheckBasic = false;
                   break;
                 default:
@@ -312,7 +373,6 @@
                   item.isCheckPenalty = this.getFeeStatusStr(item.penalPayingAmount, item.penalAmount, 'status') !== 'success';
                   break;
                 case 'BASE':
-                case 'CUSTOM':
                   item.isCheckPenalty = false;
                   break;
                 default:
@@ -467,6 +527,7 @@
           show: true,
           data: {
             amountTotalPending: this.amountTotalPending,
+            inputTotal: this.inputTotal,
             ...this.dData,
             accountPayRequestParam: this.accountPayRequestParam,
             payRange: this.payRange,
@@ -475,16 +536,6 @@
             multipleTable: this.multipleTable,
           },
         };
-      },
-      // 点击确认
-      handleConfirm() {
-        const { payOrders, payPenals } = this.handleTableData();
-        this.$emit('confirm', {
-          payOrders,
-          payPenals,
-          amountTotalPending: this.amountTotalPending,
-        });
-        this.$set(this.dialogData, 'show', false);
       },
 
       // 请求之后刷新弹窗
@@ -528,6 +579,7 @@
       closeDialog() {
         this.formData.ref.resetFields();
         this.$set(this.dialogData, 'show', false);
+        this.payRange = '';
       },
     },
   };

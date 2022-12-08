@@ -10,7 +10,7 @@
     :monthRangeObj="{
       show: true,
       field: ['receivableMonthStart', 'receivableMonthEnd'],
-      title: '调整金额',
+      title: '应收月份',
     }"
   />
 </template>

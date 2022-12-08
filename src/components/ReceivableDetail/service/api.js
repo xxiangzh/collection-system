@@ -12,6 +12,10 @@ const urls = {
   multiDetail: 'contract/common/overView2/contractOverViewDetail',
   // 常规收费详情
   basicDetail: 'receivable/overview/bill',
+  // 根据物业项目ID获取收费明细配置接口
+  getConfigByProjectId: 'config/charge/bill/getByProjectId',
+  // 获取零星收款单号列表
+  listRefundingOdd: 'chr/charge/listRefundingOdd',
 };
 
 export default {
