@@ -2,7 +2,7 @@
   <el-row>
     <el-col :span="10">
       <elm-table
-        :columns="tableColumns"
+        :columns="columns"
         :data="tableData"
         highlight-current-row
         :showPagination="false"
@@ -56,7 +56,6 @@
         activeRow: {}, // 左侧表格高亮行
         multipleTable: [], // 左侧表格选择行
         initFlag: false,
-        tableColumns: [],
       };
     },
 
@@ -81,28 +80,6 @@
       },
       activeRow(val) {
         sendObj('_activeRow', val);
-      },
-      configRules() {
-        this.tableColumns = this.columns.map((i) => {
-          let newItem = i;
-          // 月份规则为 全选 时，禁用左边选择
-          if (i.type === 'selection') {
-            newItem =
-              this.configRules?.monthRule === 'ALL'
-                ? {
-                    type: '',
-                    width: 50,
-                    render: (h) => {
-                      return <el-checkbox checked disabled />;
-                    },
-                    renderHeader: (h) => {
-                      return <el-checkbox checked disabled />;
-                    },
-                  }
-                : i;
-          }
-          return newItem;
-        });
       },
     },
 

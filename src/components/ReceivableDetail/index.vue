@@ -29,6 +29,7 @@
         <collect-table
           ref="collectTableRef"
           :tableData="tableData"
+          :columns="tableColumns"
           :loading="loading"
           :configRules="configRules"
           @checkedAmount="
@@ -123,6 +124,7 @@
   import Api from './service/api';
 
   import CollectTable from '@/components/CollectTable/index.vue';
+  import { columns } from '@/components/CollectTable/columns.jsx';
   import DialogAdjustReduce from './component/DialogAdjustReduce.vue';
   import DialogPayType from './component/DialogPayType.vue';
 
@@ -155,6 +157,7 @@
           penalRule: '',
           productRule: '',
         },
+        tableColumns: [],
         dData: {},
         formData: {
           ref: null,
@@ -258,6 +261,26 @@
           if (val) {
             const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
             this.configRules = configRules;
+            this.tableColumns = columns.map((i) => {
+              let newItem = i;
+              // 月份规则为 全选 时，禁用左边选择
+              if (i.type === 'selection') {
+                newItem =
+                  this.configRules?.monthRule === 'ALL'
+                    ? {
+                        type: '',
+                        width: 50,
+                        render: (h) => {
+                          return <el-checkbox checked disabled />;
+                        },
+                        renderHeader: (h) => {
+                          return <el-checkbox checked disabled />;
+                        },
+                      }
+                    : i;
+              }
+              return newItem;
+            });
           }
         },
       },
