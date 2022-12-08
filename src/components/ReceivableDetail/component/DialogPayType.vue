@@ -74,7 +74,7 @@
       </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
-      <el-button type="primary" @click="handleClick('save')" :disabled="!form.inputTotal" v-preventReClick>确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="!saveDisabled" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -114,6 +114,18 @@
           ? Number(this.form.refundAvailableAmount) > Number(this.form.inputTotal)
           : Number(this.form.inputTotal) > Number(this.form.amountTotalPending);
       },
+      saveDisabled() {
+        let result = true;
+        if (this.form.payChannel === 'DEDUCT') {
+          result = Boolean(`${this.form.oddSerialNo}`);
+          if (!result) return result;
+        }
+        if (this.overAmount) {
+          result = Boolean(`${this.form.toAdvanceProductId}`);
+          if (!result) return result;
+        }
+        return result;
+      },
     },
     watch: {
       'form.payChannel': {
@@ -125,7 +137,7 @@
               'listRefundingOdd'
             );
             this.oddSerialNoList = oddSerialNoList;
-            this.form.oddSerialNo = oddSerialNoList?.[0]?.no;
+            this.form.oddSerialNo = oddSerialNoList?.[0]?.no || '';
             this.form.refundAvailableAmount = oddSerialNoList?.[0]?.restAmount;
           } else {
             this.form.oddSerialNo = '';
@@ -181,8 +193,10 @@
           this.form.payChannel === 'DEDUCT'
             ? Math.min(Number(this.form.inputTotal), Number(this.form.refundAvailableAmount))
             : this.form.inputTotal;
+        // 预缴费请求参数
+        const requestParam = await this.createBill();
         // 支付流水号
-        this.form.serialNo = this.form.accountPayRequestParam?.payRequestParam?.serialNo;
+        this.form.serialNo = requestParam.accountPayRequestParam?.payRequestParam?.serialNo;
         // 支付二维码
         this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
         // 存储支付参数-移动端使用
@@ -196,19 +210,14 @@
               chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
               customerName: this.form.customerName, // 客户名称
             },
-            requestParam: {
-              isPayPenal: true, // 是否勾选总违约金
-              amount: this.form.amount, // 支付金额
-              accountPayRequestParam: this.form.accountPayRequestParam, // 支付参数，由后台返回
-              // list: this.form.list, // 选中的账单
-            },
+            requestParam,
             chargeType: '物业缴费', // 页面title
           },
         });
       },
       // 现金支付
       async createBill() {
-        await pApi.pay(
+        const requestParam = await pApi.pay(
           {
             chargeObjectId: this.form.chargeObjectId,
             chargeObjectType: this.form.chargeObjectType,
@@ -225,9 +234,11 @@
             payAmount: this.form.amount, // 支付金额
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号
+            contractNo: this.form.contractNo,
           },
           'basicCharge'
         );
+        return requestParam;
       },
     },
   };
