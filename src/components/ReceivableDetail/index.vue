@@ -72,8 +72,7 @@
                   <el-input-number
                     v-if="payRange === 'CUSTOM'"
                     :controls="false"
-                    :min="amountTotalPending"
-                    v-inputLimit="{ limit: 2, type: '+' }"
+                    v-inputLimit="{ limit: 2, type: '+', min: 0 }"
                     v-model="inputTotal"
                     size="mini"
                     class="append_unit"
@@ -491,7 +490,7 @@
           el.detailList.forEach((item) => {
             if (item.isCheckBasic) {
               // PC 端传值
-              payOrders.push(...item.unPayOrderList);
+              payOrders.push(...item.unPayOrderList.map((i) => ({ ...i, productId: item.productId })));
               this.basicCheckedList.push({
                 parentId: el.id,
                 childId: item.productId,

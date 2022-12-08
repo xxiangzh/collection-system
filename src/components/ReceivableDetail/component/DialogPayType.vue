@@ -125,11 +125,21 @@
               'listRefundingOdd'
             );
             this.oddSerialNoList = oddSerialNoList;
-            const { no: oddSerialNo, restAmount: refundAvailableAmount } = oddSerialNoList[0];
-            this.form.oddSerialNo = oddSerialNo;
-            this.form.refundAvailableAmount = refundAvailableAmount;
+            this.form.oddSerialNo = oddSerialNoList?.[0]?.no;
+            this.form.refundAvailableAmount = oddSerialNoList?.[0]?.restAmount;
           } else {
             this.form.oddSerialNo = '';
+          }
+
+          if (this.overAmount) {
+            this.toAdvanceProductList = [];
+            this.form.multipleTable.forEach((item) => {
+              item.detailList.forEach(({ isCheckBasic, isCheckPenalty, productId, productName }) => {
+                if (!this.toAdvanceProductList.find((i) => i.value === productId) && (isCheckBasic || isCheckPenalty)) {
+                  this.toAdvanceProductList.push({ value: productId, label: productName });
+                }
+              });
+            });
           }
         },
       },
@@ -138,16 +148,6 @@
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
-        if (this.overAmount) {
-          this.toAdvanceProductList = [];
-          this.form.multipleTable.forEach((item) => {
-            item.detailList.forEach(({ isCheckBasic, isCheckPenalty, productId, productName }) => {
-              if (!this.toAdvanceProductList.find((i) => i.value === productId) && (isCheckBasic || isCheckPenalty)) {
-                this.toAdvanceProductList.push({ value: productId, label: productName });
-              }
-            });
-          });
-        }
       });
     },
     methods: {
