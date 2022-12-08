@@ -299,6 +299,12 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
+    label: '业务类型',
+    prop: 'businessType',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费月份',
     prop: 'receivableMonth',
     minWidth: 140,
