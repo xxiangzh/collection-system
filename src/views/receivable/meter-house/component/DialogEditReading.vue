@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="480px"
+    :width="form.meterList.length <= 1 ? '450px' : '1000px'"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -13,7 +13,11 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       label-width="130px"
-    />
+    >
+      <template v-slot:form-meterList>
+        <elm-table border :columns="meterListColumns" :data="form.meterList" max-height="336" />
+      </template>
+    </elm-form>
     <span slot="footer">
       <el-button type="primary" @click="handleClick('save')">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -23,7 +27,8 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { sendThis, isOverCost, adjustMeter } from '../service/interactors';
+  import { deepClone } from '@/utils/util';
+  import { sendThis, isOverCost, adjustMeter, getSubMeterList } from '../service/interactors';
 
   export default {
     name: 'DialogEditReading',
@@ -37,6 +42,10 @@
       dialogTitle() {
         return this.updateRow.type === 'editReading' ? '修改上期读数' : '读数调整';
       },
+      isSubMeter() {
+        // 是否分表
+        return this.form.meterList.length > 1;
+      },
     },
     data() {
       return {
@@ -48,6 +57,7 @@
           productName: '',
           priorPeriodReading: undefined,
           priorPeriodReadingNew: undefined,
+          meterList: [],
         },
         formData: {
           ref: null,
@@ -123,14 +133,80 @@
                 placeholder: `请输入修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
               },
             },
+            {
+              label: '仪表',
+              value: 'meterList',
+              type: 'slot',
+              required: true,
+              show: false,
+            },
           ],
         },
+        meterListColumns: [
+          {
+            label: '仪表名称',
+            prop: 'subMeterName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '仪表号',
+            prop: 'subMeterNo',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '上期读数',
+            prop: 'priorPeriodReading',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '本期读数',
+            prop: 'currentPeriodReading',
+            showOverflowTooltip: true,
+          },
+          {
+            label: `修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
+            prop: 'priorPeriodReadingNew',
+            showOverflowTooltip: true,
+            render: (h, { row, column }) => (
+              <el-input-number
+                v-model={row[column.property]}
+                controls={false}
+                clearable={true}
+                precision={2}
+                style={{ width: '100%' }}
+                min={
+                  this.updateRow.type === 'adjustMeter' && (row[column.property] || row[column.property] === 0)
+                    ? Number(row.priorPeriodReading)
+                    : -Infinity
+                }
+                max={
+                  this.updateRow.type === 'editReading' && (row[column.property] || row[column.property] === 0)
+                    ? Number(row.currentPeriodReading)
+                    : Infinity
+                }
+              />
+            ),
+          },
+        ],
       };
     },
 
-    created() {
+    async created() {
       this.form = { ...this.form, ...this.updateRow };
       sendThis(this);
+
+      const meterList = await getSubMeterList(this.form);
+      this.form.meterList = meterList;
+
+      // 根据是否有分表，展示对应内容
+      this.formData.fieldList.forEach((item) => {
+        if (['priorPeriodReading', 'currentPeriodReading', 'priorPeriodReadingNew'].includes(item.value)) {
+          item.show = !this.isSubMeter;
+        }
+        if (['meterList'].includes(item.value)) {
+          item.show = this.isSubMeter;
+        }
+      });
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -142,18 +218,40 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const filterMeterList = this.form.meterList.filter(
+                  (i) => i.priorPeriodReadingNew || i.priorPeriodReadingNew === 0
+                );
+                if (this.isSubMeter && filterMeterList.length === 0) {
+                  this.$message.error('至少输入一个修改读数');
+                  return;
+                }
+                const noMeterListForm = deepClone(this.form);
+                delete noMeterListForm.meterList;
                 const { costWarnThreshold, currentPeriodReading, priorPeriodReadingNew } = this.form;
+                const paramsList = this.isSubMeter
+                  ? filterMeterList.map((i) => ({
+                      ...noMeterListForm,
+                      ...i,
+                    }))
+                  : [noMeterListForm];
                 if (this.updateRow.type === 'editReading') {
-                  const overCostNum = this.Big(currentPeriodReading)
-                    .minus(priorPeriodReadingNew)
-                    .minus(costWarnThreshold)
-                    .toNumber();
-                  isOverCost(overCostNum, costWarnThreshold, () =>
-                    this.updateData({ params: { dataItemList: [{ ...this.form, priorPeriodReading: priorPeriodReadingNew }] } })
+                  const overCostNum =
+                    !this.isSubMeter &&
+                    this.Big(currentPeriodReading).minus(priorPeriodReadingNew).minus(costWarnThreshold).toNumber();
+                  isOverCost(
+                    overCostNum,
+                    costWarnThreshold,
+                    () =>
+                      this.updateData({
+                        params: { dataItemList: paramsList.map((i) => ({ ...i, priorPeriodReading: priorPeriodReadingNew })) },
+                      }),
+                    !this.isSubMeter
                   );
                 } else {
                   try {
-                    await adjustMeter({ ...this.form, currentPeriodReading: priorPeriodReadingNew });
+                    await adjustMeter({
+                      params: { dataItemList: paramsList.map((i) => ({ ...i, currentPeriodReading: priorPeriodReadingNew })) },
+                    });
                     this.$message.success('提交成功');
                     this.handleClick('cancel');
                     await this.getTableData();

@@ -81,6 +81,7 @@ export const FIELD_LIST = [
     type: 'inputNumber',
     event: 'priorPeriodReading',
     required: true,
+    show: false,
     el: {
       precision: 0,
       min: 0,
@@ -95,11 +96,19 @@ export const FIELD_LIST = [
     type: 'inputNumber',
     event: 'currentPeriodReading',
     required: true,
+    show: false,
     el: {
       precision: 0,
       min: 0,
       controls: false,
       placeholder: '请输入本期读数',
     },
+  },
+  {
+    label: '仪表',
+    value: 'meterList',
+    type: 'slot',
+    required: true,
+    show: false,
   },
 ];
