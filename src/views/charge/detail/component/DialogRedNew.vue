@@ -104,7 +104,7 @@
                 total = this.Big(total).plus(item.productRedHedgeAmount).toNumber();
               }
             });
-            if (total !== this.data.redHedgeAccountAmount) {
+            if (total !== Number(this.data.redHedgeAccountAmount)) {
               this.$message.warning('总勾选金额不等于总冲减预收金额');
               return;
             }
