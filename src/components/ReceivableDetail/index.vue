@@ -259,6 +259,11 @@
       'dialogData.show': {
         async handler(val) {
           if (val) {
+            const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+            if (!btnArr?.includes('CONTROLLED')) {
+              this.tableColumns = columns;
+              return;
+            }
             const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
             this.configRules = configRules;
             this.tableColumns = columns.map((i) => {
