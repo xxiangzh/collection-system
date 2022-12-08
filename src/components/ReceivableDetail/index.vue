@@ -201,7 +201,6 @@
         tableData: [],
         amountTotalPending: 0, // 待支付(总金额)
         inputTotal: 0, // 自定义输入
-        accountPayRequestParam: null,
         multipleTable: [],
         basicCheckedList: [], // 基本费勾选的数据
         penalCheckedList: [], // 违约金勾选的数据
@@ -310,7 +309,6 @@
         );
         this.dData = { ...this.dialogData.data, ...data };
 
-        this.accountPayRequestParam = deepClone(data.accountPayRequestParam);
         this.tableData = data.billDetails.map((i) => {
           const detailList = [];
           i.billItems.forEach((item) => {
@@ -520,10 +518,6 @@
             }
           });
         });
-        // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
-        this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
-        this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
-
         return { payOrders, payPenals };
       },
       // 点击支付,并开启弹窗
@@ -535,7 +529,6 @@
             amountTotalPending: this.amountTotalPending,
             inputTotal: this.inputTotal,
             ...this.dData,
-            accountPayRequestParam: this.accountPayRequestParam,
             payRange: this.payRange,
             payOrders,
             payPenals,
