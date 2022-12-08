@@ -7,12 +7,13 @@
  */
 import tableApi from '@/api/tables';
 import router from '@/router';
-import { SET_TABLE_DATA, SET_TOTAL, SET_EXPAND } from '../mutation-types/table';
+import { SET_TABLE_DATA, SET_TOTAL, SET_EXPAND, SET_REST } from '../mutation-types/table';
 import { SET_LOADING } from '../mutation-types/common';
 
 const state = () => ({
   tableData: [],
   total: 0,
+  tableRestData: {},
   isExpand: false, // 搜索框是否展开（改变table高度使用）
 });
 
@@ -33,7 +34,7 @@ const actions = {
     commit(`common/${SET_LOADING}`, true, { root: true });
     try {
       const {
-        data: { records, total },
+        data: { records, total, ...rest },
         data,
       } = await tableApi.pageList(params ? params : { ...tableQuery, ...keywords }, typeName);
       if (records && records.length) {
@@ -43,7 +44,9 @@ const actions = {
       } else {
         commit(SET_TABLE_DATA, []);
       }
+
       commit(SET_TOTAL, total);
+      commit(SET_REST, rest);
       commit(`common/${SET_LOADING}`, false, { root: true });
       return data;
     } catch (error) {
@@ -64,6 +67,9 @@ const mutations = {
   },
   [SET_EXPAND](state, payload) {
     state.isExpand = payload;
+  },
+  [SET_REST](state, payload) {
+    state.tableRestData = payload;
   },
 };
 

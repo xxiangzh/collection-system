@@ -68,10 +68,13 @@
           if (val === '2') {
             this.columns.push({
               label: '操作',
-              width: 100,
+              width: 130,
               render: (h, { row }) => {
                 return (
                   <div>
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createdReceivable', row)}>
+                      生成应收
+                    </el-button>
                     <el-button
                       type="text"
                       size="medium"
@@ -183,7 +186,7 @@
           },
           {
             label: '分摊对象',
-            width: 150,
+            width: 90,
             render: (h, { row }) => {
               return (
                 <div>

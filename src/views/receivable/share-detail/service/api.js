@@ -15,6 +15,7 @@ const urls = {
   getMeterPage: 'shareMonth/meterPage',
   handleCalculate: 'shareMonth/calculate',
   updateShareAmount: 'shareMonth/updateShareAmount',
+  createdReceivable: 'receivable/share/create',
 };
 
 export default {

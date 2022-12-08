@@ -15,7 +15,7 @@
       <el-tabs type="card" v-model="curTab" class="tabs-card mb-15" @tab-click="tabClick">
         <el-tab-pane name="2">
           <span slot="label"
-            >待分摊<span class="badge ml-5">{{ shareStayTotal || 0 }}</span></span
+            >待分摊<span class="badge ml-5">{{ tableRestData.shareStayTotal || 0 }}</span></span
           >
         </el-tab-pane>
         <el-tab-pane name="1">
@@ -90,6 +90,7 @@
     },
     computed: {
       ...mapState('common', ['keywords']),
+      ...mapState('table', ['tableRestData']),
       params: {
         get() {
           return this.$store.state.common.tableQuery;
@@ -124,6 +125,13 @@
           case 'object':
             this.shareNumVisible = true;
             this.rowData = rowData;
+            break;
+          case 'createdReceivable':
+            this.shareNumVisible = true;
+            this.rowData = {
+              ...rowData,
+              pageType: 'createdReceivable',
+            };
             break;
           case 'account':
             this.rowData = { ...rowData };
