@@ -59,7 +59,6 @@ const inputLimit = Vue.directive('inputLimit', {
 
         if (
           min !== '' &&
-          e.target.value !== '' &&
           !Number.isNaN(Number(min)) &&
           !Number.isNaN(Number(e.target.value)) &&
           Big(min).minus(Number(e.target.value)).toNumber() > 0
@@ -68,7 +67,6 @@ const inputLimit = Vue.directive('inputLimit', {
         }
         if (
           max !== '' &&
-          e.target.value !== '' &&
           !Number.isNaN(Number(max)) &&
           !Number.isNaN(Number(e.target.value)) &&
           Big(max).minus(Number(e.target.value)).toNumber() < 0
