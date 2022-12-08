@@ -106,20 +106,14 @@
       :dialogData="dialogPayData"
       v-if="dialogPayData.show"
       v-model="dialogPayData.show"
-      @payAfter="handleTableDataSelf"
-      @codePayAfter="
-        () => {
-          getTableList();
-          getTableData();
-        }
-      "
+      @payAfter="refreshDialog"
+      @codePayAfter="refreshDialog"
     />
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { deepClone } from '@/utils/util';
   import Api from './service/api';
 
   import CollectTable from '@/components/CollectTable/index.vue';
@@ -297,6 +291,7 @@
       async getTableList(params) {
         this.loading = true;
         this.amountTotalPending = 0;
+        this.inputTotal = 0;
         this.$refs.collectTableRef.initFlag = false;
         const { data } = await Api.baseApi(
           {
@@ -539,7 +534,7 @@
 
       // 请求之后刷新弹窗
       async refreshDialog() {
-        await this.getTableList();
+        this.getTableList();
         this.getTableData();
       },
 
@@ -568,6 +563,7 @@
           el.billItems = el.detailList;
         });
         this.amountTotalPending = 0;
+        this.inputTotal = 0;
         setTimeout(() => {
           // 后端要求这里加一秒后再刷新page
           this.getTableData();
