@@ -166,7 +166,6 @@
                 );
               }
               if (row.valuationType === 'MULTI_UNIT') {
-                row.price = row?.unitPriceList?.length ? row.unitPriceList[0]?.price : 0;
                 return (
                   <el-select v-model={row.price} onChange={() => this.changeQty(row)} style={{ width: '70px' }}>
                     {row?.unitPriceList?.length &&
@@ -275,6 +274,7 @@
             remark: '',
             quantity: 0,
             referenceAmount: 0,
+            price: el.valuationType === 'MULTI_UNIT' && el.unitPriceList?.length ? el.unitPriceList[0]?.price : el.price,
           };
         });
         const list = [...this.tableData, ...mapRows];
