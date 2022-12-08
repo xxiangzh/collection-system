@@ -176,7 +176,7 @@ export const columnsDetail = [
       <span>
         {row.lineType === '基本费'
           ? row.productPayableAmount
-          : obj.vm?.Big(row.penalPayableAmount).minus(row.penalDeductionAmount).toNumber().toFixed(2)}
+          : obj.vm?.Big(row.penalPayableAmount).plus(row.penalDeductionAmount).toNumber().toFixed(2)}
       </span>
     ),
   },
