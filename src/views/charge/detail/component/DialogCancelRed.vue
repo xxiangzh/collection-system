@@ -98,7 +98,7 @@
             return item;
           });
           this.$set(row, column.property, val ? this.Big(diff).plus(val).toNumber() : val);
-          this.total = redHedgeAccountAmount;
+          this.total = Number(redHedgeAccountAmount);
         }
       },
       // 处理表单点击事件
@@ -111,7 +111,7 @@
                 advanceAccountList.push({ productId: item.productId, productRedHedgeAmount: item.productRedHedgeAmount });
               }
             });
-            if (this.total !== this.data.redHedgeAccountAmount) {
+            if (this.total !== Number(this.data.redHedgeAccountAmount)) {
               this.$message.warning('总输入金额不等于总冲减预收金额');
               return;
             }
