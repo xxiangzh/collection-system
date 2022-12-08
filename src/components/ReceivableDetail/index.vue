@@ -281,6 +281,8 @@
               }
               return newItem;
             });
+          } else {
+            this.tableColumns = [];
           }
         },
       },
