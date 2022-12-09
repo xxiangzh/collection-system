@@ -205,8 +205,6 @@
       // 支付
       async createQr() {
         if (this.overAmount && !this.form.toAdvanceProductId) return;
-        // 支付金额
-        this.form.amount = this.form.payChannel === 'DEDUCT' ? this.form.refundAvailableAmount : this.form.inputTotal;
         // 预缴费请求参数
         const requestParam = await this.createBill();
         // 支付流水号
@@ -231,6 +229,8 @@
       },
       // 现金支付
       async createBill() {
+        // 支付金额
+        this.form.amount = this.form.payChannel === 'DEDUCT' ? this.form.refundAvailableAmount : this.form.inputTotal;
         const requestParam = await pApi.pay(
           {
             chargeObjectId: this.form.chargeObjectId,
