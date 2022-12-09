@@ -250,7 +250,7 @@
                 } else {
                   try {
                     await adjustMeter({
-                      params: { dataItemList: paramsList.map((i) => ({ ...i, currentPeriodReading: priorPeriodReadingNew })) },
+                      dataItemList: paramsList.map((i) => ({ ...i, currentPeriodReading: priorPeriodReadingNew })),
                     });
                     this.$message.success('提交成功');
                     this.handleClick('cancel');
