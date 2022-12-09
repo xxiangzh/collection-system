@@ -1,8 +1,8 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2022-01-04 18:18:48
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-12-09 17:32:47
+ * @LastEditors: caihuijie
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
 -->
@@ -48,7 +48,7 @@
         total: (state) => state.table.total,
         tableData: (state) => {
           return state.table.tableData.map((el) => {
-            return { ...el, isEdit: false };
+            return { ...el, isEdit: false, shareNewAmount: 0 };
           });
         },
         isLoading: (state) => state.common.isLoading,
@@ -96,7 +96,6 @@
     },
     data() {
       return {
-        shareNewAmount: 0,
         columns: [
           ...COLUMNS,
           {
@@ -135,7 +134,7 @@
                   <el-input-number
                     value={row.shareAmount}
                     onInput={(value) => {
-                      this.shareNewAmount = value;
+                      row.shareNewAmount = value;
                     }}
                     controls={false}
                     min={0}
@@ -215,12 +214,12 @@
       async handleRate(row) {
         await fetch(
           {
-            shareAmount: this.shareNewAmount,
+            shareAmount: row.shareNewAmount,
             shareMonthId: row.shareMonthId,
           },
           'updateShareAmount'
         );
-        row.shareAmount = this.shareNewAmount;
+        row.shareAmount = this.Big(row.shareNewAmount).toNumber().toFixed(2);
         row.isEdit = false;
         this.$message.success('修改成功');
       },
