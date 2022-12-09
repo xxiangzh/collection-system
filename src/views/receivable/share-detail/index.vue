@@ -7,8 +7,6 @@
       :data="formData.data"
       :noInitParams="noInitParams"
       @handleEvent="handleEvent"
-      @handleResult="getTableRestData"
-      @init="getTableRestData"
     />
     <!-- :initSearch="false" -->
     <div class="table-content">
@@ -23,7 +21,7 @@
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />
-      <page-table :current-tab="curTab" @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
+      <page-table :current-tab="curTab" @action="handleTable" @select="selectRow" />
     </div>
     <dialog-share-obj v-if="shareNumVisible" v-model="shareNumVisible" :update-row="rowData"></dialog-share-obj>
     <dialog-share-account v-if="shareAccountVisible" v-model="shareAccountVisible" :update-row="rowData"></dialog-share-account>
@@ -60,8 +58,6 @@
         shareAccountVisible: false,
         rowData: {},
         shareMonthIdList: [],
-        shareStayTotal: 0, // 待分摊总额
-        shareCompleteTotal: 0, // 已分摊总额
         curTab: '2',
         /* ------------search data--------------------- */
         // #region
@@ -174,12 +170,6 @@
           apiName: 'getShareRuleList',
           params: { projectId },
         });
-      },
-
-      async getTableRestData(data) {
-        const { shareCompleteTotal, shareStayTotal } = data;
-        this.shareCompleteTotal = shareCompleteTotal;
-        this.shareStayTotal = shareStayTotal;
       },
 
       async handleEvent(ev, val) {

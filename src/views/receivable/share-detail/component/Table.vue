@@ -208,8 +208,7 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       async getTableList() {
-        const tableData = await this.getTableData();
-        this.$emit('handleResult', tableData);
+        this.getTableData();
       },
       handleSelect(row) {
         this.$emit('select', row);
@@ -223,7 +222,6 @@
           'updateShareAmount'
         );
         this.$message.success('修改成功');
-        this.getTableList();
       },
     },
   };
