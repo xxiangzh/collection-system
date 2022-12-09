@@ -40,7 +40,7 @@ export const COLUMNS = [
     prop: 'priorPeriodReading',
     showOverflowTooltip: true,
     render: (h, { row }) =>
-      row.priorPeriodReading + '' ? (
+      `${row.priorPeriodReading}` ? (
         <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
           {row.show ? (
             <el-table data={row.table} class="table" max-height="300">
@@ -64,7 +64,7 @@ export const COLUMNS = [
     prop: 'currentPeriodReading',
     showOverflowTooltip: true,
     render: (h, { row }) =>
-      row.currentPeriodReading + '' ? (
+      `${row.currentPeriodReading}` ? (
         <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
           {row.show ? (
             <el-table data={row.table} class="table" max-height="300">
@@ -167,7 +167,7 @@ export const COLUMNS = [
           </el-button>
         ),
         update: (
-          <el-button type="text" size="medium" disabled={row.meterCount > 1} on-click={() => vm.$emit('action', 'edit', row)}>
+          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'edit', row)}>
             修改
           </el-button>
         ),
@@ -186,12 +186,7 @@ export const COLUMNS = [
           </el-button>
         ),
         updatePriorPeriodReading: (
-          <el-button
-            type="text"
-            size="medium"
-            disabled={row.meterCount > 1}
-            on-click={() => vm.$emit('action', 'editReading', row)}
-          >
+          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'editReading', row)}>
             修改上期读数
           </el-button>
         ),
@@ -200,20 +195,20 @@ export const COLUMNS = [
             type="text"
             size="medium"
             disabled={
-              !(new Date(row.receivableMonth).getFullYear() === new Date().getFullYear()
-              && new Date(row.receivableMonth).getMonth() === new Date().getMonth()
-              && row.meterCount <= 1)
+              !(
+                new Date(row.receivableMonth).getFullYear() === new Date().getFullYear() &&
+                new Date(row.receivableMonth).getMonth() === new Date().getMonth()
+              )
             }
             on-click={() => vm.$emit('action', 'adjustMeter', row)}
           >
             读数调整
           </el-button>
-        )
+        ),
       };
       const SHOW_BTN_ARR = vm.getPermissionBtn(
-        vm.status === '4'
-        ? ['detail', 'update', 'receivable', 'updatePriorPeriodReading']
-        : ['detail', 'adjustMeter']);
+        vm.status === '4' ? ['detail', 'update', 'receivable', 'updatePriorPeriodReading'] : ['detail', 'adjustMeter']
+      );
       const SHOW_NUM = 2;
       return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
     },

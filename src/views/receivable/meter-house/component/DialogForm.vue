@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    :width="form.meterList.length <= 1 ? '450px' : '1000px'"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -17,9 +17,21 @@
       label-width="110px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
-    />
+      v-loading="isLoading"
+    >
+      <template v-slot:form-meterList>
+        <elm-table
+          border
+          :columns="meterListColumns"
+          :data="form.meterList"
+          max-height="336"
+          show-summary
+          :summary-method="(param) => getSummaries(param, ['amount', 'receivableAmount'])"
+        />
+      </template>
+    </elm-form>
     <span slot="footer">
-      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="isLoading" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -28,7 +40,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
-  import { calProductAmount, getPriorPeriodReading, sendThis, isOverCost } from '../service/interactors';
+  import { getSummaries, deepClone } from '@/utils/util';
+  import { calProductAmount, getPriorPeriodReading, sendThis, isOverCost, getSubMeterList } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -39,13 +52,6 @@
       },
     },
     data() {
-      const priorPeriodReading = (rule, value, callback) => {
-        if (value > this.form.currentPeriodReading) {
-          callback(new Error('上期读数要小于本期读数!'));
-        } else {
-          callback();
-        }
-      };
       const currentPeriodReading = (rule, value, callback) => {
         if (value < this.form.priorPeriodReading) {
           callback(new Error('本期读数要大于上期读数!'));
@@ -54,6 +60,7 @@
         }
       };
       return {
+        isLoading: false,
         dialogVisible: true,
         listTypeInfo: {
           buildingsList: [],
@@ -71,25 +78,84 @@
           receivableAmount: undefined,
           currentPeriodUsage: '',
           readingStatus: '4',
+          meterList: [],
         },
         formData: {
           ref: null,
           rules: {
             ...RULES,
-            priorPeriodReading: [{ validator: priorPeriodReading, trigger: 'blur' }],
             currentPeriodReading: [{ validator: currentPeriodReading, trigger: 'blur' }],
           },
           btnList: [],
           fieldList: [],
         },
+        meterListColumns: [
+          {
+            label: '仪表名称',
+            prop: 'subMeterName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '仪表号',
+            prop: 'subMeterNo',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '上期读数',
+            prop: 'priorPeriodReading',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '本期读数',
+            prop: 'currentPeriodReading',
+            showOverflowTooltip: true,
+            render: (h, { $index, row, column }) => (
+              <el-form-item prop={`meterList.${$index}.${column.property}`}>
+                <el-input-number
+                  v-model={row[column.property]}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  min={row[column.property] || row[column.property] === 0 ? Number(row.priorPeriodReading) : -Infinity}
+                  onBlur={async () => {
+                    if (row[column.property]) {
+                      row.currentPeriodUsage = this.Big(row.currentPeriodReading).minus(row.priorPeriodReading).toNumber();
+                      this.$set(this.form.meterList[$index], 'amount', await calProductAmount({ ...this.form, ...row }));
+                    } else {
+                      row.currentPeriodUsage = '';
+                      row.amount = '';
+                    }
+                    row.receivableAmount = row.amount;
+                  }}
+                />
+              </el-form-item>
+            ),
+          },
+          {
+            label: '金额',
+            prop: 'amount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收金额',
+            prop: 'receivableAmount',
+            showOverflowTooltip: true,
+          },
+        ],
       };
     },
     computed: {
       dialogTitle() {
         return this.updateRow.type === 'create' ? '新增抄表' : '抄表读数修改';
       },
+      isSubMeter() {
+        // 是否分表
+        return this.form.meterList.length > 1;
+      },
     },
     async created() {
+      this.isLoading = true;
       sendThis(this);
       this.form = { ...this.form, ...this.updateRow };
       this.listTypeInfo.buildingsList = await this.getSelectData({
@@ -117,8 +183,12 @@
               {
                 label: '金额',
                 value: 'amount',
-                type: 'input',
+                type: 'inputNumber',
+                show: false,
                 el: {
+                  precision: 2,
+                  controls: false,
+                  min: 0,
                   disabled: true,
                 },
               },
@@ -126,21 +196,24 @@
                 label: '应收金额',
                 value: 'receivableAmount',
                 type: 'inputNumber',
+                show: false,
                 el: {
                   precision: 2,
                   controls: false,
                   min: 0,
-                  placeholder: '请输入应收金额',
                   disabled: true,
                 },
               },
             ]
           : FIELD_LIST;
+      await this.handleEvent('receivableMonth');
+      this.isLoading = false;
     },
     methods: {
       ...mapActions('updates', ['updateData']),
       ...mapActions('saves', ['saveData']),
       ...mapActions('selects', ['getSelectData']),
+      getSummaries,
 
       async getFeeList() {
         this.listTypeInfo.feeList = await this.getSelectData({
@@ -196,14 +269,38 @@
               default:
                 break;
             }
-            this.form.priorPeriodReading = await getPriorPeriodReading({
-              ...this.form,
-              readingStatus: '4',
+            const meterList = await getSubMeterList(this.form);
+            this.form.meterList = await Promise.all(
+              meterList.map(async (i) => {
+                const amount = await calProductAmount({ ...this.form, ...i });
+                return {
+                  ...i,
+                  currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
+                  amount,
+                  receivableAmount: amount,
+                };
+              })
+            );
+            // 根据是否有分表，展示对应内容
+            this.formData.fieldList.forEach((item) => {
+              if (['priorPeriodReading', 'currentPeriodReading', 'amount', 'receivableAmount'].includes(item.value)) {
+                item.show = !this.isSubMeter;
+              }
+              if (['meterList'].includes(item.value)) {
+                item.show = this.isSubMeter;
+              }
             });
-            if (this.form.priorPeriodReading === undefined) {
-              this.form.currentPeriodReading = undefined;
-              this.form.amount = '';
-              this.form.receivableAmount = undefined;
+            // 分表为1或者无分表的情况
+            if (!this.isSubMeter) {
+              this.form.priorPeriodReading = await getPriorPeriodReading({
+                ...this.form,
+                readingStatus: '4',
+              });
+              if (this.form.priorPeriodReading === undefined) {
+                this.form.currentPeriodReading = undefined;
+                this.form.amount = '';
+                this.form.receivableAmount = undefined;
+              }
             }
             break;
           case 'priorPeriodReading':
@@ -223,17 +320,30 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.form.priorPeriodReading > this.form.currentPeriodReading) {
-              return this.$message.error('本期读数要大于上期读数!');
-            }
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const paramsForm = {
-                  ...this.form,
-                  receivableAmount: null,
-                };
+                const filterMeterList = this.form.meterList.filter((i) => i.currentPeriodReading || i.currentPeriodReading === 0);
+                if (this.isSubMeter && filterMeterList.length === 0) {
+                  this.$message.error('至少输入一个分表本期读数');
+                  return;
+                }
+                const noMeterListForm = deepClone(this.form);
+                delete noMeterListForm.meterList;
+                const paramsList = this.isSubMeter
+                  ? filterMeterList.map((i) => ({
+                      ...noMeterListForm,
+                      ...i,
+                    }))
+                  : [
+                      {
+                        ...this.form,
+                        receivableAmount: null,
+                      },
+                    ];
                 const { costWarnThreshold, priorPeriodReading, currentPeriodReading, magnification } = this.form;
-                const overCostNum = this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
+                const overCostNum =
+                  !this.isSubMeter &&
+                  this.Big(currentPeriodReading).minus(priorPeriodReading).minus(costWarnThreshold).toNumber();
                 if (this.form.source === 'import') {
                   this.form.currentPeriodUsage = this.Big(currentPeriodReading)
                     .minus(priorPeriodReading)
@@ -243,11 +353,19 @@
                 } else {
                   switch (this.updateRow.type) {
                     case 'create':
-                      isOverCost(overCostNum, costWarnThreshold, () => this.saveData({ params: { dataItemList: [paramsForm] } }));
+                      isOverCost(
+                        overCostNum,
+                        costWarnThreshold,
+                        () => this.saveData({ params: { dataItemList: paramsList } }),
+                        !this.isSubMeter
+                      );
                       break;
                     case 'edit':
-                      isOverCost(overCostNum, costWarnThreshold, () =>
-                        this.updateData({ params: { dataItemList: [paramsForm] } })
+                      isOverCost(
+                        overCostNum,
+                        costWarnThreshold,
+                        () => this.updateData({ params: { dataItemList: paramsList } }),
+                        !this.isSubMeter
                       );
                       break;
                     default:
@@ -258,7 +376,6 @@
             });
             break;
           case 'cancel':
-            this.formData.ref.resetFields();
             this.$emit('input', false);
             break;
           default:
