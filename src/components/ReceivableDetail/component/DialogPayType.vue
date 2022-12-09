@@ -10,14 +10,7 @@
   >
     <el-form :model="form" ref="form" label-width="100px">
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType
-          :form.sync="form"
-          @createQr="createQr"
-          v-if="dialogData.show"
-          :show="dialogVisible"
-          v-on="$listeners"
-          :codeStyle="'margin: 0 0 -18px -17px'"
-        />
+        <payType :form.sync="form" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" :showCode="false" />
       </el-form-item>
       <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="form.payChannel === 'DEDUCT'">
         <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
@@ -65,12 +58,23 @@
         </div>
       </el-form-item>
       <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
-        <el-select v-model="form.toAdvanceProductId" style="width: 100%">
+        <el-select v-model="form.toAdvanceProductId" style="width: 100%" @change="toAdvanceProductIdChange">
           <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item v-if="form.payChannel !== 'ONLINE_PAY'" label="备注" prop="remark">
         <el-input v-model="form.remark" type="textarea" />
+      </el-form-item>
+      <el-form-item>
+        <payType
+          :form.sync="form"
+          @createQr="createQr"
+          v-if="dialogData.show"
+          :show="dialogVisible"
+          v-on="$listeners"
+          :showSelect="false"
+          :codeStyle="'margin: -18px 0 -18px -17px'"
+        />
       </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
@@ -110,6 +114,7 @@
     },
     computed: {
       overAmount() {
+        // 是否超出；支付方式不同时，判断依据也不同
         return this.form.payChannel === 'DEDUCT'
           ? Number(this.form.refundAvailableAmount) > Number(this.form.inputTotal)
           : Number(this.form.inputTotal) > Number(this.form.amountTotalPending);
@@ -140,7 +145,9 @@
             this.form.oddSerialNo = oddSerialNoList?.[0]?.no || '';
             this.form.refundAvailableAmount = oddSerialNoList?.[0]?.restAmount;
           } else {
+            // 支付方式不是抵扣的话，不需要零星单号与未退金额
             this.form.oddSerialNo = '';
+            this.form.refundAvailableAmount = '';
           }
 
           if (this.overAmount) {
@@ -155,6 +162,12 @@
           }
         },
       },
+      overAmount(val) {
+        // 不超出的话，不需要转入收费项id
+        if (!val) {
+          this.form.toAdvanceProductId = '';
+        }
+      },
     },
     created() {
       this.$nextTick(async () => {
@@ -163,6 +176,9 @@
       });
     },
     methods: {
+      toAdvanceProductIdChange(val) {
+        this.form.payChannel === 'ONLINE_PAY' && val && this.createQr();
+      },
       oddSerialNoChange(v) {
         const { restAmount: refundAvailableAmount } = this.oddSerialNoList.find((i) => i.no === v);
         this.form.refundAvailableAmount = refundAvailableAmount;
@@ -188,11 +204,9 @@
       },
       // 支付
       async createQr() {
+        if (this.overAmount && !this.form.toAdvanceProductId) return;
         // 支付金额
-        this.form.amount =
-          this.form.payChannel === 'DEDUCT'
-            ? Math.min(Number(this.form.inputTotal), Number(this.form.refundAvailableAmount))
-            : this.form.inputTotal;
+        this.form.amount = this.form.payChannel === 'DEDUCT' ? this.form.refundAvailableAmount : this.form.inputTotal;
         // 预缴费请求参数
         const requestParam = await this.createBill();
         // 支付流水号
