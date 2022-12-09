@@ -47,7 +47,7 @@
           <div>
             <el-button
               @click="openDialog('transferOtherRoom')"
-              :disabled="!detailData.ownerId && !totalAmount > 0"
+              :disabled="!detailData.ownerId || !totalAmount > 0 || listTypeInfoList.chargeObjList.length === 0"
               v-permission="'TRANFER_OTHER_ROOM'"
               >转其他房间</el-button
             >
@@ -396,6 +396,17 @@
         ...useProject(),
       };
       await this.getTableList();
+      const { data: chargeObjList } = await Api.coreApi(
+        {
+          type: 'OWNER',
+          id: this.detailData.ownerId,
+          projectId: this.detailData.projectId,
+        },
+        'listByCustomer'
+      );
+      this.listTypeInfoList.chargeObjList = chargeObjList.filter(
+        (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
+      );
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -578,37 +589,27 @@
         }
         if (type === 'transferOtherRoom') {
           this.isLoading = true;
-          const { data: chargeObjList } = await Api.coreApi(
-            {
-              type: 'OWNER',
-              id: this.detailData.ownerId,
-              projectId: this.detailData.projectId,
-            },
-            'listByCustomer'
-          );
           this.listTypeInfoList.chargeObjList = await Promise.all(
-            chargeObjList
-              .filter((i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType)
-              .map(async (i) => {
-                const res = await fetch(
-                  {
-                    chargeObjectId: `${i.sourceId}`,
-                    chargeObjectType: i.type,
-                    projectId: i.projectId,
-                  },
-                  'advanceDetails'
-                );
-                const newData = deepClone(res);
-                delete newData.advanceAccounts;
-                return {
-                  ...i,
-                  products: res.advanceAccounts.map((item, index) => ({
-                    ...newData,
-                    ...item,
-                    rowSpan: index === 0 ? res.advanceAccounts.length : 0,
-                  })),
-                };
-              })
+            this.listTypeInfoList.chargeObjList.map(async (i) => {
+              const res = await fetch(
+                {
+                  chargeObjectId: `${i.sourceId}`,
+                  chargeObjectType: i.type,
+                  projectId: i.projectId,
+                },
+                'advanceDetails'
+              );
+              const newData = deepClone(res);
+              delete newData.advanceAccounts;
+              return {
+                ...i,
+                products: res.advanceAccounts.map((item, index) => ({
+                  ...newData,
+                  ...item,
+                  rowSpan: index === 0 ? res.advanceAccounts.length : 0,
+                })),
+              };
+            })
           );
           this.isLoading = false;
         }
