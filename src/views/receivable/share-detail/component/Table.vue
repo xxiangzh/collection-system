@@ -148,7 +148,6 @@
                   <i
                     class="el-icon-check pointer"
                     onClick={() => {
-                      row.isEdit = false;
                       this.handleRate(row);
                     }}
                   ></i>
@@ -221,6 +220,8 @@
           },
           'updateShareAmount'
         );
+        row.shareAmount = this.shareNewAmount;
+        row.isEdit = false;
         this.$message.success('修改成功');
       },
     },
