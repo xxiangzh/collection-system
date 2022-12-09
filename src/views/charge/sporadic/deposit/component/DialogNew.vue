@@ -155,15 +155,6 @@
             label: '单价',
             minWidth: 100,
             render: (h, { row }) => {
-              if (row.valuationType === 'LADDER') {
-                return (
-                  <span>
-                    {JSON.parse(row?.ladderPrice || '[]')
-                      .map((item) => item.price)
-                      .join(',') || '-'}
-                  </span>
-                );
-              }
               if (row.valuationType === 'MULTI_UNIT') {
                 row.price = row?.unitPriceList?.length ? row.unitPriceList[0]?.price : 0;
                 return (
@@ -433,7 +424,7 @@
             remark: el.remark,
             productId: el.productId,
             productRuleId: el.productRuleId,
-            price: el.price,
+            price: el.valuationType === 'LADDER' ? el.ladderPrice : el.price,
           };
         });
         const requestParam = await pApi.pay(

@@ -302,18 +302,6 @@ export const COLUMNS_SPORADIC_LIST = [
     label: '单价',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      if (row.valuationType === 'LADDER') {
-        return h(
-          'span',
-          {},
-          JSON.parse(row.ladderPrice || '[]')
-            .map((item) => item.price)
-            .join(',') ?? '-'
-        );
-      }
-      if (row.valuationType === 'MULTI_UNIT') {
-        return <span>{row?.unitPriceList?.length ? row?.unitPriceList.map((item) => item.price).join(',') : 0}</span>;
-      }
       return h('span', {}, row.price ?? '-');
     },
   },
@@ -405,6 +393,17 @@ export const COLUMNS_DETAIL = [
     label: '单价',
     prop: 'price',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return row.valuationType === 'LADDER' ? (
+        <span>
+          {JSON.parse(row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',')}
+        </span>
+      ) : (
+        <span>{row.price}</span>
+      );
+    },
   },
   {
     label: '最低收费',
