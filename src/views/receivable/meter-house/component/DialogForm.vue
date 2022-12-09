@@ -269,18 +269,20 @@
               default:
                 break;
             }
-            const meterList = await getSubMeterList(this.form);
-            this.form.meterList = await Promise.all(
-              meterList.map(async (i) => {
-                const amount = await calProductAmount({ ...this.form, ...i });
-                return {
-                  ...i,
-                  currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
-                  amount,
-                  receivableAmount: amount,
-                };
-              })
-            );
+            if (this.form.source !== 'import') {
+              const meterList = await getSubMeterList(this.form);
+              this.form.meterList = await Promise.all(
+                meterList.map(async (i) => {
+                  const amount = await calProductAmount({ ...this.form, ...i });
+                  return {
+                    ...i,
+                    currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
+                    amount,
+                    receivableAmount: amount,
+                  };
+                })
+              );
+            }
             // 根据是否有分表，展示对应内容
             this.formData.fieldList.forEach((item) => {
               if (['priorPeriodReading', 'currentPeriodReading', 'amount', 'receivableAmount'].includes(item.value)) {
