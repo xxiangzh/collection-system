@@ -178,6 +178,17 @@ export const COLUMNS_DETAIL = [
     label: '单价',
     prop: 'price',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return row.valuationType === 'LADDER' ? (
+        <span>
+          {JSON.parse(row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',')}
+        </span>
+      ) : (
+        <span>{row.price}</span>
+      );
+    },
   },
   {
     label: '最低收费',
