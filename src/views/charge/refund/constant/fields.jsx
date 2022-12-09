@@ -108,10 +108,20 @@ export const FIELD_LIST_REFUND = [
     value: 'refundWay',
     type: 'select',
     list: 'refundWayList',
+    show: true,
     required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
+    },
+  },
+  {
+    label: '退款方式',
+    value: 'refundWayText',
+    type: 'input',
+    show: false,
+    el: {
+      disabled: true,
     },
   },
 ];

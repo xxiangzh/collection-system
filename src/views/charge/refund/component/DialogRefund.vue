@@ -18,7 +18,7 @@
       inline
     />
     <span slot="footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick>退款</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick v-if="!this.isTransferFee">退款</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
     </span>
   </el-dialog>
@@ -51,6 +51,14 @@
         listTypeInfo: { refundWayList: [] },
       };
     },
+    computed: {
+      isTransferFee() {
+        this.$findItem(this.formData.fieldList, 'refundWay').show = !(this.form.refundWay === 'TO_NORMAL');
+        this.$findItem(this.formData.fieldList, 'refundWayText').show = !!(this.form.refundWay === 'TO_NORMAL');
+        return this.form.refundWay === 'TO_NORMAL';
+      },
+    },
+
     async created() {
       this.listTypeInfo.refundWayList = await useDictionary('RFDWY');
       const { data } = await Api.baseApi({ serialNo: this.dialogData.no }, 'getRefundDetails');
