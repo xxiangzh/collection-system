@@ -6,10 +6,10 @@
     :rightTable="rightTable"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
-    :sumUpFields="['penalAmount', 'adjustAmount']"
+    :sumUpFields="['actualPenalAmount', 'adjustAmount']"
     :percentObj="{
       show: true,
-      fromField: 'penalAmount',
+      fromField: 'actualPenalAmount',
       toField: 'adjustAmount',
       title: '调整金额',
     }"
@@ -59,14 +59,14 @@
             },
             {
               title: '金额',
-              field: 'penalAmount',
+              field: 'actualPenalAmount',
             },
             {
               title: '调整金额',
               field: 'adjustAmount',
               type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+-' },
-              minOppositeField: 'penalAmount',
+              minOppositeField: 'actualPenalAmount',
             },
           ],
         },
