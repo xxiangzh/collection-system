@@ -61,6 +61,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { fetch } from '../service/interactors';
+  import { loadingFun } from '@/utils/util';
 
   export default {
     name: 'DialogReplenishRec',
@@ -129,10 +130,13 @@
           case 'save':
             this.$refs.form.validate(async (valid) => {
               if (valid) {
-                await fetch(this.form, 'supplementCreate');
-                await this.getTableData();
-                this.$emit('input', false);
-                this.$message.success('操作成功');
+                loadingFun(
+                  () => fetch(this.form, 'supplementCreate'),
+                  () => {
+                    this.$emit('input', false);
+                    this.getTableData();
+                  }
+                );
               }
             });
             break;
