@@ -456,9 +456,11 @@
         this.currentDialogType = type;
         this.dialogVisibleRefund = true;
         this.$set(this.formData, 'fieldList', FIELD_LIST_REFUND[`${type}FieldList`]);
-        this.formData.data.accountId = this.currentRow.accountId;
-        this.formData.data.balance = this.currentRow.balance;
-        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.currentRow.accountId);
+        const currentObj = this.listTypeInfoList.accountIdList.find((i) => i.accountId === this.currentRow.accountId);
+        this.formData.data.accountId = currentObj ? this.currentRow.accountId : this.listTypeInfoList.accountIdList[0].accountId;
+        this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
+
         if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
         }
