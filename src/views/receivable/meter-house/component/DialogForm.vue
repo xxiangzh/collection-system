@@ -273,7 +273,7 @@
               const meterList = await getSubMeterList(this.form);
               this.form.meterList = await Promise.all(
                 meterList.map(async (i) => {
-                  const amount = await calProductAmount({ ...this.form, ...i });
+                  const amount = this.updateRow.type === 'create' ? '' : await calProductAmount({ ...this.form, ...i });
                   return {
                     ...i,
                     currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
