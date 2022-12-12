@@ -23,6 +23,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { FIELD_LIST_CHECK } from '../constant/fields.jsx';
   import Api from '../service/api';
 
@@ -41,6 +42,7 @@
       };
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
@@ -54,6 +56,7 @@
                 },
                 'confirmRefund'
               );
+              this.getTableData();
               this.$message.success('操作成功');
               this.handleClick('cancel');
             } catch (error) {
