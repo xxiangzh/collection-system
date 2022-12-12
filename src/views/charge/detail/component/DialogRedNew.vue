@@ -8,8 +8,12 @@
     width="700px"
   >
     <p class="table-header"
-      ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 冲减预收金额：</span
-      ><span class="money">{{ data.redHedgeAccountAmount }}</span></p
+      ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 反核销金额：</span
+      ><span class="money">{{ data.redHedgeOrderAmount }}</span></p
+    >
+    <elm-table border :columns="columns2" :data="data.orderLineList" :max-height="200" />
+    <p class="table-header mt"
+      >可冲减预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
     >
     <elm-table
       border
@@ -18,11 +22,6 @@
       :max-height="200"
       @selection-change="handleSelectionChange"
     />
-    <p class="table-header mt"
-      >可反核销金额：<span class="money">{{ data.redHedgeOrderAmount }}</span></p
-    >
-    <elm-table border :columns="columns2" :data="data.orderLineList" :max-height="200" />
-
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
