@@ -12,12 +12,12 @@
       <el-form-item label="缴费方式" prop="payChannel">
         <payType :form.sync="form" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" :showCode="false" />
       </el-form-item>
-      <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="form.payChannel === 'DEDUCT'">
+      <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="deductShow">
         <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
           <el-option v-for="item in oddSerialNoList" :key="item.id" :label="item.no" :value="item.no" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="form.payChannel === 'DEDUCT'" label="未退金额">
+      <el-form-item v-if="deductShow" label="未退金额">
         <el-input disabled :value="form.refundAvailableAmount" />
         <div class="dialog" v-if="overAmount">
           <div>
@@ -115,13 +115,13 @@
     computed: {
       overAmount() {
         // 是否超出；支付方式不同时，判断依据也不同
-        return this.form.payChannel === 'DEDUCT'
+        return this.deductShow
           ? Number(this.form.refundAvailableAmount) > Number(this.form.inputTotal)
           : Number(this.form.inputTotal) > Number(this.form.amountTotalPending);
       },
       saveDisabled() {
         let result = true;
-        if (this.form.payChannel === 'DEDUCT') {
+        if (this.deductShow) {
           result = Boolean(`${this.form.oddSerialNo}`);
           if (!result) return result;
         }
@@ -131,11 +131,14 @@
         }
         return result;
       },
+      deductShow() {
+        return this.dialogData.type !== 'MULTI' && this.form.payChannel === 'DEDUCT';
+      },
     },
     watch: {
       'form.payChannel': {
-        async handler(val) {
-          if (val === 'DEDUCT') {
+        async handler() {
+          if (this.deductShow) {
             const { projectId, chargeObjectId, chargeObjectType } = this.form;
             const { data: oddSerialNoList } = await Api.baseApi(
               { projectId, chargeObjectId, chargeObjectType },
@@ -230,7 +233,7 @@
       // 现金支付
       async createBill() {
         // 支付金额
-        this.form.amount = this.form.payChannel === 'DEDUCT' ? this.form.refundAvailableAmount : this.form.inputTotal;
+        this.form.amount = this.deductShow ? this.form.refundAvailableAmount : this.form.inputTotal;
         const requestParam = await pApi.pay(
           {
             chargeObjectId: this.form.chargeObjectId,

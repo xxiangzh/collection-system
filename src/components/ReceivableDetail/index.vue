@@ -136,6 +136,10 @@
           return {};
         },
       },
+      detailType: {
+        type: String,
+        default: 'BASIC',
+      },
     },
     components: {
       CollectTable,
@@ -519,6 +523,7 @@
       handlePay() {
         const { payOrders, payPenals } = this.handleTableData();
         this.dialogPayData = {
+          type: this.detailType,
           show: true,
           data: {
             amountTotalPending: this.amountTotalPending,
