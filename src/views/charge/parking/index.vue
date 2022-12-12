@@ -112,7 +112,7 @@
             this.dialogRedData = {
               data: value,
               show: true,
-              title: '红冲确认',
+              title: '作废',
             };
             break;
           case 'examineBatch':

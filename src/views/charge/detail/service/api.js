@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base, core } = service;
 
 const urls = {
-  'set-red': 'chr/directRedHedgeConfirm',
+  'set-red': 'chr/directInvalidConfirm',
   'charge-detail': 'chr/charge/getChargeDetails',
   'create-receipt': 'chr/receipt/create',
   // 'customer-list': 'chr/invoice/customer/list',

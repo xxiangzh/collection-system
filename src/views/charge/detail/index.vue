@@ -120,28 +120,28 @@
             };
             break;
           case 'red':
+            this.dialogNewRedData = {
+              data: value,
+              show: true,
+              title: '红冲确认',
+              type: 'redHedgePage',
+            };
+            break;
+          case 'cancel':
             if (value.chargeBusinessType === 'ODD') {
               this.dialogRedData = {
                 data: value,
                 show: true,
-                title: '红冲确认',
+                title: '作废',
               };
             } else {
               this.dialogNewRedData = {
                 data: value,
                 show: true,
-                title: '红冲确认',
-                type: 'redHedgePage',
+                title: '作废',
+                type: 'invalidPage',
               };
             }
-            break;
-          case 'cancel':
-            this.dialogNewRedData = {
-              data: value,
-              show: true,
-              title: '作废',
-              type: 'invalidPage',
-            };
             break;
           case 'cancelRed':
             this.dialogCancelRedData = {

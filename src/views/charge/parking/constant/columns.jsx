@@ -195,8 +195,8 @@ export default {
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>
-                  <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
-                    红冲
+                  <el-button type="text" size="medium" disabled={!row.isInvalidAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
+                    作废
                   </el-button>
                 </el-dropdown-item>
                 <el-dropdown-item>

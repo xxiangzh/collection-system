@@ -175,7 +175,7 @@ export default {
                     反审
                   </el-button>
                 </el-dropdown-item>
-                <el-dropdown-item>
+                {row.chargeBusinessType !== 'ODD' &&<el-dropdown-item>
                   <el-button
                     type="text"
                     size="medium"
@@ -195,7 +195,7 @@ export default {
                   >
                     红冲
                   </el-button>
-                </el-dropdown-item>
+                </el-dropdown-item>}
                 {row.chargeBusinessType !== 'ODD' && <el-dropdown-item>
                   <el-button
                     type="text"
@@ -207,7 +207,7 @@ export default {
                     取消红冲
                   </el-button>
                 </el-dropdown-item>}
-                {row.chargeBusinessType !== 'ODD' && <el-dropdown-item>
+                <el-dropdown-item>
                   <el-button
                     type="text"
                     size="medium"
@@ -217,7 +217,7 @@ export default {
                   >
                     作废
                   </el-button>
-                </el-dropdown-item>}
+                </el-dropdown-item>
                 {/* <el-dropdown-item>
                   <el-button
                     type="text"
