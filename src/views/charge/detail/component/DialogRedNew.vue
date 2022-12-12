@@ -11,17 +11,11 @@
       ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 反核销金额：</span
       ><span class="money">{{ data.redHedgeOrderAmount }}</span></p
     >
-    <elm-table border :columns="columns2" :data="data.orderLineList" :max-height="200" />
+    <elm-table border :columns="columns2" :data="data.orderLineViewList" :max-height="200" />
     <p class="table-header mt"
       >可冲减预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
     >
-    <elm-table
-      border
-      :columns="columns"
-      :data="data.advanceAccountList"
-      :max-height="200"
-      @selection-change="handleSelectionChange"
-    />
+    <elm-table border :columns="columns" :data="data.advanceAccountViewList" :max-height="200" />
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -31,7 +25,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { COLUMNS_CANCEL } from '../constant/columns';
+  import { COLUMNS_RED } from '../constant/columns';
   import { fetch, handleSave } from '../service/interactors';
 
   export default {
@@ -41,10 +35,6 @@
       return {
         dialogVisible: true,
         columns: [
-          {
-            type: 'selection',
-            width: 50,
-          },
           {
             label: '预收账户',
             prop: 'accountName',
@@ -57,13 +47,12 @@
           },
           {
             label: '冲减预收金额',
-            prop: 'productRedHedgeAmount',
+            prop: 'thisRedHedgeAccountAmount',
             showOverflowTooltip: true,
           },
         ],
-        columns2: COLUMNS_CANCEL,
+        columns2: COLUMNS_RED,
         data: {},
-        selectAdvanceList: [],
       };
     },
     async created() {
@@ -72,45 +61,16 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      handleSelectionChange(selection) {
-        let restAmount = this.data.redHedgeAccountAmount;
-        this.data.advanceAccountList.forEach((item) => {
-          item.productRedHedgeAmount = '';
-        });
-        for (const el of selection) {
-          if (restAmount <= 0) {
-            break;
-          }
-          for (const elm of this.data.advanceAccountList) {
-            if (elm.productId === el.productId) {
-              elm.productRedHedgeAmount = restAmount - elm.balance >= 0 ? elm.balance : restAmount;
-              restAmount = this.Big(restAmount).minus(elm.balance).toNumber();
-              break;
-            }
-          }
-        }
-      },
 
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            const advanceAccountList = [];
-            let total = 0;
-            this.data.advanceAccountList.forEach((item) => {
-              if (item.productRedHedgeAmount && item.productRedHedgeAmount > 0) {
-                advanceAccountList.push({ productId: item.productId, productRedHedgeAmount: item.productRedHedgeAmount });
-                total = this.Big(total).plus(item.productRedHedgeAmount).toNumber();
-              }
-            });
-            if (total !== Number(this.data.redHedgeAccountAmount)) {
-              this.$message.warning('总勾选金额不等于总冲减预收金额');
-              return;
-            }
+            const { serialNo, orderLineRedHedgeList } = this.data;
             await handleSave(
               {
-                ...this.data,
-                advanceAccountList,
+                serialNo,
+                orderLineRedHedgeList,
               },
               this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
             );

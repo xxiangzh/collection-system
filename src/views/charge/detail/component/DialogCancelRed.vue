@@ -11,7 +11,7 @@
       ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 可反核销金额：</span
       ><span class="money">{{ data.redHedgeOrderAmount }}</span></p
     >
-    <elm-table border :columns="columns" :data="data.orderLineList" :max-height="200" />
+    <elm-table border :columns="columns" :data="data.orderLineRedHedgeList" :max-height="200" />
     <p class="table-header mt"
       >取消红冲冲减预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
     >

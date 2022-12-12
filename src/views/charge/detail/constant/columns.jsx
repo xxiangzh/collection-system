@@ -336,6 +336,29 @@ export const COLUMNS_DETAIL = [
   },
 ];
 
+export const COLUMNS_RED = [
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '欠费金额',
+    prop: 'productAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金金额',
+    prop: 'penalAmount',
+    showOverflowTooltip: true,
+  },
+];
+
 export const COLUMNS_CANCEL = [
   {
     label: '应收月份',
@@ -354,7 +377,7 @@ export const COLUMNS_CANCEL = [
   },
   {
     label: '反核销金额',
-    prop: 'orderLineRedHedgeAmount',
+    prop: 'orderLineAmount',
     showOverflowTooltip: true,
   },
 ];
