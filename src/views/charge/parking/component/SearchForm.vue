@@ -113,10 +113,11 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
+        console.log(val);
         switch (ev) {
           case 'chargeTime':
-            this.formData.data.chargeTimeStart = val[0];
-            this.formData.data.chargeTimeEnd = val[1];
+            this.formData.data.chargeTimeStart = val ? val[0] : '';
+            this.formData.data.chargeTimeEnd = val ? val[1] : '';
             break;
           case 'projectId':
             // this.getParkProduct();
