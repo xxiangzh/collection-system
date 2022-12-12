@@ -52,7 +52,7 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 200,
+            minWidth: 250,
             fixed: 'right',
             render: (h, { row }) => {
               return (
@@ -68,7 +68,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus !== 'CONFIRMED'}
+                    disabled={row.checkStatus !== 'CONFIRMED' || !row.isEnabled || !(Number(row.amount) > 0)}
                     {...this.directives.refund}
                     on-click={() => this.$emit('action', 'refund', row)}
                   >
@@ -85,16 +85,21 @@
                   <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    {...this.directives.confirm}
+                    disabled={
+                      row.checkStatus !== 'CONFIRMED' ||
+                      row.refundType !== 'REFUND' ||
+                      !row.isEnabled ||
+                      !(Number(row.amount) > 0)
+                    }
+                    on-click={() => this.$emit('action', 'examine', row)}
+                  >
+                    驳回
+                  </el-button>
                 </div>
-                // <el-button
-                //   type="text"
-                //   size="medium"
-                //   {...this.directives.confirm}
-                //   disabled={row.checkStatus !== 'NOCONFIRM'}
-                //   on-click={() => this.$emit('action', 'examine', row)}
-                // >
-                //   确认
-                // </el-button>
               );
             },
           },

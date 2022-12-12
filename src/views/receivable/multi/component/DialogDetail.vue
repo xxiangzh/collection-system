@@ -5,6 +5,7 @@
       :dialogData="dialogData"
       :columnsDetail="columnsDetailMulti"
       :listTypeInfo="listTypeInfo"
+      :detailType="'MULTI'"
     />
   </div>
 </template>

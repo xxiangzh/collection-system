@@ -4,6 +4,7 @@
       ref="ReceivableDetail"
       :dialogData="dialogData"
       :listTypeInfo="listTypeInfo"
+      :detailType="'BASIC'"
       v-bind="$attrs"
       v-on="$listeners"
     />
