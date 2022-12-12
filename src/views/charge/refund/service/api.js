@@ -4,7 +4,7 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  confirmRefund: 'chr/charge/confirm',
+  confirmRefund: 'chr/charge/refund/disable',
   getRefundDetails: 'chr/charge/getRefundDetails',
 };
 

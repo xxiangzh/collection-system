@@ -1,67 +1,81 @@
 <template>
   <el-dialog
-    @close="$emit('input', false)"
+    @close="handleClick('cancel')"
     :title="dialogData.title"
     lock-scroll
     class="normal-dialog"
-    :visible.sync="dialogData.show"
-    width="450px"
+    :visible.sync="dialogVisible"
+    width="440px"
   >
-    <div class="examine-dialog-content">
-      <div class="examine-dialog-item">业务单据号：{{ dialogData.no || '-' }}</div>
-      <div class="examine-dialog-item">退款类型：{{ dialogData.businessTypeText || '-' }}</div>
-      <div class="examine-dialog-item">实收金额：{{ dialogData.collectAmount || '-' }}</div>
-      <div class="examine-dialog-item">退款金额：{{ dialogData.amount || '-' }}</div>
-      <div class="examine-dialog-item">备注：{{ dialogData.remark || '-' }}</div>
-    </div>
-    <span slot="footer" class="flex-center">
-      <el-button type="primary" @click="handleClick('CONFIRMED')">确认退款</el-button>
-      <el-button @click="handleClick('CANCELED')">驳回退款</el-button>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="form"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      label-width="100px"
+      inline
+    />
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
 </template>
 
-<script>
-  import { mapActions } from 'vuex';
-  import { confirmRefundFn } from '../service/interactors';
+<script lang="jsx">
+  import { FIELD_LIST_CHECK } from '../constant/fields.jsx';
+  import Api from '../service/api';
 
   export default {
-    name: 'DialogForm',
-    props: {
-      dialogData: {
-        type: Object,
-        default: () => ({}),
-      },
-    },
+    name: 'DialogCheck',
+    props: ['dialogData'],
     data() {
-      return {};
+      return {
+        dialogVisible: false,
+        form: {},
+        formData: {
+          ref: null,
+          fieldList: FIELD_LIST_CHECK,
+          rules: [],
+        },
+      };
     },
-
     methods: {
-      ...mapActions('table', ['getTableData']),
       // 处理表单点击事件
-      async handleClick(type) {
-        const params = {
-          confirmResult: type,
-          remark: this.dialogData.remark,
-          serialNos: [this.dialogData.no],
-        };
-        await confirmRefundFn(params);
-        this.getTableData();
-        this.$emit('input', false);
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            try {
+              await Api.baseApi(
+                {
+                  isQueryReceipt: true,
+                  remark: this.form.remark,
+                  serialNo: this.form.no,
+                },
+                'confirmRefund'
+              );
+              this.$message.success('操作成功');
+              this.handleClick('cancel');
+            } catch (error) {
+              console.log(error);
+            }
+            break;
+          case 'cancel':
+            this.dialogVisible = false;
+            setTimeout(() => {
+              this.$emit('input', false);
+            }, 500);
+            break;
+          default:
+            break;
+        }
       },
+    },
+    created() {
+      this.$nextTick(async () => {
+        this.dialogVisible = true;
+        this.form = { ...this.dialogData.data, remark: '' };
+      });
     },
   };
 </script>
-<style lang="scss" scoped>
-  .examine-dialog-content {
-    padding: 0px 20px;
-    .examine-dialog-item {
-      font-size: 15px;
-      font-family: PingFangSC-Medium, PingFang SC;
-      font-weight: 500;
-      color: #666666;
-      line-height: 32px;
-    }
-  }
-</style>

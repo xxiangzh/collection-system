@@ -56,7 +56,7 @@
         dialogCheckData: {
           show: false,
           title: '',
-          data: [],
+          data: {},
         },
         dialogLogData: {
           show: false,
@@ -125,10 +125,9 @@
             break;
           case 'examine':
             this.dialogCheckData = {
-              ...this.dialogCheckData,
-              ...value,
+              data: value,
               show: true,
-              title: '退款确认',
+              title: '退款驳回',
             };
             break;
           default:
