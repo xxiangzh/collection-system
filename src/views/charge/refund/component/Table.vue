@@ -89,7 +89,12 @@
                     type="text"
                     size="medium"
                     {...this.directives.confirm}
-                    disabled={row.refundType !== 'REFUND' || !row.isEnabled || !(Number(row.amount) > 0)}
+                    disabled={
+                      row.checkStatus !== 'CONFIRMED' ||
+                      row.refundType !== 'REFUND' ||
+                      !row.isEnabled ||
+                      !(Number(row.amount) > 0)
+                    }
                     on-click={() => this.$emit('action', 'examine', row)}
                   >
                     驳回
