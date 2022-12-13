@@ -59,7 +59,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.isEnabled}
+                    // disabled={row.isEnabled}
                     {...this.directives.settle}
                     on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
                   >
