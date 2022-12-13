@@ -177,6 +177,23 @@ export async function getSubMeterList(row) {
   });
 }
 
+// 获取新增分表列表
+export async function getHouseSubMeterList(row) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
+      if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+        const { data } = await Api.baseApi(row, 'houseSubMeterList');
+        resolve(data || []);
+      } else {
+        resolve([]);
+      }
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 // 上期读数修改记录列表
 export async function getReadingLog(params) {
   const { data } = await Api.baseApi(params, 'readingLog');

@@ -41,7 +41,14 @@
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { getSummaries, deepClone } from '@/utils/util';
-  import { calProductAmount, getPriorPeriodReading, sendThis, isOverCost, getSubMeterList } from '../service/interactors';
+  import {
+    calProductAmount,
+    getPriorPeriodReading,
+    sendThis,
+    isOverCost,
+    getSubMeterList,
+    getHouseSubMeterList,
+  } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -270,7 +277,8 @@
                 break;
             }
             if (this.form.source !== 'import') {
-              const meterList = await getSubMeterList(this.form);
+              const meterList =
+                this.updateRow.type === 'create' ? await getHouseSubMeterList(this.form) : await getSubMeterList(this.form);
               this.form.meterList = await Promise.all(
                 meterList.map(async (i) => {
                   const amount = this.updateRow.type === 'create' ? '' : await calProductAmount({ ...this.form, ...i });
