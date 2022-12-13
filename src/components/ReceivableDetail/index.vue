@@ -505,11 +505,7 @@
               });
             if (item.isCheckPenalty && !!Number(item.penalAmount)) {
               // PC 端传值
-              payPenals.push({
-                penalAmount: item.penalAmount,
-                productId: item.productId,
-                relationOrderId: item.relationOrderId,
-              });
+              payPenals.push(...item.unPayPenalList);
               delete item.penalPaidAmount_after;
               delete item.penalPendingAmount_after;
               item.penalPaidAmount_after = this.Big(item.penalPaidAmount).plus(item.penalAmount).toNumber();
