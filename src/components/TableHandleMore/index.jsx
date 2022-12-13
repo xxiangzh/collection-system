@@ -7,7 +7,7 @@
  * @param {*} SHOW_NUM num个按钮之后显示"更多"
  * @returns 
  */
-export function TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM) {
+export function TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM=3) {
   let ELSE_ARR = []
   return (
     <div>
