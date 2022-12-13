@@ -214,13 +214,7 @@
           params: { projectId: this.projectId },
           apiName: 'buildingsList',
         });
-        const PromisePlanhouse = this.getSelectData({
-          params: { projectId: this.projectId },
-          apiName: 'planhouseList',
-          alias: { label: 'roomNo', value: 'id' },
-        });
         this.listTypeInfoList.buildingsList = await PromiseBuilding;
-        this.listTypeInfoList.planhouseList = await PromisePlanhouse;
       },
       async handleClick(evName) {
         switch (evName) {
