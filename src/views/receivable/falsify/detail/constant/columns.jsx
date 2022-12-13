@@ -120,26 +120,29 @@ export default {
     // },
     {
       label: '操作',
-      minWidth: '120',
+      minWidth: '90',
       prop: 'name',
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
+        const BTN_ARR = {
+          falsifyReduce: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.falsifyReduce}
               disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
               on-click={() => vm.$emit('action', 'reduction', row)}
             >
               调整
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          </div>
-        );
+          )
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],

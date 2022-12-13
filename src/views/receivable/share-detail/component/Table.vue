@@ -1,7 +1,7 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2022-12-09 17:32:47
+ * @LastEditTime: 2022-12-13 17:33:57
  * @LastEditors: caihuijie
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
@@ -70,21 +70,20 @@
               label: '操作',
               width: 130,
               render: (h, { row }) => {
-                return (
-                  <div>
+                const BTN_ARR = {
+                  receivable: (
                     <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createdReceivable', row)}>
                       生成应收
                     </el-button>
-                    <el-button
-                      type="text"
-                      size="medium"
-                      {...this.directives.delete}
-                      on-click={() => this.$emit('action', 'delete', row)}
-                    >
+                  ),
+                  delete: (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
                       删除
                     </el-button>
-                  </div>
-                );
+                  ),
+                };
+                const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+                return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
               },
             });
           } else if (val === '1') {
