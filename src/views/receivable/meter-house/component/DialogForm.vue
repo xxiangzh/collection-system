@@ -122,7 +122,7 @@
                   v-model={row[column.property]}
                   controls={false}
                   clearable={true}
-                  precision={2}
+                  precision={0}
                   style={{ width: '100%' }}
                   min={row[column.property] || row[column.property] === 0 ? Number(row.priorPeriodReading) : -Infinity}
                   onBlur={async () => {

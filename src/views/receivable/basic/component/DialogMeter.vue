@@ -19,7 +19,12 @@
         label-width="80px"
       >
         <template v-slot:form-currentPeriodReadingNew>
-          <el-input type="text" :value="form.currentPeriodReadingNew" @input="curReadingInput" />
+          <el-input
+            type="text"
+            v-inputLimit="{ limit: 0, type: '+' }"
+            :value="form.currentPeriodReadingNew"
+            @input="curReadingInput"
+          />
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
