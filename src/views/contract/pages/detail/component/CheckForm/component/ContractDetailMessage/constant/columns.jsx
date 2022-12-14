@@ -15,7 +15,7 @@ export const BUSINESS_COLUMNS = [
   },
   {
     label: '来源空间',
-    prop: 'sourceSpaceNames',
+    prop: 'spaceSourceNames',
   },
   {
     label: '经营房号',
