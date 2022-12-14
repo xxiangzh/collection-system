@@ -59,7 +59,7 @@ export default {
       label: '已退金额',
       minWidth: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,
+      render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '退款类型',
