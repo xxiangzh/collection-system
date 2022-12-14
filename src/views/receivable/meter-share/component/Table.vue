@@ -75,7 +75,7 @@
                     '-'
                   ),
               };
-              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },

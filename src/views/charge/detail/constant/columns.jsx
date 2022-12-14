@@ -182,37 +182,39 @@ export default {
             </el-button>
           ),
           red: (
-            row.chargeBusinessType !== 'ODD' &&
-            <el-button
-              type="text"
-              size="medium"
-              disabled={!row.isRedHedgedAvailable}
-              // disabled={
-              //   row.checkStatus === 'APPROVED' ||
-              //   row.isRed || // 是否红冲
-              //   row.isBlue ||  
-              //   row.isRedHedged || // 是否已进行红冲
-              //   row.payChannel === 'DEDUCT_BALANCE' ||
-              //   row.disabledRed || // 请求返回之前禁用按钮
-              //   row.orderType === 'ADVANCE' // 订单类型为预收
-              //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
-              // }
-              on-click={() => vm.$emit('action', 'red', row)}
-            >
-              红冲
-            </el-button>
+            row.chargeBusinessType !== 'ODD'
+            ? <el-button
+                type="text"
+                size="medium"
+                disabled={!row.isRedHedgedAvailable}
+                // disabled={
+                //   row.checkStatus === 'APPROVED' ||
+                //   row.isRed || // 是否红冲
+                //   row.isBlue ||  
+                //   row.isRedHedged || // 是否已进行红冲
+                //   row.payChannel === 'DEDUCT_BALANCE' ||
+                //   row.disabledRed || // 请求返回之前禁用按钮
+                //   row.orderType === 'ADVANCE' // 订单类型为预收
+                //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
+                // }
+                on-click={() => vm.$emit('action', 'red', row)}
+              >
+                红冲
+              </el-button>
+            : null
           ),
           cancelRed: (
-            row.chargeBusinessType !== 'ODD' &&
-            <el-button
-              type="text"
-              size="medium"
-              disabled={!row.isBlueHedgedAvailable}
-              {...vm.directives.cancelRed}
-              on-click={() => vm.$emit('action', 'cancelRed', row)}
-            >
-              取消红冲
-            </el-button>
+            row.chargeBusinessType !== 'ODD'
+            ? <el-button
+                type="text"
+                size="medium"
+                disabled={!row.isBlueHedgedAvailable}
+                {...vm.directives.cancelRed}
+                on-click={() => vm.$emit('action', 'cancelRed', row)}
+              >
+                取消红冲
+              </el-button>
+            : null
           ),
           invoicing: (
             <el-button
@@ -240,7 +242,7 @@ export default {
             </el-button>
           )
         }
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR));
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
