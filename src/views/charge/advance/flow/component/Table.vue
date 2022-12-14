@@ -63,21 +63,18 @@
           ...COLUMNS.slice(3),
           {
             label: '操作',
-            width: 100,
+            width: 60,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.log}
-                    on-click={() => this.$emit('action', 'logs', row)}
-                  >
+              const BTN_ARR = {
+                log: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'logs', row)}>
                     日志
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

@@ -42,39 +42,28 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 120,
+            width: 95,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  {/* <el-button
-                    type="text"
-                    size="medium"
-                    disabled={false}
-                    {...this.directives.settle}
-                    on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
-                  >
-                    {row.isEnabled ? '反月结' : '月结'}
-                  </el-button> */}
+              const BTN_ARR = {
+                settle: (
                   <el-button
                     type="text"
                     size="medium"
                     // disabled={row.isEnabled}
-                    {...this.directives.settle}
                     on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
                   >
                     月结
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.log}
-                    on-click={() => this.$emit('action', 'logs', row)}
-                  >
+                ),
+                log: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'logs', row)}>
                     日志
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

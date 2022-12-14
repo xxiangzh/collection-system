@@ -58,42 +58,34 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 140,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'productNamesDetail', row)}>
-                //   详情
-                // </el-button>
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.detail}
-                    on-click={() => this.$emit('action', 'productNamesDetail', row)}
-                  >
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'productNamesDetail', row)}>
                     详情
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.preview}
-                    on-click={() => this.$emit('action', 'preview', row)}
-                  >
+                ),
+                preview: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'preview', row)}>
                     预览
                   </el-button>
+                ),
+                print: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.print}
                     disabled={!row.isEnabled}
                     on-click={() => this.$emit('action', 'print', row)}
                   >
                     打印
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],
