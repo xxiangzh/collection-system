@@ -48,6 +48,7 @@
                 {row.lineType === '基本费' ? (
                   <el-button
                     type="text"
+                    {...this.directives.basicAdjust}
                     disabled={Boolean(
                       row.productPayingAmount / 1 ||
                         !(row.productPendingAmount / 1) ||
@@ -60,6 +61,7 @@
                 ) : (
                   <el-button
                     type="text"
+                    {...this.directives.penalAdjust}
                     disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalAmount / 1))}
                     onClick={() => this.$emit('action', 'liquidated', row)}
                   >

@@ -266,4 +266,12 @@ export default {
     // 转其他房间
     directives: [{ name: 'permission', value: 'TRANFER_OTHER_ROOM' }],
   },
+  basicAdjust: {
+    // 收费基本费调整
+    directives: [{ name: 'permission', value: 'BASIC_ADJUST' }],
+  },
+  penalAdjust: {
+    // 收费违约金调整
+    directives: [{ name: 'permission', value: 'PENAL_ADJUST' }],
+  },
 };
