@@ -81,7 +81,7 @@
           <template v-if="percentObj.show">
             <span style="margin: 0 10px">{{ percentObj.title }}</span>
             <el-input
-              v-inputLimit="{ min: -100, max: 99999999 }"
+              v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
               v-model="adjustPercent"
               @input="percentChange"
               style="width: 222px"
@@ -245,6 +245,9 @@
           } else {
             this.rightTableData = val;
           }
+          !Number.isNaN(Number(this.adjustPercent)) &&
+            (this.adjustPercent || this.adjustPercent === 0) &&
+            this.percentChange(this.adjustPercent);
         },
       },
     },
