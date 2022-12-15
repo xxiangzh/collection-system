@@ -171,8 +171,8 @@
             row.isSave = true;
             break;
           case 'save':
-            row.isSave = false;
             await handleUpdateProject(row);
+            row.isSave = false;
             // this.getTableList();
             break;
           case 'delete':
