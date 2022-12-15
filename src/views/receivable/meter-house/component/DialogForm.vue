@@ -278,7 +278,12 @@
             }
             if (this.form.source !== 'import') {
               const meterList =
-                this.updateRow.type === 'create' ? await getHouseSubMeterList(this.form) : await getSubMeterList(this.form);
+                this.updateRow.type === 'create'
+                  ? await getHouseSubMeterList({
+                      ...this.form,
+                      meterType: this.listTypeInfo.feeList[this.form.productId]?.meterType,
+                    })
+                  : await getSubMeterList(this.form);
               this.form.meterList = await Promise.all(
                 meterList.map(async (i) => {
                   const amount = this.updateRow.type === 'create' ? '' : await calProductAmount({ ...this.form, ...i });
