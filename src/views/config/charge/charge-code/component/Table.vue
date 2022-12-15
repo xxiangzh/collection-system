@@ -211,21 +211,18 @@
           },
           {
             label: '操作',
-            width: 100,
+            width: 70,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.update}
-                    on-click={() => this.$emit('action', 'edit', row)}
-                  >
+              const BTN_ARR = {
+                update: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     编辑
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

@@ -44,34 +44,28 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 200,
+            width: 140,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
+              const BTN_ARR = {
+                update: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.update}
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit-category' : 'edit-product', row)}
                   >
                     修改
                   </el-button>
-                  {!row.categoryId ? (
-                    <el-button
-                      type="text"
-                      size="medium"
-                      {...this.directives.createProduct}
-                      on-click={() => this.$emit('action', 'create-product', row)}
-                    >
-                      新建收费项
-                    </el-button>
-                  ) : (
-                    <span></span>
-                  )}
-                </div>
-              );
+                ),
+                createProduct: !row.categoryId ? (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'create-product', row)}>
+                    新建收费项
+                  </el-button>
+                ) : null,
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

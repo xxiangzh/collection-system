@@ -59,34 +59,25 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.detail}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     查看
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.link}
-                    on-click={() => this.$emit('action', 'edit', row)}
-                  >
+                ),
+                link: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     关联
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.editStartTime}
-                    on-click={() => this.$emit('action', 'editStartTime', row)}
-                  >
+                ),
+                editStartTime: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'editStartTime', row)}>
                     修改开始时间
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

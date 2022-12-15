@@ -45,35 +45,35 @@
         columns: [
           ...COLUMNS,
           {
-            title: '操作',
-            key: 'action',
+            label: '操作',
             width: 100,
-            align: 'center',
             render: (h, { row }) => {
-              return (
-                <div class="action">
+              const BTN_ARR = {
+                update: (
                   <el-button
                     type="text"
                     size="small"
-                    {...this.directives.update}
                     onClick={() => {
                       this.$emit('action', 'edit', row);
                     }}
                   >
                     修改
                   </el-button>
+                ),
+                allot: (
                   <el-button
                     type="text"
                     size="small"
-                    {...this.directives.allot}
                     onClick={() => {
                       this.$emit('action', 'allot', row);
                     }}
                   >
                     分配
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

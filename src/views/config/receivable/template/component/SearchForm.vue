@@ -5,7 +5,6 @@
     :data="formData.data"
     :initProjectId="true"
     :resetSearchFields="true"
-    @handleEvent="handleEvent"
   >
   </search-form-prefix>
 </template>

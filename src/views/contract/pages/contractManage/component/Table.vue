@@ -153,47 +153,46 @@
             width: 270,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.detail}
-                    on-click={() => this.detailRoute('detail', row)}
-                  >
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                     查看
                   </el-button>
+                ),
+                update: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.update}
                     disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.detailRoute('update', row)}
                   >
                     编辑
                   </el-button>
+                ),
+                change: (
                   <el-button
                     disabled={row.checkStatus === 'NOAPPROVE' || row.contractStatus === 'TERMINATED'}
                     type="text"
                     size="medium"
-                    {...this.directives.change}
                     on-click={() => this.detailRoute('modify', row)}
                   >
                     变更
                   </el-button>
+                ),
+                renewal: (
                   <el-button
                     type="text"
                     disabled={!row.isRenewAble}
                     size="medium"
-                    {...this.directives.renewal}
                     on-click={() => this.detailRoute('renew', row)}
                   >
                     续签
                   </el-button>
+                ),
+                end: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.end}
                     disabled={
                       row.contractStatus === 'TERMINATED' ||
                       (row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'RENEW') ||
@@ -215,49 +214,30 @@
                   >
                     终止
                   </el-button>
-                  <el-dropdown style="margin-left: 10px">
-                    <span class="el-dropdown-link">
-                      <el-button type="text" size="medium">
-                        更多
-                      </el-button>
-                      <i class="el-icon-arrow-down el-icon--right" />
-                    </span>
-                    <el-dropdown-menu slot="dropdown" class="handleMoreMenu">
-                      <el-dropdown-item>
-                        <el-button
-                          type="text"
-                          size="medium"
-                          {...this.directives.log}
-                          on-click={() => this.openDialog('logs', row)}
-                        >
-                          日志
-                        </el-button>
-                      </el-dropdown-item>
-                      <el-dropdown-item>
-                        <el-button
-                          type="text"
-                          size="medium"
-                          {...this.directives.history}
-                          on-click={() => this.openDialog('revisions', row)}
-                        >
-                          历史版本
-                        </el-button>
-                      </el-dropdown-item>
-                      <el-dropdown-item>
-                        <el-button
-                          type="text"
-                          size="medium"
-                          {...this.directives.delete}
-                          disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
-                          on-click={() => this.del(row)}
-                        >
-                          删除
-                        </el-button>
-                      </el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
-                </div>
-              );
+                ),
+                log: (
+                  <el-button type="text" size="medium" on-click={() => this.openDialog('logs', row)}>
+                    日志
+                  </el-button>
+                ),
+                history: (
+                  <el-button type="text" size="medium" on-click={() => this.openDialog('revisions', row)}>
+                    历史版本
+                  </el-button>
+                ),
+                delete: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    on-click={() => this.del(row)}
+                  >
+                    删除
+                  </el-button>
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, 5);
             },
           },
         ],

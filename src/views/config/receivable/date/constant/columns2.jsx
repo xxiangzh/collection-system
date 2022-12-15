@@ -59,16 +59,18 @@ export default {
     },
     {
       title: '操作',
-      width: '100',
+      width: '70',
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.handleTable('edit', row)}>
+        const BTN_ARR = {
+          update: (
+            <el-button type="text" size="medium" on-click={() => vm.handleTable('edit', row)}>
               修改
             </el-button>
-          </div>
-        );
+          )
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],
