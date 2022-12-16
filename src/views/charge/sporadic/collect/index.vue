@@ -14,6 +14,7 @@
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
     <dialog-mark v-if="dialogMarkShow" v-model="dialogMarkShow" :dialogData="rowData"></dialog-mark>
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
   </div>
 </template>
 
@@ -30,6 +31,7 @@
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogMark from './component/DialogMark.vue';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
 
   export default {
     components: {
@@ -38,6 +40,7 @@
       DialogRefund,
       pageOperation,
       DialogMark,
+      DialogRefundPreview,
     },
     data() {
       return {
@@ -51,6 +54,9 @@
           data: {},
         },
         dialogPayData: {
+          show: false,
+        },
+        previewData: {
           show: false,
         },
 
@@ -113,6 +119,16 @@
           case 'update':
             this.rowData = { ...row };
             this.dialogMarkShow = true;
+            break;
+          case 'invoicing':
+            this.previewData = {
+              show: true,
+              title: '查看收据',
+              data: {
+                no: row?.no,
+                type: 'RECEIPT',
+              },
+            };
             break;
           default:
             break;

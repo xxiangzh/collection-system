@@ -178,7 +178,10 @@ body {
 .el-form {
   .el-form-item .el-form-item{
     margin-bottom: 0;
-  }  
+  }
+  .el-form-item.is-error {
+    margin-bottom: 18px;
+  }
 }
 
 // 两栏表单
@@ -313,4 +316,26 @@ body {
 
 .el-cascader-menu__list.is-empty {
   min-height: 40px;
+}
+
+.text-ellipsis {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+// 可以在el-input-number加上改class与data-unit属性，即可进行append
+.append_unit {
+  position: relative;
+  &::after {
+    content: attr(data-unit);
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 10px;
+    color: #909399;
+    background-color: #f5f7fa;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+  }
 }

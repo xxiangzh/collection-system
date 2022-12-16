@@ -269,4 +269,24 @@ export default {
     state: 'taxcodeEnums',
     option: {},
   },
+  APLSCP: {
+    commit: 'SET_APLSCP_ENUMS',
+    state: 'scoreEnums',
+    option: {},
+  },
+  MTHOPT: {
+    commit: 'SET_MTHOPT_ENUMS',
+    state: 'monthRuleEnums',
+    option: {},
+  },
+  PRDOPT: {
+    commit: 'SET_PRDOPT_ENUMS',
+    state: 'productRuleEnums',
+    option: {},
+  },
+  PNLOPT: {
+    commit: 'SET_PNLOPT_ENUMS',
+    state: 'penalRuleEnums',
+    option: {},
+  },
 };

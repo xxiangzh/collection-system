@@ -36,8 +36,9 @@
                       <el-input type="text" style="width: 144px" disabled v-model="form.chargeProducts[index].amountNew" />
                       <el-button type="primary" plain style="margin-left: 10px" @click="adjustMeter(item)">调整读数</el-button>
                     </el-form-item>
-                    <span style="margin: 0 15px 0 30px">计费日期</span>
                     <el-form-item
+                      label-width="100px"
+                      label="计费日期"
                       inline
                       :prop="`chargeProducts.${index}.periodDate`"
                       :rules="checkList.includes(`${item.id}${item.subMeterNo}`) ? rules.periodDate : []"
@@ -54,7 +55,6 @@
                           (val) => {
                             form.chargeProducts[index].periodStartDate = val[0];
                             form.chargeProducts[index].periodEndDate = val[1];
-                            proportionalCal(form.chargeProducts[index].autoRatio, index);
                           }
                         "
                       />
@@ -83,8 +83,13 @@
                         :controls="false"
                       />
                     </el-form-item>
-                    <span style="margin: 0 15px 0 30px">计费日期</span>
-                    <el-form-item inline :prop="`chargeProducts.${index}.periodDate`" :rules="rules.periodDate">
+                    <el-form-item
+                      label-width="100px"
+                      label="计费日期"
+                      inline
+                      :prop="`chargeProducts.${index}.periodDate`"
+                      :rules="rules.periodDate"
+                    >
                       <el-date-picker
                         v-model="form.chargeProducts[index].periodDate"
                         type="daterange"
@@ -136,7 +141,7 @@
 <script lang="jsx">
   import { Loading } from 'element-ui';
   import { mapActions } from 'vuex';
-  import { formatPrice, diffDate, formatTime } from '@/utils/util';
+  import { diffDate, formatTime } from '@/utils/util';
   import DialogMeter from './DialogMeter.vue';
   import { fetch } from '../service/interactors.js';
 
@@ -224,7 +229,7 @@
           const days = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
           const { dayCount } = diffDate(periodStartDate, periodEndDate);
           this.form.chargeProducts[index].amountNew =
-            dayCount > days ? 0 : formatPrice((dayCount / days) * this.form.chargeProducts[index].amount, 2);
+            dayCount > days ? 0 : this.Big(this.form.chargeProducts[index].amount).times(dayCount).div(days).toFixed(2);
         } else {
           this.form.chargeProducts[index].amountNew = this.form.chargeProducts[index].amount;
         }

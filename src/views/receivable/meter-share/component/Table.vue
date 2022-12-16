@@ -61,34 +61,25 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 120,
+            width: 60,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              //  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-              //    日志
-              //  </el-button>
-              return (
-                <div>
-                  {this.status === '4' ? (
-                    <el-button
-                      type="text"
-                      size="medium"
-                      {...this.directives.update}
-                      on-click={() => this.$emit('action', 'edit', row)}
-                    >
+              const BTN_ARR = {
+                update:
+                  this.status === '4' ? (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                       修改
                     </el-button>
                   ) : (
                     '-'
-                  )}
-                </div>
-              );
+                  ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],
-        // ids: [],
-        // multipleSelection: [],
       };
     },
     watch: {

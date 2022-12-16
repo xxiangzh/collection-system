@@ -120,10 +120,14 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="税收分类编码">
+      <el-table-column label="税收分类编码" show-overflow-tooltip>
         <template slot-scope="scope">
           <span v-if="!scope.row.isSave">
-            {{ scope.row.taxClassCode ? taxClassCodeList[scope.row.taxClassCode].label : '-' }}
+            {{
+              scope.row.taxClassCode
+                ? taxClassCodeList[scope.row.taxClassCode] && taxClassCodeList[scope.row.taxClassCode].label
+                : '-'
+            }}
           </span>
           <span v-if="scope.row.isSave">
             <el-select style="width: auto" v-model="scope.row.taxClassCode" :disabled="!scope.row.isOpenInvoice">
@@ -177,13 +181,16 @@
       return {
         priceList: [],
         selectRows: [],
-        taxClassCodeList: [],
+        taxClassCodeList: {},
       };
     },
     computed: {},
     async mounted() {
       this.priceList = await useDictionary('PFLTTP');
-      this.taxClassCodeList = await useDictionary('TAXCODE');
+      const taxClassCodeList = await useDictionary('TAXCODE');
+      Object.values(taxClassCodeList).forEach(({ label, value }) => {
+        this.taxClassCodeList[value] = { value, label: `${label}(${value})` };
+      });
     },
     methods: {
       // 当是否浮动和是否开票为否时，不传值

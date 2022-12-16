@@ -126,22 +126,28 @@ export default {
     // },
     {
       label: '操作',
-      minWidth: 150,
+      minWidth: 130,
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" {...vm.directives.preview} on-click={() => vm.$emit('action', 'preview', row)}>
+        const BTN_ARR = {
+          preview: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
               预览
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.print} on-click={() => vm.$emit('action', 'print', row)}>
+          ),
+          print: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'print', row)}>
               打印
             </el-button>
-            <el-button type="text" disabled={!row.pushFlag} size="medium" {...vm.directives.pushNotice} on-click={() => vm.paymentNoticePushFn(row)}>
+          ),
+          pushNotice: (
+            <el-button type="text" disabled={!row.pushFlag} size="medium" on-click={() => vm.paymentNoticePushFn(row)}>
               推送
             </el-button>
-          </div>
-        );
+          )
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],

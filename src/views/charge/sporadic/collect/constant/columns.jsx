@@ -138,20 +138,21 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 200,
+      minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
         const btnCode = store[vm.$router.currentRoute.path]?.button || [];
-        return (
-          <div>
-            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
+        const BTN_ARR = {         
+          detail: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
+          ),
+          refund: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.refund}
               disabled={
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
                 (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
@@ -160,14 +161,29 @@ export default {
             >
               退款
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+          ),
+          invoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              查看收据
+            </el-button>
+          ),
+          update: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          </div>
-        );
+          )
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],
@@ -293,17 +309,8 @@ export const COLUMNS_SPORADIC_LIST = [
   {
     label: '单价',
     showOverflowTooltip: true,
-    render: (h, params) => {
-      if (params.row.valuationType === 'LADDER') {
-        return h(
-          'span',
-          {},
-          JSON.parse(params.row.ladderPrice || '[]')
-            .map((item) => item.price)
-            .join(',') ?? '-'
-        );
-      }
-      return h('span', {}, params.row.price ?? '-');
+    render: (h, { row }) => {
+      return h('span', {}, row.price ?? '-');
     },
   },
   {
@@ -394,6 +401,17 @@ export const COLUMNS_DETAIL = [
     label: '单价',
     prop: 'price',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return row.valuationType === 'LADDER' ? (
+        <span>
+          {JSON.parse(row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',')}
+        </span>
+      ) : (
+        <span>{row.price}</span>
+      );
+    },
   },
   {
     label: '最低收费',

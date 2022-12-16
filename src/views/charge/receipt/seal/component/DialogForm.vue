@@ -24,7 +24,7 @@
           :accept="'.png'"
           :acceptList="['image/png']"
           :acceptListMessage="'附件只允许.png格式'"
-          :maxSize="200 / 1024"
+          :maxSize="800 / 1024"
           :fileList="formData.data.fileList"
           @getFileList="
             (val) => {
@@ -37,7 +37,7 @@
         >
           <el-button size="small">选择文件</el-button>
         </UploadFile>
-        <div style="color: #9da1aa; font-size: 14px">请选择png格式图片，200kb以内。</div>
+        <div style="color: #9da1aa; font-size: 14px">请选择png格式图片，800kb以内。</div>
       </template>
     </elm-form>
   </el-dialog>

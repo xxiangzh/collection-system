@@ -40,8 +40,8 @@ export const COLUMNS = [
     prop: 'priorPeriodReading',
     showOverflowTooltip: true,
     render: (h, { row }) =>
-      row.priorPeriodReading + '' ? (
-        <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getReadingDetail(row)}>
+      `${row.priorPeriodReading}` ? (
+        <el-popover placement="bottom" width="500" trigger="hover" open-delay="400" on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
           {row.show ? (
             <el-table data={row.table} class="table" max-height="300">
               <el-table-column property="createBy" label="修改账号" />
@@ -50,8 +50,9 @@ export const COLUMNS = [
               <el-table-column property="priorReadingAfter" label="修改后值" />
             </el-table>
           ) : null}
-          <el-button slot="reference" type="text">
+          <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
             {row.priorPeriodReading}
+            <i name="text" class="el-icon-tickets el-icon--right"></i>
           </el-button>
         </el-popover>
       ) : (
@@ -62,6 +63,25 @@ export const COLUMNS = [
     label: '本期读数',
     prop: 'currentPeriodReading',
     showOverflowTooltip: true,
+    render: (h, { row }) =>
+      `${row.currentPeriodReading}` ? (
+        <el-popover placement="bottom" width="500" trigger="hover" open-delay="400" on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
+          {row.show ? (
+            <el-table data={row.table} class="table" max-height="300">
+              <el-table-column property="createBy" label="修改账号" />
+              <el-table-column property="createTime" label="修改时间" width="180" />
+              <el-table-column property="currentReadingBefore" label="修改前值" />
+              <el-table-column property="currentReadingAfter" label="修改后值" />
+            </el-table>
+          ) : null}
+          <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+            {row.currentPeriodReading}
+            <i name="text" class="el-icon-tickets el-icon--right"></i>
+          </el-button>
+        </el-popover>
+      ) : (
+        <span>-</span>
+      ),
   },
   {
     label: '本期用量',
@@ -147,7 +167,7 @@ export const COLUMNS = [
           </el-button>
         ),
         update: (
-          <el-button type="text" size="medium" disabled={row.meterCount > 1} on-click={() => vm.$emit('action', 'edit', row)}>
+          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'edit', row)}>
             修改
           </el-button>
         ),
@@ -166,17 +186,29 @@ export const COLUMNS = [
           </el-button>
         ),
         updatePriorPeriodReading: (
-          <el-button
-            type="text"
-            size="medium"
-            disabled={row.meterCount > 1}
-            on-click={() => vm.$emit('action', 'editReading', row)}
-          >
+          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'editReading', row)}>
             修改上期读数
           </el-button>
         ),
+        adjustMeter: (
+          <el-button
+            type="text"
+            size="medium"
+            disabled={
+              !(
+                new Date(row.receivableMonth).getFullYear() === new Date().getFullYear() &&
+                new Date(row.receivableMonth).getMonth() === new Date().getMonth()
+              )
+            }
+            on-click={() => vm.$emit('action', 'adjustMeter', row)}
+          >
+            读数调整
+          </el-button>
+        ),
       };
-      const SHOW_BTN_ARR = vm.getPermissionBtn(vm.status === '4' ? Object.keys(BTN_ARR) : ['detail']);
+      const SHOW_BTN_ARR = vm.getPermissionBtn(
+        vm.status === '4' ? ['detail', 'update', 'receivable', 'updatePriorPeriodReading'] : ['detail', 'adjustMeter']
+      );
       const SHOW_NUM = 2;
       return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
     },

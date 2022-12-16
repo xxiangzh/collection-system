@@ -141,9 +141,8 @@
                   </el-button>
                 ),
               };
-              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR));
-              const SHOW_NUM = 3;
-              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM);
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

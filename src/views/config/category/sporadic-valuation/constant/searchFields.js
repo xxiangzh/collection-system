@@ -128,8 +128,16 @@ export const FORM_FIELD_LIST = [
     },
   },
   {
+    // 多单价收费
+    show_flag: 'MULTI_UNIT',
+    // label: '单价',
+    value: 'unitPriceList',
+    type: 'slotChunk',
+    show: false,
+  },
+  {
     // 单价收费
-    show_flag: 'UNIT',
+    show_flag: ['UNIT', 'MULTI_UNIT'],
     label: '最低价格',
     value: 'minAmount',
     type: 'inputNumber',
@@ -179,6 +187,7 @@ export const FORM_FIELD_LIST = [
     required: true,
     show: false,
     event: 'minAmount',
+    inputLimitProps: { limit: 2, type: '+' },
     el: {
       controls: false,
       clearable: true,

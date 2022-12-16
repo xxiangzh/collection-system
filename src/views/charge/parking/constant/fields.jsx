@@ -65,9 +65,9 @@ export const FIELD_LIST = [
   // },
   {
     label: '缴费类型',
-    value: 'businessCode',
+    value: 'businessType',
     type: 'select',
-    list: 'businessCodeNum',
+    list: 'businessTypeList',
     required: true,
     defaultProps: {
       label: 'label',
@@ -178,9 +178,9 @@ export const FIELD_LIST_MONTH = [
   },
   {
     label: '缴费类型',
-    value: 'businessCode',
+    value: 'businessType',
     type: 'select',
-    list: 'businessCodeNum',
+    list: 'businessTypeList',
     required: true,
     defaultProps: {
       label: 'label',
@@ -337,6 +337,18 @@ export const FIELD_LIST_REFUND = [
     el: {
       disabled: true,
     },
+  },
+  {
+    label: '退款方式',
+    value: 'refundWay',
+    type: 'select',
+    list: 'refundWayList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    required: true,
   },
   {
     label: '备注',

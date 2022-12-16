@@ -52,50 +52,53 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 150,
+            minWidth: 220,
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.detail}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     详情
                   </el-button>
+                ),
+                refund: (
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus !== 'CONFIRMED'}
-                    {...this.directives.refund}
+                    disabled={row.checkStatus !== 'CONFIRMED' || !row.isEnabled || !(Number(row.amount) > 0)}
                     on-click={() => this.$emit('action', 'refund', row)}
                   >
                     退款
                   </el-button>
-                  {/* <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.invoicing}
-                    on-click={() => this.$emit('action', 'invoicing', row)}
-                  >
+                ),
+                invoicing: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'invoicing', row)}>
                     查看收据
-                  </el-button> */}
-                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
+                  </el-button>
+                ),
+                log: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
-                </div>
-                // <el-button
-                //   type="text"
-                //   size="medium"
-                //   {...this.directives.confirm}
-                //   disabled={row.checkStatus !== 'NOCONFIRM'}
-                //   on-click={() => this.$emit('action', 'examine', row)}
-                // >
-                //   确认
-                // </el-button>
-              );
+                ),
+                confirm: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={
+                      row.checkStatus !== 'CONFIRMED' ||
+                      row.refundType !== 'REFUND' ||
+                      !row.isEnabled ||
+                      !(Number(row.amount) > 0)
+                    }
+                    on-click={() => this.$emit('action', 'examine', row)}
+                  >
+                    驳回
+                  </el-button>
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

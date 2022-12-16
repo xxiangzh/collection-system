@@ -15,6 +15,7 @@ const urls = {
   isRelationProductTable: 'fee/product/relation/details',
   relationAppend: 'fee/product/relation/mapper',
   relationDelete: 'fee/product/relation/mapper/cancel',
+  editStartTime: 'fee/product/relation/modifyReceivable',
 };
 
 export default {

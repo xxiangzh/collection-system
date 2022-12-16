@@ -15,6 +15,7 @@
       label-width="110px"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-rsaPubUrl>
         <UploadFile
@@ -112,6 +113,9 @@
         ...this.updateRow,
         projectId: useProject().projectId,
         projectName: useProject().projectName,
+        collectionDateArr: [this.updateRow.collectionDate, this.updateRow.collectionDate2, this.updateRow.collectionDate3].filter(
+          (i) => i
+        ),
       };
       let arr = this.form.rsaPubUrl.split('/');
       this.rsaPubUrl = this.form.rsaPubUrl ? [{ name: arr[arr.length - 1], url: this.form.rsaPubUrl }] : [];
@@ -124,6 +128,21 @@
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
+      handleEvent(ev) {
+        switch (ev) {
+          case 'collectionDateArr':
+            const [collectionDate = '', collectionDate2 = '', collectionDate3 = ''] = this.form.collectionDateArr;
+            this.form = {
+              ...this.form,
+              collectionDate,
+              collectionDate2,
+              collectionDate3,
+            };
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {

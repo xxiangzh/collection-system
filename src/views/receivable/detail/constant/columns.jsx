@@ -6,6 +6,12 @@ export const sendObj = (name, val) => {
 
 export const COLUMNS = [
   {
+    label: '应收明细编码',
+    prop: 'no',
+    width: 150,
+    showOverflowTooltip: true,
+  },
+  {
     label: '物业项目',
     prop: 'projectName',
     width: 180,
@@ -68,6 +74,18 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
+  },
+  {
+    label: '计费开始日期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeStartDate || '-'}</span>,
+  },
+  {
+    label: '计费结束日期',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeEndDate || '-'}</span>,
   },
   {
     label: '应收月份',

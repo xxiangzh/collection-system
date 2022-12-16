@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleClose"
-    :title="dialogTitle"
+    title="收款确认"
     lock-scroll
     class="normal-dialog pay"
     :visible.sync="dialogVisible"
@@ -13,7 +13,7 @@
         <svg-icon name="warning"></svg-icon>
         <span v-if="payTip">{{ payTip }}</span>
         <template v-else>
-          <span v-if="form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
+          <span v-if="showCode && form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
           <span v-else>确认已收取以下金额的现金吗？</span>
         </template>
       </div>
@@ -26,10 +26,10 @@
           </li>
         </template>
         <template v-if="isPayType">
-          <li v-if="form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
+          <li v-if="showCode && form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
           <li style="display: flex; align-items: baseline">
             <span class="mr-20">缴费方式</span>
-            <payType :form.sync="form" :show="dialogVisible" v-bind="$attrs" v-on="$listeners" />
+            <payType :showCode="showCode" :form.sync="form" :show="dialogVisible" v-bind="$attrs" v-on="$listeners" />
           </li>
         </template>
       </ul>
@@ -39,7 +39,7 @@
         type="primary"
         :disabled="isPayType && !form.payChannel"
         @click="$emit('pay')"
-        v-if="form.payChannel !== 'ONLINE_PAY'"
+        v-if="!showCode || form.payChannel !== 'ONLINE_PAY'"
         v-preventReClick
         >确定</el-button
       >
@@ -76,32 +76,16 @@
         type: Array,
         default: () => [],
       },
+      showCode: {
+        // 是否显示二维码，如果不显示二维码的话就和其他一致
+        type: Boolean,
+        default: true,
+      },
     },
     components: {
       payType,
     },
     computed: {
-      dialogTitle() {
-        let title = '收款确认';
-        switch (this.form.payChannel) {
-          case 'ONLINE_PAY':
-            title = '扫码支付';
-            break;
-          case 'CASH_MONEY':
-            title = '现金收款';
-            break;
-          case 'TRANSFER':
-            title = '转账收款';
-            break;
-          case 'CASH_CHINA_BANK_POS':
-            title = 'POS支付';
-            break;
-          default:
-            title = this.dTitle || title;
-            break;
-        }
-        return title;
-      },
       fieldsList() {
         const arr =
           this.fields.length > 0

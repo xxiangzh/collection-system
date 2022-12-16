@@ -1,8 +1,8 @@
 <!--
  * @Author: wyf
  * @Date: 2021-10-12 10:56:36
- * @LastEditTime: 2022-01-04 18:18:48
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-12-13 17:33:57
+ * @LastEditors: caihuijie
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\receivable\share-detail\component\Table.vue
 -->
@@ -48,7 +48,7 @@
         total: (state) => state.table.total,
         tableData: (state) => {
           return state.table.tableData.map((el) => {
-            return { ...el, isEdit: false };
+            return { ...el, isEdit: false, shareNewAmount: 0 };
           });
         },
         isLoading: (state) => state.common.isLoading,
@@ -68,20 +68,22 @@
           if (val === '2') {
             this.columns.push({
               label: '操作',
-              width: 100,
+              width: 130,
               render: (h, { row }) => {
-                return (
-                  <div>
-                    <el-button
-                      type="text"
-                      size="medium"
-                      {...this.directives.delete}
-                      on-click={() => this.$emit('action', 'delete', row)}
-                    >
+                const BTN_ARR = {
+                  receivable: (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createdReceivable', row)}>
+                      生成应收
+                    </el-button>
+                  ),
+                  delete: (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
                       删除
                     </el-button>
-                  </div>
-                );
+                  ),
+                };
+                const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+                return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
               },
             });
           } else if (val === '1') {
@@ -93,7 +95,6 @@
     },
     data() {
       return {
-        shareNewAmount: 0,
         columns: [
           ...COLUMNS,
           {
@@ -132,7 +133,7 @@
                   <el-input-number
                     value={row.shareAmount}
                     onInput={(value) => {
-                      this.shareNewAmount = value;
+                      row.shareNewAmount = value;
                     }}
                     controls={false}
                     min={0}
@@ -145,7 +146,6 @@
                   <i
                     class="el-icon-check pointer"
                     onClick={() => {
-                      row.isEdit = false;
                       this.handleRate(row);
                     }}
                   ></i>
@@ -183,7 +183,7 @@
           },
           {
             label: '分摊对象',
-            width: 150,
+            width: 90,
             render: (h, { row }) => {
               return (
                 <div>
@@ -205,8 +205,7 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       async getTableList() {
-        const tableData = await this.getTableData();
-        this.$emit('handleResult', tableData);
+        this.getTableData();
       },
       handleSelect(row) {
         this.$emit('select', row);
@@ -214,13 +213,14 @@
       async handleRate(row) {
         await fetch(
           {
-            shareAmount: this.shareNewAmount,
+            shareAmount: row.shareNewAmount,
             shareMonthId: row.shareMonthId,
           },
           'updateShareAmount'
         );
+        row.shareAmount = this.Big(row.shareNewAmount).toNumber().toFixed(2);
+        row.isEdit = false;
         this.$message.success('修改成功');
-        this.getTableList();
       },
     },
   };

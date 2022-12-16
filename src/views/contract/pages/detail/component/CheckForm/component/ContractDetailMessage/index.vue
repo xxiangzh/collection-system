@@ -11,9 +11,9 @@
           >
         </div>
       </el-tooltip>
-      <el-button :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId" @click="dialogAddFeeShow = true"
+      <!-- <el-button :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId" @click="dialogAddFeeShow = true"
         >+ 添加收费项</el-button
-      >
+      > -->
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>
     <el-form :ref="formData.ref.ContractDetailMessage" :model="formData.data">
@@ -327,7 +327,7 @@
               const { startDate, endDate, items } = this.formData.data;
               return {
                 ...i,
-                feeType: 4,
+                feeType: 1,
                 startDate,
                 endDate,
                 termStr: diffDate(startDate, endDate).str,
@@ -380,7 +380,7 @@
         const { price, penaltyRatio, isEnergy } = row.feeList[val];
         this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
         this.$set(row, 'price', price);
-        this.$set(row, 'feeType', 4);
+        this.$set(row, 'feeType', isEnergy ? 4 : 1);
         if (isEnergy) {
           const { data } = await CommonApi.baseApi(
             {

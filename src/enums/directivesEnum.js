@@ -77,11 +77,11 @@ export default {
     directives: [{ name: 'permission', value: 'EAUDIT' }],
   },
   falsifyReduce: {
-    // 减免
+    // 违约金调整
     directives: [{ name: 'permission', value: 'FALSIFY_REDUCE' }],
   },
   batchReduce: {
-    // 批量减免
+    // 违约金批量调整
     directives: [{ name: 'permission', value: 'BATCH_REDUCE' }],
   },
   handleUnusual: {
@@ -158,6 +158,10 @@ export default {
     // 红冲
     directives: [{ name: 'permission', value: 'RED' }],
   },
+  cancelRed: {
+    // 取消红冲
+    directives: [{ name: 'permission', value: 'CANCEL_RED' }],
+  },
   refund: {
     // 退款
     directives: [{ name: 'permission', value: 'REFUND' }],
@@ -229,5 +233,45 @@ export default {
   replenishRec: {
     // 补生成应收
     directives: [{ name: 'permission', value: 'REPLENISH_REC' }],
+  },
+  adjustMeter: {
+    // 读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_METER' }],
+  },
+  editStartTime: {
+    // 修改开始时间
+    directives: [{ name: 'permission', value: 'EDIT_START_TIME' }],
+  },
+  tranferAccount: {
+    // 转预收账户
+    directives: [{ name: 'permission', value: 'TRANFER_ACCOUNT' }],
+  },
+  refundAdvance: {
+    // 退余额
+    directives: [{ name: 'permission', value: 'REFUND_ADVANCE' }],
+  },
+  collectionInvoicing: {
+    // 查看收款收据
+    directives: [{ name: 'permission', value: 'COLLECTION_INVOICING' }],
+  },
+  refundInvoicing: {
+    // 查看退款收据
+    directives: [{ name: 'permission', value: 'REFUND_INVOICING' }],
+  },
+  cancel: {
+    // 作废/删除
+    directives: [{ name: 'permission', value: 'CANCEL' }],
+  },
+  transferOtherRoom: {
+    // 转其他房间
+    directives: [{ name: 'permission', value: 'TRANFER_OTHER_ROOM' }],
+  },
+  basicAdjust: {
+    // 收费基本费调整
+    directives: [{ name: 'permission', value: 'BASIC_ADJUST' }],
+  },
+  penalAdjust: {
+    // 收费违约金调整
+    directives: [{ name: 'permission', value: 'PENAL_ADJUST' }],
   },
 };

@@ -81,7 +81,7 @@
         type: Object,
         default: () => {
           return {
-            color: '#26BDB7',
+            color: '#2D73DA',
           };
         },
       },
@@ -115,9 +115,16 @@
       .el-form-item {
         margin-bottom: 0px;
       }
+      &-top {
+        position: relative;
+      }
       &-top,
       .icons {
         display: flex;
+      }
+      .icons {
+        position: absolute;
+        left: 100%;
       }
     }
     .disabled {
@@ -125,13 +132,13 @@
       pointer-events: none;
     }
     .icon-class {
-      font-size: 24px;
+      font-size: 20px;
       cursor: pointer;
-      margin-left: 10px;
+      margin-left: 5px;
       vertical-align: middle;
     }
     .edit-icon {
-      margin-left: 10px;
+      margin-left: 3px;
       margin-top: 2px;
       cursor: pointer;
     }

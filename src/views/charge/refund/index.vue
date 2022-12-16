@@ -17,7 +17,7 @@
       v-model="dialogRefundData.show"
       :dialogData="dialogRefundData.data"
     ></dialog-refund>
-    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
   </div>
 </template>
 
@@ -30,7 +30,7 @@
   import pageTable from './component/Table.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
-  import DialogPreview from './component/DialogPreview.vue';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
 
   export default {
     name: 'shareRule',
@@ -39,7 +39,7 @@
       pageTable,
       DialogCheck,
       DialogRefund,
-      DialogPreview,
+      DialogRefundPreview,
     },
 
     data() {
@@ -56,7 +56,7 @@
         dialogCheckData: {
           show: false,
           title: '',
-          data: [],
+          data: {},
         },
         dialogLogData: {
           show: false,
@@ -116,18 +116,18 @@
           case 'invoicing':
             this.previewData = {
               show: true,
+              title: '查看收据',
               data: {
-                no: value?.chargeSerialNo,
+                no: value?.no,
                 type: 'RECEIPT',
               },
             };
             break;
           case 'examine':
             this.dialogCheckData = {
-              ...this.dialogCheckData,
-              ...value,
+              data: value,
               show: true,
-              title: '退款确认',
+              title: '退款驳回',
             };
             break;
           default:

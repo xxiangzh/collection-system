@@ -443,3 +443,20 @@
   font-weight: bolder;
   color: #1b355a;
 }
+
+.poly-table-form {
+  .el-form-item {
+    margin-bottom: 0px  !important;
+    .el-form-item__content {
+      margin-left: 0px !important;
+      line-height: unset !important;
+    }
+    .el-form-item__error {
+      position: inherit !important;
+    }
+    .el-select, .el-input-number {
+      width: 100%;
+    }
+  }
+
+}

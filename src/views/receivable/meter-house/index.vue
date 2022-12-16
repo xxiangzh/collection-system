@@ -115,8 +115,9 @@
             this.uData = { ...row, meterState: this.meterState };
             this.dialogMoreMeterShow = true;
             break;
+          case 'adjustMeter':
           case 'editReading':
-            this.uData = row;
+            this.uData = { ...row, type: action };
             this.dialogEditReadingShow = true;
             break;
           case 'getRec':

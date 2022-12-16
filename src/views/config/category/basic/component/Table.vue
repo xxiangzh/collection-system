@@ -63,47 +63,34 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
+              const BTN_ARR = {
+                detail: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.detail}
                     on-click={() => this.$emit('action', !row.categoryId ? 'detail' : 'childDetail', row)}
                   >
                     查看
                   </el-button>
+                ),
+                update: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.update}
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
                     disabled={row.isFixed}
                   >
                     修改
                   </el-button>
-                  {!row.categoryId ? (
-                    <el-button
-                      type="text"
-                      size="medium"
-                      {...this.directives.createProduct}
-                      on-click={() => this.$emit('action', 'createChild', row)}
-                    >
-                      新建收费项
-                    </el-button>
-                  ) : null}
-                </div>
-                // <el-button type="text" size="medium" on-click={() => this.$emit('action', 'link', row)}>
-                //   关联对象
-                // </el-button>
-                // <el-button
-                //     type="delete"
-                //     size="medium"
-                //     on-click={() => this.$emit('action', !row.categoryId ? 'delete' : 'childDelete', row)}
-                //   >
-                //     删除
-                //   </el-button>
-              );
+                ),
+                createProduct: !row.categoryId ? (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
+                    新建收费项
+                  </el-button>
+                ) : null,
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

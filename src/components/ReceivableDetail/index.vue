@@ -10,7 +10,7 @@
       width="95%"
       top="30px"
     >
-      <div>
+      <div v-loading="loading">
         <div class="project mb-15 flex-between">
           <div>{{ dialogData.data.projectName }}-{{ dialogData.data.chargeObjectName || dialogData.data.contractName }}</div>
         </div>
@@ -29,8 +29,15 @@
         <collect-table
           ref="collectTableRef"
           :tableData="tableData"
+          :columns="tableColumns"
           :loading="loading"
-          @checkedAmount="(val) => (amountTotalPending = val)"
+          :configRules="configRules"
+          @checkedAmount="
+            (val) => {
+              amountTotalPending = val;
+              inputTotal = val;
+            }
+          "
           @handleCheckedRow="(row) => (multipleTable = row)"
           v-bind="$attrs"
           v-on="$listeners"
@@ -41,8 +48,20 @@
             <div>
               <el-radio-group v-model="payRange" @change="handlePayRange">
                 <el-radio label="ALL">全部</el-radio>
-                <el-radio label="BASE" :disabled="disabledRange === 'Basic' || disabledRange === 'Both'">全部基本费</el-radio>
-                <el-radio label="PENAL" :disabled="disabledRange === 'Penalty' || disabledRange === 'Both'">全部违约金</el-radio>
+                <el-radio
+                  label="BASE"
+                  :disabled="
+                    (configRules && configRules.penalRule === 'MUST') || disabledRange === 'Basic' || disabledRange === 'Both'
+                  "
+                  >全部基本费</el-radio
+                >
+                <el-radio
+                  label="PENAL"
+                  :disabled="
+                    (configRules && configRules.productRule === 'ALL') || disabledRange === 'Penalty' || disabledRange === 'Both'
+                  "
+                  >全部违约金</el-radio
+                >
                 <el-radio label="CUSTOM">自定义</el-radio>
               </el-radio-group>
             </div>
@@ -50,17 +69,25 @@
               <ul class="dialogReceivableDetail-amount">
                 <li>
                   合计：
-                  <span>{{ amountTotalPending }}</span>
-                  元
+                  <el-input-number
+                    v-if="payRange === 'CUSTOM'"
+                    :controls="false"
+                    v-inputLimit="{ limit: 2, type: '+', min: 0 }"
+                    v-model="inputTotal"
+                    size="mini"
+                    class="append_unit"
+                    data-unit="元"
+                  />
+                  <template v-else>
+                    <span>{{ amountTotalPending }}</span>
+                    元
+                  </template>
                 </li>
               </ul>
             </div>
           </div>
           <div>
-            <el-button v-if="hideOperate" type="primary" :disabled="amountTotalPending < 0" @click="handleConfirm"
-              >确认</el-button
-            >
-            <el-button v-else type="primary" @click="handlePay" :disabled="amountTotalPending <= 0">收费</el-button>
+            <el-button type="primary" @click="handlePay" :disabled="inputTotal <= 0 || amountTotalPending <= 0">收费</el-button>
           </div>
         </div>
       </div>
@@ -79,23 +106,18 @@
       :dialogData="dialogPayData"
       v-if="dialogPayData.show"
       v-model="dialogPayData.show"
-      @payAfter="handleTableDataSelf"
-      @codePayAfter="
-        () => {
-          getTableList();
-          getTableData();
-        }
-      "
+      @payAfter="refreshDialog"
+      @codePayAfter="refreshDialog"
     />
   </div>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { deepClone } from '@/utils/util';
   import Api from './service/api';
 
   import CollectTable from '@/components/CollectTable/index.vue';
+  import { columns } from '@/components/CollectTable/columns.jsx';
   import DialogAdjustReduce from './component/DialogAdjustReduce.vue';
   import DialogPayType from './component/DialogPayType.vue';
 
@@ -114,9 +136,9 @@
           return {};
         },
       },
-      hideOperate: {
-        type: Boolean,
-        default: false,
+      detailType: {
+        type: String,
+        default: 'BASIC',
       },
     },
     components: {
@@ -127,6 +149,12 @@
     data() {
       return {
         loading: false,
+        configRules: {
+          monthRule: '',
+          penalRule: '',
+          productRule: '',
+        },
+        tableColumns: [],
         dData: {},
         formData: {
           ref: null,
@@ -170,11 +198,11 @@
         },
         tableData: [],
         amountTotalPending: 0, // 待支付(总金额)
-        accountPayRequestParam: null,
+        inputTotal: 0, // 自定义输入
         multipleTable: [],
         basicCheckedList: [], // 基本费勾选的数据
         penalCheckedList: [], // 违约金勾选的数据
-        payRange: 'ALL', // 支付范围
+        payRange: '', // 支付范围
 
         // 调整和减免
         dialogAdjustReduceData: {
@@ -223,6 +251,43 @@
         }
       },
     },
+    watch: {
+      'dialogData.show': {
+        async handler(val) {
+          if (val) {
+            const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+            if (!btnArr?.includes('CONTROLLED')) {
+              this.tableColumns = columns;
+              return;
+            }
+            const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
+            this.configRules = configRules;
+            this.tableColumns = columns.map((i) => {
+              let newItem = i;
+              // 月份规则为 全选 时，禁用左边选择
+              if (i.type === 'selection') {
+                newItem =
+                  this.configRules?.monthRule === 'ALL'
+                    ? {
+                        type: '',
+                        width: 50,
+                        render: () => {
+                          return <el-checkbox checked disabled />;
+                        },
+                        renderHeader: () => {
+                          return <el-checkbox checked disabled />;
+                        },
+                      }
+                    : i;
+              }
+              return newItem;
+            });
+          } else {
+            this.tableColumns = [];
+          }
+        },
+      },
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
 
@@ -230,6 +295,7 @@
       async getTableList(params) {
         this.loading = true;
         this.amountTotalPending = 0;
+        this.inputTotal = 0;
         this.$refs.collectTableRef.initFlag = false;
         const { data } = await Api.baseApi(
           {
@@ -242,7 +308,6 @@
         );
         this.dData = { ...this.dialogData.data, ...data };
 
-        this.accountPayRequestParam = deepClone(data.accountPayRequestParam);
         this.tableData = data.billDetails.map((i) => {
           const detailList = [];
           i.billItems.forEach((item) => {
@@ -295,11 +360,9 @@
               switch (val) {
                 case 'ALL':
                 case 'BASE':
-                  item.isCheckBasic =
-                    this.getFeeStatusStr(item.productPayingAmount, item.productPendingAmount, 'status') !== 'success';
+                  item.isCheckBasic = true;
                   break;
                 case 'PENAL':
-                case 'CUSTOM':
                   item.isCheckBasic = false;
                   break;
                 default:
@@ -313,7 +376,6 @@
                   item.isCheckPenalty = this.getFeeStatusStr(item.penalPayingAmount, item.penalAmount, 'status') !== 'success';
                   break;
                 case 'BASE':
-                case 'CUSTOM':
                   item.isCheckPenalty = false;
                   break;
                 default:
@@ -400,7 +462,7 @@
             this.dialogAdjustReduceData = {
               show: true,
               type: row.lineType,
-              title: '减免违约金',
+              title: '违约金调整',
               data: {
                 ...row,
                 projectId: this.dialogData.data.projectId,
@@ -425,7 +487,7 @@
           el.detailList.forEach((item) => {
             if (item.isCheckBasic) {
               // PC 端传值
-              payOrders.push(...item.unPayOrderList);
+              payOrders.push(...item.unPayOrderList.map((i) => ({ ...i, productId: item.productId })));
               this.basicCheckedList.push({
                 parentId: el.id,
                 childId: item.productId,
@@ -443,11 +505,7 @@
               });
             if (item.isCheckPenalty && !!Number(item.penalAmount)) {
               // PC 端传值
-              payPenals.push({
-                penalAmount: item.penalAmount,
-                productId: item.productId,
-                relationOrderId: item.relationOrderId,
-              });
+              payPenals.push(...item.unPayPenalList);
               delete item.penalPaidAmount_after;
               delete item.penalPendingAmount_after;
               item.penalPaidAmount_after = this.Big(item.penalPaidAmount).plus(item.penalAmount).toNumber();
@@ -455,21 +513,18 @@
             }
           });
         });
-        // 因为有勾选操作，所以需要将payOrders和payPenals 放入accountPayRequestParam方便移动端调用
-        this.accountPayRequestParam.payRequestParam.payOrders = payOrders;
-        this.accountPayRequestParam.payRequestParam.payPenals = payPenals;
-
         return { payOrders, payPenals };
       },
       // 点击支付,并开启弹窗
       handlePay() {
         const { payOrders, payPenals } = this.handleTableData();
         this.dialogPayData = {
+          type: this.detailType,
           show: true,
           data: {
             amountTotalPending: this.amountTotalPending,
+            inputTotal: this.inputTotal,
             ...this.dData,
-            accountPayRequestParam: this.accountPayRequestParam,
             payRange: this.payRange,
             payOrders,
             payPenals,
@@ -477,20 +532,10 @@
           },
         };
       },
-      // 点击确认
-      handleConfirm() {
-        const { payOrders, payPenals } = this.handleTableData();
-        this.$emit('confirm', {
-          payOrders,
-          payPenals,
-          amountTotalPending: this.amountTotalPending,
-        });
-        this.$set(this.dialogData, 'show', false);
-      },
 
       // 请求之后刷新弹窗
       async refreshDialog() {
-        await this.getTableList();
+        this.getTableList();
         this.getTableData();
       },
 
@@ -519,6 +564,7 @@
           el.billItems = el.detailList;
         });
         this.amountTotalPending = 0;
+        this.inputTotal = 0;
         setTimeout(() => {
           // 后端要求这里加一秒后再刷新page
           this.getTableData();
@@ -529,6 +575,7 @@
       closeDialog() {
         this.formData.ref.resetFields();
         this.$set(this.dialogData, 'show', false);
+        this.payRange = '';
       },
     },
   };

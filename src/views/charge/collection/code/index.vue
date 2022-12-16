@@ -12,7 +12,7 @@
       >
       </elm-form>
     </div>
-    <div v-if="isSignConfig">
+    <div v-if="formData.data.collectionOrg">
       <div class="collection-code-qr">
         <div class="dialog_body" ref="codeRef">
           <div class="dialog_body_firstTitle">托收签约</div>
@@ -93,19 +93,16 @@
               value: 'collectionOrg',
               type: 'select',
               list: 'collectionOrgList',
+              event: 'collectionOrg',
               defaultProps: {
                 label: 'collectionOrgText',
                 value: 'collectionOrg',
-              },
-              el: {
-                disabled: true,
               },
             },
           ],
         },
         logoSrc: logo,
         codeUrl: '',
-        isSignConfig: false,
       };
     },
     components: {
@@ -154,6 +151,9 @@
             this.formData.data.projectName = this.listTypeInfoList.projectList[val]?.label;
             this.checkSignConfig();
             break;
+          case 'collectionOrg':
+            this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}&collectionOrg=${val}`;
+            break;
           default:
             break;
         }
@@ -163,10 +163,8 @@
         this.listTypeInfoList.collectionOrgList = data;
         if (!data || !data.length) {
           this.formData.data.collectionOrg = '';
-          this.codeUrl = '暂该项目未配置托收机构';
-          this.isSignConfig = false;
+          this.codeUrl = '该项目暂未配置托收机构';
         } else {
-          this.isSignConfig = true;
           this.formData.data.collectionOrg = data[0].collectionOrg;
           this.codeUrl = `${ownerMobileUrl()}#/collectionSign?projectId=${this.formData.data.projectId}`;
         }

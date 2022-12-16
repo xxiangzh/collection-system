@@ -1,8 +1,8 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2021-12-31 15:32:18
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2022-12-12 14:22:50
+ * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\constant\searchFields.js
  */
@@ -108,10 +108,63 @@ export const FIELD_LIST_REFUND = [
     value: 'refundWay',
     type: 'select',
     list: 'refundWayList',
+    show: true,
     required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
   },
+  {
+    label: '退款方式',
+    value: 'refundWayText',
+    type: 'input',
+    show: false,
+    el: {
+      disabled: true,
+    },
+  },
 ];
+
+export const FIELD_LIST_CHECK = [
+  {
+    label: '业务单据号',
+    value: 'no',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '退款类型',
+    value: 'businessTypeText',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '实收金额',
+    value: 'collectAmount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '退款金额',
+    value: 'amount',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '备注',
+    value: 'remark',
+    type: 'input',
+    el: {
+      type: 'textarea'
+    },
+  },
+]

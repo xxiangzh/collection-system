@@ -22,7 +22,7 @@
         >
           <template v-slot:form-customerType>
             <div class="customerTypeGroup">
-              <el-radio-group size="small" v-model="customerType" @change="customerTypeChange">
+              <el-radio-group size="small" v-model="customerType">
                 <el-radio-button v-for="item in customerTypeList" :key="item.value" :label="item.value">
                   {{ item.label }}
                 </el-radio-button>
@@ -76,7 +76,28 @@
           />
           <template v-if="dialogData.data.feeTypeLabel">
             <span style="margin: 0 10px">费用类型</span>
-            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 240px" />
+            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 222px" />
+          </template>
+          <template v-if="percentObj.show">
+            <span style="margin: 0 10px">{{ percentObj.title }}</span>
+            <el-input
+              v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
+              v-model="adjustPercent"
+              @input="percentChange"
+              style="width: 222px"
+            >
+              <el-button slot="append">%</el-button>
+            </el-input>
+          </template>
+          <template v-if="monthRangeObj.show">
+            <span style="margin: 0 10px">{{ monthRangeObj.title }}</span>
+            <el-date-picker
+              style="width: 222px"
+              v-model="monthRangeData"
+              @change="monthRangeChange"
+              type="monthrange"
+              valueFormat="yyyy-MM-dd HH:mm:ss"
+            />
           </template>
         </div>
         <VxeTableTemplate
@@ -107,6 +128,7 @@
   import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST } from './constant/fields';
   import Api from './service/api';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
+  import { debounce } from '@/utils/util';
 
   export default {
     name: 'BatchBySpaceDialog',
@@ -143,12 +165,31 @@
       sumUpFields: {
         type: Array,
       },
+      percentObj: {
+        type: Object,
+        default: () => ({
+          show: false,
+          title: '',
+          fromField: '',
+          toField: '',
+        }),
+      },
+      monthRangeObj: {
+        type: Object,
+        default: () => ({
+          show: false,
+          title: '',
+          field: '',
+        }),
+      },
     },
     components: {
       VxeTableTemplate,
     },
     data() {
       return {
+        monthRangeData: null,
+        adjustPercent: '',
         checkedKeysLength: 0,
         isGetRightTable: false,
         query: {
@@ -204,16 +245,26 @@
           } else {
             this.rightTableData = val;
           }
+          !Number.isNaN(Number(this.adjustPercent)) &&
+            (this.adjustPercent || this.adjustPercent === 0) &&
+            this.percentChange(this.adjustPercent);
         },
       },
     },
     methods: {
+      debounce,
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
         this.checkedKeysLength = rows.length;
         const curIdList = `${this.formData.data.customerType}IdList`;
         Object.keys(this.query).forEach((key) => {
-          if (key !== 'productIdList' && key !== curIdList) this.query[key] = [];
+          if (
+            key !== 'productIdList' &&
+            key !== curIdList &&
+            Object.prototype.toString.call(this.query[key]) === '[object Array]'
+          ) {
+            this.query[key] = [];
+          }
         });
         this.query[`${this.formData.data.customerType}IdList`] = rows.map((i) => i.id);
       },
@@ -230,10 +281,17 @@
       productSelectChange(val) {
         this.query.productIdList = val.map((item) => item[item.length - 1]);
       },
+      monthRangeChange(val) {
+        this.monthRangeObj.field.forEach((item, index) => {
+          this.$set(this.query, item, val ? val[index] : '');
+        });
+      },
       // 数据初始化
       leftDataInit() {
         Object.keys(this.query).forEach((key) => {
-          if (key !== 'productIdList') this.query[key] = [];
+          if (key !== 'productIdList' && Object.prototype.toString.call(this.query[key]) === '[object Array]') {
+            this.query[key] = [];
+          }
         });
         this.rightTableData = [];
         this.leftTable.tableData.length > 0 && this.handleClear();
@@ -302,6 +360,16 @@
       handleClear() {
         this.$refs.leftTable.clearSelection();
       },
+      percentChange: debounce(function (v) {
+        if (!Number.isNaN(Number(v))) {
+          this.rightTableData = this.rightTableData.map((item) => {
+            return {
+              ...item,
+              [this.percentObj.toField]: this.Big(item[this.percentObj.fromField]).times(Number(v)).times(0.01).toFixed(2),
+            };
+          });
+        }
+      }),
     },
     created() {
       this.$nextTick(async () => {

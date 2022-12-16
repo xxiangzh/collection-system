@@ -179,7 +179,7 @@ export const FIELD_LIST_LIQUIDATED = [
 
 // 预收退款
 export const FIELD_LIST_REFUND = {
-  commonFieldList: [
+  transferFieldList: [
     {
       label: '预收账户',
       value: 'accountId',
@@ -201,8 +201,6 @@ export const FIELD_LIST_REFUND = {
         disabled: true,
       },
     },
-  ],
-  transferFieldList: [
     {
       label: '转预收账户',
       value: 'toAccountId',
@@ -231,16 +229,22 @@ export const FIELD_LIST_REFUND = {
   ],
   withdrawFieldList: [
     {
-      label: '退款金额',
-      value: 'withdrawAmount',
+      label: '预收账户',
+      value: 'accountIdMulti',
+      type: 'slot',
       required: true,
-      type: 'inputNumber',
-      el: {
-        precision: 2,
-        controls: false,
-        placeholder: '请输入退款金额',
-        clearable: true,
+    },
+    {
+      label: '退款方式',
+      value: 'refundWay',
+      type: 'select',
+      list: 'refundWayList',
+      required: true,
+      defaultProps: {
+        label: 'label',
+        value: 'value',
       },
+      required: true,
     },
     {
       label: '备注',
@@ -252,6 +256,35 @@ export const FIELD_LIST_REFUND = {
       },
     },
   ],
+  transferOtherRoomFieldList: [
+    {
+      label: '预收账户',
+      value: 'accountId',
+      type: 'select',
+      list: 'accountIdList',
+      defaultProps: {
+        label: 'accountName',
+        value: 'accountId',
+      },
+      required: true,
+      event: 'accountId',
+    },
+    {
+      label: '账户余额',
+      value: 'balance',
+      type: 'input',
+      required: true,
+      el: {
+        disabled: true,
+      },
+    },
+    {
+      label: '计费对象',
+      value: 'chargeObj',
+      type: 'slot',
+      required: true,
+    },
+  ]
 };
 
 

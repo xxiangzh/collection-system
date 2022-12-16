@@ -6,7 +6,13 @@
     :rightTable="rightTable"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
-    :sumUpFields="['penalAmount', 'adjustAmount']"
+    :sumUpFields="['actualPenalAmount', 'adjustAmount']"
+    :percentObj="{
+      show: true,
+      fromField: 'actualPenalAmount',
+      toField: 'adjustAmount',
+      title: '调整金额',
+    }"
   />
 </template>
 
@@ -53,13 +59,14 @@
             },
             {
               title: '金额',
-              field: 'penalAmount',
+              field: 'actualPenalAmount',
             },
             {
               title: '调整金额',
               field: 'adjustAmount',
               type: 'inputNumber',
-              inputLimitProps: { limit: 2, type: '+' },
+              inputLimitProps: { limit: 2, type: '+-' },
+              minOppositeField: 'actualPenalAmount',
             },
           ],
         },
@@ -75,7 +82,7 @@
               return {
                 ...i,
                 id: `${i.penalId}${i.penalCode}`,
-                adjustAmount: '',
+                adjustAmount: undefined,
               };
             });
             this.rightTable.loading = false;
@@ -91,18 +98,21 @@
         }
       },
       async onBatchSubmit(list) {
+        const arr = list.filter((i) => i.adjustAmount || i.adjustAmount === 0);
+        if (arr.length === 0) {
+          this.$message.error('请输入至少一个调整金额');
+          return;
+        }
         await Api.baseApi(
-          list
-            .filter((i) => i.penalAmount > 0 && Number(i.adjustAmount) > 0)
-            .map((item) => {
-              const { penalCode, penalId, projectId, adjustAmount } = item;
-              return {
-                penalCode,
-                penalId,
-                projectId,
-                deductionAmount: adjustAmount,
-              };
-            }),
+          arr.map((item) => {
+            const { penalCode, penalId, projectId, adjustAmount } = item;
+            return {
+              penalCode,
+              penalId,
+              projectId,
+              deductionAmount: adjustAmount,
+            };
+          }),
           'batchReduction'
         );
         this.$message.success('提交成功');

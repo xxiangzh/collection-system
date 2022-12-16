@@ -1,7 +1,7 @@
 /*
  * @Author: wyf
  * @Date: 2021-11-17 09:33:15
- * @LastEditTime: 2022-11-15 14:57:54
+ * @LastEditTime: 2022-12-01 11:05:20
  * @LastEditors: caihuijie
  * @Description: 全局通用接口
  * @FilePath: \collection-system\src\api\common.js
@@ -72,6 +72,15 @@ export async function setPay(data) {
 export async function receiptBatchPreview(data, conf) {
   return request({
     url: `${base}/open/electronicreceipt/batchprint`,
+    method: 'post',
+    data,
+    ...conf,
+  });
+}
+// 退款收据
+export async function receiptRefundPreview(data, conf) {
+  return request({
+    url: `${base}/open/electronicreceipt/previewBySN`,
     method: 'post',
     data,
     ...conf,

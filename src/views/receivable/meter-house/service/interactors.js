@@ -164,8 +164,30 @@ export async function calProductAmount(row) {
 export async function getSubMeterList(row) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { data } = await Api.baseApi(row, 'submeterlist');
-      resolve(data);
+      const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
+      if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+        const { data } = await Api.baseApi(row, 'submeterlist');
+        resolve(data || []);
+      } else {
+        resolve([]);
+      }
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+// 获取新增分表列表
+export async function getHouseSubMeterList(row) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
+      if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+        const { data } = await Api.baseApi(row, 'houseSubMeterList');
+        resolve(data || []);
+      } else {
+        resolve([]);
+      }
     } catch (error) {
       reject(error);
     }
@@ -190,12 +212,12 @@ export async function getPriorPeriodReading(params) {
 }
 
 // 判断是否超过预警值，执行对应操作
-export const isOverCost = (overCostNum, costWarnThreshold, func) => {
+export const isOverCost = (overCostNum, costWarnThreshold, func, isConfirm) => {
   const updateFun = async () => {
     await func();
     vm.$emit('input', false);
   };
-  if (costWarnThreshold && !(overCostNum < 0)) {
+  if (isConfirm && costWarnThreshold && !(overCostNum < 0)) {
     vm.$confirm(
       `<div style="line-height: 1.5">当前用量超过预警值<span>(${costWarnThreshold})</span>，请确认抄表读数正确！<div>是否继续？</div></div>`,
       '提示',
@@ -229,5 +251,11 @@ export const isOverCost = (overCostNum, costWarnThreshold, func) => {
 // 生成应收
 export async function getRecFun(params) {
   const { data } = await Api.baseApi(params, 'getRec');
+  return data;
+}
+
+// 读数调整
+export async function adjustMeter(params) {
+  const { data } = await Api.baseApi(params, 'adjustMeter');
   return data;
 }

@@ -155,70 +155,84 @@ export default {
       minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
+        const BTN_ARR = {
+          refund: (
             <el-button 
               type="text" 
               size="medium" 
               disabled={row.checkStatus !== 'APPROVED' || row.restAmount <= 0} 
-              {...vm.directives.refund} 
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款
             </el-button>
+          ),
+          audit: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.audit}
               disabled={row.checkStatus !== 'NOAPPROVE'}
               on-click={() => vm.$emit('action', 'examine', row)}
             >
               审核
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.update} on-click={() => vm.$emit('action', 'update', row)}>
+          ),
+          update: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
             </el-button>
-            <el-dropdown style="margin-left: 10px">
-              <el-button type="text">
-                更多<i class="el-icon-arrow-down el-icon--right"></i>
-              </el-button>
-              <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    disabled={row.checkStatus !== 'APPROVED'}
-                    size="medium"
-                    {...vm.directives.eaudit}
-                    on-click={() => vm.$emit('action', 'reExamine', row)}
-                  >
-                    反审
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} {...vm.directives.red} on-click={() => vm.$emit('action', 'red', row)}>
-                    红冲
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={!row.isReceiptAvailable}
-                    {...vm.directives.invoicing}
-                    on-click={() => vm.$emit('action', 'invoicing', row)}
-                  >
-                    开收据
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
-                    日志
-                  </el-button>
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown>
-          </div>
-        );
+          ),
+          eaudit: (
+            <el-button
+              type="text"
+              disabled={row.checkStatus !== 'APPROVED'}
+              size="medium"
+              on-click={() => vm.$emit('action', 'reExamine', row)}
+            >
+              反审
+            </el-button>
+          ),
+          red: (
+            <el-button type="text" size="medium" disabled={!row.isInvalidAvailable} on-click={() => vm.$emit('action', 'red', row)}>
+              作废
+            </el-button>
+          ),
+          invoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isReceiptAvailable}
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              开收据
+            </el-button>
+          ),
+          collectionInvoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              on-click={() => vm.$emit('action', 'collectionInvoicing', row)}
+            >
+              查看收款收据
+            </el-button>
+          ),
+          refundInvoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.refundSerialNo}
+              on-click={() => vm.$emit('action', 'refundInvoicing', row)}
+            >
+              查看退款收据
+            </el-button>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              日志
+            </el-button>
+          )
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],

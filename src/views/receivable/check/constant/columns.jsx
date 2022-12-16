@@ -89,47 +89,48 @@ export default {
 
     {
       label: '操作',
-      minWidth: '120px',
+      minWidth: '80px',
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
-            {/* <el-button
-              type="text"
-              size="medium"
-              disabled={
-                row.checkStatus !== 'APPROVED' ||
-                row.isRed !== false ||
-                row.isRedHedged !== false ||
-                row.payChannel === 'DEDUCT_BALANCE'
-              }
-              on-click={() => vm.$emit('action', 'red', row)}
-            >
-              红冲
-            </el-button> */}
-            {/* <el-button
-              type="text"
-              size="medium"
-              disabled={`${row.status}` === '1'}
-              {...vm.directives.handleUnusual}
-              on-click={() => vm.$emit('action', 'handle', row)}
-            >
-              处理异常
-            </el-button> */}
+          {/* <el-button
+            type="text"
+            size="medium"
+            disabled={
+              row.checkStatus !== 'APPROVED' ||
+              row.isRed !== false ||
+              row.isRedHedged !== false ||
+              row.payChannel === 'DEDUCT_BALANCE'
+            }
+            on-click={() => vm.$emit('action', 'red', row)}
+          >
+            红冲
+          </el-button> */}
+          {/* <el-button
+            type="text"
+            size="medium"
+            disabled={`${row.status}` === '1'}
+            {...vm.directives.handleUnusual}
+            on-click={() => vm.$emit('action', 'handle', row)}
+          >
+            处理异常
+          </el-button> */}
+          {/* <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+            日志
+          </el-button> */}
+        const BTN_ARR = {
+          detail: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.detail}
               disabled={`${row.status}` === '0'}
               on-click={() => vm.$emit('action', 'detail', row)}
             >
               查看详情
             </el-button>
-            {/* <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
-              日志
-            </el-button> */}
-          </div>
-        );
+          ),
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],

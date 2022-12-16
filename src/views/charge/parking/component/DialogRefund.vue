@@ -11,6 +11,7 @@
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
+      :list-type-info="listTypeInfoList"
       :rules="formData.rules"
       label-width="100px"
       inline
@@ -24,6 +25,7 @@
 </template>
 
 <script lang="jsx">
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { mapState, mapActions } from 'vuex';
   import { FIELD_LIST_REFUND } from '../constant/fields.jsx';
   import { formatTime } from '@/utils/util.js';
@@ -48,6 +50,9 @@
           operatorTime: formatTime(new Date(), '{y}-{m}-{d}'),
           refundStatus: '未确认状态',
         },
+        listTypeInfoList: {
+          refundWayList: {}
+        },
         formData: {
           fieldList: FIELD_LIST_REFUND,
           rules: {
@@ -69,7 +74,7 @@
         },
       };
     },
-    created() {
+    async created() {
       this.form = {
         ...this.dialogData,
         ...this.form,
@@ -80,6 +85,7 @@
           this.form[key] = '-';
         }
       }
+      this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
     },
     methods: {
       ...mapActions('updates', {
@@ -93,6 +99,7 @@
               refundAmount: this.form.refundAmount,
               chargeSerialNo: this.form.no,
               projectId: this.form.projectId,
+              refundWay: this.form.refundWay
             };
             await this.handleUpdate({
               params,

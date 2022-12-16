@@ -117,3 +117,32 @@ export { NewDATE };
 //     value: false,
 //   },
 // };
+
+export const collectionTypes = {
+  NORMAL: {
+    label: '常规收款',
+    value: 'NORMAL',
+  },
+  MULTI: {
+    label: '多经收款',
+    value: 'MULTI',
+  },
+  ODD: {
+    label: '零星收款',
+    value: 'ODD',
+  },
+};
+export const parkCollectionTypes = {
+  PARK_LOT: {
+    label: '产权车位缴费',
+    value: 'PARK_LOT',
+  },
+  CAR_CARD: {
+    label: '月卡车缴费',
+    value: 'CAR_CARD',
+  },
+  PARKING: {
+    label: '临停车缴费',
+    value: 'PARKING',
+  },
+};

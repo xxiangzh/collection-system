@@ -14,8 +14,8 @@ export const BUSINESS_COLUMNS = [
     prop: 'floorNo',
   },
   {
-    label: '规划房号',
-    prop: 'planHouseNo',
+    label: '来源空间',
+    prop: 'spaceSourceNames',
   },
   {
     label: '经营房号',

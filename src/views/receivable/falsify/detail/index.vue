@@ -90,7 +90,7 @@
       /**
        * @log 日志
        * @detail 现金详情
-       * @reduction 减免
+       * @reduction 调整
        * @batchReduce 批量减免
        * @checked 部分勾选
        */

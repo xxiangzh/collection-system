@@ -40,8 +40,8 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        if (['100401', '200201', '100201'].includes(`${row.businessCode}`)) {
-          // 车场账单/多经预收/多经账单 不展示弹窗
+        if (['MULTI'].includes(`${row.chargeBusinessType}`)) {
+          // 多经预收/多经账单 不展示弹窗
           return <span>{row.customerName}</span>;
         }
         return (
@@ -53,7 +53,7 @@ export default {
               </el-table>
             ) : null}
 
-            <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+            <el-button slot="reference" type="text" style={{ color: '#5D5F64' }} class="text-ellipsis">
               {row.customerName}
               {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
             </el-button>
@@ -94,6 +94,12 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
+      label: '原单号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.sourceSerialNo || '-'}</span>,
+    },
+    {
       label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -129,108 +135,115 @@ export default {
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
     {
+      label: '备注',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+    },
+    {
       label: '操作',
-      minWidth: 160,
+      minWidth: 190,
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
+        const BTN_ARR = {
+          audit: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.audit}
               disabled={row.checkStatus !== 'NOAPPROVE'}
               on-click={() => vm.$emit('action', 'examine', row)}
             >
               审核
             </el-button>
+          ),
+          detail: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              详情
+            </el-button>
+          ),
+          cancel: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.detail}
-              on-click={() => vm.$emit('action', 'detail', row)}
+              disabled={!row.isInvalidAvailable}
+              on-click={() => vm.$emit('action', 'cancel', row)}
             >
-              详情
+              作废
             </el-button>
-            <el-dropdown style="margin-left: 10px">
-              <el-button type="text">
-                更多<i class="el-icon-arrow-down el-icon--right"></i>
+          ),
+          eaudit: (
+            <el-button
+              type="text"
+              disabled={row.checkStatus !== 'APPROVED'}
+              size="medium"
+              on-click={() => vm.$emit('action', 'reExamine', row)}
+            >
+              反审
+            </el-button>
+          ),
+          red: (
+            row.chargeBusinessType !== 'ODD'
+            ? <el-button
+                type="text"
+                size="medium"
+                disabled={!row.isRedHedgedAvailable}
+                // disabled={
+                //   row.checkStatus === 'APPROVED' ||
+                //   row.isRed || // 是否红冲
+                //   row.isBlue ||  
+                //   row.isRedHedged || // 是否已进行红冲
+                //   row.payChannel === 'DEDUCT_BALANCE' ||
+                //   row.disabledRed || // 请求返回之前禁用按钮
+                //   row.orderType === 'ADVANCE' // 订单类型为预收
+                //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
+                // }
+                on-click={() => vm.$emit('action', 'red', row)}
+              >
+                红冲
               </el-button>
-              <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    disabled={row.checkStatus !== 'APPROVED'}
-                    size="medium"
-                    {...vm.directives.eaudit}
-                    on-click={() => vm.$emit('action', 'reExamine', row)}
-                  >
-                    反审
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={!row.isRedHedgedAvailable}
-                    // disabled={
-                    //   row.checkStatus === 'APPROVED' ||
-                    //   row.isRed || // 是否红冲
-                    //   row.isBlue ||
-                    //   row.isRedHedged || // 是否已进行红冲
-                    //   row.payChannel === 'DEDUCT_BALANCE' ||
-                    //   row.disabledRed || // 请求返回之前禁用按钮
-                    //   row.orderType === 'ADVANCE' // 订单类型为预收
-                    //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
-                    // }
-                    {...vm.directives.red}
-                    on-click={() => vm.$emit('action', 'red', row)}
-                  >
-                    红冲
-                  </el-button>
-                </el-dropdown-item>
-                {/* <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={!row.isBlueHedgedAvailable}
-                    on-click={() => vm.$emit('action', 'blue', row)}
-                  >
-                    蓝冲
-                  </el-button>
-                </el-dropdown-item> */}
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={!row.isReceiptAvailable}
-                    {...vm.directives.invoicing}
-                    on-click={() => vm.$emit('action', 'invoicing', row)}
-                  >
-                    开收据
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={!row.isInvoiceAvailable}
-                    {...vm.directives.voucher}
-                    on-click={() => vm.$emit('action', 'voucher', row)}
-                  >
-                    开发票
-                  </el-button>
-                </el-dropdown-item>
-                <el-dropdown-item>
-                  <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
-                    {/* <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}> */}
-                    日志
-                  </el-button>
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown>
-          </div>
-        );
+            : null
+          ),
+          cancelRed: (
+            row.chargeBusinessType !== 'ODD'
+            ? <el-button
+                type="text"
+                size="medium"
+                disabled={!row.isBlueHedgedAvailable}
+                {...vm.directives.cancelRed}
+                on-click={() => vm.$emit('action', 'cancelRed', row)}
+              >
+                取消红冲
+              </el-button>
+            : null
+          ),
+          invoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isReceiptAvailable}
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              开收据
+            </el-button>
+          ),
+          voucher: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isInvoiceAvailable}
+              on-click={() => vm.$emit('action', 'voucher', row)}
+            >
+              开发票
+            </el-button>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              日志
+            </el-button>
+          )
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],
@@ -270,6 +283,12 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
+    label: '业务类型',
+    prop: 'businessType',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费月份',
     prop: 'receivableMonth',
     minWidth: 140,
@@ -297,6 +316,52 @@ export const COLUMNS_DETAIL = [
     label: '应收小计',
     prop: 'totalAmount',
     minWidth: 150,
+    showOverflowTooltip: true,
+  },
+];
+
+export const COLUMNS_RED = [
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '欠费金额',
+    prop: 'productAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金金额',
+    prop: 'penalAmount',
+    showOverflowTooltip: true,
+  },
+];
+
+export const COLUMNS_CANCEL = [
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收费项',
+    prop: 'productName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '欠费金额',
+    prop: 'orderLineBalanceAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '反核销金额',
+    prop: 'orderLineAmount',
     showOverflowTooltip: true,
   },
 ];

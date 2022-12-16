@@ -17,6 +17,9 @@ export const FIELD_PUBLIC_LIST = [
     label: '公区名称',
     value: 'publicareaName',
     type: 'input',
+    el: {
+      clearable: true,
+    },
   },
   {
     type: 'button',
@@ -39,23 +42,20 @@ export const FIELD_BUSINESS_LIST = [
     },
   },
   {
-    label: '规划房号',
-    value: 'planHouseId',
-    type: 'select',
-    list: 'planhouseList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '来源空间',
+    value: 'sourceSpaceName',
+    type: 'input',
     el: {
       clearable: true,
-      filterable: true,
     },
   },
   {
     label: '经营房号',
     value: 'roomNo',
     type: 'input',
+    el: {
+      clearable: true,
+    },
   },
   {
     type: 'button',
@@ -83,7 +83,6 @@ export const FIELD_PLAN_LIST = [
     type: 'input',
     el: {
       clearable: true,
-      filterable: true,
     },
   },
   {

@@ -14,7 +14,7 @@ export const COLUMNS = [
   },
   {
     label: '预收类型',
-    prop: 'businessTypeText',
+    prop: 'advanceTypeText',
     showOverflowTooltip: true,
   },
   {
@@ -52,10 +52,16 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
   },
   {
-    label: '支付单号',
+    label: '预收流水号',
     minWidth: '120px',
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.no || '-'}</span>,
+  },
+  {
+    label: '预收对方单号',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.sourceSerialNo || '-'}</span>,
   },
   {
     label: '收款时间',

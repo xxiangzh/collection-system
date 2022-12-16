@@ -49,35 +49,39 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 135,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
+              const BTN_ARR = {
+                update: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.update}
                     on-click={() => this.$emit('action', 'edit', row)}
                     disabled={row.contractStatus === 'CANCELED'}
                   >
                     修改
                   </el-button>
-                  <el-button type="text" size="medium" {...this.directives.log} on-click={() => this.$emit('action', 'log', row)}>
+                ),
+                log: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     日志
                   </el-button>
+                ),
+                rescind: (
                   <el-button
                     type="text"
                     size="medium"
-                    {...this.directives.rescind}
                     on-click={() => this.$emit('action', 'cancel', row)}
                     disabled={row.contractStatus === 'CANCELED'}
                   >
                     解绑
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

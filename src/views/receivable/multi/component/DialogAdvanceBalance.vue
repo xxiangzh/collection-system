@@ -45,8 +45,12 @@
             >元
           </div>
           <div>
-            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0">转预收账户</el-button>
-            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0">退余额</el-button>
+            <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0" v-permission="'TRANFER_ACCOUNT'"
+              >转预收账户</el-button
+            >
+            <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0" v-permission="'REFUND_ADVANCE'"
+              >退余额</el-button
+            >
           </div>
         </div>
       </div>
@@ -59,7 +63,8 @@
       class="normal-dialog"
       :visible="dialogVisibleRefund"
       v-if="dialogVisibleRefund"
-      width="440px"
+      :width="dialogWidth"
+      top="40px"
     >
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -69,7 +74,33 @@
         :list-type-info="listTypeInfoList"
         @handleEvent="handleEvent"
         label-width="100px"
-      />
+      >
+        <template v-slot:form-accountIdMulti>
+          <el-select
+            v-model="formData.data.accountIdMulti"
+            placeholder="请选择预收账户"
+            multiple
+            filterable
+            clearable
+            collapse-tags
+            value-key="accountId"
+          >
+            <el-option
+              v-for="item in listTypeInfoList.accountIdList"
+              :value="item"
+              :label="item.accountName"
+              :key="item.accountId"
+            />
+          </el-select>
+          <elm-table
+            style="margin-top: 20px"
+            border
+            :columns="accountIdMultiColumns"
+            :data="formData.data.accountIdMulti"
+            max-height="336"
+          />
+        </template>
+      </elm-form>
       <span slot="footer">
         <el-button type="primary" @click="handleClick('save')">确定</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
@@ -92,6 +123,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
   import { deepClone, formatTime } from '@/utils/util';
@@ -105,6 +137,7 @@
     transferAmount: undefined,
     withdrawAmount: undefined,
     remark: '',
+    refundWay: '',
   };
 
   export default {
@@ -179,6 +212,7 @@
         listTypeInfoList: {
           accountIdList: [],
           toAccountIdList: [],
+          refundWayList: {},
         },
         formData: {
           ref: null,
@@ -203,6 +237,48 @@
             return rules;
           })(),
         },
+
+        // 退余额弹窗
+        accountIdMultiColumns: [
+          {
+            label: '预收账户',
+            prop: 'accountName',
+            minWidth: '90',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '账户余额',
+            prop: 'balance',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '退款金额',
+            prop: 'withdrawAmount',
+            showOverflowTooltip: true,
+            render: (h, { $index, row, column }) => (
+              <el-form-item
+                prop={`accountIdMulti.${$index}.${column.property}`}
+                rules={[{ required: true, trigger: 'blur', message: `${column.label}不能为空` }]}
+              >
+                <el-input-number
+                  v-model={row[column.property]}
+                  controls={false}
+                  clearable={true}
+                  precision={2}
+                  style={{ width: '100%' }}
+                  max={Number(row.balance)}
+                  min={0}
+                />
+              </el-form-item>
+            ),
+            renderHeader: (h, { column }) => (
+              <div>
+                <span style="color: red">* </span>
+                <span>{column.label}</span>
+              </div>
+            ),
+          },
+        ],
       };
     },
     computed: {
@@ -210,6 +286,13 @@
         const obj = {
           transfer: '转预收账户',
           withdraw: '预收退款',
+        };
+        return obj[this.currentDialogType];
+      },
+      dialogWidth() {
+        const obj = {
+          transfer: '420px',
+          withdraw: '600px',
         };
         return obj[this.currentDialogType];
       },
@@ -221,7 +304,6 @@
         ...useProject(),
       };
       await this.getTableList();
-      this.listTypeInfoList.accountIdList = this.tableData;
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -242,6 +324,7 @@
             this.currentRow ? this.tableData.find((i) => i.accountId === this.currentRow.accountId) : this.tableData[0]
           );
         });
+        this.listTypeInfoList.accountIdList = this.tableData.filter((i) => Number(i.balance));
       },
       async advanceDetailsHistory(val) {
         if (val) {
@@ -285,7 +368,18 @@
               if (valid) {
                 switch (this.currentDialogType) {
                   case 'transfer':
-                    this.handleSave(() => fetch(this.formData.data, 'transfer'));
+                    const { accountId, remark } = this.formData.data;
+
+                    this.handleSave(() =>
+                      fetch(
+                        {
+                          accountId,
+                          remark,
+                          transferToDetails: [this.formData.data],
+                        },
+                        'transfer'
+                      )
+                    );
                     break;
                   case 'withdraw':
                     this.fields = [
@@ -303,10 +397,14 @@
                       },
                       {
                         label: '预收款',
-                        value: this.formData.data.withdrawAmount,
-                        render: `<span class="pay-detail-num">${this.formData.data.withdrawAmount.toFixed(
-                          2
-                        )}</span><span> 元</span>`,
+                        value: this.formData.data.accountIdMulti
+                          .reduce((pv, cv) => pv.plus(cv.withdrawAmount), this.Big(0))
+                          .toNumber()
+                          .toFixed(2),
+                        render: `<span class="pay-detail-num">${this.formData.data.accountIdMulti
+                          .reduce((pv, cv) => pv.plus(cv.withdrawAmount), this.Big(0))
+                          .toNumber()
+                          .toFixed(2)}</span><span> 元</span>`,
                       },
                     ];
                     this.dialogPayShow = true;
@@ -335,7 +433,8 @@
             contractNo,
             projectId,
             remark: this.formData.data.remark,
-            details: [this.formData.data],
+            details: this.formData.data.accountIdMulti,
+            refundWay: this.formData.data.refundWay,
           },
           'withdraw'
         );
@@ -344,7 +443,7 @@
         switch (ev) {
           case 'accountId':
             this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
-            this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter((i) => i.accountId !== val);
+            this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== val);
             if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
             this.formData.data[`${this.currentDialogType}Amount`] &&
               this.formData.ref.validateField(`${this.currentDialogType}Amount`);
@@ -353,15 +452,18 @@
             break;
         }
       },
-      openDialog(type) {
+      async openDialog(type) {
         this.currentDialogType = type;
         this.dialogVisibleRefund = true;
-        this.$set(this.formData, 'fieldList', [...FIELD_LIST_REFUND.commonFieldList, ...FIELD_LIST_REFUND[`${type}FieldList`]]);
-        this.formData.data.accountId = this.currentRow.accountId;
-        this.formData.data.balance = this.currentRow.balance;
-        this.listTypeInfoList.toAccountIdList = this.listTypeInfoList.accountIdList.filter(
-          (i) => i.accountId !== this.currentRow.accountId
-        );
+        this.$set(this.formData, 'fieldList', FIELD_LIST_REFUND[`${type}FieldList`]);
+        const currentObj = this.listTypeInfoList.accountIdList.find((i) => i.accountId === this.currentRow.accountId);
+        this.formData.data.accountId = currentObj ? this.currentRow.accountId : this.listTypeInfoList.accountIdList[0].accountId;
+        this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
+
+        if (type === 'withdraw') {
+          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
+        }
       },
     },
   };

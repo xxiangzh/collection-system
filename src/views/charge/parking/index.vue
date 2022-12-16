@@ -12,6 +12,8 @@
     <dialog-mark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData.data" />
     <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
+    <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
   </div>
 </template>
 
@@ -27,7 +29,8 @@
   import DialogMark from './component/DialogMark.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogInvoicing from './component/DialogInvoicing.vue';
-  import { setRed } from '@/api/common';
+  import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
+  import DialogRed from '../detail/component/DialogRed.vue';
 
   export default {
     name: 'chargeDetail',
@@ -42,6 +45,8 @@
       DialogMark,
       DialogRefund,
       DialogInvoicing,
+      DialogRefundPreview,
+      DialogRed,
     },
     data() {
       return {
@@ -75,6 +80,13 @@
           show: false,
           data: {},
         },
+        previewData: {
+          show: false,
+        },
+        dialogRedData: {
+          show: false,
+          data: {},
+        },
       };
     },
     methods: {
@@ -97,31 +109,11 @@
             };
             break;
           case 'red':
-            this.$confirm('确定将该数据红冲处理？', '红冲确认', {
-              customClass: 'danger-msg',
-              center: true,
-              beforeClose: async (act, instance, done) => {
-                if (act === 'confirm') {
-                  instance.confirmButtonLoading = true;
-                  try {
-                    this.$set(value, 'disabledRed', true);
-                    await setRed({
-                      serialNo: value.no,
-                      type: 'REDHEDGE',
-                    });
-                    this.getTableData();
-                  } finally {
-                    this.$set(value, 'disabledRed', undefined);
-                    instance.confirmButtonLoading = false;
-                  }
-                  done();
-                  instance.confirmButtonLoading = false;
-                } else {
-                  done();
-                  instance.confirmButtonLoading = false;
-                }
-              },
-            });
+            this.dialogRedData = {
+              data: value,
+              show: true,
+              title: '作废',
+            };
             break;
           case 'examineBatch':
             if (this.dialogCheckData.data?.length === 0) {
@@ -196,6 +188,26 @@
             this.dialogInvoicingData = {
               show: true,
               data: value,
+            };
+            break;
+          case 'collectionInvoicing':
+            this.previewData = {
+              show: true,
+              title: '查看收款收据',
+              data: {
+                no: value?.no,
+                type: 'RECEIPT',
+              },
+            };
+            break;
+          case 'refundInvoicing':
+            this.previewData = {
+              show: true,
+              title: '查看退款收据',
+              data: {
+                no: value?.refundSerialNo,
+                type: 'RECEIPT',
+              },
             };
             break;
           default:

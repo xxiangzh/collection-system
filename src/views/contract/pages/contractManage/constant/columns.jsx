@@ -66,14 +66,19 @@ export const COLUMNS = [
   {
     label: '起止日期',
     width: 200,
-    render: (h, { row }) => <div>{ `${row.startDate.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
+    render: (h, { row }) => <div>{ `${row.startDate?.split(' ')[0]} ~ ${row.endDate.split(' ')[0]}` }</div>,
     showOverflowTooltip: true,
   },
   {
     label: '签订日期',
     prop: 'agreeDate',
     width: 140,
-    render: (h, { row }) => <div>{ row.agreeDate.split(' ')[0] }</div>,
+    render: (h, { row }) => <div>{ row.agreeDate?.split(' ')[0] }</div>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '创建人',
+    prop: 'createBy',
     showOverflowTooltip: true,
   },
 ];

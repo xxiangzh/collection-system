@@ -25,6 +25,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '抵扣流水号',
+    minWidth: '120px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.no || '-'}</span>,
+  },
+  {
     label: '收费项',
     prop: 'productNames',
     showOverflowTooltip: true,
@@ -39,4 +45,9 @@ export const COLUMNS = [
     prop: 'closeMonth',
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '应收月份',
+  //   prop: 'receivableMonth',
+  //   showOverflowTooltip: true,
+  // },
 ];

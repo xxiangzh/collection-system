@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="分摊对象" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible" @close="$emit('input', false)">
+  <el-dialog :title="title" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible" @close="$emit('input', false)">
     <div class="dialog-header">
       <span class="dialog-header-title"> {{ updateRow.projectName }} </span>
       <!-- 分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 |  -->
@@ -19,7 +19,10 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
     />
-    <!-- @handleClick="handleClick" -->
+    <span slot="footer" v-if="isOperate">
+      <el-button type="primary" @click="handleClick('save')">生成应收</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
   </el-dialog>
 </template>
 
@@ -28,6 +31,7 @@
   import { QUERY_DATA } from '@/store/Enums';
   import { COLUMNS_DIALOG, COLUMNS_PROJECT } from '../constant/columns';
   import { getTableData } from '../service/interactors';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -37,6 +41,14 @@
         default: () => ({
           projectName: '',
         }),
+      },
+    },
+    computed: {
+      isOperate() {
+        return this.updateRow.pageType === 'createdReceivable';
+      },
+      title() {
+        return this.isOperate ? '生成应收' : '分摊对象';
       },
     },
     watch: {
@@ -81,6 +93,28 @@
         this.shareAmount = shareAmount;
         this.shareCount = shareCount;
         this.total = total;
+      },
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            await Api.baseApi(
+              {
+                shareMonthId: this.updateRow?.shareMonthId,
+                receivableMonth: `${this.updateRow?.receivableMonth}-01`,
+                projectId: useProject().projectId,
+              },
+              'createdReceivable'
+            );
+            this.$message.success('生成应收成功');
+            this.$store.dispatch('table/getTableData');
+            this.$emit('input', false);
+            break;
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
       },
     },
   };

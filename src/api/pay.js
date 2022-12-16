@@ -1,7 +1,6 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import store from '@/store';
-import { formatObj } from '@/utils/util';
 
 const { base } = service;
 
@@ -47,6 +46,12 @@ export default {
       method: 'post',
       data: params,
     });
-    return formatObj(data, { label: 'name', value: 'code' });
+    return data.map((i) => {
+      return {
+        ...i,
+        label: i.name,
+        value: i.code,
+      };
+    });
   },
 };

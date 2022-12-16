@@ -1,5 +1,5 @@
 /* eslint-disable prefer-template */
-import { Message } from 'element-ui';
+import { Message, Loading } from 'element-ui';
 import Big from 'big.js';
 import userApi from '@/api/user';
 /*
@@ -479,7 +479,7 @@ export function formatDecimal(num, d, type = '+-') {
 }
 
 // 防抖
-export function debounce(func, time) {
+export function debounce(func, time = 300) {
   let timer = null;
   return function (...args) {
     clearTimeout(timer);
@@ -536,4 +536,30 @@ export function findFirstTarget(source, target) {
     });
   });
   return path || '/error-page/404';
+}
+
+/**
+ * 执行beforeFun回调后，延迟time秒后执行afterFun
+ * @param beforeFun loading中执行的操作
+ * @param afterFun 回调后的操作
+ * @param time 延迟秒数
+ *
+ */
+export async function loadingFun(beforeFun, afterFun, time = 3000) {
+  const loading = Loading.service({
+    lock: true,
+    text: '处理中，请稍等',
+    background: 'rgba(0, 0, 0, 0)',
+    fullscreen: true,
+  });
+  try {
+    await beforeFun();
+    setTimeout(async () => {
+      await afterFun();
+      loading.close();
+      Message.success('操作成功');
+    }, time);
+  } catch (error) {
+    loading.close();
+  }
 }

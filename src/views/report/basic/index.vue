@@ -22,12 +22,14 @@
       <div style="height: calc(100vh - 150px); background: #fff; padding: 15px; width: 100%">
         <div style="font-size: 20px; margin-bottom: 15px; text-align: center">{{ iframeTitle }}</div>
         <iframe
+          v-if="menuList.length > 0 && menuList.find((i) => i.children.length > 0)"
           :src="`${iframeUrl}&id=${employeeData.id}&tenantId=${employeeData.tenantId}`"
           frameborder="0"
           width="100%"
           height="100%"
           style="height: calc(100% - 35px); border: 1px solid #d8d8d8"
         />
+        <el-empty v-else description="暂无数据" style="height: 100%" />
       </div>
     </div>
   </div>
@@ -36,7 +38,7 @@
 <script>
   import jsonp from 'fetch-jsonp';
   import { setFineToken } from '@/utils/auth';
-  import { DOMAIN_NAME, listPromise } from './constant/list.jsx';
+  import { DOMAIN_NAME } from './constant/list.jsx';
   import Api from './service/api';
 
   export default {
@@ -84,20 +86,30 @@
       },
     },
     async mounted() {
-      const listData = await listPromise;
-      this.menuList = listData.default.map((item, index) => {
-        return {
-          ...item,
-          id: index,
-          children: item.children.map((it, i) => {
-            return {
-              ...it,
-              id: `${index}-${i}`,
-            };
-          }),
-        };
-      });
-      this.handleNodeClick(this.menuList[0].children[0]);
+      const _list = this.$store.state.menu.fullMenuData
+        .find((i) => i.path === '/report')
+        .children.find((i) => i.path === '/report/basic');
+      this.menuList = _list.children
+        .filter((i) => !i.meta.isHidden)
+        .map((item) => {
+          return {
+            id: item.id,
+            label: item.meta.title,
+            children: item.children
+              .filter((i) => !i.meta.isHidden)
+              .map((it) => {
+                return {
+                  id: it.id,
+                  value: it.path,
+                  label: it.meta.title,
+                  isHidden: it.meta.isHidden,
+                };
+              }),
+          };
+        });
+      this.menuList.length > 0 &&
+        this.menuList.find((i) => i.children.length > 0) &&
+        this.handleNodeClick(this.menuList.find((i) => i.children.length > 0).children[0]);
     },
   };
 </script>

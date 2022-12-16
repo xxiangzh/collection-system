@@ -58,38 +58,29 @@
           // ...COLUMNS.slice(2),
           {
             label: '操作',
-            width: 150,
+            width: 140,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.detail}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     详情
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.update}
-                    on-click={() => this.$emit('action', 'update', row)}
-                  >
+                ),
+                update: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'update', row)}>
                     编辑
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.delete}
-                    on-click={() => this.$emit('action', 'del', row)}
-                  >
+                ),
+                delete: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'del', row)}>
                     删除
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

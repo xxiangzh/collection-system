@@ -7,15 +7,13 @@
       :data="formData.data"
       :noInitParams="noInitParams"
       @handleEvent="handleEvent"
-      @handleResult="getTableRestData"
-      @init="getTableRestData"
     />
     <!-- :initSearch="false" -->
     <div class="table-content">
       <el-tabs type="card" v-model="curTab" class="tabs-card mb-15" @tab-click="tabClick">
         <el-tab-pane name="2">
           <span slot="label"
-            >待分摊<span class="badge ml-5">{{ shareStayTotal || 0 }}</span></span
+            >待分摊<span class="badge ml-5">{{ tableRestData.shareStayTotal || 0 }}</span></span
           >
         </el-tab-pane>
         <el-tab-pane name="1">
@@ -23,7 +21,7 @@
         </el-tab-pane>
       </el-tabs>
       <page-operation @behavior="handleTable" />
-      <page-table :current-tab="curTab" @action="handleTable" @select="selectRow" @handleResult="getTableRestData" />
+      <page-table :current-tab="curTab" @action="handleTable" @select="selectRow" />
     </div>
     <dialog-share-obj v-if="shareNumVisible" v-model="shareNumVisible" :update-row="rowData"></dialog-share-obj>
     <dialog-share-account v-if="shareAccountVisible" v-model="shareAccountVisible" :update-row="rowData"></dialog-share-account>
@@ -60,8 +58,6 @@
         shareAccountVisible: false,
         rowData: {},
         shareMonthIdList: [],
-        shareStayTotal: 0, // 待分摊总额
-        shareCompleteTotal: 0, // 已分摊总额
         curTab: '2',
         /* ------------search data--------------------- */
         // #region
@@ -90,6 +86,7 @@
     },
     computed: {
       ...mapState('common', ['keywords']),
+      ...mapState('table', ['tableRestData']),
       params: {
         get() {
           return this.$store.state.common.tableQuery;
@@ -124,6 +121,13 @@
           case 'object':
             this.shareNumVisible = true;
             this.rowData = rowData;
+            break;
+          case 'createdReceivable':
+            this.shareNumVisible = true;
+            this.rowData = {
+              ...rowData,
+              pageType: 'createdReceivable',
+            };
             break;
           case 'account':
             this.rowData = { ...rowData };
@@ -166,12 +170,6 @@
           apiName: 'getShareRuleList',
           params: { projectId },
         });
-      },
-
-      async getTableRestData(data) {
-        const { shareCompleteTotal, shareStayTotal } = data;
-        this.shareCompleteTotal = shareCompleteTotal;
-        this.shareStayTotal = shareStayTotal;
       },
 
       async handleEvent(ev, val) {

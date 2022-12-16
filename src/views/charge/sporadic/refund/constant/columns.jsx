@@ -59,7 +59,7 @@ export default {
       label: '已退金额',
       minWidth: 130,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{Math.abs(row.amount) || '-'}</span>,
+      render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '退款类型',
@@ -114,28 +114,42 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 140,
+      minWidth: 200,
       fixed: 'right',
       render: (h, { row }) => {
-        return (
-          <div>
-            <el-button type="text" size="medium" {...vm.directives.detail} on-click={() => vm.$emit('action', 'detail', row)}>
+        const BTN_ARR = {
+          detail: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
               详情
             </el-button>
+          ),
+          withdraw: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.withdraw}
               disabled={row.checkStatus !== 'NOCONFIRM'}
               on-click={() => vm.$emit('action', 'withdraw', row)}
             >
               撤回
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
+          ),
+          invoicing: (
+            <el-button
+              type="text"
+              size="medium"
+              on-click={() => vm.$emit('action', 'invoicing', row)}
+            >
+              查看收据
+            </el-button>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          </div>
-        );
+          )
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],
@@ -170,6 +184,17 @@ export const COLUMNS_DETAIL = [
     label: '单价',
     prop: 'price',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return row.valuationType === 'LADDER' ? (
+        <span>
+          {JSON.parse(row.ladderPrice || '[]')
+            .map((item) => item.price)
+            .join(',')}
+        </span>
+      ) : (
+        <span>{row.price}</span>
+      );
+    },
   },
   {
     label: '最低收费',

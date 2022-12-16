@@ -80,37 +80,42 @@ export default {
       minWidth: '220px',
       fixed: 'right',
       render: (h, { row, $index }) => {
-        return (
-          <div>
+        const BTN_ARR = {
+          enable: (
             <ElmPopover
               buttonType="text"
               message={row.status === 'enabled' ? '确认禁用该模板？' : '确认启用该模板？'}
               buttonText={row.status === 'enabled' ? '禁用' : '启用'}
               uniqueId={$index}
-              {...vm.directives.enable}
               on-confirm={() => vm.handleEnable(row)}
             />
+          ),
+          allot: (
             <el-button
               type="text"
               size="medium"
               disabled={row.status !== 'enabled'}
-              {...vm.directives.allot}
               on-click={() => vm.$emit('action', 'allot', row)}
             >
               分配
             </el-button>
-            <el-button type="text" size="medium" {...vm.directives.preview} on-click={() => vm.$emit('action', 'preview', row)}>
+          ),
+          preview: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
               预览
             </el-button>
+          ),
+          update: (
             <el-button
               type="text"
               size="medium"
               disabled={row.status === 'enabled'}
-              {...vm.directives.update}
               on-click={() => vm.$emit('action', 'edit', row)}
             >
               修改
             </el-button>
+          ),
+          delete: (
             <el-button
               type="delete"
               size="medium"
@@ -120,8 +125,10 @@ export default {
             >
               删除
             </el-button>
-          </div>
-        );
+          )
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, 4);
       },
     },
   ],

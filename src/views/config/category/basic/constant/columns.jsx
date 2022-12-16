@@ -39,7 +39,7 @@ export const COLUMNS = [
     label: '计费单价',
     width: 100,
     render: (h, { row }) => 
-      (row.feeRuleId === 4 && row.isLadderPrice ? row.priceString : row.price)
+      (row.isLadderPrice ? row.priceString : row.price)
         ? <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getPriceDetail(row)}>
             {row.show ? (
               <el-table data={row.table} class="table" max-height="300">
@@ -49,7 +49,7 @@ export const COLUMNS = [
               </el-table>
             ) : null}
             <el-button slot="reference" type="text">
-              {row.feeRuleId === 4 && row.isLadderPrice ? row.priceString : row.price}
+              {row.isLadderPrice ? row.priceString : row.price}
             </el-button>
           </el-popover> 
         : <span>-</span>

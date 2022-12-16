@@ -56,8 +56,6 @@
       :form.sync="dialogPayData"
       @pay="handleCashPay"
       @createQr="createQr"
-      :payChannelList="listTypeInfo.payChannelList"
-      :isSelectFirst="false"
       @codePayAfter="getTableData"
     />
   </el-dialog>
@@ -98,9 +96,7 @@
           qrcode: '',
           serialNo: '',
         },
-        listTypeInfo: {
-          payChannelList: {},
-        },
+        listTypeInfo: {},
         formData: {
           ref: null,
           data: {
@@ -157,14 +153,17 @@
           },
           {
             label: '单价',
+            minWidth: 100,
             render: (h, { row }) => {
-              if (row.valuationType === 'LADDER') {
+              if (row.valuationType === 'MULTI_UNIT') {
+                row.price = row?.unitPriceList?.length ? row.unitPriceList[0]?.price : 0;
                 return (
-                  <span>
-                    {JSON.parse(row?.ladderPrice || '[]')
-                      .map((item) => item.price)
-                      .join(',') || '-'}
-                  </span>
+                  <el-select v-model={row.price} onChange={() => this.changeQty(row)} style={{ width: '70px' }}>
+                    {row?.unitPriceList?.length &&
+                      row.unitPriceList.map((item, index) => (
+                        <el-option key={index} label={item.price} value={item.price}></el-option>
+                      ))}
+                  </el-select>
                 );
               }
               return <span>{row.price || '-'}</span>;
@@ -251,13 +250,6 @@
     },
     async mounted() {
       this.projectName = useProject().projectName;
-      const channelList = await pApi.payChannel({ projectId: this.formData.data.projectId });
-      Object.keys(channelList).forEach((item) => {
-        this.listTypeInfo.payChannelList[item] = {
-          ...channelList[item],
-          permission: item === 'ONLINE_PAY' ? 'CodeScanningCollection' : 'CashCollectionButton',
-        };
-      });
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -432,6 +424,7 @@
             remark: el.remark,
             productId: el.productId,
             productRuleId: el.productRuleId,
+            price: el.valuationType === 'LADDER' ? el.ladderPrice : el.price,
           };
         });
         const requestParam = await pApi.pay(

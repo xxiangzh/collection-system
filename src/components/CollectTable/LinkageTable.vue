@@ -27,10 +27,6 @@
         type: Boolean,
         default: false,
       },
-      hideOperate: {
-        type: Boolean,
-        default: false,
-      },
       columnsDetail: {
         type: Array,
         default: () => columnsDetail,
@@ -41,41 +37,41 @@
         const store = this.$store.state.menu?.buttonData || [];
         const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
         const cList = this.columnsDetail.length > 0 ? this.columnsDetail : columnsDetail;
-        return this.hideOperate
-          ? cList
-          : [
-              ...cList,
-              {
-                label: '操作',
-                showOverflowTooltip: true,
-                width: 70,
-                render: (h, { row }) => (
-                  <div>
-                    {row.lineType === '基本费' ? (
-                      <el-button
-                        type="text"
-                        disabled={Boolean(
-                          row.productPayingAmount / 1 ||
-                            !(row.productPendingAmount / 1) ||
-                            (!commonBtnCode.includes('IS_ADJUST') && !row.isAdjust)
-                        )}
-                        onClick={() => this.$emit('action', 'adjust', row)}
-                      >
-                        调整
-                      </el-button>
-                    ) : (
-                      <el-button
-                        type="text"
-                        disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalAmount / 1))}
-                        onClick={() => this.$emit('action', 'liquidated', row)}
-                      >
-                        减免
-                      </el-button>
+        return [
+          ...cList,
+          {
+            label: '操作',
+            showOverflowTooltip: true,
+            width: 70,
+            render: (h, { row }) => (
+              <div>
+                {row.lineType === '基本费' ? (
+                  <el-button
+                    type="text"
+                    {...this.directives.basicAdjust}
+                    disabled={Boolean(
+                      row.productPayingAmount / 1 ||
+                        !(row.productPendingAmount / 1) ||
+                        (!commonBtnCode.includes('IS_ADJUST') && !row.isAdjust)
                     )}
-                  </div>
-                ),
-              },
-            ];
+                    onClick={() => this.$emit('action', 'adjust', row)}
+                  >
+                    调整
+                  </el-button>
+                ) : (
+                  <el-button
+                    type="text"
+                    {...this.directives.penalAdjust}
+                    disabled={Boolean(row.penalPayingAmount / 1 || !(row.penalAmount / 1))}
+                    onClick={() => this.$emit('action', 'liquidated', row)}
+                  >
+                    调整
+                  </el-button>
+                )}
+              </div>
+            ),
+          },
+        ];
       },
     },
     methods: {

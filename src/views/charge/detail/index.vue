@@ -14,6 +14,9 @@
       :dialogData="dialogInvoicingData.data"
     ></dialog-Invoicing>
     <dialog-voucher v-if="dialogVoucher.show" v-model="dialogVoucher.show" :updateRow="dialogVoucher.data"></dialog-voucher>
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialog-red-new v-if="dialogNewRedData.show" v-model="dialogNewRedData.show" :dialogData="dialogNewRedData" />
+    <dialog-cancel-red v-if="dialogCancelRedData.show" v-model="dialogCancelRedData.show" :dialogData="dialogCancelRedData" />
   </div>
 </template>
 
@@ -27,8 +30,10 @@
   // import DialogDetail from './component/DialogDetail.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogVoucher from './component/DialogVoucher.vue';
+  import DialogRed from './component/DialogRed.vue';
+  import DialogRedNew from './component/DialogRedNew.vue';
+  import DialogCancelRed from './component/DialogCancelRed.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
-  import { handleRed } from './service/interactors';
 
   export default {
     name: 'chargeDetail',
@@ -41,9 +46,16 @@
       DialogCheck,
       DialogInvoicing,
       DialogVoucher,
+      DialogRed,
+      DialogRedNew,
+      DialogCancelRed,
     },
     data() {
       return {
+        dialogRedData: {
+          show: false,
+          data: {},
+        },
         dialogLogData: {
           show: false,
           data: {},
@@ -62,11 +74,18 @@
           show: false,
           data: {},
         },
+        dialogNewRedData: {
+          show: false,
+          data: {},
+        },
+        dialogCancelRedData: {
+          show: false,
+          data: {},
+        },
         detailVisible: false,
       };
     },
     methods: {
-      ...mapActions('table', ['getTableData']),
       ...mapActions('upload', ['exportFile']),
       /**
        * @red 红冲
@@ -101,31 +120,35 @@
             };
             break;
           case 'red':
-            this.$confirm('确定将该数据红冲处理？', '红冲确认', {
-              customClass: 'danger-msg',
-              center: true,
-              beforeClose: async (act, instance, done) => {
-                if (act === 'confirm') {
-                  instance.confirmButtonLoading = true;
-                  try {
-                    this.$set(value, 'disabledRed', true);
-                    await handleRed({
-                      serialNo: value.no,
-                      type: 'REDHEDGE',
-                    });
-                    this.getTableData();
-                  } finally {
-                    this.$set(value, 'disabledRed', undefined);
-                    instance.confirmButtonLoading = false;
-                  }
-                  done();
-                  instance.confirmButtonLoading = false;
-                } else {
-                  done();
-                  instance.confirmButtonLoading = false;
-                }
-              },
-            });
+            this.dialogNewRedData = {
+              data: value,
+              show: true,
+              title: '红冲确认',
+              type: 'redHedgePage',
+            };
+            break;
+          case 'cancel':
+            if (value.chargeBusinessType === 'ODD') {
+              this.dialogRedData = {
+                data: value,
+                show: true,
+                title: '作废',
+              };
+            } else {
+              this.dialogNewRedData = {
+                data: value,
+                show: true,
+                title: '作废',
+                type: 'invalidPage',
+              };
+            }
+            break;
+          case 'cancelRed':
+            this.dialogCancelRedData = {
+              data: value,
+              show: true,
+              title: '取消红冲',
+            };
             break;
           case 'examineBatch':
             if (this.dialogSelectData?.length === 0) {

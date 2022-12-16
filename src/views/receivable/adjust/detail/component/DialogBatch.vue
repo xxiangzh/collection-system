@@ -7,6 +7,11 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['balanceAmount', 'adjustAmount']"
+    :monthRangeObj="{
+      show: true,
+      field: ['receivableMonthStart', 'receivableMonthEnd'],
+      title: '应收月份',
+    }"
   />
 </template>
 
@@ -52,7 +57,11 @@
               field: 'receivableMonth',
             },
             {
-              title: '金额',
+              title: '应收金额',
+              field: 'amount',
+            },
+            {
+              title: '欠费金额',
               field: 'balanceAmount',
             },
             {
@@ -60,6 +69,7 @@
               field: 'adjustAmount',
               type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+-' },
+              minOppositeField: 'balanceAmount',
             },
           ],
         },
@@ -84,7 +94,7 @@
               return {
                 ...i,
                 id: i.receivableId,
-                adjustAmount: '',
+                adjustAmount: undefined,
               };
             });
             this.rightTable.loading = false;
@@ -102,7 +112,7 @@
       async onBatchSubmit(list) {
         await Api.baseApi(
           {
-            productList: list.filter((i) => Boolean(`${i.adjustAmount}`)),
+            productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
             projectId: this.dialogData.data.projectId,
           },
           'batchSave'

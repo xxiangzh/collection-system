@@ -51,17 +51,20 @@ export const COLUMNS = [
   },
   {
     label: '单价',
-    render: (h, params) => {
-      if (params.row.valuationType === 'LADDER') {
+    render: (h, { row }) => {
+      if (row.valuationType === 'LADDER') {
         return h(
           'span',
           {},
-          JSON.parse(params.row.ladderPrice || '[]')
+          JSON.parse(row.ladderPrice || '[]')
             .map((item) => item.price)
             .join(',') ?? '-'
         );
       }
-      return h('span', {}, params.row.price ?? '-');
+      if (row.valuationType === 'MULTI_UNIT') {
+        return <span>{row?.unitPriceList?.length ? row?.unitPriceList.map((item) => item.price).join(',') : 0}</span>;
+      }
+      return h('span', {}, row.price ?? '-');
     },
     showOverflowTooltip: true,
   },

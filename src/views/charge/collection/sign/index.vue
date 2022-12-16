@@ -54,7 +54,6 @@
        * @delete 删除
        */
       async handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
           case 'create':
             const {

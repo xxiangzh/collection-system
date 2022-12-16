@@ -7,7 +7,7 @@
     :visible.sync="dialogVisible"
     width="1440px"
   >
-    <div class="pb-10 pl-30 pr-30">
+    <div class="pl-10 pr-10">
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -28,10 +28,15 @@
         v-loading="loading"
         :max-height="500"
         ref="table"
-        @cell-dblclick="handleDblclick"
       />
       <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
     </div>
+    <span slot="footer" class="dialog-footer" v-if="updateRow.action === 'editStartTime'">
+      <el-button type="primary" @click="handleClick('save')" :disabled="this.tableData.length === 0" v-preventReClick>
+        重新生成应收
+      </el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
   </el-dialog>
 </template>
 
@@ -42,7 +47,13 @@
   import { OR } from '@/enums/commonEnum';
   import { multipliedByHundred, deepClone } from '@/utils/util';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
-  import { feeProductDetail, relationAppend, isRelationProductTable, relationDelete } from '../service/interactors.js';
+  import {
+    feeProductDetail,
+    relationAppend,
+    isRelationProductTable,
+    relationDelete,
+    editStartTime,
+  } from '../service/interactors.js';
 
   export default {
     name: 'DialogForm',
@@ -105,7 +116,7 @@
           {
             label: '收费项编码',
             prop: 'code',
-            width: 190,
+            width: 150,
             render: (h, { row }) => <span>{row.code || '-'}</span>,
           },
           {
@@ -154,7 +165,7 @@
           {
             label: '计费方式',
             prop: 'feeRuleName',
-            width: 190,
+            width: 150,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return row.editStatus ? (
@@ -168,9 +179,7 @@
             label: '计费单价',
             prop: 'priceString',
             showOverflowTooltip: true,
-            render: (h, { row }) => (
-              <span>{(row.feeRuleId === '4' && row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>
-            ),
+            render: (h, { row }) => <span>{(row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>,
           },
           {
             label: '倍率',
@@ -195,7 +204,9 @@
             prop: 'effectStartDate',
             width: 190,
             render: (h, { row }) => {
-              return (row.editStatus && !row.isEnergy) || (row.editMagnificationStatus && !row.isEnergy) ? (
+              return this.updateRow.action === 'editStartTime' ||
+                (row.editStatus && !row.isEnergy) ||
+                (row.editMagnificationStatus && !row.isEnergy) ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -256,7 +267,12 @@
                         </el-button>
                       </div>
                     ) : (
-                      <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                      <div>
+                        <el-button type="text" size="medium" on-click={() => this.$set(row, 'editMagnificationStatus', true)}>
+                          编辑
+                        </el-button>
+                        <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                      </div>
                     ))}
                 </div>
               );
@@ -288,10 +304,24 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow.detail ? '查看关联详情' : '关联详情';
+        let title = '';
+        switch (this.updateRow.action) {
+          case 'detail':
+            title = '查看关联详情';
+            break;
+          case 'edit':
+            title = '关联详情';
+            break;
+          case 'editStartTime':
+            title = '修改开始时间';
+            break;
+          default:
+            break;
+        }
+        return title;
       },
       disabled() {
-        return this.updateRow.detail;
+        return this.updateRow.action !== 'edit';
       },
     },
     async created() {
@@ -313,10 +343,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      // 双击修改倍率
-      handleDblclick(row) {
-        !this.form.detail && this.$set(row, 'editMagnificationStatus', true);
-      },
+      ...mapActions('table', ['getTableData']),
       // 筛选收费项
       getFeeList() {
         const productIds = this.tableData.map((i) => i.productId);
@@ -344,6 +371,16 @@
           }
           return newItem;
         });
+        // 若当前是修改开始时间
+        if (this.updateRow.action === 'editStartTime') {
+          this.tableData = this.tableData.filter(
+            (i) =>
+              !i.isEnergy &&
+              i.effectStartDate &&
+              new Date(i.effectStartDate).getFullYear() === new Date().getFullYear() &&
+              new Date(i.effectStartDate).getMonth() === new Date().getMonth()
+          );
+        }
         this.getFeeList();
         this.loading = false;
       },
@@ -425,8 +462,24 @@
         this.getFeeList();
       },
       // 处理表单点击事件
-      handleClick(evName) {
+      async handleClick(evName) {
         switch (evName) {
+          case 'save':
+            try {
+              // 接口
+              await editStartTime({
+                ...this.form,
+                startDTOList: this.tableData.map((i) => {
+                  const { id, productId, effectStartDate } = i;
+                  return { id, productId, effectStartDate };
+                }),
+              });
+              this.handleClick('cancel');
+              await this.getTableData();
+            } catch (error) {
+              console.log(error);
+            }
+            break;
           case 'cancel':
             this.formData.ref.resetFields();
             this.$emit('input', false);

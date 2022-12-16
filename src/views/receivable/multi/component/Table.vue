@@ -144,36 +144,27 @@
           },
           {
             label: '操作',
-            width: 220,
+            width: 180,
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.notice}
-                    on-click={() => this.$emit('action', 'notice', row)}
-                  >
+              const BTN_ARR = {
+                notice: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'notice', row)}>
                     通知单
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.collection}
-                    on-click={() => this.$emit('action', 'multiDetail', row)}
-                  >
+                ),
+                collection: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'multiDetail', row)}>
                     收费
                   </el-button>
-                  <el-button
-                    type="text"
-                    size="medium"
-                    {...this.directives.advanceCollect}
-                    on-click={() => this.$emit('action', 'advancePay', row)}
-                  >
+                ),
+                advanceCollect: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'advancePay', row)}>
                     收预收款
                   </el-button>
-                </div>
-              );
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

@@ -11,6 +11,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
+  import { parkCollectionTypes } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -19,7 +20,7 @@
         listTypeInfo: {
           // parkingTypeList: [],
           paywayList: [],
-          businessCodeList: [],
+          businessTypeList: parkCollectionTypes,
           approveList: [],
         },
         formData: {
@@ -68,9 +69,9 @@
             },
             {
               label: '缴费类型',
-              value: 'businessCode',
+              value: 'businessType',
               type: 'select',
-              list: 'businessCodeList',
+              list: 'businessTypeList',
               hidden: true,
               defaultProps: {
                 label: 'label',
@@ -112,10 +113,11 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       handleEvent(ev, val) {
+        console.log(val);
         switch (ev) {
           case 'chargeTime':
-            this.formData.data.chargeTimeStart = val[0];
-            this.formData.data.chargeTimeEnd = val[1];
+            this.formData.data.chargeTimeStart = val ? val[0] : '';
+            this.formData.data.chargeTimeEnd = val ? val[1] : '';
             break;
           case 'projectId':
             // this.getParkProduct();
@@ -139,7 +141,6 @@
           apiName: 'paywayList',
           alias: { label: 'name', value: 'code' },
         });
-        this.listTypeInfo.businessCodeList = await useDictionary('PKBZCD');
         this.listTypeInfo.approveList = await useDictionary('APPRST');
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');

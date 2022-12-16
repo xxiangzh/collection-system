@@ -183,7 +183,11 @@
       this.form = deepClone({
         ...this.form,
         ...this.updateRow,
+        taxRate: `${this.updateRow.taxRate}`,
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
+        ladderPrice: this.updateRow.isLadderPrice ? this.updateRow.ladderPrice : [],
+        ladderPriceNum: this.updateRow.isLadderPrice ? this.updateRow.ladderPriceNum : '',
+        price: this.updateRow.isLadderPrice ? undefined : this.updateRow.price,
       });
       this.feeToggleStatus(this.form.feeRuleId);
       this.form.penaltyRatio = `${this.form.penaltyRatio}` ? multipliedByHundred(this.form.penaltyRatio) : undefined;
@@ -205,20 +209,21 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getList() {
-        const { projectId } = await useProject();
-        const fromProductList = this.getSelectData({
-          apiName: 'normalProductList',
-          params: { projectId, isEnergy: 1, feeRuleId: 4 },
-        });
-        const unitList = useDictionary('CSTUT');
-        const taxRateList = useDictionary('TAXPOINT');
-        const taxCodeList = useDictionary('TAXCODE');
-        const meterTypeList = useDictionary('METTP');
-        this.listTypeInfo.fromProductList = await fromProductList;
-        this.listTypeInfo.unitList = await unitList;
-        this.listTypeInfo.taxRateList = await taxRateList;
-        this.listTypeInfo.taxCodeList = await taxCodeList;
-        this.listTypeInfo.meterTypeList = await meterTypeList;
+        const [fromProductList, unitList, taxRateList, taxCodeList, meterTypeList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'normalProductList',
+            params: { projectId: useProject().projectId, isEnergy: 1, feeRuleId: 4 },
+          }),
+          useDictionary('CSTUT'),
+          useDictionary('TAXPOINT'),
+          useDictionary('TAXCODE'),
+          useDictionary('METTP'),
+        ]);
+        this.listTypeInfo.fromProductList = Object.values(fromProductList).filter((i) => i.value !== this.updateRow.productId);
+        this.listTypeInfo.unitList = unitList;
+        this.listTypeInfo.taxRateList = taxRateList;
+        this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
+        this.listTypeInfo.meterTypeList = meterTypeList;
       },
       /**
        * @handleEvent 处理表单change事件
@@ -284,6 +289,7 @@
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
+        this.form.isLadderPrice = this.updateRow?.isEdit ? this.form.isLadderPrice : val === 4 || val === 8;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
           : this.updateRow.fromProductId / 1

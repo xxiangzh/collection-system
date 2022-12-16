@@ -136,6 +136,14 @@ export default [
             },
           },
           {
+            path: '/config/charge/charge-schedule',
+            component: () => import('@/views/config/charge/charge-schedule/index.vue'),
+            meta: {
+              title: '收费明细配置',
+              typeName: 'config-charge-schedule',
+            },
+          },
+          {
             path: '/config/charge/payment-methods',
             component: () => import('@/views/config/charge/payment-methods/index.vue'),
             meta: {

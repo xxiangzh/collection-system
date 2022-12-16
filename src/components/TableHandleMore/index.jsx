@@ -7,13 +7,14 @@
  * @param {*} SHOW_NUM num个按钮之后显示"更多"
  * @returns 
  */
-export function TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM) {
+export function TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, SHOW_NUM=3) {
   let ELSE_ARR = []
   return (
     <div>
       {
         SHOW_BTN_ARR.map((item, index) => {
-          if(index < SHOW_NUM) {
+          // 当序号小于规定数量SHOW_NUM，或者当“更多”里面只有一项的时候，正常输出
+          if(index < SHOW_NUM || (index === SHOW_NUM && SHOW_BTN_ARR.length - index === 1)) {
             return BTN_ARR[item]
           } else {
             ELSE_ARR.push(BTN_ARR[item])

@@ -1,7 +1,9 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')" icon="el-icon-plus">新增</el-button>
+      <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')" icon="el-icon-plus" v-if="status === '4'"
+        >新增</el-button
+      >
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
@@ -127,8 +129,8 @@
           return i;
         });
       },
-      async getReadingDetail(row) {
-        const data = await getReadingLog({ id: row.meterReadingId });
+      async getReadingDetail(row, type) {
+        const data = await getReadingLog({ meterReadingId: row.meterReadingId, type });
         this.$set(row, 'table', data);
         this.$set(row, 'show', true);
       },

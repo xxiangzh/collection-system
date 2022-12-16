@@ -110,7 +110,29 @@
         this.isLoading = true;
         const { records, total } = await getTableData(params, 'getSporadicValuation');
         this.isLoading = false;
-        this.tableData = records;
+        this.tableData = records.map((i) => {
+          let price = 0;
+          switch (i.valuationType) {
+            case 'MULTI_UNIT':
+              if (i.unitPriceList?.length) {
+                price = i.unitPriceList[0]?.price;
+              }
+              break;
+            case 'LADDER':
+              const ladderPrice = JSON.parse(i.ladderPrice || '[]');
+              if (ladderPrice?.length) {
+                price = ladderPrice.map((item) => item.price).join(',');
+              }
+              break;
+            default:
+              price = i.price;
+              break;
+          }
+          return {
+            ...i,
+            price,
+          };
+        });
         this.total = total;
       },
       handleSelectRow(selection) {

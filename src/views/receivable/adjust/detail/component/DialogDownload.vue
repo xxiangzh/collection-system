@@ -13,6 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
       label-width="80px"
     >
       <template v-slot:form-spaceIdList>
@@ -59,6 +60,9 @@
         form: {
           spaceIdList: [],
           productIdList: [],
+          receivableMonth: [],
+          receivableMonthStart: '',
+          receivableMonthEnd: '',
         },
         formData: {
           ref: null,
@@ -75,6 +79,17 @@
               value: 'productIdList',
               required: true,
               type: 'slot',
+            },
+            {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              event: 'receivableMonth',
+              el: {
+                clearable: true,
+                type: 'monthrange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+              },
             },
           ],
         },
@@ -117,6 +132,17 @@
             setTimeout(() => {
               this.$emit('input', false);
             }, 500);
+            break;
+          default:
+            break;
+        }
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'receivableMonth':
+            const [receivableMonthStart, receivableMonthEnd] = val || [];
+            this.$set(this.form, 'receivableMonthStart', receivableMonthStart);
+            this.$set(this.form, 'receivableMonthEnd', receivableMonthEnd);
             break;
           default:
             break;
