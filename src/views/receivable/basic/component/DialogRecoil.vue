@@ -9,6 +9,7 @@
     @onSubmit="onBatchSubmit"
     :orderBuzCode="'01'"
     :sumUpFields="['amount']"
+    ref="dialog"
   />
 </template>
 
@@ -111,34 +112,41 @@
         }
       },
       async onBatchSubmit(list) {
-        const { data: reasonList } = await Api.baseApi(
-          {
-            businessCode: 100101,
-            chargeObjectList: list.map((item) => {
-              return {
-                chargeObjectId: item.chargeObjectId,
-                chargeObjectType: item.chargeObjectType,
-                receivableMonth: item.receivableMonth,
-                receivableId: item.receivableId,
-              };
-            }),
-            projectId: this.dialogData.data.projectId,
-          },
-          'batchRecoilSave'
-        );
-        reasonList.forEach((i) => {
-          const currentItem = this.tableMap.get(i.receivableId);
-          this.tableMap.set(i.receivableId, {
-            ...currentItem,
-            reason: i.reason,
+        this.$refs.dialog.submitLoading = true;
+        try {
+          const { data: reasonList } = await Api.baseApi(
+            {
+              businessCode: 100101,
+              chargeObjectList: list.map((item) => {
+                return {
+                  chargeObjectId: item.chargeObjectId,
+                  chargeObjectType: item.chargeObjectType,
+                  receivableMonth: item.receivableMonth,
+                  receivableId: item.receivableId,
+                };
+              }),
+              projectId: this.dialogData.data.projectId,
+            },
+            'batchRecoilSave'
+          );
+
+          reasonList.forEach((i) => {
+            const currentItem = this.tableMap.get(i.receivableId);
+            this.tableMap.set(i.receivableId, {
+              ...currentItem,
+              reason: i.reason,
+            });
           });
-        });
-        this.rightTable.tableData = [];
-        this.$nextTick(() => {
-          this.rightTable.tableData = [...this.tableMap.values()];
-        });
-        this.$message.success('操作成功');
-        this.$store.dispatch(`table/getTableData`);
+          this.rightTable.tableData = [];
+          this.$nextTick(() => {
+            this.rightTable.tableData = [...this.tableMap.values()];
+            this.$refs.dialog.submitLoading = false;
+          });
+          this.$message.success('操作成功');
+          this.$store.dispatch(`table/getTableData`);
+        } catch (error) {
+          this.$refs.dialog.submitLoading = false;
+        }
       },
     },
   };
