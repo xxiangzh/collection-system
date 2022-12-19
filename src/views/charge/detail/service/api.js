@@ -18,6 +18,7 @@ const urls = {
   invalidConfirm: 'chr/invalidConfirm',
   cancelRedHedgePage: 'chr/cancelRedHedgePage',
   cancelRedHedgeConfirm: 'chr/cancelRedHedgeConfirm',
+  invalidCheckPage: 'chr/invalidCheckPage',
 };
 
 export default {
