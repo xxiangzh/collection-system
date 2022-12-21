@@ -66,11 +66,13 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            const { serialNo, orderLineRedHedgeList } = this.data;
+            const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap } = this.data;
             await handleSave(
               {
                 serialNo,
-                orderLineRedHedgeList,
+                advanceCreatOrderMap,
+                advanceSubtractBalanceMap,
+                payOrderCreatOrderMap,
               },
               this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
             );

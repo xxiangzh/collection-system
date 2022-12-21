@@ -155,7 +155,7 @@
                 show: true,
                 title: '作废',
               };
-            } else if (value.chargeBusinessType === 'NORMAL') {
+            } else {
               try {
                 const { invalidCheckList = [] } = await fetch(
                   {
@@ -176,8 +176,6 @@
               } catch (error) {
                 if (error && `${error}`.indexOf('cancel') === -1) elseFun();
               }
-            } else {
-              elseFun();
             }
             break;
           case 'cancelRed':
