@@ -198,7 +198,7 @@
                 this.$emit('payAfter');
                 this.handleClick('cancel');
               },
-              500,
+              3000,
               false
             );
             break;
