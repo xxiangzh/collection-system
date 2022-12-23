@@ -10,43 +10,8 @@
         :is-loading="isLoading"
         :pad="15"
         @pageChange="pageChange"
-      >
-        <template #top>
-          <vxe-column
-            v-for="(config, index) in tableColumn"
-            :key="index"
-            :type="config.type"
-            :field="config.field"
-            :title="config.title"
-            :width="config.width"
-            :formatter="config.formatter"
-          >
-          </vxe-column>
-          <vxe-column title="操作" width="160">
-            <template #default="{ row }">
-              <el-button
-                v-permission="'UPDATE'"
-                :disabled="row.isEnabled"
-                type="text"
-                size="medium"
-                @click="handleTable('edit', row)"
-                >修改</el-button
-              >
-              <el-button v-permission="'ENABLE'" type="text" size="medium" @click="handleTable('seal', row)">{{
-                row.isEnabled ? '封存' : '解除封存'
-              }}</el-button>
-              <el-button
-                v-permission="'DELETE'"
-                :disabled="row.isEnabled"
-                type="text"
-                size="medium"
-                @click="handleTable('delete', row)"
-                >删除</el-button
-              >
-            </template>
-          </vxe-column>
-        </template>
-      </vxe-table-template>
+        :tableColumns="tableColumn"
+      />
     </div>
     <dialog-form v-if="showDialog" v-model="showDialog" :dialog-row="dialogRow" @updateTable="getTableData"></dialog-form>
   </div>
@@ -88,7 +53,9 @@
     created() {
       this.resetQuery();
     },
-    mounted() {},
+    mounted() {
+      columnsObj.sendThis(this);
+    },
     methods: {
       ...mapActions('deletes', ['deleteData']),
       async getTableData(pageNo) {

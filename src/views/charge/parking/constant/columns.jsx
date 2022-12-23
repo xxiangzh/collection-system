@@ -192,7 +192,7 @@ export default {
             </el-button>
           ),
           red: (
-            <el-button type="text" size="medium" disabled={!row.isInvalidAvailable} on-click={() => vm.$emit('action', 'red', row)}>
+            <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} on-click={() => vm.$emit('action', 'red', row)}>
               作废
             </el-button>
           ),
@@ -210,6 +210,7 @@ export default {
             <el-button
               type="text"
               size="medium"
+              disabled={!row.isCanViewChargeReceipt}
               on-click={() => vm.$emit('action', 'collectionInvoicing', row)}
             >
               查看收款收据
@@ -219,7 +220,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={!row.refundSerialNo}
+              disabled={!row.isCanViewRefundReceipt}
               on-click={() => vm.$emit('action', 'refundInvoicing', row)}
             >
               查看退款收据

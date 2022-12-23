@@ -16,6 +16,12 @@
       >可冲减预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
     >
     <elm-table border :columns="columns" :data="data.advanceAccountViewList" :max-height="200" />
+
+    <p class="remark" v-if="dialogData.type === 'invalidPage'">
+      <span>作废原因</span>
+      <el-input type="textarea" :rows="1" v-model="data.remark" placeholder="请说明作废原因" />
+    </p>
+
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -66,11 +72,14 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            const { serialNo, orderLineRedHedgeList } = this.data;
+            const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap, remark } = this.data;
             await handleSave(
               {
                 serialNo,
-                orderLineRedHedgeList,
+                advanceCreatOrderMap,
+                advanceSubtractBalanceMap,
+                payOrderCreatOrderMap,
+                remark,
               },
               this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
             );
@@ -98,6 +107,15 @@
     }
     .money {
       color: #2d73da;
+    }
+  }
+  .remark {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    span {
+      color: #1b355a;
+      width: 70px;
     }
   }
 </style>

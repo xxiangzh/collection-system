@@ -6,6 +6,7 @@ export const COLUMNS = [
     type: 'selection',
     width: '40px',
     reserveSelection: true,
+    selectable: (row) => row.isEnabled,
   },
   {
     label: '物业项目',

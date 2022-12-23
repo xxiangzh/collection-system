@@ -10,6 +10,7 @@
         :is-loading="isLoading"
         :pad="15"
         @pageChange="pageChange"
+        :tableColumns="tableColumn"
       >
         <template #top>
           <vxe-column
@@ -95,7 +96,9 @@
         },
       };
     },
-    mounted() {},
+    mounted() {
+      columnsObj.sendThis(this);
+    },
     methods: {
       ...mapActions('deletes', ['deleteData']),
       searchInit(projectId) {

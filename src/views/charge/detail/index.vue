@@ -17,6 +17,11 @@
     <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
     <dialog-red-new v-if="dialogNewRedData.show" v-model="dialogNewRedData.show" :dialogData="dialogNewRedData" />
     <dialog-cancel-red v-if="dialogCancelRedData.show" v-model="dialogCancelRedData.show" :dialogData="dialogCancelRedData" />
+    <DialogCancelBefore
+      v-if="dialogCancelBeforeData.show"
+      v-model="dialogCancelBeforeData.show"
+      :dialogData="dialogCancelBeforeData"
+    />
   </div>
 </template>
 
@@ -33,7 +38,9 @@
   import DialogRed from './component/DialogRed.vue';
   import DialogRedNew from './component/DialogRedNew.vue';
   import DialogCancelRed from './component/DialogCancelRed.vue';
+  import DialogCancelBefore from './component/DialogCancelBefore.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
+  import { fetch } from './service/interactors';
 
   export default {
     name: 'chargeDetail',
@@ -49,9 +56,15 @@
       DialogRed,
       DialogRedNew,
       DialogCancelRed,
+      DialogCancelBefore,
     },
     data() {
       return {
+        dialogCancelBeforeData: {
+          show: false,
+          title: '',
+          data: {},
+        },
         dialogRedData: {
           show: false,
           data: {},
@@ -128,6 +141,14 @@
             };
             break;
           case 'cancel':
+            const elseFun = () => {
+              this.dialogNewRedData = {
+                data: value,
+                show: true,
+                title: '作废',
+                type: 'invalidPage',
+              };
+            };
             if (value.chargeBusinessType === 'ODD') {
               this.dialogRedData = {
                 data: value,
@@ -135,12 +156,26 @@
                 title: '作废',
               };
             } else {
-              this.dialogNewRedData = {
-                data: value,
-                show: true,
-                title: '作废',
-                type: 'invalidPage',
-              };
+              try {
+                const { invalidCheckList = [] } = await fetch(
+                  {
+                    remark: value.remark,
+                    serialNo: value.no,
+                  },
+                  'invalidCheckPage'
+                );
+                if (invalidCheckList.length === 0) {
+                  elseFun();
+                } else {
+                  this.dialogCancelBeforeData = {
+                    data: { ...value, invalidCheckList },
+                    show: true,
+                    title: '提示',
+                  };
+                }
+              } catch (error) {
+                if (error && `${error}`.indexOf('cancel') === -1) elseFun();
+              }
             }
             break;
           case 'cancelRed':

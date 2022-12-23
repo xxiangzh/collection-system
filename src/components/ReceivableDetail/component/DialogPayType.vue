@@ -90,6 +90,7 @@
   import payType from '@/components/PayType/index.vue';
   import pApi from '@/api/pay';
   import Api from '../service/api';
+  import { loadingFun } from '@/utils/util';
 
   export default {
     name: 'DialogPayType',
@@ -190,10 +191,16 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            await this.createBill();
-            this.$message.success('支付成功');
-            this.$emit('payAfter');
-            this.handleClick('cancel');
+            loadingFun(
+              this.createBill,
+              () => {
+                this.$message.success('支付成功');
+                this.$emit('payAfter');
+                this.handleClick('cancel');
+              },
+              3000,
+              false
+            );
             break;
           case 'cancel':
             this.dialogVisible = false;

@@ -543,9 +543,10 @@ export function findFirstTarget(source, target) {
  * @param beforeFun loading中执行的操作
  * @param afterFun 回调后的操作
  * @param time 延迟秒数
+ * @param showTip 是否显示提示ß
  *
  */
-export async function loadingFun(beforeFun, afterFun, time = 3000) {
+export async function loadingFun(beforeFun, afterFun, time = 3000, showTip = true) {
   const loading = Loading.service({
     lock: true,
     text: '处理中，请稍等',
@@ -557,7 +558,7 @@ export async function loadingFun(beforeFun, afterFun, time = 3000) {
     setTimeout(async () => {
       await afterFun();
       loading.close();
-      Message.success('操作成功');
+      showTip && Message.success('操作成功');
     }, time);
   } catch (error) {
     loading.close();
