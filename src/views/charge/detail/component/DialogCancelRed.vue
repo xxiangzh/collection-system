@@ -8,12 +8,12 @@
     width="700px"
   >
     <p class="table-header"
-      ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 可反核销金额：</span
+      ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 可核销金额：</span
       ><span class="money">{{ data.redHedgeOrderAmount }}</span></p
     >
     <elm-table border :columns="columns" :data="data.orderLineRedHedgeList" :max-height="200" />
     <p class="table-header mt"
-      >取消红冲冲减预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
+      >取消红冲增加预收金额：<span class="money">{{ data.redHedgeAccountAmount }}</span></p
     >
     <elm-table border :columns="columns2" :data="data.advanceAccountList" :max-height="200" />
 
@@ -43,12 +43,12 @@
             showOverflowTooltip: true,
           },
           {
-            label: '预收金额',
+            label: '预收余额',
             prop: 'balance',
             showOverflowTooltip: true,
           },
           {
-            label: '取消红冲反核销金额',
+            label: '取消红冲增加金额',
             prop: 'productRedHedgeAmount',
             showOverflowTooltip: true,
             render: (h, { row, column }) => {
@@ -112,7 +112,7 @@
               }
             });
             if (this.total !== Number(this.data.redHedgeAccountAmount)) {
-              this.$message.warning('总输入金额不等于总冲减预收金额');
+              this.$message.warning('总输入金额必须等于总增加预收金额');
               return;
             }
             await handleSave(

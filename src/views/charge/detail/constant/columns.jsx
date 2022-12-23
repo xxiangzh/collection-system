@@ -360,7 +360,7 @@ export const COLUMNS_CANCEL = [
     showOverflowTooltip: true,
   },
   {
-    label: '反核销金额',
+    label: '核销金额',
     prop: 'orderLineAmount',
     showOverflowTooltip: true,
   },
