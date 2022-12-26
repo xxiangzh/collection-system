@@ -50,7 +50,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    // disabled={row.isEnabled}
+                    disabled={row.isEnabled}
                     on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
                   >
                     月结
