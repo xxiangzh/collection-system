@@ -113,7 +113,7 @@
                 if (this.form?.applyProjects?.length) {
                   this.form.applyProjects.forEach((id) => {
                     const tem = this.listTypeInfo.applyProjectsList[id / 1];
-                    this.form.projects.push({ projectId: tem.value, projectName: tem.label });
+                    this.form.projects.push({ projectId: tem?.value, projectName: tem?.label });
                   });
                 }
 
