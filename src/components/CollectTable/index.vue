@@ -170,17 +170,16 @@
           const isChecked = rows.findIndex((i) => i.id === row.id) !== -1;
           const currentIndex = this.tableData.findIndex((i) => i.id === row.id);
           this.tableData.forEach((item, index) => {
-            if (index >= currentIndex) {
-              this.$refs.singleTable.toggleRowSelection(item, isChecked);
+            if (index < currentIndex) {
+              this.$refs.singleTable.toggleRowSelection(item, false);
             }
+            this.$refs.singleTable.toggleRowSelection(item, isChecked ? index >= currentIndex : index > currentIndex);
           });
           // 根据左边的选中状态，处理右边的表格
           setTimeout(() => {
             // 由于【由早及晚】处理的集合
-            const morToNigArr = this.tableData.filter((_, index) => index >= currentIndex);
-            // 除去【由早及晚】集合的已选集合
-            const otherRows = rows.filter((it) => !morToNigArr.find((i) => it.id === i.id));
-            this.handleSelectionChange(isChecked ? [...morToNigArr, ...otherRows] : otherRows);
+            const morToNigArr = this.tableData.filter((_, index) => isChecked ? index >= currentIndex : index > currentIndex);
+            this.handleSelectionChange(morToNigArr);
           }, 0);
         }
       },
