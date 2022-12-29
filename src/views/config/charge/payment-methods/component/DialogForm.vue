@@ -7,8 +7,26 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       label-width="140px"
-      @handleEvent="handleEvent"
     >
+      <template v-slot:form-applyProjectsPre>
+        <el-select
+          v-model="form.applyProjectsPre"
+          multiple
+          collapse-tags
+          placeholder="请选择适用范围"
+          @change="hangleSelectChange"
+        >
+          <el-checkbox
+            v-model="checkOption.checkAll"
+            style="padding-left: 20px"
+            :indeterminate="checkOption.indeterminate"
+            @change="handleCheckAllChange"
+            >全选</el-checkbox
+          >
+          <el-option v-for="item in listTypeInfo.applyProjects" :key="item.value" :label="item.label" :value="item.value">
+          </el-option>
+        </el-select>
+      </template>
     </elm-form>
     <span slot="footer">
       <el-button type="primary" @click="handleClick('save')">确定</el-button>
@@ -92,6 +110,10 @@
           payWayList: [],
           applyProjects: [],
         },
+        checkOption: {
+          checkAll: false,
+          indeterminate: false,
+        },
       };
     },
     async created() {
@@ -124,6 +146,7 @@
           applyProjectsPre.push(item.projectId);
         });
         this.form = { ...this.dialogRow, applyProjectsPre };
+        this.hangleSelectChange();
       }
     },
     methods: {
@@ -143,24 +166,28 @@
         }
         return result;
       },
-      handleEvent(name, arr) {
-        const result = [];
-        if (name === 'applyChange') {
-          arr.forEach((item) => {
-            this.listTypeInfo.applyProjects.forEach((tem) => {
-              if (item === tem.value) {
-                result.push({ projectId: tem.value, projectName: tem.label });
-              }
-            });
-          });
-          this.form.applyProjects = result;
-        }
+      hangleSelectChange() {
+        const len = this.form.applyProjectsPre.length;
+        this.checkOption.indeterminate = len > 0 && len < this.listTypeInfo.applyProjects.length;
+        this.checkOption.checkAll = len === this.listTypeInfo.applyProjects.length;
+      },
+      handleCheckAllChange(e) {
+        this.form.applyProjectsPre = e ? this.listTypeInfo.applyProjects.map((item) => item.value) : [];
+        this.checkOption.indeterminate = false;
       },
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                this.form.applyProjects = [];
+                this.form.applyProjectsPre.forEach((item) => {
+                  this.listTypeInfo.applyProjects.forEach((tem) => {
+                    if (item === tem.value) {
+                      this.form.applyProjects.push({ projectId: tem.value, projectName: tem.label });
+                    }
+                  });
+                });
                 if (this.dialogRow?.isEdit) {
                   await this.handleUpdate({
                     params: {

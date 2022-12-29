@@ -61,17 +61,7 @@ export const FIELD_LIST = [
   {
     label: '适用范围',
     value: 'applyProjectsPre',
-    type: 'select',
-    list: 'applyProjects',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    type: 'slot',
     required: true,
-    event: 'applyChange',
-    el: {
-      clearable: true,
-      multiple: true,
-    },
   },
 ];
