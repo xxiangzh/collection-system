@@ -181,7 +181,7 @@
             label: '数量',
             width: 90,
             render: (h, { row }) => {
-              return (
+              return row.valuationType !== 'FIXED' ? (
                 <span title={row.quantity}>
                   <el-InputNumber
                     style={'width: 67px;'}
@@ -192,6 +192,8 @@
                     precision={2}
                   ></el-InputNumber>
                 </span>
+              ) : (
+                <span>-</span>
               );
             },
           },
@@ -261,7 +263,7 @@
           return {
             ...el,
             index: index + 1,
-            amount: 0,
+            amount: el.valuationType === 'FIXED' ? el.price : 0,
             remark: '',
             quantity: 0,
             referenceAmount: 0,
@@ -369,7 +371,7 @@
                   this.$message.warning('请正确填写实收金额');
                   return false;
                 }
-                if (el.quantity === '' || el.quantity <= 0) {
+                if (el.valuationType !== 'FIXED' && (el.quantity === '' || el.quantity <= 0)) {
                   this.$message.warning('请正确填写实收数量');
                   return false;
                 }
