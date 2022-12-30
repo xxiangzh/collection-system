@@ -339,3 +339,9 @@ body {
     border-radius: 4px;
   }
 }
+
+.errorMsgOverflow {
+  max-height: 93%;
+  align-items: flex-start;
+  overflow-y: auto;
+}

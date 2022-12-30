@@ -47,6 +47,15 @@ const actions = {
             if (parseObj.errorCode === 1) {
               Message.error(parseObj?.message);
               reject();
+            } else if (parseObj.errorCode === 2) {
+              // 报错信息过长，逗号换成换行
+              const errorMsg = parseObj?.message.replace(/，/g, '<br/>');
+              Message.error({
+                dangerouslyUseHTMLString: true,
+                message: `<div>${errorMsg}</div>`,
+                customClass: 'errorMsgOverflow',
+              });
+              reject();
             } else {
               Message.success('导入结束');
               resolve(parseObj.data);
