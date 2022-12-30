@@ -111,13 +111,18 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
   } else if (objType(data, 'Array') && data.length > 0) {
     data.forEach((item) => {
       const rest = keepRest ? item : {};
-      if (objType(alias.label, 'Array') && alias.label.length > 0) {
-        newObj[item[alias.value]] = {
-          label: alias.label.reduce((pre, cur) => item[pre] + item[cur]),
-          value: item[alias.value],
-          ...rest,
-        };
-      } else if (!(objType(item, 'Array') || objType(item, 'Object'))) {
+      // value入参为数组，即value为多个 item[key] 拼接而成
+      const newValue =
+        objType(alias.value, 'Array') && alias.value.length > 0
+          ? alias.value.reduce((pre, cur) => item[pre] + item[cur])
+          : item[alias.value];
+      // label入参为数组，即label为多个 item[key] 拼接而成
+      const newLabel =
+        objType(alias.label, 'Array') && alias.label.length > 0
+          ? alias.label.reduce((pre, cur) => item[pre] + item[cur])
+          : item[alias.label];
+
+      if (!(objType(item, 'Array') || objType(item, 'Object'))) {
         // 当为纯数组时
         newObj[item] = {
           label: item,
@@ -125,9 +130,9 @@ export function formatObj(data, alias = { label: 'label', value: 'value' }, keep
           ...rest,
         };
       } else {
-        newObj[item[alias.value]] = {
-          label: item[alias.label],
-          value: item[alias.value],
+        newObj[newValue] = {
+          label: newLabel,
+          value: newValue,
           ...rest,
         };
       }
