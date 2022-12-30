@@ -77,7 +77,7 @@
         form: {
           projectName: '',
           buildingId: '',
-          chargeObjectId: '',
+          spaceId: '',
           productId: '',
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
@@ -171,8 +171,11 @@
         keepRest: true,
       });
       if (this.form.buildingId) await this.getSpaceList();
-      if (this.form.buildingId && this.form.chargeObjectId) await this.getFeeList();
-      const disabledArr = ['buildingId', 'chargeObjectId', 'productId', 'receivableMonth'];
+      if (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) {
+        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
+        await this.getFeeList();
+      }
+      const disabledArr = ['buildingId', 'spaceId', 'productId', 'receivableMonth'];
       this.formData.fieldList =
         this.form.source !== 'import'
           ? [
@@ -228,7 +231,7 @@
           params: {
             projectId: this.form.projectId,
             buildingId: this.form.buildingId,
-            roomNo: this.listTypeInfo.spaceList[this.form.chargeObjectId]?.name,
+            roomNo: this.listTypeInfo.spaceList[this.form.spaceId]?.name,
           },
           alias: { label: 'name', value: 'id' },
           keepRest: true,
@@ -238,7 +241,7 @@
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
           params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
-          alias: { label: 'fullName', value: 'sourceId' },
+          alias: { label: 'fullName', value: ['sourceId', 'type'] },
           keepRest: true,
         });
       },
@@ -246,11 +249,13 @@
       async handleEvent(ev, val) {
         switch (ev) {
           case 'buildingId':
-          case 'chargeObjectId':
+          case 'spaceId':
           case 'productId':
           case 'receivableMonth':
             switch (ev) {
               case 'buildingId':
+                this.form.spaceId = '';
+                this.form.chargeObjectType = '';
                 this.form.chargeObjectId = '';
                 this.form.productId = '';
                 if (val) {
@@ -260,10 +265,11 @@
                   this.listTypeInfo.feeList = [];
                 }
                 break;
-              case 'chargeObjectId':
+              case 'spaceId':
                 this.form.productId = '';
                 if (val) {
                   this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
+                  this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
                   this.getFeeList();
                 } else {
                   this.listTypeInfo.feeList = [];

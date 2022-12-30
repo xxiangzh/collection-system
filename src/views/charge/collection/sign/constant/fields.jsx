@@ -12,9 +12,9 @@ export const FIELD_LIST = [
   },
   {
     label: '计费对象',
-    value: 'chargeObjectId',
+    value: 'spaceId',
     type: 'select',
-    event: 'chargeObjectId',
+    event: 'spaceId',
     list: 'spaceList',
     required: true,
     defaultProps: {

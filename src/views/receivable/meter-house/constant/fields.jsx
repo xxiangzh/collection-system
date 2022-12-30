@@ -28,10 +28,10 @@ export const FIELD_LIST = [
   },
   {
     label: '房间号',
-    value: 'chargeObjectId',
+    value: 'spaceId',
     type: 'select',
     list: 'spaceList',
-    event: 'chargeObjectId',
+    event: 'spaceId',
     required: true,
     defaultProps: {
       label: 'label',
