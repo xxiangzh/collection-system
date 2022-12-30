@@ -85,7 +85,7 @@ export const FIELD_DIALOG_LIST = [
     label: '计费对象',
     value: 'chargeObjectName',
     type: 'input',
-    // required: true,
+    required: true,
     el: {
       disabled: true,
     },

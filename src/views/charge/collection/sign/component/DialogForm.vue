@@ -91,9 +91,10 @@
       if (this.form.isEdit) {
         this.formData.fieldList = FIELD_LIST;
         this.form.products = this.form.products?.map((item) => item.productId);
+        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
         await this.getSpaceList();
         // await this.getSpaceList(this.form.chargeObjectName);
-        await this.getCollectionProductList(this.form.chargeObjectId);
+        await this.getCollectionProductList(this.form.spaceId);
       } else {
         this.formData.fieldList = [
           ...FIELD_LIST,
@@ -107,7 +108,7 @@
         this.getSpaceList();
       }
       // 修改时，禁用表单一些栏目
-      const disabledArr = ['chargeObjectId', 'customerName'];
+      const disabledArr = ['spaceId', 'customerName'];
       for (const item of this.formData.fieldList) {
         if (disabledArr.includes(item.value)) {
           item.el = {
@@ -116,7 +117,7 @@
           };
         }
       }
-      this.formData.fieldList.find((i) => i.value === 'chargeObjectId').el['remote-method'] = (name) => this.getSpaceList(name);
+      this.formData.fieldList.find((i) => i.value === 'spaceId').el['remote-method'] = (name) => this.getSpaceList(name);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -124,17 +125,17 @@
       ...mapActions('saves', ['saveData']),
       async handleEvent(evName, value) {
         switch (evName) {
-          case 'chargeObjectId':
+          case 'spaceId':
             this.form.customerName = '';
             this.form.certNo = '';
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
-            const { projectId, type, fullName } = this.listTypeInfo.spaceList[value];
+            const { projectId, sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
             await this.getCollectionProductList(value);
             this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
             this.form.chargeObjects = [
               {
                 projectId,
-                chargeObjectId: value,
+                chargeObjectId: sourceId,
                 chargeObjectType: type,
                 chargeObjectName: fullName,
               },
@@ -215,22 +216,23 @@
       },
       // 计费对象输入搜索
       async getSpaceList(name) {
-        const _item = this.formData.fieldList.find((i) => i.value === 'chargeObjectId');
+        const _item = this.formData.fieldList.find((i) => i.value === 'spaceId');
         _item.el.loading = true;
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
           params: { projectId: this.form.projectId, isOnlyHouse: true, name },
           isCancel: true,
           keepRest: true,
-          alias: { label: 'fullName', value: 'sourceId' },
+          alias: { label: 'fullName', value: ['sourceId', 'type'] },
         });
+        console.log(this.listTypeInfo.spaceList);
         _item.el.loading = false;
       },
       async getCollectionProductList(value) {
-        const { projectId, type } = this.listTypeInfo.spaceList[value];
+        const { projectId, sourceId, type } = this.listTypeInfo.spaceList[value];
         const { data: collectionProductList } = await Api.baseApi(
           {
-            chargeObjectId: value,
+            chargeObjectId: sourceId,
             chargeObjectType: type,
             projectId,
           },
