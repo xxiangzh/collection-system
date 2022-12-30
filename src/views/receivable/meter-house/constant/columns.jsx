@@ -41,7 +41,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.priorPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay="400" on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
+        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
           {row.show ? (
             <el-table data={row.table} class="table" max-height="300">
               <el-table-column property="createBy" label="修改账号" />
@@ -65,7 +65,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.currentPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay="400" on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
+        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
           {row.show ? (
             <el-table data={row.table} class="table" max-height="300">
               <el-table-column property="createBy" label="修改账号" />

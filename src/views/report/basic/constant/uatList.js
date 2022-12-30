@@ -166,7 +166,7 @@ export default [
         value: '/webroot/decision/v10/entry/access/20140f2e-7a10-4730-ba11-eb9848df847a?width=163&height=866',
       },
       {
-        label: '0109 用量明细表',
+        label: '1102 用量明细表',
         value: '/webroot/decision/v10/entry/access/a5eaf4e0-b4b7-4069-8cb9-4bb7e2ce5a1b?width=163&height=866',
       },
     ],
@@ -184,25 +184,25 @@ export default [
     label: '13 客户资源',
     children: [
       {
-        label: '1301/1302/1303 客户通讯录',
+        label: '1301 客户通讯录',
         value: '/webroot/decision/v10/entry/access/17791498-59c4-4b82-83ab-8a09c8b1a9ab?width=163&height=866',
       },
       {
-        label: '客户信息完整度',
+        label: '1302 客户信息完整度',
         value: '/webroot/decision/v10/entry/access/53a1b284-24b7-4c14-b866-c3c4e4ef5401?width=163&height=866',
       },
     ],
   },
   {
-    label: '欠费统计',
+    label: '14 欠费统计',
     children: [
       {
-        label: '项目欠费原因汇总表',
-        value: '/webroot/decision/v10/entry/access/d775df7b-0555-47c9-85db-bffd7cb132af?width=518&height=866',
+        label: '1401 欠费原因审核表',
+        value: '/webroot/decision/v10/entry/access/314c6d7e-8394-42c8-ba07-4875d961be39?width=1367&height=866',
       },
       {
-        label: '欠费原因审核表',
-        value: '/webroot/decision/v10/entry/access/314c6d7e-8394-42c8-ba07-4875d961be39?width=1367&height=866',
+        label: '1402 项目欠费原因汇总表',
+        value: '/webroot/decision/v10/entry/access/d775df7b-0555-47c9-85db-bffd7cb132af?width=518&height=866',
       },
     ],
   },
