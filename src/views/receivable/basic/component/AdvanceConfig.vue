@@ -162,8 +162,8 @@
         this.listData = _list.map((i) => {
           i.amount = 0;
           i.receivableAmount = undefined;
-          i.isPenalDisabled = configRules.penalRule === 'MUST';
-          i.isPayPenal = configRules.penalRule === 'MUST';
+          i.isPenalDisabled = configRules?.penalRule === 'MUST';
+          i.isPayPenal = configRules?.penalRule === 'MUST';
           return i;
         });
         this.$nextTick(() => {
