@@ -11,12 +11,13 @@
   >
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
     <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
-      <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount" v-if="listData && listData.length">
-        <el-collapse v-model="collapseActive" class="collapse">
+        <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
           <el-collapse-item :name="index" v-for="(i, index) of listData" :key="index">
             <template slot="title">
               <div class="collapse-header">
-                <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+                <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount">
+                  <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+                </el-checkbox-group>
                 <div>
                   <span>小计：</span>
                   <span class="primary-color mr-5">{{ i.amount }}</span>
@@ -26,8 +27,18 @@
             </template>
             <div class="collapse-content">
               <div class="mb-20" v-if="!i.isGeneral && i.arrears">
-                <span class="mr-20 collapse-content-label">欠款</span>
-                <span class="waring-color">{{ i.arrears }} 元</span>
+                <span class="mr-20 collapse-content-label">本金</span>
+                <span class="mr-40 waring-color">{{ i.base }} 元</span>
+                <el-checkbox
+                  :disabled="i.isPenalDisabled"
+                  v-model="i.isPayPenal"
+                  @change="handleInputGeneralChange(
+                    i.isGeneral || i.isEnergy || i.isTotalPrice ? i.generalAmount : i.receivableAmount,
+                    i,
+                    i.isGeneral || i.isEnergy || i.isTotalPrice ? 'generalAmount' : 'receivableAmount',
+                  )"/>
+                <span class="mr-20 collapse-content-label">违约金</span>
+                <span class="waring-color">{{ i.penal }} 元</span>
               </div>
               <el-form-item v-if="i.isGeneral || i.isEnergy || i.isTotalPrice" label="预缴金额" class="advanceConfig-input pr-10">
                 <el-input-number
@@ -90,7 +101,6 @@
             </div>
           </el-collapse-item>
         </el-collapse>
-      </el-checkbox-group>
       <div class="advanceConfig-des">
         <el-form-item label="备注">
           <el-input
@@ -179,7 +189,8 @@
         if (row.receivableAmount === 0) row.receivableAmount = undefined;
         row.amount = formatDecimal(
           this.Big(row.receivableAmount || 0)
-            .add(row.arrears)
+            .add(row.base)
+            .add(row.isPayPenal ? row.penal : 0)
             .toNumber(),
           10
         );
@@ -194,7 +205,8 @@
         row[key] = formatDecimal(this.Big(val || 0).toNumber(), 10);
         row.amount = formatDecimal(
           this.Big(val || 0)
-            .add(row.arrears)
+            .add(row.base)
+            .add(row.isPayPenal ? row.penal : 0)
             .toNumber(),
           10
         );
@@ -243,7 +255,7 @@
         justify-content: space-between;
         align-items: center;
         .el-checkbox {
-          max-width: 70%;
+          // max-width: 70%;
           display: flex;
           align-items: center;
           &__label {

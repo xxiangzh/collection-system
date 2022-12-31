@@ -40,6 +40,8 @@ const urls = {
   getRecoil: 'getRecoil',
   customerList: 'psn/customer/list',
   listByCustomer: '/spc/space/listByCustomer',
+  // 根据物业项目ID获取收费明细配置接口
+  getConfigByProjectId: 'config/charge/bill/getByProjectId',
 };
 
 // 需要请求上次请求的接口集合
