@@ -152,6 +152,7 @@
       },
       async init() {
         this.isLoading = true;
+        const { data: configRules } = await Api.baseApi({ id: this.form.projectId }, 'getConfigByProjectId');
         const { data } = await Api.baseApi(
           {
             contractNo: this.form.contractNo,
@@ -163,6 +164,8 @@
         this.listData = _list.map((i) => {
           i.amount = 0;
           i.receivableAmount = undefined;
+          i.isPenalDisabled = configRules.penalRule === 'MUST';
+          i.isPayPenal = configRules.penalRule === 'MUST';
           return i;
         });
         this.$nextTick(() => {

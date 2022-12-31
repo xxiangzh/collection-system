@@ -37,6 +37,8 @@ const urls = {
   rentList: 'contract/rent/list',
   // 套打
   contractnoticebatchprint: 'contractnoticebatchprint',
+  // 根据物业项目ID获取收费明细配置接口
+  getConfigByProjectId: 'config/charge/bill/getByProjectId',
 };
 
 export default {
