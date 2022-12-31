@@ -148,6 +148,7 @@
       },
       async init() {
         this.isLoading = true;
+        const configRules = await fetch({ id: this.form.projectId }, 'getConfigByProjectId');
         const res = await fetch(
           {
             chargeObjectId: this.form.chargeObjectId,
@@ -161,6 +162,8 @@
         this.listData = _list.map((i) => {
           i.amount = 0;
           i.receivableAmount = undefined;
+          i.isPenalDisabled = configRules.penalRule === 'MUST';
+          i.isPayPenal = configRules.penalRule === 'MUST';
           return i;
         });
         this.$nextTick(() => {
