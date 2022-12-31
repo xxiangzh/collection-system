@@ -323,6 +323,11 @@
                 const value = `cache-${Object.values(this.listTypeInfoList.tenantList).length}`;
                 this.$set(this.listTypeInfoList.tenantList, value, {
                   ...this.renterformData.data,
+                  certs: [{
+                    certAddress: this.renterformData.data.renterCertAddress,
+                    certNo: this.renterformData.data.certNo,
+                    certType: this.renterformData.data.certType
+                  }],
                   label: this.renterformData.data.name,
                   value,
                 });
