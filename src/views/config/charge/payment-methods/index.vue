@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-template @init="searchInit" @updateFormData="updateFormData"></search-template>
+    <search-template @init="searchInit" @updateFormData="updateFormData" :initProjectId="initProjectId" />
     <div class="table-content">
       <page-operation @behavior="handleTable('create')" />
       <vxe-table-template
@@ -42,6 +42,7 @@
     },
     data() {
       return {
+        initProjectId: true,
         formData: {
           projectId: '',
         },
@@ -89,7 +90,7 @@
       resetQuery() {
         this.pageData.pageNo = 1;
         this.pageData.pageSize = 100;
-        this.formData.projectId = Number(sessionStorage.getItem('projectId'));
+        this.formData.projectId = this.initProjectId ? '' : Number(sessionStorage.getItem('projectId'));
         this.getTableData();
       },
       pageChange(msg) {

@@ -26,6 +26,7 @@ export const DEFAULTLIST = [
     },
     el: {
       filterable: true,
+      clearable: true,
       placeholder: '请选择物业项目',
     },
   },
