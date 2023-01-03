@@ -19,6 +19,17 @@ export default {
       data,
     });
   },
+  // 所有项目列表
+  projectAllList(data) {
+    return request({
+      url: `${core}/org/project/list`,
+      method: 'post',
+      data: {
+        cityCodes: data.cityCode,
+        ...data,
+      },
+    });
+  },
   // 当前租户下-项目列表
   projectList(data) {
     return request({

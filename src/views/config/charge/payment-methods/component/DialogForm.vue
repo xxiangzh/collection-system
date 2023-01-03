@@ -132,7 +132,7 @@
       // this.listTypeInfo.payWayList = this.dealDictionary(await useDictionary('PAYWAY'));
       // 适用范围
       const projectObj = await this.getSelectData({
-        apiName: 'projectList',
+        apiName: 'projectAllList',
         alias: { label: 'name', value: 'id' },
         format: true,
       });
