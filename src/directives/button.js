@@ -27,8 +27,9 @@ export default {
   },
   // 处理批量按钮的权限数据，返回当前有权限的按钮集合
   getPermissionBtn(arr) {
+    // 这里的arr既可以是directivesEnum里面对应的key值集合，也可以是value集合
     if (isLocalhost) return arr;
     const btnArr = store.state.menu?.buttonData?.[router.currentRoute.path]?.button || [];
-    return arr.filter((i) => btnArr.includes(directivesEnum[i].directives[0].value));
+    return arr.filter((i) => btnArr.includes(directivesEnum[i]?.directives[0].value || i));
   },
 };
