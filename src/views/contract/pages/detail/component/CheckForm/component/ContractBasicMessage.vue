@@ -291,14 +291,14 @@
             break;
           case 'renterId':
             if (val) {
-              const { certNo, certType, mobile, name, renterCertAddress } = this.listTypeInfoList.tenantList[val];
+              const { mobile, name, certs } = this.listTypeInfoList.tenantList[val];
               this.$set(this.formData, 'data', {
                 ...this.formData.data,
                 renterName: name,
                 renterMobile: mobile,
-                renterCertNo: certNo,
-                renterCertType: certType,
-                renterCertAddress,
+                renterCertNo: certs?.[0]?.certNo,
+                renterCertType: certs?.[0]?.certType,
+                renterCertAddress: certs?.[0]?.certAddress,
               });
             } else {
               this.$set(this.formData, 'data', {
@@ -323,11 +323,13 @@
                 const value = `cache-${Object.values(this.listTypeInfoList.tenantList).length}`;
                 this.$set(this.listTypeInfoList.tenantList, value, {
                   ...this.renterformData.data,
-                  certs: [{
-                    certAddress: this.renterformData.data.renterCertAddress,
-                    certNo: this.renterformData.data.certNo,
-                    certType: this.renterformData.data.certType
-                  }],
+                  certs: [
+                    {
+                      certAddress: this.renterformData.data.renterCertAddress,
+                      certNo: this.renterformData.data.certNo,
+                      certType: this.renterformData.data.certType,
+                    },
+                  ],
                   label: this.renterformData.data.name,
                   value,
                 });
