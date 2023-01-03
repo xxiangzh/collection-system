@@ -10,25 +10,8 @@
         :is-loading="isLoading"
         :pad="15"
         @pageChange="pageChange"
-      >
-        <template #top>
-          <vxe-column
-            v-for="(config, index) in tableColumn"
-            :key="index"
-            :type="config.type"
-            :field="config.field"
-            :title="config.title"
-            :width="config.width"
-            :formatter="config.formatter"
-          >
-          </vxe-column>
-          <vxe-column title="操作" width="100">
-            <template #default="{ row }">
-              <el-button v-permission="'UPDATE'" type="text" size="medium" @click="handleTable('edit', row)">修改</el-button>
-            </template>
-          </vxe-column>
-        </template>
-      </vxe-table-template>
+        :tableColumns="tableColumn"
+      />
     </div>
     <DialogForm v-if="showDialog" :show-dialog.sync="showDialog" :dialog-row="dialogRow" @updateTable="getTableData" />
   </div>
@@ -72,7 +55,9 @@
         },
       };
     },
-    mounted() {},
+    mounted() {
+      columnsObj.sendThis(this);
+    },
     methods: {
       searchInit(projectId) {
         this.formData.projectId = projectId;

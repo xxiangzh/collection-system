@@ -7,32 +7,28 @@ export const BTN_LIST = [
   {
     type: 'text',
     size: 'medium',
-    directivesKey: 'UPDATE',
+    directivesKey: 'update',
     actionKey: 'edit',
     name: '编辑',
   },
   {
     type: 'text',
     size: 'medium',
-    directivesKey: 'LOG',
+    directivesKey: 'log',
     actionKey: 'log',
     name: '日志',
   },
 ];
 /* 生成按钮标签的方法 */
 const generateRender = function (h, row, arr) {
-  const group = [];
-  if (arr.length <= 0) {
-    return arr;
-  }
+  const BTN_ARR = {};
   arr.forEach((item) => {
-    group.push(
+    BTN_ARR[item.directivesKey] = 
       h(
         'el-button',
         {
           attrs: { type: item.type, size: item.size },
-          class: [item.className?.className || ''],
-          directives: [{ name: 'permission', value: item.directivesKey }],
+          class: [item?.className || ''],
           on: {
             click: () => {
               vm.$emit('action', item.actionKey, row);
@@ -41,9 +37,10 @@ const generateRender = function (h, row, arr) {
         },
         item.name
       )
-    );
+    ;
   });
-  return group;
+  const SHOW_BTN_ARR = vm.getPermissionBtn(arr.map(i => i.directivesKey))
+  return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
 };
 export const COLUMNS = [
   {
@@ -129,11 +126,9 @@ export const COLUMNS = [
   },
   {
     label: '操作',
-    width: 150,
+    width: 100,
     prop: 'name',
     fixed: 'right',
-    render: (h, { row }) => {
-      return h('div', generateRender(h, row, BTN_LIST));
-    },
+    render: (h, { row }) => generateRender(h, row, BTN_LIST),
   },
 ];

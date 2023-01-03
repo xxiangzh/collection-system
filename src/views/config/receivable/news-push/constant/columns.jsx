@@ -36,31 +36,35 @@ export default {
     {
       label: '操作',
       render: (h, { row }) => {
-        return (
-          <div>
+        const BTN_ARR = {
+          enable: (
             <el-button type="text" size="medium" on-click={() => vm.handleEnable(row)}>
               {`${row.status}` === '1' ? '禁用' : '启用'}
             </el-button>
+          ),
+          update: (
             <el-button
               type="text"
               size="medium"
-              {...vm.directives.update}
               disabled={`${row.status}` === '1'}
               on-click={() => vm.$emit('action', 'edit', row)}
             >
               修改
             </el-button>
+          ),
+          delete: (
             <el-button
-              type="delete"
+              type="text"
               size="medium"
-              {...vm.directives.delete}
               disabled={`${row.status}` === '1'}
               on-click={() => vm.deleteData({ id: row?.id })}
             >
               删除
             </el-button>
-          </div>
-        );
+          )
+        }
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
   ],
