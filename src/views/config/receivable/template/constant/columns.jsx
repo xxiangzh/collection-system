@@ -117,10 +117,9 @@ export default {
           ),
           delete: (
             <el-button
-              type="delete"
+              type="text"
               size="medium"
               disabled={row.status === 'enabled'}
-              {...vm.directives.delete}
               on-click={() => vm.deleteData({ id: row.id, text: '确认删除该模板？' })}
             >
               删除

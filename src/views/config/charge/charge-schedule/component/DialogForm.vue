@@ -77,7 +77,7 @@
         this.listTypeInfo.penalRuleList = data;
       });
       this.getSelectData({
-        apiName: 'projectList',
+        apiName: 'projectAllList',
         alias: { label: 'name', value: 'id' },
         format: true,
       }).then((data) => {

@@ -28,6 +28,11 @@
         type: Array,
         default: () => [],
       },
+      initProjectId: {
+        // 是否初始化物业项目，true时不默认项目
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       SearchWrap,
@@ -44,6 +49,12 @@
         ];
         this.outFieldList.forEach((item) => {
           this.$set(this.formData.data, item.value, '');
+        });
+
+        // initProjectId 项目需要清除图标
+        this.formData.fieldList = this.formData.fieldList.map((item) => {
+          if (item.value === 'projectId') item.el.clearable = this.initProjectId;
+          return item;
         });
       });
     },
@@ -85,8 +96,10 @@
         Object.values(projectList).forEach((item) => {
           this.listTypeInfo.projectList.push(item);
         });
-        this.formData.data.projectId = projectId ? Number(projectId) : projectId;
-        this.$emit('init', projectId);
+
+        // initProjectId 项目无默认值
+        this.formData.data.projectId = this.initProjectId ? '' : projectId ? Number(projectId) : projectId;
+        this.$emit('init', this.formData.data.projectId);
       },
       async cityChange(val) {
         const obj = {
@@ -106,6 +119,7 @@
       },
       handleClick(e) {
         e === 'reset' && ((this.formData.data.cityCode = ''), this.cityChange(''));
+        e === 'reset' && this.initProjectId && (this.formData.data.projectId = '');
         this.$emit('updateFormData', e, this.formData.data);
       },
     },

@@ -209,7 +209,6 @@ export default {
                 type="text"
                 size="medium"
                 disabled={!row.isBlueHedgedAvailable}
-                {...vm.directives.cancelRed}
                 on-click={() => vm.$emit('action', 'cancelRed', row)}
               >
                 取消红冲
