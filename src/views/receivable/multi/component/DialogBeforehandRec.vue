@@ -127,7 +127,7 @@
                     .filter((i) => i.currentId !== row.currentId)
                     .map((item) => {
                       // 如果表格列表还有该合同的其他收费项，则修改其他收费项的单元格长度
-                      const curFeeListLen = this.contractFeeMap.get(row.contractId).productDTOs.length;
+                      const curFeeListLen = this.contractFeeMap.get(row.contractId)?.productDTOs.length;
                       return {
                         ...item,
                         rowSpan:
