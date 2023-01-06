@@ -25,8 +25,8 @@
 </template>
 
 <script lang="jsx">
-  import { useDictionary } from '@/hooks/data/useDictsData';
   import { mapState, mapActions } from 'vuex';
+  import { useDictionary } from '@/hooks/data/useDictsData';
   import { FIELD_LIST_REFUND } from '../constant/fields.jsx';
   import { formatTime } from '@/utils/util.js';
   import mixins from './mixins';
@@ -51,7 +51,7 @@
           refundStatus: '未确认状态',
         },
         listTypeInfoList: {
-          refundWayList: {}
+          refundWayList: {},
         },
         formData: {
           fieldList: FIELD_LIST_REFUND,
@@ -85,7 +85,7 @@
           this.form[key] = '-';
         }
       }
-      this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
+      this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT']);
     },
     methods: {
       ...mapActions('updates', {
@@ -99,7 +99,7 @@
               refundAmount: this.form.refundAmount,
               chargeSerialNo: this.form.no,
               projectId: this.form.projectId,
-              refundWay: this.form.refundWay
+              refundWay: this.form.refundWay,
             };
             await this.handleUpdate({
               params,
