@@ -462,7 +462,7 @@
         this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
 
         if (type === 'withdraw') {
-          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
+          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT']);
         }
       },
     },

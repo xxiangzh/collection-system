@@ -11,96 +11,99 @@
   >
     <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
     <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
-        <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
-          <el-collapse-item :name="index" v-for="(i, index) of listData" :key="index">
-            <template slot="title">
-              <div class="collapse-header">
-                <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount">
-                  <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
-                </el-checkbox-group>
-                <div>
-                  <span>小计：</span>
-                  <span class="primary-color mr-5">{{ i.amount }}</span>
-                  <span>元</span>
-                </div>
+      <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
+        <el-collapse-item :name="index" v-for="(i, index) of listData" :key="index">
+          <template slot="title">
+            <div class="collapse-header">
+              <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount">
+                <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+              </el-checkbox-group>
+              <div>
+                <span>小计：</span>
+                <span class="primary-color mr-5">{{ i.amount }}</span>
+                <span>元</span>
               </div>
-            </template>
-            <div class="collapse-content">
-              <div class="mb-20" v-if="!i.isGeneral && i.arrears">
-                <span class="mr-20 collapse-content-label">本金</span>
-                <span class="mr-40 waring-color">{{ i.base }} 元</span>
-                <el-checkbox
-                  :disabled="i.isPenalDisabled"
-                  v-model="i.isPayPenal"
-                  @change="handleInputGeneralChange(
+            </div>
+          </template>
+          <div class="collapse-content">
+            <div class="mb-20" v-if="!i.isGeneral && i.arrears">
+              <span class="mr-20 collapse-content-label">基本费</span>
+              <span class="mr-40 waring-color">{{ i.base }} 元</span>
+              <el-checkbox
+                :disabled="i.isPenalDisabled"
+                v-model="i.isPayPenal"
+                @change="
+                  handleInputGeneralChange(
                     i.isGeneral || i.isEnergy || i.isTotalPrice ? i.generalAmount : i.receivableAmount,
                     i,
-                    i.isGeneral || i.isEnergy || i.isTotalPrice ? 'generalAmount' : 'receivableAmount',
-                  )"/>
-                <span class="mr-20 collapse-content-label">违约金</span>
-                <span class="waring-color">{{ i.penal }} 元</span>
+                    i.isGeneral || i.isEnergy || i.isTotalPrice ? 'generalAmount' : 'receivableAmount'
+                  )
+                "
+              />
+              <span class="mr-20 collapse-content-label">违约金</span>
+              <span class="waring-color">{{ i.penal }} 元</span>
+            </div>
+            <el-form-item v-if="i.isGeneral || i.isEnergy || i.isTotalPrice" label="预缴金额" class="advanceConfig-input pr-10">
+              <el-input-number
+                v-model="i.generalAmount"
+                :controls="false"
+                placeholder="请输入预缴金额"
+                @change="(val) => handleInputGeneralChange(val, i, 'generalAmount')"
+                @focus="setCheckbox(i)"
+                :min="0"
+              />
+            </el-form-item>
+            <div v-else>
+              <div class="mb-20">
+                <span class="mr-20 collapse-content-label">费用</span>
+                <span>{{ i.price }} 元/月</span>
               </div>
-              <el-form-item v-if="i.isGeneral || i.isEnergy || i.isTotalPrice" label="预缴金额" class="advanceConfig-input pr-10">
+              <div class="flex-center mb-20">
+                <span class="mr-15 collapse-content-label">选择月份</span>
+                <div class="flex-center tag-radio">
+                  <el-radio
+                    v-for="item in monthArr"
+                    :key="item"
+                    v-model="i.month"
+                    :label="item"
+                    border
+                    size="medium"
+                    @change="() => handleRadioChange(i.month, i)"
+                  >
+                    {{ item }}个月
+                  </el-radio>
+                  <el-input-number
+                    v-model="i.monthNum"
+                    :min="0"
+                    :controls="false"
+                    placeholder="其他月份"
+                    class="ml-10"
+                    @focus="handleInputFocus(i)"
+                    @change="(val) => handleInputChange(val, i)"
+                    :precision="0"
+                  ></el-input-number>
+                </div>
+              </div>
+              <el-form-item label="本次预收" class="advanceConfig-input pr-10">
                 <el-input-number
-                  v-model="i.generalAmount"
+                  v-model="i.receivableAmount"
                   :controls="false"
                   placeholder="请输入预缴金额"
-                  @change="(val) => handleInputGeneralChange(val, i, 'generalAmount')"
+                  @change="
+                    (val) => {
+                      handleInputGeneralChange(val, i, 'receivableAmount');
+                      i.month = 0;
+                      i.monthNum = undefined;
+                    }
+                  "
                   @focus="setCheckbox(i)"
                   :min="0"
                 />
               </el-form-item>
-              <div v-else>
-                <div class="mb-20">
-                  <span class="mr-20 collapse-content-label">费用</span>
-                  <span>{{ i.price }} 元/月</span>
-                </div>
-                <div class="flex-center mb-20">
-                  <span class="mr-15 collapse-content-label">选择月份</span>
-                  <div class="flex-center tag-radio">
-                    <el-radio
-                      v-for="item in monthArr"
-                      :key="item"
-                      v-model="i.month"
-                      :label="item"
-                      border
-                      size="medium"
-                      @change="() => handleRadioChange(i.month, i)"
-                    >
-                      {{ item }}个月
-                    </el-radio>
-                    <el-input-number
-                      v-model="i.monthNum"
-                      :min="0"
-                      :controls="false"
-                      placeholder="其他月份"
-                      class="ml-10"
-                      @focus="handleInputFocus(i)"
-                      @change="(val) => handleInputChange(val, i)"
-                      :precision="0"
-                    ></el-input-number>
-                  </div>
-                </div>
-                <el-form-item label="本次预收" class="advanceConfig-input pr-10">
-                  <el-input-number
-                    v-model="i.receivableAmount"
-                    :controls="false"
-                    placeholder="请输入预缴金额"
-                    @change="
-                      (val) => {
-                        handleInputGeneralChange(val, i, 'receivableAmount');
-                        i.month = 0;
-                        i.monthNum = undefined;
-                      }
-                    "
-                    @focus="setCheckbox(i)"
-                    :min="0"
-                  />
-                </el-form-item>
-              </div>
             </div>
-          </el-collapse-item>
-        </el-collapse>
+          </div>
+        </el-collapse-item>
+      </el-collapse>
       <div class="advanceConfig-des">
         <el-form-item label="备注">
           <el-input
