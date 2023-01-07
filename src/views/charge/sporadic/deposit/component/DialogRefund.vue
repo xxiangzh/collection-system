@@ -420,7 +420,7 @@
         });
 
         // 退款方式
-        useDictionary('RFDWY').then((data) => {
+        useDictionary('RFDWY', ['DEDUCT']).then((data) => {
           this.listTypeInfo.refundWayList = data;
         });
       },

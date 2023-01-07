@@ -585,7 +585,7 @@
         this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
         this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
         if (type === 'withdraw') {
-          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY');
+          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT']);
         }
         if (type === 'transferOtherRoom') {
           this.isLoading = true;
