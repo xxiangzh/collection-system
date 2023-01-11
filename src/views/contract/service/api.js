@@ -20,6 +20,7 @@ const urls = {
   renterAppend: 'psn/renter/relation/append',
   // listByChargeObjectList: 'contract/common/product/listByChargeObjectList',
   feeProductDetail: 'fee/product/details',
+  dataRec: 'contract/common/manualCreateReceivable',
 };
 
 export default {
