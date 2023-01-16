@@ -20,7 +20,7 @@
       :highlight-current-row="false"
     />
     <span slot="footer" v-if="isOperate">
-      <el-button type="primary" @click="handleClick('save')">生成应收</el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick>生成应收</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
