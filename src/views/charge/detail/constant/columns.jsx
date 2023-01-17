@@ -129,6 +129,12 @@ export default {
       render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
     },
     {
+      label: '作废状态',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.validStatusText ?? '-'}</span>,
+    },
+    {
       label: '开票状态',
       minWidth: '120px',
       showOverflowTooltip: true,
