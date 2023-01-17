@@ -11,6 +11,7 @@
       row-key="shareRuleId"
       :max-height="tableHeight"
       @pageChange="getTableData"
+      @selection-change="(val) => this.$emit('action', 'checked', val)"
     />
   </div>
 </template>
@@ -52,10 +53,20 @@
           {
             label: '操作',
             prop: 'name',
-            minWidth: 220,
+            minWidth: 190,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
+                audit: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.checkStatus !== 'NOAPPROVE'}
+                    on-click={() => this.$emit('action', 'examine', row)}
+                  >
+                    审核
+                  </el-button>
+                ),
                 detail: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     详情
@@ -69,6 +80,16 @@
                     on-click={() => this.$emit('action', 'refund', row)}
                   >
                     退款
+                  </el-button>
+                ),
+                eaudit: (
+                  <el-button
+                    type="text"
+                    disabled={row.checkStatus !== 'APPROVED'}
+                    size="medium"
+                    on-click={() => this.$emit('action', 'reExamine', row)}
+                  >
+                    反审
                   </el-button>
                 ),
                 invoicing: (
@@ -86,12 +107,13 @@
                     type="text"
                     size="medium"
                     disabled={
-                      row.checkStatus !== 'CONFIRMED' ||
+                      row.confirmStatus !== 'CONFIRMED' ||
                       row.refundType !== 'REFUND' ||
                       !row.isEnabled ||
-                      !(Number(row.amount) > 0)
+                      !(Number(row.amount) > 0) ||
+                      row.checkStatus !== 'NOAPPROVE'
                     }
-                    on-click={() => this.$emit('action', 'examine', row)}
+                    on-click={() => this.$emit('action', 'confirm', row)}
                   >
                     驳回
                   </el-button>

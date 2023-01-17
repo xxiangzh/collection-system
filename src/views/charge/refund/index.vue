@@ -8,6 +8,7 @@
       @handleEvent="handleEvent"
     />
     <div class="table-content">
+      <page-operation @action="handleClick" />
       <page-table @action="handleClick" />
     </div>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
@@ -18,6 +19,7 @@
       :dialogData="dialogRefundData.data"
     ></dialog-refund>
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
+    <DialogComfirm v-if="dialogComfirmData.show" v-model="dialogComfirmData.show" :dialogData="dialogComfirmData" />
   </div>
 </template>
 
@@ -26,25 +28,32 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/fields';
   import { COLUMNS_DETAIL } from './constant/columns';
+  import { collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
 
   import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
+  import DialogComfirm from './component/DialogComfirm.vue';
 
   export default {
     name: 'shareRule',
 
     components: {
       pageTable,
+      pageOperation,
       DialogCheck,
       DialogRefund,
       DialogRefundPreview,
+      DialogComfirm,
     },
 
     data() {
       return {
         listTypeInfo: {
+          refundWayList: {},
+          businessTypeList: { ...collectionTypes, ...parkCollectionTypes },
           approveList: [], // 审核状态
         },
         formData: {
@@ -69,6 +78,12 @@
         previewData: {
           show: false,
         },
+        dialogSelectData: [],
+        dialogComfirmData: {
+          show: false,
+          title: '',
+          data: [],
+        },
       };
     },
 
@@ -81,10 +96,12 @@
       ...mapActions('selects', ['getSelectData']),
 
       /**
-       * @examine 确认
+       * @confirm 确认
        * @logs 日志
        */
       handleClick(action, value) {
+        const { collectionTime, refundWay, businessType } = this.$store.state.common.keywords;
+
         switch (action) {
           case 'log':
             this.dialogLogData = {
@@ -123,11 +140,80 @@
               },
             };
             break;
-          case 'examine':
+          case 'confirm':
             this.dialogCheckData = {
               data: value,
               show: true,
               title: '退款驳回',
+            };
+            break;
+
+          // 勾选
+          case 'checked':
+            this.dialogSelectData = value;
+            break;
+          // 审核
+          case 'examine':
+            this.dialogComfirmData = {
+              data: [value],
+              show: true,
+              title: '审核',
+              type: 'examine',
+              width: '300px',
+            };
+            break;
+          // 反审
+          case 'reExamine':
+            this.dialogComfirmData = {
+              data: [value],
+              show: true,
+              title: '反审',
+              type: 'reExamine',
+              width: '300px',
+            };
+            break;
+          // 批量审核
+          case 'examineBatch':
+            if (!(collectionTime && refundWay && businessType)) {
+              this.$message.warning('请先选择退款时间、退款方式、业务类型');
+              return;
+            }
+            if (this.dialogSelectData?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            // 判读选中的数据是否都是待审核状态
+            if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
+              this.$message.warning('只可以审核未审核的数据');
+              return;
+            }
+            this.dialogComfirmData = {
+              data: this.dialogSelectData,
+              show: true,
+              title: '批量审核',
+              type: 'examineBatch',
+            };
+            break;
+          // 批量反审
+          case 'reExamineBatch':
+            if (!(collectionTime && refundWay && businessType)) {
+              this.$message.warning('请先选择退款时间、退款方式、业务类型');
+              return;
+            }
+            if (this.dialogSelectData?.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            // 判读选中的数据是否都是已审核状态
+            if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
+              this.$message.warning('只可以反审已审核的数据');
+              return;
+            }
+            this.dialogComfirmData = {
+              data: this.dialogSelectData,
+              show: true,
+              title: '批量反审',
+              type: 'reExamineBatch',
             };
             break;
           default:
@@ -138,7 +224,11 @@
       /* ---------------------- searchform 方法 ---------------------*/
       async getSelect() {
         // 确认状态
-        this.listTypeInfo.approveList = await useDictionary('COFMST');
+        this.listTypeInfo.refundWayList = await useDictionary('RFDWY');
+        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
+        this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
+        this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
       },
       handleEvent(ev, val) {
         switch (ev) {

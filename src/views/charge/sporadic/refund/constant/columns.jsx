@@ -78,7 +78,7 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => {
-        switch (row.checkStatus) {
+        switch (row.confirmStatus) {
           case 'NOCONFIRM':
             row.collectionStatusText = '';
             break;
@@ -91,7 +91,7 @@ export default {
           default:
             break;
         }
-        return <ElmBadge status={row.collectionStatusText} text={row.checkStatusText} />;
+        return <ElmBadge status={row.collectionStatusText} text={row.confirmStatusText} />;
       },
     },
     {
