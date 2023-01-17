@@ -176,7 +176,7 @@
                   };
                 }
               } catch (error) {
-                if (error && `${error}`.indexOf('cancel') === -1) elseFun();
+                console.log(error);
               }
             }
             break;
