@@ -21,6 +21,16 @@
           paywayList: [],
           approveList: [],
           collectList: collectionTypes,
+          validStatusList: {
+            VALID: {
+              label: '未作废',
+              value: 'VALID',
+            },
+            INVALID: {
+              label: '已作废',
+              value: 'INVALID',
+            },
+          },
         },
         formData: {
           ref: null,
@@ -91,6 +101,20 @@
               value: 'businessType',
               type: 'select',
               list: 'collectList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '作废状态',
+              value: 'validStatus',
+              type: 'select',
+              list: 'validStatusList',
               hidden: true,
               defaultProps: {
                 label: 'label',
