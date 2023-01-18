@@ -1,8 +1,8 @@
 /*
  * @Author: wyf
  * @Date: 2021-10-09 17:01:19
- * @LastEditTime: 2021-11-30 15:26:49
- * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2023-01-18 14:12:44
+ * @LastEditors: caihuijie
  * @Description: In User Settings Edit
  * @FilePath: \project\PC\collection-system\src\views\rule\share\service\api.js
  */
@@ -25,6 +25,10 @@ const urls = {
   getAutoRadioSet: 'shareRule/auto/rate/query', // 获取自动计算系数设置参数
   updateHandRate: 'shareRule/updateHandRate',
   getPrice: 'cal/shareRulePriceList',
+  // 分摊方案单价
+  shareRulePriceDelete: 'cal/shareRulePriceDelete', // 分摊方案单价删除
+  shareRulePriceList: 'cal/shareRulePriceList', // 分摊方案单价列表
+  shareRulePriceSave: 'cal/shareRulePriceSave', // 分摊方案单价保存
 };
 
 export default {
