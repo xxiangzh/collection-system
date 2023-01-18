@@ -7,7 +7,14 @@
  * @FilePath: \collection-system\src\views\rule\share\component\dialog\MeterDialog.vue
 -->
 <template>
-  <el-dialog title="仪表列表" lock-scroll class="normal-dialog" :visible.sync="meterVisible" @close="handleClick('cancel')">
+  <el-dialog
+    title="仪表列表"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="meterVisible"
+    @close="handleClick('cancel')"
+    width="1200px"
+  >
     <div class="dialog-header">
       <span class="dialog-header-title"> {{ updateRow.shareRuleName }} </span>
     </div>
