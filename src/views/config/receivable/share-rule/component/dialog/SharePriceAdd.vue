@@ -80,7 +80,7 @@
                 <el-input
                   v-model={row[column.property]}
                   placeholder={`请输入${column.label}`}
-                  v-inputLimit={{ limit: 2, type: '+', min: 0 }}
+                  v-inputLimit={{ limit: 10, type: '+', min: 0 }}
                   clearable
                 />
               </el-form-item>
