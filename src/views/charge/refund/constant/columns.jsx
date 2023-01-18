@@ -7,6 +7,11 @@ export default {
   sendThis,
   COLUMNS: [
     {
+      type: 'selection',
+      minWidth: '50px',
+      selectable: (row) => !row.closeMonth,
+    },
+    {
       label: '物业项目',
       prop: 'projectName',
       minWidth: 130,
@@ -25,9 +30,15 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '业务类型',
+      label: '退款类型',
       minWidth: 130,
       render: (h, { row }) => <span>{row.refundTypeText ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '业务类型',
+      minWidth: 130,
+      render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     // {
@@ -88,7 +99,7 @@ export default {
     {
       label: '退款状态',
       minWidth: 120,
-      render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
+      render: (h, { row }) => <span>{row.confirmStatusText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {
@@ -101,6 +112,12 @@ export default {
       label: '月结月份',
       minWidth: 120,
       render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '审核状态',
+      minWidth: 120,
+      render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {

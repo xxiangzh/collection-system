@@ -107,6 +107,8 @@
        * @invoicing 开收据
        */
       async handleEvent(type, value) {
+        const { chargeTime, payWay, businessType } = this.$store.state.common.keywords;
+
         switch (type) {
           case 'log':
             this.dialogLogData = {
@@ -174,7 +176,7 @@
                   };
                 }
               } catch (error) {
-                if (error && `${error}`.indexOf('cancel') === -1) elseFun();
+                console.log(error);
               }
             }
             break;
@@ -186,6 +188,10 @@
             };
             break;
           case 'examineBatch':
+            if (!(chargeTime && payWay && businessType)) {
+              this.$message.warning('请先选择收款时间、付款方式、收款类型');
+              return;
+            }
             if (this.dialogSelectData?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
@@ -224,6 +230,10 @@
             };
             break;
           case 'reExamineBatch':
+            if (!(chargeTime && payWay && businessType)) {
+              this.$message.warning('请先选择收款时间、付款方式、收款类型');
+              return;
+            }
             if (this.dialogSelectData?.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;

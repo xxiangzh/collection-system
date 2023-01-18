@@ -1,7 +1,7 @@
 /*
  * @Author: your name
  * @Date: 2021-12-01 10:56:49
- * @LastEditTime: 2022-12-12 14:22:50
+ * @LastEditTime: 2023-01-17 17:09:03
  * @LastEditors: caihuijie
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \collection-system\src\views\charge\refund\constant\searchFields.js
@@ -38,20 +38,48 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM',
     },
   },
-  // {
-  //   label: '确认状态',
-  //   value: 'checkStatus',
-  //   type: 'select',
-  //   list: 'approveList',
-  //   hidden: true,
-  //   defaultProps: {
-  //     label: 'label',
-  //     value: 'value',
-  //   },
-  //   el: {
-  //     clearable: true,
-  //   },
-  // },
+  {
+    label: '退款方式',
+    value: 'refundWay',
+    type: 'select',
+    list: 'refundWayList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '业务类型',
+    value: 'businessType',
+    type: 'select',
+    list: 'businessTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '审核状态',
+    value: 'checkStatus',
+    type: 'select',
+    list: 'approveList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
 ];
 
 export const FIELD_LIST_REFUND = [

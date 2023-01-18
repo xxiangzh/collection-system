@@ -7,8 +7,8 @@
     :visible.sync="dialogVisible"
     width="300px"
   >
-    <el-form :model="form" label-width="40px">
-      <el-form-item label="备注" prop="remark">
+    <el-form :model="form" ref="form" label-width="60px">
+      <el-form-item label="备注" prop="remark" :rules="[{ required: true, message: '请输入备注' }]">
         <el-input type="textarea" v-model="form.remark" />
       </el-form-item>
     </el-form>
@@ -42,17 +42,20 @@
         switch (evName) {
           case 'save':
             try {
-              this.$set(this.dialogData.data, 'disabledRed', true);
-              await handleSave(
-                {
-                  ...this.form,
-                  serialNo: this.dialogData.data.no,
-                  type: 'REDHEDGE',
-                },
-                'set-red'
-              );
-              this.handleClick('cancel');
-              this.getTableData();
+              this.$refs.form.validate(async (valid) => {
+                if (!valid) return;
+                this.$set(this.dialogData.data, 'disabledRed', true);
+                await handleSave(
+                  {
+                    ...this.form,
+                    serialNo: this.dialogData.data.no,
+                    type: 'REDHEDGE',
+                  },
+                  'set-red'
+                );
+                this.handleClick('cancel');
+                this.getTableData();
+              });
             } catch (error) {
               this.$set(this.dialogData.data, 'disabledRed', undefined);
             } finally {

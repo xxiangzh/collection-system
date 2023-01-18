@@ -9,6 +9,7 @@
   >
     <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'">
       <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
+      <div class="examine-dialog-item">收费类型：{{ dialogData.data.length > 0 ? dialogData.data[0].businessTypeText : '' }}</div>
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
       <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length }}</div>
       <div class="examine-dialog-item">合计金额：{{ sum }} 元</div>
@@ -92,10 +93,6 @@
             break;
         }
       },
-    },
-    beforeDestroy() {
-      console.log(this.dialogData);
-      // this.dialogData = {};
     },
   };
 </script>
