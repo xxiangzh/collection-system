@@ -465,11 +465,18 @@ export function numberToFixed(num, D) {
  * @param num 需要改变的值
  * @param d 位数
  * @param type 类型：+ 只支持正数， +- 支持正负数
+ * @param len 整数位长度
  *
  * @return 返回值，String，计算时需自行转换
  */
-export function formatDecimal(num, d, type = '+-') {
+export function formatDecimal(num, d, type = '+-', len = 9) {
   let reg;
+  let finalNum = num;
+  const isPoint = `${finalNum}`.indexOf('.') !== -1;
+  const finalLen = `${finalNum}`.indexOf('-') !== -1 ? len + 1 : len;
+  finalNum = isPoint
+    ? [finalNum.split('.')[0].substring(0, finalLen), finalNum.split('.')[1]].join('.')
+    : finalNum.substring(0, finalLen);
   switch (type) {
     case '+':
       reg = new RegExp(`^\\d*(\\.?\\d{0,${d}})`, 'g');
@@ -480,7 +487,7 @@ export function formatDecimal(num, d, type = '+-') {
     default:
       break;
   }
-  return `${num}`.match(reg)[0];
+  return `${finalNum}`.match(reg)[0];
 }
 
 // 防抖
