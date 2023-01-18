@@ -35,13 +35,10 @@
           border
           :columns="columns"
           :data="tableData"
-          :total="total"
-          :listQuery.sync="params"
-          :queryParams="GLOBAL.queryField"
           :highlight-current-row="false"
           max-height="550"
-          @pageChange="getTableList"
           @selection-change="handleSelectRow"
+          :showPagination="false"
         />
       </div>
     </div>
@@ -49,19 +46,23 @@
       v-if="meterAddVisible"
       v-model="meterAddVisible"
       :updateRow="updateRow"
-      @refreshTable="getTableList"
+      @refreshTable="refreshTable"
     ></meter-add-dialog>
+    <span slot="footer" class="flex-center">
+      <el-button type="primary" v-preventReClick @click="handleClick('save')">保 存</el-button>
+      <el-button @click="handleClick('cancel')">取 消</el-button>
+    </span>
   </el-dialog>
 </template>
 
 <script lang="jsx">
-  import { QUERY_DATA } from '@/store/Enums';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import ElmPopover from '@/components/Elm-popover/index.vue';
-  import { getTableData, delRelateItem } from '../../service/interactors';
+  import { getTableData, delRelateItem, saveAddRelation } from '../../service/interactors';
   import { METER_LIST } from '../../constant/searchFields';
   import { COLUMNS_METER_LIST } from '../../constant/dialogColumns';
   import MeterAddDialog from './MeterAddDialog.vue';
+  import Api from '../../service/api';
 
   export default {
     name: 'MeterDialog',
@@ -81,6 +82,7 @@
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
           meterTypeList: [],
+          prices: [],
         },
         formData: {
           ref: null,
@@ -98,11 +100,28 @@
         },
         /* ---------------------- table 相关 ---------------------*/
         tableData: [],
-        total: 0,
+        tableDataInit: [],
         isLoading: false,
-        params: QUERY_DATA,
+        params: {
+          pageNo: 1,
+          pageSize: 1000,
+        },
         columns: [
           ...COLUMNS_METER_LIST,
+          {
+            label: '单价',
+            prop: 'price',
+            width: 140,
+            render: (h, { row }) => {
+              return (
+                <el-select v-model={row.shareRulePriceId} placeholder="请选择单价" size="mini">
+                  {this.listTypeInfo.prices.map((item) => {
+                    return <el-option key={item.id} label={`${item.price}`} value={item.id}></el-option>;
+                  })}
+                </el-select>
+              );
+            },
+          },
           {
             label: '操作',
             render: (h, { row, $index }) => {
@@ -117,7 +136,7 @@
       };
     },
     computed: {},
-    mounted() {
+    created() {
       this.init();
     },
     methods: {
@@ -126,8 +145,13 @@
           ...this.formData.data,
           ...this.updateRow,
         };
-        this.listTypeInfo.meterTypeList = await useDictionary('METTP');
-        await this.getTableList();
+        this.getTableList();
+        useDictionary('METTP').then((data) => {
+          this.listTypeInfo.meterTypeList = data;
+        });
+        Api.baseApi({ id: this.updateRow.projectId }, 'getPrice').then(({ data }) => {
+          this.listTypeInfo.prices = data;
+        });
       },
       // 获取关联仪表列表
       async getTableList() {
@@ -136,19 +160,16 @@
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getRelatedMeter');
+        const { records } = await getTableData(params, 'getRelatedMeter');
         this.isLoading = false;
-        this.tableData = records;
-        this.total = total;
+        this.tableData = records.map((i) => ({
+          ...i,
+          isRelevant: true,
+        }));
+        this.tableDataInit = JSON.parse(JSON.stringify(this.tableData));
       },
-      refreshTable() {
-        this.formData.data = {
-          ...this.formData.data,
-          shareRuleId: '1',
-          meterNo: '',
-          meterType: '',
-        };
-        this.getTableList();
+      refreshTable(rows) {
+        this.tableData = [...this.tableDataInit, ...rows];
       },
 
       // 勾选框
@@ -166,17 +187,52 @@
       },
 
       // 删除和批量删除
-      async handleDeleteRow(row = []) {
-        this.params.pageNo = 1;
-        const ids = row.map((item) => {
-          return item.id;
+      async handleDeleteRow(rows = []) {
+        const isRelevantIds = [];
+        const notRelevantIds = [];
+        rows.forEach((item) => {
+          if (item.isRelevant) {
+            isRelevantIds.push(item.id);
+          } else {
+            notRelevantIds.push(item.id);
+          }
         });
-        await delRelateItem({ ids }, 'delRelatedMeter');
-        await this.getTableList();
+        this.tableData = this.tableData.filter((i) => {
+          return !notRelevantIds.includes(i.id);
+        });
+
+        if (isRelevantIds.length) {
+          await delRelateItem({ ids: isRelevantIds }, 'delRelatedMeter');
+          this.tableData = this.tableData.filter((i) => {
+            return !isRelevantIds.includes(i.id);
+          });
+          this.tableDataInit = this.tableDataInit.filter((i) => {
+            return !isRelevantIds.includes(i.id);
+          });
+        }
       },
 
       async handleClick(evName) {
         switch (evName) {
+          case 'save':
+            let verify = true;
+            this.tableData.forEach((i) => {
+              if (!i?.shareRulePriceId?.toString()) verify = false;
+            });
+            if (!verify) {
+              return this.$message.error('仪表单价不能为空');
+            }
+            const meterMap = {};
+            this.tableData.forEach((i) => {
+              meterMap[i.meterId] = i?.shareRulePriceId?.toString();
+            });
+            const params = {
+              shareRuleId: this.updateRow.shareRuleId,
+              meterMap,
+            };
+            await saveAddRelation(params, 'addRelatedMeter');
+            this.$emit('input', false);
+            break;
           case 'search':
             this.getTableList();
             break;

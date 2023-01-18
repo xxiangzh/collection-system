@@ -24,6 +24,7 @@ const urls = {
   handleSetWeight: 'shareRule/auto/rate/set',
   getAutoRadioSet: 'shareRule/auto/rate/query', // 获取自动计算系数设置参数
   updateHandRate: 'shareRule/updateHandRate',
+  getPrice: 'cal/shareRulePriceList',
 };
 
 export default {
