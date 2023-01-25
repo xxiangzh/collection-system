@@ -119,28 +119,28 @@
             width: 150,
             render: (h, { row }) => <span>{row.code || '-'}</span>,
           },
-          {
-            label: '仪表号',
-            prop: 'subMeterNo',
-            showOverflowTooltip: true,
-            render: (h, { row }) =>
-              row.meterNos ? (
-                <el-popover placement="right" width="400" trigger="click">
-                  <el-table data={row.meters} class="table">
-                    <el-table-column property="meterTypeText" label="类型" />
-                    <el-table-column property="name" label="名称" />
-                    <el-table-column property="no" label="表号" />
-                    <el-table-column property="magnification" label="倍率" />
-                  </el-table>
-                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
-                    {row.meterNos}
-                    <i name="text" class="el-icon-tickets el-icon--right" />
-                  </el-button>
-                </el-popover>
-              ) : (
-                <span>-</span>
-              ),
-          },
+          // {
+          //   label: '仪表号',
+          //   prop: 'subMeterNo',
+          //   showOverflowTooltip: true,
+          //   render: (h, { row }) =>
+          //     row.meterNos ? (
+          //       <el-popover placement="right" width="400" trigger="click">
+          //         <el-table data={row.meters} class="table">
+          //           <el-table-column property="meterTypeText" label="类型" />
+          //           <el-table-column property="name" label="名称" />
+          //           <el-table-column property="no" label="表号" />
+          //           <el-table-column property="magnification" label="倍率" />
+          //         </el-table>
+          //         <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+          //           {row.meterNos}
+          //           <i name="text" class="el-icon-tickets el-icon--right" />
+          //         </el-button>
+          //       </el-popover>
+          //     ) : (
+          //       <span>-</span>
+          //     ),
+          // },
           {
             label: '是否托收',
             prop: 'isCollection',
@@ -185,9 +185,7 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return ((row.editStatus && row.isEnergy && row.meters.length === 0) ||
-                (row.editMagnificationStatus && row.isEnergy && row.meters.length === 0)) &&
-                !row.subMeterNo ? (
+              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) && !row.subMeterNo ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -195,7 +193,7 @@
                   style={{ width: '100%' }}
                 ></el-input-number>
               ) : (
-                <span>{row.isEnergy && !row.meterNos && row.meters?.length === 0 ? row.magnification : '-'}</span>
+                <span>{row.isEnergy ? row.magnification : '-'}</span>
               );
             },
           },
