@@ -390,7 +390,7 @@ export const COLUMNS_METER_LIST = Object.freeze([
   {
     label: '空间名称',
     prop: 'spaceName',
-    // width: 120,
+    width: 180,
     showOverflowTooltip: true,
   },
   {
@@ -402,7 +402,7 @@ export const COLUMNS_METER_LIST = Object.freeze([
   {
     label: '仪表号',
     prop: 'meterNo',
-    // width: 50,
+    width: 140,
     showOverflowTooltip: true,
   },
   {

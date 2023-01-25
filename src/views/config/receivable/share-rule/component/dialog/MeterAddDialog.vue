@@ -45,6 +45,8 @@
       @pageChange="getTableList"
       @selection-change="handleSelectRow"
     />
+    <!-- :reserve-selection="true"
+      row-key="id" -->
     <span slot="footer" class="flex-center">
       <el-button type="primary" v-preventReClick @click="handleClick('save')">保 存</el-button>
       <el-button @click="handleClick('cancel')">取 消</el-button>
@@ -56,7 +58,7 @@
   import { QUERY_DATA } from '@/store/Enums';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { COLUMNS_METER_ADD_LIST } from '../../constant/dialogColumns';
-  import { getTableData, saveAddRelation } from '../../service/interactors';
+  import { getTableData } from '../../service/interactors';
   import { METER_ADD_LIST } from '../../constant/searchFields.js';
 
   export default {
@@ -129,13 +131,7 @@
           this.$message.warning('请选择需要添加的仪表');
           return;
         }
-        const meterIds = this.selectRows.map((item) => item.meterId);
-        const params = {
-          shareRuleId: this.updateRow.shareRuleId,
-          meterIds,
-        };
-        await saveAddRelation(params, 'addRelatedMeter');
-        this.$emit('refreshTable');
+        this.$emit('refreshTable', this.selectRows);
         this.$emit('input', false);
       },
       async handleClick(evName) {

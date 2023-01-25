@@ -14,6 +14,11 @@
     <new-dialog v-if="newDialogshow" v-model="newDialogshow" :listTypeInfo="listTypeInfo" :update-row="rowData"></new-dialog>
     <meter-dialog v-if="meterVisible" v-model="meterVisible" :update-row="rowData"></meter-dialog>
     <object-dialog v-if="objectVisible" v-model="objectVisible" :update-row="rowData"></object-dialog>
+    <SharePriceAdd
+      :dialogData="dialogDataSharePriceAdd"
+      v-if="dialogDataSharePriceAdd.show"
+      v-model="dialogDataSharePriceAdd.show"
+    />
   </div>
 </template>
 
@@ -29,6 +34,7 @@
   import NewDialog from './component/dialog/newAddDialog.vue';
   import MeterDialog from './component/dialog/MeterDialog.vue';
   import ObjectDialog from './component/dialog/ObjectDialog.vue';
+  import SharePriceAdd from './component/dialog/SharePriceAdd.vue';
 
   export default {
     name: 'shareRule',
@@ -39,6 +45,7 @@
       DialogLog,
       MeterDialog,
       ObjectDialog,
+      SharePriceAdd,
     },
     data() {
       return {
@@ -48,6 +55,12 @@
         meterAddVisible: false,
         objectVisible: false,
         rowData: {},
+        dialogDataSharePriceAdd: {
+          show: false,
+          title: '',
+          type: '',
+          data: {},
+        },
 
         /* ---------------------- searchform data ---------------------*/
         // #region
@@ -89,6 +102,15 @@
             this.rowData = null;
             await this.getSelect();
             this.newDialogshow = true;
+            break;
+          case 'price':
+            this.dialogDataSharePriceAdd = {
+              ...this.dialogDataSharePriceAdd,
+              show: true,
+              title: '单价维护',
+              type: action,
+              data: { projectId: useProject().projectId },
+            };
             break;
           case 'edit':
             this.rowData = { ...row, isEnable: row.isEnable ? 1 : 0, isEdit: true };
