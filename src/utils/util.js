@@ -471,9 +471,9 @@ export function numberToFixed(num, D) {
  */
 export function formatDecimal(num, d, type = '+-', len = 9) {
   let reg;
-  let finalNum = num;
-  const isPoint = `${finalNum}`.indexOf('.') !== -1;
-  const finalLen = `${finalNum}`.indexOf('-') !== -1 ? len + 1 : len;
+  let finalNum = `${num}`;
+  const isPoint = finalNum.indexOf('.') !== -1;
+  const finalLen = finalNum.indexOf('-') !== -1 ? len + 1 : len;
   finalNum = isPoint
     ? [finalNum.split('.')[0].substring(0, finalLen), finalNum.split('.')[1]].join('.')
     : finalNum.substring(0, finalLen);
@@ -487,7 +487,7 @@ export function formatDecimal(num, d, type = '+-', len = 9) {
     default:
       break;
   }
-  return `${finalNum}`.match(reg)[0];
+  return finalNum.match(reg)[0];
 }
 
 // 防抖
