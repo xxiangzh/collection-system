@@ -64,6 +64,11 @@
         type: String,
         default: '',
       },
+      noCodeButRequest: {
+        // 不显示二维码时是否依旧请求
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       vueQr,
@@ -91,7 +96,7 @@
     },
     methods: {
       payChannelChange(val) {
-        if (this.showCode && val === 'ONLINE_PAY') this.$emit('createQr');
+        if ((this.showCode || (!this.showCode && this.noCodeButRequest)) && val === 'ONLINE_PAY') this.$emit('createQr');
       },
     },
   };
