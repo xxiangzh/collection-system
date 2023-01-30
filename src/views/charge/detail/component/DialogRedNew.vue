@@ -72,6 +72,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.dialogData.type === 'invalidPage' && !this.data.remark) return this.$message.error('作废原因不能为空');
             const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap, remark } = this.data;
             await handleSave(
               {
