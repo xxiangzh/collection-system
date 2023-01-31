@@ -18,7 +18,7 @@
     <elm-table border :columns="columns" :data="data.advanceAccountViewList" :max-height="200" />
 
     <p class="remark" v-if="dialogData.type === 'invalidPage'">
-      <span>作废原因</span>
+      <span class="is-required">作废原因</span>
       <el-input type="textarea" :rows="1" v-model="data.remark" placeholder="请说明作废原因" />
     </p>
 
@@ -72,6 +72,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.dialogData.type === 'invalidPage' && !this.data.remark) return this.$message.error('作废原因不能为空');
             const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap, remark } = this.data;
             await handleSave(
               {
@@ -115,7 +116,12 @@
     align-items: center;
     span {
       color: #1b355a;
-      width: 70px;
+      width: 80px;
+      &::before {
+        content: '*';
+        color: #f56c6c;
+        margin-right: 4px;
+      }
     }
   }
 </style>

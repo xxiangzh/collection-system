@@ -4,6 +4,7 @@
       v-if="showSelect"
       :value="form.payChannel"
       @input="(val) => $set(form, 'payChannel', val)"
+      @change="(val) => payChannelChange(val)"
       placeholder="请选择"
       style="width: 100%"
     >
@@ -63,6 +64,11 @@
         type: String,
         default: '',
       },
+      noCodeButRequest: {
+        // 不显示二维码时是否依旧请求
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       vueQr,
@@ -73,12 +79,6 @@
       };
     },
     watch: {
-      'form.payChannel': {
-        handler(val) {
-          // 生成二维码
-          if (this.showCode && val === 'ONLINE_PAY') this.$emit('createQr');
-        },
-      },
       show(val) {
         !val && this.showCode && this.form.payChannel === 'ONLINE_PAY' && this.$emit('codePayAfter');
       },
@@ -92,6 +92,12 @@
       }
       this.$set(this.form, 'chargeChannel', 'WEB');
       this.$set(this.form, 'payChannel', this.channelList[0]?.value || this.form.payChannel);
+      this.payChannelChange(this.form.payChannel);
+    },
+    methods: {
+      payChannelChange(val) {
+        if ((this.showCode || (!this.showCode && this.noCodeButRequest)) && val === 'ONLINE_PAY') this.$emit('createQr');
+      },
     },
   };
 </script>

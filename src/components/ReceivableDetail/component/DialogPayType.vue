@@ -10,7 +10,15 @@
   >
     <el-form :model="form" ref="form" label-width="100px">
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType :form.sync="form" v-if="dialogData.show" :show="dialogVisible" v-on="$listeners" :showCode="false" />
+        <payType
+          :form.sync="form"
+          v-if="dialogData.show"
+          :show="dialogVisible"
+          v-on="$listeners"
+          @createQr="createQr"
+          :showCode="false"
+          :noCodeButRequest="true"
+        />
       </el-form-item>
       <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="deductShow">
         <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
@@ -66,15 +74,14 @@
         <el-input v-model="form.remark" type="textarea" />
       </el-form-item>
       <el-form-item>
-        <payType
-          :form.sync="form"
-          @createQr="createQr"
-          v-if="dialogData.show"
-          :show="dialogVisible"
-          v-on="$listeners"
-          :showSelect="false"
-          :codeStyle="'margin: -18px 0 -18px -17px'"
-        />
+        <div
+          class="pay-scan-img"
+          :style="'margin: -18px 0 -18px -17px'"
+          v-loading="qrLoading"
+          v-if="dialogData.show && form.payChannel === 'ONLINE_PAY' && form.qrcode"
+        >
+          <vue-qr :text="form.qrcode" :size="180" />
+        </div>
       </el-form-item>
     </el-form>
     <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
@@ -85,6 +92,7 @@
 </template>
 
 <script>
+  import vueQr from 'vue-qr';
   import { setPay } from '@/api/common';
   import { ownerMobileUrl } from '@/configs/baseUrl';
   import payType from '@/components/PayType/index.vue';
@@ -97,6 +105,7 @@
     props: ['dialogData'],
     components: {
       payType,
+      vueQr,
     },
 
     data() {
@@ -108,6 +117,7 @@
           oddSerialNo: '',
           refundAvailableAmount: '',
         },
+        qrLoading: false,
         dialogVisible: false, // 用于在支付方式组件监听show字段
         toAdvanceProductList: [],
         oddSerialNoList: [],
@@ -215,6 +225,7 @@
       // 支付
       async createQr() {
         if (this.overAmount && !this.form.toAdvanceProductId) return;
+        this.qrLoading = true;
         // 预缴费请求参数
         const requestParam = await this.createBill();
         // 支付流水号
@@ -236,6 +247,7 @@
             chargeType: '物业缴费', // 页面title
           },
         });
+        this.qrLoading = false;
       },
       // 现金支付
       async createBill() {
