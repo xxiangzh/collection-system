@@ -1,5 +1,6 @@
 <template>
   <BatchBySpaceDialog
+    ref="batchDialog"
     v-bind="$attrs"
     v-on="$listeners"
     :dialogData="dialogData"
@@ -7,18 +8,29 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['actualPenalAmount', 'adjustAmount']"
-    :percentObj="{
-      show: true,
-      fromField: 'actualPenalAmount',
-      toField: 'adjustAmount',
-      title: '调整金额',
-    }"
-  />
+  >
+    <template #form>
+      <el-form-item label="费用类型">
+        <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
+      </el-form-item>
+      <el-form-item label="调整金额">
+        <el-input
+          v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
+          v-model="adjustPercent"
+          @input="percentChange"
+          style="width: 220px"
+        >
+          <el-button slot="append">%</el-button>
+        </el-input>
+      </el-form-item>
+    </template>
+  </BatchBySpaceDialog>
 </template>
 
 <script>
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
+  import { debounce } from '@/utils/util';
 
   export default {
     name: 'DialogBatch',
@@ -29,6 +41,7 @@
 
     data() {
       return {
+        adjustPercent: '',
         rightTable: {
           tableData: [],
           loading: false,
@@ -71,6 +84,15 @@
           ],
         },
       };
+    },
+    watch: {
+      'rightTable.tableData': {
+        handler() {
+          !Number.isNaN(Number(this.adjustPercent)) &&
+            (this.adjustPercent || this.adjustPercent === 0) &&
+            this.percentChange(this.adjustPercent);
+        },
+      },
     },
     methods: {
       async getRightTable(value) {
@@ -119,6 +141,16 @@
         this.$emit('input', false);
         this.$store.dispatch(`table/getTableData`);
       },
+      percentChange: debounce(function (v) {
+        if (!Number.isNaN(Number(v))) {
+          this.$refs.batchDialog.rightTableData = this.$refs.batchDialog.rightTableData.map((item) => {
+            return {
+              ...item,
+              adjustAmount: this.Big(item.actualPenalAmount).times(Number(v)).times(0.01).toFixed(2),
+            };
+          });
+        }
+      }),
     },
   };
 </script>

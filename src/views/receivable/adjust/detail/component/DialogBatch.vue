@@ -1,5 +1,6 @@
 <template>
   <BatchBySpaceDialog
+    ref="batchDialog"
     v-bind="$attrs"
     v-on="$listeners"
     :dialogData="dialogData"
@@ -7,12 +8,22 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['balanceAmount', 'adjustAmount']"
-    :monthRangeObj="{
-      show: true,
-      field: ['receivableMonthStart', 'receivableMonthEnd'],
-      title: '应收月份',
-    }"
-  />
+  >
+    <template #form>
+      <el-form-item label="费用类型">
+        <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
+      </el-form-item>
+      <el-form-item label="应收月份">
+        <el-date-picker
+          style="width: 220px"
+          v-model="monthRangeData"
+          @change="monthRangeChange"
+          type="monthrange"
+          valueFormat="yyyy-MM-dd HH:mm:ss"
+        />
+      </el-form-item>
+    </template>
+  </BatchBySpaceDialog>
 </template>
 
 <script>
@@ -28,6 +39,7 @@
 
     data() {
       return {
+        monthRangeData: null,
         rightTable: {
           tableData: [],
           loading: false,
@@ -120,6 +132,11 @@
         this.$message.success('提交成功');
         this.$emit('input', false);
         this.$store.dispatch(`table/getTableData`);
+      },
+      monthRangeChange(val) {
+        ['receivableMonthStart', 'receivableMonthEnd'].forEach((item, index) => {
+          this.$set(this.$refs.batchDialog.query, item, val ? val[index] : '');
+        });
       },
     },
   };

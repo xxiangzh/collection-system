@@ -64,44 +64,22 @@
         </div>
       </div>
       <div style="flex: 1">
-        <div style="display: flex; align-items: center">
-          <span style="margin-right: 10px">收费项</span>
-          <el-cascader
-            @change="productSelectChange"
-            style="width: 240px"
-            :options="productSelectList"
-            :props="productListProps"
-            collapse-tags
-            clearable
-          />
-          <template v-if="dialogData.data.feeTypeLabel">
-            <span style="margin: 0 10px">费用类型</span>
-            <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 222px" />
-          </template>
-          <template v-if="percentObj.show">
-            <span style="margin: 0 10px">{{ percentObj.title }}</span>
-            <el-input
-              v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
-              v-model="adjustPercent"
-              @input="percentChange"
-              style="width: 222px"
-            >
-              <el-button slot="append">%</el-button>
-            </el-input>
-          </template>
-          <template v-if="monthRangeObj.show">
-            <span style="margin: 0 10px">{{ monthRangeObj.title }}</span>
-            <el-date-picker
-              style="width: 222px"
-              v-model="monthRangeData"
-              @change="monthRangeChange"
-              type="monthrange"
-              valueFormat="yyyy-MM-dd HH:mm:ss"
-            />
-          </template>
-        </div>
+        <el-form ref="form" :model="form" label-width="70px" label-position="left">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
+            <el-form-item label="收费项" label-width="55px">
+              <el-cascader
+                @change="productSelectChange"
+                style="width: 220px"
+                :options="productSelectList"
+                :props="productListProps"
+                collapse-tags
+                clearable
+              />
+            </el-form-item>
+            <slot name="form" />
+          </div>
+        </el-form>
         <VxeTableTemplate
-          style="margin-top: 20px"
           :table-data="rightTableData"
           :tableColumns="rightTable.tableColumns"
           :is-loading="rightTable.loading"
@@ -128,7 +106,6 @@
   import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST } from './constant/fields';
   import Api from './service/api';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
-  import { debounce } from '@/utils/util';
 
   export default {
     name: 'BatchBySpaceDialog',
@@ -165,31 +142,13 @@
       sumUpFields: {
         type: Array,
       },
-      percentObj: {
-        type: Object,
-        default: () => ({
-          show: false,
-          title: '',
-          fromField: '',
-          toField: '',
-        }),
-      },
-      monthRangeObj: {
-        type: Object,
-        default: () => ({
-          show: false,
-          title: '',
-          field: '',
-        }),
-      },
     },
     components: {
       VxeTableTemplate,
     },
     data() {
       return {
-        monthRangeData: null,
-        adjustPercent: '',
+        form: {},
         checkedKeysLength: 0,
         isGetRightTable: false,
         query: {
@@ -246,14 +205,10 @@
           } else {
             this.rightTableData = val;
           }
-          !Number.isNaN(Number(this.adjustPercent)) &&
-            (this.adjustPercent || this.adjustPercent === 0) &&
-            this.percentChange(this.adjustPercent);
         },
       },
     },
     methods: {
-      debounce,
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
         this.checkedKeysLength = rows.length;
@@ -281,11 +236,6 @@
       },
       productSelectChange(val) {
         this.query.productIdList = val.map((item) => item[item.length - 1]);
-      },
-      monthRangeChange(val) {
-        this.monthRangeObj.field.forEach((item, index) => {
-          this.$set(this.query, item, val ? val[index] : '');
-        });
       },
       // 数据初始化
       leftDataInit() {
@@ -361,16 +311,6 @@
       handleClear() {
         this.$refs.leftTable.clearSelection();
       },
-      percentChange: debounce(function (v) {
-        if (!Number.isNaN(Number(v))) {
-          this.rightTableData = this.rightTableData.map((item) => {
-            return {
-              ...item,
-              [this.percentObj.toField]: this.Big(item[this.percentObj.fromField]).times(Number(v)).times(0.01).toFixed(2),
-            };
-          });
-        }
-      }),
     },
     created() {
       this.$nextTick(async () => {
