@@ -206,6 +206,8 @@
                 adjustAmount: undefined,
               };
             });
+            this.adjustPercentInput(this.adjustPlan.adjustPercent);
+            this.reasonChange(this.adjustReason);
             this.rightTable.loading = false;
           } catch (error) {
             if (`${error}`.indexOf('cancel') === -1) {
