@@ -63,7 +63,7 @@
           <el-button type="text" @click="handleClear">清空</el-button>
         </div>
       </div>
-      <div style="flex: 1">
+      <div style="flex: 1; overflow: hidden">
         <el-form ref="form" :model="form" label-width="70px" label-position="left">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
             <el-form-item label="收费项" label-width="55px">
@@ -74,6 +74,7 @@
                 :props="productListProps"
                 collapse-tags
                 clearable
+                placeholder="请选择收费项"
               />
             </el-form-item>
             <slot name="form" />
