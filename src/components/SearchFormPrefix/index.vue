@@ -12,6 +12,9 @@
       inline
       :label-width="labelWidth"
     >
+      <template #[item.slotName] v-for="item in formData.fieldList.filter((i) => i.type === 'slot')">
+        <slot :name="item.slotName" />
+      </template>
     </elm-form>
   </search-layout>
 </template>
