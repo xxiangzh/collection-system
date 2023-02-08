@@ -25,7 +25,7 @@
             <row-render :scope="{ row }" :render="item.render"></row-render>
           </template>
         </vxe-column>
-        <vxe-column v-if="item.type === 'seq'" type="seq" title="" :key="item.type" width="50"></vxe-column>
+        <vxe-column v-if="item.type === 'seq'" type="seq" title=" " :key="item.type" width="50"></vxe-column>
         <!-- else -->
         <vxe-table-column
           v-else
