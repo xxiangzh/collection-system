@@ -68,7 +68,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
             <el-form-item label="收费项" label-width="55px">
               <el-cascader
-                @change="productSelectChange"
+                v-model="query.productIdList"
                 style="width: 220px"
                 :options="productSelectList"
                 :props="productListProps"
@@ -163,6 +163,7 @@
           children: 'products',
           label: 'name',
           value: 'id',
+          emitPath: false,
         },
         productSelectList: [],
         dialogVisible: false,
@@ -234,9 +235,6 @@
           default:
             break;
         }
-      },
-      productSelectChange(val) {
-        this.query.productIdList = val.map((item) => item[item.length - 1]);
       },
       // 数据初始化
       leftDataInit() {
