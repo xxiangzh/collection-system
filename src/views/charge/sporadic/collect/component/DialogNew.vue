@@ -303,6 +303,7 @@
           ...this.formData.data,
           customerName: row.customerName,
           customerId: row.customerId,
+          customerType: row.customerType,
           chargeObjectType: row.type,
           chargeObjectId: row.sourceId,
           chargeObjectName: row.fullName,
