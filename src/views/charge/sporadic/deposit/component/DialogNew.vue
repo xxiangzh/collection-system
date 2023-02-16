@@ -457,7 +457,9 @@
             curProjectInfo: {
               projectName: this.projectName,
               chargeObjectName: this.formData.data.chargeObjectName,
-              ownerName: this.formData.data.customerName,
+              customerName: this.formData.data.customerName,
+              customerId: this.formData.data.customerId,
+              customerType: this.formData.data.customerType,
             },
             requestParam,
             chargeType: '零星收款',
