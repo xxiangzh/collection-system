@@ -30,7 +30,14 @@
   import { FIELD_LIST } from '../constant/dialogFields.js';
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { NewDATE } from '@/enums/commonEnum';
+
+  const NewDATE = {};
+  for (let i = 1; i < 28; i++) {
+    NewDATE[i] = {
+      label: `${i}日`,
+      value: `${i}`,
+    };
+  }
 
   export default {
     props: {

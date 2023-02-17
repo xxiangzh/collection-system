@@ -25,6 +25,11 @@
         ></el-option>
       </el-select>
     </el-form-item>
+    <el-form-item label="收费项">
+      <el-select v-model="form.productId" placeholder="请选择收费项" :style="{ width: '100%' }">
+        <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.productList" :key="item.value"></el-option>
+      </el-select>
+    </el-form-item>
     <el-row :gutter="12">
       <el-col :span="19">
         <el-form-item label="关键字">
@@ -57,6 +62,7 @@
           buildingsList: [],
           feeTypeList: [],
           roomTypeList: [],
+          productList: [],
         },
         form: {
           buildingId: '',
@@ -73,16 +79,28 @@
         keepRest: true,
       });
       // TODO: 房屋类别只要规划房屋/经营房屋数据
-      const roomTypeList = await useDictionary('SPTPE');
-      this.listTypeInfo.roomTypeList = {
-        PLANHOUSE: roomTypeList.PLANHOUSE,
-        MANAGEHOUSE: roomTypeList.MANAGEHOUSE,
-      };
-      this.listTypeInfo.feeTypeList = await this.getSelectData({
+      useDictionary('SPTPE').then((data) => {
+        this.listTypeInfo.roomTypeList = {
+          PLANHOUSE: data.PLANHOUSE,
+          MANAGEHOUSE: data.MANAGEHOUSE,
+        };
+      });
+
+      this.getSelectData({
         apiName: this.isCancel ? 'relationCancelfeeList' : 'relationfeeList',
         params: { projectId: useProject().projectId },
+      }).then((data) => {
+        this.listTypeInfo.feeTypeList = data;
       });
+
       this.form.chargeObjectType = 'PLANHOUSE';
+
+      this.getSelectData({
+        apiName: 'productList',
+        params: { projectId: useProject().projectId },
+      }).then((data) => {
+        this.listTypeInfo.productList = data;
+      });
       this.handleClick();
     },
     methods: {

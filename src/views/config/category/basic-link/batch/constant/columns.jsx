@@ -51,6 +51,11 @@ export const ROOT_COLUMNS = [
     prop: 'roomNo',
     showOverflowTooltip: true,
   },
+  {
+    label: '客户名称',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
 ];
 
 export const CARPORT_COLUMNS = [
@@ -72,6 +77,11 @@ export const CARPORT_COLUMNS = [
   {
     label: '车位号',
     prop: 'no',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
     showOverflowTooltip: true,
   },
 ];
