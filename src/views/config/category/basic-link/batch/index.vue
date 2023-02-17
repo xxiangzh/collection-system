@@ -313,10 +313,6 @@
         );
         this.total = total || 0;
         this.tableData = records;
-        this.tableData.push({
-          ...records[0],
-          id: 1,
-        });
         this.loadingLeft = false;
         this.$nextTick(() => {
           // 全选中
