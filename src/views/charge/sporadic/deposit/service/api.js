@@ -8,7 +8,6 @@ const urls = {
   getCustomerList: 'spc/space/pagebycustomer',
   getOddDetails: 'chr/charge/getOddDetails',
   advanceAccountList: 'chr/advanceaccount/details',
-  getReceivableMonthTotal: 'receivable/overview/bill',
   getEstateDetail: 'chr/charge/arrears/product',
 };
 

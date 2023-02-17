@@ -49,12 +49,14 @@
     methods: {
       async init() {
         this.loading = true;
-        const { chargeObjectId, chargeObjectName, chargeObjectType } = this.dialogData;
+        const { chargeObjectId, chargeObjectName, chargeObjectType, customerId, customerType } = this.dialogData;
         this.params = {
           chargeObjectId,
           chargeObjectName,
           chargeObjectType,
           projectId: useProject().projectId,
+          customerId,
+          customerType,
         };
         const { contentHtml } = await fetch(this.params, 'paymentNoticePreview');
         this.htmlContent = contentHtml;

@@ -173,6 +173,8 @@ export default {
             projectName: this.form.projectName, // 项目名称
             chargeObjectName: this.form.plateNo, // 车牌号
             customerName: this.form.customerName, // 客户名称
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
           },
           requestParam,
           chargeType: '月卡缴费',

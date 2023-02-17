@@ -139,6 +139,8 @@
               projectName: this.form.projectName, // 项目名称
               chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
               customerName: this.form.customerName, // 客户名称
+              customerId: this.form.customerId,
+              customerType: this.form.customerType,
             },
             requestParam,
             chargeType: '预缴费',
@@ -155,6 +157,9 @@
             chargeObjectName: this.form.chargeObjectName,
             chargeObjectType: this.form.chargeObjectType,
             projectId: this.form.projectId,
+            customerName: this.form.customerName, // 客户名称
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
           },
           'advanceDetails'
         );
