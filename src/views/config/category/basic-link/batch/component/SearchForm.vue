@@ -25,8 +25,8 @@
         ></el-option>
       </el-select>
     </el-form-item>
-    <el-form-item label="收费项">
-      <el-select v-model="form.productId" placeholder="请选择收费项" :style="{ width: '100%' }">
+    <el-form-item label="收费项" v-if="isCancel">
+      <el-select v-model="form.productId" placeholder="请选择收费项" :style="{ width: '100%' }" clearable>
         <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.productList" :key="item.value"></el-option>
       </el-select>
     </el-form-item>

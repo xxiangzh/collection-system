@@ -29,7 +29,7 @@
           row-key="id"
           :background="false"
           :pager-count="5"
-          :max-height="pageType === 'room' ? 390 : 550"
+          :max-height="roomHeight"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"
@@ -268,6 +268,11 @@
       },
       isCancel() {
         return this.$route.path === '/config/category/basic-link/cancel';
+      },
+      roomHeight() {
+        if (this.pageType === 'room' && this.isCancel) return 350;
+        if (this.pageType === 'room') return 420;
+        return 550;
       },
     },
     watch: {
