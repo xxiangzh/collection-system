@@ -195,7 +195,8 @@
       async getCustomerDetail(row) {
         const { data } = await Api.coreApi(
           {
-            groupId: row.customerGroupId,
+            id: row.customerId,
+            type: row.customerType,
             projectId: this.params.projectId || this.keywords.projectId,
           },
           'customerList'
