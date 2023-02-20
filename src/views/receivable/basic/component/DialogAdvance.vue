@@ -10,7 +10,7 @@
       top="30px"
     >
       <div>
-        <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}</div>
+        <div class="project mb-25">{{ form.projectName }}-{{ form.chargeObjectName }}-{{ form.customerName }}</div>
         <el-row class="dialogReceivableDetail-table">
           <el-col :span="7">
             <elm-table
@@ -112,7 +112,6 @@
             :value="formData.data.chargeObj"
             @change="chargeObjChange"
             placeholder="请选择计费对象"
-            multiple
             filterable
             clearable
             collapse-tags
@@ -402,7 +401,7 @@
           id: this.detailData.ownerId,
           projectId: this.detailData.projectId,
         },
-        'listByCustomer'
+        'listbycustomernew'
       );
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
         (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
@@ -596,6 +595,9 @@
                   chargeObjectId: `${i.sourceId}`,
                   chargeObjectType: i.type,
                   projectId: i.projectId,
+                  customerName: i.customerName, // 客户名称
+                  customerId: i.customerId,
+                  customerType: i.customerType,
                 },
                 'advanceDetails'
               );
@@ -614,11 +616,15 @@
           this.isLoading = false;
         }
       },
-      chargeObjChange(items) {
+      chargeObjChange(currentItem) {
+        // 扩展兼容单选或者多选的情况
+        const items = Array.isArray(currentItem) ? currentItem : currentItem ? [currentItem] : [];
+        const { chargeObj } = this.formData.data;
+        const currentChargeObj = Array.isArray(chargeObj) ? chargeObj : chargeObj ? [chargeObj] : [];
         const ADDARR = items.filter(
-          (item) => !this.formData.data.chargeObj.find((it) => item.sourceId === it.sourceId && item.type === it.type)
+          (item) => !currentChargeObj.find((it) => item.sourceId === it.sourceId && item.type === it.type)
         );
-        const DELARR = this.formData.data.chargeObj.filter(
+        const DELARR = currentChargeObj.filter(
           (item) => !items.find((it) => item.sourceId === it.sourceId && item.type === it.type)
         );
 
@@ -632,7 +638,7 @@
         }
         // 删除
         else if (DELARR.length > 0) {
-          this.formData.data.chargeObj.forEach((item) => {
+          currentChargeObj.forEach((item) => {
             if (DELARR.find((i) => item.sourceId === i.sourceId && item.type === i.type)) {
               item.products = item.products.map((it) => ({
                 ...it,
@@ -644,7 +650,7 @@
             (item) => !DELARR.find((it) => `${item.chargeObjectId}` === `${it.sourceId}` && item.chargeObjectType === it.type)
           );
         }
-        this.formData.data.chargeObj = items;
+        this.formData.data.chargeObj = currentItem;
       },
     },
   };

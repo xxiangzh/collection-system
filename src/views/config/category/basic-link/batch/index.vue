@@ -26,10 +26,10 @@
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
           @pageChange="getTableList"
-          row-key="chargeObjectId"
+          row-key="id"
           :background="false"
           :pager-count="5"
-          :max-height="pageType === 'room' ? 420 : 550"
+          :max-height="roomHeight"
           @selection-change="handleSelectionChange"
           ref="multipleTable"
           v-loading="loadingLeft"
@@ -80,7 +80,6 @@
 
 <script lang="jsx">
   import { QUERY_DATA } from '@/store/Enums';
-  // import ElmPopover from '@/components/Elm-popover/index.vue';
   import DialogProducts from '@/components/DialogProducts/index.vue';
   import SearchForm from './component/SearchForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
@@ -270,6 +269,11 @@
       isCancel() {
         return this.$route.path === '/config/category/basic-link/cancel';
       },
+      roomHeight() {
+        if (this.pageType === 'room' && this.isCancel) return 350;
+        if (this.pageType === 'room') return 420;
+        return 550;
+      },
     },
     watch: {
       pageType() {
@@ -343,13 +347,15 @@
             return {
               chargeObjectId: i.id,
               chargeObjectType: 'EXCLUSIVELOT',
+              customerId: i.customerId,
+              customerType: i.customerType,
             };
           });
         } else {
           this.query.chargeObjects = [...rows];
         }
         // 取消关联对象逻辑
-        if (!this.isCancel) return false;
+        // if (!this.isCancel) return false;
         this.loadingRight = true;
         this.linkObjectTableData = await isRelationProductList(this.query);
         this.linkObjectTableData = this.linkObjectTableData.map((i) => {
@@ -414,11 +420,21 @@
             } else {
               this.query.productList = this.linkObjectTableData;
             }
+
             if (!this.query.productList.length)
               return this.$message({
                 message: this.isCancel ? '请选择要取消的收费项' : '请选择要关联的收费项',
                 type: 'warning',
               });
+
+            for (let j = 0; j < this.query.chargeObjects.length; j++) {
+              for (let i = j + 1; i < this.query.chargeObjects.length; i++) {
+                if (this.query.chargeObjects[j].chargeObjectId === this.query.chargeObjects[i].chargeObjectId) {
+                  return this.$message.warning(`${this.query.chargeObjects[i].roomNo}在多个计费客户，请选择其中一个计费客户`);
+                }
+              }
+            }
+
             await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/config/category/basic-link' });
             break;
