@@ -356,7 +356,7 @@
           this.query.chargeObjects = [...rows];
         }
         // 取消关联对象逻辑
-        // if (!this.isCancel) return false;
+        if (!this.isCancel) return false;
         this.loadingRight = true;
         this.linkObjectTableData = await isRelationProductList(this.query);
         this.linkObjectTableData = this.linkObjectTableData.map((i) => {
