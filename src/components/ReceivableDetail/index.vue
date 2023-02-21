@@ -305,7 +305,6 @@
           {
             ...this.dialogData.data,
             ...params,
-            queryTypeEnum: 'TOTAL_PENDING',
             businessCode: businessCodeList[this.dialogData.type],
           },
           this.dialogData.type
