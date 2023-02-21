@@ -26,7 +26,7 @@
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
           @pageChange="getTableList"
-          row-key="id"
+          :row-key="(row) => `${row.id}${row.chargeObjectId}${row.customerId}${row.parkId}`"
           :background="false"
           :pager-count="5"
           :max-height="roomHeight"
@@ -314,6 +314,7 @@
         this.total = total || 0;
         this.tableData = records;
         this.loadingLeft = false;
+        console.log(this.loadingLeft);
         this.$nextTick(() => {
           // 全选中
           // if (this.isSelectAll === 1) {
