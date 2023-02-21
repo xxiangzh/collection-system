@@ -41,7 +41,7 @@ export const ROOT_COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span>
-        {row.buildingName}
+        {/* {row.buildingName} */}
         {row.buildingUnitName}
       </span>
     ),
