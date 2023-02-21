@@ -38,6 +38,7 @@ export const ROOT_COLUMNS = [
   {
     label: '楼栋单元',
     prop: 'buildingName',
+    width: 100,
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span>
