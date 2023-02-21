@@ -18,6 +18,7 @@ export async function isRelationProductTable(params) {
           projectId: useProject().projectId,
           customerId: params.customerId,
           customerType: params.customerType,
+          masterOwnerId: params.masterOwnerId,
         },
         'isRelationProductTable'
       );
@@ -41,6 +42,7 @@ export async function feeProductDetail(params) {
       projectId: useProject().projectId,
       customerId: params.customerId,
       customerType: params.customerType,
+      masterOwnerId: params.masterOwnerId,
     },
     'feeProductDetail'
   );
@@ -86,9 +88,9 @@ export async function relationDelete(params) {
 // 修改开始时间
 export async function editStartTime(params) {
   console.log(params);
-  const { chargeObjectId, chargeObjectType, projectId, startDTOList, customerId, customerType } = params;
+  const { chargeObjectId, chargeObjectType, projectId, startDTOList, customerId, customerType, masterOwnerId } = params;
   const { data } = await Api.baseApi(
-    { chargeObjectId, chargeObjectType, projectId, startDTOList, customerId, customerType },
+    { chargeObjectId, chargeObjectType, projectId, startDTOList, customerId, customerType, masterOwnerId },
     'editStartTime'
   );
   Message.success('操作成功');
