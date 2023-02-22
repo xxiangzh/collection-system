@@ -94,7 +94,7 @@
         this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
         await this.getSpaceList();
         // await this.getSpaceList(this.form.chargeObjectName);
-        // await this.getCollectionProductList(this.form.spaceId);
+        await this.getCollectionProductList(this.form);
       } else {
         this.formData.fieldList = [
           ...FIELD_LIST,
