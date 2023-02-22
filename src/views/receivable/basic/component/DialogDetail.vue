@@ -37,9 +37,7 @@
               const _productList = this.getSelectData({
                 apiName: 'isRelationProductList',
                 params: {
-                  chargeObjects: [{ chargeObjectId, chargeObjectType }],
-                  customerId,
-                  customerType,
+                  chargeObjects: [{ chargeObjectId, chargeObjectType, customerId, customerType }],
                   projectId,
                 },
                 alias: { label: 'name', value: 'productId' },
