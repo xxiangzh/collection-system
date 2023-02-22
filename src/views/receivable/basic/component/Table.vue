@@ -20,7 +20,6 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { fetch } from '../service/interactors.js';
-  import Api from '../service/api';
 
   export default {
     name: 'PageTable',
@@ -199,15 +198,18 @@
         this.$emit('action', clickKey, row);
       },
       async getCustomerDetail(row) {
-        const { data } = await Api.coreApi(
-          {
-            id: row.customerId,
-            type: row.customerType,
+        const data = await this.getSelectData({
+          apiName: 'getCustomerDetails',
+          format: false,
+          params: {
+            chargeObjectId: row.chargeObjectId,
+            chargeObjectType: row.chargeObjectType,
+            customerId: row.customerId,
+            customerType: row.customerType,
             projectId: this.params.projectId || this.keywords.projectId,
           },
-          'customerList'
-        );
-        this.$set(row, 'table', data);
+        });
+        this.$set(row, 'table', [data] ?? []);
         this.$set(row, 'show', true);
       },
     },
