@@ -409,8 +409,11 @@
           }, []);
         });
 
-        const { projectId, chargeObjectId, chargeObjectName, chargeObjectType } = this.updateRow;
-        fetch({ projectId, chargeObjectId, chargeObjectName, chargeObjectType }, 'getEstateDetail').then((data) => {
+        const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, customerId, customerType } = this.updateRow;
+        fetch(
+          { projectId, chargeObjectId, chargeObjectName, chargeObjectType, customerId, customerType },
+          'getEstateDetail'
+        ).then((data) => {
           this.productArrears = data.productArrears ?? [];
         });
 
