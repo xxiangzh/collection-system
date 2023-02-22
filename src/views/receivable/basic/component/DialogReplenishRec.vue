@@ -80,11 +80,11 @@
         recRange: [{ required: true, message: `应收${this.recWayList[this.form.recWay]?.label}不能为空` }],
         productId: [{ required: true, message: `收费项不能为空` }],
       };
-      const { chargeObjectId, chargeObjectType, projectId } = this.form;
+      const { chargeObjectId, chargeObjectType, projectId, customerId, customerType } = this.form;
       const _feeList = await this.getSelectData({
         apiName: 'isRelationProductList',
         params: {
-          chargeObjects: [{ chargeObjectId, chargeObjectType }],
+          chargeObjects: [{ chargeObjectId, chargeObjectType, customerId, customerType }],
           projectId,
         },
         format: false,
