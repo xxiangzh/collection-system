@@ -24,7 +24,7 @@ export async function getTableList(type, params, routeType) {
         default:
           res =
             routeType === 'config-basic-link-batch'
-              ? await Api.coreApi({ ...Query, businessType: 'EXCLUSIVE' }, 'parkIotTableBatch')
+              ? await Api.baseApi({ ...Query, chargeObjectType: 'EXCLUSIVELOT' }, 'roomTable')
               : routeType === 'config-basic-link-cancel'
               ? await Api.baseApi(Query, 'parkIotTableCancel')
               : res;
