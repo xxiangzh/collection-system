@@ -38,7 +38,7 @@ const urls = {
   futureCreate: 'receivable/future-create',
   isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
   getRecoil: 'getRecoil',
-  listbycustomernew: '/spc/space/listbycustomernew',
+  listByCustomer: '/spc/space/listByCustomer',
   // 根据物业项目ID获取收费明细配置接口
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
 };

@@ -397,11 +397,11 @@
       await this.getTableList();
       const { data: chargeObjList } = await Api.coreApi(
         {
-          type: 'OWNER',
-          id: this.detailData.ownerId,
+          id: this.updateRow.customerId,
+          type: this.updateRow.customerType,
           projectId: this.detailData.projectId,
         },
-        'listbycustomernew'
+        'listByCustomer'
       );
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
         (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
@@ -602,15 +602,16 @@
                 },
                 'advanceDetails'
               );
-              const newData = deepClone(res);
+              const newData = deepClone(res || {});
               delete newData.advanceAccounts;
               return {
                 ...i,
-                products: res.advanceAccounts.map((item, index) => ({
-                  ...newData,
-                  ...item,
-                  rowSpan: index === 0 ? res.advanceAccounts.length : 0,
-                })),
+                products:
+                  res?.advanceAccounts.map((item, index) => ({
+                    ...newData,
+                    ...item,
+                    rowSpan: index === 0 ? res.advanceAccounts.length : 0,
+                  })) || [],
               };
             })
           );
@@ -618,6 +619,8 @@
         }
       },
       chargeObjChange(currentItem) {
+        // 单选
+        this.formData.data.chargeObjTableData = [];
         // 扩展兼容单选或者多选的情况
         const items = Array.isArray(currentItem) ? currentItem : currentItem ? [currentItem] : [];
         const { chargeObj } = this.formData.data;
