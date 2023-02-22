@@ -73,12 +73,14 @@
           apiName: 'getCustomerDetails',
           format: false,
           params: {
-            id: row.chargeObjectId,
-            type: row.chargeObjectType,
+            chargeObjectId: row.chargeObjectId,
+            chargeObjectType: row.chargeObjectType,
+            customerId: row.customerId,
+            customerType: row.customerType,
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
-        this.$set(row, 'table', data?.customers ?? []);
+        this.$set(row, 'table', [data] ?? []);
         this.$set(row, 'show', true);
       },
     },

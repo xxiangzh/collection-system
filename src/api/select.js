@@ -365,10 +365,10 @@ export default {
     });
   },
 
-  // 获取客户信息列表
+  // 空间客户查询
   getCustomerDetails(data) {
     return request({
-      url: `${core}/spc/space/getCustomerDetails`,
+      url: `${core}/psn/customer/spaceCustomerDetails`,
       method: 'post',
       data: data || null,
     });
