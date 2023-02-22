@@ -301,6 +301,7 @@
       },
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
+        console.log(this.params, 'this.params,');
         this.loadingLeft = true;
         const { total, records } = await getTableList(
           this.pageType,
@@ -314,15 +315,6 @@
         this.total = total || 0;
         this.tableData = records;
         this.loadingLeft = false;
-        console.log(this.loadingLeft);
-        this.$nextTick(() => {
-          // 全选中
-          // if (this.isSelectAll === 1) {
-          //   this.tableData.forEach((row) => {
-          //     this.$refs.multipleTable.toggleRowSelection(row, true);
-          //   });
-          // }
-        });
       },
       // 获取收费类别数据
       async getCheckedKeys(productIds) {

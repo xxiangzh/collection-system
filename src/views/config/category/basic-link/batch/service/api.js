@@ -12,10 +12,10 @@ const { base, core } = service;
 
 const urls = {
   buildingTable: 'fee/product/relation/building/page',
-  roomTable: 'fee/product/relation/room/page',
+  roomTable: 'fee/product/relation/chargeobject/page',
   roomCancelTable: 'fee/product/relation/room/cancel/page',
   parkIotTableCancel: 'fee/product/relation/parklot/page',
-  parkIotTableBatch: 'spc/parklot/page',
+  // parkIotTableBatch: 'spc/parklot/page',
   // productsTable: 'fee/category/option/fee/categories-products',
   productDetailList: 'fee/product/details/list',
   isRelationProductList: 'fee/product/relation/details/list',
