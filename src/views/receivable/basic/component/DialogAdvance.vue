@@ -547,7 +547,8 @@
         }
       },
       async withdraw() {
-        const { chargeObjectId, chargeObjectType, customerId, customerType, projectId } = this.detailData;
+        const { chargeObjectId, chargeObjectType, projectId } = this.detailData;
+        const { customerId, customerType } = this.updateRow;
         await fetch(
           {
             chargeObjectId,
