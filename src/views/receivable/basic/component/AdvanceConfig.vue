@@ -91,6 +91,8 @@
             chargeObjectId: this.form.chargeObjectId,
             chargeObjectName: this.form.buildFloorRoom,
             chargeObjectType: this.form.chargeObjectType,
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
             projectId: this.form.projectId,
             remark: this.form.remark,
             payChannel: this.form.payChannel,
