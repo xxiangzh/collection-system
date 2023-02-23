@@ -73,10 +73,8 @@
           apiName: 'getCustomerDetails',
           format: false,
           params: {
-            chargeObjectId: row.chargeObjectId,
-            chargeObjectType: row.chargeObjectType,
-            customerId: row.customerId,
-            customerType: row.customerType,
+            id: row.customerId,
+            type: row.customerType,
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
