@@ -335,7 +335,7 @@
         this.checkedKeysLength = rows.length;
         if (this.pageType === 'building') {
           this.query.buildingIds = rows.map((i) => i.id);
-        } else if (this.pageType === 'carport') {
+        } else if (this.pageType === 'carport' && this.isCancel) {
           this.query.chargeObjects = rows.map((i) => {
             return {
               chargeObjectId: i.id,
