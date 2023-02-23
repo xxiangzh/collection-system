@@ -45,7 +45,7 @@ export default {
           return <span>{row.customerName}</span>;
         }
         return (
-          <el-popover width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
+          <el-popover placement="right" width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
             {row.show ? (
               <el-table data={row.table} class="table">
                 <el-table-column show-overflow-tooltip property="name" label="客户名称"></el-table-column>

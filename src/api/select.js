@@ -368,7 +368,7 @@ export default {
   // 空间客户查询
   getCustomerDetails(data) {
     return request({
-      url: `${core}/psn/customer/spaceCustomerDetails`,
+      url: `${core}/psn/customer/details`,
       method: 'post',
       data: data || null,
     });
