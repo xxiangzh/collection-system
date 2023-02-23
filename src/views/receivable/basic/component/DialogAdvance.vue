@@ -397,11 +397,10 @@
       await this.getTableList();
       const { data: chargeObjList } = await Api.coreApi(
         {
-          id: this.updateRow.customerId,
-          type: this.updateRow.customerType,
+          mobile: this.updateRow.customerMobile,
           projectId: this.detailData.projectId,
         },
-        'listByCustomer'
+        'listbycustomernew'
       );
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
         (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
