@@ -397,6 +397,8 @@
       await this.getTableList();
       const { data: chargeObjList } = await Api.coreApi(
         {
+          id: this.updateRow.customerId,
+          type: this.updateRow.customerType,
           mobile: this.updateRow.customerMobile,
           projectId: this.detailData.projectId,
         },
