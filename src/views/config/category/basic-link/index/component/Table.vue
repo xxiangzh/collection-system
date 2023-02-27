@@ -66,12 +66,22 @@
                   </el-button>
                 ),
                 link: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'edit', row)}
+                    disabled={!row.isRelationEnable}
+                  >
                     关联
                   </el-button>
                 ),
                 editStartTime: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'editStartTime', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'editStartTime', row)}
+                    disabled={!row.isRelationEnable}
+                  >
                     修改开始时间
                   </el-button>
                 ),
