@@ -51,7 +51,7 @@
       "
     />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
+      <el-button type="primary" @click="handleClick('save')" v-preventReClick :loading="submitLoading"> 确认 </el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -143,6 +143,7 @@
           productIdList: [], // 收费项集合
         },
         tableMap: new Map(),
+        submitLoading: false,
       };
     },
     watch: {
@@ -206,6 +207,7 @@
         switch (evName) {
           case 'save':
             try {
+              this.submitLoading = true;
               const isError = validFun();
               if (isError) {
                 this.$message.error(isError);
@@ -225,7 +227,11 @@
                       };
                     }),
                   },
-                  'batchRecoilSave'
+                  'batchRecoilSave',
+                  {
+                    timeout: 300 * 1000,
+                    retry: 0,
+                  }
                 );
                 const newMap = new Map();
                 reasonList.forEach((i) => {
@@ -242,8 +248,10 @@
                 this.$message.success('操作成功');
                 this.getTableData();
               }
+              this.submitLoading = false;
             } catch (error) {
               console.log(error);
+              this.submitLoading = false;
             }
             break;
           case 'cancel':
