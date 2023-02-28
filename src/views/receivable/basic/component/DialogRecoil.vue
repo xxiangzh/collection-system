@@ -127,7 +127,11 @@
               }),
               projectId: this.dialogData.data.projectId,
             },
-            'batchRecoilSave'
+            'batchRecoilSave',
+            {
+              timeout: 300 * 1000,
+              retry: 0,
+            }
           );
 
           reasonList.forEach((i) => {
