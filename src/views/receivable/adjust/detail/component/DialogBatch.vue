@@ -1,6 +1,6 @@
 <template>
   <BatchBySpaceDialog
-    ref="dialog"
+    ref="batchDialog"
     v-bind="$attrs"
     v-on="$listeners"
     :dialogData="dialogData"
@@ -112,7 +112,7 @@
       },
       async onBatchSubmit(list) {
         try {
-          this.$refs.dialog.submitLoading = true;
+          this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             {
               productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
@@ -121,11 +121,11 @@
             'batchSave'
           );
           this.$message.success('提交成功');
-          this.$refs.dialog.submitLoading = false;
+          this.$refs.batchDialog.submitLoading = false;
           this.$emit('input', false);
           this.$store.dispatch(`table/getTableData`);
         } catch (err) {
-          this.$refs.dialog.submitLoading = false;
+          this.$refs.batchDialog.submitLoading = false;
         }
       },
     },
