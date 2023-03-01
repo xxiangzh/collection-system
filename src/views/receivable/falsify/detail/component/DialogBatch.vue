@@ -1,5 +1,6 @@
 <template>
   <BatchBySpaceDialog
+    ref="dialog"
     v-bind="$attrs"
     v-on="$listeners"
     :dialogData="dialogData"
@@ -98,26 +99,32 @@
         }
       },
       async onBatchSubmit(list) {
-        const arr = list.filter((i) => i.adjustAmount || i.adjustAmount === 0);
-        if (arr.length === 0) {
-          this.$message.error('请输入至少一个调整金额');
-          return;
+        try {
+          const arr = list.filter((i) => i.adjustAmount || i.adjustAmount === 0);
+          if (arr.length === 0) {
+            this.$message.error('请输入至少一个调整金额');
+            return;
+          }
+          this.$refs.dialog.submitLoading = true;
+          await Api.baseApi(
+            arr.map((item) => {
+              const { penalCode, penalId, projectId, adjustAmount } = item;
+              return {
+                penalCode,
+                penalId,
+                projectId,
+                deductionAmount: adjustAmount,
+              };
+            }),
+            'batchReduction'
+          );
+          this.$message.success('提交成功');
+          this.$refs.dialog.submitLoading = false;
+          this.$emit('input', false);
+          this.$store.dispatch(`table/getTableData`);
+        } catch (error) {
+          this.$refs.dialog.submitLoading = false;
         }
-        await Api.baseApi(
-          arr.map((item) => {
-            const { penalCode, penalId, projectId, adjustAmount } = item;
-            return {
-              penalCode,
-              penalId,
-              projectId,
-              deductionAmount: adjustAmount,
-            };
-          }),
-          'batchReduction'
-        );
-        this.$message.success('提交成功');
-        this.$emit('input', false);
-        this.$store.dispatch(`table/getTableData`);
       },
     },
   };
