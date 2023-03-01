@@ -242,6 +242,7 @@
               return;
             }
           }
+          this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             {
               productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
@@ -250,10 +251,12 @@
             'batchSave'
           );
           this.$message.success('提交成功');
+          this.$refs.batchDialog.submitLoading = false;
           this.$emit('input', false);
           this.$store.dispatch(`table/getTableData`);
         } catch (error) {
           console.log(error);
+          this.$refs.batchDialog.submitLoading = false;
         }
       },
       monthRangeChange(val) {
