@@ -50,24 +50,15 @@
     </span>
     <dialog-sporadic-add v-if="addVisible" v-model="addVisible" @selectRow="handleSelectRow"></dialog-sporadic-add>
     <dialog-customer v-if="customerVisible" v-model="customerVisible" @selectRow="handleSelectCustomer"></dialog-customer>
-    <dialog-pay-confirm
-      v-model="dialogPayData.show"
-      v-if="dialogPayData.show"
-      :form.sync="dialogPayData"
-      @pay="handleCashPay"
-      @createQr="createQr"
-      @codePayAfter="getTableData"
-    />
+    <dialog-pay-confirm v-model="dialogPayData.show" v-if="dialogPayData.show" :form.sync="dialogPayData" @pay="handleCashPay" />
   </el-dialog>
 </template>
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import pApi from '@/api/pay';
-  import { ownerMobileUrl } from '@/configs/baseUrl';
   import { FIELD_DIALOG_LIST } from '../constant/searchFields';
   import { useProject } from '@/hooks/event/useProject';
-  import { setPay } from '@/api/common';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import DialogSporadicAdd from './DialogSporadicAdd.vue';
   import DialogCustomer from './DialogCustomer.vue';
@@ -93,7 +84,6 @@
         customerVisible: false,
         dialogPayData: {
           show: false,
-          qrcode: '',
           serialNo: '',
         },
         listTypeInfo: {},
@@ -445,30 +435,6 @@
         this.$message.success('支付成功');
         this.getTableData();
         this.dialogVisible = false;
-      },
-
-      async createQr() {
-        const requestParam = await this.savePay();
-        const { serialNo } = requestParam?.accountPayRequestParam?.payRequestParam || {};
-        // 存储支付参数-移动端使用
-        await setPay({
-          paySerialNo: serialNo,
-          payingContext: {
-            curProjectInfo: {
-              projectName: this.projectName,
-              chargeObjectName: this.formData.data.chargeObjectName,
-              customerName: this.formData.data.customerName,
-              customerId: this.formData.data.customerId,
-              customerType: this.formData.data.customerType,
-            },
-            requestParam,
-            chargeType: '零星收款',
-          },
-        });
-        this.dialogPayData.serialNo = serialNo;
-        this.dialogPayData.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${serialNo}&projectId=${
-          this.formData.data.projectId
-        }&payTitle=零星收费支付`;
       },
     },
   };

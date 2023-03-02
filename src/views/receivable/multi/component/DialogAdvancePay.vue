@@ -7,20 +7,7 @@
       :listData="listData"
       @pay="handleClick"
     />
-    <dialog-pay-confirm
-      :qrLoading="qrLoading"
-      v-model="dialogPayShow"
-      v-if="dialogPayShow"
-      :form.sync="form"
-      @pay="handleCashPay"
-      @createQr="createQr"
-      @codePayAfter="
-        () => {
-          init();
-          getTableData();
-        }
-      "
-    />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
   </div>
 </template>
 
@@ -28,10 +15,8 @@
   import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
-  import { ownerMobileUrl } from '@/configs/baseUrl';
   import pApi from '@/api/pay';
   import Api from '../service/api';
-  import { setPay } from '@/api/common';
   import AdvancePay from '@/components/AdvancePay/index.vue';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
 
@@ -51,13 +36,11 @@
       return {
         dialogPayShow: false,
         isLoading: false,
-        qrLoading: false,
         chargeDetails: [],
         listData: [],
         form: {
           amount: 0,
           payChannel: '',
-          qrcode: '',
           serialNo: '',
           remark: '',
         },
@@ -118,38 +101,6 @@
           }, 3000);
         } catch (error) {
           loading.close();
-        }
-      },
-      // 扫码支付
-      async createQr() {
-        this.qrLoading = true;
-        const payData = await this.createBill();
-        if (payData !== 'fail') {
-          this.form.serialNo = payData.accountPayRequestParam?.payRequestParam?.serialNo;
-          // 支付二维码
-          this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${
-            payData.accountPayRequestParam?.payRequestParam?.serialNo
-          }&projectId=${this.form.projectId}`;
-          // 存储支付参数-移动端使用
-          await setPay({
-            paySerialNo: payData.accountPayRequestParam?.payRequestParam?.serialNo, // 支付流水号
-            payingContext: {
-              curProjectInfo: {
-                projectName: this.form.projectName, // 项目名称
-                projectId: this.form.projectId, // 项目ID
-                contractNo: this.form.contractNo, // 合同编号
-                customerName: this.form.renterName, // 客户名称
-                customerId: this.form.customerId,
-                customerType: this.form.customerType,
-              },
-              requestParam: {
-                amount: this.form.amount, // 支付金额
-                accountPayRequestParam: payData.accountPayRequestParam, // 支付参数，由后台返回
-              },
-              chargeType: '预缴费', // 页面title
-            },
-          });
-          this.qrLoading = false;
         }
       },
       async init() {
