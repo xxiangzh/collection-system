@@ -10,15 +10,7 @@
   >
     <el-form :model="form" ref="form" label-width="100px">
       <el-form-item label="缴费方式" prop="payChannel">
-        <payType
-          :form.sync="form"
-          v-if="dialogData.show"
-          :show="dialogVisible"
-          v-on="$listeners"
-          @createQr="createQr"
-          :showCode="false"
-          :noCodeButRequest="true"
-        />
+        <payType :form.sync="form" v-if="dialogData.show" v-on="$listeners" />
       </el-form-item>
       <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="deductShow">
         <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
@@ -66,25 +58,15 @@
         </div>
       </el-form-item>
       <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
-        <el-select v-model="form.toAdvanceProductId" style="width: 100%" @change="toAdvanceProductIdChange">
+        <el-select v-model="form.toAdvanceProductId" style="width: 100%">
           <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="form.payChannel !== 'ONLINE_PAY'" label="备注" prop="remark">
+      <el-form-item label="备注" prop="remark">
         <el-input v-model="form.remark" type="textarea" />
       </el-form-item>
-      <el-form-item>
-        <div
-          class="pay-scan-img"
-          :style="'margin: -18px 0 -18px -17px'"
-          v-loading="qrLoading"
-          v-if="dialogData.show && form.payChannel === 'ONLINE_PAY' && form.qrcode"
-        >
-          <vue-qr :text="form.qrcode" :size="180" />
-        </div>
-      </el-form-item>
     </el-form>
-    <span slot="footer" v-if="form.payChannel !== 'ONLINE_PAY'">
+    <span slot="footer">
       <el-button type="primary" @click="handleClick('save')" :disabled="!saveDisabled" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
@@ -92,9 +74,6 @@
 </template>
 
 <script>
-  import vueQr from 'vue-qr';
-  import { setPay } from '@/api/common';
-  import { ownerMobileUrl } from '@/configs/baseUrl';
   import payType from '@/components/PayType/index.vue';
   import pApi from '@/api/pay';
   import Api from '../service/api';
@@ -105,19 +84,16 @@
     props: ['dialogData'],
     components: {
       payType,
-      vueQr,
     },
 
     data() {
       return {
         form: {
-          qrcode: '',
           serialNo: '',
           toAdvanceProductId: '',
           oddSerialNo: '',
           refundAvailableAmount: '',
         },
-        qrLoading: false,
         dialogVisible: false, // 用于在支付方式组件监听show字段
         toAdvanceProductList: [],
         oddSerialNoList: [],
@@ -190,9 +166,6 @@
       });
     },
     methods: {
-      toAdvanceProductIdChange(val) {
-        this.form.payChannel === 'ONLINE_PAY' && val && this.createQr();
-      },
       oddSerialNoChange(v) {
         const { restAmount: refundAvailableAmount } = this.oddSerialNoList.find((i) => i.no === v);
         this.form.refundAvailableAmount = refundAvailableAmount;
@@ -221,35 +194,6 @@
           default:
             break;
         }
-      },
-      // 支付
-      async createQr() {
-        if (this.overAmount && !this.form.toAdvanceProductId) return;
-        this.qrLoading = true;
-        // 预缴费请求参数
-        const requestParam = await this.createBill();
-        // 支付流水号
-        this.form.serialNo = requestParam.accountPayRequestParam?.payRequestParam?.serialNo;
-        // 支付二维码
-        this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
-        // 存储支付参数-移动端使用
-        await setPay({
-          paySerialNo: this.form.serialNo, // 支付流水号
-          payingContext: {
-            // 用于显示在支付页
-            curProjectInfo: {
-              projectName: this.form.projectName, // 项目名称
-              projectId: this.form.projectId, // 项目ID
-              chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
-              customerName: this.form.customerName, // 客户名称
-              customerId: this.form.customerId,
-              customerType: this.form.customerType,
-            },
-            requestParam,
-            chargeType: '物业缴费', // 页面title
-          },
-        });
-        this.qrLoading = false;
       },
       // 现金支付
       async createBill() {

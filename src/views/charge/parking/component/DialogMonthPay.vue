@@ -25,15 +25,7 @@
         ></template
       >
     </elm-form>
-    <dialog-pay-confirm
-      :qrLoading="qrLoading"
-      v-model="dialogPayShow"
-      v-if="dialogPayShow"
-      :form.sync="form"
-      @pay="handleCashPay"
-      @createQr="createQr"
-      @codePayAfter="getTableData"
-    />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
   </el-dialog>
 </template>
 
@@ -57,7 +49,6 @@
           chargeObjectType: 'CARCARD',
           businessType: 'CAR_CARD',
           isParking: false,
-          qrcode: '',
           remark: '',
         },
       };

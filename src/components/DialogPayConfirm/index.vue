@@ -13,8 +13,7 @@
         <svg-icon name="warning"></svg-icon>
         <span v-if="payTip">{{ payTip }}</span>
         <template v-else>
-          <span v-if="showCode && form.payChannel === 'ONLINE_PAY'">请将如下收款码出示给客户，尽快完成支付</span>
-          <span v-else>确认已收取以下金额的现金吗？</span>
+          <span>确认已收取以下金额的现金吗？</span>
         </template>
       </div>
       <ul class="pay-detail">
@@ -26,23 +25,15 @@
           </li>
         </template>
         <template v-if="isPayType">
-          <li v-if="showCode && form.payChannel === 'ONLINE_PAY'"><span class="mr-20">支付单号</span>{{ form.serialNo }}</li>
           <li style="display: flex; align-items: baseline">
             <span class="mr-20">缴费方式</span>
-            <payType :showCode="showCode" :form.sync="form" :show="dialogVisible" v-bind="$attrs" v-on="$listeners" />
+            <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
           </li>
         </template>
       </ul>
     </div>
     <span slot="footer" class="dialog-footer">
-      <el-button
-        type="primary"
-        :disabled="isPayType && !form.payChannel"
-        @click="$emit('pay')"
-        v-if="!showCode || form.payChannel !== 'ONLINE_PAY'"
-        v-preventReClick
-        >确定</el-button
-      >
+      <el-button type="primary" :disabled="isPayType && !form.payChannel" @click="$emit('pay')" v-preventReClick>确定</el-button>
       <el-button @click="handleClose">返回</el-button>
     </span>
   </el-dialog>
@@ -75,11 +66,6 @@
       fields: {
         type: Array,
         default: () => [],
-      },
-      showCode: {
-        // 是否显示二维码，如果不显示二维码的话就和其他一致
-        type: Boolean,
-        default: true,
       },
     },
     components: {

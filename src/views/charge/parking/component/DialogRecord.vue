@@ -19,14 +19,7 @@
       @handleEvent="handleChange"
       inline
     />
-    <dialog-pay-confirm
-      v-model="dialogPayShow"
-      v-if="dialogPayShow"
-      :form.sync="form"
-      :showCode="false"
-      @pay="handleCashPay"
-      @codePayAfter="getTableData"
-    />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
   </el-dialog>
 </template>
 

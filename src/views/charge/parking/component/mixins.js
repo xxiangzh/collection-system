@@ -2,11 +2,9 @@ import { mapActions } from 'vuex';
 import { Loading } from 'element-ui';
 import dayjs from 'dayjs';
 import { useProject } from '@/hooks/event/useProject';
-import { ownerMobileUrl } from '@/configs/baseUrl';
 import { RULES, BTN_LIST } from '../constant/fields.jsx';
 import Api from '../service';
 import pApi from '@/api/pay';
-import { setPay } from '@/api/common';
 import { parkCollectionTypes } from '@/enums/commonEnum';
 
 function getPayMonthNum() {
@@ -37,7 +35,6 @@ export default {
         btnList: BTN_LIST,
         fieldList: [],
       },
-      qrLoading: false,
     };
   },
   methods: {
@@ -154,33 +151,6 @@ export default {
       } catch (error) {
         loading.close();
       }
-    },
-    // 扫码支付
-    async createQr() {
-      this.qrLoading = true;
-      // 预缴费请求参数
-      const requestParam = await this.createBill();
-      // 支付流水号
-      this.form.serialNo = requestParam.accountPayRequestParam.payRequestParam.serialNo;
-      // 支付二维码
-      this.form.qrcode = `${ownerMobileUrl()}#/paying?paySerialNo=${this.form.serialNo}&projectId=${this.form.projectId}`;
-      // 存储支付参数-移动端使用
-      await setPay({
-        paySerialNo: this.form.serialNo, // 支付流水号
-        // 用于显示在支付页
-        payingContext: {
-          curProjectInfo: {
-            projectName: this.form.projectName, // 项目名称
-            chargeObjectName: this.form.plateNo, // 车牌号
-            customerName: this.form.customerName, // 客户名称
-            customerId: this.form.customerId,
-            customerType: this.form.customerType,
-          },
-          requestParam,
-          chargeType: '月卡缴费',
-        },
-      });
-      this.qrLoading = false;
     },
     handleCancel() {
       this.formData.ref.resetFields();

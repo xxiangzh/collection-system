@@ -23,6 +23,11 @@ export default {
           ...params,
           payWay: params.payChannel,
         };
+        // 如果是移动支付时，增加一个参数
+        if (_params.payChannel === 'ONLINE_PAY') {
+          _params.isOnlinePayMock = true;
+        }
+        // payChannel 改成 payWay
         delete _params.payChannel;
         const { data } = await request({
           url: `${base}/${urls[type]}`,
