@@ -293,6 +293,10 @@
 
       // 获取列表
       async getTableList(params) {
+        const businessCodeList = {
+          basicDetail: 100101,
+          multiDetail: 100201,
+        };
         this.loading = true;
         this.amountTotalPending = 0;
         this.inputTotal = 0;
@@ -301,8 +305,7 @@
           {
             ...this.dialogData.data,
             ...params,
-            queryTypeEnum: 'TOTAL_PENDING',
-            customerName: '',
+            businessCode: businessCodeList[this.dialogData.type],
           },
           this.dialogData.type
         );

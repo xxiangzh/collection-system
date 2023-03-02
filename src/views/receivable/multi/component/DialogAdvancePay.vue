@@ -139,6 +139,8 @@
                 projectId: this.form.projectId, // 项目ID
                 contractNo: this.form.contractNo, // 合同编号
                 customerName: this.form.renterName, // 客户名称
+                customerId: this.form.customerId,
+                customerType: this.form.customerType,
               },
               requestParam: {
                 amount: this.form.amount, // 支付金额
@@ -157,6 +159,9 @@
           {
             contractNo: this.form.contractNo,
             projectId: this.form.projectId,
+            customerName: this.form.renterName, // 客户名称
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
           },
           'advanceContractDetails'
         );

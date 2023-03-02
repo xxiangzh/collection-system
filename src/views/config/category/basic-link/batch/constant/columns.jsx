@@ -38,10 +38,11 @@ export const ROOT_COLUMNS = [
   {
     label: '楼栋单元',
     prop: 'buildingName',
+    width: 100,
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span>
-        {row.buildingName}
+        {/* {row.buildingName} */}
         {row.buildingUnitName}
       </span>
     ),
@@ -49,6 +50,11 @@ export const ROOT_COLUMNS = [
   {
     label: '房间号',
     prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
     showOverflowTooltip: true,
   },
 ];
@@ -67,11 +73,19 @@ export const CARPORT_COLUMNS = [
   {
     label: '车场',
     prop: 'parkName',
+    width: 100,
     showOverflowTooltip: true,
+    render: (h, { row, column }) => <span>{row[column.property] || row.buildingUnitName}</span>,
   },
   {
     label: '车位号',
     prop: 'no',
+    showOverflowTooltip: true,
+    render: (h, { row, column }) => <span>{row[column.property] || row.roomNo}</span>,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
     showOverflowTooltip: true,
   },
 ];

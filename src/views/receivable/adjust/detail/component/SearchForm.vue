@@ -1,17 +1,44 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" ref="search" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" ref="search">
+    <template #form-productIdList>
+      <el-cascader
+        v-model="formData.data.productIdList"
+        :options="listTypeInfo.productSelectList"
+        :props="productListProps"
+        collapse-tags
+        clearable
+        placeholder="请选择收费项"
+      />
+    </template>
+  </search-form-prefix>
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        productListProps: {
+          multiple: true,
+          children: 'products',
+          label: 'name',
+          value: 'id',
+          emitPath: false,
+        },
+
+        listTypeInfo: {
+          buildingsList: [],
+          productSelectList: [],
+        },
         formData: {
           ref: null,
           data: {
             chargeObjectName: '',
+            buildingIdList: [],
+            productIdList: [],
           },
           fieldList: [
             {
@@ -23,9 +50,64 @@
                 placeholder: '请输入计费对象',
               },
             },
+            {
+              label: '应收月份',
+              value: 'receivableMonth',
+              type: 'date',
+              el: {
+                type: 'month',
+                clearable: true,
+                'value-format': 'yyyy-MM',
+              },
+            },
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
+            {
+              label: '收费项',
+              value: 'productIdList',
+              type: 'slot',
+              slotName: 'form-productIdList',
+              hidden: true,
+            },
           ],
         },
       };
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+    },
+    async created() {
+      const _buildingsList = this.getSelectData({
+        apiName: 'buildingsList',
+        params: { projectId: useProject().projectId },
+        keepRest: true,
+      });
+      const _productSelectList = this.getSelectData({
+        apiName: 'feeCategoriesProducts',
+        params: {
+          projectId: useProject().projectId,
+          orderBuzCode: '01,02',
+        },
+        keepRest: true,
+        format: false,
+      });
+      const [buildingsList, productSelectList] = await Promise.all([_buildingsList, _productSelectList]);
+      this.listTypeInfo = { ...this.listTypeInfo, buildingsList, productSelectList };
     },
   };
 </script>

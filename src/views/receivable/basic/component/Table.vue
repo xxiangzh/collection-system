@@ -20,7 +20,6 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { fetch } from '../service/interactors.js';
-  import Api from '../service/api';
 
   export default {
     name: 'PageTable',
@@ -59,6 +58,12 @@
             render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
           {
+            label: '业主名称',
+            prop: 'ownerName',
+            minWidth: 100,
+            showOverflowTooltip: true,
+          },
+          {
             label: '客户名称',
             showOverflowTooltip: true,
             prop: 'customerName',
@@ -66,7 +71,7 @@
               return (
                 <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
                   {row.show ? (
-                    <el-table data={row.table} class="table">
+                    <el-table data={row.table} class="table" max-height="300">
                       <el-table-column property="name" label="客户名称"></el-table-column>
                       <el-table-column property="mobile" label="联系电话"></el-table-column>
                       <el-table-column property="wechatNo" label="微信号"></el-table-column>
@@ -193,14 +198,16 @@
         this.$emit('action', clickKey, row);
       },
       async getCustomerDetail(row) {
-        const { data } = await Api.coreApi(
-          {
-            groupId: row.customerGroupId,
+        const data = await this.getSelectData({
+          apiName: 'getCustomerDetails',
+          format: false,
+          params: {
+            id: row.customerId,
+            type: row.customerType,
             projectId: this.params.projectId || this.keywords.projectId,
           },
-          'customerList'
-        );
-        this.$set(row, 'table', data);
+        });
+        this.$set(row, 'table', [data] ?? []);
         this.$set(row, 'show', true);
       },
     },

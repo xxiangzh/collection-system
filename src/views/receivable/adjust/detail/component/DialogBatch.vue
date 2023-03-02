@@ -1,5 +1,6 @@
 <template>
   <BatchBySpaceDialog
+    ref="batchDialog"
     v-bind="$attrs"
     v-on="$listeners"
     :dialogData="dialogData"
@@ -7,17 +8,65 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['balanceAmount', 'adjustAmount']"
-    :monthRangeObj="{
-      show: true,
-      field: ['receivableMonthStart', 'receivableMonthEnd'],
-      title: '应收月份',
-    }"
-  />
+    :dialogWidth="'1440px'"
+  >
+    <template #form>
+      <el-form-item label="费用类型">
+        <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
+      </el-form-item>
+      <el-form-item label="应收月份">
+        <el-date-picker
+          style="width: 310px"
+          v-model="monthRangeData"
+          @change="monthRangeChange"
+          type="monthrange"
+          valueFormat="yyyy-MM-dd HH:mm:ss"
+          start-placeholder="请选择开始月份"
+          end-placeholder="请选择结束月份"
+        />
+      </el-form-item>
+      <el-divider class="form-divider" />
+      <el-form-item label="账单状态">
+        <el-select v-model="payStatus" @change="(v) => $set($refs.batchDialog.query, 'payStatus', v)" style="width: 110px">
+          <el-option label="未缴费" value="NOPAY" />
+          <el-option label="已缴费" value="PAYED" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="调整方案" :required="!isDIY" :label-width="isDIY ? '70px' : '80px'">
+        <el-select v-model="adjustPlan.adjustType" @change="adjustTypeChange" style="width: 100px; margin-right: 10px">
+          <el-option v-for="{ label, value } in adjustTypeList" :key="value" :label="label" :value="value" />
+        </el-select>
+        <el-select
+          v-model="adjustPlan.adjustWay"
+          :disabled="isDIY"
+          @change="() => adjustPercentInput(adjustPlan.adjustPercent)"
+          style="margin-right: 10px"
+          :style="{ width: isDIY ? '110px' : '100px' }"
+        >
+          <el-option label="上调" value="RAISE" />
+          <el-option label="下调" value="DOWN" />
+        </el-select>
+        <el-input
+          style="width: 100px"
+          v-model="adjustPlan.adjustPercent"
+          :disabled="isDIY"
+          @input="adjustPercentInput"
+          v-inputLimit="{ limit: 2, type: '+', max: 99999999 }"
+        >
+          <i slot="suffix" v-show="adjustPlan.adjustType === 'RATIO'">%</i>
+        </el-input>
+      </el-form-item>
+      <el-form-item label="调整原因" :required="!isDIY" :label-width="isDIY ? '70px' : '80px'">
+        <el-input v-model="adjustReason" @input="reasonChange" placeholder="请输入调整原因" style="width: 310px" />
+      </el-form-item>
+    </template>
+  </BatchBySpaceDialog>
 </template>
 
 <script>
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
+  import { debounce } from '@/utils/util';
 
   export default {
     name: 'DialogBatch',
@@ -27,42 +76,67 @@
     },
 
     data() {
+      const ADJUST_TYPE = [
+        { label: '按比例', value: 'RATIO' },
+        { label: '按金额', value: 'AMOUNT' },
+        { label: '自定义', value: 'CUSTOMIZE' },
+      ];
       return {
+        adjustTypeList: ADJUST_TYPE,
+        monthRangeData: null,
+        payStatus: 'NOPAY',
+        adjustPlan: {
+          adjustType: '',
+          adjustWay: '',
+          adjustPercent: '',
+        },
+        adjustReason: '',
         rightTable: {
           tableData: [],
           loading: false,
           tableColumns: [
             {
+              type: 'seq',
+            },
+            {
               title: '明细编码',
               field: 'no',
+              width: 100,
             },
             {
               title: '楼栋单元',
               field: 'buildUnit',
+              width: 100,
             },
             {
               title: '房间号',
               field: 'room',
+              width: 65,
             },
             {
-              title: '客户名称',
+              title: '客户',
               field: 'customerName',
+              width: 70,
             },
             {
               title: '收费项',
               field: 'productName',
+              width: 100,
             },
             {
               title: '应收月份',
               field: 'receivableMonth',
+              width: 77,
             },
             {
               title: '应收金额',
               field: 'amount',
+              width: 100,
             },
             {
               title: '欠费金额',
               field: 'balanceAmount',
+              width: 100,
             },
             {
               title: '调整金额',
@@ -70,10 +144,45 @@
               type: 'inputNumber',
               inputLimitProps: { limit: 2, type: '+-' },
               minOppositeField: 'balanceAmount',
+              fixed: 'right',
+              width: 110,
+            },
+            {
+              title: '调整原因',
+              field: 'adjustReason',
+              width: 150,
+              fixed: 'right',
+              type: 'input',
             },
           ],
         },
       };
+    },
+    computed: {
+      isDIY() {
+        return this.adjustPlan.adjustType === 'CUSTOMIZE';
+      },
+    },
+    mounted() {
+      this.adjustPlan.adjustType = this.adjustTypeList[0].value;
+      this.$set(this.$refs.batchDialog.query, 'payStatus', this.payStatus);
+    },
+    watch: {
+      'rightTable.tableData': {
+        handler() {
+          !Number.isNaN(Number(this.adjustPlan.adjustPercent)) &&
+            (this.adjustPlan.adjustPercent || this.adjustPlan.adjustPercent === 0) &&
+            this.adjustPercentInput(this.adjustPlan.adjustPercent);
+        },
+      },
+      'adjustPlan.adjustType': {
+        handler() {
+          this.rightTable.tableColumns.forEach((i) => {
+            if (i.field === 'adjustAmount') i.type = this.isDIY ? 'inputNumber' : '';
+            if (i.field === 'adjustReason') i.type = this.isDIY ? 'input' : '';
+          });
+        },
+      },
     },
     methods: {
       async getRightTable(value) {
@@ -97,6 +206,8 @@
                 adjustAmount: undefined,
               };
             });
+            this.adjustPercentInput(this.adjustPlan.adjustPercent);
+            this.reasonChange(this.adjustReason);
             this.rightTable.loading = false;
           } catch (error) {
             if (`${error}`.indexOf('cancel') === -1) {
@@ -110,17 +221,95 @@
         }
       },
       async onBatchSubmit(list) {
-        await Api.baseApi(
-          {
-            productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
-            projectId: this.dialogData.data.projectId,
-          },
-          'batchSave'
-        );
-        this.$message.success('提交成功');
-        this.$emit('input', false);
-        this.$store.dispatch(`table/getTableData`);
+        try {
+          if (this.isDIY) {
+            const errorIndex = list.findIndex(
+              (i) => (i.adjustAmount === undefined && i.adjustReason) || (i.adjustAmount && i.adjustReason === '')
+            );
+            if (errorIndex !== -1) {
+              this.$message.error(
+                `第${errorIndex + 1}行请输入${list[errorIndex].adjustAmount === undefined ? '调整金额' : '调整原因'}`
+              );
+              return;
+            }
+          } else {
+            if (!this.adjustPlan.adjustWay || !this.adjustPlan.adjustPercent) {
+              this.$message.error('请输入调整方案');
+              return;
+            }
+            if (!this.adjustReason) {
+              this.$message.error('请输入调整原因');
+              return;
+            }
+          }
+          this.$refs.batchDialog.submitLoading = true;
+          await Api.baseApi(
+            {
+              productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
+              projectId: this.dialogData.data.projectId,
+            },
+            'batchSave'
+          );
+          this.$message.success('提交成功');
+          this.$refs.batchDialog.submitLoading = false;
+          this.$emit('input', false);
+          this.$store.dispatch(`table/getTableData`);
+        } catch (error) {
+          console.log(error);
+          this.$refs.batchDialog.submitLoading = false;
+        }
       },
+      monthRangeChange(val) {
+        ['receivableMonthStart', 'receivableMonthEnd'].forEach((item, index) => {
+          this.$set(this.$refs.batchDialog.query, item, val ? val[index] : '');
+        });
+      },
+      adjustPercentInput: debounce(function (v) {
+        if (this.adjustPlan.adjustType === 'RATIO' && this.adjustPlan.adjustWay === 'DOWN' && this.Big(v).toNumber() > 100) {
+          this.adjustPlan.adjustPercent = 100;
+        }
+        const handleNum = (num, isOpposite) => (isOpposite ? this.Big(0).minus(Number(num)).toNumber() : num);
+        this.$refs.batchDialog.rightTableData = this.$refs.batchDialog.rightTableData.map((item) => {
+          const calAmount = !(`${this.adjustPlan.adjustWay}` && this.adjustPlan.adjustPercent !== '')
+            ? ''
+            : this.adjustPlan.adjustType === 'RATIO'
+            ? this.Big(handleNum(item.balanceAmount, this.adjustPlan.adjustWay === 'DOWN'))
+                .times(Number(this.adjustPlan.adjustPercent))
+                .times(0.01)
+                .toFixed(2)
+            : handleNum(this.adjustPlan.adjustPercent, this.adjustPlan.adjustWay === 'DOWN');
+          return {
+            ...item,
+            adjustAmount: `${calAmount}` ? Math.max(Number(calAmount), handleNum(item.balanceAmount, true)) : undefined,
+          };
+        });
+      }),
+
+      adjustTypeChange() {
+        if (this.isDIY) {
+          this.adjustPlan = {
+            ...this.adjustPlan,
+            adjustWay: '',
+            adjustPercent: '',
+          };
+        }
+        this.adjustPercentInput(this.adjustPlan.adjustPercent);
+        this.reasonChange(this.adjustReason);
+      },
+      reasonChange: debounce(function (v) {
+        this.$refs.batchDialog.rightTableData = this.$refs.batchDialog.rightTableData.map((item) => {
+          return {
+            ...item,
+            adjustReason: this.isDIY ? item.adjustReason || v : v,
+          };
+        });
+      }),
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  .form-divider {
+    margin: 0 0 18px 0 !important;
+  }
+</style>

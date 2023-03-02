@@ -39,8 +39,13 @@
         "
         v-model="row[columnData.field]"
         v-inputLimit="columnData.inputLimitProps"
+        v-bind="columnData.el"
         @input="$emit('updateFooter')"
       />
+    </template>
+    <!-- input -->
+    <template v-else-if="columnData.type === 'input'" #default="{ row }">
+      <el-input v-model="row[columnData.field]" v-bind="columnData.el" />
     </template>
     <!-- slot -->
     <template v-else-if="columnData.type === 'slot'">
@@ -93,6 +98,7 @@
           }
         },
         immediate: true,
+        deep: true,
       },
     },
     components: {

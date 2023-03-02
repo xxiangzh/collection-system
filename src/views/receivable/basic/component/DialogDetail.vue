@@ -33,11 +33,11 @@
         handler(val) {
           if (val) {
             this.$nextTick(async () => {
-              const { chargeObjectId, chargeObjectType, projectId } = this.dialogData.data;
+              const { chargeObjectId, chargeObjectType, projectId, customerId, customerType } = this.dialogData.data;
               const _productList = this.getSelectData({
                 apiName: 'isRelationProductList',
                 params: {
-                  chargeObjects: [{ chargeObjectId, chargeObjectType }],
+                  chargeObjects: [{ chargeObjectId, chargeObjectType, customerId, customerType }],
                   projectId,
                 },
                 alias: { label: 'name', value: 'productId' },

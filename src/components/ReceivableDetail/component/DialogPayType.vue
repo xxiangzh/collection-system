@@ -242,6 +242,8 @@
               projectId: this.form.projectId, // 项目ID
               chargeObjectName: this.form.chargeObjectName, // 楼栋房屋
               customerName: this.form.customerName, // 客户名称
+              customerId: this.form.customerId,
+              customerType: this.form.customerType,
             },
             requestParam,
             chargeType: '物业缴费', // 页面title

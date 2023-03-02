@@ -47,6 +47,12 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
   },
   {
+    label: '应收月份',
+    showOverflowTooltip: true,
+    minWidth: 120,
+    render: (h, { row }) => <span>{formatTime(row.receivableMonth, '{y}-{m}')}</span>,
+  },
+  {
     label: '调整前金额',
     prop: 'receivableAmountBefore',
     showOverflowTooltip: true,

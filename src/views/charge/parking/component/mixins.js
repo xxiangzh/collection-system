@@ -94,13 +94,13 @@ export default {
       key === 'customerInfo' &&
         Api.req({ plateNo: this.form.plateNo, projectId: this.form.projectId }, 'getCarSpace')
           .then(({ data }) => {
-            this.form.customerName = data?.[0].customerName;
-            this.form.customerType =
-              data?.[0]?.customers[0].type === 'OWNER' ? '业主' : data?.[0]?.customers[0].type === 'RENTER' ? '业主' : '';
-            this.form.customerMobile = data?.[0].customerMobile;
+            this.form.customerName = data?.[0]?.customers[0]?.name;
+            this.form.customerType = data?.[0]?.customers[0]?.typeText;
+            this.form.customerMobile = data?.[0]?.customers[0]?.mobile;
             this.form.fullName = data?.[0].fullName;
           })
-          .catch(() => {
+          .catch((error) => {
+            console.log(error);
             this.form.customerName = '';
             this.form.customerType = '';
             this.form.customerMobile = '';
@@ -173,6 +173,8 @@ export default {
             projectName: this.form.projectName, // 项目名称
             chargeObjectName: this.form.plateNo, // 车牌号
             customerName: this.form.customerName, // 客户名称
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
           },
           requestParam,
           chargeType: '月卡缴费',

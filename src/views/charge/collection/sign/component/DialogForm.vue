@@ -94,7 +94,7 @@
         this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
         await this.getSpaceList();
         // await this.getSpaceList(this.form.chargeObjectName);
-        await this.getCollectionProductList(this.form.spaceId);
+        await this.getCollectionProductList(this.form);
       } else {
         this.formData.fieldList = [
           ...FIELD_LIST,
@@ -130,8 +130,6 @@
             this.form.certNo = '';
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
-            await this.getCollectionProductList(value);
-            this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
             this.form.chargeObjects = [
               {
                 projectId,
@@ -155,6 +153,8 @@
                 customerType,
               },
             ];
+            await this.getCollectionProductList(this.form.chargeObjects[0]);
+            this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
             break;
           case 'bankCode':
             this.form.bankName = this.listTypeInfo.bankList[value].label;
@@ -225,16 +225,17 @@
           keepRest: true,
           alias: { label: 'fullName', value: ['sourceId', 'type'] },
         });
-        console.log(this.listTypeInfo.spaceList);
         _item.el.loading = false;
       },
-      async getCollectionProductList(value) {
-        const { projectId, sourceId, type } = this.listTypeInfo.spaceList[value];
+      async getCollectionProductList(item) {
+        const { projectId, chargeObjectId, chargeObjectType, customerId, customerType } = item;
         const { data: collectionProductList } = await Api.baseApi(
           {
-            chargeObjectId: sourceId,
-            chargeObjectType: type,
+            chargeObjectId,
+            chargeObjectType,
             projectId,
+            customerId,
+            customerType,
           },
           'collectionProductList'
         );

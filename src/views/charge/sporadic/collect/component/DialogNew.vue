@@ -303,6 +303,7 @@
           ...this.formData.data,
           customerName: row.customerName,
           customerId: row.customerId,
+          customerType: row.customerType,
           chargeObjectType: row.type,
           chargeObjectId: row.sourceId,
           chargeObjectName: row.fullName,
@@ -424,6 +425,7 @@
             price: el.valuationType === 'LADDER' ? el.ladderPrice : el.price,
           };
         });
+
         const requestParam = await pApi.pay(
           {
             ...this.formData.data,
@@ -466,7 +468,9 @@
             curProjectInfo: {
               projectName: this.projectName,
               chargeObjectName: this.formData.data.chargeObjectName,
-              ownerName: this.formData.data.customerName,
+              customerName: this.formData.data.customerName,
+              customerId: this.formData.data.customerId,
+              customerType: this.formData.data.customerType,
             },
             requestParam,
             chargeType: '零星收款',

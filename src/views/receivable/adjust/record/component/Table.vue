@@ -7,6 +7,7 @@
       :data="tableData"
       :total="total"
       :listQuery.sync="params"
+      :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :max-height="tableHeight"
     />
