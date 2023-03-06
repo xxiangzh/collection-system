@@ -7,7 +7,7 @@
       lock-scroll
       class="normal-dialog"
       :visible.sync="dialogVisible"
-      width="400px"
+      width="500px"
     >
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -18,7 +18,12 @@
         label-width="80px"
       >
         <template v-slot:form-chargeObjects>
-          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="{ projectId: updateRow.searchFormData.projectId }" />
+          <BatchTree
+            ref="batchTree"
+            :leafApi="'chargeobjectlist'"
+            @checkChange="checkChange"
+            :updateRow="{ projectId: updateRow.searchFormData.projectId }"
+          />
         </template>
       </elm-form>
       <span slot="footer" class="dialog-footer">
@@ -89,6 +94,7 @@
               el: {
                 type: 'month',
                 'value-format': 'yyyy-MM-dd',
+                style: 'width: 340px',
                 'picker-options': {
                   disabledDate: (time) => {
                     return !(
@@ -161,6 +167,8 @@
                                 chargeObjectId: item.chargeObjectId,
                                 chargeObjectName: item.chargeObjectName,
                                 chargeObjectType: item.chargeObjectType,
+                                customerId: item.customerId,
+                                customerType: item.customerType,
                               };
                             }),
                       projectId: this.updateRow.searchFormData.projectId,

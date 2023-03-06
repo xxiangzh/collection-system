@@ -26,6 +26,10 @@
         type: Object,
         default: () => {},
       },
+      leafApi: {
+        type: String,
+        default: '',
+      },
     },
     data() {
       return {
@@ -71,6 +75,8 @@
                 chargeObjectId: item.id,
                 chargeObjectType: 'EXCLUSIVELOT',
                 chargeObjectName: item.no,
+                customerId: item.customerId,
+                customerType: item.customerType,
                 leaf: true,
               };
             }),
@@ -82,14 +88,16 @@
               ...it,
               buildingId: it.id,
             },
-            'chargeObjList'
+            this.leafApi || 'chargeObjList'
           );
           return {
             ...it,
             children: cList.map((item) => {
               return {
                 ...item,
-                name: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
+                name: item.buildingUnitName
+                  ? `${item.buildingUnitName}-${item.roomNo}${item.customerName ? `（${item.customerName}）` : ''}`
+                  : item.roomNo,
                 chargeObjectName: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
                 leaf: true,
               };
