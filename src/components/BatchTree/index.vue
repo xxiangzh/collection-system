@@ -9,7 +9,7 @@
       :props="props"
       :data="treeData"
       @check-change="(data, checked) => $emit('checkChange', data, checked)"
-      node-key="id"
+      node-key="treeId"
       show-checkbox
     />
     <el-empty description="暂无数据" :image-size="100" v-if="!treeLoading && !treeShow" />
@@ -77,6 +77,7 @@
                 chargeObjectName: item.no,
                 customerId: item.customerId,
                 customerType: item.customerType,
+                treeId: `${item.id}'EXCLUSIVELOT'${item.customerId}${item.customerType}`,
                 leaf: true,
               };
             }),
@@ -99,13 +100,14 @@
                   ? `${item.buildingUnitName}-${item.roomNo}${item.customerName ? `（${item.customerName}）` : ''}`
                   : item.roomNo,
                 chargeObjectName: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
+                treeId: `${item.chargeObjectId}${item.chargeObjectType}${item.customerId}${item.customerType}`,
                 leaf: true,
               };
             }),
           };
         }),
       ]);
-      this.treeData = [{ name: '全部', id: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
+      this.treeData = [{ name: '全部', treeId: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
       this.$nextTick(() => {
         this.treeLoading = false;
         this.treeShow = finalBuildList.length !== 0;
