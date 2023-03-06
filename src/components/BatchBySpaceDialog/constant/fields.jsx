@@ -52,10 +52,44 @@ const PARKLOT_COLUMNS = [
   },
 ]
 
+const RECOIL_SPACE_COLUMNS = [
+  ...SPACE_COLUMNS,
+  {
+    label: '客户名称',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
+]
+
+const RECOIL_PARKLOT_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '车场',
+    prop: 'buildingUnitName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '车位号',
+    prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
+]
+
 export const COLUMNS = {
   building: BUILDING_COLUMNS,
   space: SPACE_COLUMNS,
   parkLot: PARKLOT_COLUMNS,
+  recoilSpace: RECOIL_SPACE_COLUMNS,
+  recoilParkLot: RECOIL_PARKLOT_COLUMNS,
 }
 
 const COMMON_FIELD = [
