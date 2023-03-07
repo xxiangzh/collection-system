@@ -199,6 +199,8 @@
                       return {
                         chargeObjectId: item.chargeObjectId,
                         chargeObjectType: item.chargeObjectType,
+                        customerId: item.customerId,
+                        customerType: item.customerType,
                       };
                     }),
                     projectId: this.updateRow.searchFormData.projectId,
