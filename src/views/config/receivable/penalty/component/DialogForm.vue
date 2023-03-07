@@ -38,6 +38,10 @@
       value: `${i}`,
     };
   }
+  NewDATE.L = {
+    label: `月底最后一天`,
+    value: 'L',
+  };
 
   export default {
     props: {
