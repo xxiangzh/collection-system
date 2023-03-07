@@ -39,14 +39,14 @@
         <elm-table
           border
           ref="leftTable"
-          :columns="leftTable.columns[formData.data.customerType]"
+          :columns="leftTable.columns[leftColumns[formData.data.customerType] || formData.data.customerType]"
           :data="leftTable.tableData"
           :highlight-current-row="false"
           :total="leftTable.total"
           :listQuery.sync="params"
           :queryParams="GLOBAL.queryField"
           @pageChange="getLeftTable"
-          row-key="id"
+          row-key="rowKey"
           :background="false"
           :pager-count="5"
           layout="sizes, prev, pager, next"
@@ -143,6 +143,14 @@
       sumUpFields: {
         type: Array,
       },
+      getLeftApi: {
+        type: Object,
+        default: () => ({}),
+      },
+      leftColumns: {
+        type: Object,
+        default: () => ({}),
+      },
     },
     components: {
       VxeTableTemplate,
@@ -184,6 +192,7 @@
           loading: false,
           columns: COLUMNS,
           tableData: [],
+          selectionRows: [],
         },
         rightTableData: [],
         submitLoading: false,
@@ -193,7 +202,7 @@
       query: {
         handler(val) {
           const isGet = this.isGetRightTable && this.query[`${this.formData.data.customerType}IdList`].length !== 0;
-          this.$emit('getRightTable', isGet ? val : false);
+          this.$emit('getRightTable', isGet ? val : false, this.leftTable.selectionRows, this.formData.data.customerType);
           this.isGetRightTable = true;
         },
         deep: true,
@@ -213,6 +222,7 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       handleSelectionChange(rows) {
+        this.leftTable.selectionRows = rows;
         this.checkedKeysLength = rows.length;
         const curIdList = `${this.formData.data.customerType}IdList`;
         Object.keys(this.query).forEach((key) => {
@@ -264,16 +274,24 @@
                   buildingId: this.formData.data.buildingId,
                   roomNo: this.formData.data.roomNo,
                   isExcludeParkLot: true,
+                  isCancel: false,
                 };
           const { data: tableData } = await Api.fetch(
             {
               ...this.params,
               ..._form,
+              chargeObjectType: this.formData.data.customerType === 'parkLot' ? 'EXCLUSIVELOT' : '',
               projectId: useProject().projectId,
             },
-            this.formData.data.customerType
+            this.getLeftApi?.[this.formData.data.customerType] || this.formData.data.customerType
           );
-          this.leftTable.tableData = tableData?.records || [];
+          this.leftTable.tableData =
+            tableData?.records.map((i) => ({
+              rowKey: this.getLeftApi?.[this.formData.data.customerType]
+                ? `${i.chargeObjectId}${i.chargeObjectType}${i.customerId}${i.customerType}`
+                : i.id,
+              ...i,
+            })) || [];
           this.leftTable.total = tableData?.total || 0;
           this.leftTable.loading = false;
         } catch (error) {

@@ -9,6 +9,14 @@
     @onSubmit="onBatchSubmit"
     :orderBuzCode="'01'"
     :sumUpFields="['amount']"
+    :getLeftApi="{
+      space: 'recoilSpace',
+      parkLot: 'recoilParkLot',
+    }"
+    :leftColumns="{
+      space: 'recoilSpace',
+      parkLot: 'recoilParkLot',
+    }"
     ref="dialog"
   />
 </template>
@@ -85,12 +93,24 @@
       };
     },
     methods: {
-      async getRightTable(value) {
+      async getRightTable(value, selectionRows, customerType) {
         if (value) {
           try {
             this.rightTable.loading = true;
             this.tableMap = new Map();
-            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'getRecoil');
+            const _form =
+              customerType !== 'building'
+                ? {
+                    productIdList: value.productIdList,
+                    chargeObjectInfoList: selectionRows.map((i) => ({
+                      chargeObjectId: i.chargeObjectId,
+                      chargeObjectType: i.chargeObjectType,
+                      customerId: i.customerId,
+                      customerType: i.customerType,
+                    })),
+                  }
+                : value;
+            const { data } = await Api.baseApi({ ..._form, projectId: this.dialogData.data.projectId }, 'getRecoil');
             this.rightTable.tableData = data.map((i) => {
               const newItem = {
                 ...i,

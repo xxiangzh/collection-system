@@ -5,6 +5,7 @@ const { base } = service;
 
 const urls = {
   chargeObjList: 'fee/product/relation/room/list',
+  chargeobjectlist: `fee/product/relation/chargeobject/list`,
 };
 
 export default {

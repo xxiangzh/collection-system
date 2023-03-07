@@ -7,6 +7,8 @@ const urls = {
   building: `${base}/fee/product/relation/building/page`,
   space: `${base}/fee/product/relation/room/page`,
   parkLot: `${core}/spc/parklot/page`,
+  recoilSpace: `${base}/fee/product/relation/chargeobject/page`,
+  recoilParkLot: `${base}/fee/product/relation/chargeobject/page`,
 };
 
 export default {

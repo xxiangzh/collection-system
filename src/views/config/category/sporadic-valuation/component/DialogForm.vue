@@ -203,24 +203,26 @@
         // 返回的ladderPrice未字符串格式
         const { isEdit, valuationType, unitPriceList, ladderPrice } = this.updateRow;
         if (isEdit) {
+          // 编辑
           this.formData.data = {
             ...this.formData.data,
             ...this.updateRow,
             unitPriceList: unitPriceList && unitPriceList.length ? unitPriceList : this.formData.data.unitPriceList,
             ladderPrice: valuationType === 'LADDER' ? JSON.parse(ladderPrice) : ladderPrice,
           };
+        } else {
+          // 新增
+          this.unitDefault = Object.values(this.selectList.unitList)[0].value;
+          this.formData.data.unit = this.unitDefault;
+          if (this.formData.data.unitPriceList && this.formData.data.unitPriceList.length) {
+            this.formData.data.unitPriceList[0].type = this.unitDefault;
+          }
         }
 
         this.selectList = { ...this.selectList, ...this.listTypeInfo };
 
         // 解决重新进入显示阶梯图bug
         this.changeItemShow(this.formData.data.valuationType, FORM_FIELD_LIST);
-
-        this.unitDefault = Object.values(this.selectList.unitList)[0].value;
-        this.formData.data.unit = this.unitDefault;
-        if (this.formData.data.unitPriceList && this.formData.data.unitPriceList.length) {
-          this.formData.data.unitPriceList[0].type = this.unitDefault;
-        }
 
         this.selectList.productList = await getProductList({
           categoryId: this.formData.data.categoryId,
