@@ -1,9 +1,6 @@
 <template>
-  <div
-    style="max-height: 336px; overflow: auto; min-height: 60px; border: 1px solid #ddd; padding: 15px 0"
-    v-loading="treeLoading"
-  >
-    <el-tree
+  <div style="max-height: 336px; min-height: 60px; border: 1px solid #ddd; padding: 15px 0" v-loading="treeLoading">
+    <el-virtual-tree
       v-show="!treeLoading && treeShow"
       ref="chargeObjTree"
       :props="props"
@@ -11,16 +8,21 @@
       @check-change="(data, checked) => $emit('checkChange', data, checked)"
       node-key="treeId"
       show-checkbox
-    />
+      height="300px"
+    ></el-virtual-tree>
     <el-empty description="暂无数据" :image-size="100" v-if="!treeLoading && !treeShow" />
   </div>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
+  import ElVirtualTree from '../ElVirtualTree';
   import Api from './service/api';
 
   export default {
+    components: {
+      ElVirtualTree,
+    },
     props: {
       updateRow: {
         type: Object,
@@ -68,6 +70,7 @@
 
           return {
             ...it,
+            treeId: it.id,
             children: parklotList.map((item) => {
               return {
                 ...item,
@@ -93,6 +96,7 @@
           );
           return {
             ...it,
+            treeId: it.id,
             children: cList.map((item) => {
               return {
                 ...item,
