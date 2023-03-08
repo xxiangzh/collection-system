@@ -392,7 +392,19 @@
             'feeProductDetail'
           );
           this.$set(row, 'meters', data.meters);
-          this.$set(row, 'magnification', data.meters?.length === 0 ? (row.magnification ? row.magnification : 1) : '');
+          this.$set(
+            row,
+            'magnification',
+            data?.meters
+              ? data.meters?.length === 0
+                ? row.magnification
+                  ? row.magnification
+                  : 1
+                : ''
+              : row.magnification
+              ? row.magnification
+              : 1
+          );
         } else {
           this.$set(row, 'magnification', '');
         }
