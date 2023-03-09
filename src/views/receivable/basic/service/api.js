@@ -27,7 +27,6 @@ const urls = {
   wholeCreate: 'receivable/whole/create',
   batchCreate: 'receivable/batch-create',
   handworkInput: 'meter/house/reading/handwork/input',
-  missing: 'receivable/overview/normal/missing',
   paymentNoticePreview: 'receivable/overview/normal/paymentnoticepreview',
   paymentNoticeGenerate: 'receivable/overview/normal/paymentnoticegenerate',
   paymentNoticePush: 'receivable/overview/normal/paymentnoticepush',
