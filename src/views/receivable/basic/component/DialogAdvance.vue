@@ -407,6 +407,7 @@
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
         (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
       );
+      console.log(this.listTypeInfoList.chargeObjList);
     },
     methods: {
       ...mapActions('table', ['getTableData']),
