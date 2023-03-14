@@ -212,7 +212,7 @@
           };
         } else {
           // 新增
-          this.unitDefault = Object.values(this.selectList.unitList)[0].value;
+          this.unitDefault = Object.values(this.listTypeInfo.unitList)[0].value;
           this.formData.data.unit = this.unitDefault;
           if (this.formData.data.unitPriceList && this.formData.data.unitPriceList.length) {
             this.formData.data.unitPriceList[0].type = this.unitDefault;
