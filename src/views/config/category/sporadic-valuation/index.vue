@@ -48,6 +48,7 @@
           enableList: OR,
           valuationTypeList: {},
           priceList: {},
+          unitList: {},
         },
       };
     },
