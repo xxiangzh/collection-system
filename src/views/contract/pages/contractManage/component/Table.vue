@@ -150,7 +150,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 420,
+            width: 270,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -236,15 +236,8 @@
                   </el-button>
                 ),
               };
-              const dataRecBtn = {
-                rec: (
-                  <el-button type="text" size="medium" on-click={() => this.dataRec(row)}>
-                    数据迁移生成应收测试
-                  </el-button>
-                ),
-              };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(h, { ...dataRecBtn, ...BTN_ARR }, ['rec', ...SHOW_BTN_ARR], 6);
+              return this.TableHandleMore(h, { ...BTN_ARR }, ['rec', ...SHOW_BTN_ARR], 6);
             },
           },
         ],
