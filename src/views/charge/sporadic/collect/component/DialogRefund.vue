@@ -556,14 +556,17 @@
                           chargeSerialNo: this.updateRow.no,
                           projectId: this.updateRow.projectId,
                           details: this.dealRefundAmountItem(this.form.productDetails, this.refundAmount),
-                          deductProductDetails: this.selectProductArrears.map((tem) => {
-                            return {
-                              deductAmount: tem.deductAmount,
-                              productId: tem.productId,
-                              productName: tem.productName,
-                              remark: tem.remark,
-                            };
-                          }),
+                          deductProductDetails:
+                            refundType === 'REFUND'
+                              ? []
+                              : this.selectProductArrears.map((tem) => {
+                                  return {
+                                    deductAmount: tem.deductAmount,
+                                    productId: tem.productId,
+                                    productName: tem.productName,
+                                    remark: tem.remark,
+                                  };
+                                }),
                           refundAmount,
                           refundType,
                           refundWay,
