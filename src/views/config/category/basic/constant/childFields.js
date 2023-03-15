@@ -166,6 +166,16 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '无欠费账单是否展示',
+    value: 'isShowSettledBill',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '关联仪表',
     value: 'isEnergy',
     type: 'slot',
@@ -223,6 +233,19 @@ export const FIELD_LIST = [
     },
     show: false,
     required: true,
+  },
+  {
+    label: '计量精度',
+    value: 'fromUsagePrecision',
+    type: 'select',
+    list: 'fromUsagePrecisionList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
     el: {
       clearable: true,
     },
@@ -253,6 +276,18 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '单价自动调整',
+    value: 'priceAutoAdjust',
+    type: 'slot',
+    slotType: 'input',
+    className: 'form-col-start-1',
+    show: false,
+    el: {
+      placeholder: '请输入调整单价',
+      'v-inputLimit': { limit: 5, type: '+', min: 0 },
+    },
+  },
+  {
     label: '计费单价',
     value: 'ladderPriceNum',
     type: 'input',
@@ -263,6 +298,18 @@ export const FIELD_LIST = [
       clearable: true,
       disabled: true,
     },
+  },
+  {
+    label: '计价精度',
+    value: 'moneyUnit',
+    type: 'select',
+    list: 'moneyUnitList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    required: true,
   },
   {
     label: '计费比例',
@@ -284,5 +331,35 @@ export const FIELD_LIST = [
     type: 'slot',
     className: 'form-col-start-1',
     required: true,
+  },
+  {
+    label: '收费月份',
+    value: 'monthType',
+    type: 'select',
+    list: 'monthTypeList',
+    className: 'form-col-start-1',
+    event: 'monthType',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    required: true,
+  },
+  {
+    label: '指定月份',
+    value: 'generateFeeMonthList',
+    type: 'select',
+    list: 'monthList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+      multiple: true,
+    },
   },
 ];

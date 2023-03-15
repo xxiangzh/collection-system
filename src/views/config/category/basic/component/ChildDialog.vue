@@ -16,7 +16,7 @@
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
-      label-width="140px"
+      label-width="150px"
       class="form-col-2"
       :disabled="disabled"
     >
@@ -31,21 +31,29 @@
         >
       </template>
       <template
-        v-for="{ key, slotName } in ['isCollection', 'isAdjust', 'isLadderPrice'].map((i) => {
-          return { key: i, slotName: `form-${i}` };
-        })"
+        v-for="{ key, slotName } in ['isCollection', 'isAdjust', 'isLadderPrice', 'isShowSettledBill', 'priceAutoAdjust'].map(
+          (i) => {
+            return { key: i, slotName: `form-${i}` };
+          }
+        )"
         #[slotName]
       >
         <div :key="key">
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form[key]" :label="i.value">{{
-            i.label
-          }}</el-radio>
+          <template v-if="getItemFromList(key).slotType === 'input'">
+            <el-input
+              :key="key"
+              v-model="form[key]"
+              v-inputLimit="getItemFromList(key).el['v-inputLimit']"
+              v-bind="getItemFromList(key).el"
+            />
+          </template>
+          <template v-else>
+            <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form[key]" :label="i.value">{{
+              i.label
+            }}</el-radio>
+          </template>
         </div>
       </template>
-
-      <!-- <template v-slot:form-price>
-        <el-input v-model.number="form.price" placeholder="请输入计费单价" :style="{ width: '240px' }" />
-      </template> -->
       <template v-slot:form-penaltyRatio>
         <div class="percent-input">
           <el-input-number
@@ -87,7 +95,7 @@
             :precision="0"
             :min="0"
           />
-          <div style="margin: 0 10px">度/吨</div>
+          <div style="margin-left: 10px">度/吨</div>
         </div>
       </template>
     </elm-form>
@@ -143,6 +151,13 @@
           orList: OR,
           fromProductList: [],
           meterTypeList: [],
+          fromUsagePrecisionList: [],
+          moneyUnitList: [],
+          monthTypeList: [
+            { label: '全部月份', value: 'all' },
+            { label: '指定月份', value: 'specify' },
+          ],
+          monthList: [],
         },
         form: {
           categoryId: '',
@@ -168,6 +183,12 @@
           fromProductId: '',
           fromCalculateRatio: 1,
           meterType: '',
+          isShowSettledBill: false,
+          fromUsagePrecision: '',
+          moneyUnit: 'YUAN',
+          priceAutoAdjust: 0,
+          monthType: 'all',
+          generateFeeMonthList: [],
         },
         formData: {
           ref: 'form',
@@ -197,6 +218,12 @@
       this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
       this.invoiceToggleStatus(this.form.isInvoice);
+
+      if (this.updateRow?.isEdit) {
+        this.form.monthType =
+          this.form.generateFeeMonthList === this.listTypeInfo.monthList.map((i) => i.value) ? 'all' : 'specify';
+      }
+      this.getItemFromList('generateFeeMonthList').show = this.form.monthType === 'specify';
     },
     watch: {
       isLadderShow: {
@@ -209,21 +236,25 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getList() {
-        const [fromProductList, unitList, taxRateList, taxCodeList, meterTypeList] = await Promise.all([
-          this.getSelectData({
-            apiName: 'normalProductList',
-            params: { projectId: useProject().projectId, isEnergy: 1, feeRuleId: 4 },
-          }),
-          useDictionary('CSTUT'),
-          useDictionary('TAXPOINT'),
-          useDictionary('TAXCODE'),
-          useDictionary('METTP'),
-        ]);
+        for (let i = 1; i < 13; i++) {
+          this.listTypeInfo.monthList.push({ label: `${i}月`, value: i });
+        }
+        const [fromProductList, unitList, taxRateList, taxCodeList, meterTypeList, fromUsagePrecisionList, moneyUnitList] =
+          await Promise.all([
+            this.getSelectData({
+              apiName: 'normalProductList',
+              params: { projectId: useProject().projectId, isEnergy: 1, feeRuleId: 4 },
+            }),
+            useDictionary('CSTUT'),
+            useDictionary('TAXPOINT'),
+            useDictionary('TAXCODE'),
+            useDictionary('METTP'),
+            useDictionary('PRECISION'),
+            useDictionary('MONEYUNIT'),
+          ]);
         this.listTypeInfo.fromProductList = Object.values(fromProductList).filter((i) => i.value !== this.updateRow.productId);
-        this.listTypeInfo.unitList = unitList;
-        this.listTypeInfo.taxRateList = taxRateList;
         this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
-        this.listTypeInfo.meterTypeList = meterTypeList;
+        this.listTypeInfo = { ...this.listTypeInfo, unitList, taxRateList, meterTypeList, fromUsagePrecisionList, moneyUnitList };
       },
       /**
        * @handleEvent 处理表单change事件
@@ -241,6 +272,10 @@
                 this.form[ev] = Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`);
               });
             }
+            break;
+          case 'monthType':
+            this.getItemFromList('generateFeeMonthList').show = value === 'specify';
+            this.form.generateFeeMonthList = value === 'specify' ? [] : this.listTypeInfo.monthList.map((i) => i.value);
             break;
           default:
             break;
@@ -289,6 +324,8 @@
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
+        this.getItemFromList('fromUsagePrecision').show = val === 8;
+        this.getItemFromList('priceAutoAdjust').show = val === 1;
         this.form.isLadderPrice = this.updateRow?.isEdit ? this.form.isLadderPrice : val === 4 || val === 8;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
@@ -303,6 +340,10 @@
               ? 1
               : this.updateRow.fromCalculateRatio
             : 1;
+        this.form.fromUsagePrecision = this.updateRow?.isEdit
+          ? this.form.fromUsagePrecision
+          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
+        this.form.priceAutoAdjust = this.updateRow?.isEdit ? this.form.priceAutoAdjust : 0;
       },
 
       // 通过value查询数组对象中的指定对象
