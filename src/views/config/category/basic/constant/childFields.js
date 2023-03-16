@@ -334,11 +334,11 @@ export const FIELD_LIST = [
   },
   {
     label: '收费月份',
-    value: 'monthType',
+    value: 'isAllMonth',
     type: 'select',
-    list: 'monthTypeList',
+    list: 'isAllMonthList',
     className: 'form-col-start-1',
-    event: 'monthType',
+    event: 'isAllMonth',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -351,6 +351,7 @@ export const FIELD_LIST = [
     type: 'select',
     list: 'monthList',
     className: 'form-col-start-1',
+    event: 'generateFeeMonthList',
     defaultProps: {
       label: 'label',
       value: 'value',

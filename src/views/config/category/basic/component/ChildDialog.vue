@@ -153,9 +153,9 @@
           meterTypeList: [],
           fromUsagePrecisionList: [],
           moneyUnitList: [],
-          monthTypeList: [
-            { label: '全部月份', value: 'all' },
-            { label: '指定月份', value: 'specify' },
+          isAllMonthList: [
+            { label: '全部月份', value: true },
+            { label: '指定月份', value: false },
           ],
           monthList: [],
         },
@@ -187,7 +187,7 @@
           fromUsagePrecision: '',
           moneyUnit: 'YUAN',
           priceAutoAdjust: 0,
-          monthType: 'all',
+          isAllMonth: true,
           generateFeeMonthList: [],
         },
         formData: {
@@ -218,12 +218,7 @@
       this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
       this.invoiceToggleStatus(this.form.isInvoice);
-
-      if (this.updateRow?.isEdit) {
-        this.form.monthType =
-          this.form.generateFeeMonthList === this.listTypeInfo.monthList.map((i) => i.value) ? 'all' : 'specify';
-      }
-      this.getItemFromList('generateFeeMonthList').show = this.form.monthType === 'specify';
+      this.showMonthList();
     },
     watch: {
       isLadderShow: {
@@ -273,9 +268,12 @@
               });
             }
             break;
-          case 'monthType':
-            this.getItemFromList('generateFeeMonthList').show = value === 'specify';
-            this.form.generateFeeMonthList = value === 'specify' ? [] : this.listTypeInfo.monthList.map((i) => i.value);
+          case 'isAllMonth':
+            this.getItemFromList('generateFeeMonthList').show = !value;
+            this.form.generateFeeMonthList = value ? this.listTypeInfo.monthList.map((i) => i.value) : [];
+            break;
+          case 'generateFeeMonthList':
+            this.form.generateFeeMonthList = value.sort((a, b) => a - b);
             break;
           default:
             break;
@@ -344,6 +342,7 @@
           ? this.form.fromUsagePrecision
           : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
         this.form.priceAutoAdjust = this.updateRow?.isEdit ? this.form.priceAutoAdjust : 0;
+        this.showMonthList();
       },
 
       // 通过value查询数组对象中的指定对象
@@ -386,6 +385,13 @@
         showList.forEach((item) => {
           this.form[item] = undefined;
           this.getItemFromList(item).show = val;
+        });
+      },
+      showMonthList() {
+        // 指定月份显示重置，避免样式重叠
+        this.getItemFromList('generateFeeMonthList').show = false;
+        this.$nextTick(() => {
+          this.getItemFromList('generateFeeMonthList').show = !this.form.isAllMonth;
         });
       },
     },
