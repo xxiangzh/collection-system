@@ -285,6 +285,7 @@ export const FIELD_LIST = [
     el: {
       placeholder: '请输入调整单价',
       'v-inputLimit': { limit: 5, type: '+', min: 0 },
+      append: '* 楼层',
     },
   },
   {

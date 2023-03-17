@@ -45,7 +45,9 @@
               v-model="form[key]"
               v-inputLimit="getItemFromList(key).el['v-inputLimit']"
               v-bind="getItemFromList(key).el"
-            />
+            >
+              <template v-if="getItemFromList(key).el.append" slot="append">{{ getItemFromList(key).el.append }}</template>
+            </el-input>
           </template>
           <template v-else>
             <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form[key]" :label="i.value">{{
