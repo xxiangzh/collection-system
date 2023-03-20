@@ -206,10 +206,10 @@
         const curIndex = this.form.chargeProducts.findIndex(
           (item) => `${curItem.id}${curItem.subMeterNo}` === `${item.id}${item.subMeterNo}`
         );
-        this.form.chargeProducts[curIndex] = {
+        this.$set(this.form.chargeProducts, curIndex, {
           ...this.form.chargeProducts[curIndex],
           ...curItem,
-        };
+        });
       },
     },
     async created() {
