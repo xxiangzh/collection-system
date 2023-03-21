@@ -187,7 +187,7 @@
           meterType: '',
           isShowSettledBill: false,
           fromUsagePrecision: '',
-          moneyUnit: 'YUAN',
+          moneyUnit: '0',
           priceAutoAdjust: 0,
           isAllMonth: true,
           generateFeeMonthList: [],
