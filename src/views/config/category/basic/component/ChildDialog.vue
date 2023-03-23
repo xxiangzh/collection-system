@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="860px"
+    width="900px"
     @close="handleClick('cancel')"
     top="20px"
   >
@@ -16,7 +16,7 @@
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
-      label-width="150px"
+      label-width="165px"
       class="form-col-2"
       :disabled="disabled"
     >
