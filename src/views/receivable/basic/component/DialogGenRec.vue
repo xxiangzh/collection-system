@@ -49,7 +49,7 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         value-format="yyyy-MM-dd"
-                        :clearable="true"
+                        :clearable="false"
                         :picker-options="currentMonthPickOption"
                         @change="
                           (val) => {
@@ -79,7 +79,7 @@
                         v-model="form.chargeProducts[index].amountNew"
                         :disabled="form.chargeProducts[index].autoRatio"
                         :min="0"
-                        :precision="form.chargeProducts[index].moneyUnit"
+                        :precision="form.chargeProducts[index].moneyUnit * 1"
                         :controls="false"
                       />
                     </el-form-item>
@@ -96,7 +96,7 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         value-format="yyyy-MM-dd"
-                        :clearable="true"
+                        :clearable="false"
                         :picker-options="currentMonthPickOption"
                         @change="
                           (val) => {
