@@ -185,7 +185,7 @@
           fromProductId: '',
           fromCalculateRatio: 1,
           meterType: '',
-          isShowSettledBill: false,
+          isShowSettledBill: true,
           fromUsagePrecision: '',
           moneyUnit: '0',
           priceAutoAdjust: 0,
