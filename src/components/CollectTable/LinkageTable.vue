@@ -49,11 +49,7 @@
                   <el-button
                     type="text"
                     {...this.directives.basicAdjust}
-                    disabled={Boolean(
-                      row.productPayingAmount / 1 ||
-                        !(row.productPendingAmount / 1) ||
-                        (!commonBtnCode.includes('IS_ADJUST') && !row.isAdjust)
-                    )}
+                    disabled={Boolean(row.productPayingAmount / 1 || (!commonBtnCode.includes('IS_ADJUST') && !row.isAdjust))}
                     onClick={() => this.$emit('action', 'adjust', row)}
                   >
                     调整
