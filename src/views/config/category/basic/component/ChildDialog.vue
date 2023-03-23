@@ -326,7 +326,7 @@
         this.getItemFromList('fromProductId').show = val === 8;
         this.getItemFromList('fromUsagePrecision').show = val === 8;
         this.getItemFromList('priceAutoAdjust').show = val === 1;
-        this.form.isLadderPrice = this.updateRow?.isEdit ? this.form.isLadderPrice : val === 4 || val === 8;
+        this.form.isLadderPrice = val === 4 || val === 8 ? this.form.isLadderPrice : false;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
           : this.updateRow.fromProductId / 1
