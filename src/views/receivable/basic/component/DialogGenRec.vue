@@ -49,7 +49,7 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         value-format="yyyy-MM-dd"
-                        :clearable="false"
+                        :clearable="true"
                         :picker-options="currentMonthPickOption"
                         @change="
                           (val) => {
@@ -96,7 +96,7 @@
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         value-format="yyyy-MM-dd"
-                        :clearable="false"
+                        :clearable="true"
                         :picker-options="currentMonthPickOption"
                         @change="
                           (val) => {
