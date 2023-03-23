@@ -166,7 +166,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '无欠费账单是否展示',
+    label: '无欠费收费项是否展示',
     value: 'isShowSettledBill',
     type: 'slot',
     className: 'form-col-start-1',
