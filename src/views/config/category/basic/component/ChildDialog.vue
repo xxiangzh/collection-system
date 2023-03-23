@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="860px"
+    width="900px"
     @close="handleClick('cancel')"
     top="20px"
   >
@@ -16,7 +16,7 @@
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
-      label-width="150px"
+      label-width="165px"
       class="form-col-2"
       :disabled="disabled"
     >
@@ -326,7 +326,7 @@
         this.getItemFromList('fromProductId').show = val === 8;
         this.getItemFromList('fromUsagePrecision').show = val === 8;
         this.getItemFromList('priceAutoAdjust').show = val === 1;
-        this.form.isLadderPrice = this.updateRow?.isEdit ? this.form.isLadderPrice : val === 4 || val === 8;
+        this.form.isLadderPrice = val === 4 || val === 8 ? this.form.isLadderPrice : false;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
           : this.updateRow.fromProductId / 1

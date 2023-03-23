@@ -79,7 +79,7 @@
                         v-model="form.chargeProducts[index].amountNew"
                         :disabled="form.chargeProducts[index].autoRatio"
                         :min="0"
-                        :precision="form.chargeProducts[index].moneyUnit"
+                        :precision="form.chargeProducts[index].moneyUnit * 1"
                         :controls="false"
                       />
                     </el-form-item>
