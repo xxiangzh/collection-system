@@ -379,6 +379,7 @@
         await this.getFeeRulesList();
         this.isEnergyShowField(val);
         this.form.feeRuleId = '';
+        this.form.isLadderPrice = false;
         this.feeToggleStatus(this.form.feeRuleId);
       },
       // 根据isEnergy来显示对应表单
