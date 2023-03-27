@@ -18,6 +18,7 @@
     >
     </elm-form>
     <span slot="footer" class="dialog-footer">
+      <el-button size="small" @click="handleClick('reset')">重 置</el-button>
       <el-button type="primary" size="small" @click="handleClick('save')">保 存</el-button>
       <el-button size="small" @click="radioVisible = false">取 消</el-button>
     </span>
@@ -87,6 +88,11 @@
                 this.$emit('refreshTable');
                 this.$emit('input', false);
               }
+            });
+            break;
+          case 'reset':
+            Object.keys(this.formData.data).forEach((key) => {
+              this.formData.data[key] = 0;
             });
             break;
           case 'cancel':
