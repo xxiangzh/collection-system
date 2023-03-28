@@ -79,7 +79,7 @@
                         v-model="form.chargeProducts[index].amountNew"
                         :disabled="form.chargeProducts[index].autoRatio"
                         :min="0"
-                        :precision="2"
+                        :precision="form.chargeProducts[index].moneyUnit * 1"
                         :controls="false"
                       />
                     </el-form-item>
@@ -206,10 +206,10 @@
         const curIndex = this.form.chargeProducts.findIndex(
           (item) => `${curItem.id}${curItem.subMeterNo}` === `${item.id}${item.subMeterNo}`
         );
-        this.form.chargeProducts[curIndex] = {
+        this.$set(this.form.chargeProducts, curIndex, {
           ...this.form.chargeProducts[curIndex],
           ...curItem,
-        };
+        });
       },
     },
     async created() {

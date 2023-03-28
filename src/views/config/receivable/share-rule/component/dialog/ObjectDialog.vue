@@ -28,7 +28,7 @@
     </div>
     <div class="operate-button">
       <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
-      <el-button type="primary" @click="setRadio">设置自动系数</el-button>
+      <el-button type="primary" @click="setRadio" v-if="updateRow.shareRuleType === 'WEIGHT'">设置自动系数</el-button>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -133,12 +133,14 @@
           if (!val) return;
           this.columns = [...columnsObj.COLUMNS];
           switch (val) {
-            // case 'HOUSE': // 按户分摊"
-            // case 'WEIGHT': // 按系数分摊
-            //   this.columns = [...columnsObj.COLUMNS];
-            //   break;
+            case 'HOUSE': // 按户分摊"
+              // case 'WEIGHT': // 按系数分摊
+              //   this.columns = [...columnsObj.COLUMNS];
+              this.columnsFilter();
+              break;
 
             case 'AREA': // 按面积分摊
+              this.columnsFilter();
               const areaItem = {
                 label: '建筑面积',
                 prop: 'buildArea',
@@ -147,6 +149,7 @@
               this.columns.splice(3, 0, areaItem);
               break;
             case 'METER_USAGE': // 按户表用量分摊
+              this.columnsFilter();
               const useAgeItem = {
                 label: '用量',
                 prop: 'useQuantity',
@@ -182,6 +185,9 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      columnsFilter() {
+        this.columns = columnsObj.COLUMNS.filter((i) => !['分摊系数', '自动系数', '手动系数', '复合系数'].includes(i.label));
+      },
       async init() {
         this.formData.data = {
           ...this.formData.data,

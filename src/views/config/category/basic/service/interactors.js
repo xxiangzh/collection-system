@@ -36,7 +36,7 @@ export async function saveChild(form) {
     await Api.baseApi({ ...formTranslators(form) }, 'editChild');
     Message.success('修改成功');
   } else {
-    await Api.baseApi(formTranslators(form), 'addChild');
+    await Api.baseApi({ ...formTranslators(form), isFromNormal: true }, 'addChild');
     Message.success('新增成功');
   }
   await getChildTable(form, form.resolve);

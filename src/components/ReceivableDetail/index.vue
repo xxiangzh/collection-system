@@ -295,14 +295,15 @@
         this.amountTotalPending = 0;
         this.inputTotal = 0;
         this.$refs.collectTableRef.initFlag = false;
-        const { data } = await Api.baseApi(
-          {
-            ...this.dialogData.data,
-            ...params,
-            businessCode: businessCodeList[this.dialogData.type],
-          },
-          this.dialogData.type
-        );
+        const obj = {
+          ...this.dialogData.data,
+          ...params,
+          businessCode: businessCodeList[this.dialogData.type],
+        };
+        if (this.dialogData.type === 'basicDetail') {
+          obj.showSettled = true;
+        }
+        const { data } = await Api.baseApi(obj, this.dialogData.type);
         this.dData = { ...this.dialogData.data, ...data };
 
         this.tableData = data.billDetails.map((i) => {

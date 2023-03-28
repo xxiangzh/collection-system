@@ -289,4 +289,14 @@ export default {
     state: 'penalRuleEnums',
     option: {},
   },
+  PRECISION: {
+    commit: 'SET_PRECISION_ENUMS',
+    state: 'precisionEnums',
+    option: {},
+  },
+  MONEYUNIT: {
+    commit: 'SET_MONEYUNIT_ENUMS',
+    state: 'moneyunitEnums',
+    option: {},
+  },
 };
