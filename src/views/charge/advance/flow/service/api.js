@@ -4,8 +4,8 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  cancelCheck: 'chr/charge/cancelCheck',
-  check: 'chr/charge/check',
+  // cancelCheck: 'chr/charge/cancelCheck',
+  // check: 'chr/charge/check',
   redHedge: 'chr/charge/redHedge',
   advanceDetails: 'chr/charge/getAdvanceDetails',
 };
