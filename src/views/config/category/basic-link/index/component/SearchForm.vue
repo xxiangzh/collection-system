@@ -6,6 +6,7 @@
   import { mapActions } from 'vuex';
   import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchFormPrefix',
@@ -16,6 +17,7 @@
       return {
         listTypeInfo: {
           linkObjectList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -52,6 +54,20 @@
               value: 'customerName',
               type: 'input',
               hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },

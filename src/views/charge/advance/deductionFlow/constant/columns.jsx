@@ -1,3 +1,5 @@
+import { customerStatusList } from '@/enums/commonEnum';
+
 export const COLUMNS = [
   {
     label: '物业项目',
@@ -13,6 +15,11 @@ export const COLUMNS = [
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
+  },
+  {
+    label: '客户状态',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
   {
     label: '账户类型',

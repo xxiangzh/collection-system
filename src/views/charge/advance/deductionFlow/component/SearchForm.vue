@@ -8,11 +8,15 @@
 </template>
 
 <script>
+  import { customerStatusList } from '@/enums/commonEnum';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          customerStatusList,
+        },
         formData: {
           ref: null,
           data: {},
@@ -46,6 +50,20 @@
                 clearable: true,
                 type: 'month',
                 valueFormat: 'yyyy-MM',
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],

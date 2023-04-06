@@ -1,4 +1,5 @@
 // import { formatTime } from '@/utils/util.js';
+import { customerStatusList } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -32,6 +33,12 @@ export default {
       prop: 'customerName',
       minWidth: 130,
       showOverflowTooltip: true,
+    },
+    {
+      label: '客户状态',
+      width: 120,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
     },
     {
       label: '缴费通知单号',

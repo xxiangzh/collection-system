@@ -53,6 +53,20 @@ export const FIELD_LIST = [
       'value-format': 'yyyy-MM',
     },
   },
+  {
+    label: '客户状态',
+    value: 'customerStatus',
+    type: 'select',
+    list: 'customerStatusList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   type: 'button',
   //   className: 'form-item--btns',

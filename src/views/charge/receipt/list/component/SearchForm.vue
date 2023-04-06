@@ -13,6 +13,7 @@
   import { mapActions } from 'vuex';
   import { RECEIPT_STATUS } from '../constant/index';
   import { useProject } from '@/hooks/event/useProject';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -21,6 +22,7 @@
         listTypeInfo: {
           receiptList: RECEIPT_STATUS,
           buildingsList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -87,6 +89,20 @@
               el: {
                 clearable: true,
                 filtable: true,
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],
