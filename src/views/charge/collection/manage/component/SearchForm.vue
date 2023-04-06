@@ -36,14 +36,6 @@
                 placeholder: '请输入楼栋单元/房间号',
               },
             },
-            // {
-            //   label: '客户名称',
-            //   value: 'customerName',
-            //   type: 'input',
-            //   el: {
-            //     clearable: true,
-            //   },
-            // },
             {
               label: '托收月份',
               value: 'collectionMonth',
@@ -67,6 +59,15 @@
               el: {
                 clearable: true,
                 filterable: true,
+              },
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
               },
             },
             {
