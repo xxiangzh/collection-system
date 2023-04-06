@@ -32,7 +32,8 @@
         this.isHidden = false;
         for (const i of this.data) {
           if (i.hidden) {
-            i.className = '';
+            const className = i.className.replace(' isShow', '');
+            i.className = className;
           }
         }
         this.$emit('getFormFields', [...this.data]);
@@ -45,7 +46,7 @@
         for (const i of this.data) {
           if (i.hidden) {
             hiddens.push(i.hidden);
-            i.className = 'isShow';
+            i.className = `${i.className} isShow`;
           }
         }
         this.disabled = !hiddens.length;
