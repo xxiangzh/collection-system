@@ -22,6 +22,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_LOG, COLUMNS_DETAIL } from './constant/columns';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageOperation from './component/Operation.vue';
@@ -63,6 +64,7 @@
             },
           ], // 状态
           feeList: [], // 收费项
+          customerStatusList,
           buildingsList: [],
         },
         formData: {
