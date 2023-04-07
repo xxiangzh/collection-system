@@ -178,6 +178,11 @@ export default {
               查看收据
             </el-button>
           ),
+          transferOtherRoom: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'transferOtherRoom', row)}>
+              转其他房间
+            </el-button>
+          ),
           update: (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
