@@ -38,6 +38,12 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
+      label: '楼栋单元',
+      prop: 'buildingName',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
+    },
+    {
       label: '客户名称',
       minWidth: '130',
       showOverflowTooltip: true,

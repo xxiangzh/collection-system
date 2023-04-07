@@ -57,6 +57,11 @@
             render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
           {
+            label: '楼栋单元',
+            prop: 'buildingName',
+            showOverflowTooltip: true,
+          },
+          {
             label: '业主名称',
             prop: 'ownerName',
             minWidth: 100,

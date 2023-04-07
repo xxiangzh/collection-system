@@ -22,6 +22,7 @@
   // js
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
 
@@ -64,10 +65,13 @@
         listTypeInfo: {
           paywayList: [], // 支付渠道
           approveList: [], // 审批状态
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },
@@ -139,11 +143,18 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.paywayList = await this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [paywayList, buildingsList, approveList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+          useDictionary('APPRST'),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
       },
       handleEvent(ev, val) {
         switch (ev) {

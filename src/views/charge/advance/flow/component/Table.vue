@@ -52,6 +52,7 @@
             label: '账户类型',
             prop: 'productNames',
             showOverflowTooltip: true,
+            minWidth: '120px',
             render: (h, { row }) => {
               return (
                 <el-button type="text" size="medium" on-click={() => this.$emit('action', 'product', row)}>

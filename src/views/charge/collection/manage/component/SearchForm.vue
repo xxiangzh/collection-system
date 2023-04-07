@@ -6,6 +6,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { customerStatusList } from '@/enums/commonEnum';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
@@ -15,6 +16,7 @@
           collectionStatusList: [],
           collectionOrgList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
@@ -25,8 +27,25 @@
             collectionOrg: '',
             collectionMonth: '',
             contractStatus: 'SIGNED',
+            buildingIdList: [],
           },
           fieldList: [
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '计费对象',
               value: 'chargeObjectName',
@@ -40,6 +59,7 @@
               label: '托收月份',
               value: 'collectionMonth',
               type: 'date',
+              hidden: true,
               el: {
                 clearable: true,
                 type: 'month',
@@ -108,8 +128,15 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
+        const [collectionStatusList, buildingsList] = await Promise.all([
+          useDictionary('CLLTST'),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+        ]);
         // this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
-        this.listTypeInfo.collectionStatusList = await useDictionary('CLLTST');
+        this.listTypeInfo = { ...this.listTypeInfo, collectionStatusList, buildingsList };
       },
     },
   };

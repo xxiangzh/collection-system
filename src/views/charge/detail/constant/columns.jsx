@@ -36,6 +36,13 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '楼栋单元',
+      prop: 'buildingName',
+      minWidth: '120px',
+      render: (h, { row }) => <span>{row.buildingName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
       label: '客户名称',
       prop: 'customerName',
       minWidth: '120px',

@@ -25,6 +25,14 @@ export default {
       prop: 'roomFullName',
       fixed: 'left',
       minWidth: '120px',
+      render: (h, { row }) => <span>{row.roomFullName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '楼栋单元',
+      minWidth: '130px',
+      prop: 'buildingName',
+      render: (h, { row }) => <span>{row.buildingName ?? '-'}</span>,
       showOverflowTooltip: true,
     },
     {

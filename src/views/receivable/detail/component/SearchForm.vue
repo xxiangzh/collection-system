@@ -21,6 +21,7 @@
         listTypeInfo: {
           feeList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
@@ -29,8 +30,25 @@
             customerName: '',
             ownerName: '',
             customerStatus: '',
+            buildingIdList: [],
           },
           fieldList: [
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '客户名称',
               value: 'customerName',
@@ -44,6 +62,7 @@
               label: '计费对象',
               value: 'roomNo',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
               },
@@ -105,6 +124,7 @@
       ...mapActions('selects', ['getSelectData']),
       async init() {
         this.getFeeList(useProject().projectId);
+        this.getBuildingsList(useProject().projectId);
       },
       async handleEvent(ev, val) {
         switch (ev) {
@@ -118,6 +138,12 @@
       async getFeeList(val) {
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'productList',
+          params: { projectId: val },
+        });
+      },
+      async getBuildingsList(val) {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
           params: { projectId: val },
         });
       },

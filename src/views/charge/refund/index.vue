@@ -26,6 +26,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/fields';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
@@ -55,10 +56,13 @@
           refundWayList: {},
           businessTypeList: { ...collectionTypes, ...parkCollectionTypes },
           approveList: [], // 审核状态
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },
@@ -223,9 +227,15 @@
 
       /* ---------------------- searchform 方法 ---------------------*/
       async getSelect() {
-        // 确认状态
-        this.listTypeInfo.refundWayList = await useDictionary('RFDWY');
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [refundWayList, approveList, buildingsList] = await Promise.all([
+          useDictionary('RFDWY'),
+          useDictionary('APPRST'),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList, buildingsList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

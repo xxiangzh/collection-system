@@ -12,21 +12,31 @@ export const COLUMNS = [
     prop: 'projectName',
     showOverflowTooltip: true,
     fixed: 'left',
+    minWidth: '120px',
   },
   {
     label: '预收类型',
     prop: 'advanceTypeText',
     showOverflowTooltip: true,
+    minWidth: '120px',
   },
   {
     label: '计费对象',
     prop: 'chargeObjectName',
     showOverflowTooltip: true,
+    minWidth: '120px',
+  },
+  {
+    label: '楼栋单元',
+    prop: 'buildingName',
+    showOverflowTooltip: true,
+    minWidth: '120px',
   },
   {
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
+    minWidth: '120px',
   },
   {
     label: '客户状态',

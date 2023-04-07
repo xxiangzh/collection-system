@@ -10,6 +10,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { customerStatusList } from '@/enums/commonEnum';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
@@ -18,11 +19,30 @@
         listTypeInfo: {
           paywayList: {},
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+          },
           fieldList: [
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '计费对象',
               value: 'chargeObjectName',
@@ -36,6 +56,7 @@
               label: '收款时间',
               value: 'chargeTime',
               type: 'date',
+              hidden: true,
               event: 'chargeTime',
               el: {
                 clearable: true,
@@ -87,10 +108,17 @@
       };
     },
     async created() {
-      this.listTypeInfo.paywayList = await this.getSelectData({
-        apiName: 'paywayList',
-        alias: { label: 'name', value: 'code' },
-      });
+      const [paywayList, buildingsList] = await Promise.all([
+        this.getSelectData({
+          apiName: 'paywayList',
+          alias: { label: 'name', value: 'code' },
+        }),
+        this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: useProject().projectId },
+        }),
+      ]);
+      this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList };
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

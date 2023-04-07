@@ -22,7 +22,6 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_LOG, COLUMNS_DETAIL } from './constant/columns';
-  import { customerStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageOperation from './component/Operation.vue';
@@ -64,12 +63,13 @@
             },
           ], // 状态
           feeList: [], // 收费项
-          customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
           data: {
             receivableMonthStartAndEnd: null,
+            buildingIdList: [],
           },
           rules: {},
           btnList: [
@@ -158,10 +158,17 @@
 
       // 获取下拉框数据
       async getSelect(projectId) {
-        this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'productList',
-          params: { projectId: projectId ?? useProject().projectId },
-        });
+        const [feeList, buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productList',
+            params: { projectId: projectId ?? useProject().projectId },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, feeList, buildingsList };
         if (!this.listTypeInfo.feeList[this.formData.data.productId]) {
           this.formData.data.productId = '';
         }
