@@ -126,7 +126,7 @@ export default {
     // },
     {
       label: '操作',
-      minWidth: '90',
+      minWidth: '100',
       prop: 'name',
       fixed: 'right',
       render: (h, { row }) => {
