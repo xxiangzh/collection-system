@@ -78,6 +78,16 @@ export default [
               isHiddenTitle: true,
             },
           },
+          {
+            path: '/charge/sporadic/collect-migration',
+            component: () => import('@/views/charge/sporadic/collect-migration/index.vue'),
+            meta: {
+              title: '收款余额管理（迁移）',
+              typeName: 'charge-sporadic-collect-migration',
+              activeMenu: '/charge/sporadic/layout',
+              isHiddenTitle: true,
+            },
+          },
         ],
       },
       // {

@@ -79,6 +79,7 @@
           ref: null,
           data: {
             buildingIdList: [],
+            dataMigrationFlag: false, // 数据迁移标志
           },
           rules: {},
           fieldList: FIELD_LIST,
