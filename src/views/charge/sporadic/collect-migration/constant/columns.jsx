@@ -148,8 +148,8 @@ export default {
       minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
-        const store = vm.$store.state.menu?.buttonData || [];
-        const btnCode = store[vm.$router.currentRoute.path]?.button || [];
+        // const store = vm.$store.state.menu?.buttonData || [];
+        // const btnCode = store[vm.$router.currentRoute.path]?.button || [];
         const BTN_ARR = {
           detail: (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
@@ -161,8 +161,7 @@ export default {
               type="text"
               size="medium"
               disabled={
-                (row.refundAmount || 0) * 1 >= row.amount * 1 ||
-                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+                (row.refundAmount || 0) * 1 >= row.amount * 1 || row.tempProductCount <= 0 // 非押金退款只有非押金类的人才能退款
               }
               on-click={() => vm.$emit('action', 'refund', row)}
             >
@@ -175,7 +174,14 @@ export default {
             </el-button>
           ),
           transferOtherRoom: (
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'transferOtherRoom', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={
+                (row.refundAmount || 0) * 1 >= row.amount * 1 || row.tempProductCount <= 0 // 非押金退款只有非押金类的人才能退款
+              }
+              on-click={() => vm.$emit('action', 'transferOtherRoom', row)}
+            >
               转其他房间
             </el-button>
           ),

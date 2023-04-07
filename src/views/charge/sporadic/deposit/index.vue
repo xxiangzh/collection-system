@@ -14,6 +14,11 @@
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
     <dialog-mark v-if="dialogMarkShow" v-model="dialogMarkShow" :dialogData="rowData"></dialog-mark>
+    <dialog-transfer-other-room
+      v-if="dialogTransferOtherRoomShow"
+      v-model="dialogTransferOtherRoomShow"
+      :update-row="rowData"
+    ></dialog-transfer-other-room>
   </div>
 </template>
 
@@ -30,6 +35,7 @@
   import DialogNew from './component/DialogNew.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogMark from './component/DialogMark.vue';
+  import DialogTransferOtherRoom from '../collect/component/DialogTransferOtherRoom.vue';
 
   export default {
     components: {
@@ -38,6 +44,7 @@
       DialogRefund,
       pageOperation,
       DialogMark,
+      DialogTransferOtherRoom,
     },
     data() {
       return {
@@ -45,6 +52,7 @@
         dialogRefundShow: false,
         dialogRedShow: false,
         dialogMarkShow: false,
+        dialogTransferOtherRoomShow: false,
         rowData: null,
         dialogLogData: {
           show: false,
@@ -113,6 +121,10 @@
           case 'update':
             this.rowData = { ...row };
             this.dialogMarkShow = true;
+            break;
+          case 'transferOtherRoom':
+            this.rowData = { ...row };
+            this.dialogTransferOtherRoomShow = true;
             break;
           default:
             break;

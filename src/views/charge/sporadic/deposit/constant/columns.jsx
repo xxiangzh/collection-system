@@ -138,7 +138,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 200,
+      minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
@@ -164,6 +164,18 @@ export default {
           update: (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
+            </el-button>
+          ),
+          transferOtherRoom: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={
+                (row.refundAmount || 0) * 1 >= row.amount * 1 // 非押金退款只有非押金类的人才能退款
+              }
+              on-click={() => vm.$emit('action', 'transferOtherRoom', row)}
+            >
+              转其他房间
             </el-button>
           ),
           log: (
