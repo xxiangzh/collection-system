@@ -15,6 +15,11 @@
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
     <dialog-mark v-if="dialogMarkShow" v-model="dialogMarkShow" :dialogData="rowData"></dialog-mark>
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
+    <dialog-transfer-other-room
+      v-if="dialogTransferOtherRoomShow"
+      v-model="dialogTransferOtherRoomShow"
+      :update-row="rowData"
+    ></dialog-transfer-other-room>
   </div>
 </template>
 
@@ -33,6 +38,7 @@
   import DialogRefund from './component/DialogRefund.vue';
   import DialogMark from './component/DialogMark.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
+  import DialogTransferOtherRoom from './component/DialogTransferOtherRoom.vue';
 
   export default {
     components: {
@@ -42,6 +48,7 @@
       pageOperation,
       DialogMark,
       DialogRefundPreview,
+      DialogTransferOtherRoom,
     },
     data() {
       return {
@@ -49,6 +56,7 @@
         dialogRefundShow: false,
         dialogRedShow: false,
         dialogMarkShow: false,
+        dialogTransferOtherRoomShow: false,
         rowData: null,
         dialogLogData: {
           show: false,
@@ -71,6 +79,7 @@
           ref: null,
           data: {
             buildingIdList: [],
+            dataMigrationFlag: false, // 数据迁移标志
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -133,6 +142,10 @@
                 type: 'RECEIPT',
               },
             };
+            break;
+          case 'transferOtherRoom':
+            this.rowData = { ...row };
+            this.dialogTransferOtherRoomShow = true;
             break;
           default:
             break;

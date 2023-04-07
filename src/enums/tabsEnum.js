@@ -98,6 +98,12 @@ export default {
         title: '退款列表',
       },
     },
+    {
+      path: '/charge/sporadic/collect-migration',
+      meta: {
+        title: '收款余额管理（迁移）',
+      },
+    },
   ],
   collectionConfig: [
     {
