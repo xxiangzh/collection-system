@@ -21,6 +21,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '楼栋单元',
+    prop: 'buildingName',
+    minWidth: '140px',
+    showOverflowTooltip: true,
+  },
+  {
     label: '托收月份',
     prop: 'collectionMonth',
     minWidth: '150px',

@@ -11,20 +11,41 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          buildingsList: [],
+        },
         formData: {
           ref: null,
           data: {
             chargeObjectName: '',
             customerName: '',
+            buildingIdList: [],
           },
           fieldList: [
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '计费对象',
               value: 'chargeObjectName',
@@ -37,6 +58,7 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
               },
@@ -45,10 +67,15 @@
         },
       };
     },
-    mounted() {
+    async mounted() {
       this.$emit('update:searchFormData', this.$refs.search.formData.data);
+      this.listTypeInfo.buildingsList = await this.getSelectData({
+        apiName: 'buildingsList',
+        params: { projectId: useProject().projectId },
+      });
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       async handleResult() {
         const isBeforehandRec = await fetch({ projectId: this.$refs.search.formData.data.projectId }, 'isCurrentMonthClosed');
         this.$emit('update:isBeforehandRec', isBeforehandRec);

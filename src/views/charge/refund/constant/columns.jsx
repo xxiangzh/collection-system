@@ -18,6 +18,12 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '楼栋单元',
+      prop: 'buildingName',
+      minWidth: 130,
+      showOverflowTooltip: true,
+    },
+    {
       label: '原单号',
       prop: 'chargeSerialNo',
       minWidth: 130,

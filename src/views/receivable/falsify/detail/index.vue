@@ -63,11 +63,13 @@
             },
           ], // 状态
           feeList: [], // 收费项
+          buildingsList: [],
         },
         formData: {
           ref: null,
           data: {
             receivableMonthStartAndEnd: null,
+            buildingIdList: [],
           },
           rules: {},
           btnList: [
@@ -156,10 +158,17 @@
 
       // 获取下拉框数据
       async getSelect(projectId) {
-        this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'productList',
-          params: { projectId: projectId ?? useProject().projectId },
-        });
+        const [feeList, buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productList',
+            params: { projectId: projectId ?? useProject().projectId },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, feeList, buildingsList };
         if (!this.listTypeInfo.feeList[this.formData.data.productId]) {
           this.formData.data.productId = '';
         }
