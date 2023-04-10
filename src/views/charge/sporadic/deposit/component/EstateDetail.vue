@@ -1,29 +1,38 @@
 <template>
-  <ul>
-    <li v-for="(item, index) in currentList" :key="index" class="estate_item">
-      <div class="li_left" :title="item.productName.length > 6 ? item.productName : ''">
-        <el-checkbox v-model="item.isChecked" @change="checkChange">{{ item.productName }}</el-checkbox>
-      </div>
-      <div class="li_right">
-        <div class="li_right_left">
+  <el-form>
+    <el-row v-for="(item, index) in currentList" :key="index">
+      <el-col :span="8">
+        <el-form-item label-width="95px">
+          <template slot="label">
+            <el-checkbox
+              v-model="item.isChecked"
+              @change="checkChange"
+              :title="item.productName.length > 5 ? item.productName : ''"
+              >{{ item.productName }}</el-checkbox
+            >
+          </template>
           <el-input disabled v-model="item.valStr"></el-input>
-        </div>
-        <div class="li_right_right">
-          <div class="amount_label">
-            <span>*</span>
-            <span>抵扣金额</span>
-          </div>
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+        <el-form-item label="转入金额" label-width="90px" required>
           <el-input-number
             v-model="item.deductAmount"
             v-inputLimit="{ limit: 2, type: '+' }"
             :precision="2"
             :controls="false"
             @blur="handleBlur"
+            placeholder="请输入转入金额"
           ></el-input-number>
-        </div>
-      </div>
-    </li>
-  </ul>
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+        <el-form-item label="预收金额" label-width="90px">
+          <el-input :value="item.advanceAmount == null ? '-' : item.advanceAmount" disabled></el-input>
+        </el-form-item>
+      </el-col>
+    </el-row>
+  </el-form>
 </template>
 
 <script>
@@ -42,6 +51,7 @@
           this.$set(item, 'remark', '');
           this.$set(item, 'deductAmount', undefined);
           this.$set(item, 'valStr', `欠费金额:${item.arrearsAmount}`);
+          this.$set(item, 'advanceAmount', undefined);
           result.push(item);
         });
         return result;
@@ -54,65 +64,33 @@
     },
     methods: {
       handleBlur() {
+        this.currentList.forEach((item) => {
+          item.advanceAmount = this.calcAdvanceAmount(item);
+        });
         this.$emit('updateEstate', this.currentList);
       },
       checkChange() {
         this.$emit('updateEstate', this.currentList);
+      },
+      calcAdvanceAmount({ arrearsAmount, deductAmount }) {
+        const res = this.Big(deductAmount).minus(arrearsAmount);
+        return res.gt(0) ? res.toFixed(2) : undefined;
       },
     },
   };
 </script>
 
 <style lang="scss" scoped>
-  .estate_item {
-    display: flex;
-    margin-bottom: 14px;
-    ::v-deep.el-input.el-input--small {
-      width: 220px;
-    }
-    .li_left {
-      display: flex;
-      justify-content: flex-end;
-      flex: 0 0 140px;
-      padding-right: 12px;
-      overflow: hidden;
-      box-sizing: border-box;
-      ::v-deep.el-checkbox {
-        flex: 1;
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        .el-checkbox__input {
-          flex: 0 0 16px;
-        }
-      }
-      ::v-deep.el-checkbox__label {
-        max-width: 110px;
-        padding-left: 5px;
-        text-overflow: ellipsis; /* 将文本溢出显示... */
-        overflow: hidden; /* 超出隐藏 */
-        white-space: nowrap; /* 强制一行显示 */
-      }
-    }
-    .li_right {
-      width: 100%;
-      display: flex;
-      // justify-content: space-between;
-      .li_right_right {
-        display: flex;
-        margin-left: 20px;
-        .amount_label {
-          display: flex;
-          align-items: center;
-          > span:first-child {
-            color: #f56c6c;
-            margin-right: 4px;
-          }
-          > span:last-child {
-            margin-right: 12px;
-          }
-        }
-      }
-    }
+  ::v-deep.el-input-number,
+  ::v-deep.el-input.el-input--small {
+    width: 220px;
+  }
+  ::v-deep.el-checkbox .el-checkbox__label {
+    max-width: 81px;
+    padding-left: 5px;
+    text-overflow: ellipsis; /* 将文本溢出显示... */
+    overflow: hidden; /* 超出隐藏 */
+    white-space: nowrap; /* 强制一行显示 */
+    vertical-align: middle;
   }
 </style>
