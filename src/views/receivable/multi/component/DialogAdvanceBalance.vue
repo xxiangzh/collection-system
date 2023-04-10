@@ -198,6 +198,11 @@
             prop: 'advanceTypeText',
             showOverflowTooltip: true,
           },
+          {
+            label: '备注',
+            prop: 'description',
+            showOverflowTooltip: true,
+          },
         ],
         tableData: [],
         tableDetailData: [],

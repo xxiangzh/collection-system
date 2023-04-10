@@ -6,7 +6,38 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
-    />
+      @reset="
+        () => {
+          reset++;
+        }
+      "
+    >
+      <template v-slot:form-refundWayList>
+        <SelectWithAll
+          :reset="reset"
+          :label="formData.fieldList.find((i) => i.value === 'refundWayList').label"
+          :optionList="Object.values(listTypeInfo.refundWayList)"
+          @handleSelectChange="
+            (val) => {
+              formData.data.refundWayList = val;
+            }
+          "
+        />
+      </template>
+
+      <template v-slot:form-businessTypeList>
+        <SelectWithAll
+          :reset="reset"
+          :label="formData.fieldList.find((i) => i.value === 'businessTypeList').label"
+          :optionList="Object.values(listTypeInfo.businessTypeList)"
+          @handleSelectChange="
+            (val) => {
+              formData.data.businessTypeList = val;
+            }
+          "
+        />
+      </template>
+    </search-form-prefix>
     <div class="table-content">
       <page-operation @action="handleClick" />
       <page-table @action="handleClick" />
@@ -26,12 +57,14 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/fields';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
 
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
+  import SelectWithAll from '@/components/SelectWithAll/index.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
@@ -43,6 +76,7 @@
     components: {
       pageTable,
       pageOperation,
+      SelectWithAll,
       DialogCheck,
       DialogRefund,
       DialogRefundPreview,
@@ -51,14 +85,20 @@
 
     data() {
       return {
+        reset: 0, // 用于监控重置操作
         listTypeInfo: {
           refundWayList: {},
           businessTypeList: { ...collectionTypes, ...parkCollectionTypes },
           approveList: [], // 审核状态
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            refundWayList: [],
+            businessTypeList: [],
+            buildingIdList: [],
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },
@@ -223,9 +263,15 @@
 
       /* ---------------------- searchform 方法 ---------------------*/
       async getSelect() {
-        // 确认状态
-        this.listTypeInfo.refundWayList = await useDictionary('RFDWY');
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [refundWayList, approveList, buildingsList] = await Promise.all([
+          useDictionary('RFDWY'),
+          useDictionary('APPRST'),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList, buildingsList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

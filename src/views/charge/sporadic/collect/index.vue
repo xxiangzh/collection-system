@@ -15,6 +15,11 @@
     <dialog-refund v-if="dialogRefundShow" v-model="dialogRefundShow" :update-row="rowData"></dialog-refund>
     <dialog-mark v-if="dialogMarkShow" v-model="dialogMarkShow" :dialogData="rowData"></dialog-mark>
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
+    <dialog-transfer-other-room
+      v-if="dialogTransferOtherRoomShow"
+      v-model="dialogTransferOtherRoomShow"
+      :update-row="rowData"
+    ></dialog-transfer-other-room>
   </div>
 </template>
 
@@ -22,6 +27,7 @@
   // js
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
 
@@ -32,6 +38,7 @@
   import DialogRefund from './component/DialogRefund.vue';
   import DialogMark from './component/DialogMark.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
+  import DialogTransferOtherRoom from './component/DialogTransferOtherRoom.vue';
 
   export default {
     components: {
@@ -41,6 +48,7 @@
       pageOperation,
       DialogMark,
       DialogRefundPreview,
+      DialogTransferOtherRoom,
     },
     data() {
       return {
@@ -48,6 +56,7 @@
         dialogRefundShow: false,
         dialogRedShow: false,
         dialogMarkShow: false,
+        dialogTransferOtherRoomShow: false,
         rowData: null,
         dialogLogData: {
           show: false,
@@ -64,10 +73,14 @@
         listTypeInfo: {
           paywayList: [], // 支付渠道
           approveList: [], // 审批状态
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            buildingIdList: [],
+            dataMigrationFlag: false, // 数据迁移标志
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },
@@ -130,6 +143,10 @@
               },
             };
             break;
+          case 'transferOtherRoom':
+            this.rowData = { ...row };
+            this.dialogTransferOtherRoomShow = true;
+            break;
           default:
             break;
         }
@@ -139,11 +156,18 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.paywayList = await this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [paywayList, buildingsList, approveList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+          useDictionary('APPRST'),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
       },
       handleEvent(ev, val) {
         switch (ev) {

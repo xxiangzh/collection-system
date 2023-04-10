@@ -1,5 +1,21 @@
 export const FIELD_LIST = [
   {
+    label: '楼栋单元',
+    value: 'buildingIdList',
+    type: 'select',
+    list: 'buildingsList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
     label: '计费对象',
     value: 'chargeObjectName',
     type: 'input',
@@ -12,6 +28,7 @@ export const FIELD_LIST = [
     label: '收款时间',
     value: 'chargeTime',
     type: 'date',
+    hidden: true,
     event: 'chargeTime',
     el: {
       clearable: true,

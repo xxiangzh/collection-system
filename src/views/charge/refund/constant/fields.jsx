@@ -8,6 +8,22 @@
  */
 export const FIELD_LIST = [
   {
+    label: '楼栋单元',
+    value: 'buildingIdList',
+    type: 'select',
+    list: 'buildingsList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
     label: '计费对象',
     value: 'chargeObjectName',
     type: 'input',
@@ -20,6 +36,7 @@ export const FIELD_LIST = [
     label: '退款时间',
     value: 'collectionTime',
     type: 'date',
+    hidden: true,
     event: 'collectionTime',
     el: {
       type: 'daterange',
@@ -40,31 +57,17 @@ export const FIELD_LIST = [
   },
   {
     label: '退款方式',
-    value: 'refundWay',
-    type: 'select',
-    list: 'refundWayList',
+    value: 'refundWayList',
+    type: 'slot',
+    slotName: 'form-refundWayList',
     hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '业务类型',
-    value: 'businessType',
-    type: 'select',
-    list: 'businessTypeList',
+    value: 'businessTypeList',
+    type: 'slot',
+    slotName: 'form-businessTypeList',
     hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '审核状态',

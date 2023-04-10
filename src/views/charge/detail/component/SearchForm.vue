@@ -5,18 +5,53 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-  />
+    @reset="
+      () => {
+        reset++;
+      }
+    "
+  >
+    <template v-slot:form-payWayList>
+      <SelectWithAll
+        :reset="reset"
+        :label="formData.fieldList.find((i) => i.value === 'payWayList').label"
+        :optionList="Object.values(listTypeInfo.paywayList)"
+        @handleSelectChange="
+          (val) => {
+            formData.data.payWayList = val;
+          }
+        "
+      />
+    </template>
+
+    <template v-slot:form-businessTypeList>
+      <SelectWithAll
+        :reset="reset"
+        :label="formData.fieldList.find((i) => i.value === 'businessTypeList').label"
+        :optionList="Object.values(listTypeInfo.collectList)"
+        @handleSelectChange="
+          (val) => {
+            formData.data.businessTypeList = val;
+          }
+        "
+      />
+    </template>
+  </search-form-prefix>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
   import { collectionTypes } from '@/enums/commonEnum';
+  import SelectWithAll from '@/components/SelectWithAll/index.vue';
 
   export default {
     name: 'SearchForm',
+    components: { SelectWithAll },
     data() {
       return {
+        reset: 0, // 用于监控重置操作
         listTypeInfo: {
           paywayList: [],
           approveList: [],
@@ -31,11 +66,32 @@
               value: 'INVALID',
             },
           },
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            payWayList: [],
+            businessTypeList: [],
+            buildingIdList: [],
+          },
           fieldList: [
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '收款时间',
               value: 'chargeTime',
@@ -52,6 +108,7 @@
               label: '月结月份',
               value: 'closeMonth',
               type: 'date',
+              hidden: true,
               el: {
                 clearable: true,
                 type: 'month',
@@ -84,31 +141,17 @@
             },
             {
               label: '付款方式',
-              value: 'payWay',
-              type: 'select',
-              list: 'paywayList',
+              value: 'payWayList',
+              type: 'slot',
+              slotName: 'form-payWayList',
               hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
             },
             {
               label: '收款类型',
-              value: 'businessType',
-              type: 'select',
-              list: 'collectList',
+              value: 'businessTypeList',
+              type: 'slot',
+              slotName: 'form-businessTypeList',
               hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
             },
             {
               label: '作废状态',
@@ -149,11 +192,18 @@
         }
       },
       async init() {
-        this.listTypeInfo.paywayList = await this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [paywayList, buildingsList, approveList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+          useDictionary('APPRST'),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

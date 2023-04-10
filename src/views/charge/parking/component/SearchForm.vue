@@ -22,10 +22,11 @@
           paywayList: [],
           businessTypeList: parkCollectionTypes,
           approveList: [],
+          buildingsList: [],
         },
         formData: {
           ref: null,
-          data: { chargeTimeStart: '', chargeTimeEnd: '' },
+          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [] },
           fieldList: [
             // {
             //   label: '收费项',
@@ -41,6 +42,22 @@
             //     clearable: true,
             //   },
             // },
+            {
+              label: '楼栋单元',
+              value: 'buildingIdList',
+              type: 'select',
+              list: 'buildingsList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
             {
               label: '审核状态',
               value: 'checkStatus',
@@ -59,6 +76,7 @@
               value: 'payWay',
               type: 'select',
               list: 'paywayList',
+              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -137,11 +155,18 @@
       },
       async init() {
         // this.getParkProduct();
-        this.listTypeInfo.paywayList = await this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [paywayList, buildingsList, approveList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: useProject().projectId },
+          }),
+          useDictionary('APPRST'),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

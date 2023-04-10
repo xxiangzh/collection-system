@@ -9,6 +9,8 @@ const urls = {
   getOddDetails: 'chr/charge/getOddDetails',
   advanceAccountList: 'chr/advanceaccount/details',
   getEstateDetail: 'chr/charge/arrears/product',
+  refundtoother: '/chr/charge/refundtoother',
+  listbycustomernew: '/spc/space/listbycustomernew',
 };
 
 export default {

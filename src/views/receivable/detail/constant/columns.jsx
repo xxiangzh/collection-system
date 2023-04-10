@@ -25,6 +25,12 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.buildFloorRoom || '-'}</span>,
   },
   {
+    label: '楼栋单元',
+    prop: 'buildingName',
+    showOverflowTooltip: true,
+    width: 140,
+  },
+  {
     label: '业主名称',
     // prop: 'ownerName',
     width: 120,

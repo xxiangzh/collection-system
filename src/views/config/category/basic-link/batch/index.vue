@@ -420,15 +420,15 @@
                 type: 'warning',
               });
 
-            if (!this.isCancel) {
-              for (let j = 0; j < this.query.chargeObjects.length; j++) {
-                for (let i = j + 1; i < this.query.chargeObjects.length; i++) {
-                  if (this.query.chargeObjects[j].chargeObjectId === this.query.chargeObjects[i].chargeObjectId) {
-                    return this.$message.warning(`${this.query.chargeObjects[i].roomNo}存在多个计费客户，请选择其中一个计费客户`);
-                  }
-                }
-              }
-            }
+            // if (!this.isCancel) {
+            //   for (let j = 0; j < this.query.chargeObjects.length; j++) {
+            //     for (let i = j + 1; i < this.query.chargeObjects.length; i++) {
+            //       if (this.query.chargeObjects[j].chargeObjectId === this.query.chargeObjects[i].chargeObjectId) {
+            //         return this.$message.warning(`${this.query.chargeObjects[i].roomNo}存在多个计费客户，请选择其中一个计费客户`);
+            //       }
+            //     }
+            //   }
+            // }
 
             await relation(this.isCancel, this.query, this.pageType);
             this.$router.push({ path: '/config/category/basic-link' });

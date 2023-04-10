@@ -37,6 +37,13 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
+      label: '楼栋单元',
+      fixed: 'left',
+      minWidth: 130,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
+    },
+    {
       label: '客户名称',
       fixed: 'left',
       minWidth: 130,
@@ -169,6 +176,19 @@ export default {
               on-click={() => vm.$emit('action', 'invoicing', row)}
             >
               查看收据
+            </el-button>
+          ),
+          transferOtherRoom: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={
+                (row.refundAmount || 0) * 1 >= row.amount * 1 ||
+                (row.tempProductCount <= 0 && !btnCode.includes('TRANFER_OTHER_ROOM_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+              }
+              on-click={() => vm.$emit('action', 'transferOtherRoom', row)}
+            >
+              转其他房间
             </el-button>
           ),
           update: (
