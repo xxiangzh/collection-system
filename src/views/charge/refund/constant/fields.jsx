@@ -57,31 +57,17 @@ export const FIELD_LIST = [
   },
   {
     label: '退款方式',
-    value: 'refundWay',
-    type: 'select',
-    list: 'refundWayList',
+    value: 'refundWayList',
+    type: 'slot',
+    slotName: 'form-refundWayList',
     hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '业务类型',
-    value: 'businessType',
-    type: 'select',
-    list: 'businessTypeList',
+    value: 'businessTypeList',
+    type: 'slot',
+    slotName: 'form-businessTypeList',
     hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
   },
   {
     label: '审核状态',

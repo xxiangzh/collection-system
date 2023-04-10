@@ -5,7 +5,38 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-  />
+    @reset="
+      () => {
+        reset++;
+      }
+    "
+  >
+    <template v-slot:form-payWayList>
+      <SelectWithAll
+        :reset="reset"
+        :label="formData.fieldList.find((i) => i.value === 'payWayList').label"
+        :optionList="Object.values(listTypeInfo.paywayList)"
+        @handleSelectChange="
+          (val) => {
+            formData.data.payWayList = val;
+          }
+        "
+      />
+    </template>
+
+    <template v-slot:form-businessTypeList>
+      <SelectWithAll
+        :reset="reset"
+        :label="formData.fieldList.find((i) => i.value === 'businessTypeList').label"
+        :optionList="Object.values(listTypeInfo.collectList)"
+        @handleSelectChange="
+          (val) => {
+            formData.data.businessTypeList = val;
+          }
+        "
+      />
+    </template>
+  </search-form-prefix>
 </template>
 
 <script>
@@ -13,11 +44,14 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { collectionTypes } from '@/enums/commonEnum';
+  import SelectWithAll from '@/components/SelectWithAll/index.vue';
 
   export default {
     name: 'SearchForm',
+    components: { SelectWithAll },
     data() {
       return {
+        reset: 0, // 用于监控重置操作
         listTypeInfo: {
           paywayList: [],
           approveList: [],
@@ -37,6 +71,8 @@
         formData: {
           ref: null,
           data: {
+            payWayList: [],
+            businessTypeList: [],
             buildingIdList: [],
           },
           fieldList: [
@@ -105,31 +141,17 @@
             },
             {
               label: '付款方式',
-              value: 'payWay',
-              type: 'select',
-              list: 'paywayList',
+              value: 'payWayList',
+              type: 'slot',
+              slotName: 'form-payWayList',
               hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
             },
             {
               label: '收款类型',
-              value: 'businessType',
-              type: 'select',
-              list: 'collectList',
+              value: 'businessTypeList',
+              type: 'slot',
+              slotName: 'form-businessTypeList',
               hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
             },
             {
               label: '作废状态',
