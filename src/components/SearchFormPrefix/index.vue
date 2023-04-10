@@ -201,6 +201,7 @@
           case 'reset':
             // 重置
             await this.formData.ref.resetFields();
+            this.$emit('reset');
             // 重置一些没有挂在form组件里的属性（例如时间可能会被分成开始时间、结束时间，resetFields无法重置这个开始时间、结束时间）
             // 若需要清除的属性没初始化（即不在initParams中，例如没初始化开始时间、结束时间）
             // 则需在页面组件通过ref方式重置该组件对应属性
