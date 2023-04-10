@@ -68,6 +68,12 @@
             width: 200,
           },
           {
+            label: '物业信息',
+            prop: 'spaceInfo',
+            showOverflowTooltip: true,
+            width: 200,
+          },
+          {
             label: '客户名称',
             showOverflowTooltip: true,
             prop: 'renterName',
