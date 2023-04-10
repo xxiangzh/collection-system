@@ -351,6 +351,7 @@
               if (cur.deductAmount > cur.arrearsAmount) {
                 return `${prev}（${cur.productName}）、`;
               }
+              return prev;
             }, '') ?? '';
           return str ? `${text}, 转入${str.slice(0, str.length - 1)}预收` : text;
         } else {
