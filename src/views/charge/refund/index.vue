@@ -6,7 +6,38 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
-    />
+      @reset="
+        () => {
+          reset++;
+        }
+      "
+    >
+      <template v-slot:form-refundWayList>
+        <SelectWithAll
+          :reset="reset"
+          :label="formData.fieldList.find((i) => i.value === 'refundWayList').label"
+          :optionList="Object.values(listTypeInfo.refundWayList)"
+          @handleSelectChange="
+            (val) => {
+              formData.data.refundWayList = val;
+            }
+          "
+        />
+      </template>
+
+      <template v-slot:form-businessTypeList>
+        <SelectWithAll
+          :reset="reset"
+          :label="formData.fieldList.find((i) => i.value === 'businessTypeList').label"
+          :optionList="Object.values(listTypeInfo.businessTypeList)"
+          @handleSelectChange="
+            (val) => {
+              formData.data.businessTypeList = val;
+            }
+          "
+        />
+      </template>
+    </search-form-prefix>
     <div class="table-content">
       <page-operation @action="handleClick" />
       <page-table @action="handleClick" />
@@ -33,6 +64,7 @@
 
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
+  import SelectWithAll from '@/components/SelectWithAll/index.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
@@ -44,6 +76,7 @@
     components: {
       pageTable,
       pageOperation,
+      SelectWithAll,
       DialogCheck,
       DialogRefund,
       DialogRefundPreview,
@@ -52,6 +85,7 @@
 
     data() {
       return {
+        reset: 0, // 用于监控重置操作
         listTypeInfo: {
           refundWayList: {},
           businessTypeList: { ...collectionTypes, ...parkCollectionTypes },
@@ -61,6 +95,8 @@
         formData: {
           ref: null,
           data: {
+            refundWayList: [],
+            businessTypeList: [],
             buildingIdList: [],
           },
           rules: {},
