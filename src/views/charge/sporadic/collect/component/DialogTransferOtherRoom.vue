@@ -70,6 +70,7 @@
                   :remote-method="customerRemoteMethod"
                   :loading="customerRemoteLoading"
                   @change="handelChargeObjChange"
+                  clearable
                 >
                   <el-option
                     v-for="item in listTypeInfo.chargeObjList"
@@ -114,7 +115,7 @@
             ></transfer-other-estate-detail>
           </div>
         </div>
-        <el-form-item label="备注" class="mt-25">
+        <el-form-item label="备注" class="mt-25" label-width="95px">
           <el-input type="textarea" v-model="form.remark" rows="3" class="wid_100" :show-word-limit="false"></el-input>
         </el-form-item>
       </el-form>
@@ -296,8 +297,12 @@
       },
 
       handelChargeObjChange(obj) {
-        this.form.chargeObj = obj ?? {};
-        this.getEstateDetail();
+        if (obj) {
+          this.form.chargeObj = obj ?? {};
+          this.getEstateDetail();
+        } else {
+          this.productArrears = [];
+        }
       },
 
       updateEstate(list) {
