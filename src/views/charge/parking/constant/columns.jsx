@@ -29,13 +29,6 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '楼栋单元',
-      minWidth: '130px',
-      prop: 'buildingName',
-      render: (h, { row }) => <span>{row.buildingName ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
-    {
       label: '收费项',
       minWidth: '130px',
       render: (h, { row }) => <span>{row.productNames ?? '-'}</span>,

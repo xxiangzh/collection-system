@@ -18,7 +18,7 @@ export const COLUMNS = [
   },
   {
     label: '楼栋单元',
-    prop: 'buildUnitName',
+    prop: 'buildingName',
     showOverflowTooltip: true,
     fixed: 'left',
     width: 140,
