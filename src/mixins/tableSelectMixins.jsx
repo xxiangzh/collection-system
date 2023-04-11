@@ -70,7 +70,7 @@ export default {
                       this.checkedAll = true
                       this.arrReset()
                       this.selectByStatus()
-                    }}>全选所有</div>
+                    }}>全选所有分页</div>
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <div onClick={() => {
