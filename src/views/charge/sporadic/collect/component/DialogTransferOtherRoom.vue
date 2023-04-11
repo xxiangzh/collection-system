@@ -62,7 +62,7 @@
               >
                 <elm-virtual-select
                   v-model="form.chargeObj"
-                  value-key="id"
+                  value-key="_uniqueId"
                   filterable
                   remote
                   placeholder="请输入客户名称或房间号"
@@ -284,9 +284,10 @@
           )
             .then(({ data: chargeObjList }) => {
               this.customerRemoteLoading = false;
-              this.listTypeInfo.chargeObjList = chargeObjList.filter(
-                (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
-              );
+              this.listTypeInfo.chargeObjList = chargeObjList.filter((i) => {
+                i._uniqueId = `${i.id}${i.customerId}`;
+                return `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType;
+              });
             })
             .catch(() => {
               this.listTypeInfo.chargeObjList = [];
