@@ -84,7 +84,7 @@
       };
     },
     mounted() {
-      this.getSelect();
+      this.getSelect(useProject().projectId);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -161,17 +161,20 @@
         const [feeList, buildingsList] = await Promise.all([
           this.getSelectData({
             apiName: 'productList',
-            params: { projectId: projectId ?? useProject().projectId },
+            params: { projectId },
           }),
           this.getSelectData({
             apiName: 'buildingsList',
-            params: { projectId: useProject().projectId },
+            params: { projectId },
           }),
         ]);
         this.listTypeInfo = { ...this.listTypeInfo, feeList, buildingsList };
-        if (!this.listTypeInfo.feeList[this.formData.data.productId]) {
-          this.formData.data.productId = '';
-        }
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productId: '',
+          buildingIdList: [],
+        };
       },
     },
   };

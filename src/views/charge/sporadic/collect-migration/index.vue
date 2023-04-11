@@ -121,19 +121,30 @@
       // ------------------searchForm-methods--------------
 
       // 获取下拉框数据
+      async getSelect(projectId) {
+        const [buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          buildingIdList: [],
+        };
+      },
       async init() {
-        const [paywayList, buildingsList, approveList] = await Promise.all([
+        const [paywayList, approveList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
-          this.getSelectData({
-            apiName: 'buildingsList',
-            params: { projectId: useProject().projectId },
-          }),
           useDictionary('APPRST'),
+          this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
       },
       handleEvent(ev, val) {
         switch (ev) {
@@ -148,6 +159,9 @@
             break;
           case 'businessMonth':
             this.formData.data.businessMonth = `${val}-01`;
+            break;
+          case 'projectId':
+            this.getSelect(val);
             break;
           default:
             break;

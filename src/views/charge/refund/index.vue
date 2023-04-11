@@ -131,8 +131,16 @@
       };
     },
 
-    mounted() {
-      this.getSelect();
+    async mounted() {
+      const [refundWayList, approveList] = await Promise.all([
+        useDictionary('RFDWY'),
+        useDictionary('APPRST'),
+        this.getSelect(useProject().projectId),
+      ]);
+      this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList };
+      // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
+      this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
+      this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
     },
 
     methods: {
@@ -272,19 +280,20 @@
       },
 
       /* ---------------------- searchform 方法 ---------------------*/
-      async getSelect() {
-        const [refundWayList, approveList, buildingsList] = await Promise.all([
-          useDictionary('RFDWY'),
-          useDictionary('APPRST'),
+      // 获取下拉框数据
+      async getSelect(projectId) {
+        const [buildingsList] = await Promise.all([
           this.getSelectData({
             apiName: 'buildingsList',
-            params: { projectId: useProject().projectId },
+            params: { projectId },
           }),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList, buildingsList };
-        // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
-        this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
-        this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          buildingIdList: [],
+        };
       },
       handleEvent(ev, val) {
         switch (ev) {
@@ -296,6 +305,9 @@
               this.$refs.search.formData.data.chargeTimeStart = val[0];
               this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
+            break;
+          case 'projectId':
+            this.getSelect(val);
             break;
           default:
             break;

@@ -187,23 +187,38 @@
               this.$refs.search.formData.data.chargeTimeEnd = val[1];
             }
             break;
+          case 'projectId':
+            this.getSelect(val);
+            break;
           default:
             break;
         }
       },
+      // 获取下拉框数据
+      async getSelect(projectId) {
+        const [buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          buildingIdList: [],
+        };
+      },
       async init() {
-        const [paywayList, buildingsList, approveList] = await Promise.all([
+        const [paywayList, approveList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
-          this.getSelectData({
-            apiName: 'buildingsList',
-            params: { projectId: useProject().projectId },
-          }),
           useDictionary('APPRST'),
+          this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, buildingsList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

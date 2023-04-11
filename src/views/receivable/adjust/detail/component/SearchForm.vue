@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" ref="search">
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+    ref="search"
+  >
     <template #form-productIdList>
       <el-cascader
         v-model="formData.data.productIdList"
@@ -90,24 +96,41 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      handleEvent(ev, value) {
+        if (ev === 'projectId') {
+          this.getSelect(value);
+        }
+      },
+
+      // 获取下拉框数据
+      async getSelect(projectId) {
+        const [productSelectList, buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'feeCategoriesProducts',
+            params: {
+              projectId,
+              orderBuzCode: '01,02',
+            },
+            keepRest: true,
+            format: false,
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId },
+            keepRest: true,
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, productSelectList, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productIdList: [],
+          buildingIdList: [],
+        };
+      },
     },
     async created() {
-      const _buildingsList = this.getSelectData({
-        apiName: 'buildingsList',
-        params: { projectId: useProject().projectId },
-        keepRest: true,
-      });
-      const _productSelectList = this.getSelectData({
-        apiName: 'feeCategoriesProducts',
-        params: {
-          projectId: useProject().projectId,
-          orderBuzCode: '01,02',
-        },
-        keepRest: true,
-        format: false,
-      });
-      const [buildingsList, productSelectList] = await Promise.all([_buildingsList, _productSelectList]);
-      this.listTypeInfo = { ...this.listTypeInfo, buildingsList, productSelectList };
+      this.getSelect(useProject().projectId);
     },
   };
 </script>
