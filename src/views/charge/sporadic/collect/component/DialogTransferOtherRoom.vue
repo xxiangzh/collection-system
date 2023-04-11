@@ -60,7 +60,7 @@
                 ]"
                 label-width="90px"
               >
-                <el-select
+                <elm-virtual-select
                   v-model="form.chargeObj"
                   value-key="id"
                   filterable
@@ -72,14 +72,14 @@
                   @change="handelChargeObjChange"
                   clearable
                 >
-                  <el-option
+                  <elm-virtual-option
                     v-for="item in listTypeInfo.chargeObjList"
                     :key="'' + item.id + item.customerId"
                     :label="item.combinedSpaceInfo || item.fullName"
                     :value="item"
                   >
-                  </el-option>
-                </el-select>
+                  </elm-virtual-option>
+                </elm-virtual-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
