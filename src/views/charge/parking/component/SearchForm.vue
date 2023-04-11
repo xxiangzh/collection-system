@@ -43,22 +43,6 @@
             //   },
             // },
             {
-              label: '楼栋单元',
-              value: 'buildingIdList',
-              type: 'select',
-              list: 'buildingsList',
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-                filterable: true,
-                multiple: true,
-                'collapse-tags': true,
-              },
-            },
-            {
               label: '审核状态',
               value: 'checkStatus',
               type: 'select',
@@ -76,7 +60,6 @@
               value: 'payWay',
               type: 'select',
               list: 'paywayList',
-              hidden: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
