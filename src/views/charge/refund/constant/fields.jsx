@@ -24,24 +24,24 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '计费对象',
-    value: 'chargeObjectName',
-    type: 'input',
-    el: {
-      clearable: true,
-      placeholder: '请输入计费对象',
-    },
-  },
-  {
     label: '退款时间',
     value: 'collectionTime',
     type: 'date',
-    hidden: true,
     event: 'collectionTime',
     el: {
       type: 'daterange',
       valueFormat: 'yyyy-MM-dd HH:mm:ss',
       'default-time': ['00:00:00', '23:59:59'],
+    },
+  },
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+      placeholder: '请输入计费对象',
     },
   },
   {

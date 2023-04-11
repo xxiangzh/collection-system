@@ -3,10 +3,15 @@
     <search-form />
     <div class="table-content">
       <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" />
+      <page-table @action="handleEvent" ref="table" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
-    <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
+    <dialog-check
+      v-if="dialogCheckData.show"
+      v-model="dialogCheckData.show"
+      :dialogData="dialogCheckData"
+      @success="$refs.table.reset()"
+    />
     <!-- <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail> -->
     <dialog-Invoicing
       v-if="dialogInvoicingData.show"
@@ -78,7 +83,6 @@
           title: '',
           data: [],
         },
-        dialogSelectData: [],
         dialogInvoicingData: {
           show: false,
           data: {},
@@ -107,7 +111,8 @@
        * @invoicing 开收据
        */
       async handleEvent(type, value) {
-        const { chargeTime, payWay, businessType } = this.$store.state.common.keywords;
+        const { chargeTime } = this.$store.state.common.keywords;
+        const { checkedAll, exceptArr, selectArr } = this.$refs.table;
 
         switch (type) {
           case 'log':
@@ -188,21 +193,26 @@
             };
             break;
           case 'examineBatch':
-            if (!(chargeTime && payWay && businessType)) {
-              this.$message.warning('请先选择收款时间、付款方式、收款类型');
+            if (!chargeTime) {
+              this.$message.warning('请先选择收款时间');
               return;
             }
-            if (this.dialogSelectData?.length === 0) {
+            if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
             // 判读选中的数据是否都是待审核状态
-            if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
-              this.$message.warning('只可以审核未审核的数据');
-              return;
-            }
+            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
+            //   this.$message.warning('只可以审核未审核的数据');
+            //   return;
+            // }
             this.dialogCheckData = {
-              data: this.dialogSelectData,
+              data: selectArr,
+              otherData: {
+                checkedAll,
+                exceptArr,
+                keywords: this.$store.state.common.keywords,
+              },
               show: true,
               title: '批量审核',
               type: 'examineBatch',
@@ -217,9 +227,6 @@
               width: '300px',
             };
             break;
-          case 'checked':
-            this.dialogSelectData = value;
-            break;
           case 'reExamine':
             this.dialogCheckData = {
               data: [value],
@@ -230,21 +237,26 @@
             };
             break;
           case 'reExamineBatch':
-            if (!(chargeTime && payWay && businessType)) {
-              this.$message.warning('请先选择收款时间、付款方式、收款类型');
+            if (!chargeTime) {
+              this.$message.warning('请先选择收款时间');
               return;
             }
-            if (this.dialogSelectData?.length === 0) {
+            if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
             // 判读选中的数据是否都是已审核状态
-            if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
-              this.$message.warning('只可以反审已审核的数据');
-              return;
-            }
+            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
+            //   this.$message.warning('只可以反审已审核的数据');
+            //   return;
+            // }
             this.dialogCheckData = {
-              data: this.dialogSelectData,
+              data: selectArr,
+              otherData: {
+                checkedAll,
+                exceptArr,
+                keywords: this.$store.state.common.keywords,
+              },
               show: true,
               title: '批量反审',
               type: 'reExamineBatch',
