@@ -123,29 +123,36 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        this.getFeeList(useProject().projectId);
-        this.getBuildingsList(useProject().projectId);
+        this.getSelect(useProject().projectId);
       },
       async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
-            this.getFeeList(val);
+            this.getSelect(val);
             break;
           default:
             break;
         }
       },
-      async getFeeList(val) {
-        this.listTypeInfo.feeList = await this.getSelectData({
-          apiName: 'productList',
-          params: { projectId: val },
-        });
-      },
-      async getBuildingsList(val) {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: val },
-        });
+      // 获取下拉框数据
+      async getSelect(projectId) {
+        const [feeList, buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productList',
+            params: { projectId },
+          }),
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, feeList, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productId: '',
+          buildingIdList: [],
+        };
       },
     },
   };

@@ -1,5 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -128,15 +133,33 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        const [collectionStatusList, buildingsList] = await Promise.all([
-          useDictionary('CLLTST'),
+        const [collectionStatusList] = await Promise.all([useDictionary('CLLTST'), this.getSelect(useProject().projectId)]);
+        // this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
+        this.listTypeInfo = { ...this.listTypeInfo, collectionStatusList };
+      },
+      // 获取下拉框数据
+      async getSelect(projectId) {
+        const [buildingsList] = await Promise.all([
           this.getSelectData({
             apiName: 'buildingsList',
-            params: { projectId: useProject().projectId },
+            params: { projectId },
           }),
         ]);
-        // this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
-        this.listTypeInfo = { ...this.listTypeInfo, collectionStatusList, buildingsList };
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          buildingIdList: [],
+        };
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'projectId':
+            this.getSelect(val);
+            break;
+          default:
+            break;
+        }
       },
     },
   };
