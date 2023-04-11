@@ -49,7 +49,7 @@
           data: {
             cityCode: '',
             projectId: '',
-            buildingId: '',
+            buildingIdList: [],
             roomNo: '',
             readingStatus: '',
             productId: '',
@@ -95,10 +95,10 @@
         },
         {
           label: '楼栋单元',
-          value: 'buildingId',
+          value: 'buildingIdList',
           type: 'select',
           list: 'buildingsList',
-          event: 'buildingId',
+          event: 'buildingIdList',
           hidden: true,
           defaultProps: {
             label: 'label',
@@ -107,6 +107,8 @@
           el: {
             clearable: true,
             filterable: true,
+            multiple: true,
+            'collapse-tags': true,
           },
         },
         {
@@ -165,7 +167,7 @@
             await this.getFeeList();
             this.getBuildingsList();
             break;
-          case 'buildingId':
+          case 'buildingIdList':
             await this.getFeeList();
             break;
           case 'productId':
@@ -177,7 +179,7 @@
       },
       // 房屋楼栋
       async getBuildingsList() {
-        this.formData.data.buildingId = '';
+        this.formData.data.buildingIdList = [];
         this.listTypeList.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
           params: { projectId: this.formData.data.projectId },
@@ -189,7 +191,7 @@
         return new Promise(async (resolve) => {
           this.listTypeList.feeList = await this.getSelectData({
             apiName: 'relationRoomFeeList',
-            params: { projectId: this.formData.data.projectId, buildingId: this.formData.data.buildingId },
+            params: { projectId: this.formData.data.projectId, buildingIdList: this.formData.data.buildingIdList },
             alias: { label: 'name', value: 'id' },
           });
           // 收费项默认第一个
@@ -214,7 +216,7 @@
             this.listTypeList.projectList = projectList;
             // 重置
             this.formData.data.cityCode = '';
-            this.formData.data.buildingId = '';
+            this.formData.data.buildingIdList = [];
             this.formData.data.roomNo = '';
             // this.formData.data.productId = '';
             await this.getFeeList();
