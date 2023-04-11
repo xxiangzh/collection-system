@@ -7,11 +7,6 @@ export default {
   sendThis,
   COLUMNS: [
     {
-      type: 'selection',
-      minWidth: '50px',
-      selectable: (row) => !row.closeMonth,
-    },
-    {
       label: '物业项目',
       prop: 'projectName',
       minWidth: 130,
@@ -131,6 +126,79 @@ export default {
       minWidth: 130,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
       showOverflowTooltip: true,
+    },
+    {
+      label: '操作',
+      prop: 'name',
+      minWidth: 190,
+      fixed: 'right',
+      render: (h, { row }) => {
+        const BTN_ARR = {
+          audit: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'NOAPPROVE'}
+              on-click={() => vm.$emit('action', 'examine', row)}
+            >
+              审核
+            </el-button>
+          ),
+          detail: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
+              详情
+            </el-button>
+          ),
+          refund: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'CONFIRMED' || !row.isEnabled || !(Number(row.amount) > 0)}
+              on-click={() => vm.$emit('action', 'refund', row)}
+            >
+              退款
+            </el-button>
+          ),
+          eaudit: (
+            <el-button
+              type="text"
+              disabled={row.checkStatus !== 'APPROVED'}
+              size="medium"
+              on-click={() => vm.$emit('action', 'reExamine', row)}
+            >
+              反审
+            </el-button>
+          ),
+          invoicing: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'invoicing', row)}>
+              查看收据
+            </el-button>
+          ),
+          log: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
+              日志
+            </el-button>
+          ),
+          confirm: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={
+                row.confirmStatus !== 'CONFIRMED' ||
+                row.refundType !== 'REFUND' ||
+                !row.isEnabled ||
+                !(Number(row.amount) > 0) ||
+                row.checkStatus !== 'NOAPPROVE'
+              }
+              on-click={() => vm.$emit('action', 'confirm', row)}
+            >
+              驳回
+            </el-button>
+          ),
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+      },
     },
   ],
 };

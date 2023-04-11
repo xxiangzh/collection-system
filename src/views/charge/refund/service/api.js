@@ -6,6 +6,7 @@ const { base } = service;
 const urls = {
   confirmRefund: 'chr/charge/refund/disable',
   getRefundDetails: 'chr/charge/getRefundDetails',
+  getCheckInfo: 'chr/charge/checkInfo',
 };
 
 export default {

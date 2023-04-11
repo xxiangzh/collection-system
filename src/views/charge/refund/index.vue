@@ -40,7 +40,7 @@
     </search-form-prefix>
     <div class="table-content">
       <page-operation @action="handleClick" />
-      <page-table @action="handleClick" />
+      <page-table @action="handleClick" ref="table" />
     </div>
     <dialog-check v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
@@ -50,7 +50,12 @@
       :dialogData="dialogRefundData.data"
     ></dialog-refund>
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
-    <DialogComfirm v-if="dialogComfirmData.show" v-model="dialogComfirmData.show" :dialogData="dialogComfirmData" />
+    <DialogComfirm
+      v-if="dialogComfirmData.show"
+      v-model="dialogComfirmData.show"
+      :dialogData="dialogComfirmData"
+      @success="$refs.table.reset()"
+    />
   </div>
 </template>
 
@@ -118,7 +123,6 @@
         previewData: {
           show: false,
         },
-        dialogSelectData: [],
         dialogComfirmData: {
           show: false,
           title: '',
@@ -140,7 +144,8 @@
        * @logs 日志
        */
       handleClick(action, value) {
-        const { collectionTime, refundWay, businessType } = this.$store.state.common.keywords;
+        const { collectionTime } = this.$store.state.common.keywords;
+        const { checkedAll, exceptArr, selectArr } = this.$refs.table;
 
         switch (action) {
           case 'log':
@@ -187,11 +192,6 @@
               title: '退款驳回',
             };
             break;
-
-          // 勾选
-          case 'checked':
-            this.dialogSelectData = value;
-            break;
           // 审核
           case 'examine':
             this.dialogComfirmData = {
@@ -214,21 +214,26 @@
             break;
           // 批量审核
           case 'examineBatch':
-            if (!(collectionTime && refundWay && businessType)) {
-              this.$message.warning('请先选择退款时间、退款方式、业务类型');
+            if (!collectionTime) {
+              this.$message.warning('请先选择退款时间');
               return;
             }
-            if (this.dialogSelectData?.length === 0) {
+            if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
-            // 判读选中的数据是否都是待审核状态
-            if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
-              this.$message.warning('只可以审核未审核的数据');
-              return;
-            }
+            // // 判读选中的数据是否都是待审核状态
+            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
+            //   this.$message.warning('只可以审核未审核的数据');
+            //   return;
+            // }
             this.dialogComfirmData = {
-              data: this.dialogSelectData,
+              data: selectArr,
+              otherData: {
+                checkedAll,
+                exceptArr,
+                keywords: this.$store.state.common.keywords,
+              },
               show: true,
               title: '批量审核',
               type: 'examineBatch',
@@ -236,21 +241,26 @@
             break;
           // 批量反审
           case 'reExamineBatch':
-            if (!(collectionTime && refundWay && businessType)) {
-              this.$message.warning('请先选择退款时间、退款方式、业务类型');
+            if (!collectionTime) {
+              this.$message.warning('请先选择退款时间');
               return;
             }
-            if (this.dialogSelectData?.length === 0) {
+            if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
-            // 判读选中的数据是否都是已审核状态
-            if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
-              this.$message.warning('只可以反审已审核的数据');
-              return;
-            }
+            // // 判读选中的数据是否都是已审核状态
+            // if (this.dialogSelectData.some((item) => item.checkStatus !== 'APPROVED')) {
+            //   this.$message.warning('只可以反审已审核的数据');
+            //   return;
+            // }
             this.dialogComfirmData = {
-              data: this.dialogSelectData,
+              data: selectArr,
+              otherData: {
+                checkedAll,
+                exceptArr,
+                keywords: this.$store.state.common.keywords,
+              },
               show: true,
               title: '批量反审',
               type: 'reExamineBatch',
