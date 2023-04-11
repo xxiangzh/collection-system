@@ -60,9 +60,9 @@
                 ]"
                 label-width="90px"
               >
-                <el-select
+                <elm-virtual-select
                   v-model="form.chargeObj"
-                  value-key="id"
+                  value-key="_uniqueId"
                   filterable
                   remote
                   placeholder="请输入客户名称或房间号"
@@ -72,14 +72,14 @@
                   @change="handelChargeObjChange"
                   clearable
                 >
-                  <el-option
+                  <elm-virtual-option
                     v-for="item in listTypeInfo.chargeObjList"
                     :key="'' + item.id + item.customerId"
                     :label="item.combinedSpaceInfo || item.fullName"
                     :value="item"
                   >
-                  </el-option>
-                </el-select>
+                  </elm-virtual-option>
+                </elm-virtual-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
@@ -284,9 +284,10 @@
           )
             .then(({ data: chargeObjList }) => {
               this.customerRemoteLoading = false;
-              this.listTypeInfo.chargeObjList = chargeObjList.filter(
-                (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
-              );
+              this.listTypeInfo.chargeObjList = chargeObjList.filter((i) => {
+                i._uniqueId = `${i.id}${i.customerId}`;
+                return `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType;
+              });
             })
             .catch(() => {
               this.listTypeInfo.chargeObjList = [];
