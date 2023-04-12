@@ -16,6 +16,7 @@ export const FIELD_LIST = [
     list: 'scoreList',
     event: 'score',
     required: true,
+    className: 'form-col-start-1',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -27,10 +28,17 @@ export const FIELD_LIST = [
     type: 'select',
     list: 'monthRuleList',
     required: true,
+    className: 'form-col-start-1',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
+  },
+  {
+    label: '是否应用服务版App',
+    value: 'applyServiceAppMonthRule',
+    type: 'slot',
+    required: true,
   },
   {
     label: '收费项规则',
@@ -44,15 +52,34 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '是否应用服务版App',
+    value: 'applyServiceAppProductRule',
+    type: 'slot',
+    required: true,
+  },
+  {
+    label: '是否支持按收费项与按月份切换',
+    value: 'applyServiceAppChangeView',
+    type: 'slot',
+    required: true,
+  },
+  {
     label: '违约金规则',
     value: 'penalRule',
     type: 'select',
     list: 'penalRuleList',
     required: true,
+    className: 'form-col-start-1',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
+  },
+  {
+    label: '是否应用服务版App',
+    value: 'applyServiceAppPenalRule',
+    type: 'slot',
+    required: true,
   },
   {
     label: '分配',
