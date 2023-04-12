@@ -19,6 +19,7 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'PageTable',
@@ -83,6 +84,11 @@
                 </el-popover>
               );
             },
+          },
+          {
+            label: '客户状态',
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
           },
           {
             label: '应收总额',

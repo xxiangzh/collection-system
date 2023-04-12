@@ -3,15 +3,33 @@
 </template>
 
 <script>
+  import { customerStatusList } from '@/enums/commonEnum';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          customerStatusList,
+        },
         formData: {
           ref: null,
           data: {},
-          fieldList: [],
+          fieldList: [
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+          ],
         },
       };
     },

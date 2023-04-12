@@ -50,6 +50,16 @@
                 valueFormat: 'yyyy-MM-dd',
               },
             },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              className: 'el-form-label-110',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };

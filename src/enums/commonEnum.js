@@ -146,3 +146,14 @@ export const parkCollectionTypes = {
     value: 'PARKING',
   },
 };
+
+export const customerStatusList = {
+  true: {
+    label: '生效中',
+    value: true,
+  },
+  false: {
+    label: '已失效',
+    value: false,
+  },
+};

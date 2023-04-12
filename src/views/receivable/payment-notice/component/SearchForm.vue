@@ -12,6 +12,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -30,6 +31,7 @@
               value: 'AUTO',
             },
           ],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -87,6 +89,20 @@
               value: 'generateMode',
               type: 'select',
               list: 'generateTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
               hidden: true,
               defaultProps: {
                 label: 'label',

@@ -1,4 +1,6 @@
 
+import { customerStatusList } from '@/enums/commonEnum';
+
 let obj = {};
 export const sendObj = (name, val) => {
   obj[name] = val
@@ -36,6 +38,12 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.customerName || '-'}</span>,
+  },
+  {
+    label: '客户状态',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
   {
     label: '计费面积/用量',
