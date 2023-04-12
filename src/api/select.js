@@ -432,7 +432,7 @@ export default {
   // 支付方式list
   paywayList(data) {
     return request({
-      url: `${base}/config/charge/payway/list`,
+      url: `${base}/config/charge/payway/allList`,
       method: 'post',
       data: data || null,
     });
