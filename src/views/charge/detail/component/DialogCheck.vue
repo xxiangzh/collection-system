@@ -70,7 +70,7 @@
                 {
                   excludeSerialNos: exceptArr.map((i) => i.no),
                   selectPageParam: keywords,
-                  selectPageType: 2,
+                  selectPageType: 1,
                 },
                 'getCheckInfo'
               );
