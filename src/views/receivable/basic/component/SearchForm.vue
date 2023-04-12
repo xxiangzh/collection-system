@@ -68,7 +68,7 @@
       };
     },
     async mounted() {
-      this.$emit('update:searchFormData', this.$refs.search.formData.data);
+      this.$emit('update:searchFormData', { ...this.$refs.search.formData.data, projectId: useProject().projectId });
       this.getSelect(useProject().projectId);
     },
     methods: {
