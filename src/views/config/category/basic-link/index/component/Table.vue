@@ -59,6 +59,7 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
+              const isDisabled = row.customerStatus === false;
               const BTN_ARR = {
                 detail: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
@@ -66,21 +67,16 @@
                   </el-button>
                 ),
                 link: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.$emit('action', 'edit', row)}
-                    disabled={!row.isRelationEnable}
-                  >
+                  <el-button type="text" disabled={isDisabled} size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     关联
                   </el-button>
                 ),
                 editStartTime: (
                   <el-button
                     type="text"
+                    disabled={isDisabled}
                     size="medium"
                     on-click={() => this.$emit('action', 'editStartTime', row)}
-                    disabled={!row.isRelationEnable}
                   >
                     修改开始时间
                   </el-button>
