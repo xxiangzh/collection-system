@@ -52,7 +52,7 @@
         dialogVisible: true,
         form: {
           projectName: '',
-          buildUnitName: '',
+          buildingName: '',
           roomNo: '',
           productName: '',
           priorPeriodReading: undefined,
@@ -73,7 +73,7 @@
             },
             {
               label: '楼栋单元',
-              value: 'buildUnitName',
+              value: 'buildingName',
               type: 'input',
               el: {
                 disabled: true,

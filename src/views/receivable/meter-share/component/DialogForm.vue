@@ -54,7 +54,7 @@
         listTypeInfo: {},
         form: {
           projectName: '',
-          buildUnitName: '',
+          buildingName: '',
           roomNo: '',
           productName: '',
           priorPeriodReading: undefined,
