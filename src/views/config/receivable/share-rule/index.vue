@@ -5,6 +5,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
+      @init="init"
     />
     <div class="table-content">
       <page-operation @action="handleClick" />
@@ -87,11 +88,6 @@
         // #endregion
       };
     },
-
-    mounted() {
-      this.getSelect();
-    },
-
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('selects', ['getSelectData']),
@@ -151,36 +147,39 @@
         // 物业项目
         const { projectId } = await useProject();
         this.formData.data.projectId = projectId;
-        // 分摊值计入
-        this.listTypeInfo.shareValueList = await this.getSelectData({
-          apiName: 'getProductList',
-          params: { projectId },
-          alias: {
-            label: 'productName',
-            value: 'productId',
-          },
-        });
-        // 分摊方式
-        this.listTypeInfo.shareTypeList = await useDictionary('SHTYPE');
-        // 分摊基数类型
-        this.listTypeInfo.shareWayList = await useDictionary('SHBASE');
 
-        // 指定项目收费项
-        this.listTypeInfo.productChargeList = await this.getSelectData({
-          apiName: 'getProductChargeList',
-          params: { projectId },
-          alias: {
-            label: 'name',
-            value: 'id',
-          },
-        });
+        const [shareValueList, shareTypeList, shareWayList, productChargeList] = await Promise.all([
+          // 分摊值计入
+          this.getSelectData({
+            apiName: 'getProductList',
+            params: { projectId },
+            alias: {
+              label: 'productName',
+              value: 'productId',
+            },
+          }),
+          // 分摊方式
+          useDictionary('SHTYPE'),
+          // 分摊基数类型
+          useDictionary('SHBASE'),
+          // 指定项目收费项
+          this.getSelectData({
+            apiName: 'getProductChargeList',
+            params: { projectId },
+            alias: {
+              label: 'name',
+              value: 'id',
+            },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, shareValueList, shareTypeList, shareWayList, productChargeList };
       },
 
-      async handleEvent(ev) {
+      async handleEvent(ev, val) {
         if (ev === 'projectId') {
           this.listTypeInfo.shareValueList = await this.getSelectData({
             apiName: 'getProductList',
-            params: { projectId: useProject().projectId },
+            params: { projectId: val },
             alias: {
               label: 'productName',
               value: 'productId',
@@ -190,13 +189,17 @@
           // 指定项目收费项
           this.listTypeInfo.productChargeList = await this.getSelectData({
             apiName: 'getProductChargeList',
-            params: { projectId: useProject().projectId },
+            params: { projectId: val },
             alias: {
               label: 'name',
               value: 'id',
             },
           });
         }
+      },
+
+      init() {
+        this.getSelect();
       },
 
       // #endregion

@@ -5,6 +5,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @init="init"
     @reset="
       () => {
         reset++;
@@ -185,9 +186,6 @@
           ],
         },
       };
-    },
-    mounted() {
-      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

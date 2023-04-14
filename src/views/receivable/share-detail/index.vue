@@ -7,6 +7,7 @@
       :data="formData.data"
       :noInitParams="noInitParams"
       @handleEvent="handleEvent"
+      @init="init"
     />
     <!-- :initSearch="false" -->
     <div class="table-content">
@@ -80,9 +81,8 @@
         // #endregion
       };
     },
-    async created() {
+    created() {
       this.params = { ...QUERY_DATA, state: this.curTab };
-      await this.getSelect();
     },
     computed: {
       ...mapState('common', ['keywords']),
@@ -184,6 +184,10 @@
       tabClick() {
         this.params.state = this.curTab;
         useSearch({ ...this.$refs.searchForm.formData.data, state: this.curTab });
+      },
+
+      init() {
+        this.getSelect();
       },
       // #endregion
     },

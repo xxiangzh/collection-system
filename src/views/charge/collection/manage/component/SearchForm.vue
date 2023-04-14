@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @init="init"
   />
 </template>
 
@@ -126,9 +127,6 @@
           ],
         },
       };
-    },
-    async created() {
-      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

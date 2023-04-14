@@ -5,8 +5,7 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     @handleResult="handleResult"
-    @init="handleResult"
-    @initAfter="initAfter"
+    @init="init"
     ref="search"
   />
 </template>
@@ -85,8 +84,9 @@
       };
     },
     methods: {
-      initAfter() {
-        this.getSelect(useProject().projectId);
+      async init() {
+        await this.getSelect(useProject().projectId);
+        this.handleResult();
       },
       ...mapActions('selects', ['getSelectData']),
       async handleResult() {
