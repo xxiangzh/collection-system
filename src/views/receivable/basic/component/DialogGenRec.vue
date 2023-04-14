@@ -266,13 +266,15 @@
                     fullscreen: true,
                   });
                   try {
-                    const { projectId, chargeObjectId, chargeObjectName, chargeObjectType } = this.form;
+                    const { projectId, chargeObjectId, chargeObjectName, chargeObjectType, customerId, customerType } = this.form;
                     await fetch(
                       {
                         projectId,
                         chargeObjectId,
                         chargeObjectName,
                         chargeObjectType,
+                        customerId,
+                        customerType,
                         chargeProducts: this.checkList.map((item) => {
                           const {
                             amount,
