@@ -1,7 +1,7 @@
 <template>
   <div class="receivable-basic">
-    <search-form :searchFormData.sync="searchFormData" :isBeforehandRec.sync="isBeforehandRec" />
-    <div class="table-content">
+    <search-form :isBeforehandRec.sync="isBeforehandRec" ref="search" />
+    <div class="table-content" v-loading="$store.state.common.isLoading">
       <page-operation @behavior="handleTable" :isBeforehandRec="isBeforehandRec" />
       <page-table @action="handleTable" />
     </div>
@@ -84,7 +84,6 @@
         dialogReplenishRecShow: false,
         dialogBeforehandRecShow: false,
         uData: null,
-        searchFormData: {},
       };
     },
     methods: {
@@ -96,7 +95,6 @@
        * @notice 通知单
        */
       handleTable(action, row) {
-        console.log(action, row);
         switch (action) {
           // 应收
           case 'basicDetail':
@@ -133,7 +131,7 @@
             break;
           case 'batchGenRec': // 批量生成应收
           case 'batchPrint':
-            this.uData = { ...row, dialogAction: action, searchFormData: this.searchFormData };
+            this.uData = { ...row, dialogAction: action, searchFormData: this.$refs.search.formData.data };
             this.dialogBatchShow = true;
             break;
           case 'replenish':
@@ -141,7 +139,7 @@
             this.dialogReplenishRecShow = true;
             break;
           case 'beforehandRec': // 提前生成应收
-            this.uData = { ...row, searchFormData: this.searchFormData };
+            this.uData = { ...row, searchFormData: this.$refs.search.formData.data };
             this.dialogBeforehandRecShow = true;
             break;
           case 'batchRecoil': // 批量反冲
