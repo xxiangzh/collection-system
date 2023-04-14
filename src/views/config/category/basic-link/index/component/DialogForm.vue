@@ -429,7 +429,7 @@
         detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
         // 按面积计费
         if (parseInt(detail.feeRuleId, 10) === 1) {
-          const { data } = await api.baseApi({ ...this.form }, 'getArea');
+          const { data } = await api.coreApi({ ...this.form }, 'getArea');
           detail.feeArea = data?.feeArea ?? 0;
         }
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
