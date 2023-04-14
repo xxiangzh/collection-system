@@ -5,6 +5,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
+      @init="init"
     />
     <div class="table-content">
       <page-operation @action="handleTable" />
@@ -85,9 +86,6 @@
           fieldList: FIELD_LIST,
         },
       };
-    },
-    created() {
-      this.init();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),

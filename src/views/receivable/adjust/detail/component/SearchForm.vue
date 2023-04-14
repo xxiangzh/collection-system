@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @init="init"
     ref="search"
   >
     <template #form-productIdList>
@@ -128,9 +129,9 @@
           buildingIdList: [],
         };
       },
-    },
-    async created() {
-      this.getSelect(useProject().projectId);
+      init() {
+        this.getSelect(useProject().projectId);
+      },
     },
   };
 </script>

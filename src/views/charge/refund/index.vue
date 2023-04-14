@@ -6,6 +6,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
+      @init="init"
       @reset="
         () => {
           reset++;
@@ -130,19 +131,6 @@
         },
       };
     },
-
-    async mounted() {
-      const [refundWayList, approveList] = await Promise.all([
-        useDictionary('RFDWY'),
-        useDictionary('APPRST'),
-        this.getSelect(useProject().projectId),
-      ]);
-      this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList };
-      // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
-      this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
-      this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
-    },
-
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('selects', ['getSelectData']),
@@ -312,6 +300,17 @@
           default:
             break;
         }
+      },
+      async init() {
+        const [refundWayList, approveList] = await Promise.all([
+          useDictionary('RFDWY'),
+          useDictionary('APPRST'),
+          this.getSelect(useProject().projectId),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList };
+        // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
+        this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
+        this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
       },
     },
   };

@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @init="init"
   />
 </template>
 
@@ -82,18 +83,18 @@
         },
       };
     },
-    async created() {
-      const [paywayList] = await Promise.all([
-        this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        }),
-        this.getSelect(useProject().projectId),
-      ]);
-      this.listTypeInfo = { ...this.listTypeInfo, paywayList };
-    },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async init() {
+        const [paywayList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          this.getSelect(useProject().projectId),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList };
+      },
       handleEvent(ev, val) {
         switch (ev) {
           case 'chargeTime':

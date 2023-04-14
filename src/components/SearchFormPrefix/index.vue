@@ -120,7 +120,6 @@
       // 备份初始值
       this.initParams = deepClone(this.formData.data);
       await this.init();
-      this.$emit('initAfter');
     },
     computed: {
       initFields() {

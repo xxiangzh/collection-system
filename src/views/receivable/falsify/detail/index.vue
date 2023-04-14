@@ -5,6 +5,7 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
+      @init="init"
     />
     <div class="table-content">
       <page-operation :params="batchParams" @action="handleTable" />
@@ -82,9 +83,6 @@
           isSelected: false,
         },
       };
-    },
-    mounted() {
-      this.getSelect(useProject().projectId);
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -175,6 +173,9 @@
           productId: '',
           buildingIdList: [],
         };
+      },
+      init() {
+        this.getSelect(useProject().projectId);
       },
     },
   };
