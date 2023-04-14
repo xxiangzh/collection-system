@@ -6,6 +6,7 @@
     @handleEvent="handleEvent"
     @handleResult="handleResult"
     @init="handleResult"
+    @initAfter="initAfter"
     ref="search"
   />
 </template>
@@ -67,11 +68,10 @@
         },
       };
     },
-    async mounted() {
-      this.$emit('update:searchFormData', { ...this.$refs.search.formData.data, projectId: useProject().projectId });
-      this.getSelect(useProject().projectId);
-    },
     methods: {
+      initAfter() {
+        this.getSelect(useProject().projectId);
+      },
       ...mapActions('selects', ['getSelectData']),
       async handleResult() {
         const isBeforehandRec = await fetch({ projectId: this.$refs.search.formData.data.projectId }, 'isCurrentMonthClosed');
@@ -80,13 +80,11 @@
       async handleEvent(ev, value) {
         switch (ev) {
           case 'projectId':
-            this.formData.data.customerName = '';
             this.getSelect(value);
             break;
           default:
             break;
         }
-        this.$emit('update:searchFormData', this.$refs.search.formData.data);
       },
       // 获取下拉框数据
       async getSelect(projectId) {

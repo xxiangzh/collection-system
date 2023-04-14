@@ -98,7 +98,7 @@
         tableData: {},
       };
     },
-    created() {
+    async created() {
       // 拼接默认表单项initFields与页面组件传过来的表单项fieldList
       this.fieldAllList = [
         ...this.initFields,
@@ -119,7 +119,8 @@
       });
       // 备份初始值
       this.initParams = deepClone(this.formData.data);
-      this.init();
+      await this.init();
+      this.$emit('initAfter');
     },
     computed: {
       initFields() {
