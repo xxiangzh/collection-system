@@ -16,6 +16,7 @@ const urls = {
   relationAppend: 'fee/product/relation/mapper',
   relationDelete: 'fee/product/relation/mapper/cancel',
   editStartTime: 'fee/product/relation/modifyReceivable',
+  getArea: 'fee/product/relation/getArea',
 };
 
 export default {
