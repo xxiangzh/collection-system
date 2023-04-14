@@ -11,7 +11,12 @@
       <div style="display: flex">
         <div style="min-width: 250px">
           <div class="dialogItemLabel">请选择计费对象</div>
-          <BatchTree ref="batchTree" @checkChange="checkChange" :updateRow="{ projectId: updateRow.searchFormData.projectId }" />
+          <BatchTree
+            ref="batchTree"
+            :leafApi="'chargeobjectlist'"
+            @checkChange="checkChange"
+            :updateRow="{ projectId: updateRow.searchFormData.projectId }"
+          />
         </div>
         <div style="margin-left: 20px; flex: 1">
           <div style="display: flex; justify-content: space-between; align-items: baseline">
