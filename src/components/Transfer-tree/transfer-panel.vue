@@ -29,7 +29,10 @@
           :default-checked-keys="checked"
           :filter-node-method="filterNode"
           :render-content="renderContent"
+          @node-expand="nodeExpand"
+          @node-collapse="nodeCollapse"
           @check="handleCheck"
+          :default-expanded-keys="expandData"
         >
           <template slot-scope="{ node, data }">
             <option-content :option="{ node, data }"></option-content>
@@ -103,6 +106,7 @@
         query: '',
         inputHover: false,
         checkChangeByUser: true,
+        expandData: [], // 默认展开数组
       };
     },
     watch: {
@@ -147,6 +151,22 @@
       },
       query(val) {
         this.$refs.tree.filter(val);
+      },
+      filteredData(val) {
+        // 数据变动时，更新默认展开状态
+        const arr = [];
+        const handleFilteredData = (list) => {
+          list.forEach((i) => {
+            if (i?.children?.length > 0) {
+              handleFilteredData(i.children);
+              if (this.expandData.includes(i[this.keyProp])) {
+                arr.push(i[this.keyProp]);
+              }
+            }
+          });
+        };
+        handleFilteredData(val);
+        this.expandData = arr;
       },
     },
     computed: {
@@ -241,6 +261,18 @@
         const { checkedKeys, halfCheckedKeys } = checkedInfo;
         this.checked = checkedKeys;
         this.halfChecked = halfCheckedKeys;
+      },
+      // 节点展开
+      nodeExpand(cur) {
+        this.expandData.push(cur[this.keyProp]);
+      },
+      // 节点关闭
+      nodeCollapse(cur) {
+        console.log(cur);
+        this.expandData.splice(
+          this.expandData.findIndex((i) => i === cur[this.keyProp]),
+          1
+        );
       },
     },
   };
