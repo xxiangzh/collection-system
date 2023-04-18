@@ -54,6 +54,7 @@
     relationDelete,
     editStartTime,
   } from '../service/interactors.js';
+  import api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -172,6 +173,26 @@
                 <el-input size="mini" v-model={row.feeRuleName} disabled />
               ) : (
                 <span>{row.feeRuleName}</span>
+              );
+            },
+          },
+          {
+            label: '计费面积',
+            prop: 'feeArea',
+            width: 100,
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              // 按面积计费feeRuleId=1
+              return (row.editStatus || row.editMagnificationStatus) && parseInt(row.feeRuleId, 10) === 1 ? (
+                <el-input-number
+                  size="mini"
+                  controls={false}
+                  v-model={row.feeArea}
+                  style={{ width: '100%' }}
+                  disabled={!this.isEditFeeArea}
+                ></el-input-number>
+              ) : (
+                <span>{parseInt(row.feeRuleId, 10) === 1 ? row.feeArea : '-'}</span>
               );
             },
           },
@@ -321,6 +342,10 @@
       disabled() {
         return this.updateRow.action !== 'edit';
       },
+      isEditFeeArea() {
+        const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+        return btnArr?.includes('EDIT_FEE_AREA');
+      },
     },
     async created() {
       if (this.disabled) {
@@ -402,6 +427,11 @@
       async handleChange(row) {
         const detail = await feeProductDetail({ ...this.form, productId: row.productId });
         detail.magnification = detail.isEnergy ? 1 : ''; // 能耗默认是1
+        // 按面积计费
+        if (parseInt(detail.feeRuleId, 10) === 1) {
+          const { data } = await api.coreApi({ ...this.form }, 'getArea');
+          detail.feeArea = data?.feeArea ?? 0;
+        }
         this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
       },
       // 添加一行

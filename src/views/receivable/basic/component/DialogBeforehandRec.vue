@@ -235,6 +235,8 @@
                           return {
                             chargeObjectId: item.chargeObjectId,
                             chargeObjectType: item.chargeObjectType,
+                            customerId: item.customerId,
+                            customerType: item.customerType,
                           };
                         }),
                         productDTOs: this.form.productDTOs.map((item) => {
