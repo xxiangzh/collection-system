@@ -150,18 +150,31 @@
       },
 
       sourceData() {
-        // return this.data.filter((item) => this.value.indexOf(item[this.props.key]) === -1);
         const data = deepClone(this.data);
 
-        // 有children继续筛选
         const filterData = (list) => {
-          return list.filter((item) => {
-            if (item[this.props.children] && item[this.props.children].length > 0) {
-              item[this.props.children] = filterData(item.children);
-              return item[this.props.children].some((child) => this.value.indexOf(child[this.props.key]) === -1);
+          const res = [];
+          list.forEach((item) => {
+            if (this.value.indexOf(item[this.props.key]) === -1) {
+              res.push(item);
             }
-            return this.value.indexOf(item[this.props.key]) === -1;
+
+            if (item[this.props.children] && item[this.props.children].length > 0) {
+              const result = filterData(item[this.props.children]);
+              if (result.length > 0) {
+                item[this.props.children] = result;
+                const find = res.find((i) => i[this.props.key] === item[this.props.key]);
+                // const find = res.find((i) => i.key === item.key);
+
+                // res 中没有找到 item，需将 item 加入 res。
+                // 避免当选中子元素，父元素未选中的时候出现问题
+                if (find === undefined) {
+                  res.push(item);
+                }
+              }
+            }
           });
+          return res;
         };
 
         return filterData(data);
