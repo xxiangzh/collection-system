@@ -183,6 +183,15 @@
                 clearable: true,
               },
             },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
