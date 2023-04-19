@@ -54,6 +54,16 @@ export default [
             },
           },
           {
+            path: '/config/category/basic-link/manage',
+            component: () => import('@/views/config/category/basic-link/manage/index.vue'),
+            meta: {
+              title: '收费项关联管理',
+              isHidden: true,
+              typeName: 'config-basic-link-manage',
+              activeMenu: '/config/category/basic-link',
+            },
+          },
+          {
             path: '/config/category/sporadic-config',
             component: () => import('@/views/config/category/sporadic-config/index.vue'),
             meta: {
