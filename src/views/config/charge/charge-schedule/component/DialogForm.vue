@@ -129,7 +129,7 @@
               if (valid) {
                 this.form.tenantId = this.userData.tenantId;
                 this.form.projects = [];
-                if (this.form?.applyProjects?.length) {
+                if (this.form?.applyProjects?.length && this.form.score === 'PROJECT') {
                   this.form.applyProjects.forEach((id) => {
                     const tem = this.listTypeInfo.applyProjectsList[id / 1];
                     this.form.projects.push({ projectId: tem?.value, projectName: tem?.label });
