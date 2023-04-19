@@ -18,14 +18,11 @@
       class="form-col-2"
     >
       <template
-        v-for="{ key, slotName } in [
-          'applyServiceAppMonthRule',
-          'applyServiceAppProductRule',
-          'applyServiceAppChangeView',
-          'applyServiceAppPenalRule',
-        ].map((i) => {
-          return { key: i, slotName: `form-${i}` };
-        })"
+        v-for="{ key, slotName } in ['applyServiceAppMonthRule', 'applyServiceAppProductRule', 'applyServiceAppPenalRule'].map(
+          (i) => {
+            return { key: i, slotName: `form-${i}` };
+          }
+        )"
         #[slotName]
       >
         <div :key="key">

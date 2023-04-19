@@ -58,12 +58,6 @@ export const FIELD_LIST = [
     required: true,
   },
   {
-    label: '是否支持按收费项与按月份切换',
-    value: 'applyServiceAppChangeView',
-    type: 'slot',
-    required: true,
-  },
-  {
     label: '违约金规则',
     value: 'penalRule',
     type: 'select',
