@@ -12,7 +12,7 @@ import { cancelObj } from '@/utils/pending';
 const { base, core } = service;
 
 const urls = {
-  buildingTable: 'fee/product/relation/building/page',
+  buildingTable: 'fee/product/relation/manage/building/page',
   roomTable: 'fee/product/relation/manage/chargeobject/page',
   isRelationProductList: 'fee/product/relation/manage/page',
   batchManage: 'fee/product/relation/manage',
