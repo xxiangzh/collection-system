@@ -102,7 +102,6 @@ export const LINK_OBJECT_COLUMN = [
     prop: 'productName',
     width: '120',
     showOverflowTooltip: true,
-    fixed: 'left',
   },
   {
     label: '收费项编码',
