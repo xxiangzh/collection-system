@@ -148,6 +148,7 @@
             type: 'selection',
             width: 50,
             reserveSelection: true,
+            selectable: (row) => !row.isEnergy,
           },
           ...prefixColumn,
           ...LINK_OBJECT_COLUMN,
