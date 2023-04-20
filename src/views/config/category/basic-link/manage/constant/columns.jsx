@@ -42,8 +42,8 @@ export const ROOT_COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span>
-        {/* {row.buildingName} */}
-        {row.buildingUnitName}
+        {row.buildingName}
+        {/* {row.buildingUnitName} */}
       </span>
     ),
   },
@@ -91,21 +91,22 @@ export const CARPORT_COLUMNS = [
 ];
 
 export const LINK_OBJECT_COLUMN = [
-  {
-    label: '收费类别',
-    prop: 'categoryName',
-    width: '100',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '收费类别',
+  //   prop: 'categoryName',
+  //   width: '100',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '收费项',
-    prop: 'name',
-    width: '190',
+    prop: 'productName',
+    width: '120',
     showOverflowTooltip: true,
+    fixed: 'left',
   },
   {
     label: '收费项编码',
-    prop: 'code',
+    prop: 'productCode',
     showOverflowTooltip: true,
     width: '120',
     render: (h, { row, column }) => <span>{row[column.property] || '-'}</span>,
@@ -132,7 +133,7 @@ export const LINK_OBJECT_COLUMN = [
   },
   {
     label: '计费单价',
-    prop: 'priceString',
+    prop: 'price',
     showOverflowTooltip: true,
   },
 ];
