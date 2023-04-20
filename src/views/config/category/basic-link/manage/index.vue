@@ -121,7 +121,6 @@
                 prop: 'buildingName',
                 width: 100,
                 showOverflowTooltip: true,
-                fixed: 'left',
               },
             ],
             room: [
@@ -130,20 +129,17 @@
                 prop: 'buildingName',
                 width: 100,
                 showOverflowTooltip: true,
-                fixed: 'left',
               },
               {
                 label: '房间号',
                 prop: 'roomNo',
                 showOverflowTooltip: true,
-                fixed: 'left',
               },
               {
                 label: '客户名称',
                 prop: 'customerName',
                 width: 100,
                 showOverflowTooltip: true,
-                fixed: 'left',
               },
             ],
           }[this.pageType] ?? [];
@@ -184,7 +180,6 @@
             label: '开始时间',
             prop: 'effectStartDate',
             width: 170,
-            fixed: 'right',
             render: (h, { row }) => {
               return row._isEdit && !row.isEnergy ? (
                 <el-date-picker
@@ -208,7 +203,6 @@
             label: '终止时间',
             prop: 'effectEndDate',
             width: 170,
-            fixed: 'right',
             render: (h, { row }) => {
               return row._isEdit ? (
                 <el-date-picker
@@ -242,7 +236,7 @@
                       保存
                     </el-button>
                   ) : (
-                    <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)} disabled={!row.isEnable}>
+                    <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)}>
                       编辑
                     </el-button>
                   )}
