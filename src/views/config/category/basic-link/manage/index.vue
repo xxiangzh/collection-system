@@ -242,7 +242,7 @@
                       保存
                     </el-button>
                   ) : (
-                    <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)} disabled={!row.isEnable}>
+                    <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)}>
                       编辑
                     </el-button>
                   )}
