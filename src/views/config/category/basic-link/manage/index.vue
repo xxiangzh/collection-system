@@ -49,19 +49,20 @@
           <div class="batch-des"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
         </div>
         <search-form-right @search="handleSearchRight" :pageType="pageType"></search-form-right>
-        <elm-table
-          border
-          :columns="linkObjectColumn"
-          :data="linkObjectTableData"
-          :highlight-current-row="false"
-          :showPagination="false"
-          max-height="550"
-          class="mb-15"
-          ref="linkObjectTable"
-          v-loading="loadingRight"
-          @selection-change="handleSelectLinkObject"
-          row-key="id"
-      /></el-col>
+        <div class="mb-15"
+          ><VxeTableTemplate
+            ref="linkObjectTable"
+            :table-data="linkObjectTableData"
+            :tableColumns="linkObjectColumn"
+            :is-loading="loadingRight"
+            :pad="15"
+            :maxHeight="550"
+            :isShowPager="false"
+            :row-config="{ useKey: true, keyField: 'id' }"
+            :checkbox-config="{ checkMethod: ({ row }) => !row.isEnergy }"
+            @selectionChange="handleSelectLinkObject"
+        /></div>
+      </el-col>
     </el-row>
     <div class="foot-operation">
       <el-button type="primary" @click="handleClick('save')">保存</el-button>
@@ -113,42 +114,29 @@
     },
     computed: {
       linkObjectColumn() {
-        const prefixColumn =
+        const prefixColumn = [
           {
-            building: [
-              {
-                label: '楼栋单元',
-                prop: 'buildingName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-            ],
-            room: [
-              {
-                label: '楼栋单元',
-                prop: 'buildingName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-              {
-                label: '房间号',
-                prop: 'roomNo',
-                showOverflowTooltip: true,
-              },
-              {
-                label: '客户名称',
-                prop: 'customerName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-            ],
-          }[this.pageType] ?? [];
-        return [
+            label: '楼栋单元',
+            prop: 'buildingName',
+            width: 100,
+            showOverflowTooltip: true,
+          },
           {
-            type: 'selection',
+            label: '房间号',
+            prop: 'roomNo',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '客户名称',
+            prop: 'customerName',
+            width: 100,
+            showOverflowTooltip: true,
+          },
+        ];
+        const columns = [
+          {
+            type: 'checkbox',
             width: 50,
-            reserveSelection: true,
-            selectable: (row) => !row.isEnergy,
           },
           ...prefixColumn,
           ...LINK_OBJECT_COLUMN,
@@ -246,6 +234,12 @@
             },
           },
         ];
+        return columns.map((column) => ({
+          ...column,
+          field: column.prop,
+          title: column.label,
+          width: column.width ?? 80,
+        }));
       },
       pageType() {
         if (this.active === 'house' && this.active2 === 'room') {
@@ -345,7 +339,7 @@
           }
           return i;
         });
-        this.$refs.linkObjectTable?.clearSelection();
+        this.$refs.linkObjectTable?.clearSelected();
         this.loadingRight = false;
       },
       // 清空
@@ -355,6 +349,7 @@
       },
       // 收费项管理选择多选框
       handleSelectLinkObject(rows) {
+        console.log(rows);
         this.linkObjectmultipleTable = rows;
       },
       /**
