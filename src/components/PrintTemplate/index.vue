@@ -64,7 +64,7 @@
             const { data } = await this.apiList[api](
               { ...JSON.parse(params), type },
               {
-                timeout: 180 * 1000,
+                timeout: ['normalNoticeBatchPrint', 'contractNoticeBatchPrint'].includes(api) ? 240 * 1000 : 180 * 1000,
                 retry: 0,
               }
             );
