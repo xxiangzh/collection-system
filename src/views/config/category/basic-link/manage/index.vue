@@ -113,36 +113,25 @@
     },
     computed: {
       linkObjectColumn() {
-        const prefixColumn =
+        const prefixColumn = [
           {
-            building: [
-              {
-                label: '楼栋单元',
-                prop: 'buildingName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-            ],
-            room: [
-              {
-                label: '楼栋单元',
-                prop: 'buildingName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-              {
-                label: '房间号',
-                prop: 'roomNo',
-                showOverflowTooltip: true,
-              },
-              {
-                label: '客户名称',
-                prop: 'customerName',
-                width: 100,
-                showOverflowTooltip: true,
-              },
-            ],
-          }[this.pageType] ?? [];
+            label: '楼栋单元',
+            prop: 'buildingName',
+            width: 100,
+            showOverflowTooltip: true,
+          },
+          {
+            label: '房间号',
+            prop: 'roomNo',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '客户名称',
+            prop: 'customerName',
+            width: 100,
+            showOverflowTooltip: true,
+          },
+        ];
         return [
           {
             type: 'selection',
