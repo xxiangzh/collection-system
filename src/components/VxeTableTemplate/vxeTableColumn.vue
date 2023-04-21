@@ -12,16 +12,16 @@
     :header-class-name="columnData.headerClassName"
     :formatter="columnData.formatter"
   >
-    <template #header="{ row, column, seq, checked, indeterminate }">
+    <template #header="{ row, column, seq, checked, indeterminate, disabled }">
       <row-render
         v-if="innerData.renderHeader"
-        :scope="{ row, column, seq, checked, indeterminate }"
+        :scope="{ row, column, seq, checked, indeterminate, disabled }"
         :render="innerData.renderHeader"
       ></row-render>
       <span v-else>{{ column.title }}</span>
     </template>
-    <template v-if="columnData.type === 'checkbox'" #checkbox="{ row, column, seq, checked, indeterminate }">
-      <row-render :scope="{ row, column, seq, checked, indeterminate }" :render="innerData.render"></row-render>
+    <template v-if="columnData.type === 'checkbox'" #checkbox="{ row, column, seq, checked, indeterminate, disabled }">
+      <row-render :scope="{ row, column, seq, checked, indeterminate, disabled }" :render="innerData.render"></row-render>
     </template>
     <!-- inputNumber -->
     <!-- 字段： -->
@@ -86,8 +86,8 @@
             };
             return;
           }
-          if (this.innerData.type && this.innerData?.renderHeader && this.innerData?.render) {
-            this.innerData.renderHeader = forced[this.innerData.type].renderHeader;
+          if (this.innerData.type) {
+            this.innerData.renderHeader = this.innerData.renderHeader || forced[this.innerData.type].renderHeader;
             this.innerData.render = this.innerData.render || forced[this.innerData.type].renderCell;
             return;
           }
