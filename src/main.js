@@ -20,6 +20,7 @@ import store from './store';
 import './plugins/elem-ui';
 import './plugins/vxe-table';
 import '@poly/elm-ui/lib/elm-ui.css';
+import 'element-ui/lib/theme-chalk/icon.css';
 
 // 全局样式
 import './styles/index.scss';
