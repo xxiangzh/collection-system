@@ -40,7 +40,6 @@
   import { Aside, Menu, Scrollbar } from 'element-ui';
   import defaultSettings from 'configs/defaultSettings';
   import SidebarItem from './SidebarItem.vue';
-  import 'element-ui/lib/theme-chalk/icon.css';
 
   export default {
     components: {
