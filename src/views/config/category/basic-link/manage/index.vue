@@ -59,7 +59,7 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
-            :checkbox-config="{ checkMethod: ({ row }) => !row.isEnergy }"
+            :checkbox-config="{ checkMethod: ({ row }) => !row.isEnergy, checkField: '_isCheck' }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
@@ -332,11 +332,12 @@
       },
       async getLinkObjTable() {
         this.loadingRight = true;
-        this.linkObjectTableData = await isRelationProductList(this.query);
-        this.linkObjectTableData = this.linkObjectTableData.map((i) => {
+        const data = await isRelationProductList(this.query);
+        this.linkObjectTableData = data.map((i) => {
           if (i.isEnergy) {
             i.magnification = 1;
           }
+          i._isCheck = false;
           return i;
         });
         this.$refs.linkObjectTable?.clearSelected();

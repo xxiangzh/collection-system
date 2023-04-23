@@ -17,7 +17,7 @@ const cancelList = ['penalList'];
 
 export default {
   cancel: () => {},
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     cancelList.includes(type) && this.cancel && this.cancel();
     const cancelConfig = cancelObj(type, cancelList, this);
 
@@ -25,6 +25,7 @@ export default {
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
       ...cancelConfig,
     });
   },
