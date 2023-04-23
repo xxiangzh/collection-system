@@ -197,7 +197,10 @@
                 projectId: this.dialogData.data.projectId,
                 isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
               },
-              'batchAdjustList'
+              'batchAdjustList',
+              {
+                timeout: 10 * 60 * 1000,
+              }
             );
             this.rightTable.tableData = data.map((i) => {
               return {

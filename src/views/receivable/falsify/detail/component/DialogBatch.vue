@@ -99,7 +99,9 @@
         if (value) {
           try {
             this.rightTable.loading = true;
-            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList');
+            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList', {
+              timeout: 10 * 60 * 1000,
+            });
             this.rightTable.tableData = data.map((i) => {
               return {
                 ...i,
