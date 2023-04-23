@@ -43,6 +43,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import ElmPopover from '@/components/Elm-popover/index.vue';
+  import ElmBadge from '@/components/Elm-badge/index.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { OR } from '@/enums/commonEnum';
   import { multipliedByHundred, deepClone } from '@/utils/util';
@@ -88,7 +89,7 @@
           {
             label: '收费项',
             prop: 'id',
-            width: 190,
+            width: 170,
             render: (h, { row }) => {
               return row.editStatus ? (
                 <el-select
@@ -117,7 +118,7 @@
           {
             label: '收费项编码',
             prop: 'code',
-            width: 150,
+            width: 130,
             render: (h, { row }) => <span>{row.code || '-'}</span>,
           },
           // {
@@ -166,7 +167,7 @@
           {
             label: '计费方式',
             prop: 'feeRuleName',
-            width: 150,
+            width: 130,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return row.editStatus ? (
@@ -219,9 +220,17 @@
             },
           },
           {
+            label: '状态',
+            prop: 'isEnableText',
+            width: 100,
+            render: (h, { row }) => {
+              return <ElmBadge status={row.isEnable ? 'success' : ''} text={row.isEnableText} />;
+            },
+          },
+          {
             label: '开始时间',
             prop: 'effectStartDate',
-            width: 190,
+            width: 180,
             render: (h, { row }) => {
               return this.updateRow.action === 'editStartTime' ||
                 (row.editStatus && !row.isEnergy) ||
@@ -246,7 +255,7 @@
           {
             label: '终止时间',
             prop: 'effectEndDate',
-            width: 190,
+            width: 180,
             render: (h, { row }) => {
               return row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
