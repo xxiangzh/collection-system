@@ -20,8 +20,8 @@
       return {
         listTypeInfo: {
           feeList: [],
-          buildingsList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
@@ -29,8 +29,8 @@
             roomNo: '',
             customerName: '',
             ownerName: '',
-            buildingIdList: [],
             customerStatus: '',
+            buildingIdList: [],
           },
           fieldList: [
             {

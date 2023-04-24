@@ -65,8 +65,8 @@
             },
           ], // 状态
           feeList: [], // 收费项
-          buildingsList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,

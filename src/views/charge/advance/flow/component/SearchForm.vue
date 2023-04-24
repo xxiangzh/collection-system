@@ -10,8 +10,8 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { useProject } from '@/hooks/event/useProject';
   import { customerStatusList } from '@/enums/commonEnum';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'SearchForm',
@@ -19,8 +19,8 @@
       return {
         listTypeInfo: {
           paywayList: {},
-          buildingsList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,

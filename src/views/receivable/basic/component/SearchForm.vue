@@ -21,8 +21,8 @@
     data() {
       return {
         listTypeInfo: {
-          buildingsList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
@@ -60,6 +60,7 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
               },

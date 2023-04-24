@@ -43,8 +43,8 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { useProject } from '@/hooks/event/useProject';
   import { collectionTypes, customerStatusList } from '@/enums/commonEnum';
+  import { useProject } from '@/hooks/event/useProject';
   import SelectWithAll from '@/components/SelectWithAll/index.vue';
 
   export default {
@@ -67,8 +67,8 @@
               value: 'INVALID',
             },
           },
-          buildingsList: [],
           customerStatusList,
+          buildingsList: [],
         },
         formData: {
           ref: null,
@@ -161,6 +161,13 @@
               type: 'select',
               list: 'validStatusList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
             },
             {
               label: '客户状态',
