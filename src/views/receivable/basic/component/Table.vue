@@ -56,12 +56,12 @@
             showOverflowTooltip: true,
             render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
-          {
-            label: '业主名称',
-            prop: 'ownerName',
-            minWidth: 100,
-            showOverflowTooltip: true,
-          },
+          // {
+          //   label: '业主名称',
+          //   prop: 'ownerName',
+          //   minWidth: 100,
+          //   showOverflowTooltip: true,
+          // },
           {
             label: '客户名称',
             showOverflowTooltip: true,

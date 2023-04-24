@@ -26,13 +26,13 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.buildFloorRoom || '-'}</span>,
   },
-  {
-    label: '业主名称',
-    // prop: 'ownerName',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
-  },
+  // {
+  //   label: '业主名称',
+  //   // prop: 'ownerName',
+  //   width: 120,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+  // },
   {
     label: '客户名称',
     width: 120,
