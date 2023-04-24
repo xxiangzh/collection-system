@@ -48,7 +48,7 @@ export async function isRelationProductList(params) {
 /**
  * 批量管理接口
  */
-export async function batchManage(params) {
+export async function batchManage(params, isBatch) {
   if (!params.productRelationIdList.length) {
     Message.error('请选择要管理的收费项!');
     throw new Error('要管理的收费项不能为空');
@@ -57,7 +57,7 @@ export async function batchManage(params) {
     const loading = Loading.service({ fullscreen: true });
     try {
       await Api.baseApi(params, 'batchManage');
-      Message.success('批量处理成功');
+      Message.success(`${isBatch ? '批量' : ''}处理成功`);
       loading.close();
       resolve(true);
     } catch (error) {
