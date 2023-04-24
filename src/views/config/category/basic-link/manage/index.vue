@@ -64,8 +64,8 @@
         /></div>
       </el-col>
     </el-row>
-    <div class="foot-operation">
-      <el-button type="primary" @click="handleClick('save')">保存</el-button>
+    <div class="foot-operation" v-show="linkObjectmultipleTable.length > 0">
+      <el-button type="primary" @click="handleClick('save')">确认</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" @action="handleBatchManage"></dialog-form>
@@ -414,10 +414,13 @@
         }
       },
       async handleBatchManage(params) {
-        await batchManage({
-          ...params,
-          productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
-        });
+        await batchManage(
+          {
+            ...params,
+            productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
+          },
+          true
+        );
         this.$router.push({ path: '/config/category/basic-link' });
       },
     },
