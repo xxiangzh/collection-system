@@ -39,10 +39,6 @@
         type: Object,
         default: () => {},
       },
-      selectList: {
-        type: Object,
-        default: () => {},
-      },
     },
     data() {
       return {
@@ -84,10 +80,13 @@
         ...this.form,
         ...this.updateRow,
       };
-      this.listTypeInfo = {
-        ...this.listTypeInfo,
-        ...this.selectList,
-      };
+      this.getSelectData({
+        apiName: 'bankList',
+        params: { collectionOrg: this.form?.collectionOrg, projectId: this.form?.projectId },
+        alias: { label: 'name', value: 'code' },
+      }).then((data) => {
+        this.listTypeInfo.bankList = data;
+      });
       if (this.form.isEdit) {
         this.formData.fieldList = FIELD_LIST;
         this.form.products = this.form.products?.map((item) => item.productId);

@@ -5,7 +5,7 @@
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData" :select-list="selectList"></dialog-form>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <dialog-log v-if="dialogLogShow" v-model="dialogLogShow" :update-row="uData"></dialog-log>
   </div>
 </template>
@@ -33,21 +33,11 @@
         dialogShow: false,
         dialogLogShow: false,
         uData: null,
-        selectList: {
-          bankList: [],
-        },
       };
-    },
-    created() {
-      this.init();
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('selects', ['getSelectData']),
       ...mapActions('upload', ['exportFile']),
-      async init() {
-        this.selectList.bankList = await this.getSelectData({ apiName: 'bankList', alias: { label: 'name', value: 'code' } });
-      },
       /**
        * @create 新增
        * @edit 修改
