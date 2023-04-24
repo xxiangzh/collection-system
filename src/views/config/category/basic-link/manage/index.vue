@@ -64,8 +64,8 @@
         /></div>
       </el-col>
     </el-row>
-    <div class="foot-operation" v-show="linkObjectmultipleTable.length > 0">
-      <el-button type="primary" @click="handleClick('save')">确认</el-button>
+    <div class="foot-operation">
+      <el-button type="primary" @click="handleClick('save')" :disabled="linkObjectmultipleTable.length === 0">确认</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" @action="handleBatchManage"></dialog-form>
