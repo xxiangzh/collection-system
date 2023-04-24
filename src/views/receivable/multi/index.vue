@@ -143,7 +143,7 @@
               type,
               show: true,
               data: { ...useProject() },
-              title: '套打',
+              title: '批量打印当月通知单',
             };
             break;
           default:

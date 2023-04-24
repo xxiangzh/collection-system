@@ -14,6 +14,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { fetch } from '../service/interactors';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -21,6 +22,7 @@
       return {
         listTypeInfo: {
           buildingsList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -58,7 +60,20 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
               hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },

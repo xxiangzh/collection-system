@@ -49,6 +49,14 @@
           },
           fieldList: [
             {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
+            {
               label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
@@ -61,6 +69,7 @@
               label: '应收月份',
               value: 'receivableMonth',
               type: 'date',
+              hidden: true,
               el: {
                 type: 'month',
                 clearable: true,

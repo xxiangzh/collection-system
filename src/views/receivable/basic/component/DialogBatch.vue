@@ -119,7 +119,7 @@
             this.dialogTitle = '批量生成应收';
             break;
           case 'batchPrint':
-            this.dialogTitle = '套打';
+            this.dialogTitle = '批量打印当月通知单';
             break;
           default:
             break;

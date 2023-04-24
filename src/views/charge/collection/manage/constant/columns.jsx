@@ -1,5 +1,6 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 import dayjs from 'dayjs';
+import { customerStatusList } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -13,6 +14,12 @@ export const COLUMNS = [
     prop: 'customerName',
     minWidth: '100px',
     showOverflowTooltip: true,
+  },
+  {
+    label: '客户状态',
+    minWidth: '100px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
   {
     label: '计费对象',

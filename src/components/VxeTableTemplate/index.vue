@@ -8,11 +8,12 @@
       :max-height="defaultMaxHeight + 'px'"
       v-loading="isLoading"
       :scroll-y="{ gt: 60 }"
-      :row-config="{ isHover: true }"
+      :row-config="{ isHover: true, ...rowConfig }"
       :column-config="{ resizable: true }"
       :header-row-class-name="headerRowCalssName"
       ref="xTable"
       :expand-config="{ lazy: true, loadMethod: loadContentMethod }"
+      :checkbox-config="checkboxConfig"
       :show-footer="showFooter"
       :footer-method="footerMethod"
       show-overflow="tooltip"
@@ -108,6 +109,11 @@
         type: Array,
         default: () => [],
       },
+      checkboxConfig: Object,
+      rowConfig: {
+        type: Object,
+        default: () => ({}),
+      },
     },
     components: {
       VxeTableColumn,
@@ -171,6 +177,11 @@
       ccheckClick(row) {
         this.$refs.xTable.toggleCheckboxRow(row);
         this.sectionArr = this.$refs.xTable.getCheckboxRecords();
+        this.$emit('selectionChange', this.sectionArr);
+      },
+      clearSelected() {
+        this.$refs.xTable?.clearSelected();
+        this.sectionArr = [];
         this.$emit('selectionChange', this.sectionArr);
       },
       expendClick(row) {

@@ -1,5 +1,6 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 import { useProject } from '@/hooks/event/useProject';
+import { customerStatusList } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -48,6 +49,11 @@ export const COLUMNS = [
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
+  },
+  {
+    label: '客户状态',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
   {
     label: '手机号',

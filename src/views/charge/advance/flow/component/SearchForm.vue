@@ -11,6 +11,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -19,6 +20,7 @@
         listTypeInfo: {
           paywayList: {},
           buildingsList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -77,6 +79,29 @@
               el: {
                 clearable: true,
                 filterable: true,
+              },
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],

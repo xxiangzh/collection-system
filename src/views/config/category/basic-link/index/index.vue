@@ -50,6 +50,11 @@
               path: '/config/category/basic-link/cancel',
             });
             break;
+          case 'batch-manage':
+            this.$router.push({
+              path: '/config/category/basic-link/manage',
+            });
+            break;
           case 'edit':
             this.uData = { ...row, isEdit: true, action };
             this.dialogShow = true;

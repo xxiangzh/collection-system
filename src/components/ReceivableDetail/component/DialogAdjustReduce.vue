@@ -104,7 +104,7 @@
       </template>
     </el-form>
     <span slot="footer">
-      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" :loading="loading">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -119,6 +119,7 @@
     props: ['dialogData'],
     data() {
       return {
+        loading: false,
         dialogVisible: false,
         formData: {
           data: {
@@ -228,22 +229,28 @@
                   penalId,
                   penalCode,
                 } = this.formData.data;
-                if (this.dialogData.type === '基本费') {
-                  await Api.baseApi(
-                    { adjustType, description, increase, adjustRatio, adjustAmount, productId, relationOrderId },
-                    'adjust'
-                  );
-                } else {
-                  await Api.baseApi({ projectId, deductionAmount, penalId, penalCode }, 'reduction');
+                try {
+                  this.loading = true;
+                  if (this.dialogData.type === '基本费') {
+                    await Api.baseApi(
+                      { adjustType, description, increase, adjustRatio, adjustAmount, productId, relationOrderId },
+                      'adjust'
+                    );
+                    this.$emit('adjustAfter');
+                    this.handleClick('cancel');
+                  } else {
+                    await Api.baseApi({ projectId, deductionAmount, penalId, penalCode }, 'reduction');
+                  }
+                } catch (error) {
+                  this.loading = false;
                 }
-                this.$emit('adjustAfter');
-                this.handleClick('cancel');
               }
             });
             break;
           case 'cancel':
             this.dialogVisible = false;
             setTimeout(() => {
+              this.loading = false;
               this.$emit('input', false);
             }, 500);
             break;

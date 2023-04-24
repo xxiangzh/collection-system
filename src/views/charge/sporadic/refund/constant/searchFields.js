@@ -31,6 +31,15 @@ export const FIELD_LIST = [
       valueFormat: 'yyyy-MM',
     },
   },
+  {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   label: '确认状态',
   //   value: 'checkStatus',
