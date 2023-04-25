@@ -235,22 +235,6 @@ export const FIELD_LIST = [
     required: true,
   },
   {
-    label: '计量精度',
-    value: 'fromUsagePrecision',
-    type: 'select',
-    list: 'fromUsagePrecisionList',
-    className: 'form-col-start-1',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    show: false,
-    required: true,
-    el: {
-      clearable: true,
-    },
-  },
-  {
     label: '是否阶梯单价',
     value: 'isLadderPrice',
     type: 'slot',
@@ -311,6 +295,22 @@ export const FIELD_LIST = [
       value: 'value',
     },
     required: true,
+  },
+  {
+    label: '计量精度',
+    value: 'fromUsagePrecision',
+    type: 'select',
+    list: 'fromUsagePrecisionList',
+    className: 'form-col-start-1',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    required: true,
+    el: {
+      clearable: true,
+    },
   },
   {
     label: '计费比例',
