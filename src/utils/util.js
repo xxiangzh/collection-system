@@ -202,10 +202,10 @@ export function formatTime(time, cFormat) {
       Ntime *= 1000;
     }
     // ios解析new Date('yyyy-mm-dd') 时间会报NAN, 解决方案办法-换成/
-    if (typeof Ntime === 'string' && Ntime.indexOf('-') > 0) {
-      Ntime = Ntime.replace(/-/g, '/');
-    }
-    date = new Date(Ntime);
+    // if (typeof Ntime === 'string' && Ntime.indexOf('-') > 0) {
+    //   Ntime = Ntime.replace(/-/g, '/');
+    // }
+    date = new Date(Ntime) || new Date(Ntime.replace(/-/g, '/'));
   }
   const formatAll = {
     y: date.getFullYear(),
