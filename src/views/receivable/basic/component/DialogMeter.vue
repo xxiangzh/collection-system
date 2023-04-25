@@ -21,7 +21,7 @@
         <template v-slot:form-currentPeriodReadingNew>
           <el-input
             type="text"
-            v-inputLimit="{ limit: 0, type: '+' }"
+            v-inputLimit="{ limit: readingPrecision, type: '+' }"
             :value="form.currentPeriodReadingNew"
             @input="curReadingInput"
           />
@@ -40,6 +40,7 @@
   import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
   import { isNum } from '@/utils/validate';
   import { fetch } from '../service/interactors';
+  import { Precision } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -111,6 +112,7 @@
             },
           ],
         },
+        readingPrecision: Precision.Reading,
       };
     },
     watch: {
@@ -164,15 +166,15 @@
     methods: {
       async curReadingInput(val) {
         if (isNum(val) && !(parseFloat(val) < 0) && parseFloat(val) < 100000000) {
-          this.form.currentPeriodReadingNew = formatDecimal(val, 2, '+');
+          this.form.currentPeriodReadingNew = formatDecimal(val, Precision.Reading, '+');
           const { currentPeriodReadingNew, priorPeriodReadingForDisplay, magnification } = this.form;
           this.form.usageNew = !(currentPeriodReadingNew - priorPeriodReadingForDisplay < 0)
             ? this.Big(Number(currentPeriodReadingNew))
                 .minus(Number(priorPeriodReadingForDisplay))
                 .times(Number(magnification))
                 .toNumber()
-                .toFixed(2)
-            : numberToFixed(0, 2);
+                .toFixed(Precision.Reading)
+            : numberToFixed(0, Precision.Reading);
         } else if (val === '') {
           this.form.currentPeriodReadingNew = '';
           this.form.amountNew = '';

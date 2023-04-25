@@ -157,3 +157,8 @@ export const customerStatusList = {
     value: false,
   },
 };
+
+// 精度枚举
+export const Precision = {
+  Reading: 4, // 抄表读数
+};

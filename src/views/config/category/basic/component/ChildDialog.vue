@@ -324,7 +324,6 @@
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
-        this.getItemFromList('fromUsagePrecision').show = val === 8;
         this.getItemFromList('priceAutoAdjust').show = val === 1;
         this.form.isLadderPrice = val === 4 || val === 8 ? this.form.isLadderPrice : false;
         this.form.fromProductId = !this.updateRow?.isEdit
@@ -340,9 +339,6 @@
               ? 1
               : this.updateRow.fromCalculateRatio
             : 1;
-        this.form.fromUsagePrecision = this.updateRow?.isEdit
-          ? this.form.fromUsagePrecision
-          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
         this.form.priceAutoAdjust = this.updateRow?.isEdit ? this.form.priceAutoAdjust : 0;
         this.showMonthList();
       },
@@ -389,6 +385,10 @@
           this.form[item] = undefined;
           this.getItemFromList(item).show = val;
         });
+        this.form.fromUsagePrecision = this.updateRow?.isEdit
+          ? this.form.fromUsagePrecision
+          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
+        this.getItemFromList('fromUsagePrecision').show = val;
       },
       showMonthList() {
         // 指定月份显示重置，避免样式重叠

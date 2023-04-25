@@ -41,6 +41,7 @@
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import { getSummaries, deepClone } from '@/utils/util';
+  import { Precision } from '@/enums/commonEnum';
   import {
     calProductAmount,
     getPriorPeriodReading,
@@ -122,7 +123,7 @@
                   v-model={row[column.property]}
                   controls={false}
                   clearable={true}
-                  precision={0}
+                  precision={Precision.Reading}
                   style={{ width: '100%' }}
                   min={row[column.property] || row[column.property] === 0 ? Number(row.priorPeriodReading) : -Infinity}
                   onBlur={async () => {

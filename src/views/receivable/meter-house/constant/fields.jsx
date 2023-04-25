@@ -1,3 +1,5 @@
+import { Precision } from '@/enums/commonEnum';
+
 export const RULES = {};
 
 export const FIELD_LIST = [
@@ -83,7 +85,7 @@ export const FIELD_LIST = [
     required: true,
     show: false,
     el: {
-      precision: 0,
+      precision: Precision.Reading,
       min: 0,
       controls: false,
       placeholder: '请输入上期读数',
@@ -98,7 +100,7 @@ export const FIELD_LIST = [
     required: true,
     show: false,
     el: {
-      precision: 0,
+      precision: Precision.Reading,
       min: 0,
       controls: false,
       placeholder: '请输入本期读数',

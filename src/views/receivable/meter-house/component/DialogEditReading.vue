@@ -29,6 +29,7 @@
   import { mapActions } from 'vuex';
   import { deepClone } from '@/utils/util';
   import { sendThis, isOverCost, adjustMeter, getSubMeterList } from '../service/interactors';
+  import { Precision } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogEditReading',
@@ -101,7 +102,7 @@
               type: 'inputNumber',
               required: true,
               el: {
-                precision: 0,
+                precision: Precision.Reading,
                 min: 0,
                 controls: false,
                 placeholder: '请输入上期读数',
@@ -114,7 +115,7 @@
               type: 'inputNumber',
               required: true,
               el: {
-                precision: 0,
+                precision: Precision.Reading,
                 min: 0,
                 controls: false,
                 placeholder: '请输入本期读数',
@@ -127,7 +128,7 @@
               type: 'inputNumber',
               required: true,
               el: {
-                precision: 0,
+                precision: Precision.Reading,
                 min: 0,
                 controls: false,
                 placeholder: `请输入修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
@@ -172,7 +173,7 @@
                 v-model={row[column.property]}
                 controls={false}
                 clearable={true}
-                precision={0}
+                precision={Precision.Reading}
                 style={{ width: '100%' }}
                 min={
                   this.updateRow.type === 'adjustMeter' && (row[column.property] || row[column.property] === 0)
