@@ -66,7 +66,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/fields';
   import { COLUMNS_DETAIL } from './constant/columns';
-  import { collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
+  import { collectionTypes, parkCollectionTypes, customerStatusList } from '@/enums/commonEnum';
 
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
@@ -97,6 +97,7 @@
           businessTypeList: { ...collectionTypes, ...parkCollectionTypes },
           approveList: [], // 审核状态
           buildingsList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,

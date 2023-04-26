@@ -1,5 +1,6 @@
 import { formatTime } from '@/utils/util.js';
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { customerStatusList } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -42,6 +43,12 @@ export default {
       minWidth: 130,
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
+    },
+    {
+      label: '客户状态',
+      width: 120,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
     },
     {
       label: '手机号',

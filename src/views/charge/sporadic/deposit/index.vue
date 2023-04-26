@@ -28,6 +28,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -66,6 +67,7 @@
         listTypeInfo: {
           paywayList: [], // 支付渠道
           approveList: [], // 审批状态
+          customerStatusList,
         },
         formData: {
           ref: null,

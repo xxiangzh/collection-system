@@ -79,6 +79,29 @@ export const FIELD_LIST = [
       },
     },
   },
+  {
+    label: '客户名称',
+    value: 'customerName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '客户状态',
+    value: 'customerStatus',
+    type: 'select',
+    list: 'customerStatusList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   label: '审核状态',
   //   value: 'checkStatus',

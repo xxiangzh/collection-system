@@ -22,6 +22,7 @@
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { handleRefund } from './service/interactors';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -49,6 +50,7 @@
         // ----------------------searchForm-data-------------------------------
         listTypeInfo: {
           approveList: [], // 审批状态
+          customerStatusList,
         },
         formData: {
           ref: null,
