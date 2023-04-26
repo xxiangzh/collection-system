@@ -324,8 +324,8 @@
         this.getItemFromList('isLadderPrice').show = val === 4 || val === 8;
         this.getItemFromList('fromCalculateRatio').show = val === 8;
         this.getItemFromList('fromProductId').show = val === 8;
-        this.getItemFromList('fromUsagePrecision').show = val === 8;
         this.getItemFromList('priceAutoAdjust').show = val === 1;
+        this.isFromUsagePrecisionShow();
         this.form.isLadderPrice = val === 4 || val === 8 ? this.form.isLadderPrice : false;
         this.form.fromProductId = !this.updateRow?.isEdit
           ? ''
@@ -340,9 +340,6 @@
               ? 1
               : this.updateRow.fromCalculateRatio
             : 1;
-        this.form.fromUsagePrecision = this.updateRow?.isEdit
-          ? this.form.fromUsagePrecision
-          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
         this.form.priceAutoAdjust = this.updateRow?.isEdit ? this.form.priceAutoAdjust : 0;
         this.showMonthList();
       },
@@ -389,6 +386,14 @@
           this.form[item] = undefined;
           this.getItemFromList(item).show = val;
         });
+        this.isFromUsagePrecisionShow();
+      },
+      // 判断是否显示计量精度，关联仪表为是或者收费计算方式为按数据来源则显示
+      isFromUsagePrecisionShow() {
+        this.form.fromUsagePrecision = this.updateRow?.isEdit
+          ? this.form.fromUsagePrecision
+          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
+        this.getItemFromList('fromUsagePrecision').show = this.form.isEnergy || this.form.feeRuleId === 8;
       },
       showMonthList() {
         // 指定月份显示重置，避免样式重叠
