@@ -32,13 +32,19 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     width: 140,
   },
-  // {
-  //   label: '业主名称',
-  //   // prop: 'ownerName',
-  //   width: 120,
-  //   showOverflowTooltip: true,
-  //   render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
-  // },
+  {
+    label: '业主名称',
+    // prop: 'ownerName',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+  },
+  {
+    label: '业主状态',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
+  },
   {
     label: '客户名称',
     width: 120,

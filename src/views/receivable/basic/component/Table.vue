@@ -61,12 +61,17 @@
             prop: 'buildingName',
             showOverflowTooltip: true,
           },
-          // {
-          //   label: '业主名称',
-          //   prop: 'ownerName',
-          //   minWidth: 100,
-          //   showOverflowTooltip: true,
-          // },
+          {
+            label: '业主名称',
+            prop: 'ownerName',
+            minWidth: 100,
+            showOverflowTooltip: true,
+          },
+          {
+            label: '业主状态',
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
+          },
           {
             label: '客户名称',
             showOverflowTooltip: true,
