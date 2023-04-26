@@ -96,6 +96,20 @@
                 clearable: true,
               },
             },
+            {
+              label: '业主状态',
+              value: 'ownerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
