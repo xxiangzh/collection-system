@@ -68,8 +68,8 @@
           this.employeeData = {
             ...data,
             // 固定用管理员账户登录
-            employeeNo: '21091702',
-            systemUserPwd: '7t1eubir',
+            // employeeNo: '21091702',
+            // systemUserPwd: '7t1eubir',
           };
           const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
           const res = await jsonp(url, {
