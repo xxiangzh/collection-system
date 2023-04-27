@@ -32,7 +32,7 @@
         this.isHidden = false;
         for (const i of this.data) {
           if (i.hidden) {
-            const className = i.className.replace(' isShow', '');
+            const className = i.className.replace(/ isShow/g, '');
             i.className = className;
           }
         }

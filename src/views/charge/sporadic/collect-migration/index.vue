@@ -27,6 +27,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -58,6 +59,7 @@
           paywayList: [], // 支付渠道
           approveList: [], // 审批状态
           buildingsList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
