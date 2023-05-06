@@ -93,7 +93,13 @@
             style="width: 200px"
             placeholder="请输入调整金额"
             :value="formData.data.deductionAmount"
-            v-inputLimit="{ limit: 2, type: '+-', min: Big(0).minus(formData.data.penalAmount).toNumber() }"
+            v-inputLimit="{
+              limit: 2,
+              type: '+-',
+              min: Big(0)
+                .minus(Number(formData.data.penalAmount || 0))
+                .toNumber(),
+            }"
             @input="
               (val) => {
                 if (!(val > 100000000)) $set(formData.data, 'deductionAmount', val);
@@ -236,11 +242,11 @@
                       { adjustType, description, increase, adjustRatio, adjustAmount, productId, relationOrderId },
                       'adjust'
                     );
-                    this.$emit('adjustAfter');
-                    this.handleClick('cancel');
                   } else {
                     await Api.baseApi({ projectId, deductionAmount, penalId, penalCode }, 'reduction');
                   }
+                  this.$emit('adjustAfter');
+                  this.handleClick('cancel');
                 } catch (error) {
                   this.loading = false;
                 }
