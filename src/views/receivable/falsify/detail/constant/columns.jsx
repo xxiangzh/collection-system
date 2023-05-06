@@ -19,7 +19,7 @@ export default {
     {
       label: '违约金明细编码',
       prop: 'penalCode',
-      width: 150,
+      minWidth: '150',
       fixed: 'left',
       showOverflowTooltip: true,
     },
@@ -40,6 +40,7 @@ export default {
     {
       label: '楼栋单元',
       prop: 'buildingName',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
@@ -51,7 +52,7 @@ export default {
     },
     {
       label: '客户状态',
-      width: 120,
+      minWidth: '120',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
     },
