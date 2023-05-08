@@ -10,19 +10,23 @@
   <div>
     <search-form />
     <div class="table-content">
+      <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
   </div>
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
+  import pageOperation from './component/Operation.vue';
 
   export default {
     components: {
       pageTable,
       SearchForm,
+      pageOperation,
     },
     data() {
       return {
@@ -32,6 +36,7 @@
       };
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       /**
        * @create 新增
        * @edit 修改
@@ -47,6 +52,9 @@
           case 'counteroffer': // 批量回盘
             this.dialogTipShow = true;
             this.uData = { type: action };
+            break;
+          case 'export':
+            this.exportFile();
             break;
           default:
             break;

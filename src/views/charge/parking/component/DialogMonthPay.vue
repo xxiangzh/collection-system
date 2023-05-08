@@ -19,11 +19,11 @@
       @handleEvent="handleChange"
       inline
     >
-      <template v-slot:form-des
+      <!-- <template v-slot:form-des
         ><div class="page-des"
           ><span :style="{ color: '#F56C6C' }">*</span>注：点击提交后，系统会自动为该车牌进行续费充值，实时同步至车场系统。</div
         ></template
-      >
+      > -->
     </elm-form>
     <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
   </el-dialog>
