@@ -28,6 +28,7 @@ const exportUrls = {
   'charge-collection-sign': 'chr/collectioncontract/export/excel',
   'charge-parking': 'chr/charge/export/excel/park',
   'charge-detail': 'chr/charge/export/excel',
+  'charge-collection-manage': 'chr/charge/exportCollection',
 };
 
 const exportTemplateUrls = {

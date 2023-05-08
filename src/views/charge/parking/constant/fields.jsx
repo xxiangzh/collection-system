@@ -227,11 +227,11 @@ export const FIELD_LIST_MONTH = [
     value: 'customerMobile',
     type: 'input',
   },
-  {
-    label: '',
-    value: 'des',
-    type: 'slot',
-  },
+  // {
+  //   label: '',
+  //   value: 'des',
+  //   type: 'slot',
+  // },
   {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
