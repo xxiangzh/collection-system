@@ -209,7 +209,7 @@
         const projectId = this.dialogData.data.projectId;
         switch (action) {
           case 'export':
-            this.exportFile({ ...this.query, projectId, typeName: 'deduct-export' });
+            this.exportFile({ ...this.query, ...this.form, projectId, typeName: 'deduct-export' });
             break;
           case 'import':
             await this.upload({ file: data, projectId, typeName: 'penal-batch-adjust' });
