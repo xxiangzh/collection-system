@@ -71,7 +71,7 @@
           startPeriodType: '', // 起计周期
           startMonth: '', // 起计月份
           startDate: '', // 起计日期
-          baseType: '', // 违约金基数类型
+          baseType: 'CUMARREARS', // 违约金基数类型
           settleType: '', // 违约金结算周期
         },
         listTypeInfo: {
