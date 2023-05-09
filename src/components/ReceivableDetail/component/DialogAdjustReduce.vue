@@ -101,6 +101,16 @@
             "
           />
         </el-form-item>
+        <el-form-item label="调整原因" prop="adjustReason">
+          <el-input
+            type="textarea"
+            v-model="formData.data.adjustReason"
+            placeholder="请输入调整原因"
+            :autosize="{ minRows: 2, maxRows: 10 }"
+            resize="none"
+            maxlength="100"
+          />
+        </el-form-item>
       </template>
     </el-form>
     <span slot="footer">
@@ -181,6 +191,7 @@
           ],
           description: [{ required: true, message: '请输入调整原因', trigger: ['blur', 'change'] }],
           deductionAmount: [{ required: true, message: '请输入调整金额', trigger: ['blur', 'change'] }],
+          adjustReason: [{ required: true, message: '请输入调整原因', trigger: ['blur', 'change'] }],
         },
       };
     },
@@ -226,6 +237,7 @@
                   relationOrderId,
                   projectId,
                   deductionAmount,
+                  adjustReason,
                   penalId,
                   penalCode,
                 } = this.formData.data;
@@ -239,7 +251,7 @@
                     this.$emit('adjustAfter');
                     this.handleClick('cancel');
                   } else {
-                    await Api.baseApi({ projectId, deductionAmount, penalId, penalCode }, 'reduction');
+                    await Api.baseApi({ projectId, deductionAmount, adjustReason, penalId, penalCode }, 'reduction');
                   }
                 } catch (error) {
                   this.loading = false;

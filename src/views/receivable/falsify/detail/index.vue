@@ -136,7 +136,7 @@
                 ...useProject(),
               },
               show: true,
-              title: '批量减免',
+              title: '批量调整',
             };
             break;
           case 'checked':
