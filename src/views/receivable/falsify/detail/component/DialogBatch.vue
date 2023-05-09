@@ -10,19 +10,30 @@
     :sumUpFields="['actualPenalAmount', 'adjustAmount']"
   >
     <template #form>
-      <el-form-item label="费用类型">
+      <el-form-item label="费用类型" class="ml-20 flex-1">
         <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
       </el-form-item>
-      <el-form-item label="调整金额">
+      <el-divider class="form-divider" />
+      <el-form-item label="调整比例">
         <el-input
           v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
           v-model="adjustPercent"
           @input="percentChange"
+          placeholder="正数为调增，负数为调减"
           style="width: 220px"
         >
           <el-button slot="append">%</el-button>
         </el-input>
       </el-form-item>
+      <el-form :model="form" ref="form" label-width="80px" class="ml-20 flex-1">
+        <el-form-item
+          label="调整原因"
+          prop="adjustReason"
+          :rules="[{ required: true, message: '请输入调整原因', trigger: ['blur', 'change'] }]"
+        >
+          <el-input v-model="form.adjustReason" @change="adjustReasonChange" placeholder="请输入调整原因" maxlength="100" />
+        </el-form-item>
+      </el-form>
     </template>
   </BatchBySpaceDialog>
 </template>
@@ -81,7 +92,14 @@
               inputLimitProps: { limit: 2, type: '+-' },
               minOppositeField: 'actualPenalAmount',
             },
+            {
+              title: '调整原因',
+              field: 'adjustReason',
+            },
           ],
+        },
+        form: {
+          adjustReason: '',
         },
       };
     },
@@ -128,15 +146,18 @@
             this.$message.error('请输入至少一个调整金额');
             return;
           }
+          const valid = await this.$refs.form?.validate();
+          if (!valid) return;
           this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             arr.map((item) => {
-              const { penalCode, penalId, projectId, adjustAmount } = item;
+              const { penalCode, penalId, projectId, adjustAmount, adjustReason } = item;
               return {
                 penalCode,
                 penalId,
                 projectId,
                 deductionAmount: adjustAmount,
+                adjustReason,
               };
             }),
             'batchReduction'
@@ -159,6 +180,23 @@
           });
         }
       }),
+      adjustReasonChange(v) {
+        this.$refs.batchDialog.rightTableData = this.$refs.batchDialog.rightTableData.map((item) => {
+          return {
+            ...item,
+            adjustReason: v,
+          };
+        });
+      },
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  .form-divider {
+    margin: 0 0 18px 0 !important;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+</style>

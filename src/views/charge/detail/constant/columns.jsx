@@ -253,6 +253,11 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
+          ),
+          remark: (
+            <el-button type="text" size="medium" disabled={row.checkStatus !== 'NOAPPROVE'} on-click={() => vm.$emit('action', 'remark', row)}>
+              备注
+            </el-button>
           )
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
