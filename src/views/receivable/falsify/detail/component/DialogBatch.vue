@@ -34,11 +34,25 @@
           <el-input v-model="form.adjustReason" @change="adjustReasonChange" placeholder="请输入调整原因" maxlength="100" />
         </el-form-item>
       </el-form>
+      <div style="width: 100%; margin-bottom: 18px; display: flex">
+        <el-button type="primary" @click="handleAction('export')" :disabled="rightTable.tableData.length === 0"
+          >批量导出</el-button
+        >
+        <el-upload
+          action="#"
+          style="margin: 0 10px"
+          :http-request="({ file }) => handleAction('import', file)"
+          :show-file-list="false"
+        >
+          <el-button>导入</el-button>
+        </el-upload>
+      </div>
     </template>
   </BatchBySpaceDialog>
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
   import { debounce } from '@/utils/util';
@@ -101,6 +115,7 @@
         form: {
           adjustReason: '',
         },
+        query: null,
       };
     },
     watch: {
@@ -113,7 +128,9 @@
       },
     },
     methods: {
+      ...mapActions('upload', ['upload', 'exportFile']),
       async getRightTable(value) {
+        this.query = value ? { ...value } : null; // 保存查询条件
         if (value) {
           try {
             this.rightTable.loading = true;
@@ -187,6 +204,24 @@
             adjustReason: v,
           };
         });
+      },
+      async handleAction(action, data) {
+        const projectId = this.dialogData.data.projectId;
+        switch (action) {
+          case 'export':
+            this.exportFile({ ...this.query, projectId, typeName: 'deduct-export' });
+            break;
+          case 'import':
+            await this.upload({ file: data, projectId, typeName: 'penal-batch-adjust' });
+            // 先清空再请求，因为 BatchBySpaceDialog 不会刷新已存在的数据
+            this.rightTable.tableData = [];
+            this.$nextTick(() => {
+              this.getRightTable(this.query);
+            });
+            break;
+          default:
+            break;
+        }
       },
     },
   };

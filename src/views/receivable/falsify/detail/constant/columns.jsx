@@ -121,12 +121,6 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.actualPenalAmount || '-'}</span>,
     },
-    {
-      label: '调整原因',
-      minWidth: '130',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.adjustReason || '-'}</span>,
-    },
     // {
     //   label: '状态',
     //   minWidth: '90',

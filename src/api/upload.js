@@ -15,6 +15,7 @@ const uploadUrls = {
   'receivable-meter-house': 'meter/house/reading/import',
   'receivable-detail-basic': 'receivable/import/initial',
   'receivable-adjust': 'receivable/adjust/upload',
+  'penal-batch-adjust': 'penal/batchadjustbyimport',
 };
 
 const exportUrls = {
@@ -29,6 +30,7 @@ const exportUrls = {
   'charge-parking': 'chr/charge/export/excel/park',
   'charge-detail': 'chr/charge/export/excel',
   'charge-collection-manage': 'chr/charge/exportCollection',
+  'deduct-export': 'penal/deductexport',
 };
 
 const exportTemplateUrls = {
