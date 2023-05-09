@@ -27,6 +27,7 @@
       v-model="dialogCancelBeforeData.show"
       :dialogData="dialogCancelBeforeData"
     />
+    <DialogMark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData" />
   </div>
 </template>
 
@@ -44,6 +45,7 @@
   import DialogRedNew from './component/DialogRedNew.vue';
   import DialogCancelRed from './component/DialogCancelRed.vue';
   import DialogCancelBefore from './component/DialogCancelBefore.vue';
+  import DialogMark from './component/DialogMark.vue';
   import { COLUMNS_DETAIL } from './constant/columns';
   import { fetch } from './service/interactors';
 
@@ -62,6 +64,7 @@
       DialogRedNew,
       DialogCancelRed,
       DialogCancelBefore,
+      DialogMark,
     },
     data() {
       return {
@@ -96,6 +99,10 @@
           data: {},
         },
         dialogCancelRedData: {
+          show: false,
+          data: {},
+        },
+        dialogMarkData: {
           show: false,
           data: {},
         },
@@ -277,6 +284,14 @@
           case 'downLoad':
             const params = this.$store.state.common.keywords;
             await this.exportFile({ ...params });
+            break;
+          case 'remark':
+            this.dialogMarkData = {
+              show: true,
+              data: value,
+              title: '备注',
+              width: '400px',
+            };
             break;
           default:
             break;
