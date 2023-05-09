@@ -25,15 +25,9 @@
           <el-button slot="append">%</el-button>
         </el-input>
       </el-form-item>
-      <el-form :model="form" ref="form" label-width="80px" class="ml-20 flex-1">
-        <el-form-item
-          label="调整原因"
-          prop="adjustReason"
-          :rules="[{ required: true, message: '请输入调整原因', trigger: ['blur', 'change'] }]"
-        >
-          <el-input v-model="form.adjustReason" @change="adjustReasonChange" placeholder="请输入调整原因" maxlength="100" />
-        </el-form-item>
-      </el-form>
+      <el-form-item label="调整原因" prop="adjustReason" class="ml-20 flex-1">
+        <el-input v-model="form.adjustReason" @change="adjustReasonChange" placeholder="请输入调整原因" maxlength="100" />
+      </el-form-item>
       <div style="width: 100%; margin-bottom: 18px; display: flex">
         <el-button type="primary" @click="handleAction('export')" :disabled="rightTable.tableData.length === 0"
           >批量导出</el-button
@@ -109,6 +103,11 @@
             {
               title: '调整原因',
               field: 'adjustReason',
+              type: 'input',
+              width: 140,
+              el: {
+                maxlength: 100,
+              },
             },
           ],
         },
@@ -163,8 +162,11 @@
             this.$message.error('请输入至少一个调整金额');
             return;
           }
-          const valid = await this.$refs.form?.validate();
-          if (!valid) return;
+          const errorItem = arr.find((i) => !i.adjustReason);
+          if (errorItem) {
+            this.$message.error(`第${list.indexOf(errorItem) + 1}行请输入调整原因`);
+            return;
+          }
           this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             arr.map((item) => {
@@ -209,14 +211,14 @@
         const projectId = this.dialogData.data.projectId;
         switch (action) {
           case 'export':
-            this.exportFile({ ...this.query, ...this.form, projectId, typeName: 'deduct-export' });
+            this.exportFile({ ...this.query, projectId, typeName: 'deduct-export' });
             break;
           case 'import':
-            await this.upload({ file: data, projectId, typeName: 'penal-batch-adjust' });
+            const tableData = await this.upload({ file: data, projectId, typeName: 'penal-batch-adjust' });
             // 先清空再请求，因为 BatchBySpaceDialog 不会刷新已存在的数据
             this.rightTable.tableData = [];
             this.$nextTick(() => {
-              this.getRightTable(this.query);
+              this.rightTable.tableData = tableData;
             });
             break;
           default:
