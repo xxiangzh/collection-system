@@ -30,6 +30,7 @@
 </template>
 
 <script>
+  import { Loading } from 'element-ui';
   import { mapActions } from 'vuex';
   import { handleCheck, handleReCheck } from '@/api/common';
   import { formatTime } from '@/utils/util';
@@ -114,32 +115,43 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            let params = {
-              serialNos: this.dialogData.data.map((item) => item.no),
-            };
-            if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
-              const { checkedAll, exceptArr, keywords } = this.dialogData.otherData;
-              params = {
-                ...params,
-                selectAll: checkedAll,
-                excludeSerialNos: exceptArr.map((i) => i.no),
-                selectPageParam: keywords,
-                selectPageType: 1,
+            const loading = Loading.service({
+              lock: true,
+              text: '处理中，请稍等',
+              background: 'rgba(0, 0, 0, 0)',
+              fullscreen: true,
+            });
+            try {
+              let params = {
+                serialNos: this.dialogData.data.map((item) => item.no),
               };
+              if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
+                const { checkedAll, exceptArr, keywords } = this.dialogData.otherData;
+                params = {
+                  ...params,
+                  selectAll: checkedAll,
+                  excludeSerialNos: exceptArr.map((i) => i.no),
+                  selectPageParam: keywords,
+                  selectPageType: 1,
+                };
+              }
+              if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
+                params.checkStatus = 'APPROVED';
+                await handleReCheck(params);
+              } else {
+                params.checkStatus = 'NOAPPROVE';
+                await handleCheck(params);
+              }
+              this.$message.success('操作成功');
+              this.getTableData();
+              if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
+                this.$emit('success');
+              }
+              this.$emit('input', false);
+              loading.close();
+            } catch (error) {
+              loading.close();
             }
-            if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
-              params.checkStatus = 'APPROVED';
-              await handleReCheck(params);
-            } else {
-              params.checkStatus = 'NOAPPROVE';
-              await handleCheck(params);
-            }
-            this.$message.success('操作成功');
-            this.getTableData();
-            if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
-              this.$emit('success');
-            }
-            this.$emit('input', false);
             break;
           case 'cancel':
             this.$emit('input', false);
