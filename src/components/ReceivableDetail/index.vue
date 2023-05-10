@@ -102,13 +102,7 @@
     />
 
     <!-- 缴费 -->
-    <DialogPayType
-      :dialogData="dialogPayData"
-      v-if="dialogPayData.show"
-      v-model="dialogPayData.show"
-      @payAfter="refreshDialog"
-      :configRules="configRules"
-    />
+    <DialogPayType :dialogData="dialogPayData" v-if="dialogPayData.show" v-model="dialogPayData.show" @payAfter="refreshDialog" />
   </div>
 </template>
 

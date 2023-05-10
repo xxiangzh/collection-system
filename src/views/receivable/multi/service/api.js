@@ -39,8 +39,6 @@ const urls = {
   contractnoticebatchprint: 'contractnoticebatchprint',
   // 根据物业项目ID获取收费明细配置接口
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
-  // 查询总的减免违约金
-  getDeductAmount: 'penal/getDeductAmount',
 };
 
 export default {
