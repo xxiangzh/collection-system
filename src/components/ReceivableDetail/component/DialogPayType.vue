@@ -8,7 +8,7 @@
     width="440px"
     append-to-body
   >
-    <el-form :model="form" ref="form" label-width="100px">
+    <el-form :model="form" ref="form" label-width="110px">
       <el-form-item label="缴费方式" prop="payChannel">
         <payType :form.sync="form" v-if="dialogData.show" v-on="$listeners" />
       </el-form-item>
@@ -16,6 +16,9 @@
         <el-select v-model="form.oddSerialNo" style="width: 100%" @change="oddSerialNoChange">
           <el-option v-for="item in oddSerialNoList" :key="item.id" :label="item.no" :value="item.no" />
         </el-select>
+      </el-form-item>
+      <el-form-item v-if="form.deductAmount" label="本月违约金减免" prop="">
+        <el-input :value="form.deductAmount" disabled />
       </el-form-item>
       <el-form-item v-if="deductShow" label="未退金额">
         <el-input disabled :value="form.refundAvailableAmount" />
@@ -81,7 +84,7 @@
 
   export default {
     name: 'DialogPayType',
-    props: ['dialogData'],
+    props: ['dialogData', 'configRules'],
     components: {
       payType,
     },
@@ -120,6 +123,11 @@
       },
       deductShow() {
         return this.dialogData.type !== 'MULTI' && this.form.payChannel === 'DEDUCT';
+      },
+      // 是否减免本月违约金，配置了减免本月违约金并且缴费总额大于等于未收合计则可以减免
+      deductionFlag() {
+        const deductionFlag = this.configRules?.deductionFlag;
+        return deductionFlag && this.Big(this.form.inputTotal).gte(this.form.totalPendingAmount);
       },
     },
     watch: {
@@ -163,6 +171,7 @@
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
+        this.getDeductAmount();
       });
     },
     methods: {
@@ -217,10 +226,21 @@
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号
             contractNo: this.form.contractNo,
+            deductionFlag: this.deductionFlag,
           },
           'basicCharge'
         );
         return requestParam;
+      },
+      // 减免时查询总的减免违约金
+      async getDeductAmount() {
+        if (this.deductionFlag) {
+          const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.form;
+          const {
+            data: { totalAmount: deductAmount },
+          } = await Api.baseApi({ projectId, customerId, customerType, chargeObjectId, chargeObjectType }, 'getDeductAmount');
+          this.$set(this.form, 'deductAmount', deductAmount);
+        }
       },
     },
   };

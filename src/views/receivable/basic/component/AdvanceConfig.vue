@@ -7,7 +7,7 @@
       :listData="listData"
       @pay="handleClick"
     />
-    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" :fields="fields" @pay="handleCashPay" />
   </div>
 </template>
 
@@ -19,6 +19,7 @@
   import pApi from '@/api/pay';
   import AdvancePay from '@/components/AdvancePay/index.vue';
   import DialogPayConfirm from '@/components/DialogPayConfirm/index.vue';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -44,7 +45,16 @@
           serialNo: '',
           remark: '',
         },
+        configRules: null,
+        fields: undefined,
       };
+    },
+    computed: {
+      // 是否减免本月违约金，配置了减免本月违约金并且缴费总额大于等于未收合计则可以减免
+      deductionFlag() {
+        const deductionFlag = this.configRules?.deductionFlag;
+        return deductionFlag && this.Big(this.form.amount).gte(this.form.totalPendingAmount);
+      },
     },
     async created() {
       this.form = {
@@ -64,6 +74,33 @@
         this.chargeDetails.forEach((i) => {
           i.monthNum ? (i.month = i.monthNum) : null;
         });
+        await this.getDeductAmount();
+        this.fields = this.form.deductAmount
+          ? [
+              {
+                label: '物业项目',
+                value: this.form.projectName,
+              },
+              {
+                label: '客户名称',
+                value: this.form.customerName || this.form.renterName,
+              },
+              {
+                label: '计费对象',
+                value: this.form.chargeObjectName || this.form.plateNo,
+              },
+              {
+                label: '本月违约金减免',
+                value: this.form.deductAmount,
+                render: `<span class="pay-detail-num">${this.form.deductAmount}</span><span> 元</span>`,
+              },
+              {
+                label: '收款金额',
+                value: this.form.chargeAmount || this.form.amount,
+                render: `<span class="pay-detail-num">${this.form.chargeAmount || this.form.amount}</span><span> 元</span>`,
+              },
+            ]
+          : undefined;
         this.dialogPayShow = true;
       },
       // 生成订单
@@ -80,6 +117,7 @@
             remark: this.form.remark,
             payChannel: this.form.payChannel,
             chargeChannel: this.form.chargeChannel,
+            deductionFlag: this.deductionFlag,
           },
           'basicAdvancePay'
         );
@@ -109,6 +147,7 @@
       async init() {
         this.isLoading = true;
         const configRules = await fetch({ id: this.form.projectId }, 'getConfigByProjectId');
+        this.configRules = configRules;
         const res = await fetch(
           {
             chargeObjectId: this.form.chargeObjectId,
@@ -132,6 +171,16 @@
         this.$nextTick(() => {
           this.isLoading = false;
         });
+      },
+      // 减免时查询总的减免违约金
+      async getDeductAmount() {
+        if (this.deductionFlag) {
+          const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.form;
+          const {
+            data: { totalAmount: deductAmount },
+          } = await Api.baseApi({ projectId, customerId, customerType, chargeObjectId, chargeObjectType }, 'getDeductAmount');
+          this.$set(this.form, 'deductAmount', deductAmount);
+        }
       },
     },
   };
