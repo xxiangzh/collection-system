@@ -82,7 +82,9 @@ export default {
   RENALSETTLEPERIOD: {
     commit: 'SET_RENALSETTLEPERIOD_ENUMS',
     state: 'renalsettleperiodEnums',
-    option: {},
+    option: {
+      refresh: true,
+    },
   },
   DUESRC: {
     commit: 'SET_SOURCE_ENUMS',
