@@ -528,6 +528,8 @@
             payPenals,
             multipleTable: this.multipleTable,
           },
+          // 是否减免本月违约金，配置了减免本月违约金并且选择全部缴费才可以减免
+          deductionFlag: this.configRules?.deductionFlag && this.payRange === 'ALL',
         };
       },
 
