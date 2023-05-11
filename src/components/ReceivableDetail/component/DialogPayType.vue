@@ -57,9 +57,14 @@
           <div>请选择转入收费项，转入预收账户！</div>
         </div>
       </el-form-item>
-      <el-form-item v-if="deductionFlag && form.deductAmount" label="减免金额" prop="">
-        <el-input :value="form.deductAmount" disabled />
-      </el-form-item>
+      <template v-if="deductionFlag && form.deductAmount">
+        <el-form-item label="减免金额" prop="">
+          <el-input :value="form.deductAmount" disabled />
+        </el-form-item>
+        <el-form-item label="实际缴费金额" prop="">
+          <el-input :value="Big(form.inputTotal).minus(form.deductAmount)" disabled />
+        </el-form-item>
+      </template>
       <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
         <el-select v-model="form.toAdvanceProductId" style="width: 100%">
           <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
