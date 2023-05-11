@@ -117,8 +117,8 @@
       });
       // 新增时`是否减免本月违约金`默认为是
       // 注意：如果某个项目没有这个配置的权限或者没有进行收费明细配置，默认是不减免的
-      // 所以判断新增才赋值，以免编辑时覆盖
-      if (!this.dialogRow?.isEdit) {
+      // 所以判断新增并且有权限才赋值，以免编辑时覆盖
+      if (!this.dialogRow?.isEdit && this.isShowDeductionFlag) {
         this.form.deductionFlag = true;
       }
       useDictionary('APLSCP').then((data) => {
