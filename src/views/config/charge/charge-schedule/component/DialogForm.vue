@@ -40,8 +40,8 @@
             >该修改下个月才能生效，本月仍为{{ listTypeInfo.orList[form.deductionFlag].label }}</span
           >
           <div class="deduction-tip mt-10">
-            <svg-icon name="ic_tips" size="14" class="mr-5"></svg-icon>
-            <span>收费时缴纳本月基本费时减免本月违约金，缴纳其他月份不减免本月违约金。</span>
+            <svg-icon name="warning" size="14" class="mr-5"></svg-icon>
+            <span>此规则适用于收费时全缴清当前所有欠费的用户</span>
           </div>
         </div>
       </template>
