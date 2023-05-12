@@ -37,7 +37,7 @@
             i.label
           }}</el-radio>
           <span v-if="dialogRow.isEdit && form.deductionFlag !== form.changeFlag" class="change-tip"
-            >该修改下个月才能生效，本月仍为{{ listTypeInfo.orList[form.deductionFlag].label }}</span
+            >此次修改下个月1日零点生效，本月仍为'{{ listTypeInfo.orList[form.deductionFlag].label }}'状态</span
           >
           <div class="deduction-tip mt-10">
             <svg-icon name="warning" size="14" class="mr-5"></svg-icon>
