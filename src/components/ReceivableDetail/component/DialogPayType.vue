@@ -244,10 +244,17 @@
       },
       // 查询总的减免违约金
       async initDeductAmount() {
-        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.form;
+        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType, contractId } = this.form;
+        let params = { projectId, customerId, customerType, chargeObjectId, chargeObjectType };
+        if (this.dialogData.type === 'MULTI') {
+          params = {
+            ...params,
+            contractId,
+          };
+        }
         const {
           data: { totalAmount: deductAmount },
-        } = await Api.baseApi({ projectId, customerId, customerType, chargeObjectId, chargeObjectType }, 'getDeductAmount');
+        } = await Api.baseApi(params, 'getDeductAmount');
         this.$set(this.form, 'deductAmount', deductAmount);
       },
     },
