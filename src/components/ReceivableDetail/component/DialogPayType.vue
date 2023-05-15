@@ -57,12 +57,12 @@
           <div>请选择转入收费项，转入预收账户！</div>
         </div>
       </el-form-item>
-      <template v-if="deductionFlag && form.deductAmount">
+      <template v-if="deductionFlag">
         <el-form-item label="减免金额" prop="">
           <el-input :value="form.deductAmount" disabled />
         </el-form-item>
         <el-form-item label="实际缴费金额" prop="">
-          <el-input :value="Big(form.inputTotal).minus(form.deductAmount)" disabled />
+          <el-input :value="Big(form.inputTotal).minus(form.deductAmount).toNumber()" disabled />
         </el-form-item>
       </template>
       <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
@@ -132,7 +132,8 @@
       // 是否减免本月违约金
       deductionFlag() {
         // 预收抵扣先不做减免
-        return this.dialogData.deductionFlag && !this.deductShow && !this.overAmount;
+        // 并且存在减免金额才减免
+        return !!(this.dialogData.deductionFlag && !this.deductShow && !this.overAmount && this.form.deductAmount);
       },
     },
     watch: {
@@ -241,15 +242,13 @@
         );
         return requestParam;
       },
-      // 减免时查询总的减免违约金
+      // 查询总的减免违约金
       async initDeductAmount() {
-        if (this.deductionFlag) {
-          const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.form;
-          const {
-            data: { totalAmount: deductAmount },
-          } = await Api.baseApi({ projectId, customerId, customerType, chargeObjectId, chargeObjectType }, 'getDeductAmount');
-          this.$set(this.form, 'deductAmount', deductAmount);
-        }
+        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.form;
+        const {
+          data: { totalAmount: deductAmount },
+        } = await Api.baseApi({ projectId, customerId, customerType, chargeObjectId, chargeObjectType }, 'getDeductAmount');
+        this.$set(this.form, 'deductAmount', deductAmount);
       },
     },
   };
