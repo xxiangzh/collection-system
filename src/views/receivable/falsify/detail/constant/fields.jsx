@@ -69,6 +69,18 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '调整原因',
+    value: 'adjustReason',
+    type: 'textarea',
+    required: true,
+    el: {
+      placeholder: '请输入调整原因',
+      maxlength: 100,
+      type: 'textarea',
+      resize: 'none',
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns',
   },

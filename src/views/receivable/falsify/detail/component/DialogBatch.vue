@@ -10,24 +10,43 @@
     :sumUpFields="['actualPenalAmount', 'adjustAmount']"
   >
     <template #form>
-      <el-form-item label="费用类型">
+      <el-form-item label="费用类型" class="ml-20 flex-1">
         <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
       </el-form-item>
-      <el-form-item label="调整金额">
+      <el-divider class="form-divider" />
+      <el-form-item label="调整比例">
         <el-input
           v-inputLimit="{ limit: 2, min: -100, max: 99999999 }"
           v-model="adjustPercent"
           @input="percentChange"
+          placeholder="正数为调增，负数为调减"
           style="width: 220px"
         >
           <el-button slot="append">%</el-button>
         </el-input>
       </el-form-item>
+      <el-form-item label="调整原因" prop="adjustReason" class="ml-20 flex-1">
+        <el-input v-model="form.adjustReason" @change="adjustReasonChange" placeholder="请输入调整原因" maxlength="100" />
+      </el-form-item>
+      <div style="width: 100%; margin-bottom: 18px; display: flex">
+        <el-button type="primary" @click="handleAction('export')" :disabled="rightTable.tableData.length === 0"
+          >批量导出</el-button
+        >
+        <el-upload
+          action="#"
+          style="margin: 0 10px"
+          :http-request="({ file }) => handleAction('import', file)"
+          :show-file-list="false"
+        >
+          <el-button>导入</el-button>
+        </el-upload>
+      </div>
     </template>
   </BatchBySpaceDialog>
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
   import { debounce } from '@/utils/util';
@@ -81,8 +100,21 @@
               inputLimitProps: { limit: 2, type: '+-' },
               minOppositeField: 'actualPenalAmount',
             },
+            {
+              title: '调整原因',
+              field: 'adjustReason',
+              type: 'input',
+              width: 140,
+              el: {
+                maxlength: 100,
+              },
+            },
           ],
         },
+        form: {
+          adjustReason: '',
+        },
+        query: null,
       };
     },
     watch: {
@@ -95,7 +127,9 @@
       },
     },
     methods: {
+      ...mapActions('upload', ['upload', 'exportFile']),
       async getRightTable(value) {
+        this.query = value ? { ...value } : null; // 保存查询条件
         if (value) {
           try {
             this.rightTable.loading = true;
@@ -128,15 +162,21 @@
             this.$message.error('请输入至少一个调整金额');
             return;
           }
+          const errorItem = arr.find((i) => !i.adjustReason);
+          if (errorItem) {
+            this.$message.error(`第${list.indexOf(errorItem) + 1}行请输入调整原因`);
+            return;
+          }
           this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             arr.map((item) => {
-              const { penalCode, penalId, projectId, adjustAmount } = item;
+              const { penalCode, penalId, projectId, adjustAmount, adjustReason } = item;
               return {
                 penalCode,
                 penalId,
                 projectId,
                 deductionAmount: adjustAmount,
+                adjustReason,
               };
             }),
             'batchReduction'
@@ -159,6 +199,41 @@
           });
         }
       }),
+      adjustReasonChange(v) {
+        this.$refs.batchDialog.rightTableData = this.$refs.batchDialog.rightTableData.map((item) => {
+          return {
+            ...item,
+            adjustReason: v,
+          };
+        });
+      },
+      async handleAction(action, data) {
+        const projectId = this.dialogData.data.projectId;
+        switch (action) {
+          case 'export':
+            this.exportFile({ ...this.query, projectId, typeName: 'deduct-export' });
+            break;
+          case 'import':
+            const tableData = await this.upload({ file: data, projectId, typeName: 'penal-batch-adjust' });
+            // 先清空再请求，因为 BatchBySpaceDialog 不会刷新已存在的数据
+            this.rightTable.tableData = [];
+            this.$nextTick(() => {
+              this.rightTable.tableData = tableData;
+            });
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  .form-divider {
+    margin: 0 0 18px 0 !important;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+</style>

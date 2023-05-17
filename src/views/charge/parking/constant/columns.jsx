@@ -146,7 +146,7 @@ export default {
       },
     },
     {
-      label: '摘要',
+      label: '备注',
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,

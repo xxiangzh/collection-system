@@ -35,7 +35,7 @@ const actions = {
    */
   async getDictEnums({ commit }, dictCode) {
     try {
-      const data = await getDictData(dictCode, dictConfig[dictCode].options);
+      const data = await getDictData(dictCode, dictConfig[dictCode].option);
       const formatData = await formatObj(data, { label: 'text', value: 'code' });
       const commitType = dictConfig[dictCode]?.commit;
       commit(commitType, formatData);

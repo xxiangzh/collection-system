@@ -46,6 +46,9 @@ export const FIELD_LIST = [
       value: 'value',
     },
     required: true,
+    el: {
+      disabled: true,
+    },
   },
   {
     label: '违约金结算周期',

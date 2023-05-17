@@ -76,6 +76,7 @@
                 await this.handleUpdate({
                   params: {
                     deductionAmount: this.formData.data.deductionAmount,
+                    adjustReason: this.formData.data.adjustReason,
                     penalId: this.updateRow?.penalId,
                     penalCode: this.updateRow?.penalCode,
                     projectId: this.updateRow?.projectId,

@@ -274,4 +274,8 @@ export default {
     // 收费违约金调整
     directives: [{ name: 'permission', value: 'PENAL_ADJUST' }],
   },
+  remark: {
+    // 备注
+    directives: [{ name: 'permission', value: 'REMARK' }],
+  },
 };
