@@ -36,8 +36,8 @@
           <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="deductionFlag" :label="i.value">{{
             i.label
           }}</el-radio>
-          <span v-if="dialogRow.isEdit && form.deductionFlag !== form.changeFlag" class="change-tip"
-            >此次修改下个月1日零点生效，本月仍为'{{ listTypeInfo.orList[form.deductionFlag].label }}'状态</span
+          <span v-if="dialogRow.isEdit && Boolean(form.deductionFlag) !== Boolean(form.changeFlag)" class="change-tip"
+            >此次修改下个月1日零点生效，本月仍为'{{ listTypeInfo.orList[form.deductionFlag || false].label }}'状态</span
           >
           <div class="deduction-tip mt-10">
             <svg-icon name="warning" size="14" class="mr-5"></svg-icon>
