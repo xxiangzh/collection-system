@@ -80,7 +80,6 @@ export const FIELD_LIST = [
     label: '是否减免本月违约金',
     value: 'deductionFlag',
     type: 'slot',
-    required: true,
     className: 'form-col-all',
     show: false,
   },

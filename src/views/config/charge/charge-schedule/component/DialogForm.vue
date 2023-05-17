@@ -33,10 +33,10 @@
       </template>
       <template #form-deductionFlag>
         <div>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="deductionFlag" :label="i.value">{{
-            i.label
-          }}</el-radio>
-          <span v-if="dialogRow.isEdit && Boolean(form.deductionFlag) !== Boolean(form.changeFlag)" class="change-tip"
+          <el-radio-group v-model="deductionFlag">
+            <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" :label="i.value">{{ i.label }}</el-radio>
+          </el-radio-group>
+          <span v-if="dialogRow.isEdit && Boolean(form.deductionFlag) !== Boolean(form.changeFlag)" class="change-tip ml-30"
             >此次修改下个月1日零点生效，本月仍为'{{ listTypeInfo.orList[form.deductionFlag || false].label }}'状态</span
           >
           <div class="deduction-tip mt-10">
@@ -83,10 +83,6 @@
           return this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'];
         },
         set(val) {
-          // 修改时修改的是 changeFlag 字段但校验的还是 deductionFlag 字段，所以 deductionFlag 为 null 时设为 false
-          if (this.dialogRow.isEdit && this.form.deductionFlag == null) {
-            this.form.deductionFlag = false;
-          }
           this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'] = val;
         },
       },
@@ -99,7 +95,20 @@
         dialogVisible: true,
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            deductionFlag: [
+              {
+                required: true,
+                validator: (rule, value, callback) => {
+                  if (this.deductionFlag == null) {
+                    return callback(new Error('请选择是否减免本月违约金'));
+                  }
+                  callback();
+                },
+                trigger: 'change',
+              },
+            ],
+          },
           fieldList,
         },
         form: {},
@@ -146,7 +155,11 @@
       });
       console.log(this.dialogRow.projects);
       if (this.dialogRow?.isEdit) {
-        this.form = { ...this.dialogRow, applyProjects: this.dialogRow.projectIds.map((i) => i / 1) };
+        this.form = {
+          ...this.dialogRow,
+          applyProjects: this.dialogRow.projectIds.map((i) => i / 1),
+          deductionFlag: this.dialogRow.deductionFlag ?? false,
+        };
         this.$findItem(this.formData.fieldList, 'applyProjects').show = !!(this.form.score === 'PROJECT');
       }
     },
