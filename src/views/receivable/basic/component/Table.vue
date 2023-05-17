@@ -67,11 +67,11 @@
             minWidth: 100,
             showOverflowTooltip: true,
           },
-          // {
-          //   label: '业主状态',
-          //   showOverflowTooltip: true,
-          //   render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
-          // },
+          {
+            label: '业主状态',
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
+          },
           {
             label: '客户名称',
             showOverflowTooltip: true,
@@ -94,11 +94,6 @@
                 </el-popover>
               );
             },
-          },
-          {
-            label: '客户状态',
-            showOverflowTooltip: true,
-            render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
           },
           {
             label: '应收总额',
