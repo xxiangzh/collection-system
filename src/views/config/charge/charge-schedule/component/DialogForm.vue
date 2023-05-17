@@ -83,6 +83,10 @@
           return this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'];
         },
         set(val) {
+          // 修改时修改的是 changeFlag 字段但校验的还是 deductionFlag 字段，所以 deductionFlag 为 null 时设为 false
+          if (this.dialogRow.isEdit && this.form.deductionFlag == null) {
+            this.form.deductionFlag = false;
+          }
           this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'] = val;
         },
       },
