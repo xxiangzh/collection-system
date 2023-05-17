@@ -299,10 +299,8 @@
           ...this.dialogData.data,
           ...params,
           businessCode: businessCodeList[this.dialogData.type],
+          showSettled: true,
         };
-        if (this.dialogData.type === 'basicDetail') {
-          obj.showSettled = true;
-        }
         const { data } = await Api.baseApi(obj, this.dialogData.type);
         this.dData = { ...this.dialogData.data, ...data };
 
