@@ -31,7 +31,9 @@ export default {
     {
       title: '减免本月违约金',
       field: 'deductionFlag',
-      render: (h, { row }) => <span>{OR[row.deductionFlag]?.label ?? '-'}</span>,
+      render: (h, { row }) => (
+        <span>{OR[row.deductionFlag == null && row.changeFlag != null ? false : row.deductionFlag]?.label ?? '-'}</span>
+      ),
     },
     {
       title: '分配',
