@@ -5,9 +5,9 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="700px"
+    width="400px"
   >
-    <p class="table-header"
+    <!-- <p class="table-header"
       ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 反核销金额：</span
       ><span class="money">{{ data.redHedgeOrderAmount }}</span></p
     >
@@ -20,7 +20,13 @@
     <p class="remark" v-if="dialogData.type === 'invalidPage'">
       <span class="is-required">作废原因</span>
       <el-input type="textarea" :rows="1" v-model="data.remark" placeholder="请说明作废原因" />
-    </p>
+    </p> -->
+
+    <el-form :model="data" ref="form" label-width="55px">
+      <el-form-item label="备注" prop="remark" :rules="[{ required: true, message: '请输入备注' }]">
+        <el-input type="textarea" v-model="data.remark" />
+      </el-form-item>
+    </el-form>
 
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick> 确认 </el-button>
@@ -31,8 +37,8 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { COLUMNS_RED } from '../constant/columns';
-  import { fetch, handleSave } from '../service/interactors';
+  // import { COLUMNS_RED } from '../constant/columns';
+  import { handleSave } from '../service/interactors';
 
   export default {
     name: '',
@@ -40,31 +46,31 @@
     data() {
       return {
         dialogVisible: true,
-        columns: [
-          {
-            label: '预收账户',
-            prop: 'accountName',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '预收金额',
-            prop: 'balance',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '冲减预收金额',
-            prop: 'thisRedHedgeAccountAmount',
-            showOverflowTooltip: true,
-          },
-        ],
-        columns2: COLUMNS_RED,
+        // columns: [
+        //   {
+        //     label: '预收账户',
+        //     prop: 'accountName',
+        //     showOverflowTooltip: true,
+        //   },
+        //   {
+        //     label: '预收金额',
+        //     prop: 'balance',
+        //     showOverflowTooltip: true,
+        //   },
+        //   {
+        //     label: '冲减预收金额',
+        //     prop: 'thisRedHedgeAccountAmount',
+        //     showOverflowTooltip: true,
+        //   },
+        // ],
+        // columns2: COLUMNS_RED,
         data: {},
       };
     },
-    async created() {
-      const { data, type } = this.dialogData;
-      this.data = await fetch({ serialNo: data.no }, type);
-    },
+    // async created() {
+    //   const { data, type } = this.dialogData;
+    //   this.data = await fetch({ serialNo: data.no }, type);
+    // },
     methods: {
       ...mapActions('table', ['getTableData']),
 
@@ -72,20 +78,27 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.dialogData.type === 'invalidPage' && !this.data.remark) return this.$message.error('作废原因不能为空');
-            const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap, remark } = this.data;
-            await handleSave(
-              {
-                serialNo,
-                advanceCreatOrderMap,
-                advanceSubtractBalanceMap,
-                payOrderCreatOrderMap,
-                remark,
-              },
-              this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
-            );
-            this.getTableData();
-            this.$emit('input', false);
+            try {
+              this.$refs.form.validate(async (valid) => {
+                if (!valid) return;
+                // if (this.dialogData.type === 'invalidPage' && !this.data.remark) return this.$message.error('作废原因不能为空');
+                // const { serialNo, advanceCreatOrderMap, advanceSubtractBalanceMap, payOrderCreatOrderMap, remark } = this.data;
+                await handleSave(
+                  {
+                    serialNo: this.dialogData.data.no,
+                    // advanceCreatOrderMap,
+                    // advanceSubtractBalanceMap,
+                    // payOrderCreatOrderMap,
+                    remark: this.data.remark,
+                  },
+                  this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
+                );
+                this.getTableData();
+                this.$emit('input', false);
+              });
+            } catch (error) {
+              console.log(error);
+            }
             break;
           case 'cancel':
             this.$emit('input', false);
