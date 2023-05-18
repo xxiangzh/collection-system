@@ -55,7 +55,7 @@
     },
     computed: {
       title() {
-        return this.updateRow?.isEdit ? '编辑收费类别' : '新建收费类别';
+        return this.updateRow?.isEdit ? '修改收费类别' : '新建收费类别';
       },
     },
     mounted() {

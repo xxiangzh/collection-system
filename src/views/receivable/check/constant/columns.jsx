@@ -75,13 +75,13 @@ export default {
       render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
     },
     {
-      label: '处理人',
+      label: '操作人',
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateBy ?? '-'}</span>,
     },
     {
-      label: '处理时间',
+      label: '操作时间',
       minWidth: '150px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateTime ?? '-'}</span>,

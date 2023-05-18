@@ -53,7 +53,7 @@
         },
       },
       dialogTitle() {
-        return this.dialogRow.isEdit ? '修改违约金配置' : '新增违约金配置';
+        return this.dialogRow.isEdit ? '修改违约金配置' : '新建违约金配置';
       },
     },
     data() {

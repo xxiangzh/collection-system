@@ -2,7 +2,7 @@
   <div>
     <div class="operate-button">
       <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')" icon="el-icon-plus" v-if="status === '4'"
-        >新增</el-button
+        >新建</el-button
       >
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload

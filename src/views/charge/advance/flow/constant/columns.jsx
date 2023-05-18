@@ -154,7 +154,7 @@ export const COLUMNS_LOG = [
 export const COLUMNS_PRODUCT = [
   {
     prop: 'accountName',
-    label: '预收账户',
+    label: '收费项',
     minWidth: 150,
   },
   {
@@ -165,14 +165,14 @@ export const COLUMNS_PRODUCT = [
     render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy  ? '-' : row[column.property] }</div>
   },
   {
-    label: '应收月数',
+    label: '预收月数',
     prop: 'month',
     minWidth: 150,
     showOverflowTooltip: true,
     render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy ? '-' : row[column.property] }</div>
   },
   {
-    label: '应收小计',
+    label: '预收小计',
     prop: 'amount',
     minWidth: 150,
     showOverflowTooltip: true,

@@ -38,7 +38,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '支付方式',
+    label: '付款方式',
     value: 'payWay',
     type: 'select',
     list: 'paywayList',

@@ -59,7 +59,7 @@ export const columns = [
     showOverflowTooltip: true,
   },
   {
-    label: '应收小计',
+    label: '应收金额',
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
@@ -67,7 +67,7 @@ export const columns = [
     },
   },
   {
-    label: '已收金额',
+    label: '实收金额',
     prop: 'totalPaidAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
@@ -75,11 +75,11 @@ export const columns = [
     },
   },
   {
-    label: '未缴费',
+    label: '未收金额',
     prop: 'totalPendingAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
+      return <span class={row.totalPendingAmount / 1 > 0 ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
     },
   },
 ];
@@ -181,18 +181,26 @@ export const columnsDetail = [
     ),
   },
   {
-    label: '已收金额',
+    label: '实收金额',
     prop: 'productPaidAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount}</span>,
   },
   {
-    label: '未缴费',
+    label: '未收金额',
     prop: 'productPendingAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <span
-        class={row.lineType === '基本费' ? (row.productPendingAmount / 1 > 0 ? 'red' : '') : row.penalAmount / 1 > 0 ? 'red' : ''}
+        class={
+          row.lineType === '基本费'
+            ? row.productPendingAmount / 1 > 0
+              ? 'waring-color'
+              : ''
+            : row.penalAmount / 1 > 0
+            ? 'waring-color'
+            : ''
+        }
       >
         {row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount}
       </span>

@@ -20,7 +20,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '调整用户',
+    label: '操作人',
     prop: 'createBy',
     showOverflowTooltip: true,
   },

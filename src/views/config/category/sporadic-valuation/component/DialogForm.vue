@@ -173,7 +173,7 @@
     },
     computed: {
       title() {
-        return this.updateRow?.isEdit ? '编辑零星计价方案' : '新增零星计价方案';
+        return this.updateRow?.isEdit ? '编辑零星计价方案' : '新建零星计价方案';
       },
     },
     watch: {

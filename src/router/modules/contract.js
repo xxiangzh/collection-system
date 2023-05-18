@@ -49,7 +49,7 @@ export default [
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {
           isHidden: true,
-          title: '编辑多经合同',
+          title: '修改多经合同',
           activeMenu: '/contract/multi',
           typeName: 'update',
         },
@@ -107,7 +107,7 @@ export default [
         component: () => import('@/views/contract/pages/detail/index.vue'),
         meta: {
           isHidden: true,
-          title: '编辑租赁合同',
+          title: '修改租赁合同',
           activeMenu: '/contract/rent',
           typeName: 'update',
         },

@@ -166,7 +166,7 @@
                     disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.detailRoute('update', row)}
                   >
-                    编辑
+                    修改
                   </el-button>
                 ),
                 change: (

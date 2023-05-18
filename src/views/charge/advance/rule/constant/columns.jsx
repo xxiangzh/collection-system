@@ -17,7 +17,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '计费计算方式',
+    label: '收费计算方式',
     prop: 'feeRuleName',
     showOverflowTooltip: true,
   },

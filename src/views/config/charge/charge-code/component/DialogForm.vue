@@ -83,7 +83,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '编辑' : `新建`;
+        return this.updateRow?.isEdit ? '修改' : `新建`;
       },
       codeAllDisabled() {
         return (

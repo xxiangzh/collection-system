@@ -301,13 +301,13 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
-    label: '业务类型',
+    label: '收款类型',
     prop: 'businessType',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '收费月份',
+    label: '应收月份',
     prop: 'receivableMonth',
     minWidth: 140,
     showOverflowTooltip: true,
@@ -331,7 +331,7 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '应收小计',
+    label: '应收金额',
     prop: 'totalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
