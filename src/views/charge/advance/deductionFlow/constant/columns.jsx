@@ -21,11 +21,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
-  {
-    label: '账户类型',
-    prop: 'accountNames',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '账户类型',
+  //   prop: 'accountNames',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '抵扣金额',
     prop: 'amount',

@@ -41,7 +41,7 @@
           </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
-              uData.id ? '编辑' : '新建'
+              uData.id ? '修改' : '新建'
             }}</el-button>
           </div>
         </div>

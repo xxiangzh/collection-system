@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="新增零星收款"
+    title="新建零星收款"
     @close="handleClick('cancel')"
     lock-scroll
     top="5vh"
@@ -173,7 +173,7 @@
             showOverflowTooltip: true,
           },
           {
-            label: '最低收费',
+            label: '最低价格',
             render: (h, { row }) => {
               return <span>{row.minAmount || '-'}</span>;
             },

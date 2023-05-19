@@ -226,7 +226,7 @@
                     </el-button>
                   ) : (
                     <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)}>
-                      编辑
+                      修改
                     </el-button>
                   )}
                 </div>

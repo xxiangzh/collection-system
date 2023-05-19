@@ -15,7 +15,7 @@
           },
           fieldList: [
             {
-              label: '调整用户',
+              label: '操作人',
               value: 'adjustUser',
               type: 'input',
               el: {

@@ -48,12 +48,17 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '调整原因',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.adjustReason || '-'}</span>,
+  },
+  {
     label: '调整时间',
     prop: 'adjustTime',
     showOverflowTooltip: true,
   },
   {
-    label: '调整人',
+    label: '操作人',
     prop: 'createBy',
     showOverflowTooltip: true,
   },

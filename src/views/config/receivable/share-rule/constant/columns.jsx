@@ -9,7 +9,7 @@ export const BTN_LIST = [
     size: 'medium',
     directivesKey: 'update',
     actionKey: 'edit',
-    name: '编辑',
+    name: '修改',
   },
   {
     type: 'text',

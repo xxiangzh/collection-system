@@ -181,7 +181,7 @@ export const FIELD_LIST_LIQUIDATED = [
 export const FIELD_LIST_REFUND = {
   transferFieldList: [
     {
-      label: '预收账户',
+      label: '收费项',
       value: 'accountId',
       type: 'select',
       list: 'accountIdList',
@@ -202,7 +202,7 @@ export const FIELD_LIST_REFUND = {
       },
     },
     {
-      label: '转预收账户',
+      label: '转其他收费项',
       value: 'toAccountId',
       type: 'select',
       list: 'toAccountIdList',
@@ -229,7 +229,7 @@ export const FIELD_LIST_REFUND = {
   ],
   withdrawFieldList: [
     {
-      label: '预收账户',
+      label: '收费项',
       value: 'accountIdMulti',
       type: 'slot',
       required: true,
@@ -258,7 +258,7 @@ export const FIELD_LIST_REFUND = {
   ],
   transferOtherRoomFieldList: [
     {
-      label: '预收账户',
+      label: '收费项',
       value: 'accountId',
       type: 'select',
       list: 'accountIdList',
