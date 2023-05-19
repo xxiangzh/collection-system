@@ -43,6 +43,15 @@ export const FIELD_LIST = [
   //   },
   // },
   {
+    label: '是否工单收费项',
+    value: 'isToIoc',
+    type: 'slot',
+    className: 'form-col-start-1',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '是否提成',
     value: 'isDeduct',
     type: 'slot',

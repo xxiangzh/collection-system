@@ -155,8 +155,20 @@
                       ))}
                   </el-select>
                 );
+              } else if (row.valuationType === 'CUS') {
+                return (
+                  <el-InputNumber
+                    style={'width: 67px;'}
+                    min={0}
+                    controls={false}
+                    v-model={row.price}
+                    on-blur={() => this.changeQty(row)}
+                    precision={2}
+                  ></el-InputNumber>
+                );
+              } else {
+                return <span>{row.price || '-'}</span>;
               }
-              return <span>{row.price || '-'}</span>;
             },
             showOverflowTooltip: true,
           },

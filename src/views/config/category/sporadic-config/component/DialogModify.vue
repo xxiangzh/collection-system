@@ -15,6 +15,11 @@
       :list-type-info="listTypeInfo"
       label-width="120px"
     >
+      <template v-slot:form-isToIoc>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isToIoc" :label="i.value">{{
+          i.label
+        }}</el-radio>
+      </template>
       <template v-slot:form-isDeduct>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isDeduct" :label="i.value">{{
           i.label
@@ -85,6 +90,7 @@
             isDeduct: false,
             isEnabled: true,
             isTemp: false,
+            isToIoc: false,
             name: '',
             orderBuzCode: '03',
           },
