@@ -52,6 +52,7 @@ export const FORM_FIELD_LIST = [
     el: {
       clearable: true,
     },
+    initValue: '',
   },
   // {
   //   label: '编码',
@@ -73,6 +74,7 @@ export const FORM_FIELD_LIST = [
     },
     event: 'categoryEvent',
     required: true,
+    initValue: '',
   },
   {
     label: '收费项',
@@ -84,6 +86,7 @@ export const FORM_FIELD_LIST = [
       value: 'id',
     },
     required: true,
+    initValue: '',
   },
   {
     label: '计价方式',
@@ -96,6 +99,7 @@ export const FORM_FIELD_LIST = [
       value: 'value',
     },
     required: true,
+    initValue: 'FIXED',
   },
   /* ---------------------- 固定收费 ---------------------*/
   {
@@ -112,6 +116,7 @@ export const FORM_FIELD_LIST = [
       clearable: true,
       placeholder: '请输入单价',
     },
+    initValue: '',
   },
   /* ---------------------- 单价收费 ---------------------*/
   {
@@ -134,6 +139,12 @@ export const FORM_FIELD_LIST = [
     value: 'unitPriceList',
     type: 'slotChunk',
     show: false,
+    initValue: [
+      {
+        price: undefined,
+        type: '',
+      },
+    ],
   },
   {
     // 单价收费
@@ -164,6 +175,7 @@ export const FORM_FIELD_LIST = [
     },
     show: false,
     required: true,
+    initValue: '',
   },
   {
     // 阶梯图
@@ -177,6 +189,7 @@ export const FORM_FIELD_LIST = [
     el: {
       clearable: true,
     },
+    initValue: [],
   },
   {
     // 除固定收费外的其他收费方式
@@ -204,6 +217,7 @@ export const FORM_FIELD_LIST = [
       'show-word-limit': true,
       maxlength: '200',
     },
+    initValue: '',
   },
   {
     label: '是否启用',
@@ -211,6 +225,7 @@ export const FORM_FIELD_LIST = [
     type: 'slot',
     className: 'form-col-start-1',
     required: true,
+    initValue: true,
   },
   // {
   //   type: 'button',

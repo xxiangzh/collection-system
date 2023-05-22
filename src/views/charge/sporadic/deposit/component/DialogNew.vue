@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="新增零星收款"
+    title="新建零星收款"
     @close="handleClick('cancel')"
     lock-scroll
     top="5vh"
@@ -155,13 +155,25 @@
                       ))}
                   </el-select>
                 );
+              } else if (row.valuationType === 'CUS') {
+                return (
+                  <el-InputNumber
+                    style={'width: 67px;'}
+                    min={0}
+                    controls={false}
+                    v-model={row.price}
+                    on-blur={() => this.changeQty(row)}
+                    precision={2}
+                  ></el-InputNumber>
+                );
+              } else {
+                return <span>{row.price || '-'}</span>;
               }
-              return <span>{row.price || '-'}</span>;
             },
             showOverflowTooltip: true,
           },
           {
-            label: '最低收费',
+            label: '最低价格',
             render: (h, { row }) => {
               return <span>{row.minAmount || '-'}</span>;
             },

@@ -2,7 +2,7 @@
   <div class="table" v-loading="isLoading">
     <div style="margin-bottom: 10px">
       <el-button v-if="!isEdit" type="primary" @click="isEdit = true" v-permission="'UPDATE'" :disabled="tableData.length === 0"
-        >编辑</el-button
+        >修改</el-button
       >
       <div v-else>
         <el-button type="primary" @click="handleSave">保存</el-button>

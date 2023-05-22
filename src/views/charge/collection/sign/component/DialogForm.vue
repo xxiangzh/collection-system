@@ -72,7 +72,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.form.isEdit ? '修改' : '新增';
+        return this.form.isEdit ? '修改' : '新建';
       },
     },
     async created() {

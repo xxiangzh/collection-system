@@ -46,7 +46,7 @@
           </div>
           <div>
             <el-button @click="openDialog('transfer')" :disabled="!totalAmount > 0" v-permission="'TRANFER_ACCOUNT'"
-              >转预收账户</el-button
+              >转其他收费项</el-button
             >
             <el-button type="primary" @click="openDialog('withdraw')" :disabled="!totalAmount > 0" v-permission="'REFUND_ADVANCE'"
               >退余额</el-button
@@ -73,12 +73,12 @@
         :rules="formData.rules"
         :list-type-info="listTypeInfoList"
         @handleEvent="handleEvent"
-        label-width="100px"
+        label-width="110px"
       >
         <template v-slot:form-accountIdMulti>
           <el-select
             v-model="formData.data.accountIdMulti"
-            placeholder="请选择预收账户"
+            placeholder="请选择收费项"
             multiple
             filterable
             clearable
@@ -159,7 +159,7 @@
         currentRow: null,
         columns: [
           {
-            label: '余额账户',
+            label: '收费项',
             prop: 'accountName',
             minWidth: '90',
             showOverflowTooltip: true,
@@ -211,7 +211,7 @@
         totalAmount: 0,
         detailData: {},
 
-        // 转预收账户/退余额弹窗
+        // 转其他收费项/退余额弹窗
         dialogVisibleRefund: false,
         currentDialogType: '',
         listTypeInfoList: {
@@ -246,7 +246,7 @@
         // 退余额弹窗
         accountIdMultiColumns: [
           {
-            label: '预收账户',
+            label: '收费项',
             prop: 'accountName',
             minWidth: '90',
             showOverflowTooltip: true,
@@ -289,7 +289,7 @@
     computed: {
       dialogTitle() {
         const obj = {
-          transfer: '转预收账户',
+          transfer: '转其他收费项',
           withdraw: '预收退款',
         };
         return obj[this.currentDialogType];

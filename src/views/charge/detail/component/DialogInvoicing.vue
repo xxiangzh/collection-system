@@ -25,7 +25,7 @@
         <el-table-column type="selection" width="55" :selectable="(row) => row.totalAmount * 1 > row.receiptAmount * 1">
         </el-table-column>
         <el-table-column prop="productName" label="收费项" minWidth="100px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="receivableMonth" label="收费月份" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="receivableMonth" label="应收月份" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="totalAmount" label="实收金额" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receiptAmount" label="已开金额" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="availableAmount" label="剩余可开金额" minWidth="110px" show-overflow-tooltip></el-table-column>

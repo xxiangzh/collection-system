@@ -5,9 +5,9 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="300px"
+    width="400px"
   >
-    <el-form :model="form" ref="form" label-width="60px">
+    <el-form :model="form" ref="form" label-width="55px">
       <el-form-item label="备注" prop="remark" :rules="[{ required: true, message: '请输入备注' }]">
         <el-input type="textarea" v-model="form.remark" />
       </el-form-item>

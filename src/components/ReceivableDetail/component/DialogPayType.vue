@@ -9,7 +9,7 @@
     append-to-body
   >
     <el-form :model="form" ref="form" label-width="100px">
-      <el-form-item label="缴费方式" prop="payChannel">
+      <el-form-item label="付款方式" prop="payChannel">
         <payType :form.sync="form" v-if="dialogData.show" v-on="$listeners" />
       </el-form-item>
       <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="deductShow">
@@ -38,11 +38,11 @@
           <div>请选择转入收费项，转入预收账户！</div>
         </div>
       </el-form-item>
-      <el-form-item v-else label="缴费金额" prop="">
+      <el-form-item v-else label="付款金额" prop="">
         <el-input disabled :value="form.inputTotal" />
         <div class="dialog" v-if="overAmount">
           <div>
-            提示: 缴费金额
+            提示: 付款金额
             <span class="colorPrimary">{{ form.amountTotalPending }}</span>
             元, 剩余
             <span class="colorPrimary">
@@ -61,7 +61,7 @@
         <el-form-item label="减免金额" prop="">
           <el-input :value="form.deductAmount" disabled />
         </el-form-item>
-        <el-form-item label="实际缴费金额" prop="">
+        <el-form-item label="实际付款金额" prop="">
           <el-input :value="Big(form.inputTotal).minus(form.deductAmount).toNumber()" disabled />
         </el-form-item>
       </template>
@@ -232,7 +232,7 @@
               ? this.Big(this.form.amount)
                   .minus(this.form.deductAmount || 0)
                   .toNumber()
-              : this.form.amount, // 支付金额 减免时传 缴费金额 - 减免金额
+              : this.form.amount, // 支付金额 减免时传 付款金额 - 减免金额
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号
             contractNo: this.form.contractNo,

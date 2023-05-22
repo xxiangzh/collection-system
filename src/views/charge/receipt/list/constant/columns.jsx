@@ -102,7 +102,7 @@ export const COLUMNS_PRODUCT = [
     showOverflowTooltip: true,
   },
   {
-    label: '收费月份',
+    label: '应收月份',
     prop: 'receivableMonth',
     showOverflowTooltip: true,
   },
