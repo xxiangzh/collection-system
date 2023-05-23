@@ -13,13 +13,7 @@
         :tableColumns="tableColumn"
       />
     </div>
-    <dialog-form
-      v-if="showDialog"
-      v-model="showDialog"
-      :dialog-row="dialogRow"
-      @updateTable="getTableData"
-      :isShowDeductionFlag="isShowDeductionFlag"
-    ></dialog-form>
+    <dialog-form v-if="showDialog" v-model="showDialog" :dialog-row="dialogRow" @updateTable="getTableData"></dialog-form>
   </div>
 </template>
 
@@ -46,6 +40,7 @@
           pageSize: 100,
         },
         total: 0,
+        tableColumn: columnsObj.COLUMNS,
         tableData: [],
         isLoading: false,
         maxHeight: 0,
@@ -54,15 +49,6 @@
           idEdit: false,
         },
       };
-    },
-    computed: {
-      isShowDeductionFlag() {
-        const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
-        return btnArr?.includes('SHOW_DEDUCTION_FLAG');
-      },
-      tableColumn() {
-        return this.isShowDeductionFlag ? columnsObj.COLUMNS : columnsObj.COLUMNS.filter((i) => i.field !== 'deductionFlag');
-      },
     },
     created() {
       this.resetQuery();

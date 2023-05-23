@@ -1,4 +1,4 @@
-import { NewDATE } from '@/enums/commonEnum';
+import { NewDATE, OR } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -35,6 +35,13 @@ export default {
     {
       title: '违约金结算周期',
       field: 'settleTypeText',
+    },
+    {
+      title: '减免本月违约金',
+      field: 'deductionFlag',
+      render: (h, { row }) => (
+        <span>{OR[row.deductionFlag == null && row.changeFlag != null ? false : row.deductionFlag]?.label ?? '-'}</span>
+      ),
     },
     {
       title: '操作',

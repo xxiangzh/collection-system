@@ -109,6 +109,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import Api from './service/api';
+  import { isEmpty, deepClone, formatTime } from '@/utils/util.js';
 
   import CollectTable from '@/components/CollectTable/index.vue';
   import { columns } from '@/components/CollectTable/columns.jsx';
@@ -254,8 +255,12 @@
               this.tableColumns = columns;
               return;
             }
-            const { data: configRules } = await Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId');
+            const [{ data: configRules }, { data: panelConfig }] = await Promise.all([
+              Api.baseApi({ id: this.dialogData.data.projectId }, 'getConfigByProjectId'),
+              Api.baseApi({ projectId: this.dialogData.data.projectId }, 'getPenalConfigByProjectId'),
+            ]);
             this.configRules = configRules;
+            this.panelConfig = panelConfig;
             this.tableColumns = columns.map((i) => {
               let newItem = i;
               // 月份规则为 全选 时，禁用左边选择
@@ -329,6 +334,9 @@
             detailList,
           };
         });
+        if (isEmpty(params)) {
+          this.allTableData = deepClone(this.tableData);
+        }
         this.loading = false;
       },
 
@@ -514,6 +522,7 @@
       // 点击支付,并开启弹窗
       handlePay() {
         const { payOrders, payPenals } = this.handleTableData();
+        const { deductAmount, productList, deductTip } = this.getDeductionProduct();
         this.dialogPayData = {
           type: this.detailType,
           show: true,
@@ -525,10 +534,96 @@
             payOrders,
             payPenals,
             multipleTable: this.multipleTable,
+            deductAmount,
+            productList,
+            deductTip,
           },
-          // 是否减免本月违约金，配置了减免本月违约金并且选择全部缴费才可以减免
-          deductionFlag: this.configRules?.deductionFlag && this.payRange === 'ALL',
         };
+      },
+      // 获取减免收费项和减免金额，只有当月有违约金且无往月违约金，并且当月和往月的基本费全缴，才减免该收费项
+      getDeductionProduct() {
+        // 如果配置了减免本月违约金
+        if (this.panelConfig?.deductionFlag) {
+          // 是否本月
+          const getIsCurMonth = (item) => item.receivableMonth === formatTime(new Date(), '{y}-{m}');
+          // 收费项匹配
+          const getIsMatchProduct = (item1, item2) => item1.productId === item2.productId;
+          // 用来判断是基本费还是收费项
+          const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+          // 用来判断是否有基本费或者违约金
+          const hasAmount = (amount) => !!Number(amount);
+
+          // 减免的收费项集合
+          const productInfoList = [];
+
+          const curMonthItem = this.multipleTable.find(getIsCurMonth);
+          // 勾选了本月，则从本月中找出可能需要减免的收费项，即本月有违约金且基本费选缴了
+          if (curMonthItem) {
+            // billItems 为本月的收费项集合，detailList 为收费项集合中拆出来的基本费和违约金集合
+            const { billItems, detailList } = curMonthItem;
+            // 遍历收费项，然后从基本费和违约金集合中判断是否可能减免，可能减免的 push 到 productInfoList
+            billItems.forEach((billItem) => {
+              let item = { ...billItem };
+              // 减免标识
+              let flag = true;
+              for (let i = 0; i < detailList.length; i++) {
+                const detail = detailList[i];
+                if (getIsMatchProduct(item, detail)) {
+                  item = {
+                    ...item,
+                    ...detail,
+                  };
+                  // 当月如果有基本费但是没有勾选基本费或者没有违约金则不减免
+                  if (
+                    (hasOwn(detail, 'isCheckBasic') && hasAmount(detail.productPendingAmount) && !detail.isCheckBasic) ||
+                    (hasOwn(detail, 'isCheckPenalty') && !hasAmount(detail.penalAmount))
+                  ) {
+                    flag = false;
+                    break;
+                  }
+                }
+              }
+              if (flag) {
+                productInfoList.push(item);
+              }
+            });
+          }
+          // 遍历除当月外的其他月份
+          this.allTableData.forEach((item) => {
+            if (getIsCurMonth(item) || !productInfoList.length) return;
+            const { detailList } = item;
+            for (let i = 0; i < detailList.length; i++) {
+              const detail = detailList[i];
+              const product = productInfoList.find((info) => getIsMatchProduct(detail, info));
+              if (product) {
+                // 如果往月有基本费但是没有勾选或者往月有违约金，则不减免
+                if (
+                  (hasOwn(detail, 'isCheckBasic') && hasAmount(detail.productPendingAmount) && !detail.isCheckBasic) ||
+                  (hasOwn(detail, 'isCheckPenalty') && hasAmount(detail.penalAmount))
+                ) {
+                  productInfoList.splice(productInfoList.indexOf(product), 1);
+                  break;
+                }
+              }
+            }
+          });
+          // 符合减免规则但是没有勾选违约金的不作减免给提示让勾选了才减免，否则金额计算有问题
+          const hasCheckPenaltyProductInfoList = productInfoList.filter((product) => product.isCheckPenalty);
+          const notCheckPenaltyProductInfoList = productInfoList.filter((product) => !product.isCheckPenalty);
+          console.log(productInfoList, hasCheckPenaltyProductInfoList);
+          return {
+            deductAmount: hasCheckPenaltyProductInfoList.reduce((amount, product) => {
+              return this.Big(amount).plus(product.penalAmount).toNumber();
+            }, 0),
+            productList: hasCheckPenaltyProductInfoList.map((product) => product.productId),
+            deductTip: notCheckPenaltyProductInfoList.length
+              ? `收费项${notCheckPenaltyProductInfoList
+                  .map((product) => product.productName)
+                  .join('、')}符合减免规则但未勾选当月违约金，如需减免请返回勾选`
+              : '',
+          };
+        }
+        return {};
       },
 
       // 请求之后刷新弹窗
