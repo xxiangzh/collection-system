@@ -39,6 +39,8 @@ const urls = {
   contractnoticebatchprint: 'contractnoticebatchprint',
   // 根据物业项目ID获取收费明细配置接口
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
+  // 批量生成
+  batchCreateMulti: 'contract/common/genrecmanually',
 };
 
 export default {

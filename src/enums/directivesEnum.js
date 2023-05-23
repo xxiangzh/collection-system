@@ -278,4 +278,8 @@ export default {
     // 备注
     directives: [{ name: 'permission', value: 'REMARK' }],
   },
+  handleRec: {
+    // 手动生成应收
+    directives: [{ name: 'permission', value: 'HANDLE_REC' }],
+  },
 };
