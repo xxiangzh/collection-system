@@ -4,7 +4,6 @@ export const FIELD_LIST = [
     value: 'name',
     type: 'input',
     required: true,
-    className: 'form-col-all',
     el: {
       clearable: true,
       maxlength: 50,
@@ -17,7 +16,7 @@ export const FIELD_LIST = [
     list: 'scoreList',
     event: 'score',
     required: true,
-    className: 'form-col-all',
+    className: 'form-col-start-1',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -77,14 +76,6 @@ export const FIELD_LIST = [
     required: true,
   },
   {
-    label: '是否减免本月违约金',
-    value: 'deductionFlag',
-    type: 'slot',
-    required: true,
-    className: 'form-col-all',
-    show: false,
-  },
-  {
     label: '分配',
     value: 'applyProjects',
     type: 'select',
@@ -95,7 +86,6 @@ export const FIELD_LIST = [
       value: 'value',
     },
     required: true,
-    className: 'form-col-all',
     el: {
       clearable: true,
       multiple: true,
