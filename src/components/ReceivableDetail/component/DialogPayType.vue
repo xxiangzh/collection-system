@@ -8,6 +8,12 @@
     width="440px"
     append-to-body
   >
+    <template v-if="form.deductTip">
+      <div class="deduct-tip">
+        <svg-icon name="warning" size="14" class="mr-5"></svg-icon>
+        <span>{{ form.deductTip }}</span>
+      </div>
+    </template>
     <el-form :model="form" ref="form" label-width="100px">
       <el-form-item label="付款方式" prop="payChannel">
         <payType :form.sync="form" v-if="dialogData.show" v-on="$listeners" />
@@ -129,11 +135,14 @@
       deductShow() {
         return this.dialogData.type !== 'MULTI' && this.form.payChannel === 'DEDUCT';
       },
-      // 是否减免本月违约金
+      // 最终判断是否减免本月违约金
       deductionFlag() {
-        // 预收抵扣先不做减免
-        // 并且存在减免金额才减免
-        return !!(this.dialogData.deductionFlag && !this.deductShow && !this.overAmount && this.form.deductAmount);
+        const { deductAmount, inputTotal, amountTotalPending, refundAvailableAmount } = this.form;
+        return (
+          !!Number(deductAmount) &&
+          this.Big(inputTotal).gte(amountTotalPending) && // 输入金额需要大于等于未收金额合计
+          (!this.deductShow || this.Big(refundAvailableAmount).gte(inputTotal)) // 抵扣则抵扣金额需要大于等于输入金额
+        );
       },
     },
     watch: {
@@ -177,7 +186,6 @@
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
-        this.initDeductAmount();
       });
     },
     methods: {
@@ -236,26 +244,11 @@
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号
             contractNo: this.form.contractNo,
-            deductionFlag: this.deductionFlag, // 是否本月减免标识
+            productList: this.form.productList, // 减免的收费项 id 集合
           },
           'basicCharge'
         );
         return requestParam;
-      },
-      // 查询总的减免违约金
-      async initDeductAmount() {
-        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType, contractId } = this.form;
-        let params = { projectId, customerId, customerType, chargeObjectId, chargeObjectType };
-        if (this.dialogData.type === 'MULTI') {
-          params = {
-            ...params,
-            contractId,
-          };
-        }
-        const {
-          data: { totalAmount: deductAmount },
-        } = await Api.baseApi(params, 'getDeductAmount');
-        this.$set(this.form, 'deductAmount', deductAmount);
       },
     },
   };
@@ -282,5 +275,14 @@
   }
   .colorPrimary {
     color: #2d73da;
+  }
+
+  .deduct-tip {
+    line-height: 24px;
+    background: #f3f6fb;
+    padding: 0 10px;
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 20px;
   }
 </style>

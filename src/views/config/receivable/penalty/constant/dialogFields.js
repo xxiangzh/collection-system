@@ -61,4 +61,10 @@ export const FIELD_LIST = [
     },
     required: true,
   },
+  {
+    label: '是否减免本月违约金',
+    value: 'deductionFlag',
+    type: 'slot',
+    show: false,
+  },
 ];

@@ -16,8 +16,8 @@ const urls = {
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
   // 获取零星收款单号列表
   listRefundingOdd: 'chr/charge/listRefundingOdd',
-  // 查询总的减免违约金
-  getDeductAmount: 'penal/getDeductAmount',
+  // 获取违约金配置
+  getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
 };
 
 export default {
