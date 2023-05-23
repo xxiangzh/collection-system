@@ -15,6 +15,7 @@
       <el-button v-permission="'IMPORT'">初始化数据导入</el-button>
     </el-upload>
     <el-button @click="handleAction('batchPrint')" v-permission="'BATCH_PRINT'">批量打印当月通知单</el-button>
+    <el-button @click="handleAction('mergePrint')" v-permission="'MERGE_PRINT'">合并打印</el-button>
   </div>
 </template>
 
