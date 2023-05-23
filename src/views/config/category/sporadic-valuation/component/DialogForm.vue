@@ -145,7 +145,24 @@
           ref: 'form',
           fieldList: FORM_FIELD_LIST,
           rules: RULES,
-          data: {},
+          data: {
+            name: '', // 计价方案名称
+            code: '', // 计价方案编码
+            categoryId: '', // 收费类别
+            productId: '', // 收费项
+            valuationType: 'FIXED', // 收费项
+            price: undefined, // 单价
+            unit: '', // 单位
+            isEnabled: true, // 是否启用
+            ladderPrice: [], // 阶梯价格
+            ladderPriceNum: 0, // 阶梯价格数量
+            unitPriceList: [
+              {
+                price: undefined,
+                type: '',
+              },
+            ],
+          },
         },
         note: {
           headerText: '区间界限包含下限界限不包含上限界限',
@@ -171,9 +188,6 @@
     },
 
     created() {
-      FORM_FIELD_LIST.forEach((item) => {
-        this.$set(this.formData.data, item.value, item.initValue);
-      });
       this.init();
     },
     methods: {
@@ -245,12 +259,6 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            // 字段隐藏，值也清空传给后台
-            FORM_FIELD_LIST.forEach((item) => {
-              if (typeof item.show === 'boolean' && !item.show) {
-                this.formData.data[item.value] = item.initValue;
-              }
-            });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 this.$refs.ladder ? await this.$refs.ladder.validate() : '';
