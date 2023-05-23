@@ -25,6 +25,7 @@
     <DialogReplenishRec v-if="dialogReplenishRecShow" v-model="dialogReplenishRecShow" :update-row="uData" />
     <!-- 提前生成应收 -->
     <DialogBeforehandRec v-if="dialogBeforehandRecShow" v-model="dialogBeforehandRecShow" :update-row="uData" />
+    <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
   </div>
 </template>
 
@@ -83,6 +84,7 @@
         dialogBatchShow: false,
         dialogReplenishRecShow: false,
         dialogBeforehandRecShow: false,
+        dialogMergePrintShow: false,
         uData: null,
       };
     },
@@ -159,6 +161,9 @@
           //   this.uData = { ...row, pushType: action };
           //   this.dialogShow = true;
           //   break;
+          case 'mergePrint':
+            this.dialogMergePrintShow = true;
+            break;
           default:
             break;
         }

@@ -31,6 +31,7 @@
     <DialogPrint :dialogData="dialogPrintData" v-model="dialogPrintData.show" v-if="dialogPrintData.show" />
     <!-- 批量反冲 -->
     <DialogRecoil :dialogData="dialogRecoilData" v-model="dialogRecoilData.show" v-if="dialogRecoilData.show" />
+    <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
   </div>
 </template>
 
@@ -80,6 +81,7 @@
       });
       return {
         ...dialogOBJ,
+        dialogMergePrintShow: false,
       };
     },
     methods: {
@@ -145,6 +147,9 @@
               data: { ...useProject() },
               title: '批量打印当月通知单',
             };
+            break;
+          case 'mergePrint':
+            this.dialogMergePrintShow = true;
             break;
           default:
             break;
