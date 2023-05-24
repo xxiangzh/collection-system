@@ -232,9 +232,7 @@
             prop: 'effectStartDate',
             width: 180,
             render: (h, { row }) => {
-              return this.updateRow.action === 'editStartTime' ||
-                (row.editStatus && !row.isEnergy) ||
-                (row.editMagnificationStatus && !row.isEnergy) ? (
+              return this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
