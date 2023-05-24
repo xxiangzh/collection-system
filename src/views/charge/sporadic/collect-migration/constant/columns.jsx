@@ -51,11 +51,24 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
+    // {
+    //   label: '客户状态',
+    //   width: 120,
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+    // },
     {
-      label: '客户状态',
+      label: '业主名称',
+      prop: 'ownerName',
       width: 120,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+      render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+    },
+    {
+      label: '业主状态',
+      width: 120,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '手机号',
