@@ -7,6 +7,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       label-width="150px"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-startMonth>
         <div class="meter_month">
@@ -89,9 +90,6 @@
       },
     },
     data() {
-      const fieldList = FIELD_LIST;
-      const field = fieldList.find((i) => i.value === 'deductionFlag') ?? {};
-      field.show = this.isShowDeductionFlag;
       return {
         formData: {
           ref: null,
@@ -109,7 +107,7 @@
               },
             ],
           },
-          fieldList,
+          fieldList: FIELD_LIST,
         },
         startMonthPeriodType: '', // 起计月份的周期类型
         startMonthPeriodTypeList: [],
@@ -173,6 +171,8 @@
       if (this.dialogRow?.isEdit) {
         this.form = { ...this.dialogRow, deductionFlag: this.dialogRow.deductionFlag ?? false };
       }
+
+      this.checkIsShowDeductionFlag();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -227,6 +227,20 @@
         }
       },
       confirmClick() {},
+      handleEvent(ev) {
+        switch (ev) {
+          case 'settleType':
+            this.checkIsShowDeductionFlag();
+            break;
+
+          default:
+            break;
+        }
+      },
+      checkIsShowDeductionFlag() {
+        this.$findItem(this.formData.fieldList, 'deductionFlag').show =
+          this.isShowDeductionFlag && this.form.settleType === 'DAY';
+      },
     },
   };
 </script>

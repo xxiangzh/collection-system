@@ -55,6 +55,7 @@ export const FIELD_LIST = [
     value: 'settleType',
     type: 'select',
     list: 'settleTypeList',
+    event: 'settleType',
     defaultProps: {
       label: 'label',
       value: 'value',
