@@ -34,8 +34,7 @@
           :configRules="configRules"
           @checkedAmount="
             (val) => {
-              amountTotalPending = val;
-              inputTotal = val;
+              checkedAmount(val);
             }
           "
           @handleCheckedRow="(row) => (multipleTable = row)"
@@ -77,9 +76,15 @@
                     size="mini"
                     class="append_unit"
                     data-unit="元"
+                    @blur="() => Big(inputTotal).lt(amountTotalPending) && (deductResult = {})"
                   />
                   <template v-else>
                     <span>{{ amountTotalPending }}</span>
+                    元
+                  </template>
+                  <template v-if="deductResult.deductAmount">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本月违约金减免：
+                    <span>{{ deductResult.deductAmount }}</span>
                     元
                   </template>
                 </li>
@@ -109,7 +114,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import Api from './service/api';
-  import { isEmpty, deepClone, formatTime } from '@/utils/util.js';
+  import { isEmpty, deepClone, formatTime, debounce } from '@/utils/util.js';
 
   import CollectTable from '@/components/CollectTable/index.vue';
   import { columns } from '@/components/CollectTable/columns.jsx';
@@ -212,6 +217,9 @@
           show: false,
           data: {},
         },
+
+        // 减免计算结果
+        deductResult: {},
       };
     },
     computed: {
@@ -299,6 +307,7 @@
         this.loading = true;
         this.amountTotalPending = 0;
         this.inputTotal = 0;
+        this.deductResult = {};
         this.$refs.collectTableRef.initFlag = false;
         const obj = {
           ...this.dialogData.data,
@@ -529,7 +538,6 @@
       // 点击支付,并开启弹窗
       handlePay() {
         const { payOrders, payPenals } = this.handleTableData();
-        const { deductAmount, productList, deductTip } = this.getDeductionProduct();
         this.dialogPayData = {
           type: this.detailType,
           show: true,
@@ -541,14 +549,14 @@
             payOrders,
             payPenals,
             multipleTable: this.multipleTable,
-            deductAmount,
-            productList,
-            deductTip,
+            deductAmount: this.deductResult.deductAmount,
+            productList: this.deductResult.productList,
           },
         };
       },
-      // 获取减免收费项和减免金额，只有当月有违约金且无往月违约金，并且当月和往月的基本费全缴，才减免该收费项
-      getDeductionProduct() {
+      // 减免规则校验，只有当月有违约金并且当月和往月的基本费全缴，才减免该收费项
+      checkedAmount: debounce(function (val) {
+        let result = {};
         // 如果配置了减免本月违约金
         if (this.panelConfig?.deductionFlag) {
           // 是否本月
@@ -595,6 +603,15 @@
               }
             });
           }
+
+          // 每个月份勾选了哪些收费项的基本费
+          const monthBasicCheckedProductObj = {};
+          this.multipleTable.forEach((monthItem) => {
+            monthBasicCheckedProductObj[monthItem.receivableMonth] = monthItem.detailList
+              ?.filter((detail) => hasOwn(detail, 'isCheckBasic') && detail.isCheckBasic)
+              .map((detail) => detail.productId);
+          });
+
           // 遍历除当月外的其他月份
           this.allTableData.forEach((item) => {
             if (getIsCurMonth(item) || !productInfoList.length) return;
@@ -603,10 +620,14 @@
               const detail = detailList[i];
               const product = productInfoList.find((info) => getIsMatchProduct(detail, info));
               if (product) {
-                // 如果往月有基本费但是没有勾选或者往月有违约金，则不减免
+                // 如果往月有基本费但是没有勾选则不减免
                 if (
-                  (hasOwn(detail, 'isCheckBasic') && hasAmount(detail.productPendingAmount) && !detail.isCheckBasic) ||
-                  (hasOwn(detail, 'isCheckPenalty') && hasAmount(detail.penalAmount))
+                  hasOwn(detail, 'isCheckBasic') &&
+                  hasAmount(detail.productPendingAmount) &&
+                  !(
+                    monthBasicCheckedProductObj[item.receivableMonth] &&
+                    monthBasicCheckedProductObj[item.receivableMonth].includes(detail.productId)
+                  )
                 ) {
                   productInfoList.splice(productInfoList.indexOf(product), 1);
                   break;
@@ -614,24 +635,38 @@
               }
             }
           });
-          // 符合减免规则但是没有勾选违约金的不作减免给提示让勾选了才减免，否则金额计算有问题
+          const getTotal = (list, field) =>
+            list.reduce((total, item) => {
+              return this.Big(total).plus(item[field]).toNumber();
+            }, 0);
           const hasCheckPenaltyProductInfoList = productInfoList.filter((product) => product.isCheckPenalty);
           const notCheckPenaltyProductInfoList = productInfoList.filter((product) => !product.isCheckPenalty);
-          console.log(productInfoList, hasCheckPenaltyProductInfoList);
-          return {
-            deductAmount: hasCheckPenaltyProductInfoList.reduce((amount, product) => {
-              return this.Big(amount).plus(product.penalAmount).toNumber();
-            }, 0),
-            productList: hasCheckPenaltyProductInfoList.map((product) => product.productId),
-            deductTip: notCheckPenaltyProductInfoList.length
-              ? `收费项${notCheckPenaltyProductInfoList
-                  .map((product) => product.productName)
-                  .join('、')}符合减免规则但未勾选当月违约金，如需减免请返回勾选`
-              : '',
+          result = {
+            deductAmount: getTotal(productInfoList, 'penalAmount'),
+            productList: productInfoList.map((product) => product.productId),
+            hasCheckDeductAmount: getTotal(hasCheckPenaltyProductInfoList, 'penalAmount'),
+            notCheckDeductAmount: getTotal(notCheckPenaltyProductInfoList, 'penalAmount'),
           };
+          this.inputTotal = this.Big(val).minus(result.hasCheckDeductAmount).toNumber();
+          this.amountTotalPending = this.Big(val).minus(result.hasCheckDeductAmount).toNumber();
+          this.deductResult = result;
+          // console.log(
+          //   `减免的收费项有（${productInfoList.map(
+          //     (product) => product.productName
+          //   )}），减免的收费项中勾选了违约金的有（${hasCheckPenaltyProductInfoList.map(
+          //     (product) => product.productName
+          //   )}），未勾选违约金的有（${notCheckPenaltyProductInfoList.map((product) => product.productName)}）`,
+          //   result,
+          //   this.allTableData,
+          //   this.multipleTable,
+          //   monthBasicCheckedProductObj
+          // );
+          return;
         }
-        return {};
-      },
+        this.inputTotal = val;
+        this.amountTotalPending = val;
+        this.deductResult = result;
+      }, 50),
 
       // 请求之后刷新弹窗
       async refreshDialog() {
@@ -665,6 +700,7 @@
         });
         this.amountTotalPending = 0;
         this.inputTotal = 0;
+        this.deductResult = {};
         setTimeout(() => {
           // 后端要求这里加一秒后再刷新page
           this.getTableData();
