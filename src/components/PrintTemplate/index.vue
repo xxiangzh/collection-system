@@ -56,7 +56,16 @@
           this.htmlContent = this.htmlData;
           return;
         }
-        const { no, type, params, title = '未命名', autoPrint = false, api = 'receiptPreview', batchPrint } = this.$route.query;
+        const {
+          no,
+          type,
+          params,
+          title = '未命名',
+          autoPrint = false,
+          api = 'receiptPreview',
+          batchPrint,
+          cacheSessionKey,
+        } = this.$route.query;
         document.title = title;
         try {
           this.loading = true;
@@ -102,6 +111,14 @@
                 window.close();
               }, 500);
             }
+          } else if (cacheSessionKey) {
+            // 支持从 session 中取出打印
+            this.htmlContent = sessionStorage.getItem(cacheSessionKey);
+            this.loading = false;
+            setTimeout(() => {
+              window.print();
+              window.close();
+            }, 500);
           } else {
             const { data } = await this.apiList[api]({ no, type });
             this.htmlContent = data?.contentHtml;
