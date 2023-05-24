@@ -246,7 +246,7 @@
                   }}
                 />
               ) : (
-                <span>{!row.isEnergy ? row.effectStartDate : '-'}</span>
+                <span>{row.effectStartDate}</span>
               );
             },
           },
