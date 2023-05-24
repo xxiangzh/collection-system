@@ -5,7 +5,6 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -13,7 +12,6 @@
       return {
         listTypeInfo: {
           contractStatusList: [],
-          customerStatusList,
         },
         formData: {
           ref: null,
@@ -36,29 +34,6 @@
               label: '客户名称',
               value: 'customerName',
               type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '业主名称',
-              value: 'ownerName',
-              type: 'input',
-              hidden: true,
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '业主状态',
-              value: 'ownerStatus',
-              type: 'select',
-              list: 'customerStatusList',
-              hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
               el: {
                 clearable: true,
               },
