@@ -241,17 +241,43 @@
                   adjustAmount,
                   productId,
                   relationOrderId,
-                  projectId,
                   deductionAmount,
                   adjustReason,
                   penalId,
                   penalCode,
+
+                  projectId,
+                  receivableMonth,
+                  masterOwnerId,
+                  chargeObjectId,
+                  chargeObjectType,
+                  customerId,
+                  customerType,
+                  ownerName,
+                  isFromContract,
                 } = this.formData.data;
                 try {
                   this.loading = true;
                   if (this.dialogData.type === '基本费') {
                     await Api.baseApi(
-                      { adjustType, description, increase, adjustRatio, adjustAmount, productId, relationOrderId },
+                      {
+                        adjustType,
+                        description,
+                        increase,
+                        adjustRatio,
+                        adjustAmount,
+                        productId,
+                        relationOrderId,
+                        projectId,
+                        receivableMonth,
+                        masterOwnerId,
+                        chargeObjectId,
+                        chargeObjectType,
+                        customerId,
+                        customerType,
+                        ownerName,
+                        isFromContract,
+                      },
                       'adjust'
                     );
                   } else {

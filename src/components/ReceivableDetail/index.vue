@@ -320,11 +320,13 @@
                 ...item,
                 lineType: '基本费',
                 isCheckBasic: !basicIsPay,
+                receivableMonth: i.receivableMonth,
               },
               {
                 ...item,
                 lineType: '违约金',
                 isCheckPenalty: !penaltyIsPay,
+                receivableMonth: i.receivableMonth,
               }
             );
           });
@@ -459,7 +461,11 @@
               show: true,
               type: row.lineType,
               title: '调整金额',
-              data: row,
+              data: {
+                isFromContract: this.dialogData.type === 'multiDetail',
+                ...this.dData,
+                ...row,
+              },
             };
             break;
           case 'liquidated':
@@ -468,8 +474,9 @@
               type: row.lineType,
               title: '违约金调整',
               data: {
+                isFromContract: this.dialogData.type === 'multiDetail',
+                ...this.dData,
                 ...row,
-                projectId: this.dialogData.data.projectId,
               },
             };
             break;
