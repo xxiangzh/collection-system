@@ -90,14 +90,6 @@ export default [
           },
         ],
       },
-      // {
-      //   path: '/charge/cash-manage',
-      //   component: () => import('@/views/charge/cash/index.vue'),
-      //   meta: {
-      //     title: '现金收款管理',
-      //     typeName: 'charge-cash-manage',
-      //   },
-      // },
       // 预收管理
       {
         path: '/charge/advance-layout',

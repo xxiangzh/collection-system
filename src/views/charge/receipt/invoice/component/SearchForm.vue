@@ -1,12 +1,23 @@
 <template>
-  <search-form-prefix ref="search" :field-list="formData.fieldList" :data="formData.data" @handleEvent="handleEvent" />
+  <search-form-prefix
+    ref="search"
+    :list-type-info="listTypeInfo"
+    :field-list="formData.fieldList"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
+  import { customerStatusList } from '@/enums/commonEnum';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
+        listTypeInfo: {
+          customerStatusList,
+        },
         formData: {
           ref: null,
           data: {},
@@ -56,6 +67,29 @@
               className: 'el-form-label-110',
               type: 'input',
               hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '业主名称',
+              value: 'ownerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '业主状态',
+              value: 'ownerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },

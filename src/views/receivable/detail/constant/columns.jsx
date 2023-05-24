@@ -33,6 +33,18 @@ export const COLUMNS = [
     width: 140,
   },
   {
+    label: '客户名称',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.customerName || '-'}</span>,
+  },
+  // {
+  //   label: '客户状态',
+  //   width: 120,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+  // },
+  {
     label: '业主名称',
     // prop: 'ownerName',
     width: 120,
@@ -44,18 +56,6 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
-  },
-  {
-    label: '客户名称',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.customerName || '-'}</span>,
-  },
-  {
-    label: '客户状态',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
   },
   {
     label: '计费面积/用量',
