@@ -59,7 +59,7 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              const isDisabled = row.customerStatus === false;
+              const isDisabled = row.isCustomer === false;
               const BTN_ARR = {
                 detail: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>

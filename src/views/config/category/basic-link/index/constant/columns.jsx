@@ -1,4 +1,7 @@
-import { customerStatusList } from '@/enums/commonEnum';
+import {
+  // customerStatusList,
+  OR,
+} from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -20,10 +23,15 @@ export const COLUMNS = [
     prop: 'customerName',
     showOverflowTooltip: true,
   },
+  // {
+  //   label: '客户状态',
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+  // },
   {
-    label: '客户状态',
+    label: '是否计费客户',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+    render: (h, { row }) => <span>{OR[row.isCustomer]?.label || '-'}</span>,
   },
   {
     label: '最近修改时间',
