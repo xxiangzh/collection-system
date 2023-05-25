@@ -114,7 +114,7 @@
             this.getTableData();
             break;
           case 'confirm':
-            if (!this.selectionData.length) return this.$message.warning('请选择打印对象');
+            if (this.selectionData.length < 2) return this.$message.warning('当前不满足合并打印条件，须至少2个房间以上');
             this.previewData = {
               show: true,
               data: { params: this.selectionData },
