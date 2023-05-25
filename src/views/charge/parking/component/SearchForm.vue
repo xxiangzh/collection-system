@@ -127,29 +127,6 @@
             //     clearable: true,
             //   },
             // },
-            {
-              label: '业主名称',
-              value: 'ownerName',
-              type: 'input',
-              hidden: true,
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '业主状态',
-              value: 'ownerStatus',
-              type: 'select',
-              list: 'customerStatusList',
-              hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
-              },
-              el: {
-                clearable: true,
-              },
-            },
           ],
         },
       };
