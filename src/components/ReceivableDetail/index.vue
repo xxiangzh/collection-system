@@ -630,7 +630,6 @@
                   )
                 ) {
                   productInfoList.splice(productInfoList.indexOf(product), 1);
-                  break;
                 }
               }
             }
