@@ -155,7 +155,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow.type === 'create' ? '新增抄表' : '抄表读数修改';
+        return this.updateRow.type === 'create' ? '新建抄表' : '抄表读数修改';
       },
       isSubMeter() {
         // 是否分表

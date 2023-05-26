@@ -232,9 +232,7 @@
             prop: 'effectStartDate',
             width: 180,
             render: (h, { row }) => {
-              return this.updateRow.action === 'editStartTime' ||
-                (row.editStatus && !row.isEnergy) ||
-                (row.editMagnificationStatus && !row.isEnergy) ? (
+              return this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -248,7 +246,7 @@
                   }}
                 />
               ) : (
-                <span>{!row.isEnergy ? row.effectStartDate : '-'}</span>
+                <span>{row.effectStartDate}</span>
               );
             },
           },
@@ -297,7 +295,7 @@
                     ) : (
                       <div>
                         <el-button type="text" size="medium" on-click={() => this.$set(row, 'editMagnificationStatus', true)}>
-                          编辑
+                          修改
                         </el-button>
                         <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
                       </div>

@@ -27,6 +27,11 @@ export const COLUMNS = [
   //   width: 180,
   // },
   {
+    label: '是否工单收费项',
+    minWidth: 180,
+    render: (h, { row }) => <span>{OR[row.isToIoc]?.label ?? '-'}</span>,
+  },
+  {
     label: '是否提成',
     minWidth: 180,
     render: (h, { row }) => <span>{OR[row.isDeduct]?.label ?? '-'}</span>,

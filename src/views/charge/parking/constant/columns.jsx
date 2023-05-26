@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { customerStatusList } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {

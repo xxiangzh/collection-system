@@ -178,7 +178,7 @@
               prop: 'effectStartDate',
               width: 165,
               render: (h, { row }) => {
-                return !row.isEnergy ? (
+                return (
                   <el-date-picker
                     v-model={row.effectStartDate}
                     type="date"
@@ -191,8 +191,6 @@
                       },
                     }}
                   />
-                ) : (
-                  <span>-</span>
                 );
               },
             },

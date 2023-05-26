@@ -13,7 +13,13 @@
         :tableColumns="tableColumn"
       />
     </div>
-    <DialogForm v-if="showDialog" :show-dialog.sync="showDialog" :dialog-row="dialogRow" @updateTable="getTableData" />
+    <DialogForm
+      v-if="showDialog"
+      :show-dialog.sync="showDialog"
+      :dialog-row="dialogRow"
+      @updateTable="getTableData"
+      :isShowDeductionFlag="isShowDeductionFlag"
+    />
   </div>
 </template>
 
@@ -36,7 +42,6 @@
     },
     data() {
       return {
-        tableColumn: columnsObj.COLUMNS,
         tableData: [],
         formData: {
           cityCode: '',
@@ -54,6 +59,15 @@
           idEdit: false,
         },
       };
+    },
+    computed: {
+      isShowDeductionFlag() {
+        const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+        return btnArr?.includes('SHOW_DEDUCTION_FLAG');
+      },
+      tableColumn() {
+        return this.isShowDeductionFlag ? columnsObj.COLUMNS : columnsObj.COLUMNS.filter((i) => i.field !== 'deductionFlag');
+      },
     },
     mounted() {
       columnsObj.sendThis(this);
@@ -107,9 +121,12 @@
             this.dialogRow.isEdit = false;
             break;
           case 'edit':
-            const result2 = await Api.baseApi({ projectId: this.formData.projectId }, 'getByProject');
+            const [result2, config] = await Promise.all([
+              Api.baseApi({ projectId: this.formData.projectId }, 'getByProject'),
+              Api.baseApi({ projectId: this.formData.projectId }, 'getConfigByProjectId'),
+            ]);
             this.showDialog = true;
-            this.dialogRow = { ...row };
+            this.dialogRow = { ...row, ...config };
             this.dialogRow.startMonthPeriodType = result2.data.period;
             this.dialogRow.isEdit = true;
             break;

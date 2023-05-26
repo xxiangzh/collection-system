@@ -70,7 +70,7 @@
               ...this.dialogFormData,
               type,
               show: true,
-              title: '编辑印章',
+              title: '修改印章',
               data: value,
             };
             break;

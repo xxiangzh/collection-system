@@ -38,10 +38,23 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     minWidth: '120px',
   },
+  // {
+  //   label: '客户状态',
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+  // },
   {
-    label: '客户状态',
+    label: '业主名称',
+    prop: 'ownerName',
+    width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+    render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+  },
+  {
+    label: '业主状态',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
   },
   {
     label: '预收金额',
@@ -154,7 +167,7 @@ export const COLUMNS_LOG = [
 export const COLUMNS_PRODUCT = [
   {
     prop: 'accountName',
-    label: '预收账户',
+    label: '收费项',
     minWidth: 150,
   },
   {
@@ -165,14 +178,14 @@ export const COLUMNS_PRODUCT = [
     render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy  ? '-' : row[column.property] }</div>
   },
   {
-    label: '应收月数',
+    label: '预收月数',
     prop: 'month',
     minWidth: 150,
     showOverflowTooltip: true,
     render: (h, { row, column }) => <div>{ row.isGeneral || row.isEnergy ? '-' : row[column.property] }</div>
   },
   {
-    label: '应收小计',
+    label: '预收小计',
     prop: 'amount',
     minWidth: 150,
     showOverflowTooltip: true,

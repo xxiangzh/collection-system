@@ -63,11 +63,24 @@ export default {
         );
       },
     },
+    // {
+    //   label: '客户状态',
+    //   width: 120,
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+    // },
     {
-      label: '客户状态',
+      label: '业主名称',
+      prop: 'ownerName',
       width: 120,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+      render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+    },
+    {
+      label: '业主状态',
+      width: 120,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '实收金额',
@@ -301,13 +314,13 @@ export const COLUMNS_LOG = [
 
 export const COLUMNS_DETAIL = [
   {
-    label: '业务类型',
+    label: '收款类型',
     prop: 'businessType',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
-    label: '收费月份',
+    label: '应收月份',
     prop: 'receivableMonth',
     minWidth: 140,
     showOverflowTooltip: true,
@@ -331,55 +344,55 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '应收小计',
+    label: '应收金额',
     prop: 'totalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
   },
 ];
 
-export const COLUMNS_RED = [
-  {
-    label: '应收月份',
-    prop: 'receivableMonth',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收费项',
-    prop: 'productName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '欠费金额',
-    prop: 'productAmount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '违约金金额',
-    prop: 'penalAmount',
-    showOverflowTooltip: true,
-  },
-];
+// export const COLUMNS_RED = [
+//   {
+//     label: '应收月份',
+//     prop: 'receivableMonth',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '收费项',
+//     prop: 'productName',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '欠费金额',
+//     prop: 'productAmount',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '违约金金额',
+//     prop: 'penalAmount',
+//     showOverflowTooltip: true,
+//   },
+// ];
 
-export const COLUMNS_CANCEL = [
-  {
-    label: '应收月份',
-    prop: 'receivableMonth',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收费项',
-    prop: 'productName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '欠费金额',
-    prop: 'orderLineBalanceAmount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '核销金额',
-    prop: 'orderLineAmount',
-    showOverflowTooltip: true,
-  },
-];
+// export const COLUMNS_CANCEL = [
+//   {
+//     label: '应收月份',
+//     prop: 'receivableMonth',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '收费项',
+//     prop: 'productName',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '欠费金额',
+//     prop: 'orderLineBalanceAmount',
+//     showOverflowTooltip: true,
+//   },
+//   {
+//     label: '核销金额',
+//     prop: 'orderLineAmount',
+//     showOverflowTooltip: true,
+//   },
+// ];

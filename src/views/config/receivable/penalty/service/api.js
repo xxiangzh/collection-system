@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   getByProject: 'receivable/config/getByProject',
+  getConfigByProjectId: 'penalConfig/getConfigByProjectId',
 };
 
 export default {

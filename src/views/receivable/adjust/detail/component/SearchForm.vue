@@ -23,6 +23,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -39,6 +40,7 @@
         listTypeInfo: {
           buildingsList: [],
           productSelectList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -48,14 +50,6 @@
             productIdList: [],
           },
           fieldList: [
-            {
-              label: '客户名称',
-              value: 'customerName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
             {
               label: '计费对象',
               value: 'chargeObjectName',
@@ -69,7 +63,6 @@
               label: '应收月份',
               value: 'receivableMonth',
               type: 'date',
-              hidden: true,
               el: {
                 type: 'month',
                 clearable: true,
@@ -99,6 +92,38 @@
               type: 'slot',
               slotName: 'form-productIdList',
               hidden: true,
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '业主名称',
+              value: 'ownerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '业主状态',
+              value: 'ownerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
             },
           ],
         },
