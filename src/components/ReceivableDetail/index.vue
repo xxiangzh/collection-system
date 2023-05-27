@@ -472,8 +472,8 @@
               title: '调整金额',
               data: {
                 isFromContract: this.dialogData.type === 'multiDetail',
-                ...this.dData,
                 ...row,
+                ...this.dData,
               },
             };
             break;
@@ -484,8 +484,8 @@
               title: '违约金调整',
               data: {
                 isFromContract: this.dialogData.type === 'multiDetail',
-                ...this.dData,
                 ...row,
+                ...this.dData,
               },
             };
             break;
@@ -630,7 +630,6 @@
                   )
                 ) {
                   productInfoList.splice(productInfoList.indexOf(product), 1);
-                  break;
                 }
               }
             }
