@@ -170,7 +170,7 @@
             prop: 'effectStartDate',
             width: 170,
             render: (h, { row }) => {
-              return row._isEdit && !row.isEnergy ? (
+              return row._isEdit ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -217,7 +217,6 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              if (row.isEnergy) return;
               return (
                 <div>
                   {row._isEdit ? (
