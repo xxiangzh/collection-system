@@ -59,7 +59,6 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
-            :checkbox-config="{ checkMethod: ({ row }) => !row.isEnergy, checkField: '_isCheck' }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
