@@ -1,9 +1,8 @@
 <template>
   <div class="operate-button">
-    <el-button @click="() => handleAction('export')">导出托收清单</el-button>
+    <el-button v-permission="'EXPORT'" @click="() => handleAction('export')">导出托收清单</el-button>
   </div>
 </template>
-<!-- v-permission="'EXPORT'" -->
 <script>
   export default {
     name: 'Operation',
