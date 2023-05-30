@@ -84,6 +84,16 @@ export const columns = [
   },
 ];
 
+// 金额都为 0.00 时显示为横杠
+const isShowAsHoriBar = (row) => {
+  return [
+    row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount,
+    row.lineType === '基本费' ? row.productPayableAmount : row.penalDeductionAmount,
+    row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount,
+    row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount,
+  ].every((amount) => !Number(amount));
+};
+
 export const columnsDetail = [
   {
     label: '收费项',
@@ -153,58 +163,73 @@ export const columnsDetail = [
     prop: 'originalProductAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount}</span>,
+    render: (h, { row }) => {
+      if (isShowAsHoriBar(row)) return <span>--</span>;
+      return <span>{row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount}</span>;
+    },
   },
   {
     label: '调整金额',
     prop: 'penalDeductionAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>
-        {row.lineType === '基本费'
-          ? obj.vm?.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
-          : row.penalDeductionAmount}
-      </span>
-    ),
+    render: (h, { row }) => {
+      if (isShowAsHoriBar(row)) return <span>--</span>;
+      return (
+        <span>
+          {row.lineType === '基本费'
+            ? obj.vm?.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
+            : row.penalDeductionAmount}
+        </span>
+      );
+    },
   },
   {
     label: '调整后应收金额',
     prop: 'productPayableAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>
-        {row.lineType === '基本费'
-          ? row.productPayableAmount
-          : obj.vm?.Big(row.penalPayableAmount).plus(row.penalDeductionAmount).toNumber().toFixed(2)}
-      </span>
-    ),
+    render: (h, { row }) => {
+      if (isShowAsHoriBar(row)) return <span>--</span>;
+      return (
+        <span>
+          {row.lineType === '基本费'
+            ? row.productPayableAmount
+            : obj.vm?.Big(row.penalPayableAmount).plus(row.penalDeductionAmount).toNumber().toFixed(2)}
+        </span>
+      );
+    },
   },
   {
     label: '实收金额',
     prop: 'productPaidAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount}</span>,
+    render: (h, { row }) => {
+      if (isShowAsHoriBar(row)) return <span>--</span>;
+      return <span>{row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount}</span>;
+    },
   },
   {
     label: '未收金额',
     prop: 'productPendingAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span
-        class={
-          row.lineType === '基本费'
-            ? row.productPendingAmount / 1 > 0
+    render: (h, { row }) => {
+      if (isShowAsHoriBar(row)) return <span>--</span>;
+      return (
+        <span
+          class={
+            row.lineType === '基本费'
+              ? row.productPendingAmount / 1 > 0
+                ? 'waring-color'
+                : ''
+              : row.penalAmount / 1 > 0
               ? 'waring-color'
               : ''
-            : row.penalAmount / 1 > 0
-            ? 'waring-color'
-            : ''
-        }
-      >
-        {row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount}
-      </span>
-    ),
+          }
+        >
+          {row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount}
+        </span>
+      );
+    },
   },
 ];
 
