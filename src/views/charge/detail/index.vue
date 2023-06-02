@@ -12,7 +12,7 @@
       :dialogData="dialogCheckData"
       @success="$refs.table.reset()"
     />
-    <!-- <dialog-detail v-if="detailVisible" v-model="detailVisible"></dialog-detail> -->
+    <dialog-detail v-if="dialogDetailData.show" v-model="dialogDetailData.show" :dialogData="dialogDetailData" />
     <dialog-Invoicing
       v-if="dialogInvoicingData.show"
       v-model="dialogInvoicingData.show"
@@ -38,7 +38,7 @@
   import DialogInvoicing from './component/DialogInvoicing.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
-  // import DialogDetail from './component/DialogDetail.vue';
+  import DialogDetail from './component/DialogDetail.vue';
   import DialogCheck from './component/DialogCheck.vue';
   import DialogVoucher from './component/DialogVoucher.vue';
   import DialogRed from './component/DialogRed.vue';
@@ -46,7 +46,6 @@
   import DialogCancelRed from './component/DialogCancelRed.vue';
   import DialogCancelBefore from './component/DialogCancelBefore.vue';
   import DialogMark from './component/DialogMark.vue';
-  import { COLUMNS_DETAIL } from './constant/columns';
   import { fetch } from './service/interactors';
 
   export default {
@@ -55,7 +54,7 @@
       SearchForm,
       pageOperation,
       pageTable,
-      // DialogDetail,
+      DialogDetail,
       NoEditTable,
       DialogCheck,
       DialogInvoicing,
@@ -78,6 +77,10 @@
           data: {},
         },
         dialogLogData: {
+          show: false,
+          data: {},
+        },
+        dialogDetailData: {
           show: false,
           data: {},
         },
@@ -106,7 +109,6 @@
           show: false,
           data: {},
         },
-        detailVisible: false,
       };
     },
     methods: {
@@ -134,16 +136,10 @@
             };
             break;
           case 'detail':
-            this.dialogLogData = {
+            this.dialogDetailData = {
               show: true,
-              title: '收费项明细',
-              params: {
-                serialNo: value.no,
-              },
-              columns: COLUMNS_DETAIL,
-              showPagination: false,
-              typeName: 'charge-detail',
-              type,
+              title: '收费项清单',
+              data: value,
             };
             break;
           case 'red':
