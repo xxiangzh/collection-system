@@ -106,7 +106,7 @@
                 min: 0,
                 controls: false,
                 placeholder: '请输入上期读数',
-                disabled: true,
+                disabled: this.updateRow.type === 'editReading',
               },
             },
             {
