@@ -221,6 +221,7 @@
       this.getFeeRulesList();
       this.invoiceToggleStatus(this.form.isInvoice);
       this.showMonthList();
+      this.getItemFromList('code').el.disabled = this.updateRow?.isEdit;
     },
     watch: {
       isLadderShow: {
