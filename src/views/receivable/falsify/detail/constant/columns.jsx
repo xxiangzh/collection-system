@@ -50,11 +50,24 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
+    // {
+    //   label: '客户状态',
+    //   minWidth: '120',
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+    // },
     {
-      label: '客户状态',
-      minWidth: '120',
+      label: '业主名称',
+      prop: 'ownerName',
+      width: 120,
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+      render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
+    },
+    {
+      label: '业主状态',
+      width: 120,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '应收月份',
@@ -172,20 +185,29 @@ export const COLUMNS_DETAIL = [
   {
     label: '基本费',
     prop: 'amount',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
+  },
+  {
+    label: '应收月份',
+    prop: 'receivableMonth',
+    minWidth: 130,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.receivableMonth ? dayjs(row.receivableMonth).format('YYYY-MM') : '-'}</span>;
+    },
   },
   {
     label: '违约金比例',
     prop: 'penalRatio',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.penalRatio !== undefined ? `${multipliedByHundred(row.penalRatio)}%` : '-'}</span>,
   },
   {
     label: '开始时间',
     prop: 'startDate',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <span>{row.startDate ? dayjs(row.startDate).format('YYYY-MM-DD') : '-'}</span>;
@@ -194,7 +216,7 @@ export const COLUMNS_DETAIL = [
   {
     label: '终止时间',
     prop: 'endDate',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <span>{row.endDate ? dayjs(row.endDate).format('YYYY-MM-DD') : '-'}</span>;
@@ -203,13 +225,13 @@ export const COLUMNS_DETAIL = [
   {
     label: '违约天数',
     prop: 'penalDayNumber',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
   },
   {
     label: '违约金额',
     prop: 'penalAmount',
-    minWidth: 150,
+    minWidth: 130,
     showOverflowTooltip: true,
   },
 ];

@@ -11,7 +11,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { parkCollectionTypes } from '@/enums/commonEnum';
+  import { parkCollectionTypes, customerStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -22,6 +22,7 @@
           paywayList: [],
           businessTypeList: parkCollectionTypes,
           approveList: [],
+          customerStatusList,
         },
         formData: {
           ref: null,
@@ -112,6 +113,20 @@
                 clearable: true,
               },
             },
+            // {
+            //   label: '客户状态',
+            //   value: 'customerStatus',
+            //   type: 'select',
+            //   list: 'customerStatusList',
+            //   hidden: true,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
           ],
         },
       };

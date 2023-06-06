@@ -1,12 +1,13 @@
 <template>
-  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="600px">
+  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="660px">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="130px"
+      label-width="150px"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-startMonth>
         <div class="meter_month">
@@ -15,6 +16,23 @@
             <el-option v-for="item in listTypeInfo.startMonthList" :key="item.value" :label="item.label" :value="item.value">
             </el-option>
           </el-select>
+        </div>
+      </template>
+      <template #form-deductionFlag>
+        <div>
+          <el-radio-group v-model="deductionFlag">
+            <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" :label="i.value">{{ i.label }}</el-radio>
+          </el-radio-group>
+          <!-- 编辑 && 本月违约金已生成 && 切换了 -->
+          <span
+            v-if="dialogRow.isEdit && dialogRow.penalCreateFlag && Boolean(form.deductionFlag) !== Boolean(form.changeFlag)"
+            class="change-tip ml-30"
+            >此次修改下个月1日零点生效，本月仍为'{{ listTypeInfo.orList[form.deductionFlag || false].label }}'状态</span
+          >
+          <div class="deduction-tip mt-10">
+            <svg-icon name="warning" size="14" class="mr-5"></svg-icon>
+            <span>此规则适用于收费时全缴清所选收费项欠费的用户</span>
+          </div>
         </div>
       </template>
     </elm-form>
@@ -30,7 +48,7 @@
   import { FIELD_LIST } from '../constant/dialogFields.js';
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { NewDATE } from '@/enums/commonEnum';
+  import { NewDATE, OR } from '@/enums/commonEnum';
 
   export default {
     props: {
@@ -42,6 +60,7 @@
         type: Object,
         default: null,
       },
+      isShowDeductionFlag: Boolean,
     },
     computed: {
       dialogVisible: {
@@ -53,14 +72,41 @@
         },
       },
       dialogTitle() {
-        return this.dialogRow.isEdit ? '修改违约金配置' : '新增违约金配置';
+        return this.dialogRow.isEdit ? '修改违约金配置' : '新建违约金配置';
+      },
+      /**
+       * 是否减免本月违约金
+       * 新增时立即生效，修改时需要判断本月违约金是否生成，如已生成，配置下月1日零点开始生效，如未生成，配置即刻生效
+       * 新增使用字段/当前正在生效字段：deductionFlag
+       * 编辑使用字段：changeFlag
+       */
+      deductionFlag: {
+        get() {
+          return this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'];
+        },
+        set(val) {
+          this.$set(this.form, this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag', val);
+        },
       },
     },
     data() {
       return {
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            deductionFlag: [
+              {
+                required: true,
+                validator: (rule, value, callback) => {
+                  if (this.deductionFlag == null) {
+                    return callback(new Error('请选择是否减免本月违约金'));
+                  }
+                  callback();
+                },
+                trigger: 'change',
+              },
+            ],
+          },
           fieldList: FIELD_LIST,
         },
         startMonthPeriodType: '', // 起计月份的周期类型
@@ -80,6 +126,7 @@
           startDateList: NewDATE,
           baseTypeList: [],
           settleTypeList: [],
+          orList: OR,
         },
       };
     },
@@ -115,9 +162,17 @@
       this.listTypeInfo.baseTypeList = this.dealDictionary(await useDictionary('PENALBASETYPE'));
       // 违约金结算周期
       this.listTypeInfo.settleTypeList = this.dealDictionary(await useDictionary('RENALSETTLEPERIOD'));
-      if (this.dialogRow?.isEdit) {
-        this.form = { ...this.dialogRow };
+      // 新增时`是否减免本月违约金`默认为是
+      // 注意：如果某个项目没有这个配置的权限或者没有进行违约金配置，默认是不减免的
+      // 所以判断新增并且有权限才赋值
+      if (!this.dialogRow?.isEdit && this.isShowDeductionFlag) {
+        this.$set(this.form, 'deductionFlag', true);
       }
+      if (this.dialogRow?.isEdit) {
+        this.form = { ...this.dialogRow, deductionFlag: this.dialogRow.deductionFlag ?? false };
+      }
+
+      this.checkIsShowDeductionFlag();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -172,6 +227,20 @@
         }
       },
       confirmClick() {},
+      handleEvent(ev) {
+        switch (ev) {
+          case 'settleType':
+            this.checkIsShowDeductionFlag();
+            break;
+
+          default:
+            break;
+        }
+      },
+      checkIsShowDeductionFlag() {
+        this.$findItem(this.formData.fieldList, 'deductionFlag').show =
+          this.isShowDeductionFlag && this.form.settleType === 'DAY';
+      },
     },
   };
 </script>
@@ -186,5 +255,43 @@
   ::v-deep.elm-form .el-form-item__content .el-input--small,
   ::v-deep.elm-form .el-form-item__content .el-select--small {
     width: 100%;
+  }
+  .deduction-tip {
+    height: 24px;
+    line-height: 24px;
+    background: #f3f6fb;
+    padding: 0 10px;
+    color: #666;
+    font-size: 13px;
+    .el-icon-warning {
+      color: #2d73da;
+    }
+  }
+  .change-tip {
+    display: inline-block;
+    position: relative;
+    height: 24px;
+    line-height: 24px;
+    background: #fff9f9;
+    border: 1px solid rgba(245, 80, 33, 0.5);
+    border-radius: 2px;
+    font-size: 13px;
+    padding: 0 8px;
+    &::before,
+    &::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border: 6px solid transparent;
+      position: absolute;
+      bottom: 50%;
+      right: 100%;
+      border-right-color: rgba(245, 80, 33, 0.5);
+      transform: translate(0, 50%);
+    }
+    &::after {
+      border-right-color: #fff;
+      transform: translate(2px, 50%);
+    }
   }
 </style>

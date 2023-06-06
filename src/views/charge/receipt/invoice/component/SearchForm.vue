@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix ref="search" :field-list="formData.fieldList" :data="formData.data" @handleEvent="handleEvent" />
+  <search-form-prefix
+    ref="search"
+    :list-type-info="listTypeInfo"
+    :field-list="formData.fieldList"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -7,6 +13,7 @@
     name: 'SearchForm',
     data() {
       return {
+        listTypeInfo: {},
         formData: {
           ref: null,
           data: {},

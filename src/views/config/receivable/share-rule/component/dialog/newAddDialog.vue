@@ -66,7 +66,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '编辑分摊方案' : `新建分摊方案`;
+        return this.updateRow?.isEdit ? '修改分摊方案' : `新建分摊方案`;
       },
       listType() {
         return { ...this.listTypeInfo, orList: OR_NUM };

@@ -49,7 +49,7 @@
         columns: [
           ...COLUMNS.slice(0, 3),
           {
-            label: '账户类型',
+            label: '收费项',
             prop: 'productNames',
             showOverflowTooltip: true,
             minWidth: '120px',

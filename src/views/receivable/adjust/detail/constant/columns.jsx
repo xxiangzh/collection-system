@@ -1,4 +1,5 @@
 import { formatTime } from '@/utils/util.js';
+import { customerStatusList } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -26,6 +27,25 @@ export const COLUMNS = [
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
+  },
+  // {
+  //   label: '客户状态',
+  //   minWidth: '120',
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => <span>{customerStatusList[row.customerStatus]?.label || '-'}</span>,
+  // },
+  {
+    label: '业主名称',
+    prop: 'ownerName',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.ownerName || ''}</span>,
+  },
+  {
+    label: '业主状态',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || ''}</span>,
   },
   {
     label: '收费项',

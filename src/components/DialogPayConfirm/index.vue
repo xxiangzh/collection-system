@@ -26,7 +26,7 @@
         </template>
         <template v-if="isPayType">
           <li style="display: flex; align-items: baseline">
-            <span class="mr-20">缴费方式</span>
+            <span class="mr-20">付款方式</span>
             <payType :form.sync="form" v-bind="$attrs" v-on="$listeners" />
           </li>
         </template>

@@ -32,6 +32,11 @@ const bothChange = (checked, row, nextRow) => {
   obj.handleParentTable();
 };
 
+// 数据为 0 的用 -
+const amountShowAs = (amount) => {
+  return !Number(amount) ? '-' : amount;
+};
+
 export const columns = [
   {
     type: 'selection',
@@ -52,34 +57,44 @@ export const columns = [
     label: '基本费',
     prop: 'totalProductPayableAmount',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{amountShowAs(row.totalProductPayableAmount)}</span>;
+    },
   },
   {
     label: '违约金',
     prop: 'totalPenalPayableAmount',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{amountShowAs(row.totalPenalPayableAmount)}</span>;
+    },
   },
   {
-    label: '应收小计',
+    label: '应收金额',
     prop: 'totalPayableAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{obj.vm?.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2)}</span>;
+      return (
+        <span>
+          {amountShowAs(obj.vm?.Big(row.totalProductPayableAmount).add(row.totalPenalPayableAmount).toNumber().toFixed(2))}
+        </span>
+      );
     },
   },
   {
-    label: '已收金额',
+    label: '实收金额',
     prop: 'totalPaidAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span class={row.totalPaidAmount ? 'success-color' : ''}>{row.totalPaidAmount}</span>;
+      return <span class={row.totalPaidAmount ? 'success-color' : ''}>{amountShowAs(row.totalPaidAmount)}</span>;
     },
   },
   {
-    label: '未缴费',
+    label: '未收金额',
     prop: 'totalPendingAmount',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span class={row.totalPendingAmount ? 'waring-color' : ''}>{row.totalPendingAmount}</span>;
+      return <span class={row.totalPendingAmount / 1 > 0 ? 'waring-color' : ''}>{amountShowAs(row.totalPendingAmount)}</span>;
     },
   },
 ];
@@ -153,50 +168,67 @@ export const columnsDetail = [
     prop: 'originalProductAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount}</span>,
+    render: (h, { row }) => {
+      const amount = row.lineType === '基本费' ? row.originalProductAmount : row.penalPayableAmount;
+      return <span>{amountShowAs(amount)}</span>;
+    },
   },
   {
     label: '调整金额',
     prop: 'penalDeductionAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>
-        {row.lineType === '基本费'
+    render: (h, { row }) => {
+      const amount =
+        row.lineType === '基本费'
           ? obj.vm?.Big(row.productPayableAmount).minus(row.originalProductAmount).toNumber().toFixed(2)
-          : row.penalDeductionAmount}
-      </span>
-    ),
+          : row.penalDeductionAmount;
+      return <span>{amountShowAs(amount)}</span>;
+    },
   },
   {
     label: '调整后应收金额',
     prop: 'productPayableAmount',
     width: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span>
-        {row.lineType === '基本费'
+    render: (h, { row }) => {
+      const amount =
+        row.lineType === '基本费'
           ? row.productPayableAmount
-          : obj.vm?.Big(row.penalPayableAmount).plus(row.penalDeductionAmount).toNumber().toFixed(2)}
-      </span>
-    ),
+          : obj.vm?.Big(row.penalPayableAmount).plus(row.penalDeductionAmount).toNumber().toFixed(2);
+      return <span>{amountShowAs(amount)}</span>;
+    },
   },
   {
-    label: '已收金额',
+    label: '实收金额',
     prop: 'productPaidAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount}</span>,
+    render: (h, { row }) => {
+      const amount = row.lineType === '基本费' ? row.productPaidAmount : row.penalPaidAmount;
+      return <span>{amountShowAs(amount)}</span>;
+    },
   },
   {
-    label: '未缴费',
+    label: '未收金额',
     prop: 'productPendingAmount',
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <span
-        class={row.lineType === '基本费' ? (row.productPendingAmount / 1 > 0 ? 'red' : '') : row.penalAmount / 1 > 0 ? 'red' : ''}
-      >
-        {row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount}
-      </span>
-    ),
+    render: (h, { row }) => {
+      const amout = row.lineType === '基本费' ? row.productPendingAmount : row.penalAmount;
+      return (
+        <span
+          class={
+            row.lineType === '基本费'
+              ? row.productPendingAmount / 1 > 0
+                ? 'waring-color'
+                : ''
+              : row.penalAmount / 1 > 0
+              ? 'waring-color'
+              : ''
+          }
+        >
+          {amountShowAs(amout)}
+        </span>
+      );
+    },
   },
 ];
 

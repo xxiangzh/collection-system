@@ -50,28 +50,9 @@
               },
             },
             {
-              label: '客户名称',
-              value: 'customerName',
-              type: 'input',
-              el: {
-                clearable: true,
-                placeholder: '请输入客户名称',
-              },
-            },
-            {
               label: '计费对象',
               value: 'roomNo',
               type: 'input',
-              hidden: true,
-              el: {
-                clearable: true,
-              },
-            },
-            {
-              label: '业主名称',
-              value: 'ownerName',
-              type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
               },
@@ -102,15 +83,34 @@
               },
             },
             {
-              label: '客户状态',
-              value: 'customerStatus',
-              type: 'select',
-              list: 'customerStatusList',
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
               hidden: true,
-              defaultProps: {
-                label: 'label',
-                value: 'value',
+              el: {
+                clearable: true,
+                placeholder: '请输入客户名称',
               },
+            },
+            // {
+            //   label: '客户状态',
+            //   value: 'customerStatus',
+            //   type: 'select',
+            //   list: 'customerStatusList',
+            //   hidden: true,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
+            {
+              label: '业主名称',
+              value: 'ownerName',
+              type: 'input',
+              hidden: true,
               el: {
                 clearable: true,
               },

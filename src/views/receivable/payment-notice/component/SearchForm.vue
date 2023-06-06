@@ -49,18 +49,9 @@
               },
             },
             {
-              label: '客户名称',
-              value: 'customerName',
-              type: 'input',
-              el: {
-                clearable: true,
-              },
-            },
-            {
               label: '应收月份',
               value: 'receivableMonth',
               type: 'date',
-              hidden: true,
               el: {
                 clearable: true,
                 type: 'month',
@@ -99,8 +90,40 @@
               },
             },
             {
-              label: '客户状态',
-              value: 'customerStatus',
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            // {
+            //   label: '客户状态',
+            //   value: 'customerStatus',
+            //   type: 'select',
+            //   list: 'customerStatusList',
+            //   hidden: true,
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
+            {
+              label: '业主名称',
+              value: 'ownerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '业主状态',
+              value: 'ownerStatus',
               type: 'select',
               list: 'customerStatusList',
               hidden: true,

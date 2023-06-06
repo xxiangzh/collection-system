@@ -71,7 +71,7 @@
             showOverflowTooltip: true,
           },
           {
-            label: '收费项目',
+            label: '收费项',
             prop: 'productId',
             render: (h, { $index, row, column }) => (
               <el-form-item

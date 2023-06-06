@@ -9,7 +9,7 @@
     append-to-body
   >
     <el-form :model="form" ref="form" label-width="100px">
-      <el-form-item label="缴费方式" prop="payChannel">
+      <el-form-item label="付款方式" prop="payChannel">
         <payType :form.sync="form" v-if="dialogData.show" v-on="$listeners" />
       </el-form-item>
       <el-form-item label="零星收款单号" prop="oddSerialNo" v-if="deductShow">
@@ -38,11 +38,11 @@
           <div>请选择转入收费项，转入预收账户！</div>
         </div>
       </el-form-item>
-      <el-form-item v-else label="缴费金额" prop="">
+      <el-form-item v-else label="付款金额" prop="">
         <el-input disabled :value="form.inputTotal" />
         <div class="dialog" v-if="overAmount">
           <div>
-            提示: 缴费金额
+            提示: 付款金额
             <span class="colorPrimary">{{ form.amountTotalPending }}</span>
             元, 剩余
             <span class="colorPrimary">
@@ -57,14 +57,6 @@
           <div>请选择转入收费项，转入预收账户！</div>
         </div>
       </el-form-item>
-      <template v-if="deductionFlag">
-        <el-form-item label="减免金额" prop="">
-          <el-input :value="form.deductAmount" disabled />
-        </el-form-item>
-        <el-form-item label="实际缴费金额" prop="">
-          <el-input :value="Big(form.inputTotal).minus(form.deductAmount).toNumber()" disabled />
-        </el-form-item>
-      </template>
       <el-form-item label="转入收费项" prop="toAdvanceProductId" v-if="overAmount">
         <el-select v-model="form.toAdvanceProductId" style="width: 100%">
           <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
@@ -129,12 +121,6 @@
       deductShow() {
         return this.dialogData.type !== 'MULTI' && this.form.payChannel === 'DEDUCT';
       },
-      // 是否减免本月违约金
-      deductionFlag() {
-        // 预收抵扣先不做减免
-        // 并且存在减免金额才减免
-        return !!(this.dialogData.deductionFlag && !this.deductShow && !this.overAmount && this.form.deductAmount);
-      },
     },
     watch: {
       'form.payChannel': {
@@ -177,7 +163,6 @@
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
-        this.initDeductAmount();
       });
     },
     methods: {
@@ -228,34 +213,15 @@
             receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
             chargeChannel: 'WEB',
             remark: this.form.remark,
-            payAmount: this.deductionFlag
-              ? this.Big(this.form.amount)
-                  .minus(this.form.deductAmount || 0)
-                  .toNumber()
-              : this.form.amount, // 支付金额 减免时传 缴费金额 - 减免金额
+            payAmount: this.form.amount, // 支付金额
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号
             contractNo: this.form.contractNo,
-            deductionFlag: this.deductionFlag, // 是否本月减免标识
+            productList: this.form.productList, // 减免的收费项 id 集合
           },
           'basicCharge'
         );
         return requestParam;
-      },
-      // 查询总的减免违约金
-      async initDeductAmount() {
-        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType, contractId } = this.form;
-        let params = { projectId, customerId, customerType, chargeObjectId, chargeObjectType };
-        if (this.dialogData.type === 'MULTI') {
-          params = {
-            ...params,
-            contractId,
-          };
-        }
-        const {
-          data: { totalAmount: deductAmount },
-        } = await Api.baseApi(params, 'getDeductAmount');
-        this.$set(this.form, 'deductAmount', deductAmount);
       },
     },
   };

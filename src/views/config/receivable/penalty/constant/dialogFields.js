@@ -55,10 +55,17 @@ export const FIELD_LIST = [
     value: 'settleType',
     type: 'select',
     list: 'settleTypeList',
+    event: 'settleType',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
     required: true,
+  },
+  {
+    label: '是否减免本月违约金',
+    value: 'deductionFlag',
+    type: 'slot',
+    show: false,
   },
 ];

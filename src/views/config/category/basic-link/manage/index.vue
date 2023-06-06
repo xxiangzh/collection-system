@@ -59,7 +59,6 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
-            :checkbox-config="{ checkMethod: ({ row }) => !row.isEnergy, checkField: '_isCheck' }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
@@ -170,7 +169,7 @@
             prop: 'effectStartDate',
             width: 170,
             render: (h, { row }) => {
-              return row._isEdit && !row.isEnergy ? (
+              return row._isEdit ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -217,7 +216,6 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              if (row.isEnergy) return;
               return (
                 <div>
                   {row._isEdit ? (
@@ -226,7 +224,7 @@
                     </el-button>
                   ) : (
                     <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)}>
-                      编辑
+                      修改
                     </el-button>
                   )}
                 </div>
