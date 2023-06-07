@@ -4,46 +4,32 @@
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
-    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData" :select-list="selectList"></dialog-form>
+    <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData" />
+    <dialogProject v-if="dialogProjectShow" v-model="dialogProjectShow" :update-row="uData" />
   </div>
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
+  import DialogProject from './component/DialogProject.vue';
 
   export default {
     components: {
       pageTable,
       DialogForm,
+      DialogProject,
       pageOperation,
     },
     data() {
       return {
         dialogShow: false,
-        dialogLogShow: false,
+        dialogProjectShow: false,
         uData: null,
-        selectList: {
-          payingChannelList: [],
-          fundManageList: [],
-        },
       };
     },
-    created() {
-      this.init();
-    },
     methods: {
-      ...mapActions('selects', ['getSelectData']),
-      async init() {
-        this.selectList.payingChannelList = await this.getSelectData({
-          apiName: 'orgList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.selectList.fundManageList = await useDictionary('MNYMTH');
-      },
       async handleTable(action, row) {
         switch (action) {
           case 'create':
@@ -53,6 +39,10 @@
           case 'edit':
             this.uData = { ...row, isEdit: true };
             this.dialogShow = true;
+            break;
+          case 'allocation':
+            this.uData = { ...row };
+            this.dialogProjectShow = true;
             break;
           default:
             break;

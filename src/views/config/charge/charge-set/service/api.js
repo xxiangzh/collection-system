@@ -12,6 +12,8 @@ const { base } = service;
 
 const urls = {
   details: 'config/charge/config/details',
+  applyProject: 'config/charge/config/apply-project',
+  applyProjectList: 'config/charge/config/apply-project-list',
 };
 
 export default {
