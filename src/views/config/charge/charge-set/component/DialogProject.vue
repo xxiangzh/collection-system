@@ -78,7 +78,7 @@
               this.loading = true;
               await applyProject({
                 applyProjects: this.applyProjects,
-                chargeId: this.updateRow.id,
+                chargeConfigId: this.updateRow.id,
               });
               this.loading = false;
               this.$message.success('操作成功');
