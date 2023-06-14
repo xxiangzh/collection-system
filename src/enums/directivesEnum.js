@@ -286,8 +286,4 @@ export default {
     // 价格版本
     directives: [{ name: 'permission', value: 'PRICE_VERSION' }],
   },
-  allocation: {
-    // 分配项目
-    directives: [{ name: 'permission', value: 'ALLOCATION' }],
-  },
 };

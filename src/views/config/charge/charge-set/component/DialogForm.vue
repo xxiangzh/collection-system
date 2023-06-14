@@ -16,7 +16,13 @@
       :list-type-info="listTypeInfo"
       label-width="130px"
       @handleClick="handleClick"
-    />
+    >
+      <template v-slot:form-isEnabled>
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnabled" :label="i.value"
+          >{{ i.label }}
+        </el-radio>
+      </template>
+    </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -26,7 +32,6 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
 
@@ -37,16 +42,19 @@
         type: Object,
         default: () => {},
       },
+      selectList: {
+        type: Object,
+        default: () => {},
+      },
     },
     data() {
       return {
         dialogVisible: true,
         listTypeInfo: {
           orList: ISENABLEDLIST,
-          payingChannelList: [],
         },
         form: {
-          payChannel: '',
+          payChannel: 'PAY_PING_PLUS_PLUS',
           shareMoneyMethod: 'DIRECT',
           accountName: '',
           accountNo: '',
@@ -67,38 +75,14 @@
         return '收费设置';
       },
     },
-    watch: {
-      'form.payChannel': {
-        handler(val) {
-          const _p = ['accountNo', 'userName', 'password'];
-          const _s = ['merchantNo'];
-          this.formData.fieldList.forEach((i) => {
-            if (_p.includes(i.value)) {
-              i.show = val === 'PAY_PING_PLUS_PLUS';
-            }
-            if (_s.includes(i.value)) {
-              i.show = val === 'PAY_SUIXINGFU';
-            }
-          });
-        },
-      },
-    },
     async created() {
-      const [payingChannelList, fundManageList] = await Promise.all([
-        this.getSelectData({
-          apiName: 'orgList',
-          alias: { label: 'name', value: 'code' },
-        }),
-        useDictionary('MNYMTH'),
-      ]);
-      this.listTypeInfo = {
-        ...this.listTypeInfo,
-        payingChannelList,
-        fundManageList,
-      };
       this.form = {
         ...this.form,
         ...this.updateRow,
+      };
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        ...this.selectList,
       };
     },
     methods: {
@@ -130,15 +114,13 @@
                     },
                   });
                 }
-                this.handleClick('cancel');
+                this.$emit('input', false);
               }
             });
             break;
           case 'cancel':
             this.formData.ref.resetFields();
-            this.$nextTick(() => {
-              this.$emit('input', false);
-            });
+            this.$emit('input', false);
             break;
           default:
             break;
