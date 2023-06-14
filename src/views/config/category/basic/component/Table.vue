@@ -30,8 +30,8 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS, sendThis } from '../constant/columns';
-  import { getChildTable, getPriceLog } from '../service/interactors';
+  import { COLUMNS } from '../constant/columns';
+  import { getChildTable } from '../service/interactors';
 
   export default {
     name: 'PageTable',
@@ -49,9 +49,6 @@
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
       },
-    },
-    mounted() {
-      sendThis(this);
     },
     data() {
       return {
@@ -86,6 +83,11 @@
                 createProduct: !row.categoryId ? (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
                     新建收费项
+                  </el-button>
+                ) : null,
+                priceVersion: row.categoryId ? (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'priceVersion', row)}>
+                    价格版本
                   </el-button>
                 ) : null,
               };
@@ -127,11 +129,6 @@
           },
           resolve
         );
-      },
-      async getPriceDetail(row) {
-        const data = await getPriceLog({ id: row.productId });
-        this.$set(row, 'table', data);
-        this.$set(row, 'show', true);
       },
     },
   };

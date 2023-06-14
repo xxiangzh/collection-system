@@ -106,7 +106,7 @@
                 min: 0,
                 controls: false,
                 placeholder: '请输入上期读数',
-                disabled: true,
+                disabled: this.updateRow.type === 'editReading',
               },
             },
             {
@@ -126,7 +126,7 @@
               label: `修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
               value: 'priorPeriodReadingNew',
               type: 'inputNumber',
-              required: true,
+              required: this.updateRow.type === 'editReading',
               el: {
                 precision: Precision.Reading,
                 min: 0,

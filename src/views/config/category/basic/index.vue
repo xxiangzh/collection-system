@@ -13,6 +13,7 @@
     ></parent-dialog>
     <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
     <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
+    <DialogPrice v-if="dialogPriceShow" v-model="dialogPriceShow" :update-row="dialogPriceData" />
   </div>
 </template>
 
@@ -24,6 +25,7 @@
   import ParentDialog from './component/ParentDialog.vue';
   import ChildDialog from './component/ChildDialog.vue';
   import LinkDialog from './component/LinkDialog.vue';
+  import DialogPrice from './component/DialogPrice.vue';
   import { deleteChildRow } from './service/interactors.js';
 
   export default {
@@ -34,14 +36,17 @@
       ChildDialog,
       LinkDialog,
       pageOperation,
+      DialogPrice,
     },
     data() {
       return {
         parentDialogShow: false,
         childDialogShow: false,
         linkDialogShow: false,
+        dialogPriceShow: false,
         parentRow: null,
         childRow: null,
+        dialogPriceData: null,
       };
     },
     methods: {
@@ -90,6 +95,10 @@
           case 'link':
             this.childRow = { ...row };
             this.linkDialogShow = true;
+            break;
+          case 'priceVersion':
+            this.dialogPriceData = { ...row };
+            this.dialogPriceShow = true;
             break;
           default:
             break;

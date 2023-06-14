@@ -49,7 +49,6 @@ Vue.prototype.$findItem = function (data, key) {
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
 
-
 new Vue({
   router,
   store,

@@ -282,4 +282,12 @@ export default {
     // 手动生成应收
     directives: [{ name: 'permission', value: 'HANDLE_REC' }],
   },
+  priceVersion: {
+    // 价格版本
+    directives: [{ name: 'permission', value: 'PRICE_VERSION' }],
+  },
+  allocation: {
+    // 分配项目
+    directives: [{ name: 'permission', value: 'ALLOCATION' }],
+  },
 };

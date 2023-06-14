@@ -4,3 +4,10 @@
 .el-input__inner{
   line-height: 1px!important;
 }
+
+/**
+* 解决 safari 中 el-table 某些情况出现行/列错位问题
+**/
+.el-table__header, .el-table__body, .el-table__footer {
+  width: 100%;
+}
