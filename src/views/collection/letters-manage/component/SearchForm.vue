@@ -1,0 +1,120 @@
+<template>
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+</template>
+
+<script>
+  import searchFormPrefix from '@/components/SearchFormPrefix/index.vue';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+
+  export default {
+    name: 'SearchForm',
+    components: {
+      searchFormPrefix,
+    },
+    data() {
+      return {
+        listTypeInfo: {
+          printList: [
+            { label: '未打印', value: false },
+            { label: '已打印', value: true },
+          ],
+          sendStatusList: [
+            { label: '待邮寄', value: 'WAITING' },
+            { label: '已邮寄', value: 'DOWN' },
+          ],
+          typeList: [],
+        },
+        formData: {
+          ref: null,
+          data: {
+            chargeObjectName: '',
+            customerName: '',
+            waybillNo: '',
+            isPrint: '',
+            sendStatus: '',
+            letterType: '',
+          },
+          rules: {},
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
+          fieldList: [
+            {
+              label: '计费对象',
+              value: 'chargeObjectName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '打印状态',
+              value: 'isPrint',
+              type: 'select',
+              list: 'printList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '邮寄状态',
+              value: 'sendStatus',
+              type: 'select',
+              list: 'sendStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '运单号',
+              value: 'waybillNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '函件类型',
+              value: 'letterType',
+              type: 'select',
+              list: 'typeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+          ],
+        },
+      };
+    },
+    async created() {
+      this.listTypeInfo.typeList = await useDictionary('LETTP');
+    },
+  };
+</script>

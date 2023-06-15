@@ -34,6 +34,8 @@ export const service = {
   file: '/bop-file',
   oms: '/bop-oms',
   ownerApp: '/bop-iot-owner-app',
+  msg: 'bop-message',
+  idc: '/bop-idc',
 };
 
 // 统一门户地址

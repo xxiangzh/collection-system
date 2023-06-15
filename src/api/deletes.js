@@ -7,30 +7,45 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import { prefixUrlsObj } from '@/utils/util';
 
-const { base } = service;
+const { base, idc } = service;
 
-const urls = {
-  'config-basic-config': 'fee/category/delete',
-  'share-way': 'shareRule/delete',
-  // 'config-sporadic-config-category': 'cal/fee/odd/category/delete',
-  // 'config-sporadic-config-product': 'cal/fee/odd/product/delete',
-  'contract-check': 'contract/common/delete',
-  'contract-multi': 'contract/common/delete',
-  'contract-rent': 'contract/common/delete',
-  'config-charge-monthclose': 'config/charge/monthclose/delete',
-  'charge-receipt-seal': 'chr/receipt/seal/delete',
-  'config-receivable-template': 'tpl/delete',
-  'config-news-push': 'noticePolicy/delete',
-  'config-payment-methods': 'config/charge/org/custom/delete',
-  'receivable-share-detail': 'shareMonth/deleteShareMonths',
-  'config-charge-schedule': 'config/charge/bill/delete',
-};
+const urls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/category/delete',
+      'share-way': 'shareRule/delete',
+      // 'config-sporadic-config-category': 'cal/fee/odd/category/delete',
+      // 'config-sporadic-config-product': 'cal/fee/odd/product/delete',
+      'contract-check': 'contract/common/delete',
+      'contract-multi': 'contract/common/delete',
+      'contract-rent': 'contract/common/delete',
+      'config-charge-monthclose': 'config/charge/monthclose/delete',
+      'charge-receipt-seal': 'chr/receipt/seal/delete',
+      'config-receivable-template': 'tpl/delete',
+      'config-news-push': 'noticePolicy/delete',
+      'config-payment-methods': 'config/charge/org/custom/delete',
+      'receivable-share-detail': 'shareMonth/deleteShareMonths',
+      'config-charge-schedule': 'config/charge/bill/delete',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'collection-reduction': 'urge/reduceRule/delete',
+      'collection-strategy': 'urge/collectionRule/delete',
+      'customer-collection': 'urge/receivableObject/setLawing',
+      'sms-combination': 'urge/smsCombine/delete',
+    },
+    idc
+  )
+);
 
 export default {
   delete(data, type) {
     return request({
-      url: `${base}/${urls[type]}`,
+      url: `${urls[type]}`,
       method: 'post',
       data,
     });
