@@ -62,7 +62,7 @@
           "
         >
           <template slot-scope="scope">
-            <el-row :gutter="5" style="width: 100%" type="flex" align="middle">
+            <el-row style="min-width: 100%" type="flex" align="middle">
               <el-col :span="14">
                 <el-form-item
                   :prop="`unitPriceList.${scope.index}.price`"
@@ -83,7 +83,7 @@
                   />
                 </el-form-item>
               </el-col>
-              <el-col :span="10">
+              <el-col :span="10" style="margin-left: 5px">
                 <el-select v-model="scope.row.type" placeholder="请选择" class="dialog-select" style="width: 100%">
                   <el-option
                     v-for="(item, index) in selectList.unitList"
@@ -291,8 +291,8 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .sporadic-valuation-dialog {
-    padding-right: 20px;
+  ::v-deep .el-dialog__body {
+    padding-right: 60px;
   }
   ::v-deep .elm-form.sporadic-valuation {
     .el-form-item {

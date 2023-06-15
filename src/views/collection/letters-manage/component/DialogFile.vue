@@ -22,24 +22,33 @@
       <template v-slot:form-files>
         <UploadFile
           v-if="updateRow.source === 'batchUpload'"
+          :limit="1"
           accept=".pdf"
           :acceptList="['application/pdf']"
           acceptListMessage="仅支持上传PDF类型的文件"
+          :showBtnTip="true"
           @getFileList="
             (val) => {
               $set(formData.data, 'files', val);
             }
           "
         >
+          <el-button size="small" type="primary">点击上传</el-button>
         </UploadFile>
         <UploadFile
           v-else
+          :limit="1"
+          accept=".png, .jpeg, .jpg, .gif, .pdf"
+          :acceptList="['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'application/pdf']"
+          acceptListMessage="仅支持上传PNG、GIF、JPG、JPEG、PDF类型的文件"
+          :showBtnTip="true"
           @getFileList="
             (val) => {
               $set(formData.data, 'files', val);
             }
           "
         >
+          <el-button size="small" type="primary">点击上传</el-button>
         </UploadFile>
       </template>
     </elm-form>

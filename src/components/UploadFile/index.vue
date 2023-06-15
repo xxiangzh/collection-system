@@ -22,6 +22,7 @@
       :file-list="fileList"
     >
       <slot />
+      <div v-if="showBtnTip" class="el-upload__tip" slot="tip">注：{{ acceptListMessage }}</div>
     </el-upload>
   </div>
 </template>

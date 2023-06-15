@@ -505,6 +505,9 @@
 </script>
 
 <style lang="scss" scoped>
+  ::v-deep .el-dialog {
+    width: fit-content !important;
+  }
   ::v-deep .el-input__prefix {
     font-size: 14px;
     color: #1b355a;
