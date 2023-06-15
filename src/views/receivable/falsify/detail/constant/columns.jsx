@@ -13,10 +13,6 @@ export default {
   sendThis,
   COLUMNS: [
     {
-      type: 'selection',
-      minWidth: 50,
-    },
-    {
       label: '违约金明细编码',
       prop: 'penalCode',
       minWidth: '150',
