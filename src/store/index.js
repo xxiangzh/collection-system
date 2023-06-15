@@ -15,6 +15,8 @@ import menu from './modules/menu';
 import project from './modules/project';
 import logs from './modules/logs';
 import getters from './getters';
+import isEnable from './modules/isEnable';
+import details from './modules/details';
 
 Vue.use(Vuex);
 
@@ -37,6 +39,8 @@ export default new Vuex.Store({
     menu,
     project,
     logs,
+    isEnable,
+    details,
   },
   getters,
   strict: debug,

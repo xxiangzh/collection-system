@@ -58,6 +58,7 @@ const actions = {
               return false;
             }
             dispatch('table/getTableData', { typeName }, { root: true });
+            dispatch('statistics/getStatisticData', { typeName }, { root: true });
           })
           .catch((err) => {
             console.log(err);

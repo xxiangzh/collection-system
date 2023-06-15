@@ -116,7 +116,7 @@
             break;
           case 'print':
             const url = this.$router.resolve({
-              name: 'template',
+              name: 'templateIdc',
               query: {
                 apiName: 'collectionRecord',
                 params: JSON.stringify({

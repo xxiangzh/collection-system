@@ -36,7 +36,10 @@ const actions = {
         if (!payload?.isNoTooltip) {
           Message.success(TEXT);
         }
-        immediateUpdate && dispatch('table/getTableData', { typeName }, { root: true });
+        if (immediateUpdate) {
+          dispatch('table/getTableData', { typeName }, { root: true });
+          dispatch('statistics/getStatisticData', { typeName }, { root: true });
+        }
         resolve(true);
       } catch (error) {
         console.log('新增报错信息：', error);
