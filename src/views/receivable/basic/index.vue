@@ -133,6 +133,7 @@
             break;
           case 'batchGenRec': // 批量生成应收
           case 'batchPrint':
+          case 'handleRec':
             this.uData = { ...row, dialogAction: action, searchFormData: this.$refs.search.formData.data };
             this.dialogBatchShow = true;
             break;
