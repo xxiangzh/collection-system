@@ -543,9 +543,7 @@ export function findFirstTarget(source, target) {
   };
   getPath(source);
   const path = allPathList.find((item) => {
-    return target.some((t) => {
-      return item.indexOf(t) !== -1;
-    });
+    return target.some((t) => item === t);
   });
   return path || '/error-page/404';
 }

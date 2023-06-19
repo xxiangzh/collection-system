@@ -63,8 +63,9 @@
             }
           }
         };
+        const curChildren = this.$router.getRoutes().filter((i) => i.parent?.path === curPath);
         const roleRouteTab = getPath(routeList).children.map((item) => item.path);
-        const newTab = this.$route.matched[parentIndex].meta.tabsEnum.filter((item) => {
+        const newTab = curChildren.filter((item) => {
           return roleRouteTab.includes(item.path);
         });
         return newTab;
