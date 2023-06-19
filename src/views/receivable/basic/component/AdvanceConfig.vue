@@ -5,9 +5,14 @@
       :form.sync="form"
       :isLoading="isLoading"
       :listData="listData"
+      :panelConfig="panelConfig"
       @pay="handleClick"
     />
-    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay" />
+    <dialog-pay-confirm v-model="dialogPayShow" v-if="dialogPayShow" :form.sync="form" @pay="handleCashPay">
+      <template slot="payBottomContent">
+        <div v-if="deductTip" class="mt-10 deduct-tip">{{ deductTip }}</div>
+      </template>
+    </dialog-pay-confirm>
   </div>
 </template>
 
@@ -44,7 +49,18 @@
           serialNo: '',
           remark: '',
         },
+        panelConfig: {},
       };
+    },
+    computed: {
+      deductTip() {
+        return this.form.productList?.length
+          ? `提示: ${this.listData
+              .filter((item) => this.form.productList.includes(item.productId))
+              .map((item) => item.accountName)
+              .join('、')}，已经减免本月违约金 ${this.form.deductAmount} 元`
+          : '';
+      },
     },
     async created() {
       this.form = {
@@ -80,6 +96,7 @@
             remark: this.form.remark,
             payChannel: this.form.payChannel,
             chargeChannel: this.form.chargeChannel,
+            productList: this.form.productList, // 减免本月违约金收费项
           },
           'basicAdvancePay'
         );
@@ -108,20 +125,37 @@
       },
       async init() {
         this.isLoading = true;
-        const configRules = await fetch({ id: this.form.projectId }, 'getConfigByProjectId');
-        const res = await fetch(
-          {
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectName: this.form.chargeObjectName,
-            chargeObjectType: this.form.chargeObjectType,
-            projectId: this.form.projectId,
-            customerName: this.form.customerName, // 客户名称
-            customerId: this.form.customerId,
-            customerType: this.form.customerType,
-          },
-          'advanceDetails'
-        );
+        const [configRules, panelConfig, deductList, res] = await Promise.all([
+          fetch({ id: this.form.projectId }, 'getConfigByProjectId'),
+          fetch({ projectId: this.form.projectId }, 'getPenalConfigByProjectId'),
+          fetch(
+            {
+              projectId: this.form.projectId,
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectType: this.form.chargeObjectType,
+              customerId: this.form.customerId,
+              customerType: this.form.customerType,
+            },
+            'getDeductAmount'
+          ),
+          fetch(
+            {
+              chargeObjectId: this.form.chargeObjectId,
+              chargeObjectName: this.form.chargeObjectName,
+              chargeObjectType: this.form.chargeObjectType,
+              projectId: this.form.projectId,
+              customerName: this.form.customerName, // 客户名称
+              customerId: this.form.customerId,
+              customerType: this.form.customerType,
+            },
+            'advanceDetails'
+          ),
+        ]);
         const _list = res?.advanceAccounts || [];
+        _list.forEach((i) => {
+          i.deductAmount = deductList?.find((d) => d.productId === i.productId)?.totalAmount;
+        });
+        this.panelConfig = panelConfig;
         this.listData = _list.map((i) => {
           i.amount = 0;
           i.receivableAmount = undefined;
@@ -136,3 +170,13 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .deduct-tip {
+    font-size: 13px;
+    padding: 10px 15px;
+    background: rgba(245, 80, 33, 0.05);
+    border-radius: 2px;
+    color: #f55021;
+    line-height: 18px;
+  }
+</style>

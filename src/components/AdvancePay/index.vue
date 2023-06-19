@@ -123,6 +123,11 @@
           缴费总额：
           <span>{{ form.amount }}</span>
           元
+          <template v-if="form.deductAmount">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本月违约金减免：
+            <span>{{ form.deductAmount }}</span>
+            元
+          </template>
         </div>
         <el-button type="primary" @click="$emit('pay', checkboxActive)" :disabled="Number(form.amount) === 0">支付</el-button>
       </div>
@@ -151,6 +156,7 @@
         type: Array,
         default: () => [],
       },
+      panelConfig: Object,
     },
     watch: {
       listData(val) {
@@ -173,16 +179,27 @@
     methods: {
       // 计算总价
       countTotalAmount() {
-        this.$set(
-          this.form,
-          'amount',
-          this.listData
-            .reduce((pre, cur) => {
-              return this.checkboxActive.includes(cur.accountId) ? pre.plus(cur?.amount || 0) : pre;
-            }, this.Big(0))
-            .toNumber()
-            .toFixed(2)
-        );
+        let amount = this.Big(0);
+        let deductAmount = this.Big(0);
+        const productList = [];
+        this.listData.forEach((item) => {
+          // 勾选了
+          if (this.checkboxActive.includes(item.accountId)) {
+            amount = amount.plus(item.amount || 0);
+            // 包含基本费并且有当月违约金减免
+            if (this.panelConfig?.deductionFlag && this.Big(item.amount).gt(0) && this.Big(item.deductAmount).gt(0)) {
+              // 如果勾了违约金总金额要把当月违约金减去
+              if (item.isPayPenal) {
+                amount = amount.minus(item.deductAmount);
+              }
+              deductAmount = deductAmount.plus(item.deductAmount);
+              productList.push(item.productId);
+            }
+          }
+        });
+        this.$set(this.form, 'deductAmount', deductAmount.toNumber());
+        this.$set(this.form, 'amount', amount.toNumber().toFixed(2));
+        this.$set(this.form, 'productList', productList);
       },
       // 计算小计
       countRowAmount(val, row) {
