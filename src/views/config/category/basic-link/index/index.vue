@@ -2,7 +2,7 @@
   <div>
     <search-form />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
+      <!-- <page-operation @behavior="handleTable" /> -->
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -12,7 +12,7 @@
 <script>
   import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
-  import pageOperation from './component/Operation.vue';
+  // import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import { isRelationProductTable } from './service/interactors';
@@ -22,7 +22,7 @@
       pageTable,
       SearchForm,
       DialogForm,
-      pageOperation,
+      // pageOperation,
     },
     data() {
       return {
@@ -40,21 +40,21 @@
       async handleTable(action, row) {
         console.log(action, row);
         switch (action) {
-          case 'batch':
-            this.$router.push({
-              path: '/config/category/basic-link/batch',
-            });
-            break;
-          case 'batch-cancel':
-            this.$router.push({
-              path: '/config/category/basic-link/cancel',
-            });
-            break;
-          case 'batch-manage':
-            this.$router.push({
-              path: '/config/category/basic-link/manage',
-            });
-            break;
+          // case 'batch':
+          //   this.$router.push({
+          //     path: '/config/category/basic-link/batch',
+          //   });
+          //   break;
+          // case 'batch-cancel':
+          //   this.$router.push({
+          //     path: '/config/category/basic-link/cancel',
+          //   });
+          //   break;
+          // case 'batch-manage':
+          //   this.$router.push({
+          //     path: '/config/category/basic-link/manage',
+          //   });
+          //   break;
           case 'edit':
             this.uData = { ...row, isEdit: true, action };
             this.dialogShow = true;

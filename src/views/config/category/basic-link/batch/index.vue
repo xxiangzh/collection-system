@@ -1,6 +1,6 @@
 <template>
-  <div class="charge-link-batch">
-    <el-tabs v-model="active" class="tabs-normal">
+  <div class="charge-link-batch" style="padding-top: 16px">
+    <el-tabs v-model="active" class="tabs-card" type="card">
       <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house" :disabled="loadingLeft"></el-tab-pane>
       <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport" :disabled="loadingLeft"></el-tab-pane>
     </el-tabs>
@@ -9,7 +9,7 @@
         <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
-          <el-tabs type="card" v-model="active2" class="tabs-card">
+          <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
             <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
             <el-tab-pane label="房间号" name="room"></el-tab-pane>
           </el-tabs>
@@ -299,7 +299,6 @@
       },
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
-        console.log(this.params, 'this.params,');
         this.loadingLeft = true;
         const { total, records } = await getTableList(
           this.pageType,
