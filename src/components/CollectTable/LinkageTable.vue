@@ -42,7 +42,7 @@
           {
             label: '操作',
             showOverflowTooltip: true,
-            width: 70,
+            width: 100,
             render: (h, { row }) => (
               <div>
                 {row.lineType === '基本费' ? (
@@ -64,6 +64,9 @@
                     调整
                   </el-button>
                 )}
+                <el-button type="text" onClick={() => this.$emit('action', 'detail', row)}>
+                  明细
+                </el-button>
               </div>
             ),
           },

@@ -18,6 +18,8 @@ const urls = {
   listRefundingOdd: 'chr/charge/listRefundingOdd',
   // 获取违约金配置
   getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
+  // 账单明细
+  billDetail: 'receivable/overview/bill/details',
 };
 
 export default {
