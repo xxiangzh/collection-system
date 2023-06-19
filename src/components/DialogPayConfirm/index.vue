@@ -31,6 +31,7 @@
           </li>
         </template>
       </ul>
+      <slot name="payBottomContent"></slot>
     </div>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" :disabled="isPayType && !form.payChannel" @click="$emit('pay')" v-preventReClick>确定</el-button>

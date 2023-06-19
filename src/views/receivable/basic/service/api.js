@@ -40,6 +40,10 @@ const urls = {
   listbycustomernew: '/spc/space/listbycustomernew',
   // 根据物业项目ID获取收费明细配置接口
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
+  // 获取违约金配置
+  getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
+  // 获取各收费项本月违约金
+  getDeductAmount: '/penal/getDeductAmount',
 };
 
 // 需要请求上次请求的接口集合
