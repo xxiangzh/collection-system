@@ -86,7 +86,14 @@
       async createBill() {
         const requestParam = await pApi.pay(
           {
-            chargeDetails: this.chargeDetails,
+            chargeDetails: this.chargeDetails.map((i) => ({
+              ...i,
+              // 减免本月违约金的总金额要减去减免金额
+              amount:
+                i.isPayPenal && this.form.productList?.includes(i.productId)
+                  ? this.Big(i.amount).minus(i.deductAmount).toNumber()
+                  : i.amount,
+            })),
             chargeObjectId: this.form.chargeObjectId,
             chargeObjectName: this.form.buildFloorRoom,
             chargeObjectType: this.form.chargeObjectType,
