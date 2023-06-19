@@ -59,6 +59,7 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
+            :checkbox-config="{ checkField: '_isCheck' }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
@@ -68,6 +69,7 @@
       <el-button @click="handleClick('cancel')">取消</el-button>
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" @action="handleBatchManage"></dialog-form>
+    <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData"></dialog-gen-rec>
   </div>
 </template>
 
@@ -79,12 +81,16 @@
   import DialogForm from './component/DialogForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
   import { getTableList, batchManage, isRelationProductList } from './service/interactors';
+  import DialogGenRec from './component/DialogGenRec.vue';
+  import { useProject } from '@/hooks/event/useProject';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     components: {
       SearchForm,
       DialogForm,
       SearchFormRight,
+      DialogGenRec,
     },
     data() {
       return {
@@ -109,6 +115,8 @@
         linkObjectmultipleTable: [],
         // 弹窗
         dialogShow: false,
+        dialogGenRecShow: false,
+        uData: null,
       };
     },
     computed: {
@@ -361,6 +369,7 @@
             break;
           case 'save':
             const { effectStartDate, effectEndDate } = row;
+            await this.switchSettlement([row], effectEndDate);
             await batchManage({
               effectStartDate,
               effectEndDate,
@@ -410,6 +419,7 @@
         }
       },
       async handleBatchManage(params) {
+        await this.switchSettlement([...this.linkObjectmultipleTable], params.effectEndDate);
         await batchManage(
           {
             ...params,
@@ -418,6 +428,41 @@
           true
         );
         this.$router.push({ path: '/config/category/basic-link' });
+      },
+      async switchSettlement(productList, effectEndDate) {
+        const productRelationIdList = [];
+        productList.forEach((i) => {
+          // 原来是生效的并且修改后的结束时间是过期时间才需要切换结算
+          if (
+            i.isEnable &&
+            effectEndDate &&
+            new Date(effectEndDate).getTime() <= new Date(formatTime(new Date(), '{y}-{m}-{d}')).getTime()
+          ) {
+            productRelationIdList.push(i.id);
+          }
+        });
+        if (!productRelationIdList.length) return false;
+        const action = await this.$confirm('是否进行切换结算?', '提示', {
+          distinguishCancelAndClose: true,
+          confirmButtonText: '是',
+          cancelButtonText: '否',
+          customClass: 'danger-msg',
+          center: true,
+        }).catch((a) => a);
+        if (action === 'confirm') {
+          await new Promise((resolve, reject) => {
+            this.uData = {
+              ...useProject(),
+              productRelationIdList,
+              effectEndDate,
+              resolve,
+              reject,
+            };
+            this.dialogGenRecShow = true;
+          });
+          return true;
+        }
+        return action === 'cancel' ? false : Promise.reject(new Error());
       },
     },
   };
