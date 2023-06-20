@@ -1,11 +1,6 @@
 import { OR } from '@/enums/commonEnum';
 import { multipliedByHundred } from '@/utils/util';
 
-let vm = null;
-export const sendThis = (_this) => {
-  vm = _this;
-};
-
 export const COLUMNS = [
   {
     label: '收费类别',
@@ -40,18 +35,7 @@ export const COLUMNS = [
     width: 100,
     render: (h, { row }) => 
       (row.isLadderPrice ? row.priceString : row.price)
-        ? <el-popover placement="bottom" width="500" trigger="hover" on-show={() => vm.getPriceDetail(row)}>
-            {row.show ? (
-              <el-table data={row.table} class="table" max-height="300">
-                <el-table-column property="priceSnapshot" label="计费单价"/>
-                <el-table-column property="createBy" label="修改账号"/>
-                <el-table-column property="createTime" label="保存时间" width="180"/>
-              </el-table>
-            ) : null}
-            <el-button slot="reference" type="text">
-              {row.isLadderPrice ? row.priceString : row.price}
-            </el-button>
-          </el-popover> 
+        ? <span>{row.isLadderPrice ? row.priceString : row.price}</span>
         : <span>-</span>
   },
   {

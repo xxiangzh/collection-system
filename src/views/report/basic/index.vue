@@ -60,6 +60,11 @@
           this.currentId = data.id;
         }
         this.$refs.listTree.setCurrentKey(this.currentId);
+        try {
+          this.getIsNewConnected();
+        } catch (error) {
+          console.log(error);
+        }
       },
       async simulateLogin() {
         // 请求获取登录信息，并跨域请求模拟登录
@@ -83,6 +88,25 @@
         } catch {
           this.$message.error('超时或服务器其他错误');
         }
+      },
+      // 放测试环境试下接口
+      async getIsNewConnected() {
+        if (!['localhost', 'test'].includes(import.meta.env.VITE_MODE_API_KEY)) return;
+        const getUrl = () => {
+          switch (import.meta.env.VITE_MODE_API_KEY) {
+            case 'localhost':
+              return 'http://192.168.18.104:8091/api';
+            default:
+              return 'http://120.78.178.167:8090/api';
+          }
+        };
+        const res = await jsonp(getUrl(), {
+          timeout: 5000,
+          jsonpCallbackFunction: 'jsonp_report_api',
+        });
+        const flag = await res.json();
+        console.log(flag);
+        return flag;
       },
     },
     async mounted() {

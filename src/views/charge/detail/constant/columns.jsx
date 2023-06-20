@@ -312,45 +312,6 @@ export const COLUMNS_LOG = [
   },
 ];
 
-export const COLUMNS_DETAIL = [
-  {
-    label: '收款类型',
-    prop: 'businessType',
-    minWidth: 150,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收月份',
-    prop: 'receivableMonth',
-    minWidth: 140,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收费项',
-    prop: 'productName',
-    minWidth: 150,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '基本费',
-    prop: 'amount',
-    minWidth: 140,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '违约金',
-    prop: 'penal',
-    minWidth: 130,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '应收金额',
-    prop: 'totalAmount',
-    minWidth: 150,
-    showOverflowTooltip: true,
-  },
-];
-
 // export const COLUMNS_RED = [
 //   {
 //     label: '应收月份',

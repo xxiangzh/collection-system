@@ -203,9 +203,19 @@
               }
             );
             this.rightTable.tableData = data.map((i) => {
+              const {
+                chargeObjectId,
+                chargeObjectType,
+                customerId,
+                customerType,
+                productId,
+                receivableMonth,
+                masterOwnerId,
+                receivableId,
+              } = i;
               return {
                 ...i,
-                id: i.receivableId,
+                id: `${chargeObjectId}${chargeObjectType}${customerId}${customerType}${productId}${receivableMonth}${masterOwnerId}${receivableId}`,
                 adjustAmount: undefined,
               };
             });
