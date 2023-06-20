@@ -432,8 +432,9 @@
       async switchSettlement(productList, effectEndDate) {
         const productRelationIdList = [];
         productList.forEach((i) => {
-          // 原来是生效的并且修改后的结束时间是过期时间才需要切换结算
+          // 能耗类并且原来是生效的并且修改后的结束时间是过期时间才需要切换结算
           if (
+            i.isEnergy &&
             i.isEnable &&
             effectEndDate &&
             new Date(effectEndDate).getTime() <= new Date(formatTime(new Date(), '{y}-{m}-{d}')).getTime()
