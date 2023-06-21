@@ -163,10 +163,10 @@
   ::v-deep .project {
     font-size: 16px;
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   ::v-deep .amount {
-    color: #1b355a;
+    color: $--color-text-primary;
     span {
       color: #f55023;
       font-weight: bolder;

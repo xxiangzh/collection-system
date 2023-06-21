@@ -243,7 +243,7 @@
     }
     .boxTitle {
       font-size: 16px;
-      color: #1b355a;
+      color: $--color-text-primary;
       font-weight: bold;
       margin-right: 10px;
     }

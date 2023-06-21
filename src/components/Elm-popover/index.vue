@@ -45,7 +45,7 @@
 <style lang="scss">
   .popover {
     &-message {
-      color: #1b355a;
+      color: $--color-text-primary;
       margin-bottom: 10px;
       max-width: 200px;
     }

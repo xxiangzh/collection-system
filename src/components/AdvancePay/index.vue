@@ -270,7 +270,7 @@
       &-content {
         padding: 15px;
         font-size: 14px;
-        color: #1b355a;
+        color: $--color-text-primary;
       }
       &-content-label {
         width: 56px;
@@ -294,7 +294,7 @@
     }
 
     .el-checkbox__label {
-      color: #1b355a;
+      color: $--color-text-primary;
       font-weight: bolder;
     }
 

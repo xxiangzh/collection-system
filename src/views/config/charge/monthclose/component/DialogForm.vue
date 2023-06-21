@@ -24,7 +24,9 @@
           />
         </el-form-item>
         <div style="padding: 25px 15px; background: #f3f4f6">
-          <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold">请填写每个月月份自动月结时间</div>
+          <div class="colorPrimary" style="font-size: 16px; margin-bottom: 20px; font-weight: bold"
+            >请填写每个月月份自动月结时间</div
+          >
           <div style="display: flex; flex-wrap: wrap; margin-left: -10px">
             <el-form-item
               class="monthClass"

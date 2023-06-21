@@ -152,7 +152,7 @@
     background: #fff;
     padding: 0 8px 0 10px;
     vertical-align: middle;
-    color: #2d4567;
+    color: #333;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in;
@@ -160,9 +160,9 @@
   .tags-li:hover .tags-li-icon {
     display: inline-block;
   }
-  .tags-li-icon {
-    /* display: none; */
-  }
+  // .tags-li-icon {
+  //   /* display: none; */
+  // }
   .tags-li-icon:hover {
     color: #2d73da;
   }
