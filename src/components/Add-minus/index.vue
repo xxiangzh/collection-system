@@ -1,5 +1,5 @@
 <template>
-  <transition-group name="fade-transform" tag="div" :class="['add-minus', className]">
+  <transition-group :name="value.length > 1 ? 'fade-transform' : ''" tag="div" :class="['add-minus', className]">
     <div v-for="(item, index) in value" :key="maxLength + index">
       <div class="add-minus--item" :style="{ 'margin-bottom': marginBottom }">
         <div class="add-minus--item-top" :style="{ 'align-items': alignItems, position: 'relative' }">
@@ -134,6 +134,11 @@
 
 <style lang="scss">
   .add-minus {
+    > div:last-child {
+      .add-minus--item {
+        margin-bottom: 0px !important;
+      }
+    }
     &--item {
       margin-bottom: 10px;
       .el-form-item {
