@@ -6,6 +6,7 @@
     :visible.sync="dialogVisible"
     width="700px"
     @close="handleClick('cancel')"
+    top="50px"
   >
     <elm-form
       className="dialog-form"
@@ -15,6 +16,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
       label-width="120px"
     >
       <template v-slot:form-templateList>
@@ -23,14 +25,19 @@
           class-name="increase-area"
           :max-length="50"
           :btnStyleObj="btnStyleObj"
-          :hideBtn="formData.data.smsType !== 'MORE'"
+          :hideBtn="isDetail || formData.data.smsType !== 'MORE'"
           @add="handleAdd"
           @remove="handleRemove"
         >
           <template v-slot="{ row, index }">
             <div class="display-flex">
               <el-form-item label="短信模版ID" :prop="`templateList.${index}.templateId`">
-                <el-input class="dialog-form__input" v-model="row.templateId" placeholder="请输入短信模版ID"></el-input>
+                <el-input
+                  class="dialog-form__input"
+                  :disabled="isDetail"
+                  v-model="row.templateId"
+                  placeholder="请输入短信模版ID"
+                ></el-input>
               </el-form-item>
               <el-form-item
                 label="短信模版"
@@ -42,6 +49,7 @@
                 }"
               >
                 <el-input
+                  :disabled="isDetail"
                   v-model="row.templateContent"
                   class="dialog-form__input"
                   type="textarea"
@@ -62,6 +70,7 @@
                 }"
               >
                 <el-time-picker
+                  :disabled="isDetail"
                   v-model="row.sendTime"
                   value-format="HH:mm:ss"
                   class="dialog-form__input"
@@ -73,7 +82,7 @@
                 label="短信发送周期"
                 :prop="`templateList.${index}.sendCycle`"
                 :rules="
-                  row.cycleUnit === 'NONE'
+                  row.cycleUnit !== 'DAY'
                     ? {}
                     : {
                         required: true,
@@ -89,10 +98,11 @@
                   :precision="0"
                   placeholder="请输入整数值"
                   :min="1"
-                  :disabled="row.cycleUnit === 'NONE'"
+                  :disabled="isDetail || (!isDetail && row.cycleUnit !== 'DAY')"
                 >
                 </el-input-number>
                 <el-select
+                  :disabled="isDetail"
                   v-model="row.cycleUnit"
                   class="dialog-form__select-short"
                   filterable
@@ -101,6 +111,26 @@
                 >
                   <el-option v-for="item in listTypeInfo.cycleList" :key="item.value" :label="item.label" :value="item.value">
                   </el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item
+                v-if="row.cycleUnit !== 'NONE' && row.cycleUnit !== 'DAY'"
+                label="短信发送日期"
+                :prop="`templateList.${index}.cycleDay`"
+                :rules="{
+                  required: true,
+                  message: '请选择短信发送日期',
+                  trigger: 'blur',
+                }"
+              >
+                <el-select
+                  :disabled="isDetail"
+                  v-model="row.cycleDay"
+                  filterable
+                  placeholder="请选择短信发送日期"
+                  class="dialog-form__input"
+                >
+                  <el-option v-for="item in row.dateList" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
               <el-form-item
@@ -127,92 +157,30 @@
                   trigger: 'blur',
                 }"
               >
-                <el-radio-group v-model="row.isReduce">
+                <el-radio-group v-model="row.isReduce" :disabled="isDetail">
                   <el-radio :label="true">是</el-radio>
                   <el-radio :label="false">否</el-radio>
                 </el-radio-group>
               </el-form-item>
               <el-form-item
                 v-if="row.isReduce"
-                label="基本费减免"
-                :prop="`templateList.${index}.${!!row.baseReduceAmount ? 'baseReduceAmount' : 'baseReduceRatio'}`"
-                :rules="
-                  !row.penalReduceAmount && !row.penalReduceAmount
-                    ? {
-                        type: 'number',
-                        required: true,
-                        message: '请输入基本费减免',
-                        trigger: 'blur',
-                      }
-                    : { type: 'number' }
-                "
+                label="减免策略"
+                :prop="`templateList.${index}.collection_id`"
+                :rules="{
+                  required: true,
+                  message: '请选择减免策略',
+                  trigger: 'blur',
+                }"
               >
-                <div class="dialog-form__reduce">
-                  <el-input-number
-                    v-model="row.baseReduceRatio"
-                    :controls="false"
-                    :precision="2"
-                    placeholder="请输入减免比例"
-                    :min="0"
-                    :max="100"
-                    :disabled="!!row.baseReduceAmount"
-                  >
-                  </el-input-number>
-                  <div class="unit">%</div>
-                </div>
-                <div class="dialog-form__reduce ml">
-                  <el-input-number
-                    v-model="row.baseReduceAmount"
-                    :controls="false"
-                    :precision="2"
-                    :min="0"
-                    placeholder="请输入减免金额"
-                    :disabled="!!row.baseReduceRatio"
-                  >
-                  </el-input-number>
-                  <div class="unit">元</div>
-                </div>
-              </el-form-item>
-              <el-form-item
-                v-if="row.isReduce"
-                label="违约金减免"
-                :prop="`templateList.${index}.${!!row.penalReduceAmount ? 'penalReduceAmount' : 'penalReduceRatio'}`"
-                :rules="
-                  !row.baseReduceAmount && !row.baseReduceRatio
-                    ? {
-                        type: 'number',
-                        required: true,
-                        message: '请输入违约金减免',
-                        trigger: 'blur',
-                      }
-                    : { type: 'number' }
-                "
-              >
-                <div class="dialog-form__reduce">
-                  <el-input-number
-                    v-model="row.penalReduceRatio"
-                    :controls="false"
-                    :precision="2"
-                    placeholder="请输入减免比例"
-                    :min="0"
-                    :max="100"
-                    :disabled="!!row.penalReduceAmount"
-                  >
-                  </el-input-number>
-                  <div class="unit">%</div>
-                </div>
-                <div class="dialog-form__reduce ml">
-                  <el-input-number
-                    v-model="row.penalReduceAmount"
-                    :controls="false"
-                    :precision="2"
-                    :min="0"
-                    placeholder="请输入减免金额"
-                    :disabled="!!row.penalReduceRatio"
-                  >
-                  </el-input-number>
-                  <div class="unit">元</div>
-                </div>
+                <el-select
+                  :disabled="isDetail"
+                  v-model="row.collection_id"
+                  filterable
+                  placeholder="请选择短信发送日期"
+                  class="dialog-form__input"
+                >
+                  <el-option v-for="item in listTypeInfo.reduceRule" :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
               </el-form-item>
               <el-form-item
                 label="短链有效期"
@@ -224,6 +192,7 @@
                 }"
               >
                 <el-select
+                  :disabled="isDetail"
                   v-model="row.validityType"
                   class="dialog-form__select"
                   filterable
@@ -240,6 +209,7 @@
                 </el-select>
                 <div v-if="row.validityType === 'days'" class="dialog-form__reduce ml">
                   <el-input-number
+                    :disabled="isDetail"
                     v-model="row.linkValidity"
                     :controls="false"
                     :precision="0"
@@ -250,6 +220,7 @@
                   <div class="unit">天</div>
                 </div>
                 <el-date-picker
+                  :disabled="isDetail"
                   v-if="row.validityType === 'date'"
                   v-model="row.expireDate"
                   value-format="yyyy-MM-dd HH:mm:ss"
@@ -270,7 +241,7 @@
         </add-minus>
       </template>
     </elm-form>
-    <template v-slot:footer>
+    <template v-slot:footer v-if="!isDetail">
       <el-button type="primary" @click="handleClick('save')" :loading="disableSubmit">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </template>
@@ -281,6 +252,7 @@
   import { mapActions } from 'vuex';
   import AddMinus from '@/components/Add-minus/index.vue';
   import { deepClone } from '@/utils/util';
+  import { NewDATE, week } from '@/enums/commonEnum';
 
   const templateObj = {
     templateId: '',
@@ -288,14 +260,16 @@
     sendTime: '',
     sendCycle: undefined,
     cycleUnit: 'NONE',
+    cycleDay: '',
     isRestrict: false,
-    isReduce: undefined,
+    isReduce: false,
     expireDate: '',
     linkValidity: undefined,
-    baseReduceAmount: undefined,
-    baseReduceRatio: undefined,
-    penalReduceAmount: undefined,
-    penalReduceRatio: undefined,
+    collection_id: '',
+    // baseReduceAmount: undefined,
+    // baseReduceRatio: undefined,
+    // penalReduceAmount: undefined,
+    // penalReduceRatio: undefined,
   };
 
   export default {
@@ -311,7 +285,24 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow?.isEdit ? '修改短信组合' : '新建短信组合';
+        let title = '';
+        switch (this.updateRow.type) {
+          case 'create':
+            title = '新建短信组合';
+            break;
+          case 'edit':
+            title = '修改短信组合';
+            break;
+          case 'detail':
+            title = '短信组合详情';
+            break;
+          default:
+            break;
+        }
+        return title;
+      },
+      isDetail() {
+        return this.updateRow.type === 'detail';
       },
     },
     data() {
@@ -363,6 +354,7 @@
               value: 'days',
             },
           ],
+          reduceRule: [],
         },
         formData: {
           ref: null,
@@ -380,11 +372,13 @@
               required: true,
               el: {
                 style: 'width:450px',
+                clearable: true,
               },
             },
             {
               label: '短信组合类型',
               value: 'smsType',
+              event: 'smsType',
               type: 'select',
               list: 'smsTypeList',
               required: true,
@@ -394,7 +388,6 @@
               },
               el: {
                 style: 'width:450px',
-                clearable: true,
               },
             },
             {
@@ -410,11 +403,19 @@
       };
     },
     async created() {
-      if (this.updateRow) {
+      this.formData.fieldList.forEach((i) => {
+        i.el.disabled = this.isDetail;
+      });
+      if (this.updateRow.type !== 'create') {
         this.getDetail();
       } else {
         this.formData.data.templateList.push(deepClone(templateObj));
       }
+
+      this.listTypeInfo.reduceRule = await this.getSelectData({
+        apiName: 'reduceRule',
+        params: {},
+      });
     },
     methods: {
       ...mapActions('saves', ['saveData']),
@@ -423,28 +424,37 @@
       ...mapActions('selects', ['getSelectData']),
       // 获取详情
       async getDetail() {
-        const { id, name, templateList } = await this.getDetailsData({
+        const detailsData = await this.getDetailsData({
           params: {
             id: this.updateRow.id,
           },
         });
-        const arr = templateList.map((item) => {
+        const templateList = detailsData?.templateList.map((item) => {
           const obj = item;
           const keys = Object.keys(item);
           keys.forEach((key) => {
             if (obj[key] === null) obj[key] = undefined;
           });
           obj.validityType = obj.expireDate ? 'date' : 'days';
+          obj.dateList = obj.cycleUnit === 'WEEK' ? week : NewDATE;
+          obj.sendCycle = obj.cycleUnit === 'NOME' || obj.cycleUnit === 'DAY' ? obj.sendCycle : undefined;
           return obj;
         });
-        this.formData.data = { id, name, templateList: arr };
+        this.formData.data = { ...detailsData, templateList };
       },
       async handleEvent(evName, value, index) {
         switch (evName) {
+          case 'smsType':
+            if (value === 'SINGLE') {
+              this.formData.data.templateList = [this.formData.data.templateList[0]];
+            }
+            break;
           case 'cycleChange':
-            if (value === 'NONE') {
+            if (value !== 'DAY') {
               this.formData.data.templateList[index].sendCycle = undefined;
             }
+            this.formData.data.templateList[index].cycleDay = '';
+            this.formData.data.templateList[index].dateList = value === 'WEEK' ? week : NewDATE;
             break;
           case 'validityTypeChange':
             if (value === 'days') {
@@ -464,14 +474,21 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 this.disableSubmit = true;
+                const params = {
+                  ...this.formData.data,
+                  templateList: this.formData.data.templateList.map((i) => ({
+                    ...i,
+                    sendCycle: i.cycleUnit !== 'NONE' || i.cycleUnit !== 'DAY' ? 1 : i.sendCycle,
+                  })),
+                };
                 try {
-                  if (this.updateRow?.isEdit) {
+                  if (this.updateRow.type === 'edit') {
                     await this.updateData({
-                      params: this.formData.data,
+                      params,
                     });
                   } else {
                     await this.saveData({
-                      params: this.formData.data,
+                      params,
                     });
                   }
                   this.$emit('input', false);

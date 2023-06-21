@@ -41,11 +41,9 @@
       handleTable(action, row) {
         switch (action) {
           case 'create':
-            this.uData = null;
-            this.dialogShow = true;
-            break;
           case 'edit':
-            this.uData = { ...row, isEdit: true };
+          case 'detail':
+            this.uData = { ...row, type: action };
             this.dialogShow = true;
             break;
           case 'updateLogs':

@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div class="sub-descript">
-      <svg-icon name="ic_tips"></svg-icon>
+      <svg-icon name="warning"></svg-icon>
       短信组合 <span>{{ total || 0 }}</span> 条
     </div>
     <elm-table
@@ -49,20 +49,20 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 200,
+            width: 220,
             prop: 'name',
             fixed: 'right',
             render: (h, { row, $index }) => {
               return (
                 <div>
-                  <ElmPopover
-                    buttonType="text"
-                    message={row.isEnabled ? '确认禁用该短信组合？' : '确认启用该短信组合？'}
-                    buttonText={row.isEnabled ? '禁用' : '启用'}
-                    uniqueId={$index}
-                    {...this.directives.enable}
-                    on-confirm={() => this.$emit('action', 'enable', row)}
-                  />
+                  <el-button
+                    type="text"
+                    disabled={row.isEnabled}
+                    {...this.directives.detail}
+                    on-click={() => this.$emit('action', 'detail', row)}
+                  >
+                    详情
+                  </el-button>
                   <el-button
                     type="text"
                     disabled={row.isEnabled}
@@ -71,6 +71,14 @@
                   >
                     修改
                   </el-button>
+                  <ElmPopover
+                    buttonType="text"
+                    message={row.isEnabled ? '确认禁用该短信组合？' : '确认启用该短信组合？'}
+                    buttonText={row.isEnabled ? '禁用' : '启用'}
+                    uniqueId={$index}
+                    {...this.directives.enable}
+                    on-confirm={() => this.$emit('action', 'enable', row)}
+                  />
                   <el-button
                     type="text"
                     disabled={row.isEnabled}

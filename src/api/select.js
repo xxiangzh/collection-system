@@ -469,4 +469,12 @@ export default {
       data,
     });
   },
+  // 减免策略集合
+  reduceRule(data) {
+    return request({
+      url: `${idc}/urge/reducerule/list`,
+      method: 'post',
+      data,
+    });
+  },
 };
