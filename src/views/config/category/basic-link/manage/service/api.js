@@ -19,7 +19,6 @@ const urls = {
   detailForRecList: 'fee/product/relation/detailForRecList', // 获取收费项列表
   calProductAmount: 'meter/house/reading/calProductAmount',
   handworkInput: 'meter/house/reading/handwork/input',
-  wrapCreate2: '/receivable/section/wrapCreate2', // 生成应收
 };
 
 // 需要请求上次请求的接口集合

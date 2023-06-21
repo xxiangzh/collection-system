@@ -369,21 +369,23 @@
             break;
           case 'save':
             const { effectStartDate, effectEndDate } = row;
-            await this.switchSettlement([row], effectEndDate);
-            await batchManage({
-              effectStartDate,
-              effectEndDate,
-              productRelationIdList: [row.id],
-            });
-            const list = await isRelationProductList(this.query);
-            const data = list?.find((item) => item.id === row.id);
-            data &&
-              Object.keys(data).forEach((key) => {
-                if (Object.prototype.hasOwnProperty.call(data, key)) {
-                  row[key] = data[key];
-                }
+            await this.switchSettlement([row], effectEndDate, async (dtoList) => {
+              await batchManage({
+                effectStartDate,
+                effectEndDate,
+                productRelationIdList: [row.id],
+                dtoList,
               });
-            this.$set(row, '_isEdit', false);
+              const list = await isRelationProductList(this.query);
+              const data = list?.find((item) => item.id === row.id);
+              data &&
+                Object.keys(data).forEach((key) => {
+                  if (Object.prototype.hasOwnProperty.call(data, key)) {
+                    row[key] = data[key];
+                  }
+                });
+              this.$set(row, '_isEdit', false);
+            });
             break;
           default:
             break;
@@ -419,17 +421,19 @@
         }
       },
       async handleBatchManage(params) {
-        await this.switchSettlement([...this.linkObjectmultipleTable], params.effectEndDate);
-        await batchManage(
-          {
-            ...params,
-            productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
-          },
-          true
-        );
-        this.$router.push({ path: '/config/category/basic-link' });
+        await this.switchSettlement([...this.linkObjectmultipleTable], params.effectEndDate, async (dtoList) => {
+          await batchManage(
+            {
+              ...params,
+              productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
+              dtoList,
+            },
+            true
+          );
+          this.$router.push({ path: '/config/category/basic-link' });
+        });
       },
-      async switchSettlement(productList, effectEndDate) {
+      async switchSettlement(productList, effectEndDate, callback) {
         const productRelationIdList = [];
         productList.forEach((i) => {
           // 能耗类并且原来是生效的并且修改后的结束时间是过期时间才需要切换结算
@@ -442,7 +446,10 @@
             productRelationIdList.push(i.id);
           }
         });
-        if (!productRelationIdList.length) return false;
+        if (!productRelationIdList.length) {
+          await callback?.();
+          return;
+        }
         const action = await this.$confirm('是否进行切换结算?', '提示', {
           distinguishCancelAndClose: true,
           confirmButtonText: '是',
@@ -451,19 +458,19 @@
           center: true,
         }).catch((a) => a);
         if (action === 'confirm') {
-          await new Promise((resolve, reject) => {
-            this.uData = {
-              ...useProject(),
-              productRelationIdList,
-              effectEndDate,
-              resolve,
-              reject,
-            };
-            this.dialogGenRecShow = true;
-          });
+          this.uData = {
+            ...useProject(),
+            productRelationIdList,
+            effectEndDate,
+            callback,
+          };
+          this.dialogGenRecShow = true;
           return true;
+        } else if (action === 'cancel') {
+          await callback?.();
+          return false;
         }
-        return action === 'cancel' ? false : Promise.reject(new Error());
+        return Promise.reject(new Error());
       },
     },
   };

@@ -24,7 +24,6 @@
 </template>
 
 <script lang="jsx">
-  import { Loading } from 'element-ui';
   import Api from '../service/api';
   import { Precision } from '@/enums/commonEnum';
   import { numberToFixed, formatDecimal, debounce, formatTime } from '@/utils/util';
@@ -156,7 +155,7 @@
                 <el-tooltip class="item" effect="dark" content="请先选择计费开始日期" placement="top" disabled={!disableInput}>
                   <el-input
                     type="text"
-                    v-inputLimit={{ limit: Precision.Reading, type: '+', min: row.priorPeriodReadingForDisplay }}
+                    v-inputLimit={{ limit: Precision.Reading, type: '+' }}
                     value={row.currentPeriodReadingNew}
                     disabled={disableInput}
                     on-input={(val) => {
@@ -293,16 +292,18 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.tableData.some((row) => !row.feeStartDate)) return this.$message.warning('请选择计费开始日期');
-            if (this.tableData.some((row) => !row.currentPeriodReadingNew)) return this.$message.warning('请输入本期读数');
-            const loading = Loading.service({
-              lock: true,
-              text: '处理中，请稍等',
-              background: 'rgba(0, 0, 0, 0)',
-              fullscreen: true,
-            });
+            for (let i = 0; i < this.tableData.length; i++) {
+              const row = this.tableData[i];
+              if (!row.feeStartDate) {
+                return this.$message.warning('请选择计费开始日期');
+              } else if (!row.currentPeriodReadingNew) {
+                return this.$message.warning('请输入本期读数');
+              } else if (Number(row.currentPeriodReadingNew) < Number(row.priorPeriodReadingForDisplay)) {
+                return this.$message.warning('本期读数不能小于上期读数');
+              }
+            }
             try {
-              await Api.baseApi(
+              await this.updateRow?.callback(
                 this.tableData.map((row) => {
                   const {
                     amount,
@@ -349,22 +350,15 @@
                     usage,
                     usageNew,
                   };
-                }),
-                'wrapCreate2'
+                })
               );
-              setTimeout(() => {
-                this.$message.success('生成成功');
-                loading.close();
-                this.$emit('input', false);
-                this.updateRow.resolve?.();
-              }, 2000);
+              this.$emit('input', false);
             } catch (error) {
-              loading.close();
+              console.log(error);
             }
             break;
           case 'cancel':
             this.$emit('input', false);
-            this.updateRow.reject?.();
             break;
           default:
             break;
