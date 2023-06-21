@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div class="sub-descript">
-      <svg-icon name="ic_tips"></svg-icon>
+      <svg-icon name="warning"></svg-icon>
       <p v-for="(item, index) in statistData" :key="index" class="statist">
         {{ item ? item.statusText : '' }} <span>{{ item && item.total ? item.total : 0 }}</span> 封<i
           v-if="index !== statistData.length - 1"

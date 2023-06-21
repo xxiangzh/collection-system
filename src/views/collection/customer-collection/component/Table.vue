@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div class="sub-descript">
-      <svg-icon name="ic_tips"></svg-icon>
+      <svg-icon name="warning"></svg-icon>
       催收客户 <span>{{ statistData.chargeObjectsCount || 0 }}</span> 个，总欠费金额
       <span>{{ statistData.totalAmount || 0 }}</span> 元
     </div>
