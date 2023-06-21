@@ -1,7 +1,3 @@
-let vm = null;
-const sendThis = (_this) => {
-  vm = _this;
-};
 const generateRender = function (h, checked, indeterminate, disabled) {
   let result = [];
   let nameStr = 'el-checkbox__input';
@@ -13,7 +9,6 @@ const generateRender = function (h, checked, indeterminate, disabled) {
 };
 export default {
   name: 'forced',
-  sendThis,
   // 序号
   index: {
     renderHeader: (h, { column }) => {
@@ -34,28 +29,28 @@ export default {
   },
   // 多选
   checkbox: {
-    renderHeader: (h, { checked, indeterminate, disabled }) => {
+    renderHeader(h, { checked, indeterminate, disabled }) {
       return h(
         'span',
         {
           class: 'el-checkbox__input',
           on: {
             click: () => {
-              !disabled && vm.$emit('checkAllClick');
+              !disabled && this.$emit('checkAllClick');
             },
           },
         },
         generateRender(h, checked, indeterminate, disabled)
       );
     },
-    renderCell: (h, { row, checked, indeterminate, disabled }) => {
+    renderCell(h, { row, checked, indeterminate, disabled }) {
       return h(
         'span',
         {
           class: 'custom-checkbox',
           on: {
             click: () => {
-              !disabled && vm.$emit('ccheckClick', row);
+              !disabled && this.$emit('ccheckClick', row);
             },
           },
         },
