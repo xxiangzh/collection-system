@@ -15,7 +15,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
-      label-width="80px"
+      label-width="110px"
       :disabled="updateRow && updateRow.isDetail"
     >
       <template v-slot:form-isAppVisible>
@@ -135,7 +135,7 @@
       </template>
       <template v-slot:form-cyclePer>
         <el-input
-          :disabled="formData.data.cycleUnit === 'NONE'"
+          :disabled="formData.data.cycleUnit !== 'DAY'"
           type="number"
           min="1"
           class="dialog-form__select"
@@ -157,15 +157,14 @@
         </el-select>
       </template>
       <template v-slot:form-time>
-        <el-time-picker
-          is-range
+        <el-date-picker
+          type="daterange"
           v-model="formData.data.time"
-          range-separator="至"
           start-placeholder="开始时间"
           end-placeholder="结束时间"
-          value-format="HH:mm:ss"
+          value-format="yyyy-MM-dd"
         >
-        </el-time-picker>
+        </el-date-picker>
       </template>
     </elm-form>
     <template v-slot:footer v-if="!updateRow || !updateRow.isDetail">
@@ -180,6 +179,7 @@
   import addMinus from '@/components/Add-minus/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { deepClone } from '@/utils/util';
+  import { NewDATE, week, OR } from '@/enums/commonEnum';
 
   const conditionObj = {
     condition: '',
@@ -241,11 +241,13 @@
           templateList: [],
           cycleList: [],
           dateList: [],
+          orList: OR,
         },
         formData: {
           ref: null,
           data: {
-            isAppVisible: null,
+            isAppVisible: true,
+            isSyncIoc: true,
             name: '',
             collectionActionId: '',
             conditions: [],
@@ -258,7 +260,6 @@
             time: null,
           },
           rules: {
-            isAppVisible: [{ required: true, message: '请选择是否同步APP', trigger: 'change' }],
             conditions: [{ required: true, validator, trigger: 'change' }],
             collectionActionId: [{ required: true, message: '请选择催收行为', trigger: 'change' }],
           },
@@ -268,14 +269,36 @@
               value: 'name',
               type: 'input',
               required: true,
-              el: {
-                style: 'width:450px',
-              },
             },
             isAppVisible: {
               label: '同步APP',
               value: 'isAppVisible',
-              type: 'slot',
+              type: 'radio',
+              list: 'orList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              className: 'form-inline',
+              el: {
+                style: 'width: 240px',
+              },
+            },
+            isSyncIoc: {
+              label: '是否同步工单',
+              value: 'isSyncIoc',
+              type: 'radio',
+              list: 'orList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              className: 'form-inline',
+              el: {
+                style: 'width: 240px',
+              },
             },
             conditions: {
               label: '催收条件',
@@ -294,7 +317,7 @@
               required: false,
             },
             cycleDay: {
-              label: '生效日期',
+              label: '执行日期',
               value: 'cycleDay',
               type: 'select',
               list: 'dateList',
@@ -305,11 +328,11 @@
               },
               show: false,
               el: {
-                style: 'width:220px',
+                style: 'width:240px',
               },
             },
             time: {
-              label: '生效时间',
+              label: '生效期限',
               value: 'time',
               type: 'slot',
               required: true,
@@ -339,27 +362,9 @@
         this.listTypeInfo.cycleList = await useDictionary('BHCCPD');
         this.listTypeInfo.collectionActionList = await this.getSelectData({
           apiName: 'collectionActionList',
+          format: false,
         });
-        const dateList = {};
-        for (let i = 1; i <= 28; i++) {
-          dateList[i] = {
-            label: `${i}日`,
-            value: `${i}`,
-          };
-        }
-        dateList['L-2'] = {
-          label: `月底倒数第三天`,
-          value: 'L-2',
-        };
-        dateList['L-1'] = {
-          label: `月底倒数第二天`,
-          value: 'L-1',
-        };
-        dateList.L = {
-          label: `月底最后一天`,
-          value: 'L',
-        };
-        this.listTypeInfo.dateList = dateList;
+        this.listTypeInfo.dateList = this.formData.data.cycleDay === 'WEEK' ? week : NewDATE;
       },
       // 获取详情
       async getDetail() {
@@ -402,6 +407,7 @@
               this.listTypeInfo.templateList = await this.getSelectData({
                 apiName: 'templateList',
                 params: { smsType: this.formData.data.cycleUnit === 'NONE' ? 'SINGLE' : 'MORE' },
+                format: false,
               });
             } else {
               this.formData.data.templateCode = '';
@@ -409,18 +415,15 @@
             this.formData.ref.clearValidate();
             break;
           case 'cycleChange':
-            if (value === 'NONE') {
+            if (value === 'DAY') {
+              this.formData.fieldList.cyclePer.required = true;
+            } else {
               this.formData.fieldList.cyclePer.required = false;
               this.formData.data.cyclePer = '';
-            } else {
-              this.formData.fieldList.cyclePer.required = true;
             }
-            if (value === 'NONE' || value === 'DAY' || value === 'WEEK') {
-              this.formData.fieldList.cycleDay.show = false;
-              this.formData.data.cycleDay = '';
-            } else {
-              this.formData.fieldList.cycleDay.show = true;
-            }
+            this.formData.fieldList.cycleDay.show = !(value === 'NONE' || value === 'DAY');
+            this.formData.data.cycleDay = '';
+            this.listTypeInfo.dateList = value === 'WEEK' ? week : NewDATE;
             this.$nextTick(() => {
               this.formData.ref.clearValidate();
             });
@@ -428,6 +431,7 @@
               this.listTypeInfo.templateList = await this.getSelectData({
                 apiName: 'templateList',
                 params: { smsType: value === 'NONE' ? 'SINGLE' : 'MORE' },
+                format: false,
               });
               this.formData.data.templateCode = '';
             }
@@ -455,7 +459,7 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 this.disableSubmit = true;
-                const { conditions, time, ...rest } = this.formData.data;
+                const { conditions, time, cyclePer, cycleUnit, ...rest } = this.formData.data;
                 const arr = conditions.map((item) => {
                   const { compareList, valueList, conditionValue, ...rst } = item;
                   return {
@@ -468,6 +472,7 @@
                   startTime: time[0],
                   endTime: time[1],
                   conditions: arr,
+                  cyclePer: cycleUnit !== 'NONE' || cycleUnit !== 'DAY' ? 1 : cyclePer,
                 };
                 try {
                   // 修改
@@ -532,7 +537,7 @@
     margin-bottom: 0;
   }
   .dialog-form__select {
-    width: 220px;
+    width: 240px;
     @extend .mr-10;
   }
   .dialog-form__select-long {
@@ -540,5 +545,8 @@
   }
   .mr-10 {
     margin-right: 10px;
+  }
+  ::v-deep .form-inline {
+    display: inline-block;
   }
 </style>

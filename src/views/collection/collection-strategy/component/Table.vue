@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div class="sub-descript">
-      <svg-icon name="ic_tips"></svg-icon>
+      <svg-icon name="warning"></svg-icon>
       已启用的催收策略 <span>{{ statistData.enabledCount }}</span> 条，已禁用的催收策略
       <span>{{ statistData.disabledCount }}</span> 条，未启用的催收策略 <span>{{ statistData.noneCount }}</span> 条
     </div>
