@@ -37,6 +37,7 @@ const urls = Object.assign(
       'collection-strategy': 'urge/collectionRule/delete',
       'customer-collection': 'urge/receivableObject/setLawing',
       'sms-combination': 'urge/smsCombine/delete',
+      'sms-blacklist': 'urge/smsexclude/remove',
     },
     idc
   )

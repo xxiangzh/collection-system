@@ -58,4 +58,13 @@ export default {
       );
     },
   },
+  // 单选
+  radio: {
+    renderHeader(h) {
+      return h('span');
+    },
+    renderCell(h) {
+      return h('span');
+    },
+  },
 };

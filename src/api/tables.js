@@ -76,6 +76,7 @@ const urls = Object.assign(
       'customer-collection': 'urge/receivableObject/load',
       'letters-manage': 'urge/collectionLetter/page',
       'sms-combination': 'urge/smsCombine/page',
+      'sms-blacklist': 'urge/smsexclude/get',
     },
     idc
   )

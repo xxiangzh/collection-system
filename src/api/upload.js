@@ -11,14 +11,25 @@ import { prefixUrlsObj } from '@/utils/util';
 
 const { base, idc } = service;
 
-const uploadUrls = {
-  'config-basic-config': 'fee/product/upload',
-  'receivable-meter-house': 'meter/house/reading/import',
-  'receivable-detail-basic': 'receivable/import/initial',
-  'receivable-adjust': 'receivable/adjust/upload',
-  'penal-batch-adjust': 'penal/batchadjustbyimport',
-  'customer-collection': 'receivable/import/initial',
-};
+const uploadUrls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/product/upload',
+      'receivable-meter-house': 'meter/house/reading/import',
+      'receivable-detail-basic': 'receivable/import/initial',
+      'receivable-adjust': 'receivable/adjust/upload',
+      'penal-batch-adjust': 'penal/batchadjustbyimport',
+      'customer-collection': 'receivable/import/initial',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'sms-blacklist': 'urge/smsexclude/import',
+    },
+    idc
+  )
+);
 
 const exportUrls = Object.assign(
   prefixUrlsObj(
@@ -49,19 +60,30 @@ const exportUrls = Object.assign(
   )
 );
 
-const exportTemplateUrls = {
-  'config-basic-config': 'fee/product/export/template',
-  'receivable-meter-house': 'meter/house/reading/export/template',
-  'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
-  'receivable-adjust': 'receivable/adjust/export/template',
-  'customer-collection': 'receivable/export/initial/template',
-};
+const exportTemplateUrls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/product/export/template',
+      'receivable-meter-house': 'meter/house/reading/export/template',
+      'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
+      'receivable-adjust': 'receivable/adjust/export/template',
+      'customer-collection': 'receivable/export/initial/template',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'sms-blacklist': '/urge/smsexclude/template',
+    },
+    idc
+  )
+);
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
 export default {
   upload(data, type) {
     return request({
-      url: `${base}/${uploadUrls[type]}`,
+      url: `${uploadUrls[type]}`,
       method: 'post',
       data,
       dataType: 'formData',
@@ -78,7 +100,7 @@ export default {
   },
   exportTemplate(data, type) {
     return request({
-      url: `${base}/${exportTemplateUrls[type]}`,
+      url: `${exportTemplateUrls[type]}`,
       method: 'post',
       data,
       responseType: 'blob',
