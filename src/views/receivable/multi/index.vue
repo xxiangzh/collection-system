@@ -32,6 +32,8 @@
     <!-- 批量反冲 -->
     <DialogRecoil :dialogData="dialogRecoilData" v-model="dialogRecoilData.show" v-if="dialogRecoilData.show" />
     <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
+    <!-- 批量生成应收 -->
+    <DialogBatch :dialogData="dialogBatchData" v-model="dialogBatchData.show" v-if="dialogBatchData.show" />
   </div>
 </template>
 
@@ -46,6 +48,7 @@
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import DialogPrint from './component/DialogPrint.vue';
   import DialogRecoil from './component/DialogRecoil.vue';
+  import DialogBatch from './component/DialogBatch.vue';
   import { useProject } from '@/hooks/event/useProject';
 
   export default {
@@ -60,6 +63,7 @@
       DialogBeforehandRec,
       DialogPrint,
       DialogRecoil,
+      DialogBatch,
     },
     data() {
       const dialogOBJ = {};
@@ -71,6 +75,7 @@
         'dialogBeforehandRecData',
         'dialogPrintData',
         'dialogRecoilData',
+        'dialogBatchData',
       ].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
@@ -150,6 +155,14 @@
             break;
           case 'mergePrint':
             this.dialogMergePrintShow = true;
+            break;
+          case 'handleRec':
+            this.dialogBatchData = {
+              type,
+              show: true,
+              data: { ...useProject() },
+              title: '手动生成应收',
+            };
             break;
           default:
             break;
