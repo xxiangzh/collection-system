@@ -473,6 +473,7 @@
                   endTime: time[1],
                   conditions: arr,
                   cyclePer: cycleUnit !== 'NONE' || cycleUnit !== 'DAY' ? 1 : cyclePer,
+                  cycleUnit,
                 };
                 try {
                   // 修改

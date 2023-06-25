@@ -219,6 +219,7 @@
       // this.listTypeInfo.reduceTypeList = await useDictionary('IDCDTN');
       this.listTypeInfo.categoryTypeList = await this.getSelectData({
         apiName: 'categoryList',
+        format: false,
         params: {},
       });
       if (this.updateRow) {
