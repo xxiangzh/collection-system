@@ -53,6 +53,7 @@ const urls = Object.assign(
       'collection-strategy': 'urge/collectionRule/update',
       'letters-manage': 'urge/collectionLetter/update',
       'sms-combination': 'urge/smsCombine/update',
+      'sms-blacklist': 'urge/smsexclude/modify',
     },
     idc
   )

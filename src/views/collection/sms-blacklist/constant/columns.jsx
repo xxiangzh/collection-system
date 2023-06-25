@@ -12,6 +12,9 @@ export const COLUMNS = [
     label: '物业项目',
     prop: 'projectName',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.projectName || '-'}</span>;
+    },
   },
   {
     label: '楼栋单元房间号',
@@ -19,23 +22,24 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return (
-        <span>
-          {row.buildingName}
-          {row.roomNo}
-        </span>
-      );
+      return <span>{`${row.buildingName || ''}${row.roomNo || ''}` || '-'}</span>;
     },
   },
   {
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.customerName || '-'}</span>;
+    },
   },
   {
     label: '业主名称',
     prop: 'ownerName',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.ownerName || '-'}</span>;
+    },
   },
   {
     label: '手机号',

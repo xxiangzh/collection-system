@@ -18,7 +18,7 @@
         label-width="120px"
       >
         <template slot="form-customerId">
-          <div @click.capture.stop="handleClick('customerId')">
+          <div @click.capture.stop="formData.data.targetFlag && handleClick('customerId')">
             <el-select
               v-model="formData.data.customerId"
               placeholder="请选择客户"
@@ -52,6 +52,7 @@
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
   import DialogCustomerSelect from './DialogCustomerSelect.vue';
+  import { isValidPhone } from '@/utils/validate';
 
   export default {
     name: 'DialogForm',
@@ -95,6 +96,19 @@
                 },
               },
             ],
+            mobile: [
+              {
+                message: '请输入正确的手机号多个用逗号(,)隔开',
+                validator: (rule, value, callback) => {
+                  if (value && value.split(',').some((v) => !isValidPhone(v))) {
+                    callback(rule.message);
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: 'blur',
+              },
+            ],
           },
           btnList: [],
           fieldList: [
@@ -133,7 +147,7 @@
               required: true,
               el: {
                 clearable: true,
-                placeholder: '请输入手机号多个用逗号(，)隔开',
+                placeholder: '请输入手机号多个用逗号(,)隔开',
               },
             },
             {
@@ -172,6 +186,10 @@
           ...this.formData.data,
           ...this.updateRow,
         };
+        if (this.formData.data.targetFlag) {
+          this.listTypeInfo.customerList = [{ ...this.updateRow }];
+          this.formData.data.fullName = `${this.updateRow.buildingName || ''}${this.updateRow.roomNo || ''}`;
+        }
       }
       this.handleEvent('targetFlag', this.formData.data.targetFlag);
     },
@@ -183,8 +201,17 @@
           case 'targetFlag':
             if (!val) {
               this.formData.ref?.validateField('customerId');
-              const { targetFlag, mobile, comment } = this.formData.data;
-              this.formData.data = { targetFlag, mobile, comment };
+              this.formData.data = {
+                ...this.formData.data,
+                projectId: '',
+                chargeObjectId: '',
+                chargeObjectType: '',
+                customerId: '',
+                customerType: '',
+                customerName: '',
+                projectName: '',
+                fullName: '',
+              };
             }
             break;
           default:
