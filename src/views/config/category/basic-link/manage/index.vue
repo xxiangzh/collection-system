@@ -436,8 +436,9 @@
       async switchSettlement(productList, effectEndDate, callback) {
         const productRelationIdList = [];
         productList.forEach((i) => {
-          // 能耗类并且原来是生效的并且修改后的结束时间是过期时间才需要切换结算
+          // 收费规则ID不为 5 并且是能耗类并且原来是生效的并且修改后的结束时间是过期时间才需要切换结算
           if (
+            i.feeRuleId !== '5' &&
             i.isEnergy &&
             i.isEnable &&
             effectEndDate &&
