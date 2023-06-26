@@ -62,11 +62,12 @@
                     buttonText={row.isEnabled ? '禁用' : '启用'}
                     uniqueId={$index}
                     {...this.directives.enable}
+                    disabled={!row.permission}
                     on-confirm={() => this.$emit('action', 'enable', row)}
                   />
                   <el-button
                     type="text"
-                    disabled={row.isEnabled}
+                    disabled={!row.permission || (row.permission && row.isEnabled)}
                     {...this.directives.update}
                     on-click={() => this.$emit('action', 'edit', row)}
                   >
@@ -74,7 +75,7 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={!row.isEnabled}
+                    disabled={!row.permission || (row.permission && !row.isEnabled)}
                     {...this.directives.assign}
                     on-click={() => this.$emit('action', 'distribute', row)}
                   >
@@ -107,7 +108,11 @@
                       <el-dropdown-item command="updateLogs" {...this.directives.updateLog}>
                         修改日志
                       </el-dropdown-item>
-                      <el-dropdown-item command="del" disabled={row.isEnabled} {...this.directives.delete}>
+                      <el-dropdown-item
+                        command="del"
+                        disabled={!row.permission || (row.permission && row.isEnabled)}
+                        {...this.directives.delete}
+                      >
                         删除
                       </el-dropdown-item>
                     </el-dropdown-menu>
