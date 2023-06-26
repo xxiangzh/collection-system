@@ -99,6 +99,7 @@
         this.isLoading = true;
         this.tableData = await this.getSelectData({
           apiName: 'projectList',
+          format: false,
           params: { name },
         });
         this.isLoading = false;

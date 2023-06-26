@@ -302,6 +302,7 @@
       // this.listTypeInfo.reduceTypeList = await useDictionary('IDCDTN');
       this.listTypeInfo.templateList = await this.getSelectData({
         apiName: 'templateList',
+        format: false,
         params: { smsType: 'SINGLE' },
       });
       if (this.updateRow?.isEdit) {
