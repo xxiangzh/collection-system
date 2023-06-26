@@ -40,7 +40,7 @@
       return {
         dialogVisible: true,
         loading: false,
-        projectList: {},
+        allProjectList: {},
         transferSelectData: [],
         transferData: [],
         applyProjects: [],
@@ -51,13 +51,23 @@
         useProjectList(),
         applyProjectList({ id: this.updateRow.id }),
       ]);
-      this.projectList = projectList;
-      this.transferData = Object.values(this.projectList).map((item) => ({
+      // 当前租户可选项目
+      this.transferData = Object.values(projectList).map((item) => ({
         key: item.value,
         label: item.label,
       }));
-      this.transferSelectData = transferSelectData.map((item) => item.projectId);
+      // 已选项目
+      const applyObjs = {};
+      this.transferSelectData = transferSelectData.map((item) => {
+        applyObjs[item.projectId] = {
+          value: item.projectId,
+          label: item.projectName,
+        };
+        return item.projectId;
+      });
       this.applyProjects = transferSelectData;
+      // 所有项目集合包括 当前租户可选项目 与 已选项目
+      this.allProjectList = { ...projectList, ...applyObjs };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -65,8 +75,8 @@
       transferChange(arr) {
         this.applyProjects = arr.map((item) => {
           return {
-            projectId: this.projectList[item].value,
-            projectName: this.projectList[item].label,
+            projectId: this.allProjectList[item].value,
+            projectName: this.allProjectList[item].label,
           };
         });
       },
