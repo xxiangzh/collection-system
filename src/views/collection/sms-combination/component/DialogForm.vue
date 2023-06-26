@@ -179,7 +179,7 @@
                   placeholder="请选择短信发送日期"
                   class="dialog-form__input"
                 >
-                  <el-option v-for="item in listTypeInfo.reduceRule" :key="item.value" :label="item.label" :value="item.value" />
+                  <el-option v-for="item in listTypeInfo.reduceRule" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
               <el-form-item
@@ -412,10 +412,12 @@
         this.formData.data.templateList.push(deepClone(templateObj));
       }
 
-      this.listTypeInfo.reduceRule = await this.getSelectData({
+      const { rules } = await this.getSelectData({
         apiName: 'reduceRule',
+        format: false,
         params: {},
       });
+      this.listTypeInfo.reduceRule = rules;
     },
     methods: {
       ...mapActions('saves', ['saveData']),
