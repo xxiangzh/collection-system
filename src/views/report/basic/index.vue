@@ -40,6 +40,7 @@
   import { setFineToken } from '@/utils/auth';
   import { DOMAIN_NAME } from './constant/list.jsx';
   import Api from './service/api';
+  import { findValueOfSR, getIsSRConnected } from './SR';
 
   export default {
     data() {
@@ -55,16 +56,16 @@
       async handleNodeClick(data) {
         if (data?.value) {
           await this.simulateLogin();
+          // 如果有 SR 新链接那么就判断一下是否通 通就用新链接不通则还是原来链接
+          let valueOfSR = findValueOfSR(data.code);
+          if (valueOfSR && !(await getIsSRConnected())) {
+            valueOfSR = '';
+          }
           this.iframeTitle = data.label;
-          this.iframeUrl = `${DOMAIN_NAME}${data.value}`;
+          this.iframeUrl = `${DOMAIN_NAME}${valueOfSR || data.value}`;
           this.currentId = data.id;
         }
         this.$refs.listTree.setCurrentKey(this.currentId);
-        try {
-          this.getIsNewConnected();
-        } catch (error) {
-          console.log(error);
-        }
       },
       async simulateLogin() {
         // 请求获取登录信息，并跨域请求模拟登录
@@ -89,25 +90,6 @@
           this.$message.error('超时或服务器其他错误');
         }
       },
-      // 放测试环境试下接口
-      async getIsNewConnected() {
-        if (!['localhost', 'test'].includes(import.meta.env.VITE_MODE_API_KEY)) return;
-        const getUrl = () => {
-          switch (import.meta.env.VITE_MODE_API_KEY) {
-            case 'localhost':
-              return 'http://192.168.18.104:8091/api';
-            default:
-              return 'http://120.78.178.167:8090/api';
-          }
-        };
-        const res = await jsonp(getUrl(), {
-          timeout: 5000,
-          jsonpCallbackFunction: 'jsonp_report_api',
-        });
-        const flag = await res.json();
-        console.log(flag);
-        return flag;
-      },
     },
     async mounted() {
       const _list = this.$store.state.menu.fullMenuData
@@ -127,6 +109,7 @@
                   value: it.path,
                   label: it.meta.title,
                   isHidden: it.meta.isHidden,
+                  code: it.code,
                 };
               }),
           };
