@@ -165,7 +165,7 @@
               <el-form-item
                 v-if="row.isReduce"
                 label="减免策略"
-                :prop="`templateList.${index}.collection_id`"
+                :prop="`templateList.${index}.collectionId`"
                 :rules="{
                   required: true,
                   message: '请选择减免策略',
@@ -174,9 +174,9 @@
               >
                 <el-select
                   :disabled="isDetail"
-                  v-model="row.collection_id"
+                  v-model="row.collectionId"
                   filterable
-                  placeholder="请选择短信发送日期"
+                  placeholder="请选择减免策略"
                   class="dialog-form__input"
                 >
                   <el-option v-for="item in listTypeInfo.reduceRule" :key="item.id" :label="item.name" :value="item.id" />
@@ -265,7 +265,7 @@
     isReduce: false,
     expireDate: '',
     linkValidity: undefined,
-    collection_id: '',
+    collectionId: '',
     // baseReduceAmount: undefined,
     // baseReduceRatio: undefined,
     // penalReduceAmount: undefined,
