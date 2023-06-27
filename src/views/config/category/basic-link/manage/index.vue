@@ -152,16 +152,7 @@
             prop: 'magnification',
             width: 90,
             render: (h, { row }) => {
-              return row._isEdit && row.isEnergy ? (
-                <el-input-number
-                  size="mini"
-                  controls={false}
-                  v-model={row.magnification}
-                  style={{ width: '100%' }}
-                ></el-input-number>
-              ) : (
-                <span>{row.magnification || '-'}</span>
-              );
+              return <span>{row.magnification || '-'}</span>;
             },
           },
           {
