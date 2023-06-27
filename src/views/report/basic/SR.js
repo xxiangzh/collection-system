@@ -49,6 +49,8 @@ const SRList = [
 ];
 
 export function findValueOfSR(code) {
+  // 只有测试和生产环境可以用 SR 新链接
+  if (!['localhost', 'test', 'production'].includes(import.meta.env.VITE_MODE_API_KEY)) return;
   let value;
   SRList.find((item) =>
     item.children?.find((cItem) => {
