@@ -477,4 +477,12 @@ export default {
       data,
     });
   },
+  // 消息模板
+  messageList(data) {
+    return request({
+      url: `${idc}/urge/smsCombine/gettemplatelist`,
+      method: 'post',
+      data,
+    });
+  },
 };

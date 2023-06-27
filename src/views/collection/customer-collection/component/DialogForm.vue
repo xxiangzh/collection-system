@@ -257,8 +257,8 @@
               list: 'templateList',
               required: true,
               defaultProps: {
-                label: 'name',
-                value: 'code',
+                label: 'templateId',
+                value: 'templateCode',
               },
               el: {
                 clearable: true,
@@ -301,9 +301,8 @@
     async created() {
       // this.listTypeInfo.reduceTypeList = await useDictionary('IDCDTN');
       this.listTypeInfo.templateList = await this.getSelectData({
-        apiName: 'templateList',
+        apiName: 'messageList',
         format: false,
-        params: { smsType: 'SINGLE' },
       });
       if (this.updateRow?.isEdit) {
         this.formData.data = { ...this.updateRow, mobile: this.updateRow.customerMobile };
