@@ -143,7 +143,7 @@
                 }"
                 style="width: 55%"
               >
-                <el-radio-group v-model="row.isRestrict" disabled>
+                <el-radio-group v-model="row.isRestrict" :disabled="isDetail">
                   <el-radio :label="true">是</el-radio>
                   <el-radio :label="false">否</el-radio>
                 </el-radio-group>
