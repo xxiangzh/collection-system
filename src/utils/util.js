@@ -543,9 +543,7 @@ export function findFirstTarget(source, target) {
   };
   getPath(source);
   const path = allPathList.find((item) => {
-    return target.some((t) => {
-      return item.indexOf(t) !== -1;
-    });
+    return target.some((t) => item === t);
   });
   return path || '/error-page/404';
 }
@@ -575,4 +573,14 @@ export async function loadingFun(beforeFun, afterFun, time = 3000, showTip = tru
   } catch (error) {
     loading.close();
   }
+}
+
+export function prefixUrlsObj(target, prefix) {
+  for (const key in target) {
+    if (Object.hasOwnProperty.call(target, key)) {
+      const url = target[key];
+      target[key] = prefix + (prefix.endsWith('/') || url.startsWith('/') ? '' : '/') + url;
+    }
+  }
+  return target;
 }

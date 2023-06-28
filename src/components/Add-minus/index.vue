@@ -1,10 +1,10 @@
 <template>
-  <transition-group name="fade-transform" tag="div" :class="['add-minus', className]">
+  <transition-group :name="value.length > 1 ? 'fade-transform' : ''" tag="div" :class="['add-minus', className]">
     <div v-for="(item, index) in value" :key="maxLength + index">
       <div class="add-minus--item" :style="{ 'margin-bottom': marginBottom }">
-        <div class="add-minus--item-top" :style="{ 'align-items': alignItems }">
+        <div class="add-minus--item-top" :style="{ 'align-items': alignItems, position: 'relative' }">
           <slot v-if="index < maxLength" v-bind="{ row: item, index: index }"></slot>
-          <div class="icons">
+          <div class="icons" v-if="btnStyle === 'icon' && !hideBtn" :style="btnStyleObj">
             <i
               v-if="index !== value.length - 1 || index > 0"
               @click="handleRemove(index)"
@@ -27,6 +27,19 @@
               :class="{ disabled: disabled || maxLength <= value.length }"
             >
             </i>
+          </div>
+          <div v-if="btnStyle === 'text' && !hideBtn" :style="btnStyleObj">
+            <el-button
+              v-show="index !== value.length - 1 || index > 0"
+              type="text"
+              icon="el-icon-delete"
+              style="color: #999999"
+              @click="handleRemove(index)"
+              >删除</el-button
+            >
+            <el-button v-show="index === value.length - 1" type="text" icon="el-icon-plus" @click="handleAdd(index)"
+              >添加</el-button
+            >
           </div>
         </div>
         <slot v-if="index < maxLength" v-bind="{ row: item, index: index }" name="below"></slot>
@@ -77,6 +90,13 @@
         type: String,
         default: 'isEdit',
       },
+      btnStyle: {
+        type: String,
+        default: 'icon',
+      },
+      btnStyleObj: {
+        type: Object,
+      },
       addStyles: {
         type: Object,
         default: () => {
@@ -92,6 +112,10 @@
             color: '#f55023',
           };
         },
+      },
+      hideBtn: {
+        type: Boolean,
+        default: false,
       },
     },
     methods: {
@@ -110,21 +134,19 @@
 
 <style lang="scss">
   .add-minus {
+    > div:last-child {
+      .add-minus--item {
+        margin-bottom: 0px !important;
+      }
+    }
     &--item {
       margin-bottom: 10px;
       .el-form-item {
         margin-bottom: 0px;
       }
-      &-top {
-        position: relative;
-      }
       &-top,
       .icons {
         display: flex;
-      }
-      .icons {
-        position: absolute;
-        left: 100%;
       }
     }
     .disabled {

@@ -37,6 +37,18 @@
  *  CHBZTP 业务类型
  *  TAXCODE 税收分类编码
  *  TAXPOINT 发票税点
+ * CLTCD 催收条件
+ * CDOPT 催收条件操作符
+ * CNOPT 催收条件连接符
+ * CLTBEH 催收行为
+ * BHCCPD 催收行为周期
+ * PTRSN 条件值
+ * OWRS 条件值
+ * RERS 条件值
+ * LETTP 函件类型
+ * UPLOAD 附件类型
+ * IDCDTN 减免方式
+ * CHRGCG 收费分类
  */
 export default {
   CHRGTP: {
@@ -299,6 +311,66 @@ export default {
   MONEYUNIT: {
     commit: 'SET_MONEYUNIT_ENUMS',
     state: 'moneyunitEnums',
+    option: {},
+  },
+  CLTCD: {
+    commit: 'SET_COLLECT_CONDITION',
+    state: 'collectCondition',
+    option: {},
+  },
+  CDOPT: {
+    commit: 'SET_COMPARE_CONDITION',
+    state: 'compareCondition',
+    option: {},
+  },
+  CNOPT: {
+    commit: 'SET_CONNECT_CONDITION',
+    state: 'connectCondition',
+    option: {},
+  },
+  CLTBEH: {
+    commit: 'SET_COLLECT_BEHAVIOR',
+    state: 'collectBehavior',
+    option: {},
+  },
+  BHCCPD: {
+    commit: 'SET_COLLECT_CONDITION',
+    state: 'collectCondition',
+    option: {},
+  },
+  PTRSN: {
+    commit: 'SET_PROPERTY_CONDITION',
+    state: 'propertyCondition',
+    option: {},
+  },
+  OWRS: {
+    commit: 'SET_OWNER_CONDITION',
+    state: 'ownerCondition',
+    option: {},
+  },
+  RERS: {
+    commit: 'SET_LAND_CONDITION',
+    state: 'landCondition',
+    option: {},
+  },
+  LETTP: {
+    commit: 'SET_LETTP_TYPE',
+    state: 'letterType',
+    option: {},
+  },
+  UPLOAD: {
+    commit: 'SET_UPLOAD_TYPE',
+    state: 'fileType',
+    option: {},
+  },
+  CHRGCG: {
+    commit: 'SET_CATEGORY_TYPE',
+    state: 'chargeType',
+    option: {},
+  },
+  IDCDTN: {
+    commit: 'SET_REDUCT_TYPE',
+    state: 'reductType',
     option: {},
   },
 };

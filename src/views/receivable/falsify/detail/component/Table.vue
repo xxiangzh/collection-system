@@ -8,34 +8,21 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :row-key="rowKey"
       :max-height="tableHeight"
       @pageChange="getTableList"
-      @selection-change="selectChange"
     />
   </div>
 </template>
 
 <script lang="jsx">
-  import { mapActions, mapState } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common.js';
   import columnsObj from '../constant/columns';
+  import tableSelectMixins from '@/mixins/tableSelectMixins';
 
   export default {
     name: 'PageTable',
+    mixins: [tableSelectMixins],
     computed: {
-      ...mapState({
-        total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
-        isLoading: (state) => state.common.isLoading,
-      }),
-      params: {
-        get() {
-          return this.$store.state.common.tableQuery;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
-        },
-      },
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
       },
@@ -43,19 +30,29 @@
     data() {
       return {
         columns: columnsObj.COLUMNS,
+        rowKey: 'penalCode',
       };
     },
     mounted() {
       columnsObj.sendThis(this);
     },
+    watch: {
+      selectArr(selection) {
+        this.selectChange(selection);
+      },
+    },
     methods: {
-      ...mapActions('table', ['getTableData']),
       getTableList() {
-        this.getTableData();
+        if (this.pageDiy.rowCheckboxDisabled) {
+          this.pageChange();
+        } else {
+          this.getTableData();
+          this.reset();
+        }
       },
       selectChange(selection) {
         const params = {};
-        if (selection.length === this.total) {
+        if (this.checkedAll) {
           params.isFullExport = true;
           params.isFullReduction = true;
           params.exportSearchCondition = this.$store.state.common.keywords;
@@ -65,8 +62,16 @@
           params.penalIdList = selection.map((item) => item.penalId);
           params.penalCodeList = selection.map((item) => item.penalCode);
         }
-        params.isSelected = selection.length > 0;
+        params.isSelected = selection.length > 0 || this.checkedAll;
         this.$emit('action', 'checked', params);
+      },
+      pageDiySelectAll() {
+        this.pageDiy.rowCheckboxDisabled = true;
+        this.pageDiy.allCheckboxDisabled = true;
+      },
+      pageDiyReset() {
+        this.pageDiy.rowCheckboxDisabled = false;
+        this.pageDiy.allCheckboxDisabled = false;
       },
     },
   };

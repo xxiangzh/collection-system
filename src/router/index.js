@@ -9,6 +9,7 @@ import config from './modules/config';
 import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
+import collection from './modules/collection';
 
 Vue.use(VueRouter);
 // 路由导航冗余报错（路由重复）
@@ -35,6 +36,7 @@ const defaultRoute = {
     ...contract,
     ...config,
     ...report,
+    ...collection,
     ...errorPage,
     ...debtReward,
   ],
@@ -42,6 +44,15 @@ const defaultRoute = {
 
 const routes = [
   defaultRoute,
+  {
+    name: 'templateIdc',
+    path: '/template-idc/index',
+    component: () => import('@/views/template/index.vue'),
+    meta: {
+      isHidden: true,
+      title: '模板',
+    },
+  },
   {
     // 此路由勿删，提供后端调用node接口使用
     name: 'template',

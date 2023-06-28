@@ -5,13 +5,15 @@ import { SET_QUERY } from '@/store/mutation-types/common.js';
 // 使用时在页面 data 中定义 rowKey，
 // 使用时需要去掉页面的 tableData，避免重写（因为需要携带 CHECKED 才可以勾选）
 // tableData 如需补充其他参数，在页面中重写，子项需携带 CHECKED
+// table标签上的pageChange方法改成 pageChange，需要重写时记得带上 selectByStatus 方法
 
 export default {
   computed: {
     ...mapState({
       total: (state) => state.table.total,
       tableData: (state) => state.table.tableData.map(i => ({ ...i, CHECKED: false })),
-      keywords: (state) => state.common.keywords
+      keywords: (state) => state.common.keywords,
+      isLoading: (state) => state.common.isLoading,
     }),
     params: {
       get() {
@@ -24,12 +26,12 @@ export default {
     // 分页全选checkbox的不确定状态
     indeterminatePage() {
       const len = this.tableData.filter(i => i.CHECKED).length
-      return !(len === 0 || len === Math.min(this.total, this.params.pageSize))
+      return !(len === 0 || len === Math.min(this.total, this.tableData.length))
     },
     // 分页全选checkbox状态
     checkedAllPage() {
       const len = this.tableData.filter(i => i.CHECKED).length
-      return this.total > 0 && len === Math.min(this.total, this.params.pageSize)
+      return this.total > 0 && len === Math.min(this.total, this.tableData.length)
     }
   },
   data() {
@@ -38,6 +40,12 @@ export default {
       checkedAll: false,  // 所有全选checkbox状态
       selectArr: [],  // 记录勾选数据
       exceptArr: [],  // 记录非勾选数据
+
+      /* 页面定制项默认，在页面上重写 */
+      pageDiy: {
+        rowCheckboxDisabled: false,
+        allCheckboxDisabled: false,
+      }
     };
   },
   created() {
@@ -48,6 +56,7 @@ export default {
         fixed: 'left',
         render: (h, { row }) =>
           <el-checkbox
+            disabled={this.pageDiy.rowCheckboxDisabled}
             value={row.CHECKED}
             onChange={() => {
               row.CHECKED = !row.CHECKED
@@ -57,6 +66,7 @@ export default {
         renderHeader: (h) => 
           <div style="display: flex">
             <el-checkbox
+              disabled={this.pageDiy.allCheckboxDisabled}
               style="margin: 0"
               value={this.checkedAllPage}
               indeterminate={this.indeterminatePage}
@@ -70,6 +80,7 @@ export default {
                       this.checkedAll = true
                       this.arrReset()
                       this.selectByStatus()
+                      this.pageDiySelectAll()
                     }}>全选所有分页</div>
                   </el-dropdown-item>
                   <el-dropdown-item>
@@ -77,6 +88,7 @@ export default {
                       this.checkedAll = false
                       this.arrReset()
                       this.selectByStatus()
+                      this.pageDiyReset()
                     }}>清空所有</div>
                   </el-dropdown-item>
                 </el-dropdown-menu>
@@ -94,6 +106,11 @@ export default {
     },
   },
   methods: {
+    /* 页面定制项默认，在页面上重写 */
+    pageDiySelectAll() {},
+    pageDiyReset() {},
+
+    /* 页面方法 */
     ...mapActions('table', ['getTableData']),
     // 分页操作时保持勾选状态
     async pageChange() {

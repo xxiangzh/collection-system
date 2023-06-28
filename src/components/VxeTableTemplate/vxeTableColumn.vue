@@ -87,8 +87,8 @@
             return;
           }
           if (this.innerData.type) {
-            this.innerData.renderHeader = this.innerData.renderHeader || forced[this.innerData.type]?.renderHeader;
-            this.innerData.render = this.innerData.render || forced[this.innerData.type]?.renderCell;
+            this.innerData.renderHeader = this.innerData.renderHeader || forced[this.innerData.type]?.renderHeader.bind(this);
+            this.innerData.render = this.innerData.render || forced[this.innerData.type]?.renderCell.bind(this);
             return;
           }
           if (!val.render) {
@@ -104,9 +104,7 @@
     components: {
       RowRender,
     },
-    mounted() {
-      forced.sendThis(this);
-    },
+    mounted() {},
   };
 </script>
 

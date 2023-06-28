@@ -18,6 +18,8 @@
       :footer-method="footerMethod"
       show-overflow="tooltip"
       show-footer-overflow="tooltip"
+      :radio-config="radioConfig"
+      @radio-change="$emit('radioChange', $event)"
     >
       <slot name="top"></slot>
       <template v-for="item in tableColumns">
@@ -26,7 +28,7 @@
             <row-render :scope="{ row }" :render="item.render"></row-render>
           </template>
         </vxe-column>
-        <vxe-column v-if="item.type === 'seq'" type="seq" title=" " :key="item.type" width="50"></vxe-column>
+        <vxe-column v-if="item.type === 'seq'" type="seq" :title="item.title || ' '" :key="item.type" width="50"></vxe-column>
         <!-- else -->
         <vxe-table-column
           v-else
@@ -49,8 +51,8 @@
           :current-page.sync="tablePage.pageNo"
           :page-size="tablePage.pageSize"
           :page-sizes="GLOBAL.pageSizes"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="total"
+          :layout="pageLayout"
+          :total="totalNum"
         />
       </div>
     </div>
@@ -114,6 +116,12 @@
         type: Object,
         default: () => ({}),
       },
+      total: Number,
+      pageLayout: {
+        type: String,
+        default: 'total, sizes, prev, pager, next, jumper',
+      },
+      radioConfig: Object,
     },
     components: {
       VxeTableColumn,
@@ -126,16 +134,19 @@
           pageNo: 1,
           pageSize: 100,
         },
-        total: 0,
         scrollFlag: false,
         defaultMaxHeight: 0,
         sectionArr: [],
       };
     },
+    computed: {
+      totalNum() {
+        return this.total || this.vxeData.length;
+      },
+    },
     watch: {
       tableData(val) {
         this.vxeData = [...val];
-        this.total = val.length;
         this.maxHeight ? (this.defaultMaxHeight = this.maxHeight) : this.calcMaxHeight();
       },
       pageData: {

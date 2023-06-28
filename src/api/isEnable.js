@@ -1,0 +1,34 @@
+/*
+ * @Author: LenGxin
+ * @Date: 2021-08-04 11:53:25
+ * @Last Modified by: LenGxin
+ * @Last Modified time: 2021-08-13 10:07:00
+ * @Description: 启用禁用、注销、上下线等改变状态的模块
+ */
+
+import request from 'configs/fetch';
+import { service } from 'configs/baseUrl';
+import { prefixUrlsObj } from '@/utils/util';
+
+const { idc } = service;
+
+const urls = Object.assign(
+  prefixUrlsObj(
+    {
+      'collection-reduction': 'urge/reduceRule/enable',
+      'collection-strategy': 'urge/collectionRule/enable',
+      'sms-combination': 'urge/smsCombine/enable',
+    },
+    idc
+  )
+);
+
+export default {
+  enable(data, type) {
+    return request({
+      url: `${urls[type]}`,
+      method: 'post',
+      data,
+    });
+  },
+};

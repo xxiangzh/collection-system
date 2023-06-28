@@ -7,36 +7,52 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import { prefixUrlsObj } from '@/utils/util';
 
-const { base } = service;
+const { base, idc } = service;
 
-const urls = {
-  'config-basic-config': 'fee/category/save',
-  'config-receivable-date': 'receivable/config/save',
-  'share-rule': 'shareRule/save',
-  'config-collection-org': 'config/collection/config/save',
-  'config-collection-merchant': 'config/collection/config/save',
-  'config-charge-set': 'config/charge/config/save',
-  'config-sporadic-config-category': 'fee/category/save',
-  'config-sporadic-config-product': 'cal/fee/odd/product/save',
-  'config-sporadic-valuation': 'cal/fee/odd/rule/save',
-  'config-charge-account': 'config/charge/account/save',
-  'config-charge-code': 'config/charge/code/save',
-  'config-charge-monthclose': 'config/charge/monthclose/save',
-  'charge-receipt-seal': 'chr/receipt/seal/save',
-  'config-receivable-template': 'tpl/add',
-  'config-news-push': 'noticePolicy/add',
-  'charge-collection-sign': 'chr/collectioncontract/sign',
-  'config-penalty': 'penalConfig/save',
-  'config-payment-methods': 'config/charge/org/custom/save',
-  'receivable-meter-house': 'meter/house/reading/save',
-  'config-charge-schedule': 'config/charge/bill/save',
-};
+const urls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/category/save',
+      'config-receivable-date': 'receivable/config/save',
+      'share-rule': 'shareRule/save',
+      'config-collection-org': 'config/collection/config/save',
+      'config-collection-merchant': 'config/collection/config/save',
+      'config-charge-set': 'config/charge/config/save',
+      'config-sporadic-config-category': 'fee/category/save',
+      'config-sporadic-config-product': 'cal/fee/odd/product/save',
+      'config-sporadic-valuation': 'cal/fee/odd/rule/save',
+      'config-charge-account': 'config/charge/account/save',
+      'config-charge-code': 'config/charge/code/save',
+      'config-charge-monthclose': 'config/charge/monthclose/save',
+      'charge-receipt-seal': 'chr/receipt/seal/save',
+      'config-receivable-template': 'tpl/add',
+      'config-news-push': 'noticePolicy/add',
+      'charge-collection-sign': 'chr/collectioncontract/sign',
+      'config-penalty': 'penalConfig/save',
+      'config-payment-methods': 'config/charge/org/custom/save',
+      'receivable-meter-house': 'meter/house/reading/save',
+      'config-charge-schedule': 'config/charge/bill/save',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'collection-reduction': 'urge/reduceRule/save',
+      'collection-strategy': 'urge/collectionRule/save',
+      'customer-collection': 'urge/receivableObject/collection/sms/send',
+      'sms-combination': 'urge/smsCombine/save',
+      'sms-blacklist': 'urge/smsexclude/add',
+    },
+    idc
+  )
+);
 
 export default {
   save(data, type) {
     return request({
-      url: `${base}/${urls[type]}`,
+      url: `${urls[type]}`,
       method: 'post',
       data,
     });
