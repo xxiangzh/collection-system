@@ -69,7 +69,13 @@
                     clearable={false}
                     picker-options={{
                       disabledDate: (time) => {
-                        return new Date(time).getTime() > new Date(this.updateRow.effectEndDate).getTime();
+                        const date = new Date();
+                        date.setDate(1);
+                        date.setHours(0, 0, 0, 0);
+                        return (
+                          new Date(time).getTime() > new Date(this.updateRow.effectEndDate).getTime() ||
+                          new Date(time).getTime() < date.getTime()
+                        );
                       },
                     }}
                     on-change={(val) => {
