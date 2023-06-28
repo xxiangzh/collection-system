@@ -179,7 +179,12 @@
                   placeholder="请选择减免策略"
                   class="dialog-form__input"
                 >
-                  <el-option v-for="item in listTypeInfo.reduceRule" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-option
+                    v-for="item in listTypeInfo.reduceRule"
+                    :key="item.id"
+                    :label="`${item.code} (${item.name})`"
+                    :value="item.id"
+                  />
                 </el-select>
               </el-form-item>
               <el-form-item
