@@ -20,7 +20,7 @@
           fieldList: [
             {
               label: '关键字',
-              value: 'keyword',
+              value: 'keyWord',
               type: 'input',
               el: {
                 clearable: true,
