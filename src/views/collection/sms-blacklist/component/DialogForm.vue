@@ -168,10 +168,11 @@
             {
               label: '备注',
               value: 'comment',
-              type: 'textarea',
+              type: 'input',
               required: true,
               el: {
                 type: 'textarea',
+                autosize: { minRows: 2, maxRows: 10 },
                 maxlength: 200,
               },
             },
