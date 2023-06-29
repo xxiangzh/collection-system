@@ -17,7 +17,7 @@
       row-key="id"
     />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">生成应收</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="disableSubmit">生成应收</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -165,9 +165,11 @@
                     value={row.currentPeriodReadingNew}
                     disabled={disableInput}
                     on-input={(val) => {
+                      row.isBlur = false;
                       this.curReadingInput(row, val);
                     }}
                     on-blur={() => {
+                      row.isBlur = true;
                       this.handwordInput(row);
                     }}
                   />
@@ -191,6 +193,11 @@
         tableLoading: false,
       };
     },
+    computed: {
+      disableSubmit() {
+        return this.tableData.some((row) => row.disableSubmit === true);
+      },
+    },
     mounted() {
       this.initFeeList();
     },
@@ -203,6 +210,7 @@
           currentPeriodReadingNew: '',
           amountNew: '',
           usageNew: '',
+          disableSubmit: false,
         }));
         this.tableLoading = false;
       },
@@ -254,27 +262,17 @@
             'calProductAmount'
           );
           row.amountNew = !(data < 0) ? numberToFixed(data, 2) : '';
+          // 如果此时已经失焦再发起一次抄表
+          if (row.isBlur) {
+            this.handwordInput(row);
+          }
         }
       }, 150),
       async handwordInput(row) {
         if (row.amountNew) {
-          const {
-            buildingId,
-            chargeObjectId,
-            chargeObjectType,
-            productId,
-            priorPeriodReading,
-            magnification,
-            amount,
-            receivableMonth,
-            subMeterNo,
-            feeMonth,
-            feeStartDate,
-            feeEndDate,
-          } = row;
-          await Api.baseApi(
-            {
-              projectId: this.updateRow.projectId,
+          row.disableSubmit = true;
+          try {
+            const {
               buildingId,
               chargeObjectId,
               chargeObjectType,
@@ -283,16 +281,36 @@
               magnification,
               amount,
               receivableMonth,
-              currentPeriodReading: row.currentPeriodReadingNew,
-              receivableAmount: row.amountNew,
-              readingTime: formatTime(new Date()),
               subMeterNo,
               feeMonth,
               feeStartDate,
               feeEndDate,
-            },
-            'handworkInput'
-          );
+            } = row;
+            await Api.baseApi(
+              {
+                projectId: this.updateRow.projectId,
+                buildingId,
+                chargeObjectId,
+                chargeObjectType,
+                productId,
+                priorPeriodReading,
+                magnification,
+                amount,
+                receivableMonth,
+                currentPeriodReading: row.currentPeriodReadingNew,
+                receivableAmount: row.amountNew,
+                readingTime: formatTime(new Date()),
+                subMeterNo,
+                feeMonth,
+                feeStartDate,
+                feeEndDate,
+              },
+              'handworkInput'
+            );
+          } catch (error) {
+            console.log(error);
+          }
+          row.disableSubmit = false;
         }
       },
       async handleClick(evName) {
