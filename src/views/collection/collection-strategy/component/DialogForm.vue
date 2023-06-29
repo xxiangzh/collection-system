@@ -406,7 +406,9 @@
             if (value === 1) {
               this.listTypeInfo.templateList = await this.getSelectData({
                 apiName: 'templateList',
-                params: { smsType: this.formData.data.cycleUnit === 'NONE' ? 'SINGLE' : 'MORE' },
+                params: {
+                  // smsType: this.formData.data.cycleUnit === 'NONE' ? 'SINGLE' : 'MORE',
+                },
                 format: false,
               });
             } else {
