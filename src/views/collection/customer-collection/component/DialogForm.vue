@@ -255,6 +255,7 @@
               value: 'templateCode',
               type: 'select',
               list: 'templateList',
+              event: 'templateCode',
               required: true,
               defaultProps: {
                 label: 'templateId',
@@ -316,9 +317,18 @@
       // 获取减免策略
       async getReduce() {
         const { data } = await api.baseApi({ projectId: this.updateRow.projectId }, 'getReduce');
+        this.handleReduceResult(data);
+      },
+      // 通过策略id获取减免策略
+      async getReduceById(reduceRuleId) {
+        const { data } = await api.baseApi({ id: reduceRuleId }, 'getreducebyid');
+        this.handleReduceResult(data);
+      },
+      handleReduceResult(data) {
+        console.log(data);
         this.formData.data = { ...this.formData.data, ...data };
         Object.keys(data).forEach((item) => {
-          if (data[item]) {
+          if (data[item] && item !== 'templateCode') {
             this.handleEvent(item, data[item]);
           }
         });
@@ -377,6 +387,12 @@
             break;
           case 'penalReduceRatio':
             this.formData.data.penalReduceAmount = penalTotalAmount && value ? penalTotalAmount * value * 0.01 : 0;
+            break;
+          case 'templateCode':
+            const reduceRuleId = this.listTypeInfo.templateList.find(({ templateCode }) => templateCode === value)?.reduceRuleId;
+            if (reduceRuleId != null) {
+              this.getReduceById(reduceRuleId);
+            }
             break;
           default:
             break;
