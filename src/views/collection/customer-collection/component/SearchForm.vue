@@ -1,5 +1,5 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" labelWidth="85px" />
 </template>
 
 <script>
@@ -48,6 +48,15 @@
                 clearable: true,
                 controls: false,
                 min: 0,
+              },
+            },
+            {
+              label: '客户手机号',
+              value: 'customerMobile',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
               },
             },
           ],
