@@ -55,12 +55,7 @@
             render: (h, { row, $index }) => {
               return (
                 <div>
-                  <el-button
-                    type="text"
-                    disabled={row.isEnabled}
-                    {...this.directives.detail}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
+                  <el-button type="text" {...this.directives.detail} on-click={() => this.$emit('action', 'detail', row)}>
                     详情
                   </el-button>
                   <el-button
