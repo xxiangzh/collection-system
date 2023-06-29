@@ -161,6 +161,8 @@
             {
               collectionRuleId: this.updateRow?.id,
               projectId,
+              pageNo: 1,
+              pageSize: 99999,
             },
             'assignedRooms'
           ),
