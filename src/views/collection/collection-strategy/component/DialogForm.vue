@@ -432,10 +432,14 @@
             if (this.formData.data.collectionActionId === 1) {
               this.listTypeInfo.templateList = await this.getSelectData({
                 apiName: 'templateList',
-                params: { smsType: value === 'NONE' ? 'SINGLE' : 'MORE' },
+                params: {
+                  // smsType: value === 'NONE' ? 'SINGLE' : 'MORE'
+                },
                 format: false,
               });
-              this.formData.data.templateCode = '';
+              if (!this.updateRow?.isDetail) {
+                this.formData.data.templateCode = '';
+              }
             }
             break;
           default:

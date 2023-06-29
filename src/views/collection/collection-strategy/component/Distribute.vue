@@ -162,7 +162,7 @@
               collectionRuleId: this.updateRow?.id,
               projectId,
               pageNo: 1,
-              pageSize: 99999,
+              pageSize: 3000, // 这里应该查所有，暂时只查3000条
             },
             'assignedRooms'
           ),
