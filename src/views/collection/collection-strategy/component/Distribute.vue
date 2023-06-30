@@ -186,7 +186,7 @@
           const data = this.projectList[item.projectId]?.roomList ?? (await this.queryRooms(item.projectId));
           const obj = {};
           (data || []).forEach((room) => {
-            obj[room.planHouseId] = room;
+            if (!room.isAssigned) obj[room.planHouseId] = room;
           });
           this.selectData[item.projectId] = obj;
         } else {
