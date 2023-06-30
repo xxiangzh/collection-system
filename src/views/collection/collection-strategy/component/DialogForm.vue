@@ -437,7 +437,10 @@
                 },
                 format: false,
               });
-              if (!this.updateRow?.isDetail) {
+              if (
+                !this.updateRow?.isDetail &&
+                !this.listTypeInfo.templateList.find(({ code }) => code === this.formData.data.templateCode)
+              ) {
                 this.formData.data.templateCode = '';
               }
             }
