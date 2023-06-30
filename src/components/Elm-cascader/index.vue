@@ -33,6 +33,7 @@
         setTimeout(async () => {
           const regionList = await this.getSelectData({
             apiName: 'regionList',
+            format: false,
             params: { parentCode: node?.root ? '100000' : node.value },
           }); // 根行政编码传100000
           if (regionList?.length) {
