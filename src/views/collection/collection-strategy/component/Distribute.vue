@@ -29,8 +29,12 @@
                 <label class="el-checkbox" :class="{ 'is-checked': item.isCheck }">
                   <span
                     class="el-checkbox__input"
-                    :class="{ 'is-checked': item.isCheck, 'is-indeterminate': item.isIndeterminate }"
-                    @change="selectProject(item)"
+                    :class="{
+                      'is-checked': item.isCheck || item.isAssignedAll,
+                      'is-indeterminate': item.isIndeterminate,
+                      'is-disabled': item.isAssignedAll,
+                    }"
+                    @change="!item.isAssignedAll && selectProject(item)"
                   >
                     <span class="el-checkbox__inner"></span>
                     <input type="checkbox" class="el-checkbox__original" />
@@ -48,12 +52,20 @@
               <li class="el-cascader-node" v-for="item in roomList" :key="item.planHouseId">
                 <label
                   class="el-checkbox"
-                  :class="{ 'is-checked': selectData[projectId] && item.planHouseId in selectData[projectId] }"
+                  :class="{
+                    'is-checked': (selectData[projectId] && item.planHouseId in selectData[projectId]) || item.isAssigned,
+                    'is-disabled': item.isAssigned,
+                  }"
                 >
                   <span
                     class="el-checkbox__input"
-                    :class="{ 'is-checked': selectData[projectId] && item.planHouseId in selectData[projectId] }"
-                    @change="selectRoom(item, !(selectData[projectId] && item.planHouseId in selectData[projectId]))"
+                    :class="{
+                      'is-checked': (selectData[projectId] && item.planHouseId in selectData[projectId]) || item.isAssigned,
+                      'is-disabled': item.isAssigned,
+                    }"
+                    @change="
+                      !item.isAssigned && selectRoom(item, !(selectData[projectId] && item.planHouseId in selectData[projectId]))
+                    "
                   >
                     <span class="el-checkbox__inner"></span>
                     <input type="checkbox" class="el-checkbox__original" />
@@ -104,15 +116,30 @@
     },
     methods: {
       async getProjects() {
-        const { data } = await api.baseApi(
-          {
-            collectionRuleId: this.updateRow?.id,
-          },
-          'noAssignProjects'
-        );
+        const [{ data }, { data: assignedData }] = await Promise.all([
+          api.baseApi(
+            {
+              collectionRuleId: this.updateRow?.id,
+            },
+            'noAssignProjects'
+          ),
+          api.baseApi(
+            {
+              collectionRuleId: this.updateRow?.id,
+            },
+            'assignedProjects'
+          ),
+        ]);
         const obj = {};
         (data || []).forEach((project) => {
           obj[project.projectId] = project;
+        });
+        (assignedData || []).forEach((project) => {
+          if (!obj[project.projectId]) {
+            // 全部已分配
+            project.isAssignedAll = true;
+            obj[project.projectId] = project;
+          }
         });
         return obj;
       },
@@ -122,13 +149,29 @@
         this.roomList = this.projectList[projectId]?.roomList ?? (await this.queryRooms(projectId));
       },
       async queryRooms(projectId) {
-        const { data = [] } = await api.baseApi(
-          {
-            collectionRuleId: this.updateRow?.id,
-            projectId,
-          },
-          'noAssignRooms'
-        );
+        const [{ data = [] }, { data: assignedData }] = await Promise.all([
+          api.baseApi(
+            {
+              collectionRuleId: this.updateRow?.id,
+              projectId,
+            },
+            'noAssignRooms'
+          ),
+          api.baseApi(
+            {
+              collectionRuleId: this.updateRow?.id,
+              projectId,
+              pageNo: 1,
+              pageSize: 3000, // 这里应该查所有，暂时只查3000条
+            },
+            'assignedRooms'
+          ),
+        ]);
+        assignedData?.records?.forEach((room) => {
+          room.isAssigned = true;
+          data.push(room);
+        });
+        data.sort((a, b) => (a.planHouseId > b.planHouseId ? 1 : -1));
         this.projectList[projectId].roomList = data; // 请求过一次的房屋列表存在对应的物业项目中
         return data;
       },

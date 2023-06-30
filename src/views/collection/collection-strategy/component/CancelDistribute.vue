@@ -30,8 +30,6 @@
       :total="total"
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
-      :pager-count="5"
-      :hide-on-single-page="true"
       @pageChange="getTableList"
       @select="handleSelect"
       @select-all="handleSelectAll"
@@ -109,7 +107,7 @@
         total: 0,
         params: {
           pageNo: 1,
-          pageSize: 10,
+          pageSize: 100,
         },
       };
     },
@@ -163,6 +161,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'search':
+            this.params.pageNo = 1;
             this.getTableList();
             break;
           case 'save':

@@ -95,6 +95,10 @@
         type: String,
         default: '附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式, .txt格式',
       },
+      showBtnTip: {
+        type: Boolean,
+        default: false,
+      },
     },
     computed: {
       headers() {

@@ -5,6 +5,7 @@ const { idc } = service;
 
 const urls = {
   getReduce: 'urge/collectionTask/getReduce',
+  getreducebyid: 'urge/collectionTask/getreducebyid',
   generate: 'urge/receivableObject/collection/sms/content',
   export: 'urge/collectionTask/downloadByReceivableObject',
   record: 'urge/collectionTask/page',
