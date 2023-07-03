@@ -139,6 +139,9 @@
             // 全部已分配
             project.isAssignedAll = true;
             obj[project.projectId] = project;
+          } else {
+            // 部分已分配，显示为横杠状态
+            obj[project.projectId].isIndeterminate = true;
           }
         });
         return obj;
@@ -186,7 +189,7 @@
           const data = this.projectList[item.projectId]?.roomList ?? (await this.queryRooms(item.projectId));
           const obj = {};
           (data || []).forEach((room) => {
-            if (!room.isAssigned) obj[room.planHouseId] = room;
+            obj[room.planHouseId] = room;
           });
           this.selectData[item.projectId] = obj;
         } else {
@@ -231,13 +234,16 @@
               for (const key in this.selectData) {
                 if (this.selectData[key]) {
                   Object.values(this.selectData[key]).forEach((item) => {
-                    items.push({
-                      projectId: item.projectId,
-                      projectName: item.projectName,
-                      chargeObjectId: item.planHouseId,
-                      chargeObjectType: 'PLANHOUSE',
-                      chargeObjectName: item.fullName,
-                    });
+                    // 已分配的不能再传给后端
+                    if (!item.isAssigned) {
+                      items.push({
+                        projectId: item.projectId,
+                        projectName: item.projectName,
+                        chargeObjectId: item.planHouseId,
+                        chargeObjectType: 'PLANHOUSE',
+                        chargeObjectName: item.fullName,
+                      });
+                    }
                   });
                 }
               }
