@@ -98,7 +98,11 @@
                         使用详情
                       </el-dropdown-item>
                       {row.isAssigned && (
-                        <el-dropdown-item command="cancelDistribute" {...this.directives.cancelAssign}>
+                        <el-dropdown-item
+                          disabled={!row.permission || (row.permission && !row.isEnabled)}
+                          command="cancelDistribute"
+                          {...this.directives.cancelAssign}
+                        >
                           取消分配
                         </el-dropdown-item>
                       )}

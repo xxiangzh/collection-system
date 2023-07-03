@@ -79,7 +79,7 @@
                   </el-button>
                   <el-button
                     type="text"
-                    disabled={!row.permission}
+                    disabled={!row.permission || (row.permission && !row.isEnabled)}
                     {...this.directives.assign}
                     on-click={() => this.$emit('action', 'distribute', row)}
                   >
