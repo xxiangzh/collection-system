@@ -40,7 +40,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
-  import { getSummaries, deepClone } from '@/utils/util';
+  import { getSummaries, deepClone, formatObj } from '@/utils/util';
   import { Precision } from '@/enums/commonEnum';
   import {
     calProductAmount,
@@ -74,6 +74,7 @@
           buildingsList: [],
           feeList: [],
           spaceList: [],
+          customerList: [],
         },
         form: {
           projectName: '',
@@ -87,6 +88,7 @@
           currentPeriodUsage: '',
           readingStatus: '4',
           meterList: [],
+          customerId: '',
         },
         formData: {
           ref: null,
@@ -174,9 +176,12 @@
       if (this.form.buildingId) await this.getSpaceList();
       if (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) {
         this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
-        await this.getFeeList();
+        this.getCustomers(this.listTypeInfo.spaceList[this.form.spaceId]?.customers);
+        if (this.form.customerId && this.form.customerType) {
+          await this.getFeeList();
+        }
       }
-      const disabledArr = ['buildingId', 'spaceId', 'productId', 'receivableMonth'];
+      const disabledArr = ['buildingId', 'spaceId', 'productId', 'receivableMonth', 'customerId'];
       this.formData.fieldList =
         this.form.source !== 'import'
           ? [
@@ -232,6 +237,8 @@
           params: {
             projectId: this.form.projectId,
             buildingId: this.form.buildingId,
+            customerId: this.form.customerId,
+            customerType: this.form.customerType,
             roomNo: this.listTypeInfo.spaceList[this.form.spaceId]?.name,
           },
           alias: { label: 'name', value: 'id' },
@@ -246,11 +253,15 @@
           keepRest: true,
         });
       },
+      getCustomers(list) {
+        this.listTypeInfo.customerList = formatObj(list, { label: 'name', value: 'id' }, true);
+      },
 
       async handleEvent(ev, val) {
         switch (ev) {
           case 'buildingId':
           case 'spaceId':
+          case 'customerId':
           case 'productId':
           case 'receivableMonth':
             switch (ev) {
@@ -258,6 +269,8 @@
                 this.form.spaceId = '';
                 this.form.chargeObjectType = '';
                 this.form.chargeObjectId = '';
+                this.form.customerId = '';
+                this.form.customerType = '';
                 this.form.productId = '';
                 if (val) {
                   this.getSpaceList();
@@ -267,10 +280,22 @@
                 }
                 break;
               case 'spaceId':
+                this.form.customerId = '';
+                this.form.customerType = '';
                 this.form.productId = '';
                 if (val) {
                   this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
                   this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
+                  this.getCustomers(this.listTypeInfo.spaceList[val]?.customers);
+                } else {
+                  this.listTypeInfo.customerList = [];
+                  this.listTypeInfo.feeList = [];
+                }
+                break;
+              case 'customerId':
+                this.form.productId = '';
+                if (val) {
+                  this.form.customerType = this.listTypeInfo.customerList[val]?.type;
                   this.getFeeList();
                 } else {
                   this.listTypeInfo.feeList = [];
