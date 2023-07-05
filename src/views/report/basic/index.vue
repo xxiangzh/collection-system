@@ -40,6 +40,7 @@
   import { setFineToken } from '@/utils/auth';
   import { DOMAIN_NAME } from './constant/list.jsx';
   import Api from './service/api';
+  import { findValueOfSR, getIsSRConnected } from './SR';
 
   export default {
     data() {
@@ -55,8 +56,13 @@
       async handleNodeClick(data) {
         if (data?.value) {
           await this.simulateLogin();
+          // 如果有 SR 新链接那么就判断一下是否通 通就用新链接不通则还是原来链接
+          let valueOfSR = findValueOfSR(data.code);
+          if (valueOfSR && !(await getIsSRConnected())) {
+            valueOfSR = '';
+          }
           this.iframeTitle = data.label;
-          this.iframeUrl = `${DOMAIN_NAME}${data.value}`;
+          this.iframeUrl = `${DOMAIN_NAME}${valueOfSR || data.value}`;
           this.currentId = data.id;
         }
         this.$refs.listTree.setCurrentKey(this.currentId);
@@ -103,6 +109,7 @@
                   value: it.path,
                   label: it.meta.title,
                   isHidden: it.meta.isHidden,
+                  code: it.code,
                 };
               }),
           };
