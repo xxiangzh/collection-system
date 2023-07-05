@@ -248,7 +248,12 @@
       async getSpaceList() {
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
-          params: { projectId: this.form.projectId, buildingId: this.form.buildingId },
+          params: {
+            projectId: this.form.projectId,
+            buildingId: this.form.buildingId,
+            isIncludeDisabled: false,
+            isIncludeDisabledCustomer: false,
+          },
           alias: { label: 'fullName', value: ['sourceId', 'type'] },
           keepRest: true,
         });
