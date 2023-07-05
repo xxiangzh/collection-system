@@ -142,7 +142,7 @@
     padding: 0px 40px 10px 40px;
     &-title {
       font-size: 14px;
-      color: #1b355a;
+      color: $--color-text-primary;
       margin-bottom: 10px;
     }
     &-content {

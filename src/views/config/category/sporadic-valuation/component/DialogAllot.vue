@@ -240,7 +240,7 @@
     .second-title {
       font-size: 16px;
       font-weight: 700;
-      color: #1b355a;
+      color: $--color-text-primary;
     }
     .search-content {
       display: flex;

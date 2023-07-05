@@ -333,7 +333,7 @@
 <style lang="scss" scoped>
   ::v-deep .el-dropdown-link {
     cursor: pointer;
-    color: #409eff;
+    color: $--color-primary;
   }
   ::v-deep .el-icon-arrow-down {
     font-size: 12px;

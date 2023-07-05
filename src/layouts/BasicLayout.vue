@@ -99,7 +99,7 @@
       }
       &-main {
         // min-height: calc(100vh);
-        background-color: #f0f2f5;
+        background-color: #f4f4f4;
       }
     }
   }

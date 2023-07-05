@@ -29,6 +29,9 @@ body {
 }
 
 #app {
+  .colorPrimary {
+    color: $--color-text-primary;
+  }
   // 按钮样式
   .el-button {
     &--primary {

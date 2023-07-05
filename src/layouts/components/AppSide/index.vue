@@ -168,6 +168,7 @@
       }
       .el-submenu__title {
         font-size: 15px;
+        color: #333 !important;
         font-weight: bolder;
       }
       .el-menu-item.is-active {

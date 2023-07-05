@@ -60,7 +60,7 @@
   .title-style {
     font-size: $titleFontSize;
     font-weight: bold;
-    color: #1b355a;
+    color: $--color-text-primary;
     line-height: 50px;
   }
   ::v-deep .el-collapse-item__header {
@@ -90,20 +90,20 @@
   .projectTitle {
     font-size: 16px;
     font-weight: bold;
-    color: #1b355a;
+    color: $--color-text-primary;
     margin: 10px 0;
   }
   .projectItem {
     padding: 4px 15px;
     background: #f3f4f6;
-    color: #1b355a;
+    color: $--color-text-primary;
     font-size: 14px;
     margin: 0 10px 10px 0;
   }
   .tableTitle {
     font-size: 16px;
     font-weight: bold;
-    color: #1b355a;
+    color: $--color-text-primary;
     white-space: nowrap;
     padding: 0 22px;
     display: flex;

@@ -82,7 +82,7 @@
   .title-style {
     font-size: $titleFontSize;
     font-weight: bold;
-    color: #1b355a;
+    color: $--color-text-primary;
     line-height: 50px;
   }
   ::v-deep .el-collapse-item__header {

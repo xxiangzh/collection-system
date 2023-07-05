@@ -4,9 +4,9 @@
       <svg-icon name="hamburger" class="svg-icon"></svg-icon>
     </div>
     <div class="user-avatar-container">
-      <span v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</span>
-      <span v-if="userData.userName">欢迎您，{{ userData.userName }}</span>
-      <Avatar :avatar="userData.imageUrl ? userData.imageUrl : avatarUrl" :operate="operate" @click="onClick"> </Avatar>
+      <div v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</div>
+      <div class="user-avatar"><img :src="userData.imageUrl ? userData.imageUrl : avatarUrl" /></div>
+      <Avatar v-if="userData.userName" :userName="userData.userName" :operate="operate" @click="onClick"> </Avatar>
     </div>
   </el-header>
 </template>
@@ -74,11 +74,36 @@
   .user-avatar-container {
     display: flex;
     align-items: center;
+    margin-right: 20px;
     .user-tenantname {
-      color: #2d73da;
-      &::after {
-        content: '|';
-        margin: 0 10px;
+      height: 32px;
+      line-height: 32px;
+      color: #252525;
+      padding-right: 15px;
+      border-right: 1px solid #eee;
+      // position: relative;
+      // &::before {
+      //   content: '租户';
+      //   display: block;
+      //   position: absolute;
+      //   left: -5px;
+      //   top: 50%;
+      //   transform: translate(-100%, -50%);
+      //   padding: 0 8px;
+      //   background: #f3f6fb;
+      //   color: #2d73da;
+      //   height: 24px;
+      //   line-height: 24px;
+      //   font-size: 12px;
+      // }
+    }
+    .user-avatar {
+      padding-left: 15px;
+      padding-right: 8px;
+      img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
       }
     }
   }
