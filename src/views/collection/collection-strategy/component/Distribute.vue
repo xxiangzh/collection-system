@@ -2,13 +2,14 @@
   <el-dialog
     class="normal-dialog"
     title="催收策略分配"
-    width="600px"
+    width="800px"
     :visible.sync="dialogVisible"
     @close="handleClick('cancel')"
   >
     <div class="allocate-page">
       <div class="cascader-title">
         <div>物业项目</div>
+        <div>楼栋</div>
         <div>房间号</div>
       </div>
       <div
@@ -17,6 +18,7 @@
         element-loading-text="分配中..."
         element-loading-background="rgba(255, 255, 255, 0.6)"
       >
+        <!-- 物业项目 -->
         <div class="el-scrollbar el-cascader-menu">
           <div class="el-cascader-menu__wrap">
             <ul class="el-scrollbar__view el-cascader-menu__list">
@@ -46,6 +48,39 @@
             </ul>
           </div>
         </div>
+
+        <!-- 楼栋 -->
+        <div class="el-scrollbar el-cascader-menu">
+          <div class="el-cascader-menu__wrap">
+            <ul class="el-scrollbar__view el-cascader-menu__list">
+              <li
+                v-for="item in buildingList"
+                :key="item.buildingId"
+                class="el-cascader-node"
+                :class="{ 'in-active-path': buildingId === item.buildingId }"
+              >
+                <label class="el-checkbox" :class="{ 'is-checked': item.isCheck }">
+                  <span
+                    class="el-checkbox__input"
+                    :class="{
+                      'is-checked': item.isCheck || item.isAssignedAll,
+                      'is-indeterminate': item.isIndeterminate,
+                      'is-disabled': item.isAssignedAll,
+                    }"
+                    @change="!item.isAssignedAll && selectBuilding(item)"
+                  >
+                    <span class="el-checkbox__inner"></span>
+                    <input type="checkbox" class="el-checkbox__original" />
+                  </span>
+                </label>
+                <span class="el-cascader-node__label" @click="setRooms(item.buildingId)">{{ item.buildingName }}</span>
+                <i class="el-icon-arrow-right el-cascader-node__postfix" @click="setRooms(item.buildingId)"></i>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 房间号 -->
         <div class="el-scrollbar el-cascader-menu" ref="roomTable">
           <div class="el-cascader-menu__wrap">
             <ul class="el-scrollbar__view el-cascader-menu__list">
@@ -109,6 +144,8 @@
         projectList: {}, // 存储物业项目列表，选择状态及加载过的房屋列表
         roomList: [], // 当前显示出来的房间列表
         selectData: {}, // 所有选中的房间数据
+        buildingId: '', // 当前操作的楼栋
+        buildingList: [], // 当前显示出来的楼栋列表
       };
     },
     async mounted() {
@@ -139,14 +176,61 @@
             // 全部已分配
             project.isAssignedAll = true;
             obj[project.projectId] = project;
+          } else {
+            // 部分已分配，显示为横杠状态
+            obj[project.projectId].isIndeterminate = true;
           }
         });
         return obj;
       },
+      // 选择楼栋时，显示对应房间
+      setRooms(buildingId) {
+        this.buildingId = buildingId;
+        this.roomList = this.buildingList.find((i) => i.buildingId === buildingId).children;
+      },
       // 点击项目请求房间列表事件
       async getRooms(projectId) {
+        // 初始化
+        if (this.projectId !== projectId) {
+          this.roomList = [];
+          this.buildingId = '';
+        }
         this.projectId = projectId;
-        this.roomList = this.projectList[projectId]?.roomList ?? (await this.queryRooms(projectId));
+        this.buildingList = [];
+
+        // 通过请求房间，处理数据后得出楼栋列表
+        const _rList = this.projectList[projectId]?.roomList ?? (await this.queryRooms(projectId));
+        if (!this.projectList[projectId]?.buildingList) {
+          _rList.forEach((i) => {
+            const { buildingId, buildingName } = i;
+            const _obj = this.buildingList?.find((item) => item.buildingId === buildingId);
+            if (!_obj) {
+              this.buildingList.push({
+                projectId,
+                buildingId,
+                buildingName,
+                children: [i],
+                isCheck: this.projectList[projectId].isCheck,
+                isIndeterminate: false,
+                isAssignedAll: false,
+              });
+            } else {
+              _obj.children.push(i);
+            }
+          });
+          // 楼栋勾选状态初始化
+          this.buildingList = this.buildingList.map((i) => ({
+            ...i,
+            isAssignedAll: i.children.filter((item) => !item.isAssigned).length === 0,
+            isIndeterminate:
+              i.children.filter((item) => !item.isAssigned).length === 0 ? false : i.children.find((item) => item.isAssigned),
+          }));
+          // 缓存
+          this.projectList[projectId].buildingList = this.buildingList;
+        } else {
+          // 赋值缓存
+          this.buildingList = this.projectList[projectId].buildingList;
+        }
       },
       async queryRooms(projectId) {
         const [{ data = [] }, { data: assignedData }] = await Promise.all([
@@ -175,29 +259,68 @@
         this.projectList[projectId].roomList = data; // 请求过一次的房屋列表存在对应的物业项目中
         return data;
       },
-
-      // 物业项目复选框勾选/取消事件
-      async selectProject(item) {
+      // 项目和楼栋勾选时的共用事件
+      async selectCommon(item, type) {
         const isCheck = !item.isCheck;
         this.$set(item, 'isCheck', isCheck);
-        this.$set(item, 'isIndeterminate', false);
-
+        // 不同类型的处理
+        let data = [];
+        if (type === 'project') {
+          data = this.projectList[item.projectId]?.roomList ?? (await this.queryRooms(item.projectId));
+        } else if (type === 'building') {
+          data = item.children;
+        }
         if (isCheck) {
-          const data = this.projectList[item.projectId]?.roomList ?? (await this.queryRooms(item.projectId));
           const obj = {};
           (data || []).forEach((room) => {
             obj[room.planHouseId] = room;
           });
-          this.selectData[item.projectId] = obj;
+          this.$set(item, 'isIndeterminate', false);
+          // 不同类型的处理
+          if (type === 'project') {
+            this.selectData[item.projectId] = obj;
+          } else if (type === 'building') {
+            this.selectData[item.projectId] = { ...this.selectData[item.projectId], ...obj };
+          }
         } else {
-          delete this.selectData[item.projectId];
+          this.$set(
+            item,
+            'isIndeterminate',
+            data.find((i) => i.isAssigned)
+          );
+          // 不同类型的处理
+          if (type === 'project') {
+            delete this.selectData[item.projectId];
+          } else if (type === 'building') {
+            Object.keys(this.selectData[item.projectId]).forEach((i) => {
+              if (this.selectData[item.projectId][i].buildingId === item.buildingId) {
+                delete this.selectData[item.projectId][i];
+              }
+            });
+          }
         }
-        if (item.projectId !== this.projectId) {
-          this.roomList = [];
-        } else {
-          this.roomList.push();
-        }
+      },
+      // 勾选楼栋事件
+      selectBuilding(item) {
+        this.selectCommon(item, 'building');
+        this.buildingId = item.buildingId;
+
+        // 处理项目状态
+        this.projectList[item.projectId].isCheck = this.buildingList.filter((i) => !i.isAssignedAll && !i.isCheck).length === 0;
+        this.projectList[item.projectId].isIndeterminate = this.projectList[item.projectId].isCheck
+          ? false
+          : this.buildingList.find((i) => i.isCheck || i.isIndeterminate || i.isAssignedAll);
+      },
+      // 物业项目复选框勾选/取消事件
+      async selectProject(item) {
+        await this.selectCommon(item, 'project');
         this.projectId = item.projectId;
+
+        // 处理楼栋状态
+        this.buildingList.forEach((i) => {
+          i.isIndeterminate = item.isCheck ? false : i.children.find((it) => it.isAssigned);
+          i.isCheck = item.isCheck;
+        });
       },
       // 房间复选框勾选/取消事件
       selectRoom(item, isCheck) {
@@ -210,12 +333,29 @@
           delete this.selectData[this.projectId][item.planHouseId];
         }
 
-        const diffNum = this.roomList.length - Object.keys(this.selectData[this.projectId]).length;
+        // 处理楼栋状态
+        const currentBuild = this.buildingList.find((i) => i.buildingId === item.buildingId);
+        currentBuild.isCheck =
+          Object.values(this.selectData[this.projectId]).filter((i) => i.buildingId === item.buildingId).length ===
+          this.roomList.length;
+        currentBuild.isIndeterminate = currentBuild.isCheck
+          ? false
+          : Object.values(this.selectData[this.projectId]).find((i) => i.buildingId === item.buildingId) ||
+            this.roomList.find((i) => i.isAssigned);
+
+        // 处理项目状态
+        const diffNum = this.projectList[this.projectId].roomList.length - Object.keys(this.selectData[this.projectId]).length;
         const obj = this.projectList[this.projectId];
-        if (diffNum === this.roomList.length) {
+        if (diffNum === this.projectList[this.projectId].roomList.length) {
+          // 全不选
           delete this.selectData[this.projectId];
-          this.$set(this.projectList, this.projectId, { ...obj, isCheck: false, isIndeterminate: false });
+          this.$set(this.projectList, this.projectId, {
+            ...obj,
+            isCheck: false,
+            isIndeterminate: this.buildingList.find((i) => i.isCheck || i.isIndeterminate || i.isAssignedAll),
+          });
         } else if (diffNum === 0) {
+          // 全选
           this.$set(this.projectList, this.projectId, { ...obj, isCheck: true, isIndeterminate: false });
         } else {
           this.$set(this.projectList, this.projectId, { ...obj, isCheck: false, isIndeterminate: true });
@@ -231,13 +371,16 @@
               for (const key in this.selectData) {
                 if (this.selectData[key]) {
                   Object.values(this.selectData[key]).forEach((item) => {
-                    items.push({
-                      projectId: item.projectId,
-                      projectName: item.projectName,
-                      chargeObjectId: item.planHouseId,
-                      chargeObjectType: 'PLANHOUSE',
-                      chargeObjectName: item.fullName,
-                    });
+                    // 已分配的不能再传给后端
+                    if (!item.isAssigned) {
+                      items.push({
+                        projectId: item.projectId,
+                        projectName: item.projectName,
+                        chargeObjectId: item.planHouseId,
+                        chargeObjectType: 'PLANHOUSE',
+                        chargeObjectName: item.fullName,
+                      });
+                    }
                   });
                 }
               }
@@ -277,11 +420,11 @@
     width: $panelWidth;
   }
   ::v-deep .el-cascader-menu__wrap {
-    width: calc(#{$panelWidth * 2});
+    width: calc(#{$panelWidth * 3});
     height: 400px;
   }
   .allocate-page {
-    width: calc(#{$panelWidth * 2});
+    width: calc(#{$panelWidth * 3});
     margin: 0 auto;
   }
   .cascader-title {

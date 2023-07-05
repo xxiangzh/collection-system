@@ -424,23 +424,26 @@
               this.formData.data.cyclePer = '';
             }
             this.formData.fieldList.cycleDay.show = !(value === 'NONE' || value === 'DAY');
-            this.formData.data.cycleDay = '';
+            this.formData.data.cycleDay = this.updateRow ? this.formData.data.cycleDay : '';
             this.listTypeInfo.dateList = value === 'WEEK' ? week : NewDATE;
             this.$nextTick(() => {
               this.formData.ref.clearValidate();
             });
-            if (this.formData.data.collectionActionId === 1) {
-              this.listTypeInfo.templateList = await this.getSelectData({
-                apiName: 'templateList',
-                params: {
-                  // smsType: value === 'NONE' ? 'SINGLE' : 'MORE'
-                },
-                format: false,
-              });
-              if (!this.updateRow?.isDetail) {
-                this.formData.data.templateCode = '';
-              }
-            }
+            // if (this.formData.data.collectionActionId === 1) {
+            // this.listTypeInfo.templateList = await this.getSelectData({
+            //   apiName: 'templateList',
+            //   params: {
+            //     // smsType: value === 'NONE' ? 'SINGLE' : 'MORE'
+            //   },
+            //   format: false,
+            // });
+            // if (
+            //   !this.updateRow?.isDetail &&
+            //   !this.listTypeInfo.templateList.find(({ code }) => code === this.formData.data.templateCode)
+            // ) {
+            //   this.formData.data.templateCode = '';
+            // }
+            // }
             break;
           default:
             break;
@@ -478,7 +481,7 @@
                   startTime: time[0],
                   endTime: time[1],
                   conditions: arr,
-                  cyclePer: cycleUnit !== 'NONE' || cycleUnit !== 'DAY' ? 1 : cyclePer,
+                  cyclePer: cycleUnit !== 'NONE' && cycleUnit !== 'DAY' ? 1 : cyclePer,
                   cycleUnit,
                 };
                 try {

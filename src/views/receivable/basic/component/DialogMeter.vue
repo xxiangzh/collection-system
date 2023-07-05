@@ -132,6 +132,8 @@
               meterReadingId,
               subMeterNo,
               magnification,
+              customerId,
+              customerType,
             } = this.form;
             const data = await fetch(
               {
@@ -146,6 +148,8 @@
                 currentPeriodReading: val,
                 subMeterNo,
                 magnification,
+                customerId,
+                customerType,
               },
               'calProductAmount'
             );
@@ -201,6 +205,8 @@
                   feeMonth,
                   feeStartDate,
                   feeEndDate,
+                  customerId,
+                  customerType,
                 } = this.form;
                 await fetch(
                   {
@@ -220,6 +226,8 @@
                     feeMonth,
                     feeStartDate,
                     feeEndDate,
+                    customerId,
+                    customerType,
                   },
                   'handworkInput'
                 );
