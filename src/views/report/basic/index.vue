@@ -124,7 +124,7 @@
 <style lang="scss" scoped>
   .tree-title {
     background: #f3f4f6;
-    color: #1b355a;
+    color: $--color-text-primary;
     font-size: 16px;
     padding: 9px 15px;
     margin-top: 15px;

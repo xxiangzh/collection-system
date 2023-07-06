@@ -320,7 +320,7 @@
     margin-bottom: 20px;
     font-size: 18px;
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
     height: 20px;
     line-height: 20px;
     span {
@@ -349,7 +349,7 @@
       line-height: 48px;
       &-title {
         font-size: 15px;
-        color: #1b355a;
+        color: $--color-text-primary;
         font-weight: bolder;
       }
       &-amount {
@@ -367,7 +367,7 @@
           width: 90px !important;
           font-size: 15px;
           font-weight: bolder;
-          color: #1b355a;
+          color: $--color-text-primary;
         }
         .el-input-number--mini {
           line-height: 48px;

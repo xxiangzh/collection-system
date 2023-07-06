@@ -456,7 +456,7 @@
   .sporadic-create {
     &-title {
       font-size: 16px;
-      color: #1b355a;
+      color: $--color-text-primary;
       font-weight: 600;
       margin-left: 48px;
       margin-bottom: 15px;

@@ -122,7 +122,7 @@
       background: #f3f6fb;
       border-radius: 2px;
       font-size: 14px;
-      color: #1b355a;
+      color: $--color-text-primary;
       li {
         margin-bottom: 30px;
         &:last-child {
@@ -141,7 +141,7 @@
       }
     }
     &-tip {
-      color: #1b355a;
+      color: $--color-text-primary;
       font-size: 15px;
       font-weight: bolder;
     }

@@ -170,7 +170,7 @@
       justify-content: space-between;
       height: 30px;
       &-title {
-        color: #1b355a;
+        color: $--color-text-primary;
         font-size: 16px;
         font-weight: 600;
         margin-left: 14px;

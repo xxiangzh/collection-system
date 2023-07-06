@@ -1,8 +1,8 @@
 <template>
   <div class="dashboard">
-    <div>
+    <div class="welcome">
+      <h1>Welcome！</h1>
       <h2>欢迎使用{{ systemInfo.title }}</h2>
-      <img :src="bgImg" />
     </div>
   </div>
 </template>
@@ -27,19 +27,23 @@
 
 <style lang="scss" scoped>
   .dashboard {
-    text-align: center;
-    background: #fff;
-    height: calc(100vh - 120px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    h2 {
-      font-size: 18px;
-      text-align: center;
-      color: #666666;
-    }
-    img {
-      margin-top: -50px;
+    height: calc(100vh - 130px);
+    background: #fff url('@/assets/index.png') no-repeat;
+    background-size: 100% 100%;
+    .welcome {
+      position: absolute;
+      left: 65%;
+      top: 50%;
+      h1 {
+        font-size: 45px;
+        font-weight: bold;
+        color: #333333;
+        margin-bottom: 30px;
+      }
+      h2 {
+        font-size: 28px;
+        color: #666666;
+      }
     }
   }
 </style>

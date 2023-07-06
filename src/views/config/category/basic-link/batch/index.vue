@@ -445,7 +445,7 @@
   ::v-deep.charge-link-batch {
     background: #fff;
     padding: 0 15px;
-    color: #1b355a;
+    color: $--color-text-primary;
     .delete-icon .el-button--text {
       color: #ea525a;
       font-size: 16px;
@@ -477,7 +477,7 @@
       }
       &-operate {
         padding: 8px 0;
-        color: #1b355a;
+        color: $--color-text-primary;
         span {
           color: #2d73da;
         }

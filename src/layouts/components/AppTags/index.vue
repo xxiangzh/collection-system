@@ -127,7 +127,7 @@
     overflow: hidden;
     background: #fff;
     padding-right: 120px;
-    box-shadow: 0 2px 4px rgb(0, 0, 0, 7%);
+    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.05);
     border-left: 1px solid #eee;
   }
 
@@ -152,7 +152,7 @@
     background: #fff;
     padding: 0 8px 0 10px;
     vertical-align: middle;
-    color: #2d4567;
+    color: #333;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in;
@@ -160,9 +160,9 @@
   .tags-li:hover .tags-li-icon {
     display: inline-block;
   }
-  .tags-li-icon {
-    /* display: none; */
-  }
+  // .tags-li-icon {
+  //   /* display: none; */
+  // }
   .tags-li-icon:hover {
     color: #2d73da;
   }
@@ -196,16 +196,19 @@
     right: 0;
     top: 0;
     box-sizing: border-box;
-    padding-top: 1px;
     text-align: center;
-    width: 50px;
-    height: 45px;
-    line-height: 35px;
+    width: 30px;
+    height: 40px;
+    line-height: 40px;
     background: #fff;
-    box-shadow: -3px 0 15px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: -1px 0px 0px 0px #dddddd;
     z-index: 10;
     .tags-close-btn {
-      width: 40px;
+      width: 30px;
+      color: inherit;
+      &:hover {
+        color: #2d73da;
+      }
     }
   }
 </style>

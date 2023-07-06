@@ -1,4 +1,17 @@
 $--color-primary: #2D73DA; // 主题色
+$--color-text-primary: #333; // 主要文字颜色
+$--color-text-regular: #666; // 常规文字颜色
+$--color-text-secondary: #999; // 次要文字颜色
+$--color-text-placeholder: #AAA; // 占位文字颜色
+$--border-color-base: #DDD; // 一级边框颜色
+$--border-color-light: #DDD; // 二级边框颜色
+// $--border-color-lighter: #F4F4F4; // 三级边框颜色
+// $--border-color-extra-light: #F6F6F6; // 四级边框颜色
+// $--background-color-base: #F4F4F4; // 基础背景色
+$--color-success: #26BDB7; // 成功颜色
+$--color-warning: #FFAA32; // 警告颜色
+$--color-danger: #F55021; // 危险颜色
+$--color-info: #42464B; // 信息颜色
 
 $menuOpenBg: #fff; // 菜单打开背景色
 $menuActiveBg: rgba(#2D73DA, .1); // 菜单选中背景色
