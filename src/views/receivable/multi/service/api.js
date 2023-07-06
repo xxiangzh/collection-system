@@ -41,6 +41,10 @@ const urls = {
   getConfigByProjectId: 'config/charge/bill/getByProjectId',
   // 批量生成
   batchCreateMulti: 'contract/common/genrecmanually',
+  // 获取违约金配置
+  getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
+  // 获取各收费项本月违约金
+  getDeductAmount: '/penal/getDeductAmount',
 };
 
 export default {

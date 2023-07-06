@@ -11,7 +11,7 @@ const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
-  if (to.name === 'templatePrint' || from.path === to.path) {
+  if (to.name === 'templateIdc' || to.name === 'templatePrint' || from.path === to.path) {
     // templatePrint || 路由不变切换时（例如只增加地址参数）
     next();
   } else {
@@ -19,6 +19,7 @@ router.beforeEach(async (to, from, next) => {
     store.commit(`common/${SET_SEARCH_KEYS}`, {});
     store.dispatch(`common/resetQuery`);
     store.commit(`table/SET_TABLE_DATA`, []);
+    store.commit(`statistics/SET_STATIST_DATA`, {});
 
     /* 本地设置 */
     if (isLocalhost) {

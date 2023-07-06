@@ -35,7 +35,10 @@ const actions = {
       try {
         await uApi.update({ ...params }, typeName, reqType);
         Message.success(TEXT);
-        immediateUpdate && dispatch('table/getTableData', { typeName }, { root: true });
+        if (immediateUpdate) {
+          dispatch('table/getTableData', { typeName }, { root: true });
+          dispatch('statistics/getStatisticData', { typeName }, { root: true });
+        }
         // dispatch('statistics/getStatisticData', { typeName }, { root: true });
         resolve(true);
       } catch (error) {

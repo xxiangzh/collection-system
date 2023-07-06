@@ -26,7 +26,7 @@ const getters = {};
  */
 const actions = {
   async deleteData({ dispatch, rootState, commit }, payload, deleteText = DELETE_TEXT) {
-    const { id, data } = payload;
+    const { id, data, message } = payload;
     const text = payload?.text || deleteText;
     const {
       table: { total },
@@ -45,7 +45,7 @@ const actions = {
         })
           .then(async () => {
             await dApi.delete(id ? { id } : data, typeName);
-            Message.success('删除成功！');
+            Message.success(message ?? '删除成功！');
             resolve(true);
             /**
              * 处理删除分页逻辑
@@ -58,6 +58,7 @@ const actions = {
               return false;
             }
             dispatch('table/getTableData', { typeName }, { root: true });
+            dispatch('statistics/getStatisticData', { typeName }, { root: true });
           })
           .catch((err) => {
             console.log(err);

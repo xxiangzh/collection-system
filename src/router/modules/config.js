@@ -1,6 +1,7 @@
 import tabsEnum from '@/enums/tabsEnum';
 import store from '@/store';
 import { findFirstTarget } from '@/utils/util';
+import router from '@/router';
 
 export default [
   {
@@ -26,42 +27,70 @@ export default [
             },
           },
           {
-            path: '/config/category/basic-link',
-            component: () => import('@/views/config/category/basic-link/index/index.vue'),
+            path: '/config/category/basic-link-layout',
+            redirect: '/config/category/basic-link-parent',
             meta: {
               title: '常规收费项关联',
-              typeName: 'config-basic-link',
             },
           },
           {
-            path: '/config/category/basic-link/batch',
-            component: () => import('@/views/config/category/basic-link/batch/index.vue'),
-            meta: {
-              title: '批量关联',
-              isHidden: true,
-              typeName: 'config-basic-link-batch',
-              activeMenu: '/config/category/basic-link',
+            path: '/config/category/basic-link-parent',
+            redirect: (route) => {
+              const parentIndex = route.matched.length - 1;
+              const curPath = route.matched[parentIndex].path;
+              const curChildren = router
+                .getRoutes()
+                .filter((i) => i.parent?.path === curPath)
+                .map((i) => i.path);
+              return findFirstTarget(store.state.menu.menuData, curChildren);
             },
-          },
-          {
-            path: '/config/category/basic-link/cancel',
-            component: () => import('@/views/config/category/basic-link/batch/index.vue'),
+            component: () => import('@/layouts/horizontalLayout.vue'),
             meta: {
-              title: '批量取消关联',
               isHidden: true,
-              typeName: 'config-basic-link-cancel',
-              activeMenu: '/config/category/basic-link',
+              activeMenu: '/config/category/basic-link-layout',
             },
-          },
-          {
-            path: '/config/category/basic-link/manage',
-            component: () => import('@/views/config/category/basic-link/manage/index.vue'),
-            meta: {
-              title: '收费项关联管理',
-              isHidden: true,
-              typeName: 'config-basic-link-manage',
-              activeMenu: '/config/category/basic-link',
-            },
+            children: [
+              {
+                path: '/config/category/basic-link',
+                component: () => import('@/views/config/category/basic-link/index/index.vue'),
+                meta: {
+                  title: '常规收费项关联',
+                  typeName: 'config-basic-link',
+                  activeMenu: '/config/category/basic-link-layout',
+                  isHiddenTitle: true,
+                },
+              },
+              {
+                path: '/config/category/basic-link/batch',
+                component: () => import('@/views/config/category/basic-link/batch/index.vue'),
+                meta: {
+                  title: '批量关联',
+                  typeName: 'config-basic-link-batch',
+                  activeMenu: '/config/category/basic-link-layout',
+                  isHiddenTitle: true,
+                },
+              },
+              {
+                path: '/config/category/basic-link/cancel',
+                component: () => import('@/views/config/category/basic-link/cancel/index.vue'),
+                meta: {
+                  title: '批量取消关联',
+                  typeName: 'config-basic-link-cancel',
+                  activeMenu: '/config/category/basic-link-layout',
+                  isHiddenTitle: true,
+                },
+              },
+              {
+                path: '/config/category/basic-link/manage',
+                component: () => import('@/views/config/category/basic-link/manage/index.vue'),
+                meta: {
+                  title: '收费项关联管理',
+                  typeName: 'config-basic-link-manage',
+                  activeMenu: '/config/category/basic-link-layout',
+                  isHiddenTitle: true,
+                },
+              },
+            ],
           },
           {
             path: '/config/category/sporadic-config',

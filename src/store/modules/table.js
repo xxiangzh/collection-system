@@ -11,6 +11,7 @@ import { SET_TABLE_DATA, SET_TOTAL, SET_EXPAND, SET_REST } from '../mutation-typ
 import { SET_LOADING } from '../mutation-types/common';
 
 const state = () => ({
+  statistData: {},
   tableData: [],
   total: 0,
   tableRestData: {},
@@ -33,6 +34,20 @@ const actions = {
     const { keywords, tableQuery } = rootState.common;
     commit(`common/${SET_LOADING}`, true, { root: true });
     try {
+      if (typeName === 'customer-collection') {
+        const {
+          data: {
+            chargeObjectsCount,
+            totalAmount,
+            receivableObjects: { records, total },
+          },
+        } = await tableApi.pageList({ ...tableQuery, ...keywords }, typeName);
+        commit(SET_TABLE_DATA, records);
+        commit(SET_TOTAL, total);
+        commit('SET_STATIST_DATA', { chargeObjectsCount, totalAmount });
+        commit(`common/${SET_LOADING}`, false, { root: true });
+        return;
+      }
       const {
         data: { records, total, ...rest },
         data,
@@ -70,6 +85,9 @@ const mutations = {
   },
   [SET_REST](state, payload) {
     state.tableRestData = payload;
+  },
+  SET_STATIST_DATA(state, payload) {
+    state.statistData = payload;
   },
 };
 

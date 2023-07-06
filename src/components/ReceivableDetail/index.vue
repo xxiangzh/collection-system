@@ -108,6 +108,9 @@
 
     <!-- 缴费 -->
     <DialogPayType :dialogData="dialogPayData" v-if="dialogPayData.show" v-model="dialogPayData.show" @payAfter="refreshDialog" />
+
+    <!-- 明细 -->
+    <DialogBillDetail :dialogData="dialogBillDetailData" v-if="dialogBillDetailData.show" v-model="dialogBillDetailData.show" />
   </div>
 </template>
 
@@ -120,6 +123,12 @@
   import { columns } from '@/components/CollectTable/columns.jsx';
   import DialogAdjustReduce from './component/DialogAdjustReduce.vue';
   import DialogPayType from './component/DialogPayType.vue';
+  import DialogBillDetail from './component/DialogBillDetail.vue';
+
+  const businessCodeList = {
+    basicDetail: 100101,
+    multiDetail: 100201,
+  };
 
   export default {
     name: 'DialogForm',
@@ -145,6 +154,7 @@
       CollectTable,
       DialogAdjustReduce,
       DialogPayType,
+      DialogBillDetail,
     },
     data() {
       return {
@@ -214,6 +224,11 @@
 
         // 缴费
         dialogPayData: {
+          show: false,
+          data: {},
+        },
+
+        dialogBillDetailData: {
           show: false,
           data: {},
         },
@@ -300,10 +315,6 @@
 
       // 获取列表
       async getTableList(params) {
-        const businessCodeList = {
-          basicDetail: 100101,
-          multiDetail: 100201,
-        };
         this.loading = true;
         this.amountTotalPending = 0;
         this.inputTotal = 0;
@@ -326,12 +337,14 @@
             const penaltyIsPay = this.getStatusIsPay(item.penalPayingAmount, item.penalAmount);
             detailList.push(
               {
+                ...i,
                 ...item,
                 lineType: '基本费',
                 isCheckBasic: !basicIsPay,
                 receivableMonth: i.receivableMonth,
               },
               {
+                ...i,
                 ...item,
                 lineType: '违约金',
                 isCheckPenalty: !penaltyIsPay,
@@ -486,6 +499,19 @@
                 isFromContract: this.dialogData.type === 'multiDetail',
                 ...row,
                 ...this.dData,
+              },
+            };
+            break;
+          case 'detail':
+            this.dialogBillDetailData = {
+              show: true,
+              type: row.lineType,
+              title: '明细',
+              data: {
+                ...row,
+                ...this.dData,
+                feeType: row.lineType === '基本费' ? 'BASIC' : 'PENAL',
+                businessCode: businessCodeList[this.dialogData.type],
               },
             };
             break;

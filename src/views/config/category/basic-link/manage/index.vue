@@ -1,6 +1,6 @@
 <template>
-  <div class="charge-link-batch">
-    <el-tabs v-model="active" class="tabs-normal">
+  <div class="charge-link-batch" style="padding-top: 16px">
+    <el-tabs v-model="active" class="tabs-card" type="card">
       <el-tab-pane label="房屋收费项关联管理" name="house" :disabled="loadingLeft"></el-tab-pane>
       <!-- <el-tab-pane label="车位关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane> -->
     </el-tabs>
@@ -9,7 +9,7 @@
         <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
-          <el-tabs type="card" v-model="active2" class="tabs-card">
+          <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
             <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
             <el-tab-pane label="房间号" name="room"></el-tab-pane>
           </el-tabs>
@@ -59,6 +59,7 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
+            :checkbox-config="{ checkField: '_isCheck' }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
@@ -68,6 +69,7 @@
       <el-button @click="handleClick('cancel')">取消</el-button>
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" @action="handleBatchManage"></dialog-form>
+    <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData"></dialog-gen-rec>
   </div>
 </template>
 
@@ -79,12 +81,16 @@
   import DialogForm from './component/DialogForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
   import { getTableList, batchManage, isRelationProductList } from './service/interactors';
+  import DialogGenRec from './component/DialogGenRec.vue';
+  import { useProject } from '@/hooks/event/useProject';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     components: {
       SearchForm,
       DialogForm,
       SearchFormRight,
+      DialogGenRec,
     },
     data() {
       return {
@@ -109,6 +115,8 @@
         linkObjectmultipleTable: [],
         // 弹窗
         dialogShow: false,
+        dialogGenRecShow: false,
+        uData: null,
       };
     },
     computed: {
@@ -144,16 +152,7 @@
             prop: 'magnification',
             width: 90,
             render: (h, { row }) => {
-              return row._isEdit && row.isEnergy ? (
-                <el-input-number
-                  size="mini"
-                  controls={false}
-                  v-model={row.magnification}
-                  style={{ width: '100%' }}
-                ></el-input-number>
-              ) : (
-                <span>{row.magnification || '-'}</span>
-              );
+              return <span>{row.magnification || '-'}</span>;
             },
           },
           {
@@ -296,7 +295,6 @@
       },
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
-        console.log(this.params, 'this.params,');
         this.loadingLeft = true;
         const { total, records } = await getTableList(
           this.pageType,
@@ -348,7 +346,6 @@
       },
       // 收费项管理选择多选框
       handleSelectLinkObject(rows) {
-        console.log(rows);
         this.linkObjectmultipleTable = rows;
       },
       /**
@@ -363,20 +360,23 @@
             break;
           case 'save':
             const { effectStartDate, effectEndDate } = row;
-            await batchManage({
-              effectStartDate,
-              effectEndDate,
-              productRelationIdList: [row.id],
-            });
-            const list = await isRelationProductList(this.query);
-            const data = list?.find((item) => item.id === row.id);
-            data &&
-              Object.keys(data).forEach((key) => {
-                if (Object.prototype.hasOwnProperty.call(data, key)) {
-                  row[key] = data[key];
-                }
+            await this.switchSettlement([row], effectEndDate, async (dtoList) => {
+              await batchManage({
+                effectStartDate,
+                effectEndDate,
+                productRelationIdList: [row.id],
+                dtoList,
               });
-            this.$set(row, '_isEdit', false);
+              const list = await isRelationProductList(this.query);
+              const data = list?.find((item) => item.id === row.id);
+              data &&
+                Object.keys(data).forEach((key) => {
+                  if (Object.prototype.hasOwnProperty.call(data, key)) {
+                    row[key] = data[key];
+                  }
+                });
+              this.$set(row, '_isEdit', false);
+            });
             break;
           default:
             break;
@@ -412,14 +412,57 @@
         }
       },
       async handleBatchManage(params) {
-        await batchManage(
-          {
-            ...params,
-            productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
-          },
-          true
-        );
-        this.$router.push({ path: '/config/category/basic-link' });
+        await this.switchSettlement([...this.linkObjectmultipleTable], params.effectEndDate, async (dtoList) => {
+          await batchManage(
+            {
+              ...params,
+              productRelationIdList: this.linkObjectmultipleTable.map((item) => item.id),
+              dtoList,
+            },
+            true
+          );
+          this.$router.push({ path: '/config/category/basic-link' });
+        });
+      },
+      async switchSettlement(productList, effectEndDate, callback) {
+        const productRelationIdList = [];
+        productList.forEach((i) => {
+          // 收费规则ID不为 5 并且是能耗类并且原来是生效的并且修改后的结束时间是过期时间才需要切换结算
+          if (
+            i.feeRuleId !== '5' &&
+            i.isEnergy &&
+            i.isEnable &&
+            effectEndDate &&
+            new Date(effectEndDate).getTime() <= new Date(formatTime(new Date(), '{y}-{m}-{d}')).getTime()
+          ) {
+            productRelationIdList.push(i.id);
+          }
+        });
+        if (!productRelationIdList.length) {
+          await callback?.();
+          return;
+        }
+        const action = await this.$confirm('是否进行切换结算?', '提示', {
+          distinguishCancelAndClose: true,
+          confirmButtonText: '是',
+          cancelButtonText: '否',
+          customClass: 'danger-msg',
+          center: true,
+        }).catch((a) => a);
+        if (action === 'confirm') {
+          this.uData = {
+            ...useProject(),
+            productRelationIdList,
+            effectEndDate,
+            callback,
+          };
+          this.dialogGenRecShow = true;
+          return true;
+        } else if (action === 'cancel') {
+          await callback?.();
+          return false;
+        }
+        return Promise.reject(new Error());
       },
     },
   };

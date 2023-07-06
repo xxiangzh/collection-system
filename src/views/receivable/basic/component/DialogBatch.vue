@@ -84,6 +84,7 @@
               value: 'chargeObjects',
               required: true,
               type: 'slot',
+              show: this.updateRow.dialogAction !== 'handleRec',
             },
             {
               label: '应收月份',
@@ -97,10 +98,14 @@
                 style: 'width: 340px',
                 'picker-options': {
                   disabledDate: (time) => {
-                    return !(
-                      new Date(time).getFullYear() === new Date().getFullYear() &&
-                      new Date(time).getMonth() === new Date().getMonth()
-                    );
+                    return this.updateRow.dialogAction === 'handleRec'
+                      ? (new Date(time).getFullYear() === new Date().getFullYear() &&
+                          new Date(time).getMonth() > new Date().getMonth()) ||
+                          new Date(time).getFullYear() > new Date().getFullYear()
+                      : !(
+                          new Date(time).getFullYear() === new Date().getFullYear() &&
+                          new Date(time).getMonth() === new Date().getMonth()
+                        );
                   },
                 },
               },
@@ -120,6 +125,9 @@
             break;
           case 'batchPrint':
             this.dialogTitle = '批量打印当月通知单';
+            break;
+          case 'handleRec':
+            this.dialogTitle = '手动生成应收';
             break;
           default:
             break;
@@ -151,6 +159,7 @@
       handleClick(evName) {
         this.curProgressType = evName;
         switch (evName) {
+          case 'handleRec':
           case 'batchGenRec':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
@@ -173,7 +182,7 @@
                             }),
                       projectId: this.updateRow.searchFormData.projectId,
                       receivableMonth: this.form.receivableMonth,
-                      whole: this.form.whole,
+                      whole: evName === 'handleRec' ? true : this.form.whole,
                     },
                     'batchCreate',
                     {
@@ -236,6 +245,7 @@
         this.dialogProgress = false;
         this.btnLoading = false;
         switch (this.curProgressType) {
+          case 'handleRec':
           case 'batchGenRec':
             this.$message.success('生成成功');
             this.$emit('input', false);

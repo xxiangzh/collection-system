@@ -8,7 +8,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, config, core } = service;
+const { base, config, core, idc } = service;
 
 export default {
   // 数据字典api
@@ -435,6 +435,54 @@ export default {
       url: `${base}/config/charge/payway/allList`,
       method: 'post',
       data: data || null,
+    });
+  },
+  // 城市列表
+  cityList(data) {
+    return request({
+      url: `${core}/org/project/listCitiesByCurrentEmployee`,
+      method: 'post',
+      data,
+    });
+  },
+  // 收费类别
+  categoryList(data) {
+    return request({
+      url: `${base}/fee/category/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 催收行为
+  collectionActionList(data) {
+    return request({
+      url: `${idc}/urge/collectionAction/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 短信模板管理
+  templateList(data) {
+    return request({
+      url: `${idc}/urge/smsCombine/getCombineCode`,
+      method: 'post',
+      data,
+    });
+  },
+  // 减免策略集合
+  reduceRule(data) {
+    return request({
+      url: `${idc}/urge/reducerule/list`,
+      method: 'post',
+      data,
+    });
+  },
+  // 消息模板
+  messageList(data) {
+    return request({
+      url: `${idc}/urge/smsCombine/gettemplatelist`,
+      method: 'post',
+      data,
     });
   },
 };

@@ -16,6 +16,9 @@ const urls = {
   roomTable: 'fee/product/relation/manage/chargeobject/page',
   isRelationProductList: 'fee/product/relation/manage/page',
   batchManage: 'fee/product/relation/manage',
+  detailForRecList: 'fee/product/relation/detailForRecList', // 获取收费项列表
+  calProductAmount: 'meter/house/reading/calProductAmount',
+  handworkInput: 'meter/house/reading/handwork/input',
 };
 
 // 需要请求上次请求的接口集合

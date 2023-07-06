@@ -286,4 +286,48 @@ export default {
     // 价格版本
     directives: [{ name: 'permission', value: 'PRICE_VERSION' }],
   },
+  enableDetail: {
+    // 使用详情
+    directives: [{ name: 'permission', value: 'ENABLE_DETAIL' }],
+  },
+  assign: {
+    // 分配
+    directives: [{ name: 'permission', value: 'ASSIGN' }],
+  },
+  cancelAssign: {
+    // 取消分配
+    directives: [{ name: 'permission', value: 'CANCEL_ASSIGN' }],
+  },
+  assignLog: {
+    // 分配日志
+    directives: [{ name: 'permission', value: 'ASSIGN_LOG' }],
+  },
+  updateLog: {
+    // 修改日志
+    directives: [{ name: 'permission', value: 'UPDATE_LOG' }],
+  },
+  lawsuit: {
+    // 诉讼
+    directives: [{ name: 'permission', value: 'LAWSUIT' }],
+  },
+  queryDetail: {
+    // 查询明细
+    directives: [{ name: 'permission', value: 'QUERY_DETAIL' }],
+  },
+  upload: {
+    // 上传附件
+    directives: [{ name: 'permission', value: 'UPLOAD' }],
+  },
+  batchUpload: {
+    // 批量上传
+    directives: [{ name: 'permission', value: 'BATCH_UPLOAD' }],
+  },
+  batchPrintLetter: {
+    // 批量打印函件
+    directives: [{ name: 'permission', value: 'BATCH_PRINT_LETTER' }],
+  },
+  waybillNo: {
+    // 运单号
+    directives: [{ name: 'permission', value: 'WAYBILL_NO' }],
+  },
 };

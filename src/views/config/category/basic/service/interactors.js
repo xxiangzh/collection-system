@@ -33,8 +33,8 @@ export async function getChildTable({ categoryId, categoryName, projectId, order
  */
 export async function saveChild(form) {
   if (form.isEdit) {
-    await Api.baseApi({ ...formTranslators(form) }, 'editChild');
-    Message.success('修改成功');
+    const { data } = await Api.baseApi({ ...formTranslators(form) }, 'editChild');
+    Message.success(data?.msg || '修改成功');
   } else {
     await Api.baseApi({ ...formTranslators(form), isFromNormal: true }, 'addChild');
     Message.success('新增成功');

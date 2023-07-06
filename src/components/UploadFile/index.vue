@@ -22,6 +22,7 @@
       :file-list="fileList"
     >
       <slot />
+      <div v-if="showBtnTip" class="el-upload__tip" slot="tip">注：{{ acceptListMessage }}</div>
     </el-upload>
   </div>
 </template>
@@ -93,6 +94,10 @@
       acceptListMessage: {
         type: String,
         default: '附件只允许.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt格式, .txt格式',
+      },
+      showBtnTip: {
+        type: Boolean,
+        default: false,
       },
     },
     computed: {

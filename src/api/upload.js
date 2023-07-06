@@ -7,44 +7,83 @@
  */
 import request from 'configs/fetch';
 import baseUrl, { service } from 'configs/baseUrl';
+import { prefixUrlsObj } from '@/utils/util';
 
-const { base } = service;
+const { base, idc } = service;
 
-const uploadUrls = {
-  'config-basic-config': 'fee/product/upload',
-  'receivable-meter-house': 'meter/house/reading/import',
-  'receivable-detail-basic': 'receivable/import/initial',
-  'receivable-adjust': 'receivable/adjust/upload',
-  'penal-batch-adjust': 'penal/batchadjustbyimport',
-};
+const uploadUrls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/product/upload',
+      'receivable-meter-house': 'meter/house/reading/import',
+      'receivable-detail-basic': 'receivable/import/initial',
+      'receivable-adjust': 'receivable/adjust/upload',
+      'penal-batch-adjust': 'penal/batchadjustbyimport',
+      'customer-collection': 'receivable/import/initial',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'sms-blacklist': 'urge/smsexclude/import',
+    },
+    idc
+  )
+);
 
-const exportUrls = {
-  'config-basic-config': 'fee/product/export/excel',
-  'config-receivable-date': 'receivable/config/export/excel',
-  'receivable-meter-house': 'meter/house/reading/export/excel',
-  'receivable-detail': 'receivable/export/excel', // 应收明细导出
-  'share-rule': 'shareRule/export/excel',
-  'falsify-detail': 'penal/export/excel', // TODO:暂无此接口，待后端提供
-  'receivable-share-detail': 'shareMonth/export/excel',
-  'charge-collection-sign': 'chr/collectioncontract/export/excel',
-  'charge-parking': 'chr/charge/export/excel/park',
-  'charge-detail': 'chr/charge/export/excel',
-  'charge-collection-manage': 'chr/charge/exportCollection',
-  'deduct-export': 'penal/deductexport',
-};
+const exportUrls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/product/export/excel',
+      'config-receivable-date': 'receivable/config/export/excel',
+      'receivable-meter-house': 'meter/house/reading/export/excel',
+      'receivable-detail': 'receivable/export/excel', // 应收明细导出
+      'share-rule': 'shareRule/export/excel',
+      'falsify-detail': 'penal/export/excel', // TODO:暂无此接口，待后端提供
+      'receivable-share-detail': 'shareMonth/export/excel',
+      'charge-collection-sign': 'chr/collectioncontract/export/excel',
+      'charge-parking': 'chr/charge/export/excel/park',
+      'charge-detail': 'chr/charge/export/excel',
+      'charge-collection-manage': 'chr/charge/exportCollection',
+      'deduct-export': 'penal/deductexport',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'collection-reduction': 'urge/reduceRule/export/excel',
+      'collection-strategy': 'urge/collectionRule/export/excel',
+      'letters-manage': 'urge/collectionLetter/export/excel',
+      'sms-combination': 'urge/smsCombine/export/excel',
+    },
+    idc
+  )
+);
 
-const exportTemplateUrls = {
-  'config-basic-config': 'fee/product/export/template',
-  'receivable-meter-house': 'meter/house/reading/export/template',
-  'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
-  'receivable-adjust': 'receivable/adjust/export/template',
-};
+const exportTemplateUrls = Object.assign(
+  prefixUrlsObj(
+    {
+      'config-basic-config': 'fee/product/export/template',
+      'receivable-meter-house': 'meter/house/reading/export/template',
+      'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
+      'receivable-adjust': 'receivable/adjust/export/template',
+      'customer-collection': 'receivable/export/initial/template',
+    },
+    base
+  ),
+  prefixUrlsObj(
+    {
+      'sms-blacklist': '/urge/smsexclude/template',
+    },
+    idc
+  )
+);
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
 export default {
   upload(data, type) {
     return request({
-      url: `${base}/${uploadUrls[type]}`,
+      url: `${uploadUrls[type]}`,
       method: 'post',
       data,
       dataType: 'formData',
@@ -53,7 +92,7 @@ export default {
   },
   export(data, type) {
     return request({
-      url: `${base}/${exportUrls[type]}`,
+      url: `${exportUrls[type]}`,
       method: 'post',
       data,
       responseType: 'blob',
@@ -61,7 +100,7 @@ export default {
   },
   exportTemplate(data, type) {
     return request({
-      url: `${base}/${exportTemplateUrls[type]}`,
+      url: `${exportTemplateUrls[type]}`,
       method: 'post',
       data,
       responseType: 'blob',
