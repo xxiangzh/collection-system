@@ -17,6 +17,7 @@ const urls = {
   relationDelete: 'fee/product/relation/mapper/cancel',
   editStartTime: 'fee/product/relation/modifyReceivable',
   getArea: 'spc/space/getArea',
+  getSubMeter: 'meter/house/reading/getSubMeter',
 };
 
 export default {
