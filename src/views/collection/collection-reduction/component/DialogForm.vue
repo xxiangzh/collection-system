@@ -232,7 +232,8 @@
         params: {},
       });
       if (this.updateRow) {
-        this.getDetail();
+        await this.getDetail();
+        this.categoryIdsChange();
       } else {
         this.formData.data.reduceRuleInfoDTOList.push(deepClone(reduceObj));
       }
