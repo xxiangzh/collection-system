@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    :width="form.meterList.length <= 1 ? '450px' : '1000px'"
+    :width="!isSubMeter ? '450px' : '1000px'"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -161,7 +161,7 @@
       },
       isSubMeter() {
         // 是否分表
-        return this.form.meterList.length > 1;
+        return this.form.meterList.length > 0;
       },
     },
     async created() {
