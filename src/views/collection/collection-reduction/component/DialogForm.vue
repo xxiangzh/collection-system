@@ -56,9 +56,17 @@
                   trigger: 'change',
                 }"
               >
-                <el-select filterable multiple v-model="row.categoryIds" placeholder="请选择一个或者多个收费类别">
+                <el-select
+                  filterable
+                  multiple
+                  v-model="row.categoryIds"
+                  @change="categoryIdsChange"
+                  placeholder="请选择一个或者多个收费类别"
+                >
                   <el-option
-                    v-for="item in listTypeInfo.categoryTypeList"
+                    v-for="item in listTypeInfo.categoryTypeList.filter(
+                      (i) => !categoryIdsSelected.includes(i.id) || row.categoryIds.includes(i.id)
+                    )"
                     :key="item.id"
                     :label="item.name"
                     :value="item.id"
@@ -154,6 +162,7 @@
     },
     data() {
       return {
+        categoryIdsSelected: [], // 全部已选的收费类别
         dialogVisible: true,
         // 禁止重复提交
         disableSubmit: false,
@@ -223,7 +232,8 @@
         params: {},
       });
       if (this.updateRow) {
-        this.getDetail();
+        await this.getDetail();
+        this.categoryIdsChange();
       } else {
         this.formData.data.reduceRuleInfoDTOList.push(deepClone(reduceObj));
       }
@@ -294,6 +304,14 @@
       },
       handleRemove(index) {
         this.formData.data.reduceRuleInfoDTOList.splice(index, 1);
+        this.categoryIdsChange();
+      },
+      categoryIdsChange() {
+        let arr = [];
+        this.formData.data.reduceRuleInfoDTOList.forEach((i) => {
+          arr = [...arr, ...i.categoryIds];
+        });
+        this.categoryIdsSelected = Array.from(new Set(arr));
       },
     },
   };

@@ -264,7 +264,7 @@
     templateContent: '',
     sendTime: '',
     sendCycle: undefined,
-    cycleUnit: 'NONE',
+    cycleUnit: 'DAY',
     cycleDay: '',
     isRestrict: false,
     isReduce: false,
@@ -332,10 +332,10 @@
             },
           ],
           cycleList: [
-            {
-              label: '无',
-              value: 'NONE',
-            },
+            // {
+            //   label: '无',
+            //   value: 'NONE',
+            // },
             {
               label: '天',
               value: 'DAY',
