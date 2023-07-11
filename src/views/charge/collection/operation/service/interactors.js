@@ -9,13 +9,17 @@ export async function getShopName(params) {
 }
 
 export async function manual(params) {
-  await Api.baseApi({ ...params }, 'manual');
+  await Api.baseApi({ ...params }, 'manual', {
+    timeout: 5 * 60 * 1000,
+  });
   Message.success('手动托收成功');
 }
 
 export async function financialManual(params) {
   try {
-    const res = await Api.exportApi({ ...params }, 'manualElink');
+    const res = await Api.exportApi({ ...params }, 'manualElink', {
+      timeout: 5 * 60 * 1000,
+    });
     Message.success('下载成功，详见下载文件');
     downloadFile(res);
   } catch (error) {
