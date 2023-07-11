@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog page"
     :visible.sync="dialogVisible"
-    width="800px"
+    width="735px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -13,7 +13,7 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfoList"
       :rules="formData.rules"
-      label-width="100px"
+      label-width="85px"
       inline
     >
     </elm-form>
@@ -114,7 +114,11 @@
 </script>
 
 <style lang="scss" scoped>
+  ::v-deep .el-dialog__body {
+    padding: 25px 30px 7px 35px;
+  }
   .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
     text-align: center;
+    display: none !important;
   }
 </style>

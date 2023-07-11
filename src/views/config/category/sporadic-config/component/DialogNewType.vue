@@ -2,9 +2,9 @@
   <el-dialog
     :title="title"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="430px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -13,7 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="110px"
     >
       <!-- class="form-col-2" -->
     </elm-form>

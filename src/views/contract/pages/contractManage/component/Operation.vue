@@ -15,10 +15,11 @@
 
     <el-button
       type="primary"
+      icon="el-icon-plus"
       style="margin-bottom: 10px"
       v-permission="'CREATE'"
       @click="$router.push(`${$route.path}/detail/add`)"
-      >+ 新建</el-button
+      >新建</el-button
     >
   </div>
 </template>

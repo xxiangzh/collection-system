@@ -2,10 +2,10 @@
   <el-dialog
     title="设置系数"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     append-to-body
     :visible.sync="radioVisible"
-    width="450px"
+    width="430px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -14,7 +14,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="140px"
+      label-width="110px"
     >
     </elm-form>
     <span slot="footer" class="dialog-footer">
@@ -107,10 +107,3 @@
     },
   };
 </script>
-<style lang="scss">
-  .share-new-dialog {
-    .el-dialog__body {
-      padding: 30px 0 0 0;
-    }
-  }
-</style>

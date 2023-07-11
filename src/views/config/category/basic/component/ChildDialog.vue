@@ -2,11 +2,11 @@
   <el-dialog
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog scroll-dialog form-dialog"
     :visible.sync="dialogVisible"
     width="900px"
     @close="handleClick('cancel')"
-    top="20px"
+    top="40px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"

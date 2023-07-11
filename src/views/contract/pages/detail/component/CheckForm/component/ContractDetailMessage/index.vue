@@ -6,13 +6,14 @@
           <el-button
             :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId"
             type="primary"
+            icon="el-icon-plus"
             @click="dialogShow = true"
-            >+ 添加子项</el-button
+            >添加子项</el-button
           >
         </div>
       </el-tooltip>
-      <!-- <el-button :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId" @click="dialogAddFeeShow = true"
-        >+ 添加收费项</el-button
+      <!-- <el-button icon="el-icon-plus" :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId" @click="dialogAddFeeShow = true"
+        >添加收费项</el-button
       > -->
       <el-button :disabled="selectArr.length === 0" @click="del">删除</el-button>
     </div>

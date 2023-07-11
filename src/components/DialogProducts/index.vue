@@ -26,7 +26,7 @@
                 >
               </div>
               <div
-                style="color: #999; margin-right: 5px; font-size: 12px; width: 30%; display: flex; justify-content: flex-end"
+                style="color: #999; margin-right: 5px; font-size: 14px; width: 30%; display: flex; justify-content: flex-end"
                 v-if="data.productId"
               >
                 <el-tooltip effect="light" placement="right">
@@ -139,7 +139,6 @@
 
 <style lang="scss" scoped>
   .batch-tree {
-    padding: 0px 40px 10px 40px;
     &-title {
       font-size: 14px;
       color: $--color-text-primary;
