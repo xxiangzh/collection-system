@@ -449,7 +449,11 @@
                 this.disableSubmit = true;
                 try {
                   await this.saveData({
-                    params,
+                    params: {
+                      ...params,
+                      reduceRuleId: this.listTypeInfo.templateList.find((i) => i.templateCode === params.templateCode)
+                        ?.reduceRuleId,
+                    },
                     text: '发送成功',
                   });
                   this.$emit('input', false);
