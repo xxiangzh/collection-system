@@ -194,3 +194,19 @@ export const week = [
     value: '1',
   },
 ];
+
+// 催收减免方式
+export const collectionReduceTypes = [
+  {
+    label: '最高减免比例',
+    value: 'HIGHEST_RATIO',
+  },
+  {
+    label: '按比例',
+    value: 'RATIO',
+  },
+  {
+    label: '按输入额度',
+    value: 'AMOUNT',
+  },
+];
