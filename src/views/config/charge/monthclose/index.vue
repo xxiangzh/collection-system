@@ -1,7 +1,7 @@
 <template>
   <div>
     <search-form-prefix />
-    <div class="table-content">
+    <div style="background-color: #fff; padding: 15px; border-top: 1px solid #eeeeee">
       <page-operation @action="handleEvent" />
     </div>
     <page-table @action="handleEvent" />
