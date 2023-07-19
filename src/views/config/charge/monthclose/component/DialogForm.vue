@@ -24,7 +24,13 @@
           />
         </el-form-item>
         <div style="padding: 25px 15px; background: #f3f4f6">
-          <div style="font-size: 16px; color: #1b355a; margin-bottom: 20px; font-weight: bold">请填写每个月月份自动月结时间</div>
+          <div style="display: flex; align-items: center; margin-bottom: 20px; justify-content: space-between">
+            <span style="font-size: 16px; color: #1b355a; font-weight: bold">请填写每个月月份自动月结时间</span>
+            <div style="display: flex; justify-content: center; align-items: center; margin-right: 15px">
+              <span style="margin-right: 10px; color: #333">自然月月结</span>
+              <el-switch v-model="formData.data.isNature" @change="autoLastDate" style="zoom: 0.9" />
+            </div>
+          </div>
           <div style="display: flex; flex-wrap: wrap; margin-left: -10px">
             <el-form-item
               class="monthClass"
@@ -41,7 +47,7 @@
                 v-model="formData.data[item.prop]"
                 format="dd日"
                 @input="selectDate(formData.data[item.prop])"
-                value-format="yyyy-MM-dd"
+                value-format="yyyy-MM-dd HH:mm:ss"
                 type="date"
                 placeholder="请选择自动月结时间"
                 style="width: 200px"
@@ -87,7 +93,9 @@
         listTypeInfo: {},
         formData: {
           ref: 'autoMonthRef',
-          data: {},
+          data: {
+            isNature: false,
+          },
         },
       };
     },
@@ -179,6 +187,15 @@
           default:
             break;
         }
+      },
+      autoLastDate(val) {
+        if (!val) return;
+        const v = new Date();
+        const y = v.getFullYear();
+        // const d = v.getDate();
+        COLUMNS.forEach((item) => {
+          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)}`));
+        });
       },
     },
   };

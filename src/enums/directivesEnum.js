@@ -334,4 +334,8 @@ export default {
     // 分配项目
     directives: [{ name: 'permission', value: 'ALLOCATION' }],
   },
+  disable: {
+    // 禁用
+    directives: [{ name: 'permission', value: 'DISABLE' }],
+  },
 };

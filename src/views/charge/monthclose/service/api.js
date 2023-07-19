@@ -4,10 +4,10 @@ import { service } from 'configs/baseUrl';
 const { base } = service;
 
 const urls = {
-  add: 'chr/monthclose/save',
   enable: 'chr/monthclose/enable',
   disable: 'chr/monthclose/disable',
-  getLast: 'chr/monthclose/getLast',
+  monthCloseProjectList: 'chr/monthclose/projectList',
+  projectEnable: 'chr/monthclose/projectEnable',
 };
 
 export default {

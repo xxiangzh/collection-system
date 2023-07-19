@@ -6,9 +6,9 @@
  * @Description: 启用禁用、注销、上下线模块
  */
 
+import { Message } from 'element-ui';
 import dApi from '@/api/isEnable';
 import router from '@/router';
-import { Message } from 'element-ui';
 
 const state = () => ({});
 
@@ -30,7 +30,7 @@ const actions = {
     return new Promise(async (resolve, reject) => {
       try {
         await dApi.enable({ ...params }, typeName);
-        Message.success(message);
+        Message.success(message || '操作成功');
         resolve(true);
         if (refresh) {
           dispatch('table/getTableData', { tableTypeName }, { root: true });

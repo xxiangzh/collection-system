@@ -42,7 +42,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 95,
+            width: 105,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -50,10 +50,10 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.isEnabled}
-                    on-click={() => this.$emit('action', row.isEnabled ? 'disable' : 'enable', row)}
+                    disabled={!row.isClickable}
+                    on-click={() => this.$emit('action', row.isEnabled ? 'resettle' : 'settle', row)}
                   >
-                    月结
+                    {row.isEnabled ? '反月结' : '月结'}
                   </el-button>
                 ),
                 log: (

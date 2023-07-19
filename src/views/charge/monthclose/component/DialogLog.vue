@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="日志" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="800px">
+  <el-dialog title="日志" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="1000px">
     <elm-table
       border
       @pageChange="getTableList"
@@ -9,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      max-height="550"
     />
   </el-dialog>
 </template>
@@ -29,12 +30,8 @@
         params: QUERY_DATA,
       };
     },
-    watch: {
-      'dialogData.show': {
-        handler(val) {
-          val && this.getTableList();
-        },
-      },
+    async created() {
+      this.getTableList();
     },
     methods: {
       ...mapActions('logs', ['getlogsData']),

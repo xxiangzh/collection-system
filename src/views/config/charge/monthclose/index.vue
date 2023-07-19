@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form-prefix :initProjectId="true" />
+    <search-form-prefix />
     <div class="table-content">
       <page-operation @action="handleEvent" />
     </div>
@@ -35,13 +35,15 @@
       ...mapActions('saves', ['saveData']),
       ...mapActions('updates', ['updateData']),
       ...mapActions('deletes', ['deleteData']),
+      ...mapActions('isEnable', ['enableData']),
       /**
        * @add 新建
        * @update 编辑
        * @save 保存
        * @del 删除
+       * @enable 启用/禁用
        */
-      async handleEvent(type, value) {
+      async handleEvent(type, value, val) {
         switch (type) {
           case 'add':
             this.dialogFormData.type = type;
@@ -61,6 +63,9 @@
             break;
           case 'del':
             this.deleteData({ id: value.id });
+            break;
+          case 'enable':
+            this.enableData({ params: { id: value.id, isEnabled: val } });
             break;
           default:
             break;
