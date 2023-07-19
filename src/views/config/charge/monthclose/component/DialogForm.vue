@@ -178,7 +178,9 @@
             });
             break;
           case 'cancel':
-            this.formData.data = {};
+            this.formData.data = {
+              isNature: false,
+            };
             this.transferSelectData = [];
             this.transferData = [];
             this.$nextTick(() => this.$refs[this.formData.ref].clearValidate());
