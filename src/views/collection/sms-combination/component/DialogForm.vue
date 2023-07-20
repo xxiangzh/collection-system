@@ -78,19 +78,7 @@
                 >
                 </el-time-picker>
               </el-form-item>
-              <el-form-item
-                label="短信发送周期"
-                :prop="`templateList.${index}.sendCycle`"
-                :rules="
-                  row.cycleUnit !== 'DAY'
-                    ? {}
-                    : {
-                        required: true,
-                        message: '请输入短信发送周期',
-                        trigger: 'blur',
-                      }
-                "
-              >
+              <el-form-item label="短信发送周期" :prop="`templateList.${index}.sendCycle`">
                 <el-input-number
                   v-model="row.sendCycle"
                   class="dialog-form__input-long"
@@ -264,7 +252,7 @@
     templateContent: '',
     sendTime: '',
     sendCycle: undefined,
-    cycleUnit: 'NONE',
+    cycleUnit: 'DAY',
     cycleDay: '',
     isRestrict: false,
     isReduce: false,
@@ -332,10 +320,10 @@
             },
           ],
           cycleList: [
-            {
-              label: '无',
-              value: 'NONE',
-            },
+            // {
+            //   label: '无',
+            //   value: 'NONE',
+            // },
             {
               label: '天',
               value: 'DAY',
@@ -444,6 +432,8 @@
           });
           obj.validityType = obj.expireDate ? 'date' : 'days';
           obj.dateList = obj.cycleUnit === 'WEEK' ? week : NewDATE;
+          // 短信发送周期为空时存的是 NONE
+          if (obj.sendCycle === 'NONE') obj.sendCycle = undefined;
           obj.sendCycle = obj.cycleUnit === 'NOME' || obj.cycleUnit === 'DAY' ? obj.sendCycle : undefined;
           return obj;
         });
@@ -485,7 +475,12 @@
                   ...this.formData.data,
                   templateList: this.formData.data.templateList.map((i) => ({
                     ...i,
-                    sendCycle: i.cycleUnit !== 'NONE' || i.cycleUnit !== 'DAY' ? 1 : i.sendCycle,
+                    sendCycle:
+                      i.cycleUnit !== 'NONE' && i.cycleUnit !== 'DAY'
+                        ? 1
+                        : i.sendCycle == null || i.sendCycle === ''
+                        ? 'NONE' // 为空时传 NONE
+                        : i.sendCycle,
                   })),
                 };
                 try {

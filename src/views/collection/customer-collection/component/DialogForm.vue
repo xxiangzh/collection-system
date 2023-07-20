@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="770px"
+    width="785px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -23,7 +23,7 @@
       <template v-slot:form-baseReduceRatio>
         <el-input-number
           v-model="formData.data.baseReduceRatio"
-          :disabled="formData.data.baseReduceType !== 'RATIO'"
+          :disabled="true"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -37,7 +37,7 @@
       <template v-slot:form-penalReduceRatio>
         <el-input-number
           v-model="formData.data.penalReduceRatio"
-          :disabled="formData.data.penalReduceType !== 'RATIO'"
+          :disabled="true"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -297,6 +297,7 @@
             },
           },
         },
+        originReduceData: {}, // 减免策略数据
       };
     },
     async created() {
@@ -325,7 +326,7 @@
         this.handleReduceResult(data);
       },
       handleReduceResult(data) {
-        console.log(data);
+        this.originReduceData = { ...data };
         this.formData.data = { ...this.formData.data, ...data };
         Object.keys(data).forEach((item) => {
           if (data[item] && item !== 'templateCode') {
@@ -366,11 +367,23 @@
             value === 'RATIO'
               ? (this.formData.fieldList.baseReduceAmount.el.disabled = true)
               : (this.formData.fieldList.baseReduceAmount.el.disabled = false);
+            if (value === 'RATIO') {
+              const baseReduceRatio =
+                this.originReduceData?.baseReduceType === 'RATIO' ? this.originReduceData?.baseReduceRatio : 0;
+              this.formData.data.baseReduceRatio = baseReduceRatio;
+              this.handleEvent('baseReduceRatio', baseReduceRatio);
+            }
             break;
           case 'penalReduceType':
             value === 'RATIO'
               ? (this.formData.fieldList.penalReduceAmount.el.disabled = true)
               : (this.formData.fieldList.penalReduceAmount.el.disabled = false);
+            if (value === 'RATIO') {
+              const penalReduceRatio =
+                this.originReduceData?.penalReduceType === 'RATIO' ? this.originReduceData?.penalReduceRatio : 0;
+              this.formData.data.penalReduceRatio = penalReduceRatio;
+              this.handleEvent('penalReduceRatio', penalReduceRatio);
+            }
             break;
           case 'baseReduceAmount':
             const { baseReduceAmount } = this.formData.data;
@@ -449,7 +462,11 @@
                 this.disableSubmit = true;
                 try {
                   await this.saveData({
-                    params,
+                    params: {
+                      ...params,
+                      reduceRuleId: this.listTypeInfo.templateList.find((i) => i.templateCode === params.templateCode)
+                        ?.reduceRuleId,
+                    },
                     text: '发送成功',
                   });
                   this.$emit('input', false);

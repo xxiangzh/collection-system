@@ -73,6 +73,11 @@
           return {};
         },
       },
+      initProjectList: {
+        // 是否初始化物业项目列表
+        type: Boolean,
+        default: true,
+      },
     },
     data() {
       return {
@@ -148,17 +153,18 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        // 项目列表
-        const { projectId, projectList } = await useProjectList(this.formData.data);
-        this.listTypeInfoList.projectList = projectList;
+        if (this.initProjectList) {
+          // 项目列表
+          const { projectId, projectList } = await useProjectList(this.formData.data);
+          this.listTypeInfoList.projectList = projectList;
 
-        // initProjectId 项目需要清除图标并无默认值
-        this.fieldAllList = this.fieldAllList.map((item) => {
-          if (item.value === 'projectId') item.el.clearable = this.initProjectId;
-          return item;
-        });
-        this.formData.data.projectId = this.initProjectId ? '' : projectId;
-
+          // initProjectId 项目需要清除图标并无默认值
+          this.fieldAllList = this.fieldAllList.map((item) => {
+            if (item.value === 'projectId') item.el.clearable = this.initProjectId;
+            return item;
+          });
+          this.formData.data.projectId = this.initProjectId ? '' : projectId;
+        }
         if (this.initSearch) {
           this.tableData = await useSearch(this.formData.data);
           this.$emit('init', this.tableData);
@@ -167,11 +173,13 @@
           await this.$store.commit(`common/SET_SEARCH_KEYS`, this.formData.data);
         }
         // 城市列表
-        const cityList = await this.getSelectData({
-          apiName: 'listCitiesByCurrentEmployee',
-          alias: { label: 'text', value: 'code' },
-        });
-        this.listTypeInfoList.cityList = cityList;
+        if (this.initProjectList) {
+          const cityList = await this.getSelectData({
+            apiName: 'listCitiesByCurrentEmployee',
+            alias: { label: 'text', value: 'code' },
+          });
+          this.listTypeInfoList.cityList = cityList;
+        }
         // 公司列表-项管中心-暂时注掉
         // this.listTypeInfoList.companyList = await this.getSelectData({ apiName: 'companyList' });
         // this.listTypeInfoList.projectManageList = await this.getSelectData({ apiName: 'projectManageList' });
@@ -195,7 +203,9 @@
           case 'search':
             // 查询并设置project
             const data = await useSearch(this.formData.data);
-            useProject('set', this.formData.data.projectId);
+            if (this.initProjectList) {
+              useProject('set', this.formData.data.projectId);
+            }
             this.$emit('handleResult', data);
             break;
           case 'reset':
@@ -212,10 +222,12 @@
             Object.keys(this.noInitParams).forEach((key) => {
               this.formData.data[key] = this.noInitParams[key];
             });
-            const result = await resetSearch(this.formData.data, this.initProjectId);
+            const result = await resetSearch(this.formData.data, !this.initProjectList || this.initProjectId);
             // 重置城市-重新请求项目数据
-            const { projectList } = await useProjectList({});
-            this.listTypeInfoList.projectList = projectList;
+            if (this.initProjectList) {
+              const { projectList } = await useProjectList({});
+              this.listTypeInfoList.projectList = projectList;
+            }
             this.$emit('handleResult', result); // 获取查询结果
             break;
           default:

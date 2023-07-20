@@ -92,9 +92,9 @@
         ],
       };
     },
-    created() {
-      this.getTableList();
-    },
+    // created() {
+    //   this.getTableList();
+    // },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
