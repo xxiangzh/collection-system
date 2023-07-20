@@ -45,10 +45,10 @@
                 :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
                 popper-class="autoMonthPicker"
                 v-model="formData.data[item.prop]"
-                format="dd日"
-                @input="selectDate(formData.data[item.prop])"
+                format="MM-dd HH:mm:ss"
+                @change="selectDate(formData.data[item.prop])"
                 value-format="yyyy-MM-dd HH:mm:ss"
-                type="date"
+                type="datetime"
                 placeholder="请选择自动月结时间"
                 style="width: 200px"
                 :picker-options="{
@@ -157,12 +157,15 @@
           const v = new Date(curDate);
           const y = v.getFullYear();
           const d = v.getDate();
+          const h = v.getHours();
+          const m = v.getMinutes();
+          const s = v.getSeconds();
           COLUMNS.forEach((item) => {
             if (this.formData.data[item.prop]) return;
             this.$set(
               this.formData.data,
               item.prop,
-              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d}`)
+              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d} ${h}:${m}:${s}`)
             );
           });
         }
@@ -194,9 +197,8 @@
         if (!val) return;
         const v = new Date();
         const y = v.getFullYear();
-        // const d = v.getDate();
         COLUMNS.forEach((item) => {
-          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)}`));
+          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 00:00:00`));
         });
       },
     },
