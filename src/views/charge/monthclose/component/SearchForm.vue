@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    :isProjectMulti="true"
   />
 </template>
 
@@ -22,10 +23,12 @@
             { label: '未月结', value: 0 },
           ],
           isManualList: [
+            { label: '全部', value: null },
             { label: '手动月结', value: 1 },
-            { label: '系统月结', value: 0 },
+            { label: '自动月结', value: 0 },
           ],
           projectIsEnabledList: [
+            { label: '全部', value: null },
             { label: '是', value: 1 },
             { label: '否', value: 0 },
           ],
@@ -33,9 +36,10 @@
         formData: {
           ref: null,
           data: {
-            closeYearList: [],
+            closeYearList: [new Date().getFullYear()],
             closeMonthListDisplay: [],
             closeMonthList: [],
+            projectIsEnabled: 1,
           },
           fieldList: [
             {
