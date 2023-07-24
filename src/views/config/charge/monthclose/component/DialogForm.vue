@@ -42,6 +42,7 @@
               :rules="[{ required: true, message: `${item.title}月结时间不能为空` }]"
             >
               <el-date-picker
+                :disabled="formData.data.isNature"
                 :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
                 popper-class="autoMonthPicker"
                 v-model="formData.data[item.prop]"
@@ -198,7 +199,7 @@
         const v = new Date();
         const y = v.getFullYear();
         COLUMNS.forEach((item) => {
-          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 00:00:00`));
+          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 23:59:59`));
         });
       },
     },
