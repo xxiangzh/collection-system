@@ -205,8 +205,8 @@ export const collectionReduceTypes = [
     label: '按比例',
     value: 'RATIO',
   },
-  {
-    label: '按输入额度',
-    value: 'AMOUNT',
-  },
+  // {
+  //   label: '按输入额度',
+  //   value: 'AMOUNT',
+  // },
 ];
