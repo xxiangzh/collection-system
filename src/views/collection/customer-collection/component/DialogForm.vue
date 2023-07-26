@@ -489,6 +489,8 @@
           receivableTotalAmount,
           templateCode,
           templateUniqueId,
+          baseReduceRatio,
+          penalReduceRatio,
         } = this.formData.data;
         const params = {
           projectId,
@@ -507,6 +509,8 @@
           receivableTotalAmount,
           templateCode,
           templateUniqueId,
+          baseReduceRatio,
+          penalReduceRatio,
         };
         switch (evName) {
           case 'generate':
