@@ -423,7 +423,7 @@
         });
 
         // 退款方式
-        useDictionary('RFDWY', ['DEDUCT']).then((data) => {
+        useDictionary('RFDWY', ['DEDUCT'], { isAuth: true }).then((data) => {
           this.listTypeInfo.refundWayList = data;
         });
       },

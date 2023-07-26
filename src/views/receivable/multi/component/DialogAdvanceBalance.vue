@@ -467,19 +467,7 @@
         this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
 
         if (type === 'withdraw') {
-          // this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT']);
-          const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
-          const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
-          const channelList = await useDictionary('RFDWY', ['DEDUCT']);
-          if (isLocalhost) {
-            this.listTypeInfoList.refundWayList = channelList;
-          } else {
-            Object.keys(channelList)?.forEach((key) => {
-              if (btnArr?.includes(key)) {
-                this.$set(this.listTypeInfoList.refundWayList, key, channelList[key]);
-              }
-            });
-          }
+          this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT'], { isAuth: true });
         }
       },
     },
