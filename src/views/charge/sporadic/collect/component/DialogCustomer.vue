@@ -10,6 +10,10 @@
     :visible.sync="customerVisible"
     @close="handleClick('cancel')"
   >
+    <el-tabs v-model="activeTab" type="card" class="tabs-card mb-15">
+      <el-tab-pane label="楼栋房号" name="building"></el-tab-pane>
+      <el-tab-pane label="公区" name="publicArea"></el-tab-pane>
+    </el-tabs>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -87,33 +91,76 @@
         total: 0,
         isLoading: false,
         params: QUERY_DATA,
-        columns: [
-          {
-            type: 'selection',
-            width: 50,
-          },
-          {
-            label: '楼栋单元',
-            prop: 'buildingName',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '楼层',
-            prop: 'floorNo',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '房间号',
-            prop: 'name',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '业主/客户',
-            prop: 'customerName',
-            showOverflowTooltip: true,
-          },
-        ],
+        activeTab: 'building',
       };
+    },
+    computed: {
+      isPublicArea() {
+        return this.activeTab === 'publicArea';
+      },
+      columns() {
+        return this.isPublicArea
+          ? [
+              {
+                type: 'selection',
+                width: 50,
+              },
+              {
+                label: '公区名称',
+                prop: 'publicAreaName',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '类型',
+                prop: 'publicAreaType',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '位置',
+                prop: 'location',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户',
+                prop: 'customerName',
+                showOverflowTooltip: true,
+              },
+            ]
+          : [
+              {
+                type: 'selection',
+                width: 50,
+              },
+              {
+                label: '楼栋单元',
+                prop: 'buildingName',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '楼层',
+                prop: 'floorNo',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '房间号',
+                prop: 'name',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '业主/客户',
+                prop: 'customerName',
+                showOverflowTooltip: true,
+              },
+            ];
+      },
+    },
+    watch: {
+      activeTab() {
+        this.formData.data.name = '';
+        this.tableData = [];
+        this.params = QUERY_DATA;
+        this.getTableList();
+      },
     },
     mounted() {
       this.getTableList();
@@ -125,7 +172,11 @@
           ...this.formData.data,
         };
         this.isLoading = true;
-        const { records, total } = await getTableData(params, 'getCustomerList', 'core');
+        const { records, total } = await getTableData(
+          params,
+          this.isPublicArea ? 'getPublicAreaList' : 'getCustomerList',
+          'core'
+        );
         this.isLoading = false;
         this.tableData = records;
         this.total = total;
@@ -150,7 +201,14 @@
             break;
           case 'save':
             console.log(this.selectRow, 'this.selectRow');
-            this.$emit('selectRow', this.selectRow[0]);
+            const row = this.selectRow[0];
+            if (row) {
+              this.$emit('selectRow', {
+                ...row,
+                type: this.isPublicArea ? 'PUBLICAREA' : row.type,
+                fullName: this.isPublicArea ? row.publicAreaName : row.fullName,
+              });
+            }
             this.$emit('input', false);
             break;
           case 'cancel':

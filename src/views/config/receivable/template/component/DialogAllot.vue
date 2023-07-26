@@ -2,8 +2,8 @@
   <el-dialog
     title="分配模板"
     lock-scroll
-    class="dialog-allot-template"
-    width="600px"
+    class="dialog-allot-template normal-dialog"
+    width="580px"
     top="5vh"
     :visible.sync="visible"
     @close="$emit('input', false)"

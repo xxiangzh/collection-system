@@ -76,6 +76,7 @@
           {
             label: '客户名称',
             showOverflowTooltip: true,
+            width: 200,
             prop: 'renterName',
             render: (h, { row }) => {
               return (
@@ -84,10 +85,10 @@
                     <el-table-column property="renterMobile" label="联系电话" />
                     <el-table-column property="address" label="联系地址" />
                   </el-table>
-                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+                  <span slot="reference" type="text" style={{ color: '#5D5F64' }}>
                     {row.renterName}
                     {row.renterName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
-                  </el-button>
+                  </span>
                 </el-popover>
               );
             },

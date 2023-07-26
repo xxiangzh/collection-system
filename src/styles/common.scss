@@ -39,7 +39,7 @@ body {
         border: none;
         &:hover,
         &:focus {
-          background: #cfedec;
+          background: #BCD1EF;
           color: $--color-primary;
         }
       }
@@ -88,6 +88,10 @@ body {
   }
 }
 
+.el-button--small {
+  font-size: 14px;
+}
+
 // 滚动条样式
 ::-webkit-scrollbar {
   width: 8px;
@@ -124,8 +128,9 @@ body {
   background-color: #fff;
   padding: 15px;
   border-top: 1px solid #eeeeee;
+  flex: 1;
   .el-table__row--level-1 {
-    background-color: rgba(#f3f6fb, 0.5);
+    background-color: #f9fafd;
   }
 }
 
@@ -247,6 +252,9 @@ body {
 // table 操作按钮
 .operate-button {
   margin-bottom: 15px;
+  &:empty {
+    margin-bottom: 0;
+  }
 }
 
 // 页面底部操作样式

@@ -82,7 +82,7 @@ export const FIELD_LIST = [
   },
   {
     type: 'button',
-    className: 'form-item--btns',
+    className: 'form-item--btns dialog-form-save-cancel',
   },
 ];
 export const BTN_LIST = [

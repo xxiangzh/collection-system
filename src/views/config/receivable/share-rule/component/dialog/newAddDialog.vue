@@ -2,9 +2,9 @@
   <el-dialog
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog share-new-dialog"
+    class="normal-dialog share-new-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="430px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -15,7 +15,7 @@
       :list-type-info="listTypeInfo"
       @handleEvent="handleEvent"
       @handleClick="handleClick"
-      label-width="140px"
+      label-width="110px"
     >
       <!-- :disabled="disabled" -->
       <!-- :btnList="formData.btnList" -->
@@ -177,10 +177,3 @@
     },
   };
 </script>
-<style lang="scss">
-  .share-new-dialog {
-    .el-dialog__body {
-      padding: 30px 0 0 0;
-    }
-  }
-</style>

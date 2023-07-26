@@ -3,7 +3,7 @@
     @close="handleClick('cancel')"
     :title="dialogData.title"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     :width="dialogData.width"
   >
@@ -12,7 +12,7 @@
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      label-width="60px"
+      label-width="55px"
     />
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick :loading="saveLoading"> 确认 </el-button>

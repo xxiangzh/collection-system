@@ -99,12 +99,12 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '',
-    value: 'text',
-    type: 'slot',
-    className: 'form-col-start-1',
-  },
+  // {
+  //   label: '',
+  //   value: 'text',
+  //   type: 'slot',
+  //   className: 'form-col-start-1',
+  // },
   // {
   //   type: 'button',
   //   className: 'form-item--btns',

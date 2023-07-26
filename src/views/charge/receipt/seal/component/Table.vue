@@ -1,7 +1,7 @@
 <template>
   <div class="table">
     <div style="margin-bottom: 10px">
-      <el-button type="primary" v-permission="'CREATE'" @click="$emit('action', 'add')">+ 新建印章</el-button>
+      <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$emit('action', 'add')">新建印章</el-button>
     </div>
     <elm-table
       v-loading="isLoading"

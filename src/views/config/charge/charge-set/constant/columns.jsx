@@ -41,12 +41,6 @@ export const COLUMNS = [
     render: (h) => <span>******</span>,
   },
   {
-    label: '商户编号',
-    prop: 'merchantNo',
-    minWidth: 120,
-    showOverflowTooltip: true,
-  },
-  {
     label: '创建人',
     prop: 'createBy',
     minWidth: 180,

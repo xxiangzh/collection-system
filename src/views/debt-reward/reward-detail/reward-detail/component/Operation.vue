@@ -1,0 +1,32 @@
+<template>
+  <div class="operate-button">
+    <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
+    <!-- <el-button type="primary" @click="$emit('action', 'manualTransfer')" v-permission="'MANUAL_TRANSFER'">手动划拨</el-button> -->
+    <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_PM'">下载负责人模板</el-button>
+    <el-upload
+      action="#"
+      style="margin: 0 10px"
+      :http-request="({ file }) => upload({ file, typeName: 'reward-detail-pm' })"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT_PM'">导入负责人</el-button>
+    </el-upload>
+    <el-button @click="exportFile({ typeName: 'reward-detail-pm' })" v-permission="'EXPORT_PM'">导出负责人</el-button>
+  </div>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+
+  export default {
+    name: 'Operation',
+    methods: {
+      ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
+    },
+  };
+</script>
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

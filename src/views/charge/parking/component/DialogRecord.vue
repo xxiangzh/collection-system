@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="800px"
+    width="760px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -88,7 +88,12 @@
   };
 </script>
 <style scoped>
+  ::v-deep .el-dialog__body {
+    padding: 25px 30px 25px 10px;
+  }
   .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {
     text-align: center;
+    margin-left: -10px !important;
+    margin-right: -30px !important;
   }
 </style>

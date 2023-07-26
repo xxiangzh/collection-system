@@ -321,15 +321,20 @@
     }
     &__body {
       padding: 25px 40px;
+      // &:has(>.el-form:not(.el-form--inline):only-child):not(:has(>.el-form>.dialog-form-save-cancel)) {
+      //   padding-bottom: 7px;
+      // }
       .el-form {
         .dialog-form-save-cancel {
           border-top: 1px solid #eee;
           width: 100%;
-          margin-left: -25px;
+          margin-left: -40px;
+          margin-right: -40px;
           box-sizing: content-box;
           margin-bottom: -10px;
-          padding: 0 25px;
+          padding: 0 40px;
           padding-top: 15px;
+          margin-top: 7px;
         }
       }
     }
@@ -338,6 +343,18 @@
       padding: 15px;
       border-top: 1px solid #eeeeee;
       text-align: center;
+    }
+  }
+  &.scroll-dialog .el-dialog {
+    margin: 0 auto 40px;
+    &__body {
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+  }
+  &.form-dialog .el-dialog {
+    &__body {
+      padding-bottom: 7px;
     }
   }
 }

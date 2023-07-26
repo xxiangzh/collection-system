@@ -3,13 +3,13 @@
     @close="$emit('input', false)"
     title="收预收款"
     lock-scroll
-    class="normal-dialog advanceConfig"
+    class="normal-dialog scroll-dialog advanceConfig"
     :visible.sync="dialogVisible"
     width="570px"
-    top="20px"
+    top="40px"
     height="300px"
   >
-    <div class="mb-15 mt-20 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
+    <div class="mb-15 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
     <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
       <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
         <el-collapse-item :name="index" v-for="(i, index) of listData" :key="index">

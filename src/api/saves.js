@@ -34,6 +34,8 @@ const urls = Object.assign(
       'config-payment-methods': 'config/charge/org/custom/save',
       'receivable-meter-house': 'meter/house/reading/save',
       'config-charge-schedule': 'config/charge/bill/save',
+      'defendant-detail': 'clear-defendant-detail/add',
+      'debt-reward-reward-setting': 'clear/config/save',
     },
     base
   ),

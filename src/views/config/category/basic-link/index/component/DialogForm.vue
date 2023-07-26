@@ -54,6 +54,7 @@
     isRelationProductTable,
     relationDelete,
     editStartTime,
+    getSubMeter,
   } from '../service/interactors.js';
   import api from '../service/api';
 
@@ -174,6 +175,32 @@
                 <el-input size="mini" v-model={row.feeRuleName} disabled />
               ) : (
                 <span>{row.feeRuleName}</span>
+              );
+            },
+          },
+          {
+            label: '分表',
+            prop: 'subMeterIdList',
+            width: 170,
+            render: (h, { row }) => {
+              return row.editStatus || row.editMagnificationStatus ? (
+                <el-select
+                  value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
+                  onChange={(val) => {
+                    this.$set(row, 'subMeterIdList', val);
+                  }}
+                  disabled={row.isDisabled}
+                  placeholder="请选择分表"
+                  size="mini"
+                  filterable
+                  multiple
+                >
+                  {row.subMeterAllList?.map((item) => {
+                    return <el-option key={item.id} label={item.no} value={item.id}></el-option>;
+                  })}
+                </el-select>
+              ) : (
+                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
               );
             },
           },
@@ -439,7 +466,11 @@
           const { data } = await api.coreApi({ ...this.form }, 'getArea');
           detail.feeArea = data?.feeArea ?? 0;
         }
-        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
+        this.$set(this.tableData, this.tableData.length - 1, {
+          ...row,
+          ...detail,
+          subMeterAllList: await getSubMeter({ ...this.form, productId: row.productId, meterType: detail.meterType }),
+        });
       },
       // 添加一行
       addRow() {
