@@ -297,7 +297,7 @@
                         <el-button type="text" size="medium" on-click={() => this.$set(row, 'editMagnificationStatus', true)}>
                           修改
                         </el-button>
-                        <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} />
+                        <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} {...this.directives.delete} />
                       </div>
                     ))}
                 </div>
