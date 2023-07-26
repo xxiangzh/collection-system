@@ -1,6 +1,6 @@
 <template>
   <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="900px">
-    <div class="reward-name">分润配置名称：年末任润</div>
+    <div class="reward-name">分润配置名称：{{ dialogData.data.clearName }}</div>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"

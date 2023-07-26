@@ -69,6 +69,7 @@ export const COLUMNS = [
     label: '分配组织',
     prop: 'projectName',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.projectDTOList.length || 0}</span>,
   },
   {
     label: '操作',
