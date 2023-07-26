@@ -85,7 +85,7 @@
           this.form[key] = '-';
         }
       }
-      this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT']);
+      this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT'], { isAuth: true });
     },
     methods: {
       ...mapActions('updates', {
