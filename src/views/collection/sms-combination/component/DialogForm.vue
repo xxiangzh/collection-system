@@ -566,7 +566,7 @@
     .unit {
       display: inline-block;
       font-size: 14px;
-      color: #1b355a;
+      color: $--color-text-primary;
       width: 54px;
       height: 32px;
       text-align: center;

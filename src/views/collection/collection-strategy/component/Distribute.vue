@@ -438,7 +438,7 @@
       padding: 14px 11px;
       font-size: 14px;
       font-weight: 500;
-      color: #1b355a;
+      color: $--color-text-primary;
       line-height: 20px;
       box-sizing: border-box;
       &:first-child {
