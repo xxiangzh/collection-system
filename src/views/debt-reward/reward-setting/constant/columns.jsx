@@ -8,72 +8,94 @@ export const COLUMNS = [
     label: '分润方案编码',
     prop: 'clearCode',
     showOverflowTooltip: true,
+    fixed: 'left',
+    width: 150,
   },
   {
     label: '方案级别',
     prop: 'billType',
     showOverflowTooltip: true,
-    minWidth: 50,
+    fixed: 'left',
+    width: 80,
     render: (h, { row }) => <span>{row.billType === '1' ? '租户级' : row.billType === '2' ? '项目级' : ''}</span>,
   },
   {
     label: '分润方案名称',
     prop: 'clearName',
     showOverflowTooltip: true,
+    fixed: 'left',
+    minWidth: 150,
   },
   {
     label: '奖励类别',
     prop: 'clearType',
     showOverflowTooltip: true,
+    width: 80,
     render: (h, { row }) => <span>{row.clearType === '1' ? '本金' : row.clearType === '2' ? '违约金' : ''}</span>,
+  },
+  {
+    label: '条件字段',
+    prop: 'conditionType',
+    showOverflowTooltip: true,
+    width: 80,
+    render: (h, { row }) => <span>{row.conditionType === 'month' ? '计费月份' : row.conditionType === 'fee' ? '收费类别' : ''}</span>,
   },
   {
     label: '启用时间',
     prop: 'enabledTime',
     showOverflowTooltip: true,
+    width: 100,
   },
   {
     label: '结束时间',
     prop: 'disabledTime',
     showOverflowTooltip: true,
+    width: 100,
   },
   {
     label: '条件关系',
-    minWidth: 'billMonth',
+    prop: 'billMonthRange',
     showOverflowTooltip: true,
+    width: 80,
+    render: (h, { row }) => <span>{
+      row.conditionType === 'month' ?
+        row.billMonthRange === -1 ? '早于'
+        : row.billMonthRange === 0 ? '等于'
+        : row.billMonthRange === 1 ? '晚于'
+        : row.billMonthRange === 2 ? '范围于'
+        : ''
+      : row.conditionType === 'fee' ? '等于' : ''
+    }</span>,
   },
   {
     label: '条件值',
-    prop: 'billMonthRange',
+    width: 'billMonth',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{
-      row.clearType === '-1' ? '早于'
-      : row.clearType === '0' ? '等于'
-      : row.clearType === '1' ? '晚于'
-      : row.clearType === '2' ? '范围于'
-      : ''
-    }</span>,
-
+    minWidth: 200,
+    render: (h, { row }) => <span>{row.conditionType === 'month' ? row.billMonth : row.conditionType === 'fee' ? row.billTypeList.map(i => i.billName).join(',') : ''}</span>,
   },
   {
     label: '欠款回收比例',
     prop: 'clearRate',
     showOverflowTooltip: true,
+    width: 110,
   },
   {
     label: '计提点',
     prop: 'rewardRate',
     showOverflowTooltip: true,
+    width: 80,
   },
   {
     label: '分配组织',
     prop: 'projectName',
     showOverflowTooltip: true,
+    width: 80,
     render: (h, { row }) => <span>{row.projectDTOList.length || 0}</span>,
   },
   {
     label: '操作',
-    minWidth: 120,
+    width: 200,
     fixed: 'right',
     render: (h, { row }) => {
       const BTN_ARR = {

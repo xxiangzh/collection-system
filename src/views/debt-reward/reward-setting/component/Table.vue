@@ -9,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :span-method="objectSpanMethod"
     />
   </div>
 </template>
@@ -23,7 +24,6 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -38,7 +38,23 @@
     data() {
       return {
         columns: COLUMNS,
+        tableData: [],
       };
+    },
+    watch: {
+      '$store.state.table.tableData': {
+        handler(val) {
+          this.tableData = [];
+          val.forEach((i) => {
+            if (i.clearType === '1') {
+              this.tableData.push({ conditionType: 'month', rowspan: 2, ...i });
+              this.tableData.push({ conditionType: 'fee', rowspan: 0, ...i });
+            } else {
+              this.tableData.push({ conditionType: 'fee', rowspan: 1, ...i });
+            }
+          });
+        },
+      },
     },
     mounted() {
       sendThis(this);
@@ -47,6 +63,15 @@
       ...mapActions('table', ['getTableData']),
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('updates', ['updateData']),
+
+      objectSpanMethod({ row, columnIndex }) {
+        if (columnIndex < 4) {
+          return {
+            rowspan: row.rowspan,
+            colspan: 1,
+          };
+        }
+      },
     },
   };
 </script>
