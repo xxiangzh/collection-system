@@ -2,6 +2,16 @@
   <div>
     <div class="operate-button">
       <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">月中抄表</el-button>
+      <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
+      <el-upload
+        action="#"
+        style="margin: 0 10px"
+        :http-request="({ file }) => handleAction('import', file)"
+        :show-file-list="false"
+        v-if="status === '4'"
+      >
+        <el-button v-permission="'IMPORT'">导入</el-button>
+      </el-upload>
     </div>
     <div class="table" v-loading="isLoading">
       <elm-table
@@ -119,6 +129,19 @@
       getTableList() {
         this.getTableData();
       },
+      // 处理按钮的事件
+      async handleAction(evName, file) {
+        switch (evName) {
+          default:
+            this.$emit('behavior', evName, file);
+            break;
+        }
+      },
     },
   };
 </script>
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

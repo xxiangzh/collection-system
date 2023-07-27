@@ -22,6 +22,7 @@ const uploadUrls = Object.assign(
       'customer-collection': 'receivable/import/initial',
       'reward-detail-pm': 'clear-debts-detail/addpmbyimport',
       'defendant-detail': 'clear-defendant-detail/addbyimport',
+      'receivable-meter-share': 'meter/share/reading/import',
     },
     base
   ),
@@ -74,6 +75,7 @@ const exportTemplateUrls = Object.assign(
       'customer-collection': 'receivable/export/initial/template',
       'reward-detail': 'clear-debts-detail/templateforpm',
       'defendant-detail': 'clear-defendant-detail/template',
+      'receivable-meter-share': 'meter/share/reading/export/template',
     },
     base
   ),
