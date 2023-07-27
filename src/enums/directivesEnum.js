@@ -330,4 +330,8 @@ export default {
     // 运单号
     directives: [{ name: 'permission', value: 'WAYBILL_NO' }],
   },
+  allocation: {
+    // 分配项目
+    directives: [{ name: 'permission', value: 'ALLOCATION' }],
+  },
 };

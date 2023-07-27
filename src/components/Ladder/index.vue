@@ -207,7 +207,7 @@
     justify-content: start;
     margin-top: 53px;
     margin-left: 36px;
-    color: #1b355a;
+    color: $--color-text-primary;
 
     &-disabled {
       cursor: not-allowed;

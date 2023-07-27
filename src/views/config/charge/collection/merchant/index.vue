@@ -92,7 +92,7 @@
     background: #fff;
     padding: 15px;
     font-size: 14px;
-    color: #1b355a;
+    color: $--color-text-primary;
     min-height: calc(100vh - 170px);
     .search-form {
       padding: 0px !important;

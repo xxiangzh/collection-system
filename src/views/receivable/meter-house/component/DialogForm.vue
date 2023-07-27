@@ -3,9 +3,9 @@
     :title="dialogTitle"
     @close="handleClick('cancel')"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
-    :width="form.meterList.length <= 1 ? '450px' : '1000px'"
+    :width="form.meterList.length <= 1 ? '400px' : '1000px'"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="110px"
+      label-width="80px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
       v-loading="isLoading"

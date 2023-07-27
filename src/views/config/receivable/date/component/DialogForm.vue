@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="490px"
+    width="480px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="140px"
+      label-width="130px"
       @handleEvent="handleEvent"
       @handleClick="handleClick"
     >

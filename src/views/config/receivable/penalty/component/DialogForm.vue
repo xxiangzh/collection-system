@@ -1,12 +1,12 @@
 <template>
-  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog" :visible.sync="dialogVisible" width="660px">
+  <el-dialog :title="dialogTitle" lock-scroll class="normal-dialog form-dialog" :visible.sync="dialogVisible" width="660px">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="150px"
+      label-width="125px"
       @handleEvent="handleEvent"
     >
       <template v-slot:form-startMonth>

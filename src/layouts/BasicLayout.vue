@@ -5,7 +5,7 @@
       <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
       <app-tags></app-tags>
       <!-- <page-header class="page-header"></page-header> -->
-      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 120px)">
+      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 100px)">
         <app-main />
       </el-main>
     </div>
@@ -99,7 +99,15 @@
       }
       &-main {
         // min-height: calc(100vh);
-        background-color: #f0f2f5;
+        background-color: #f4f4f4;
+        > .content {
+          height: calc(100vh - 115px);
+          .router-component {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+          }
+        }
       }
     }
   }

@@ -1,10 +1,13 @@
+.colorPrimary{
+  color: $--color-text-primary
+}
 // 重置element组件样式
 #app {
   .el-form-item__label {
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-input.is-disabled .el-input__inner {
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-table {
     color: rgba(0, 0, 0, 0.65);
@@ -15,7 +18,7 @@
     th {
       background-color: #f3f4f6;
       font-weight: bolder;
-      color: #1b355a;
+      color: $--color-text-primary;
     }
     &--small {
       th,
@@ -42,7 +45,7 @@
   .el-table__footer-wrapper tbody td {
     border-top: 1px solid #ebeef5;
     background-color: #fdf4e6;
-    color: #1b355a;
+    color: $--color-text-primary;
     font-weight: bolder;
   }
   .el-pagination.is-background .btn-prev,
@@ -108,10 +111,10 @@
 }
 .reset-style {
   .el-form-item__label {
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-input.is-disabled .el-input__inner {
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-table {
     color: rgba(0, 0, 0, 0.65);
@@ -122,7 +125,7 @@
     th {
       background-color: #f3f4f6;
       font-weight: bolder;
-      color: #1b355a;
+      color: $--color-text-primary;
     }
     &--small {
       th,
@@ -217,7 +220,7 @@
   }
   .el-message-box__title {
     justify-content: flex-start;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-message-box__content {
     text-align: left;
@@ -245,7 +248,7 @@
   }
   .el-message-box__message {
     font-size: 15px;
-    color: #1b355a;
+    color: $--color-text-primary;
     span {
       color: #2d73da;
     }
@@ -303,7 +306,7 @@
 .normal-dialog {
   .el-dialog {
     &__title {
-      color: #1b355a;
+      color: $--color-text-primary;
       font-size: 18px;
       font-weight: 600;
     }
@@ -318,15 +321,20 @@
     }
     &__body {
       padding: 25px 40px;
+      // &:has(>.el-form:not(.el-form--inline):only-child):not(:has(>.el-form>.dialog-form-save-cancel)) {
+      //   padding-bottom: 7px;
+      // }
       .el-form {
         .dialog-form-save-cancel {
           border-top: 1px solid #eee;
           width: 100%;
-          margin-left: -25px;
+          margin-left: -40px;
+          margin-right: -40px;
           box-sizing: content-box;
           margin-bottom: -10px;
-          padding: 0 25px;
+          padding: 0 40px;
           padding-top: 15px;
+          margin-top: 7px;
         }
       }
     }
@@ -335,6 +343,18 @@
       padding: 15px;
       border-top: 1px solid #eeeeee;
       text-align: center;
+    }
+  }
+  &.scroll-dialog .el-dialog {
+    margin: 0 auto 40px;
+    &__body {
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+  }
+  &.form-dialog .el-dialog {
+    &__body {
+      padding-bottom: 7px;
     }
   }
 }
@@ -355,10 +375,10 @@
       margin-right: 20px;
       font-size: 16px;
       background-color: #fff !important;
-      color: #1b355a !important;
+      color: $--color-text-primary !important;
       &.is-active {
         border-bottom: 3px solid #409eff;
-        color: #1b355a;
+        color: $--color-text-primary;
         font-weight: bolder;
       }
     }
@@ -368,7 +388,7 @@
         height: 45px;
         line-height: 45px;
         border-bottom: 2px solid transparent;
-        color: #1b355a;
+        color: $--color-text-primary;
       }
     }
   }
@@ -386,10 +406,10 @@
   }
   .el-tabs__item.is-active {
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .el-tabs__item:hover {
-    color: #1b355a;
+    color: $--color-text-primary;
   }
 }
 
@@ -409,7 +429,7 @@
   }
   .el-tabs__item.is-active {
     background: #fff;
-    color: #1b355a;
+    color: $--color-text-primary;
     font-weight: bolder;
   }
   // .el-tabs__header .el-tabs__nav {
@@ -444,7 +464,7 @@
 .vxe-table--header-wrapper .bg-f3{
   background-color: #f3f4f6;
   font-weight: bolder;
-  color: #1b355a;
+  color: $--color-text-primary;
 }
 
 .poly-table-form {
@@ -461,5 +481,4 @@
       width: 100%;
     }
   }
-
 }

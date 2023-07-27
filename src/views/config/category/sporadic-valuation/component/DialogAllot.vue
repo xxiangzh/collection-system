@@ -23,7 +23,7 @@
           inline
         ></elm-form>
         <div class="">
-          <el-button type="primary" size="small" @click="dialogAddShow = true">+ 添加</el-button>
+          <el-button type="primary" icon="el-icon-plus" size="small" @click="dialogAddShow = true">添加</el-button>
           <el-button size="small" @click="handleBatchDelete">删除</el-button>
         </div>
       </div>
@@ -240,7 +240,7 @@
     .second-title {
       font-size: 16px;
       font-weight: 700;
-      color: #1b355a;
+      color: $--color-text-primary;
     }
     .search-content {
       display: flex;

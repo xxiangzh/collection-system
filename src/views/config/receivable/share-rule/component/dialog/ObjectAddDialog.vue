@@ -6,7 +6,7 @@
     custom-class="reset-style"
     append-to-body
     top="5vh"
-    width="896px"
+    width="880px"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
@@ -316,7 +316,7 @@
       justify-content: space-between;
       height: 30px;
       &-title {
-        color: #1b355a;
+        color: $--color-text-primary;
         font-size: 16px;
         font-weight: 600;
         // margin-left: 14px;

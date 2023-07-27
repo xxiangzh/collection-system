@@ -181,7 +181,7 @@
       background: #f3f4f6;
       border: none;
       font-size: 14px;
-      color: #1b355a;
+      color: $--color-text-primary;
       padding-left: 0;
     }
     ::v-deep.el-form-item--small.el-form-item {

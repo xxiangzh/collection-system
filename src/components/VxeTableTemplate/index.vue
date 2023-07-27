@@ -257,7 +257,7 @@
       height: 50px;
       &.match_scroll {
         padding-right: 10px;
-        background-color: #f0f2f5;
+        background-color: #f4f4f4;
       }
       .vxe_pager_wrap {
         width: 100%;

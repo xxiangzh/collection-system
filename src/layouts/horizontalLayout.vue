@@ -1,6 +1,6 @@
 <template>
   <div class="horizontal-layout">
-    <div style="padding: 15px">
+    <div style="padding: 15px; padding-bottom: 0; flex: 1; display: flex; flex-direction: column">
       <el-menu
         mode="horizontal"
         :default-active="activeMenu"
@@ -12,7 +12,7 @@
       >
         <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
       </el-menu>
-      <app-main />
+      <app-main style="flex: 1" />
     </div>
   </div>
 </template>

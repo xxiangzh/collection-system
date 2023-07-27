@@ -45,7 +45,7 @@
     font-size: 16px;
     font-family: PingFangSC-Medium, PingFang SC;
     font-weight: 600;
-    color: #1b355a;
+    color: $--color-text-primary;
     line-height: 21px;
     margin-top: 8px;
   }

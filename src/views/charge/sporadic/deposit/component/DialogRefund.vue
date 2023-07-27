@@ -612,7 +612,7 @@
     margin-bottom: 20px;
     font-size: 16px;
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .normal-dialog {
     .table-row-add {
@@ -626,7 +626,7 @@
     }
     .refund-dialog-header {
       margin-bottom: 10px;
-      color: #1b355a;
+      color: $--color-text-primary;
       .refund-dialog-total {
         font-weight: 600;
         font-size: 16px;

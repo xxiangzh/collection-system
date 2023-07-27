@@ -465,7 +465,7 @@
     margin-bottom: 20px;
     font-size: 16px;
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
   .normal-dialog {
     ::v-deep.el-dialog {

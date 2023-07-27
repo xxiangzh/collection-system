@@ -8,7 +8,16 @@
         户
       </span>
     </div>
-    <elm-table
+    <VxeTableTemplate
+      :table-data="tableData"
+      :tableColumns="columns"
+      :is-loading="false"
+      :pad="15"
+      :maxHeight="528"
+      :isShowPager="false"
+      row-key="id"
+    />
+    <!-- <elm-table
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -18,7 +27,7 @@
       max-height="500"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-    />
+    /> -->
     <span slot="footer" v-if="isOperate">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>生成应收</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -28,7 +37,7 @@
 
 <script>
   import { useProject } from '@/hooks/event/useProject';
-  import { QUERY_DATA } from '@/store/Enums';
+  // import { QUERY_DATA } from '@/store/Enums';
   import { COLUMNS_DIALOG, COLUMNS_PROJECT } from '../constant/columns';
   import { getTableData } from '../service/interactors';
   import Api from '../service/api';
@@ -54,12 +63,19 @@
     watch: {
       'updateRow.shareRuleType': {
         handler(val) {
+          let columns;
           if (val === 'METER_USAGE') {
             // 指定项目用量
-            this.columns = COLUMNS_PROJECT;
+            columns = COLUMNS_PROJECT;
           } else {
-            this.columns = COLUMNS_DIALOG;
+            columns = COLUMNS_DIALOG;
           }
+          // vxe-table 用 title 和 field
+          this.columns = columns.map((column) => ({
+            ...column,
+            title: column.label,
+            field: column.prop,
+          }));
         },
         immediate: true,
       },
@@ -72,7 +88,10 @@
         shareNumVisible: true,
         tableData: [],
         total: 0,
-        params: QUERY_DATA,
+        params: {
+          pageNo: 1,
+          pageSize: 10000, // 分摊比例后端是根据所查条目计算的，当超过一页时会显示错误，前端先传 10000 不分页
+        },
         amount: 0,
         columns: [],
         shareAmount: 0,
@@ -127,7 +146,7 @@
       justify-content: space-between;
       height: 30px;
       &-title {
-        color: #1b355a;
+        color: $--color-text-primary;
         font-size: 16px;
         font-weight: 600;
       }

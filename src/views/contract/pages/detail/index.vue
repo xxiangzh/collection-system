@@ -1,5 +1,5 @@
 <template>
-  <div :key="$route.meta.typeName">
+  <div :key="$route.meta.typeName" class="contract-detail">
     <checkForm :formList="formList" :formData.sync="formData" />
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
@@ -25,7 +25,7 @@
       :visible.sync="dialogVisible"
     >
       <div style="padding: 25px 40px 0 40px">
-        <div style="color: #1b355a">{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
+        <div>{{ `您已经看完全部合同，确认审核${formData.data.checkResult ? '' : '不'}通过？` }}</div>
         <el-form ref="commentForm" :model="formData.data" style="margin: 30px 0">
           <el-form-item prop="comment" :rules="checkCommentRules">
             <el-input
@@ -362,6 +362,12 @@
 </script>
 
 <style lang="scss" scoped>
+  .contract-detail {
+    margin: -15px;
+    padding: 15px;
+    height: calc(100% + 30px) !important;
+    overflow: hidden auto;
+  }
   ::v-deep .el-collapse-item__content {
     padding-bottom: 0;
   }
