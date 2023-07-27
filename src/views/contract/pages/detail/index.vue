@@ -1,5 +1,5 @@
 <template>
-  <div :key="$route.meta.typeName">
+  <div :key="$route.meta.typeName" class="contract-detail">
     <checkForm :formList="formList" :formData.sync="formData" />
     <div class="foot-operation foot-operation-check">
       <template v-if="$route.meta.typeName !== 'detail'">
@@ -362,6 +362,12 @@
 </script>
 
 <style lang="scss" scoped>
+  .contract-detail {
+    margin: -15px;
+    padding: 15px;
+    height: calc(100% + 30px) !important;
+    overflow: hidden auto;
+  }
   ::v-deep .el-collapse-item__content {
     padding-bottom: 0;
   }
