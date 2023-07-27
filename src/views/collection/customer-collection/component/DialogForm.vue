@@ -88,7 +88,7 @@
             baseReduceAmount: [
               {
                 validator: (rule, value, callback) => {
-                  if (value > this.formData.data.baseAmountCalcTotal) {
+                  if (value > this.getReduceAmountByRatio('base')) {
                     callback(new Error('减免金额不能大于基本费欠费'));
                   } else {
                     callback();
@@ -100,7 +100,7 @@
             penalReduceAmount: [
               {
                 validator: (rule, value, callback) => {
-                  if (value > this.formData.data.penalAmountCalcTotal) {
+                  if (value > this.getReduceAmountByRatio('penal')) {
                     callback(new Error('减免金额不能大于违约金额'));
                   } else {
                     callback();
@@ -365,9 +365,27 @@
         );
         this.formData.data = {
           ...this.formData.data,
-          baseAmountCalcTotal: data?.baseAmount ?? 0,
-          penalAmountCalcTotal: data?.penalAmount ?? 0,
+          baseAmountArray: data?.baseAmount ?? [],
+          penalAmountArray: data?.penalAmount ?? [],
         };
+      },
+      getReduceAmountByRatio(type, ratio = 100) {
+        return (this.formData.data[`${type}AmountArray`] ?? [])
+          .reduce((total, amount) => {
+            return total.plus(
+              this.Big(amount ?? 0)
+                .times(ratio ?? 0)
+                .times(0.01)
+                .toFixed(2)
+            );
+          }, this.Big(0))
+          .toNumber();
+      },
+      getReduceRatioByAmount(type, amount) {
+        if (!amount) return 0;
+        const total = this.getReduceAmountByRatio(type);
+        if (!total) return 0;
+        return this.Big(amount).div(total).times(100).toNumber();
       },
       // 默认带出的减免方式配置内容全部为 0
       resetResuce() {
@@ -416,7 +434,6 @@
         this.$set(this.formData.data, 'collectionRecord', recordStr || '无');
       },
       async handleEvent(evName, value) {
-        const { baseAmountCalcTotal, penalAmountCalcTotal } = this.formData.data;
         switch (evName) {
           case 'baseReduceType':
             if (value && !this.formData.data.templateCode) {
@@ -438,19 +455,17 @@
             break;
           case 'baseReduceAmount':
             const { baseReduceAmount } = this.formData.data;
-            this.formData.data.baseReduceRatio =
-              baseAmountCalcTotal && baseReduceAmount ? (baseReduceAmount / baseAmountCalcTotal) * 100 : 0;
+            this.formData.data.baseReduceRatio = this.getReduceRatioByAmount('base', baseReduceAmount);
             break;
           case 'penalReduceAmount':
             const { penalReduceAmount } = this.formData.data;
-            this.formData.data.penalReduceRatio =
-              penalAmountCalcTotal && penalReduceAmount ? (penalReduceAmount / penalAmountCalcTotal) * 100 : 0;
+            this.formData.data.penalReduceRatio = this.getReduceRatioByAmount('penal', penalReduceAmount);
             break;
           case 'baseReduceRatio':
-            this.formData.data.baseReduceAmount = baseAmountCalcTotal && value ? baseAmountCalcTotal * value * 0.01 : 0;
+            this.formData.data.baseReduceAmount = this.getReduceAmountByRatio('base', value);
             break;
           case 'penalReduceRatio':
-            this.formData.data.penalReduceAmount = penalAmountCalcTotal && value ? penalAmountCalcTotal * value * 0.01 : 0;
+            this.formData.data.penalReduceAmount = this.getReduceAmountByRatio('penal', value);
             break;
           case 'templateUniqueId':
             this.formData.fieldList.baseReduceType.el.disabled = !!value;
