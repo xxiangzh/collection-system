@@ -77,7 +77,7 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 update:
-                  this.status === '4' ? (
+                  this.status === '4' || Number(row.amount) === 0 ? (
                     <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                       修改
                     </el-button>

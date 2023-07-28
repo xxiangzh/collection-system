@@ -88,6 +88,7 @@
         chargeObjectType: this.updateRow.spaceType,
         chargeObjectId: this.updateRow.spaceId,
       };
+      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
     },
     methods: {
       ...mapActions('updates', {
@@ -120,11 +121,15 @@
                   this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
                   this.$emit('save', this.form);
                 } else {
-                  await this.handleUpdate({
+                  const payload = {
                     params: {
                       ...this.form,
                     },
-                  });
+                  };
+                  if (this.form.readingStatus === 2) {
+                    payload.typeName = 'receivable-meter-share-2';
+                  }
+                  await this.handleUpdate(payload);
                 }
                 this.$emit('input', false);
               }
