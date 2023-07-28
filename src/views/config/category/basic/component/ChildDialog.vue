@@ -391,10 +391,11 @@
       },
       // 判断是否显示计量精度，关联仪表为是或者收费计算方式为按数据来源则显示
       isFromUsagePrecisionShow() {
-        this.form.fromUsagePrecision = this.updateRow?.isEdit
-          ? this.form.fromUsagePrecision
-          : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
-        this.getItemFromList('fromUsagePrecision').show = this.form.isEnergy || this.form.feeRuleId === 8;
+        // 2307里程碑：计量精度，由关联仪表收费项配置计量精度，变更为全部收费项显示计量精度，取消默认值
+        // this.form.fromUsagePrecision = this.updateRow?.isEdit
+        //   ? this.form.fromUsagePrecision
+        //   : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
+        // this.getItemFromList('fromUsagePrecision').show = this.form.isEnergy || this.form.feeRuleId === 8;
       },
       showMonthList() {
         // 指定月份显示重置，避免样式重叠
