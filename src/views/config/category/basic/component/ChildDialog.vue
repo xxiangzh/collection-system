@@ -396,6 +396,7 @@
         //   ? this.form.fromUsagePrecision
         //   : Object.values(this.listTypeInfo.fromUsagePrecisionList)[0].value;
         // this.getItemFromList('fromUsagePrecision').show = this.form.isEnergy || this.form.feeRuleId === 8;
+        this.getItemFromList('fromUsagePrecision').show = true;
       },
       showMonthList() {
         // 指定月份显示重置，避免样式重叠
