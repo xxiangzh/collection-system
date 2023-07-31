@@ -101,6 +101,7 @@
         switch (action) {
           case 'import':
             await this.upload({ ...params, file: data });
+            await this.getTableData();
             break;
           case 'exportTemplate':
             this.exportTemplate(params);
