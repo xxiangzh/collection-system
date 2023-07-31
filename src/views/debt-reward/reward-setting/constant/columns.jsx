@@ -72,7 +72,7 @@ export const COLUMNS = [
     width: 'billMonth',
     showOverflowTooltip: true,
     minWidth: 200,
-    render: (h, { row }) => <span>{row.conditionType === 'month' ? row.billMonth : row.conditionType === 'fee' ? row.billTypeList.map(i => i.billName).join(',') : ''}</span>,
+    render: (h, { row }) => <span>{row.clearType === '1' ? row.conditionType === 'month' ? row.billMonth : row.conditionType === 'fee' ? row.billTypeList.map(i => i.billName).join(',') : '' : '违约金'}</span>,
   },
   {
     label: '欠款回收比例',

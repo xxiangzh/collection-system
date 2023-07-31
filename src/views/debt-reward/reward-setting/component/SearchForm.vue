@@ -8,14 +8,14 @@
 </template>
 
 <script>
-  import { OR_0_1 } from '@/enums/commonEnum';
+  import { OR } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
     data() {
       return {
         listTypeInfo: {
-          isEnabledList: OR_0_1,
+          isEnabledList: OR,
         },
         formData: {
           ref: null,
