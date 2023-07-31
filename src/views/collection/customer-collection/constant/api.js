@@ -10,6 +10,7 @@ const urls = {
   export: 'urge/collectionTask/downloadByReceivableObject',
   record: 'urge/collectionTask/page',
   detail: 'urge/billDetails/query',
+  querybyreduceid: 'urge/bill/querybyreduceid',
 };
 
 export default {
