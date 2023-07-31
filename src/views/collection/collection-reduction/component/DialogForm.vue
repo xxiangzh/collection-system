@@ -86,7 +86,7 @@
                   v-model="row.reduceType"
                   clearable
                   placeholder="请选择比例或金额"
-                  :style="{ width: '220px' }"
+                  :style="{ width: '200px' }"
                   @change="row.reduceThreshold = undefined"
                 >
                   <el-option
@@ -96,15 +96,15 @@
                     :value="item.value"
                   ></el-option>
                 </el-select>
-                <div class="percent" v-if="row.reduceType === 'RATIO'">
+                <div class="percent" v-if="row.reduceType === 'RATIO' || row.reduceType === 'HIGHEST_RATIO'">
                   <el-input-number
                     v-model="row.reduceThreshold"
                     :controls="false"
                     :precision="2"
-                    placeholder="请输入减免比例"
+                    :placeholder="`请输入${row.reduceType === 'RATIO' ? '减免' : '最高减免'}比例`"
                     :min="0"
                     :max="100"
-                    :style="{ width: '140px' }"
+                    :style="{ width: '160px' }"
                   >
                   </el-input-number>
                   <span>%</span>
@@ -116,7 +116,7 @@
                   :precision="2"
                   :min="0"
                   placeholder="请输入减免金额"
-                  :style="{ width: '140px', 'margin-left': '10px' }"
+                  :style="{ width: '160px', 'margin-left': '10px' }"
                 ></el-input-number>
               </el-form-item>
             </div>
@@ -136,6 +136,7 @@
   import AddMinus from '@/components/Add-minus/index.vue';
   import { deepClone } from '@/utils/util';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { collectionReduceTypes } from '@/enums/commonEnum';
 
   const reduceObj = {
     chargeType: '',
@@ -183,16 +184,7 @@
             },
           ],
           categoryTypeList: [],
-          reduceTypeList: [
-            {
-              label: '按比例',
-              value: 'RATIO',
-            },
-            {
-              label: '按输入额度',
-              value: 'AMOUNT',
-            },
-          ],
+          reduceTypeList: collectionReduceTypes,
         },
         formData: {
           ref: null,
