@@ -125,11 +125,13 @@
                     params: {
                       ...this.form,
                     },
+                    immediate: false,
                   };
                   if (this.form.readingStatus === 2) {
                     payload.typeName = 'receivable-meter-share-2';
                   }
                   await this.handleUpdate(payload);
+                  this.$store.dispatch(`table/getTableData`);
                 }
                 this.$emit('input', false);
               }
