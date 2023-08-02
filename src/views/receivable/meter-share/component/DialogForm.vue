@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  import { calProductAmount } from '../service/interactors';
+  import { calProductAmount, updateReceivable } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -125,13 +125,13 @@
                     params: {
                       ...this.form,
                     },
-                    immediate: false,
                   };
                   if (this.form.readingStatus === 2) {
-                    payload.typeName = 'receivable-meter-share-2';
+                    await updateReceivable(payload.params);
+                    this.$store.dispatch(`table/getTableData`);
+                  } else {
+                    await this.handleUpdate(payload);
                   }
-                  await this.handleUpdate(payload);
-                  this.$store.dispatch(`table/getTableData`);
                 }
                 this.$emit('input', false);
               }

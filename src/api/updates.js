@@ -18,7 +18,6 @@ const urls = Object.assign(
       'config-receivable-date': 'receivable/config/update',
       'receivable-meter-house': 'meter/house/reading/update',
       'receivable-meter-share': 'meter/share/reading/update',
-      'receivable-meter-share-2': 'meter/share/reading/updateReceivable',
       'receivable-adjust': 'receivable/adjust/red',
       'receivable-detail': 'receivable/adjust/one',
       'share-rule': 'shareRule/update',

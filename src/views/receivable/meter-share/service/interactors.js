@@ -107,3 +107,8 @@ export async function fetch(params, type, configParams = {}) {
     }
   });
 }
+
+export async function updateReceivable(params) {
+  await Api.baseApi({ ...params }, 'updateReceivable', { timeout: 0 });
+  Message.success('修改成功');
+}
