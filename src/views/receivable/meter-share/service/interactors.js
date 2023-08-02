@@ -1,4 +1,4 @@
-import { Message, MessageBox } from 'element-ui';
+import { Message, MessageBox, Loading } from 'element-ui';
 import store from '@/store';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
@@ -109,6 +109,21 @@ export async function fetch(params, type, configParams = {}) {
 }
 
 export async function updateReceivable(params) {
-  await Api.baseApi({ ...params }, 'updateReceivable', { timeout: 0 });
-  Message.success('修改成功');
+  return new Promise(async (resolve, reject) => {
+    const loading = Loading.service({
+      lock: true,
+      text: '处理中，请稍等',
+      background: 'rgba(0, 0, 0, 0)',
+      fullscreen: true,
+    });
+    try {
+      const { data } = await Api.baseApi({ ...params }, 'updateReceivable', { timeout: 0 });
+      loading.close();
+      Message.success('修改成功');
+      resolve(data);
+    } catch (error) {
+      loading.close();
+      reject(error);
+    }
+  });
 }
