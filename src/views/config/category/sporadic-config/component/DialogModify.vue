@@ -2,9 +2,9 @@
   <el-dialog
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="460px"
+    width="432px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -13,7 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="120px"
+      label-width="112px"
     >
       <template v-slot:form-isToIoc>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="formData.data.isToIoc" :label="i.value">{{

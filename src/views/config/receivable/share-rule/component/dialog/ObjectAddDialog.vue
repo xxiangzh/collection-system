@@ -6,7 +6,7 @@
     custom-class="reset-style"
     append-to-body
     top="5vh"
-    width="896px"
+    width="880px"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >

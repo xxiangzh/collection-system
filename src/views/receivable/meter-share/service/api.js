@@ -18,14 +18,16 @@ const urls = {
   unlock: 'meter/share/reading/unlock',
   calProductAmount: 'meter/share/reading/calProductAmount',
   initShareMeter: 'meter/share/reading/initShareMeter',
+  updateReceivable: 'meter/share/reading/updateReceivable',
 };
 
 export default {
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
     });
   },
 };

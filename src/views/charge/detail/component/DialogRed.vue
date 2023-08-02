@@ -3,7 +3,7 @@
     @close="handleClick('cancel')"
     :title="dialogData.title"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     width="400px"
   >

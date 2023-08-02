@@ -3,7 +3,7 @@
     @close="$emit('input', false)"
     title="补生成应收"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     width="400px"
   >

@@ -66,6 +66,9 @@ const urls = Object.assign(
       'receivable-detail-multi': 'contract/common/overView2/contractOverViewPages',
       'payment-methods': 'config/charge/org/custom/page',
       'config-charge-schedule': 'config/charge/bill/page',
+      'reward-detail': 'clear-debts-detail/page',
+      'defendant-detail': 'clear-defendant-detail/page',
+      'debt-reward-reward-setting': 'clear/config/page',
     },
     base
   ),

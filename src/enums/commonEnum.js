@@ -32,6 +32,16 @@ export const OR_NUM = {
     label_1: '否',
   },
 };
+export const OR_0_1 = {
+  1: {
+    label: '是',
+    value: 1,
+  },
+  0: {
+    label: '否',
+    value: 0,
+  },
+};
 
 export const TAXRATE = {
   0: {

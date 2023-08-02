@@ -2,11 +2,12 @@
   <div>
     <el-dialog
       @close="handleClick('cancel')"
-      title="手动生成应收"
+      title="生成不整月应收"
       lock-scroll
-      class="normal-dialog"
+      class="normal-dialog scroll-dialog form-dialog"
       :visible.sync="dialogVisible"
-      width="850px"
+      top="40px"
+      width="790px"
     >
       <el-form label-width="130px">
         <el-form-item label="计费对象">

@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  import { calProductAmount } from '../service/interactors';
+  import { calProductAmount, updateReceivable } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -88,6 +88,7 @@
         chargeObjectType: this.updateRow.spaceType,
         chargeObjectId: this.updateRow.spaceId,
       };
+      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
     },
     methods: {
       ...mapActions('updates', {
@@ -120,11 +121,17 @@
                   this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
                   this.$emit('save', this.form);
                 } else {
-                  await this.handleUpdate({
+                  const payload = {
                     params: {
                       ...this.form,
                     },
-                  });
+                  };
+                  if (this.form.readingStatus === 2) {
+                    await updateReceivable(payload.params);
+                    this.$store.dispatch(`table/getTableData`);
+                  } else {
+                    await this.handleUpdate(payload);
+                  }
                 }
                 this.$emit('input', false);
               }

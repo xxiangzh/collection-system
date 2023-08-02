@@ -27,10 +27,10 @@
               @click="customerVisible = true"
             ></i
           ></div>
-          <div v-else><el-button type="primary" @click="customerVisible = true"> + 选择客户 </el-button></div>
+          <div v-else><el-button type="primary" icon="el-icon-plus" @click="customerVisible = true">选择客户</el-button></div>
         </template>
         <template v-slot:form-details>
-          <el-button class="sporadic-way" type="primary" @click="addVisible = true"> + 选择方案 </el-button>
+          <el-button class="sporadic-way" type="primary" icon="el-icon-plus" @click="addVisible = true">选择方案</el-button>
           <elm-table
             border
             empty-text="请先选择计价方案！"

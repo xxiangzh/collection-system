@@ -38,6 +38,13 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
+      label: '公区',
+      fixed: 'left',
+      minWidth: 90,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.publicAreaName || '-'}</span>,
+    },
+    {
       label: '客户名称',
       fixed: 'left',
       minWidth: 130,

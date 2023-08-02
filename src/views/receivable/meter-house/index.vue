@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-show="isPage">
+    <div v-show="isPage" style="flex: 1; display: flex; flex-direction: column">
       <search-form :status="meterState" ref="search" />
       <div class="table-content">
         <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">

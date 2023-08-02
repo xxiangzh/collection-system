@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-button type="primary" v-permission="'CREATE'" @click="handleAction('new')">+ 新建收款</el-button>
+    <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="handleAction('new')">新建收款</el-button>
   </div>
 </template>
 

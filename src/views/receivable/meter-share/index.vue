@@ -9,7 +9,7 @@
           >
         </el-tab-pane>
       </el-tabs>
-      <page-table @action="handleTable" :status="meterState" />
+      <page-table @action="handleTable" @behavior="handleClick" :status="meterState" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
   </div>
@@ -51,6 +51,7 @@
       };
     },
     methods: {
+      ...mapActions('upload', ['upload', 'exportTemplate']),
       ...mapActions('table', ['getTableData']),
       /**
        * @create 新增
@@ -84,6 +85,26 @@
           //   break;
           case 'log':
             this.uData = { ...row };
+            break;
+          default:
+            break;
+        }
+      },
+      // 页面操作
+      async handleClick(action, data) {
+        const params = this.$refs.search.getFormData();
+        if (!params.projectId) return this.$message.error('请选择物业项目');
+        if (!params.receivableMonth) return this.$message.error('请选择应收月份');
+        if (!params.meterType) return this.$message.error('请选择仪表分类');
+        if (!params.meterBusinessType) return this.$message.error('请选择业务分类');
+
+        switch (action) {
+          case 'import':
+            await this.upload({ ...params, file: data });
+            await this.getTableData();
+            break;
+          case 'exportTemplate':
+            this.exportTemplate(params);
             break;
           default:
             break;

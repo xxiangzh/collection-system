@@ -16,7 +16,8 @@ export async function importSave(rows) {
         {
           dataItemList: rows,
         },
-        'importSave'
+        'importSave',
+        { timeout: 5 * 60 * 1000 }
       );
       Message.success('保存成功');
       // window.history.back();
