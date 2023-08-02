@@ -1,4 +1,5 @@
 <template>
+  <!-- TODO: 场景特殊，后续再考虑优化为使用 search-form-prefix -->
   <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -22,7 +23,6 @@
   import SearchLayout from '@/components/SearchLayout/index.vue';
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
-  import { FIELD_LIST } from '@/components/SearchFormPrefix/searchFields';
 
   export default {
     name: 'SearchForm',
@@ -68,7 +68,34 @@
     created() {
       this.formData.data.receivableMonth = dayjs().format('YYYY-MM');
       this.fieldAllList = [
-        ...FIELD_LIST,
+        {
+          label: '所在城市',
+          value: 'cityCode',
+          type: 'select',
+          event: 'cityList',
+          list: 'cityList',
+          defaultProps: {
+            label: 'label',
+            value: 'value',
+          },
+          el: {
+            clearable: true,
+          },
+        },
+        {
+          label: '物业项目',
+          value: 'projectId',
+          type: 'select',
+          list: 'projectList',
+          event: 'projectId',
+          defaultProps: {
+            label: 'label',
+            value: 'value',
+          },
+          el: {
+            filterable: true,
+          },
+        },
         {
           label: '收费项',
           value: 'productId',

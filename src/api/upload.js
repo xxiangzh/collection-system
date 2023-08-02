@@ -46,6 +46,7 @@ const exportUrls = Object.assign(
       'charge-detail': 'chr/charge/export/excel',
       'charge-collection-manage': 'chr/charge/exportCollection',
       'deduct-export': 'penal/deductexport',
+      'charge-monthclose': 'chr/monthclose/export',
     },
     base
   ),

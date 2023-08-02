@@ -210,3 +210,20 @@ export const collectionReduceTypes = [
   //   value: 'AMOUNT',
   // },
 ];
+const YearList = [];
+for (let i = new Date().getFullYear(); i >= 1900; i--) {
+  YearList.push({
+    label: `${i}`,
+    value: `${i}`,
+  });
+}
+
+const MonthList = [];
+for (let i = 1; i <= 12; i++) {
+  MonthList.push({
+    label: `${i}月`,
+    value: `${i}`,
+  });
+}
+
+export { YearList, MonthList };

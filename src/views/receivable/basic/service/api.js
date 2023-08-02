@@ -35,7 +35,6 @@ const urls = {
   transferOtherRoom: 'chr/advanceaccount/crossRoomTransfer',
   supplementCreate: 'receivable/supplement-create',
   futureCreate: 'receivable/future-create',
-  isCurrentMonthClosed: 'chr/monthclose/isCurrentMonthClosed',
   getRecoil: 'getRecoil',
   listbycustomernew: '/spc/space/listbycustomernew',
   // 根据物业项目ID获取收费明细配置接口

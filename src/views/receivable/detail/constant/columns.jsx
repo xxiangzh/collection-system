@@ -114,12 +114,6 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.receivableMonth || '-'}</span>,
   },
   {
-    label: '月结月份',
-    width: 120,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.closeMonth || '-'}</span>,
-  },
-  {
     label: '收费项',
     width: 120,
     showOverflowTooltip: true,

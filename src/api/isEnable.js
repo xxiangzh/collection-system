@@ -10,7 +10,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { idc } = service;
+const { base, idc } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -20,6 +20,12 @@ const urls = Object.assign(
       'sms-combination': 'urge/smsCombine/enable',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'config-charge-monthclose': 'config/charge/monthclose/enable',
+    },
+    base
   )
 );
 

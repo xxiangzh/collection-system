@@ -66,12 +66,6 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{formatTime(row.feeMonth, '{y}-{m}')}</span>,
   },
   {
-    label: '月结月份',
-    showOverflowTooltip: true,
-    minWidth: 120,
-    render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
-  },
-  {
     label: '应收月份',
     showOverflowTooltip: true,
     minWidth: 120,

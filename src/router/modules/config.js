@@ -254,7 +254,7 @@ export default [
             path: '/config/charge/monthclose',
             component: () => import('@/views/config/charge/monthclose/index.vue'),
             meta: {
-              title: '月结设置',
+              title: '自动月结配置',
               typeName: 'config-charge-monthclose',
             },
           },
