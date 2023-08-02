@@ -43,7 +43,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 80,
+            width: 120,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -51,6 +51,11 @@
                 update: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     修改
+                  </el-button>
+                ),
+                allocation: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'allocation', row)}>
+                    分配项目
                   </el-button>
                 ),
               };

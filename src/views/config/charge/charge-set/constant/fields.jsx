@@ -11,9 +11,6 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    el: {
-      disabled: true,
-    },
   },
   {
     label: '资金管理方式',
@@ -40,24 +37,39 @@ export const FIELD_LIST = [
     value: 'accountNo',
     type: 'input',
     required: true,
+    show: false,
   },
   {
     label: 'APPID',
     value: 'userName',
     type: 'input',
     required: true,
+    show: false,
   },
   {
     label: '密钥',
     value: 'password',
     type: 'input',
     required: true,
+    show: false,
+  },
+  {
+    label: '商户编号',
+    value: 'merchantNo',
+    type: 'input',
+    required: true,
+    show: false,
   },
   {
     label: '状态',
     value: 'isEnabled',
-    type: 'slot',
+    type: 'radio',
     required: true,
+    list: 'orList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
   },
 ];
 
