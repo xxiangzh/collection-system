@@ -6,9 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
   >
-    <div style="font-size: 16px; font-weight: bolder; color: #1b355a; margin-bottom: 15px">
-      请先处理以下单据后再作废本收款。
-    </div>
+    <div class="dialogCancelBeforeTip"> 请先处理以下单据后再作废本收款。 </div>
     <elm-table
       border
       :columns="columns"
@@ -88,3 +86,11 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  .dialogCancelBeforeTip {
+    font-size: 16px;
+    font-weight: bolder;
+    color: $--color-text-primary;
+    margin-bottom: 15px;
+  }
+</style>

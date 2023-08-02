@@ -140,7 +140,7 @@
 </script>
 <style scoped lang="scss">
   .table-header {
-    color: #1b355a;
+    color: $--color-text-primary;
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 15px;

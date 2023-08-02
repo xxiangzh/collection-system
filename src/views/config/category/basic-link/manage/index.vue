@@ -504,7 +504,7 @@
       }
       &-operate {
         padding: 8px 0;
-        color: #1b355a;
+        color: $--color-text-primary;
         span {
           color: #2d73da;
         }
