@@ -244,6 +244,8 @@
             meterReadingId,
             subMeterNo,
             magnification,
+            customerId,
+            customerType,
           } = row;
           const { data } = await Api.baseApi(
             {
@@ -258,6 +260,8 @@
               currentPeriodReading: val,
               subMeterNo,
               magnification,
+              customerId,
+              customerType,
             },
             'calProductAmount'
           );
@@ -285,6 +289,8 @@
               feeMonth,
               feeStartDate,
               feeEndDate,
+              customerId,
+              customerType,
             } = row;
             await Api.baseApi(
               {
@@ -304,6 +310,8 @@
                 feeMonth,
                 feeStartDate,
                 feeEndDate,
+                customerId,
+                customerType,
               },
               'handworkInput'
             );

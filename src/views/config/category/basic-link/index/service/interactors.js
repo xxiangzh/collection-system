@@ -50,6 +50,24 @@ export async function feeProductDetail(params) {
 }
 
 /**
+ * 获取分表数据
+ * @id 子类型id
+ */
+export async function getSubMeter(params) {
+  const { data } = await Api.baseApi(
+    {
+      chargeObjectId: params.chargeObjectId,
+      chargeObjectType: params.chargeObjectType,
+      productId: params.productId,
+      projectId: useProject().projectId,
+      meterType: params.meterType,
+    },
+    'getSubMeter'
+  );
+  return data;
+}
+
+/**
  * 关联
  * @chargeObjectId 关联对象id
  * @chargeObjectType 关联对象类型
@@ -62,6 +80,7 @@ export async function relationAppend(params) {
       ...params,
       projectId: useProject().projectId,
       type: 'single',
+      isFromBatch: false, // 批量和单条关联区分标志
     },
     'relationAppend'
   );
