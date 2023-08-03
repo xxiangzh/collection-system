@@ -130,7 +130,10 @@
                   receivableMonth: `${this.updateRow?.receivableMonth}-01`,
                   projectId: useProject().projectId,
                 },
-                'createdReceivable'
+                'createdReceivable',
+                {
+                  timeout: 5 * 60 * 1000,
+                }
               );
               this.$message.success('生成应收成功');
               this.$store.dispatch('table/getTableData');
