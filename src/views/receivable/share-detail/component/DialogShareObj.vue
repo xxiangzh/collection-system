@@ -132,7 +132,7 @@
                 },
                 'createdReceivable',
                 {
-                  timeout: 5 * 60 * 1000,
+                  timeout: 8 * 60 * 1000,
                 }
               );
               this.$message.success('生成应收成功');
