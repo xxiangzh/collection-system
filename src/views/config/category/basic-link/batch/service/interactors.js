@@ -21,6 +21,12 @@ export async function getTableList(type, params, routeType) {
         case 'room':
           res = await Api.baseApi(Query, params.isCancel ? 'roomCancelTable' : 'roomTable');
           break;
+        case 'publicArea':
+          res = await Api.baseApi(
+            { ...Query, chargeObjectType: 'PUBLICAREA' },
+            params.isCancel ? 'roomCancelTable' : 'roomTable'
+          );
+          break;
         default:
           res =
             routeType === 'config-basic-link-batch'
@@ -99,6 +105,9 @@ export async function relation(isCancel, params, pageType) {
         break;
       case 'room':
         Message.error('请选择房间号!');
+        break;
+      case 'publicArea':
+        Message.error('请选择公区!');
         break;
       default:
         Message.error('请选择车位号!');

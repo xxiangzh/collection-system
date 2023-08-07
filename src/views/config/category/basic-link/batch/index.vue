@@ -3,10 +3,12 @@
     <el-tabs v-model="active" class="tabs-card" type="card">
       <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house" :disabled="loadingLeft"></el-tab-pane>
       <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport" :disabled="loadingLeft"></el-tab-pane>
+      <el-tab-pane :label="isCancel ? '取消关联公区' : '关联公区'" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
     </el-tabs>
     <el-row type="flex" :gutter="45">
       <el-col class="batch-left">
         <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
+        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区：</div>
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
           <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
@@ -48,7 +50,9 @@
         <div class="flex-between pt-15 pb-15">
           <div v-if="isCancel">请选择要取消关联的收费项：</div>
           <div v-else>请选择收费项：</div>
-          <div class="batch-des" v-if="isCancel"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
+          <div class="batch-des" v-if="isCancel"
+            ><span>*</span>注 ：以下列表会显示所选{{ pageType === 'publicArea' ? '公区' : '楼栋或房号' }}已关联的全部收费类别</div
+          >
           <el-button type="primary" icon="el-icon-plus" @click="handleTable('create')" v-else>添加收费项</el-button>
         </div>
         <elm-table
@@ -82,7 +86,7 @@
   import { QUERY_DATA } from '@/store/Enums';
   import DialogProducts from '@/components/DialogProducts/index.vue';
   import SearchForm from './component/SearchForm.vue';
-  import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
+  import { BUILDING_COLUMNS, ROOT_COLUMNS, PUBLICAREA_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
   import { getTableList, productDetailList, feeCategoriesProducts, relation, isRelationProductList } from './service/interactors';
 
   export default {
@@ -240,6 +244,8 @@
           return 'room';
         } else if (this.active === 'house' && this.active2 === 'building') {
           return 'building';
+        } else if (this.active === 'publicArea') {
+          return 'publicArea';
         } else {
           return 'carport';
         }
@@ -250,6 +256,8 @@
             return '楼栋';
           case 'room':
             return '房间';
+          case 'publicArea':
+            return '公区';
           default:
             return '车位';
         }
@@ -260,6 +268,8 @@
             return BUILDING_COLUMNS;
           case 'room':
             return ROOT_COLUMNS;
+          case 'publicArea':
+            return PUBLICAREA_COLUMNS;
           default:
             return CARPORT_COLUMNS;
         }
