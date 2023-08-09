@@ -9,6 +9,7 @@ const urls = {
   getRewardObj: 'clear-reward-person-detail/bonusratiobyid',
   getRewardType: 'clear-reward-person-detail/getbonustype',
   savebonus: 'clear-reward-person-detail/savebonus',
+  updateStatus: 'clear/config/updateStatus ',
 };
 
 export default {

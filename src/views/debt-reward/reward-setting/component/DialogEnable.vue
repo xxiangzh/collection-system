@@ -18,6 +18,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogEnable',
@@ -68,7 +69,7 @@
             ];
     },
     methods: {
-      ...mapActions('updates', ['updateData']),
+      ...mapActions('table', ['getTableData']),
 
       async handleClick(evName) {
         switch (evName) {
@@ -77,14 +78,17 @@
               if (valid) {
                 try {
                   this.loading = true;
-                  await this.updateData({
-                    params: {
+                  await Api.baseApi(
+                    {
                       ...this.dialogData.data,
                       ...this.formData.data,
                       isEnabled: !this.dialogData.data.isEnabled,
                     },
-                  });
+                    'updateStatus'
+                  );
+                  this.$message.success('操作成功');
                   this.$emit('input', false);
+                  this.getTableData();
                 } finally {
                   this.loading = false;
                 }
