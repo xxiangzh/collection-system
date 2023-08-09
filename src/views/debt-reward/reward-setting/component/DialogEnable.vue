@@ -17,6 +17,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import Api from '../service/api';
 
   export default {
@@ -68,6 +69,8 @@
             ];
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
+
       async handleClick(evName) {
         switch (evName) {
           case 'save':
@@ -83,7 +86,9 @@
                     },
                     'updateStatus'
                   );
+                  this.$message.success('操作成功');
                   this.$emit('input', false);
+                  this.getTableData();
                 } finally {
                   this.loading = false;
                 }
