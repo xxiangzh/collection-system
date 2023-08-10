@@ -12,11 +12,11 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '楼栋单元',
-    value: 'buildingId',
+    label: '计费对象类型',
+    value: 'objType',
+    event: 'objType',
     type: 'select',
-    list: 'buildingsList',
-    event: 'buildingId',
+    list: 'objTypeList',
     required: true,
     defaultProps: {
       label: 'label',
@@ -24,7 +24,23 @@ export const FIELD_LIST = [
     },
     el: {
       disabled: true,
-      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '楼栋单元',
+    value: 'buildingId',
+    type: 'select',
+    list: 'buildingsList',
+    event: 'buildingId',
+    show: true,
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      disabled: true,
       filterable: true,
     },
   },
@@ -34,6 +50,7 @@ export const FIELD_LIST = [
     type: 'select',
     list: 'spaceList',
     event: 'spaceId',
+    show: true,
     required: true,
     defaultProps: {
       label: 'label',
@@ -41,7 +58,6 @@ export const FIELD_LIST = [
     },
     el: {
       disabled: true,
-      clearable: true,
       filterable: true,
     },
   },
@@ -58,7 +74,6 @@ export const FIELD_LIST = [
     },
     el: {
       disabled: true,
-      clearable: true,
       filterable: true,
     },
   },

@@ -73,9 +73,18 @@
               },
             },
             {
+              label: '计费对象类型',
+              value: 'objType',
+              type: 'input',
+              el: {
+                disabled: true,
+              },
+            },
+            {
               label: '楼栋单元',
               value: 'buildingName',
               type: 'input',
+              show: true,
               el: {
                 disabled: true,
               },
@@ -84,6 +93,16 @@
               label: '房间号',
               value: 'roomNo',
               type: 'input',
+              show: true,
+              el: {
+                disabled: true,
+              },
+            },
+            {
+              label: '公区名称',
+              value: 'chargeObjectName',
+              type: 'input',
+              show: false,
               el: {
                 disabled: true,
               },
@@ -201,6 +220,7 @@
     },
 
     async created() {
+      this.form.objType = this.updateRow.publicArea ? '公区' : '房屋';
       this.form = { ...this.form, ...this.updateRow };
       sendThis(this);
 
@@ -214,6 +234,12 @@
         }
         if (['meterList'].includes(item.value)) {
           item.show = this.isSubMeter;
+        }
+        if (['buildingName', 'roomNo'].includes(item.value)) {
+          item.show = !this.updateRow.publicArea;
+        }
+        if (['chargeObjectName'].includes(item.value)) {
+          item.show = this.updateRow.publicArea;
         }
       });
     },
