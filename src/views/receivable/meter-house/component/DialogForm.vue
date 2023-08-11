@@ -243,7 +243,7 @@
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'relationRoomFeeList',
           params: {
-            projectId: this.form.projectId,
+            projectId: this.form.projectId || this.updateRow.projectId,
             buildingId: this.form.buildingId,
             customerId: this.form.customerId,
             customerType: this.form.customerType,
@@ -256,7 +256,7 @@
       async getBuildingsList() {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
-          params: { projectId: this.form.projectId },
+          params: { projectId: this.form.projectId || this.updateRow.projectId },
           keepRest: true,
         });
       },
@@ -264,7 +264,7 @@
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
           params: {
-            projectId: this.form.projectId,
+            projectId: this.form.projectId || this.updateRow.projectId,
             isIncludeDisabled: false,
             isIncludeDisabledCustomer: false,
             ...obj,
