@@ -173,22 +173,6 @@
     async created() {
       this.isLoading = true;
       sendThis(this);
-      this.form.objType =
-        this.updateRow.type === 'create'
-          ? this.form.objType
-          : this.updateRow.publicArea
-          ? this.updateRow.chargeObjectType
-          : 'HOUSE';
-      await this.handleEvent('objType', this.form.objType);
-      this.form = { ...this.form, ...this.updateRow };
-      if (this.form.buildingId) await this.getSpaceList({ buildingId: this.form.buildingId });
-      if (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) {
-        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
-        this.getCustomers(this.listTypeInfo.spaceList[this.form.spaceId]?.customers);
-        if (this.form.customerId && this.form.customerType) {
-          await this.getFeeList();
-        }
-      }
       const disabledArr = ['objType', 'buildingId', 'spaceId', 'productId', 'receivableMonth', 'customerId'];
       this.formData.fieldList =
         this.form.source !== 'import'
@@ -230,6 +214,25 @@
               },
             ]
           : FIELD_LIST;
+      this.form.objType =
+        this.updateRow.type === 'create'
+          ? this.form.objType
+          : this.updateRow.publicArea
+          ? this.updateRow.chargeObjectType
+          : 'HOUSE';
+      await this.handleEvent('objType', this.form.objType);
+      this.form = { ...this.form, ...this.updateRow };
+      if (this.form.buildingId) await this.getSpaceList({ buildingId: this.form.buildingId });
+      if (
+        (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) ||
+        (this.updateRow.publicArea && this.form.chargeObjectId && this.form.chargeObjectType)
+      ) {
+        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
+        this.getCustomers(this.listTypeInfo.spaceList[this.form.spaceId]?.customers);
+        if (this.form.customerId && this.form.customerType) {
+          await this.getFeeList();
+        }
+      }
       await this.handleEvent('receivableMonth');
       this.isLoading = false;
     },
