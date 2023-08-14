@@ -15,6 +15,7 @@
     name: 'SearchForm',
     data() {
       return {
+        listTypeInfo: {},
         formData: {
           data: {
             name: '',

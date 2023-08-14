@@ -87,11 +87,11 @@
   };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
   .title {
     font-size: 16px;
     font-weight: bolder;
-    color: #1b355a;
+    color: $--color-text-primary;
     margin-bottom: 20px;
   }
 </style>

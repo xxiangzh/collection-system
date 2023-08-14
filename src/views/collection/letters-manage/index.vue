@@ -68,7 +68,7 @@
               this.$message.warning('请选择需要打印的函件');
               return;
             }
-            const { data } = await api.baseApi({ ids }, 'printLetters');
+            const { data } = await api.baseApi({ ids }, 'printLetters', { timeout: 0 });
             window.open(data.url, '_blank');
             break;
           default:

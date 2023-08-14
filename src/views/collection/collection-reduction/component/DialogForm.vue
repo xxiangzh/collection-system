@@ -334,7 +334,7 @@
       position: absolute;
       right: 10px;
       font-size: 14px;
-      color: #1b355a;
+      color: $--color-text-primary;
     }
   }
 </style>

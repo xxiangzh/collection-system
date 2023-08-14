@@ -23,7 +23,7 @@
       <template v-slot:form-baseReduceRatio>
         <el-input-number
           v-model="formData.data.baseReduceRatio"
-          :disabled="true"
+          :disabled="formData.data.baseReduceType !== 'HIGHEST_RATIO'"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -37,7 +37,7 @@
       <template v-slot:form-penalReduceRatio>
         <el-input-number
           v-model="formData.data.penalReduceRatio"
-          :disabled="true"
+          :disabled="formData.data.penalReduceType !== 'HIGHEST_RATIO'"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -82,13 +82,13 @@
         formData: {
           ref: null,
           data: {
-            templateCode: '',
+            templateUniqueId: '',
           },
           rules: {
             baseReduceAmount: [
               {
                 validator: (rule, value, callback) => {
-                  if (value > this.formData.data.receivableTotalAmount) {
+                  if (value > this.getReduceAmountByRatio('base')) {
                     callback(new Error('减免金额不能大于基本费欠费'));
                   } else {
                     callback();
@@ -100,7 +100,7 @@
             penalReduceAmount: [
               {
                 validator: (rule, value, callback) => {
-                  if (value > this.formData.data.penalTotalAmount) {
+                  if (value > this.getReduceAmountByRatio('penal')) {
                     callback(new Error('减免金额不能大于违约金额'));
                   } else {
                     callback();
@@ -274,16 +274,16 @@
               value: 'penalReduceRatio',
               type: 'slot',
             },
-            templateCode: {
+            templateUniqueId: {
               label: '消息模板',
-              value: 'templateCode',
+              value: 'templateUniqueId',
               type: 'select',
               list: 'templateList',
-              event: 'templateCode',
+              event: 'templateUniqueId',
               required: true,
               defaultProps: {
                 label: 'templateId',
-                value: 'templateCode',
+                value: 'id',
               },
               el: {
                 clearable: true,
@@ -332,7 +332,7 @@
       });
       if (this.updateRow?.isEdit) {
         this.formData.data = { ...this.updateRow, mobile: this.updateRow.customerMobile };
-        this.getReduce();
+        this.resetResuce();
         this.getCollectRecord();
       }
     },
@@ -349,11 +349,60 @@
         const { data } = await api.baseApi({ id: reduceRuleId }, 'getreducebyid');
         this.handleReduceResult(data);
       },
+      // 获取基本费和违约金减免金额计算基数
+      async queryBillByReduceId(reduceRuleId) {
+        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType } = this.updateRow;
+        const { data } = await api.baseApi(
+          {
+            projectId,
+            customerType,
+            customerId,
+            chargeObjectType,
+            chargeObjectId,
+            reduceRuleId,
+          },
+          'querybyreduceid'
+        );
+        this.formData.data = {
+          ...this.formData.data,
+          baseAmountArray: data?.baseAmount ?? [],
+          penalAmountArray: data?.penalAmount ?? [],
+        };
+      },
+      getReduceAmountByRatio(type, ratio = 100) {
+        return (this.formData.data[`${type}AmountArray`] ?? [])
+          .reduce((total, amount) => {
+            return total.plus(
+              this.Big(amount ?? 0)
+                .times(ratio ?? 0)
+                .times(0.01)
+                .toFixed(2)
+            );
+          }, this.Big(0))
+          .toNumber();
+      },
+      getReduceRatioByAmount(type, amount) {
+        if (!amount) return 0;
+        const total = this.getReduceAmountByRatio(type);
+        if (!total) return 0;
+        return this.Big(amount).div(total).times(100).toNumber();
+      },
+      // 默认带出的减免方式配置内容全部为 0
+      resetResuce() {
+        this.handleReduceResult({
+          baseReduceAmount: null,
+          baseReduceRatio: null,
+          baseReduceType: null,
+          penalReduceAmount: null,
+          penalReduceRatio: null,
+          penalReduceType: null,
+        });
+      },
       handleReduceResult(data) {
         this.originReduceData = { ...data };
         this.formData.data = { ...this.formData.data, ...data };
         Object.keys(data).forEach((item) => {
-          if (data[item] && item !== 'templateCode') {
+          if (!['templateUniqueId', 'baseReduceAmount', 'penalReduceAmount'].includes(item)) {
             this.handleEvent(item, data[item]);
           }
         });
@@ -385,50 +434,51 @@
         this.$set(this.formData.data, 'collectionRecord', recordStr || '无');
       },
       async handleEvent(evName, value) {
-        const { receivableTotalAmount, penalTotalAmount } = this.formData.data;
         switch (evName) {
           case 'baseReduceType':
-            value === 'RATIO'
+            if (value && !this.formData.data.templateCode) {
+              this.formData.data.baseReduceType = null;
+              return this.$message.warning('请先选择消息模板');
+            }
+            value !== 'HIGHEST_RATIO'
               ? (this.formData.fieldList.baseReduceAmount.el.disabled = true)
               : (this.formData.fieldList.baseReduceAmount.el.disabled = false);
-            if (value === 'RATIO') {
-              const baseReduceRatio =
-                this.originReduceData?.baseReduceType === 'RATIO' ? this.originReduceData?.baseReduceRatio : 0;
-              this.formData.data.baseReduceRatio = baseReduceRatio;
-              this.handleEvent('baseReduceRatio', baseReduceRatio);
-            }
             break;
           case 'penalReduceType':
-            value === 'RATIO'
+            if (value && !this.formData.data.templateCode) {
+              this.formData.data.penalReduceType = null;
+              return this.$message.warning('请先选择消息模板');
+            }
+            value !== 'HIGHEST_RATIO'
               ? (this.formData.fieldList.penalReduceAmount.el.disabled = true)
               : (this.formData.fieldList.penalReduceAmount.el.disabled = false);
-            if (value === 'RATIO') {
-              const penalReduceRatio =
-                this.originReduceData?.penalReduceType === 'RATIO' ? this.originReduceData?.penalReduceRatio : 0;
-              this.formData.data.penalReduceRatio = penalReduceRatio;
-              this.handleEvent('penalReduceRatio', penalReduceRatio);
-            }
             break;
           case 'baseReduceAmount':
             const { baseReduceAmount } = this.formData.data;
-            this.formData.data.baseReduceRatio =
-              receivableTotalAmount && baseReduceAmount ? (baseReduceAmount / receivableTotalAmount) * 100 : 0;
+            this.formData.data.baseReduceRatio = this.getReduceRatioByAmount('base', baseReduceAmount);
             break;
           case 'penalReduceAmount':
             const { penalReduceAmount } = this.formData.data;
-            this.formData.data.penalReduceRatio =
-              penalTotalAmount && penalReduceAmount ? (penalReduceAmount / penalTotalAmount) * 100 : 0;
+            this.formData.data.penalReduceRatio = this.getReduceRatioByAmount('penal', penalReduceAmount);
             break;
           case 'baseReduceRatio':
-            this.formData.data.baseReduceAmount = receivableTotalAmount && value ? receivableTotalAmount * value * 0.01 : 0;
+            this.formData.data.baseReduceAmount = this.getReduceAmountByRatio('base', value);
             break;
           case 'penalReduceRatio':
-            this.formData.data.penalReduceAmount = penalTotalAmount && value ? penalTotalAmount * value * 0.01 : 0;
+            this.formData.data.penalReduceAmount = this.getReduceAmountByRatio('penal', value);
             break;
-          case 'templateCode':
-            const reduceRuleId = this.listTypeInfo.templateList.find(({ templateCode }) => templateCode === value)?.reduceRuleId;
-            if (reduceRuleId != null) {
-              this.getReduceById(reduceRuleId);
+          case 'templateUniqueId':
+            this.formData.fieldList.baseReduceType.el.disabled = !!value;
+            this.formData.fieldList.penalReduceType.el.disabled = !!value;
+            const template = this.listTypeInfo.templateList.find((i) => i.id === value);
+            this.formData.data.templateCode = template?.templateCode;
+            const reduceRuleId = template?.reduceRuleId;
+            if (value == null || reduceRuleId == null) {
+              this.resetResuce();
+            } else if (reduceRuleId != null) {
+              await this.queryBillByReduceId(reduceRuleId);
+              await this.getReduceById(reduceRuleId);
+              this.formData.ref?.clearValidate();
             }
             break;
           default:
@@ -453,6 +503,9 @@
           baseReduceAmount,
           receivableTotalAmount,
           templateCode,
+          templateUniqueId,
+          baseReduceRatio,
+          penalReduceRatio,
         } = this.formData.data;
         const params = {
           projectId,
@@ -470,6 +523,9 @@
           receivableReduceAmount: baseReduceAmount,
           receivableTotalAmount,
           templateCode,
+          templateUniqueId,
+          baseReduceRatio,
+          penalReduceRatio,
         };
         switch (evName) {
           case 'generate':
@@ -488,8 +544,7 @@
                   await this.saveData({
                     params: {
                       ...params,
-                      reduceRuleId: this.listTypeInfo.templateList.find((i) => i.templateCode === params.templateCode)
-                        ?.reduceRuleId,
+                      reduceRuleId: this.listTypeInfo.templateList.find((i) => i.id === params.templateUniqueId)?.reduceRuleId,
                     },
                     text: '发送成功',
                   });
@@ -530,6 +585,6 @@
     position: absolute;
     right: 10px;
     font-size: 14px;
-    color: #1b355a;
+    color: $--color-text-primary;
   }
 </style>
