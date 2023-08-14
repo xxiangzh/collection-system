@@ -20,6 +20,9 @@ const uploadUrls = Object.assign(
       'receivable-adjust': 'receivable/adjust/upload',
       'penal-batch-adjust': 'penal/batchadjustbyimport',
       'customer-collection': 'receivable/import/initial',
+      'reward-detail-pm': 'clear-debts-detail/addpmbyimport',
+      'defendant-detail': 'clear-defendant-detail/addbyimport',
+      'receivable-meter-share': 'meter/share/reading/import',
     },
     base
   ),
@@ -45,6 +48,8 @@ const exportUrls = Object.assign(
       'charge-parking': 'chr/charge/export/excel/park',
       'charge-detail': 'chr/charge/export/excel',
       'charge-collection-manage': 'chr/charge/exportCollection',
+      'reward-detail': 'clear-debts-detail/detailexport',
+      'reward-detail-pm': 'clear-debts-detail/pmexport',
       'deduct-export': 'penal/deductexport',
     },
     base
@@ -68,6 +73,9 @@ const exportTemplateUrls = Object.assign(
       'receivable-detail-basic': 'receivable/export/initial/template', // 应收总览初始化模板下载
       'receivable-adjust': 'receivable/adjust/export/template',
       'customer-collection': 'receivable/export/initial/template',
+      'reward-detail': 'clear-debts-detail/templateforpm',
+      'defendant-detail': 'clear-defendant-detail/template',
+      'receivable-meter-share': 'meter/share/reading/export/template',
     },
     base
   ),

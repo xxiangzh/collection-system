@@ -17,6 +17,9 @@ const urls = {
   'receivable-payment-notice': 'payment/notice/detailed/list', // 收款通知单明细
   'receivable-check': 'receivable/error/process/list', // 应收校验日志
   'get-refund-details': 'chr/charge/getRefundDetails',
+  'reward-detail-revoke': 'clear-debts-detail/revokelog', // 分润明细作废日志
+  'defendant-detail': 'clear-defendant-detail/log', // 涉诉客户日志
+  'debt-reward-reward-setting': 'clear/config/log', // 分润设置日志
 };
 
 export default {

@@ -2,9 +2,9 @@
   <el-dialog
     :title="dialogTitle"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="800px"
+    width="695px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -176,4 +176,7 @@
   //     float: right;
   //   }
   // }
+  ::v-deep .el-dialog__body {
+    margin-left: -75px;
+  }
 </style>

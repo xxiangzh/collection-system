@@ -44,6 +44,7 @@ const urls = Object.assign(
       'receivable-check': 'receivable/error/process',
       'config-payment-methods': 'config/charge/org/custom/update',
       'config-charge-schedule': 'config/charge/bill/update',
+      'debt-reward-reward-setting': 'clear/config/update',
     },
     base
   ),

@@ -28,6 +28,7 @@ const urls = Object.assign(
       'config-payment-methods': 'config/charge/org/custom/delete',
       'receivable-share-detail': 'shareMonth/deleteShareMonths',
       'config-charge-schedule': 'config/charge/bill/delete',
+      'debt-reward-reward-setting': 'clear/config/remove',
     },
     base
   ),

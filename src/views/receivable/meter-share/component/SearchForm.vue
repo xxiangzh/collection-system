@@ -97,5 +97,10 @@
         immediate: true,
       },
     },
+    methods: {
+      getFormData() {
+        return this.formData.data;
+      },
+    },
   };
 </script>

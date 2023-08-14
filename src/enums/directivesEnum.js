@@ -334,4 +334,8 @@ export default {
     // 分配项目
     directives: [{ name: 'permission', value: 'ALLOCATION' }],
   },
+  rewardObject: {
+    // 奖励对象
+    directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
+  },
 };

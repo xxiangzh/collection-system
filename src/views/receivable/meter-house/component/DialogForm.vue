@@ -3,7 +3,7 @@
     :title="dialogTitle"
     @close="handleClick('cancel')"
     lock-scroll
-    class="normal-dialog"
+    class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     :width="!isSubMeter ? '450px' : '1000px'"
   >

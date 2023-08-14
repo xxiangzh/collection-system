@@ -36,6 +36,7 @@
 </template>
 
 <script>
+  import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   // import { QUERY_DATA } from '@/store/Enums';
   import { COLUMNS_DIALOG, COLUMNS_PROJECT } from '../constant/columns';
@@ -116,17 +117,31 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            await Api.baseApi(
-              {
-                shareMonthId: this.updateRow?.shareMonthId,
-                receivableMonth: `${this.updateRow?.receivableMonth}-01`,
-                projectId: useProject().projectId,
-              },
-              'createdReceivable'
-            );
-            this.$message.success('生成应收成功');
-            this.$store.dispatch('table/getTableData');
-            this.$emit('input', false);
+            const loading = Loading.service({
+              lock: true,
+              text: '处理中，请稍等',
+              background: 'rgba(0, 0, 0, 0)',
+              fullscreen: true,
+            });
+            try {
+              await Api.baseApi(
+                {
+                  shareMonthId: this.updateRow?.shareMonthId,
+                  receivableMonth: `${this.updateRow?.receivableMonth}-01`,
+                  projectId: useProject().projectId,
+                },
+                'createdReceivable',
+                {
+                  timeout: 8 * 60 * 1000,
+                }
+              );
+              this.$message.success('生成应收成功');
+              this.$store.dispatch('table/getTableData');
+              this.$emit('input', false);
+              loading.close();
+            } catch (error) {
+              loading.close();
+            }
             break;
           case 'cancel':
             this.$emit('input', false);

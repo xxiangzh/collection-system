@@ -23,7 +23,7 @@
       <template v-slot:form-baseReduceRatio>
         <el-input-number
           v-model="formData.data.baseReduceRatio"
-          :disabled="formData.data.baseReduceType !== 'RATIO'"
+          :disabled="true"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -37,7 +37,7 @@
       <template v-slot:form-penalReduceRatio>
         <el-input-number
           v-model="formData.data.penalReduceRatio"
-          :disabled="formData.data.penalReduceType !== 'RATIO'"
+          :disabled="true"
           :controls="false"
           :precision="2"
           placeholder="请输入减免比例"
@@ -60,6 +60,7 @@
   import { mapActions } from 'vuex';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import api from '../constant/api';
+  import { collectionReduceTypes } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -75,16 +76,7 @@
         // 禁止重复提交
         disableSubmit: false,
         listTypeInfo: {
-          reduceTypeList: [
-            {
-              label: '按比例',
-              value: 'RATIO',
-            },
-            {
-              label: '按输入额度',
-              value: 'AMOUNT',
-            },
-          ],
+          reduceTypeList: collectionReduceTypes,
           templateList: [],
         },
         formData: {
@@ -110,6 +102,38 @@
                 validator: (rule, value, callback) => {
                   if (value > this.formData.data.penalTotalAmount) {
                     callback(new Error('减免金额不能大于违约金额'));
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: 'blur',
+              },
+            ],
+            baseReduceRatio: [
+              {
+                validator: (rule, value, callback) => {
+                  if (
+                    this.formData.data.baseReduceType === 'HIGHEST_RATIO' &&
+                    this.originReduceData?.baseReduceType === 'HIGHEST_RATIO' &&
+                    value > this.originReduceData?.baseReduceRatio
+                  ) {
+                    callback(new Error(`允许录入最高减免比例为${this.originReduceData?.baseReduceRatio}%`));
+                  } else {
+                    callback();
+                  }
+                },
+                trigger: 'blur',
+              },
+            ],
+            penalReduceRatio: [
+              {
+                validator: (rule, value, callback) => {
+                  if (
+                    this.formData.data.penalReduceType === 'HIGHEST_RATIO' &&
+                    this.originReduceData?.penalReduceType === 'HIGHEST_RATIO' &&
+                    value > this.originReduceData?.penalReduceRatio
+                  ) {
+                    callback(new Error(`允许录入最高减免比例为${this.originReduceData?.penalReduceRatio}%`));
                   } else {
                     callback();
                   }
@@ -297,6 +321,7 @@
             },
           },
         },
+        originReduceData: {}, // 减免策略数据
       };
     },
     async created() {
@@ -325,7 +350,7 @@
         this.handleReduceResult(data);
       },
       handleReduceResult(data) {
-        console.log(data);
+        this.originReduceData = { ...data };
         this.formData.data = { ...this.formData.data, ...data };
         Object.keys(data).forEach((item) => {
           if (data[item] && item !== 'templateCode') {
@@ -366,11 +391,23 @@
             value === 'RATIO'
               ? (this.formData.fieldList.baseReduceAmount.el.disabled = true)
               : (this.formData.fieldList.baseReduceAmount.el.disabled = false);
+            if (value === 'RATIO') {
+              const baseReduceRatio =
+                this.originReduceData?.baseReduceType === 'RATIO' ? this.originReduceData?.baseReduceRatio : 0;
+              this.formData.data.baseReduceRatio = baseReduceRatio;
+              this.handleEvent('baseReduceRatio', baseReduceRatio);
+            }
             break;
           case 'penalReduceType':
             value === 'RATIO'
               ? (this.formData.fieldList.penalReduceAmount.el.disabled = true)
               : (this.formData.fieldList.penalReduceAmount.el.disabled = false);
+            if (value === 'RATIO') {
+              const penalReduceRatio =
+                this.originReduceData?.penalReduceType === 'RATIO' ? this.originReduceData?.penalReduceRatio : 0;
+              this.formData.data.penalReduceRatio = penalReduceRatio;
+              this.handleEvent('penalReduceRatio', penalReduceRatio);
+            }
             break;
           case 'baseReduceAmount':
             const { baseReduceAmount } = this.formData.data;
