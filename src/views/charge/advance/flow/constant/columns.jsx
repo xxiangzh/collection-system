@@ -120,11 +120,6 @@ export const COLUMNS = [
     },
   },
   {
-    label: '月结月份',
-    prop: 'closeMonth',
-    showOverflowTooltip: true,
-  },
-  {
     label: '备注',
     prop: 'description',
     minWidth: 100,

@@ -60,11 +60,6 @@ export const COLUMNS = [
     prop: 'chargeTime',
     showOverflowTooltip: true,
   },
-  {
-    label: '月结月份',
-    prop: 'closeMonth',
-    showOverflowTooltip: true,
-  },
   // {
   //   label: '应收月份',
   //   prop: 'receivableMonth',

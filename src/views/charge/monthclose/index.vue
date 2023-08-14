@@ -5,20 +5,24 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
-    <dialog-log @action="handleEvent" :dialogData="dialogLogData" />
-    <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
+    <dialog-log @action="handleEvent" v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData" />
+    <DialogEnable
+      @action="handleEvent"
+      v-if="dialogEnableData.show"
+      v-model="dialogEnableData.show"
+      :dialogData="dialogEnableData"
+    />
   </div>
 </template>
 
 <script>
-  import { mapState } from 'vuex';
+  import { mapActions } from 'vuex';
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogLog from './component/DialogLog.vue';
-  import DialogForm from './component/DialogForm.vue';
-  import { handleSave } from './service/interactors';
-  import { FIELD_LIST, FIELD_LIST_ENABLE, FIELD_LIST_DISABLE } from './constant/fields';
+  import DialogEnable from './component/DialogEnable.vue';
+  import Api from './service/api';
 
   export default {
     components: {
@@ -26,33 +30,27 @@
       pageOperation,
       pageTable,
       DialogLog,
-      DialogForm,
+      DialogEnable,
     },
     data() {
-      return {
-        dialogFormData: {
+      const dialogOBJ = {};
+      ['dialogLogData', 'dialogEnableData'].forEach((item) => {
+        dialogOBJ[item] = {
           show: false,
           title: '',
-          type: '',
           data: {},
-          fieldList: [],
-        },
-        dialogLogData: {
-          show: false,
-          data: {},
-        },
+        };
+      });
+      return {
+        ...dialogOBJ,
       };
     },
-    computed: {
-      ...mapState('user', ['userData']),
-    },
     methods: {
+      ...mapActions('table', ['getTableData']),
       /**
-       * @add 新建
        * @logs 日志
        * @enable 月结
        * @disable 反月结
-       * @save 保存
        */
       async handleEvent(type, value) {
         switch (type) {
@@ -60,45 +58,50 @@
             this.dialogLogData.data = value;
             this.dialogLogData.show = true;
             break;
-          case 'add':
-            this.dialogFormData = {
-              ...this.dialogFormData,
-              type,
-              show: true,
-              title: '新建月结',
-              data: {},
-              fieldList: FIELD_LIST,
-            };
+          case 'settle':
+          case 'resettle':
+            this.$confirm(
+              `确定${type === 'resettle' ? '反' : ''}月结${value.closeMonth}吗?`,
+              `${type === 'resettle' ? '反' : ''}月结`,
+              {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                customClass: 'danger-msg',
+                center: true,
+                roundButton: true,
+                beforeClose: async (act, instance, done) => {
+                  try {
+                    if (act === 'confirm') {
+                      instance.confirmButtonLoading = true;
+                      await Api.baseApi(
+                        {
+                          id: value.id,
+                          isManual: 1,
+                        },
+                        type === 'resettle' ? 'disable' : 'enable'
+                      );
+                      this.$message.success('操作成功');
+                      this.getTableData();
+                      done();
+                    } else {
+                      done();
+                      instance.confirmButtonLoading = false;
+                    }
+                  } finally {
+                    instance.confirmButtonLoading = false;
+                  }
+                },
+              }
+            );
             break;
           case 'enable':
-            this.dialogFormData = {
-              ...this.dialogFormData,
-              type,
-              show: true,
-              title: '生成月结',
-              data: value,
-              fieldList: FIELD_LIST_ENABLE,
-            };
-            break;
           case 'disable':
-            this.dialogFormData = {
-              ...this.dialogFormData,
+            this.dialogEnableData = {
+              ...this.dialogEnableData,
               type,
               show: true,
-              title: '反月结',
-              data: value,
-              fieldList: FIELD_LIST_DISABLE,
+              title: type === 'enable' ? '启用月结' : '禁用月结',
             };
-            break;
-          case 'save':
-            const { id, openType, isEnabled, periodStartTime, periodEndTime, closeMonth, projectId } = value;
-            await handleSave(
-              isEnabled
-                ? { id, openType }
-                : { id, periodStartTime, periodEndTime, closeMonth, projectId, tenantId: this.userData.tenantId },
-              this.dialogFormData.type
-            );
-            this.dialogFormData.show = false;
             break;
           default:
             break;

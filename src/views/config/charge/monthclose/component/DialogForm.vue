@@ -24,9 +24,13 @@
           />
         </el-form-item>
         <div style="padding: 25px 15px; background: #f3f4f6">
-          <div class="colorPrimary" style="font-size: 16px; margin-bottom: 20px; font-weight: bold"
-            >请填写每个月月份自动月结时间</div
-          >
+          <div style="display: flex; align-items: center; margin-bottom: 20px; justify-content: space-between">
+            <span class="colorPrimary" style="font-size: 16px; font-weight: bold">请填写每个月月份自动月结时间</span>
+            <div style="display: flex; justify-content: center; align-items: center; margin-right: 15px">
+              <span style="margin-right: 10px; color: #333">自然月月结</span>
+              <el-switch v-model="formData.data.isNature" @change="autoLastDate" style="zoom: 0.9" />
+            </div>
+          </div>
           <div style="display: flex; flex-wrap: wrap; margin-left: -10px">
             <el-form-item
               class="monthClass"
@@ -38,13 +42,14 @@
               :rules="[{ required: true, message: `${item.title}月结时间不能为空` }]"
             >
               <el-date-picker
+                :disabled="formData.data.isNature"
                 :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
                 popper-class="autoMonthPicker"
                 v-model="formData.data[item.prop]"
-                format="dd日"
-                @input="selectDate(formData.data[item.prop])"
-                value-format="yyyy-MM-dd"
-                type="date"
+                format="MM-dd HH:mm:ss"
+                @change="selectDate(formData.data[item.prop])"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                type="datetime"
                 placeholder="请选择自动月结时间"
                 style="width: 200px"
                 :picker-options="{
@@ -89,7 +94,9 @@
         listTypeInfo: {},
         formData: {
           ref: 'autoMonthRef',
-          data: {},
+          data: {
+            isNature: false,
+          },
         },
       };
     },
@@ -151,12 +158,15 @@
           const v = new Date(curDate);
           const y = v.getFullYear();
           const d = v.getDate();
+          const h = v.getHours();
+          const m = v.getMinutes();
+          const s = v.getSeconds();
           COLUMNS.forEach((item) => {
             if (this.formData.data[item.prop]) return;
             this.$set(
               this.formData.data,
               item.prop,
-              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d}`)
+              d > getMonthDays(y, item.month) ? '' : formatTime(`${y}-${item.month}-${d} ${h}:${m}:${s}`)
             );
           });
         }
@@ -172,7 +182,9 @@
             });
             break;
           case 'cancel':
-            this.formData.data = {};
+            this.formData.data = {
+              isNature: false,
+            };
             this.transferSelectData = [];
             this.transferData = [];
             this.$nextTick(() => this.$refs[this.formData.ref].clearValidate());
@@ -181,6 +193,14 @@
           default:
             break;
         }
+      },
+      autoLastDate(val) {
+        if (!val) return;
+        const v = new Date();
+        const y = v.getFullYear();
+        COLUMNS.forEach((item) => {
+          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 23:59:59`));
+        });
       },
     },
   };

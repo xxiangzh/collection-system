@@ -25,7 +25,6 @@
   import { useProject, useProjectList } from '@/hooks/event/useProject';
   import { useSearch, resetSearch } from '@/hooks/event/useSearch';
   import { deepClone } from '@/utils/util';
-  import { FIELD_LIST } from './searchFields';
 
   export default {
     name: 'SearchForm',
@@ -78,6 +77,10 @@
         type: Boolean,
         default: true,
       },
+      isProjectMulti: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -91,6 +94,7 @@
           data: {
             cityCode: '',
             projectId: '',
+            projectIdList: [],
           },
           rules: {},
           btnList: [
@@ -101,6 +105,37 @@
         },
         initParams: {}, // 初始化查询参数
         tableData: {},
+        FIELD_LIST: [
+          {
+            label: '所在城市',
+            value: 'cityCode',
+            type: 'select',
+            event: 'cityList',
+            list: 'cityList',
+            defaultProps: {
+              label: 'label',
+              value: 'value',
+            },
+            el: {
+              clearable: true,
+            },
+          },
+          {
+            label: '物业项目',
+            value: this.isProjectMulti ? 'projectIdList' : 'projectId',
+            type: 'select',
+            list: 'projectList',
+            event: 'projectId',
+            defaultProps: {
+              label: 'label',
+              value: 'value',
+            },
+            el: {
+              filterable: true,
+              multiple: this.isProjectMulti,
+            },
+          },
+        ],
       };
     },
     async created() {
@@ -128,7 +163,7 @@
     },
     computed: {
       initFields() {
-        return this.resetSearchFields ? [] : FIELD_LIST;
+        return this.resetSearchFields ? [] : this.FIELD_LIST;
       },
     },
     watch: {
@@ -163,7 +198,11 @@
             if (item.value === 'projectId') item.el.clearable = this.initProjectId;
             return item;
           });
-          this.formData.data.projectId = this.initProjectId ? '' : projectId;
+          if (this.isProjectMulti) {
+            this.formData.data.projectIdList = this.initProjectId ? [] : [projectId];
+          } else {
+            this.formData.data.projectId = this.initProjectId ? '' : projectId;
+          }
         }
         if (this.initSearch) {
           this.tableData = await useSearch(this.formData.data);
@@ -192,7 +231,12 @@
           case 'projectManageList':
             const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeInfoList.projectList = projectList;
-            this.formData.data.projectId = projectId;
+            if (this.isProjectMulti) {
+              this.formData.data.projectIdList = this.initProjectId ? [] : [projectId];
+            } else {
+              this.formData.data.projectId = this.initProjectId ? '' : projectId;
+            }
+            // this.formData.data.projectId = projectId;
             break;
           default:
             break;
@@ -222,7 +266,10 @@
             Object.keys(this.noInitParams).forEach((key) => {
               this.formData.data[key] = this.noInitParams[key];
             });
-            const result = await resetSearch(this.formData.data, !this.initProjectList || this.initProjectId);
+            const result = await resetSearch(
+              this.formData.data,
+              !this.initProjectList || this.initProjectId || this.isProjectMulti
+            );
             // 重置城市-重新请求项目数据
             if (this.initProjectList) {
               const { projectList } = await useProjectList({});

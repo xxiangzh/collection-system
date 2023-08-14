@@ -51,6 +51,7 @@ const exportUrls = Object.assign(
       'reward-detail': 'clear-debts-detail/detailexport',
       'reward-detail-pm': 'clear-debts-detail/pmexport',
       'deduct-export': 'penal/deductexport',
+      'charge-monthclose': 'chr/monthclose/export',
     },
     base
   ),

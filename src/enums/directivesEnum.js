@@ -338,4 +338,8 @@ export default {
     // 奖励对象
     directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
   },
+  disable: {
+    // 禁用
+    directives: [{ name: 'permission', value: 'DISABLE' }],
+  },
 };

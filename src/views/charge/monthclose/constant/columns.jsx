@@ -21,12 +21,18 @@ export const COLUMNS = [
   },
   {
     label: '月结状态',
+    prop: 'isEnabledText',
     showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return (
-        <span>{row.isEnabled ? '已月结' : '已反月结'}</span>
-      )
-    }
+  },
+  {
+    label: '月结类型',
+    prop: 'isManualText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '是否启用',
+    prop: 'projectIsEnabledText',
+    showOverflowTooltip: true,
   },
   {
     label: '月结时间',
@@ -47,7 +53,7 @@ export const COLUMNS_LOG = [
     width: 80,
   },
   {
-    label: '操作摘要',
+    label: '操作项',
     prop: 'operation',
     minWidth: 150,
     showOverflowTooltip: true,
@@ -55,7 +61,7 @@ export const COLUMNS_LOG = [
   {
     label: '具体内容',
     prop: 'description',
-    minWidth: 150,
+    minWidth: 200,
     showOverflowTooltip: true,
   },
   {

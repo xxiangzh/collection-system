@@ -4,7 +4,6 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-    @handleResult="handleResult"
     @init="init"
     ref="search"
   />
@@ -13,7 +12,6 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { fetch } from '../service/interactors';
   import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
@@ -95,13 +93,8 @@
     methods: {
       async init() {
         await this.getSelect(useProject().projectId);
-        this.handleResult();
       },
       ...mapActions('selects', ['getSelectData']),
-      async handleResult() {
-        const isBeforehandRec = await fetch({ projectId: this.$refs.search.formData.data.projectId }, 'isCurrentMonthClosed');
-        this.$emit('update:isBeforehandRec', isBeforehandRec);
-      },
       async handleEvent(ev, value) {
         switch (ev) {
           case 'projectId':

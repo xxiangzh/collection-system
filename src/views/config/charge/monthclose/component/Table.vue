@@ -7,8 +7,21 @@
             <div class="collapse-title">
               <div>{{ row.templateName }}</div>
               <div class="collapse-title-btn">
-                <span v-permission="'UPDATE'" @click.stop="$emit('action', 'update', row)">编辑</span>
+                <div
+                  v-permission="'ENABLE'"
+                  @click.stop.prevent
+                  style="display: flex; justify-content: center; align-items: center"
+                >
+                  <span style="margin-right: 10px">{{ row.isEnabled ? '启用' : '禁用' }}</span>
+                  <el-switch v-model="row.isEnabled" @change="(val) => $emit('action', 'enable', row, val)" style="zoom: 0.9" />
+                </div>
                 <el-divider direction="vertical" />
+                <i
+                  v-permission="'UPDATE'"
+                  class="el-icon-edit"
+                  @click.stop="$emit('action', 'update', row)"
+                  style="margin-right: 10px"
+                />
                 <i v-permission="'DELETE'" class="el-icon-delete" @click.stop="$emit('action', 'del', row)" />
               </div>
             </div>

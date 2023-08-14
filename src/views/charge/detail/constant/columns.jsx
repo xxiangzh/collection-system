@@ -144,12 +144,6 @@ export default {
       render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
-      label: '月结月份',
-      minWidth: '120px',
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
-    },
-    {
       label: '作废状态',
       minWidth: '120px',
       showOverflowTooltip: true,
