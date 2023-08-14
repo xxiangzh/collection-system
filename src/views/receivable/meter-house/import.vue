@@ -66,6 +66,12 @@
             width: 140,
           },
           {
+            label: '客户名称',
+            prop: 'customerName',
+            fixed: 'left',
+            width: 140,
+          },
+          {
             label: '收费项',
             prop: 'productName',
             showOverflowTooltip: true,

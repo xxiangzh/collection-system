@@ -46,6 +46,23 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '客户名称',
+    value: 'customerId',
+    type: 'select',
+    list: 'customerList',
+    event: 'customerId',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      disabled: true,
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
     label: '收费项',
     value: 'productId',
     type: 'select',

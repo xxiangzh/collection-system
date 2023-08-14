@@ -89,6 +89,14 @@
               },
             },
             {
+              label: '客户名称',
+              value: 'customerName',
+              type: 'input',
+              el: {
+                disabled: true,
+              },
+            },
+            {
               label: '收费项',
               value: 'productName',
               type: 'input',

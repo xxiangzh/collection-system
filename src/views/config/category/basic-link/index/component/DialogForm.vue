@@ -54,6 +54,7 @@
     isRelationProductTable,
     relationDelete,
     editStartTime,
+    getSubMeter,
   } from '../service/interactors.js';
   import api from '../service/api';
 
@@ -178,6 +179,32 @@
             },
           },
           {
+            label: '分表',
+            prop: 'subMeterIdList',
+            width: 170,
+            render: (h, { row }) => {
+              return row.editStatus || row.editMagnificationStatus ? (
+                <el-select
+                  value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
+                  onChange={(val) => {
+                    this.$set(row, 'subMeterIdList', val);
+                  }}
+                  disabled={row.isDisabled}
+                  placeholder="请选择分表"
+                  size="mini"
+                  filterable
+                  multiple
+                >
+                  {row.subMeterAllList?.map((item) => {
+                    return <el-option key={item.id} label={item.no} value={item.id}></el-option>;
+                  })}
+                </el-select>
+              ) : (
+                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
+              );
+            },
+          },
+          {
             label: '计费面积',
             prop: 'feeArea',
             width: 100,
@@ -294,7 +321,18 @@
                       </div>
                     ) : (
                       <div>
-                        <el-button type="text" size="medium" on-click={() => this.$set(row, 'editMagnificationStatus', true)}>
+                        <el-button
+                          type="text"
+                          size="medium"
+                          on-click={async () => {
+                            this.$set(
+                              row,
+                              'subMeterAllList',
+                              await getSubMeter({ ...this.form, productId: row.productId, meterType: row.meterType })
+                            );
+                            this.$set(row, 'editMagnificationStatus', true);
+                          }}
+                        >
                           修改
                         </el-button>
                         <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} {...this.directives.delete} />
@@ -439,7 +477,11 @@
           const { data } = await api.coreApi({ ...this.form }, 'getArea');
           detail.feeArea = data?.feeArea ?? 0;
         }
-        this.$set(this.tableData, this.tableData.length - 1, { ...row, ...detail });
+        this.$set(this.tableData, this.tableData.length - 1, {
+          ...row,
+          ...detail,
+          subMeterAllList: await getSubMeter({ ...this.form, productId: row.productId, meterType: detail.meterType }),
+        });
       },
       // 添加一行
       addRow() {
