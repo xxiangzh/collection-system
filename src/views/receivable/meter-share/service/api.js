@@ -19,6 +19,7 @@ const urls = {
   calProductAmount: 'meter/share/reading/calProductAmount',
   initShareMeter: 'meter/share/reading/initShareMeter',
   updateReceivable: 'meter/share/reading/updateReceivable',
+  updateMeterReadingNoZero: 'meter/share/reading/updateMeterReadingNoZero',
 };
 
 export default {
