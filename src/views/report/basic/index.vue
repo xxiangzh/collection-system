@@ -22,7 +22,7 @@
       <div style="height: calc(100vh - 150px); background: #fff; padding: 15px; width: 100%">
         <div style="font-size: 20px; margin-bottom: 15px; text-align: center">{{ iframeTitle }}</div>
         <iframe
-          v-if="menuList.length > 0 && menuList.find((i) => i.children.length > 0)"
+          v-if="fullMenuList.length > 0"
           :src="`${iframeUrl}&id=${employeeData.id}&tenantId=${employeeData.tenantId}`"
           frameborder="0"
           width="100%"
@@ -49,11 +49,12 @@
         currentId: '',
         menuList: [],
         employeeData: {},
+        fullMenuList: [],
       };
     },
     methods: {
       async handleNodeClick(data) {
-        if (data?.value) {
+        if (data?.isLeaf) {
           await this.simulateLogin();
           this.iframeTitle = data.label;
           this.iframeUrl = `${DOMAIN_NAME}${data.value}`;
@@ -86,30 +87,29 @@
       },
     },
     async mounted() {
+      const cycleArr = (arr) => {
+        return arr
+          .filter((i) => !i.meta.isHidden)
+          .map((item) => {
+            const _item = {
+              id: item.id,
+              value: item.path,
+              label: item.meta.title,
+              isLeaf: item.nodeType === 'MENU',
+            };
+            if (item.nodeType === 'MENU') this.fullMenuList.push(_item);
+            return {
+              ..._item,
+              children: item.children?.length > 0 ? cycleArr(item.children) : [],
+            };
+          });
+      };
+
       const _list = this.$store.state.menu.fullMenuData
         .find((i) => i.path === '/report')
-        .children.find((i) => i.path === '/report/basic');
-      this.menuList = _list.children
-        .filter((i) => !i.meta.isHidden)
-        .map((item) => {
-          return {
-            id: item.id,
-            label: item.meta.title,
-            children: item.children
-              .filter((i) => !i.meta.isHidden)
-              .map((it) => {
-                return {
-                  id: it.id,
-                  value: it.path,
-                  label: it.meta.title,
-                  isHidden: it.meta.isHidden,
-                };
-              }),
-          };
-        });
-      this.menuList.length > 0 &&
-        this.menuList.find((i) => i.children.length > 0) &&
-        this.handleNodeClick(this.menuList.find((i) => i.children.length > 0).children[0]);
+        .children.find((i) => i.path === `/report/${this.$route.meta.typeName}`);
+      this.menuList = cycleArr(_list.children);
+      this.fullMenuList.length > 0 && this.handleNodeClick(this.fullMenuList[0]);
     },
   };
 </script>

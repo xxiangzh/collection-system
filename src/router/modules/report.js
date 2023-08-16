@@ -11,7 +11,23 @@ export default [
         component: () => import('@/views/report/basic/index.vue'),
         meta: {
           title: '基础报表',
-          typeName: 'report-basic',
+          typeName: 'basic',
+        },
+      },
+      {
+        path: '/report/monthclose',
+        component: () => import('@/views/report/monthclose/index.vue'),
+        meta: {
+          title: '月结报表',
+          typeName: 'monthclose',
+        },
+      },
+      {
+        path: '/report/idc',
+        component: () => import('@/views/report/idc/index.vue'),
+        meta: {
+          title: '催收报表',
+          typeName: 'idc',
         },
       },
     ],
