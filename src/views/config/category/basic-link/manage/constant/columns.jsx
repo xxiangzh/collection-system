@@ -98,7 +98,7 @@ export const CARPORT_COLUMNS = [
     prop: 'parkName',
     width: 100,
     showOverflowTooltip: true,
-    render: (h, { row, column }) => <span>{row[column.property] || row.buildingUnitName}</span>,
+    render: (h, { row, column }) => <span>{row[column.property] || row.buildingUnitName || row.buildingName}</span>,
   },
   {
     label: '车位号',

@@ -2,8 +2,8 @@
   <div class="charge-link-batch" style="padding-top: 16px">
     <el-tabs v-model="active" class="tabs-card" type="card">
       <el-tab-pane label="房屋收费项关联管理" name="house" :disabled="loadingLeft"></el-tab-pane>
-      <!-- <el-tab-pane label="车位关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane> -->
-      <el-tab-pane label="公区费项关联管理" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
+      <el-tab-pane label="车位收费项关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane>
+      <el-tab-pane label="公区收费项关联管理" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
     </el-tabs>
     <el-row type="flex" :gutter="45">
       <el-col class="batch-left">
@@ -125,41 +125,75 @@
     },
     computed: {
       linkObjectColumn() {
-        const prefixColumn =
-          this.pageType === 'publicArea'
-            ? [
-                {
-                  label: '公区名称',
-                  prop: 'roomNo',
-                  width: 120,
-                  showOverflowTooltip: true,
+        let prefixColumn = [];
+        switch (this.pageType) {
+          case 'carport':
+            prefixColumn = [
+              {
+                label: '车场',
+                prop: 'buildingName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '车位号',
+                prop: 'roomNo',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '关联房间',
+                showOverflowTooltip: true,
+                width: 120,
+                render: (h, { row }) => {
+                  return <span>{row.lotRelInfoVO?.houseFullName || '-'}</span>;
                 },
-                {
-                  label: '客户名称',
-                  prop: 'customerName',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-              ]
-            : [
-                {
-                  label: '楼栋单元',
-                  prop: 'buildingName',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '房间号',
-                  prop: 'roomNo',
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '客户名称',
-                  prop: 'customerName',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-              ];
+              },
+            ];
+            break;
+          case 'publicArea':
+            prefixColumn = [
+              {
+                label: '公区名称',
+                prop: 'roomNo',
+                width: 120,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+            ];
+            break;
+          default:
+            prefixColumn = [
+              {
+                label: '楼栋单元',
+                prop: 'buildingName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '房间号',
+                prop: 'roomNo',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+            ];
+            break;
+        }
         const columns = [
           {
             type: 'checkbox',
@@ -308,7 +342,7 @@
         this.linkObjectTableData = [];
         this.handleClear();
         this.params = QUERY_DATA;
-        if (this.pageType === 'publicArea') this.getTableList();
+        if (this.pageType === 'carport' || this.pageType === 'publicArea') this.getTableList();
       },
     },
     created() {},

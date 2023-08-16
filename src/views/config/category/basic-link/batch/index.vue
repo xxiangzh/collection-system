@@ -124,6 +124,26 @@
     },
     computed: {
       linkObjectColumn() {
+        const commonColumns = [...LINK_OBJECT_COLUMN];
+        if (this.pageType === 'carport') {
+          // 车位在收费项后面显示关联房间
+          commonColumns.splice(commonColumns.findIndex((column) => column.prop === 'name') + 1, 0, {
+            label: '关联房间',
+            showOverflowTooltip: true,
+            width: 120,
+            render: (h, { row }) => {
+              let lotRelInfoVOList = [];
+              if (this.isCancel) {
+                lotRelInfoVOList = row.lotRelInfoVOList;
+              } else {
+                this.query?.chargeObjects?.forEach(({ lotRelInfoVO }) => {
+                  lotRelInfoVO && lotRelInfoVOList.push(lotRelInfoVO);
+                });
+              }
+              return <span>{lotRelInfoVOList?.map((_) => _.houseFullName).join(',') || '-'}</span>;
+            },
+          });
+        }
         if (this.isCancel) {
           return [
             {
@@ -131,7 +151,7 @@
               width: 50,
               reserveSelection: true,
             },
-            ...LINK_OBJECT_COLUMN,
+            ...commonColumns,
             {
               label: '倍率',
               prop: 'magnification',
@@ -159,7 +179,7 @@
           ];
         } else {
           return [
-            ...LINK_OBJECT_COLUMN,
+            ...commonColumns,
             {
               label: '倍率',
               prop: 'magnification',
