@@ -23,7 +23,7 @@
         <div style="font-size: 20px; margin-bottom: 15px; text-align: center">{{ iframeTitle }}</div>
         <iframe
           v-if="fullMenuList.length > 0"
-          :src="`${iframeUrl}&id=${employeeData.id}&tenantId=${employeeData.tenantId}`"
+          :src="iframeUrl"
           frameborder="0"
           width="100%"
           height="100%"
@@ -57,7 +57,9 @@
         if (data?.isLeaf) {
           await this.simulateLogin();
           this.iframeTitle = data.label;
-          this.iframeUrl = `${DOMAIN_NAME}${data.value}`;
+          this.iframeUrl = `${DOMAIN_NAME}${data.value}${data.value.indexOf('?') === -1 ? '?' : '&'}id=${
+            this.employeeData.id
+          }&tenantId=${this.employeeData.tenantId}`;
           this.currentId = data.id;
         }
         this.$refs.listTree.setCurrentKey(this.currentId);
