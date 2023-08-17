@@ -167,9 +167,12 @@
         switch (evName) {
           case 'save':
             const products = this.form.products.map((item) => {
+              const product =
+                this.listTypeInfo.collectionProductList.find((i) => i.id === item) ??
+                this.updateRow.products.find((i) => i.productId === item);
               return {
                 productId: item,
-                productName: this.listTypeInfo.collectionProductList.find((i) => i.id === item).productName,
+                productName: product.productName,
               };
             });
             this.formData.ref.validate(async (valid) => {
