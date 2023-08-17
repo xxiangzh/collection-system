@@ -34,9 +34,9 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
-      label: '楼栋单元',
+      label: '楼栋单元/车场',
       prop: 'buildingName',
-      minWidth: '100',
+      minWidth: '120',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
