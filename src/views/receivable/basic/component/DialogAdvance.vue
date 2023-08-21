@@ -97,6 +97,11 @@
               :value="item"
               :label="item.accountName"
               :key="item.accountId"
+              :disabled="
+                formData.data.accountIdMulti &&
+                formData.data.accountIdMulti[0] &&
+                formData.data.accountIdMulti[0].chargeObjectType !== item.chargeObjectType
+              "
             />
           </el-select>
           <elm-table
@@ -418,9 +423,19 @@
       ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
-        const res = await fetch(this.form, 'advanceDetails');
-        this.detailData = res;
-        this.tableData = res?.advanceAccounts || [];
+        const res = await fetch(this.form, 'advanceDetailsList');
+        // 房间下，可能含有专有产权车位，所以预收账户返回的是个列表
+        this.detailData = res[0] ?? {};
+        this.tableData = (res ?? []).reduce((r, item) => {
+          return r.concat(
+            (item?.advanceAccounts || []).map((i) => ({
+              ...i,
+              chargeObjectId: item.chargeObjectId,
+              chargeObjectType: item.chargeObjectType,
+              projectId: item.projectId,
+            }))
+          );
+        }, []);
         this.totalAmount = Number(
           this.tableData.reduce((pre, cur) => {
             return pre.plus(cur.balance || 0);
@@ -554,7 +569,7 @@
         }
       },
       async withdraw() {
-        const { chargeObjectId, chargeObjectType, projectId } = this.detailData;
+        const { chargeObjectId, chargeObjectType, projectId } = this.formData.data.accountIdMulti?.[0] ?? this.detailData;
         const { customerId, customerType } = this.updateRow;
         await fetch(
           {

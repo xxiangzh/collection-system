@@ -84,6 +84,7 @@
       },
       // 生成订单
       async createBill() {
+        const { chargeObjectId, chargeObjectType } = this.chargeDetails[0] ?? this.form;
         const requestParam = await pApi.pay(
           {
             chargeDetails: this.chargeDetails.map((i) => ({
@@ -94,9 +95,8 @@
                   ? this.Big(i.amount).minus(i.deductAmount).toNumber()
                   : i.amount,
             })),
-            chargeObjectId: this.form.chargeObjectId,
-            chargeObjectName: this.form.buildFloorRoom,
-            chargeObjectType: this.form.chargeObjectType,
+            chargeObjectId,
+            chargeObjectType,
             customerId: this.form.customerId,
             customerType: this.form.customerType,
             projectId: this.form.projectId,
@@ -155,10 +155,19 @@
               customerId: this.form.customerId,
               customerType: this.form.customerType,
             },
-            'advanceDetails'
+            'advanceDetailsList'
           ),
         ]);
-        const _list = res?.advanceAccounts || [];
+        // 房间下，可能含有专有产权车位，所以预收账户返回的是个列表
+        const _list = (res ?? []).reduce((r, item) => {
+          return r.concat(
+            (item?.advanceAccounts || []).map((i) => ({
+              ...i,
+              chargeObjectId: item.chargeObjectId,
+              chargeObjectType: item.chargeObjectType,
+            }))
+          );
+        }, []);
         _list.forEach((i) => {
           i.deductAmount = deductList?.find((d) => d.productId === i.productId)?.totalAmount;
         });
