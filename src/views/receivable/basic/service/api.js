@@ -15,6 +15,7 @@ const urls = {
   arrearsDetailTable: 'arrears/detail',
   arrearsPrint: 'arrears/print',
   advanceDetails: 'chr/advanceaccount/details',
+  advanceDetailsList: 'chr/advanceaccount/detailsList',
   advanceDetailsHistory: 'chr/advanceaccount/history',
   getLiquidated: 'penal/queryByChargeObject',
   adjustProductAmount: 'receivable/adjust/one/byRelationOrderId',
