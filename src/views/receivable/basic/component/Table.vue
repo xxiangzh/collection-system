@@ -67,6 +67,16 @@
             showOverflowTooltip: true,
           },
           {
+            label: '车场',
+            prop: 'parkName',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '车位',
+            prop: 'parkLot',
+            showOverflowTooltip: true,
+          },
+          {
             label: '客户名称',
             showOverflowTooltip: true,
             prop: 'customerName',
