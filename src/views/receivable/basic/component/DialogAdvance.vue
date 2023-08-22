@@ -415,7 +415,9 @@
         'listbycustomernew'
       );
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
-        (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
+        (i) =>
+          (`${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType) &&
+          i.type !== 'EXCLUSIVELOT'
       );
       console.log(this.listTypeInfoList.chargeObjList);
     },
@@ -589,7 +591,9 @@
         switch (ev) {
           case 'accountId':
             this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
-            this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== val);
+            this.listTypeInfoList.toAccountIdList = this.tableData.filter(
+              (i) => i.accountId !== val && i.chargeObjectType !== 'EXCLUSIVELOT'
+            );
             if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
             this.formData.data[`${this.currentDialogType}Amount`] &&
               this.formData.ref.validateField(`${this.currentDialogType}Amount`);
@@ -605,7 +609,9 @@
         const currentObj = this.listTypeInfoList.accountIdList.find((i) => i.accountId === this.currentRow.accountId);
         this.formData.data.accountId = currentObj ? this.currentRow.accountId : this.listTypeInfoList.accountIdList[0].accountId;
         this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
-        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter(
+          (i) => i.accountId !== this.formData.data.accountId && i.chargeObjectType !== 'EXCLUSIVELOT'
+        );
         if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT'], { isAuth: true });
         }
