@@ -6,6 +6,11 @@
       <page-table @action="handleEvent" @select="selectedRows = $event" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
+    <DialogDepositManually
+      v-if="dialogDepositManuallyShow"
+      v-model="dialogDepositManuallyShow"
+      :dialogData="selectedRows"
+    ></DialogDepositManually>
   </div>
 </template>
 
@@ -17,6 +22,7 @@
   import pageTable from './component/Table.vue';
   import { COLUMNS_LOG } from './constant/columns';
   import Api from './service/api';
+  import DialogDepositManually from './component/DialogDepositManually.vue';
 
   export default {
     name: 'chargeDetail',
@@ -25,6 +31,7 @@
       pageOperation,
       pageTable,
       NoEditTable,
+      DialogDepositManually,
     },
     data() {
       return {
@@ -33,6 +40,7 @@
           data: {},
         },
         selectedRows: [],
+        dialogDepositManuallyShow: false,
       };
     },
     methods: {
@@ -61,10 +69,11 @@
               type,
             };
             break;
-          case 'manualTransfer':
+          case 'depositManually':
             if (!this.selectedRows.length) {
               return this.$message.warning('请选择需要手动划拨的数据！');
             }
+            this.dialogDepositManuallyShow = true;
             break;
           default:
             break;
