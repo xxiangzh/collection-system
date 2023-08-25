@@ -485,8 +485,8 @@
               title: '调整金额',
               data: {
                 isFromContract: this.dialogData.type === 'multiDetail',
-                ...row,
                 ...this.dData,
+                ...row,
               },
             };
             break;
@@ -497,8 +497,8 @@
               title: '违约金调整',
               data: {
                 isFromContract: this.dialogData.type === 'multiDetail',
-                ...row,
                 ...this.dData,
+                ...row,
               },
             };
             break;
@@ -508,8 +508,8 @@
               type: row.lineType,
               title: '明细',
               data: {
-                ...row,
                 ...this.dData,
+                ...row,
                 feeType: row.lineType === '基本费' ? 'BASIC' : 'PENAL',
                 businessCode: businessCodeList[this.dialogData.type],
               },
