@@ -25,12 +25,12 @@
               </div>
             </div>
           </template>
-          <div class="collapse-content">
+          <el-form class="collapse-content" :model="ruleForm" label-width="70px" :disabled="unselectable(i)">
             <div class="mb-20" v-if="!i.isGeneral && i.arrears">
               <span class="mr-20 collapse-content-label">基本费</span>
               <span class="mr-40 waring-color">{{ i.base }} 元</span>
               <el-checkbox
-                :disabled="i.isPenalDisabled || unselectable(i)"
+                :disabled="i.isPenalDisabled"
                 v-model="i.isPayPenal"
                 @change="
                   handleInputGeneralChange(
@@ -51,7 +51,6 @@
                 @change="(val) => handleInputGeneralChange(val, i, 'generalAmount')"
                 @focus="setCheckbox(i)"
                 :min="0"
-                :disabled="unselectable(i)"
               />
             </el-form-item>
             <div v-else>
@@ -102,7 +101,7 @@
                 />
               </el-form-item>
             </div>
-          </div>
+          </el-form>
         </el-collapse-item>
       </el-collapse>
       <div class="advanceConfig-des">
