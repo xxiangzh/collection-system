@@ -30,7 +30,7 @@
               <span class="mr-20 collapse-content-label">基本费</span>
               <span class="mr-40 waring-color">{{ i.base }} 元</span>
               <el-checkbox
-                :disabled="i.isPenalDisabled"
+                :disabled="i.isPenalDisabled || unselectable(i)"
                 v-model="i.isPayPenal"
                 @change="
                   handleInputGeneralChange(
@@ -51,6 +51,7 @@
                 @change="(val) => handleInputGeneralChange(val, i, 'generalAmount')"
                 @focus="setCheckbox(i)"
                 :min="0"
+                :disabled="unselectable(i)"
               />
             </el-form-item>
             <div v-else>
