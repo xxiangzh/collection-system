@@ -450,7 +450,9 @@
             this.currentRow ? this.tableData.find((i) => i.accountId === this.currentRow.accountId) : this.tableData[0]
           );
         });
-        this.listTypeInfoList.accountIdList = this.tableData.filter((i) => Number(i.balance));
+        this.listTypeInfoList.accountIdList = this.tableData.filter(
+          (i) => Number(i.balance) && i.chargeObjectType !== 'EXCLUSIVELOT'
+        );
       },
       async advanceDetailsHistory(val) {
         if (val) {
