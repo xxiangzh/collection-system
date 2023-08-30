@@ -181,7 +181,8 @@
         return (i) => {
           const { checkboxActive, listData } = this;
           if (!checkboxActive?.length) return false;
-          return listData.find((item) => checkboxActive.includes(item.accountId))?.chargeObjectType !== i.chargeObjectType;
+          const item = listData.find((_) => checkboxActive.includes(_.accountId));
+          return item?.chargeObjectId !== i.chargeObjectId || item?.chargeObjectType !== i.chargeObjectType;
         };
       },
     },
