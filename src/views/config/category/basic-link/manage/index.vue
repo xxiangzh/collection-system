@@ -2,11 +2,13 @@
   <div class="charge-link-batch" style="padding-top: 16px">
     <el-tabs v-model="active" class="tabs-card" type="card">
       <el-tab-pane label="房屋收费项关联管理" name="house" :disabled="loadingLeft"></el-tab-pane>
-      <!-- <el-tab-pane label="车位关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane> -->
+      <el-tab-pane label="车位收费项关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane>
+      <el-tab-pane label="公区收费项关联管理" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
     </el-tabs>
     <el-row type="flex" :gutter="45">
       <el-col class="batch-left">
         <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
+        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区：</div>
         <div class="flex-between pt-15 pb-15" v-else>
           <div>请选择客户群：</div>
           <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
@@ -46,7 +48,9 @@
       <el-col :style="{ flex: 1, width: '100px' }">
         <div class="flex-between pt-15 pb-15">
           <div>请选择要管理的收费项：</div>
-          <div class="batch-des"><span>*</span>注 ：以下列表会显示所选楼栋或房号已关联的全部收费类别</div>
+          <div class="batch-des"
+            ><span>*</span>注 ：以下列表会显示所选{{ pageType === 'publicArea' ? '公区' : '楼栋或房号' }}已关联的全部收费类别</div
+          >
         </div>
         <search-form-right @search="handleSearchRight" :pageType="pageType"></search-form-right>
         <div class="mb-15"
@@ -79,7 +83,7 @@
   import SearchForm from './component/SearchForm.vue';
   import SearchFormRight from './component/SearchFormRight.vue';
   import DialogForm from './component/DialogForm.vue';
-  import { BUILDING_COLUMNS, ROOT_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
+  import { BUILDING_COLUMNS, ROOT_COLUMNS, PUBLICAREA_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
   import { getTableList, batchManage, isRelationProductList } from './service/interactors';
   import DialogGenRec from './component/DialogGenRec.vue';
   import { useProject } from '@/hooks/event/useProject';
@@ -121,25 +125,75 @@
     },
     computed: {
       linkObjectColumn() {
-        const prefixColumn = [
-          {
-            label: '楼栋单元',
-            prop: 'buildingName',
-            width: 100,
-            showOverflowTooltip: true,
-          },
-          {
-            label: '房间号',
-            prop: 'roomNo',
-            showOverflowTooltip: true,
-          },
-          {
-            label: '客户名称',
-            prop: 'customerName',
-            width: 100,
-            showOverflowTooltip: true,
-          },
-        ];
+        let prefixColumn = [];
+        switch (this.pageType) {
+          case 'carport':
+            prefixColumn = [
+              {
+                label: '车场',
+                prop: 'buildingName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '车位号',
+                prop: 'roomNo',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '关联房间',
+                showOverflowTooltip: true,
+                width: 120,
+                render: (h, { row }) => {
+                  return <span>{row.lotRelInfoVO?.houseFullName || '-'}</span>;
+                },
+              },
+            ];
+            break;
+          case 'publicArea':
+            prefixColumn = [
+              {
+                label: '公区名称',
+                prop: 'roomNo',
+                width: 120,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+            ];
+            break;
+          default:
+            prefixColumn = [
+              {
+                label: '楼栋单元',
+                prop: 'buildingName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+              {
+                label: '房间号',
+                prop: 'roomNo',
+                showOverflowTooltip: true,
+              },
+              {
+                label: '客户名称',
+                prop: 'customerName',
+                width: 100,
+                showOverflowTooltip: true,
+              },
+            ];
+            break;
+        }
         const columns = [
           {
             type: 'checkbox',
@@ -243,6 +297,8 @@
           return 'room';
         } else if (this.active === 'house' && this.active2 === 'building') {
           return 'building';
+        } else if (this.active === 'publicArea') {
+          return 'publicArea';
         } else {
           return 'carport';
         }
@@ -253,6 +309,8 @@
             return '楼栋';
           case 'room':
             return '房间';
+          case 'publicArea':
+            return '公区';
           default:
             return '车位';
         }
@@ -263,6 +321,8 @@
             return BUILDING_COLUMNS;
           case 'room':
             return ROOT_COLUMNS;
+          case 'publicArea':
+            return PUBLICAREA_COLUMNS;
           default:
             return CARPORT_COLUMNS;
         }
@@ -282,6 +342,7 @@
         this.linkObjectTableData = [];
         this.handleClear();
         this.params = QUERY_DATA;
+        if (this.pageType === 'carport' || this.pageType === 'publicArea') this.getTableList();
       },
     },
     created() {},
@@ -315,6 +376,8 @@
         if (this.pageType === 'building') {
           this.query.buildingIdList = rows.map((i) => i.id);
         } else if (this.pageType === 'room') {
+          this.query.chargeObjectList = [...rows];
+        } else {
           this.query.chargeObjectList = [...rows];
         }
         this.getLinkObjTable();

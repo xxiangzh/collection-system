@@ -165,8 +165,8 @@ export async function calProductAmount(row) {
 export async function getSubMeterList(row) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
-      if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+      const { projectId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
+      if (projectId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
         const { data } = await Api.baseApi(row, 'submeterlist');
         resolve(data || []);
       } else {
@@ -182,8 +182,8 @@ export async function getSubMeterList(row) {
 export async function getHouseSubMeterList(row) {
   return new Promise(async (resolve, reject) => {
     try {
-      const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
-      if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+      const { projectId, chargeObjectId, chargeObjectType, productId, receivableMonth } = row;
+      if (projectId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
         const { data } = await Api.baseApi(row, 'houseSubMeterList');
         resolve(data || []);
       } else {
@@ -203,8 +203,8 @@ export async function getReadingLog(params) {
 
 // 获取上期读数
 export async function getPriorPeriodReading(params) {
-  const { projectId, buildingId, chargeObjectId, chargeObjectType, productId, receivableMonth } = params;
-  if (projectId && buildingId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
+  const { projectId, chargeObjectId, chargeObjectType, productId, receivableMonth } = params;
+  if (projectId && chargeObjectId && chargeObjectType && productId && receivableMonth) {
     const { data } = await Api.baseApi(params, 'getPriorPeriodReading');
     return data || 0;
   } else {

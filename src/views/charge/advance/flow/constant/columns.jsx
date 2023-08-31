@@ -27,7 +27,7 @@ export const COLUMNS = [
     minWidth: '120px',
   },
   {
-    label: '楼栋单元',
+    label: '楼栋单元/车场',
     prop: 'buildingName',
     showOverflowTooltip: true,
     minWidth: '120px',

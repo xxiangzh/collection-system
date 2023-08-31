@@ -97,6 +97,11 @@
               :value="item"
               :label="item.accountName"
               :key="item.accountId"
+              :disabled="
+                formData.data.accountIdMulti &&
+                formData.data.accountIdMulti[0] &&
+                formData.data.accountIdMulti[0].chargeObjectType !== item.chargeObjectType
+              "
             />
           </el-select>
           <elm-table
@@ -410,7 +415,9 @@
         'listbycustomernew'
       );
       this.listTypeInfoList.chargeObjList = chargeObjList.filter(
-        (i) => `${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType
+        (i) =>
+          (`${i.sourceId}` !== `${this.updateRow.chargeObjectId}` || i.type !== this.updateRow.chargeObjectType) &&
+          i.type !== 'EXCLUSIVELOT'
       );
       console.log(this.listTypeInfoList.chargeObjList);
     },
@@ -418,9 +425,19 @@
       ...mapActions('table', ['getTableData']),
       async getTableList() {
         this.loading = true;
-        const res = await fetch(this.form, 'advanceDetails');
-        this.detailData = res;
-        this.tableData = res?.advanceAccounts || [];
+        const res = await fetch(this.form, 'advanceDetailsList');
+        // 房间下，可能含有专有产权车位，所以预收账户返回的是个列表
+        this.detailData = res[0] ?? {};
+        this.tableData = (res ?? []).reduce((r, item) => {
+          return r.concat(
+            (item?.advanceAccounts || []).map((i) => ({
+              ...i,
+              chargeObjectId: item.chargeObjectId,
+              chargeObjectType: item.chargeObjectType,
+              projectId: item.projectId,
+            }))
+          );
+        }, []);
         this.totalAmount = Number(
           this.tableData.reduce((pre, cur) => {
             return pre.plus(cur.balance || 0);
@@ -433,7 +450,9 @@
             this.currentRow ? this.tableData.find((i) => i.accountId === this.currentRow.accountId) : this.tableData[0]
           );
         });
-        this.listTypeInfoList.accountIdList = this.tableData.filter((i) => Number(i.balance));
+        this.listTypeInfoList.accountIdList = this.tableData.filter(
+          (i) => Number(i.balance) && i.chargeObjectType !== 'EXCLUSIVELOT'
+        );
       },
       async advanceDetailsHistory(val) {
         if (val) {
@@ -554,7 +573,7 @@
         }
       },
       async withdraw() {
-        const { chargeObjectId, chargeObjectType, projectId } = this.detailData;
+        const { chargeObjectId, chargeObjectType, projectId } = this.formData.data.accountIdMulti?.[0] ?? this.detailData;
         const { customerId, customerType } = this.updateRow;
         await fetch(
           {
@@ -574,7 +593,9 @@
         switch (ev) {
           case 'accountId':
             this.formData.data.balance = this.tableData.find((i) => i.accountId === val).balance;
-            this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== val);
+            this.listTypeInfoList.toAccountIdList = this.tableData.filter(
+              (i) => i.accountId !== val && i.chargeObjectType !== 'EXCLUSIVELOT'
+            );
             if (this.formData.data.toAccountId === val) this.formData.data.toAccountId = '';
             this.formData.data[`${this.currentDialogType}Amount`] &&
               this.formData.ref.validateField(`${this.currentDialogType}Amount`);
@@ -590,7 +611,9 @@
         const currentObj = this.listTypeInfoList.accountIdList.find((i) => i.accountId === this.currentRow.accountId);
         this.formData.data.accountId = currentObj ? this.currentRow.accountId : this.listTypeInfoList.accountIdList[0].accountId;
         this.formData.data.balance = currentObj ? this.currentRow.balance : this.listTypeInfoList.accountIdList[0].balance;
-        this.listTypeInfoList.toAccountIdList = this.tableData.filter((i) => i.accountId !== this.formData.data.accountId);
+        this.listTypeInfoList.toAccountIdList = this.tableData.filter(
+          (i) => i.accountId !== this.formData.data.accountId && i.chargeObjectType !== 'EXCLUSIVELOT'
+        );
         if (type === 'withdraw') {
           this.listTypeInfoList.refundWayList = await useDictionary('RFDWY', ['DEDUCT'], { isAuth: true });
         }

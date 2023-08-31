@@ -59,6 +59,29 @@ export const ROOT_COLUMNS = [
   },
 ];
 
+export const PUBLICAREA_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '序号',
+    type: 'index',
+    width: 50,
+  },
+  {
+    label: '公区名称',
+    prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    prop: 'customerName',
+    showOverflowTooltip: true,
+  },
+];
+
 export const CARPORT_COLUMNS = [
   {
     type: 'selection',

@@ -143,8 +143,12 @@
           if (this.overAmount) {
             this.toAdvanceProductList = [];
             this.form.multipleTable.forEach((item) => {
-              item.detailList.forEach(({ isCheckBasic, isCheckPenalty, productId, productName }) => {
-                if (!this.toAdvanceProductList.find((i) => i.value === productId) && (isCheckBasic || isCheckPenalty)) {
+              item.detailList.forEach(({ isCheckBasic, isCheckPenalty, productId, productName, chargeObjectType }) => {
+                if (
+                  !this.toAdvanceProductList.find((i) => i.value === productId) &&
+                  (isCheckBasic || isCheckPenalty) &&
+                  chargeObjectType !== 'EXCLUSIVELOT'
+                ) {
                   this.toAdvanceProductList.push({ value: productId, label: productName });
                 }
               });

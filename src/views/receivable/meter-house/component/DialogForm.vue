@@ -18,6 +18,7 @@
       @handleClick="handleClick"
       @handleEvent="handleEvent"
       v-loading="isLoading"
+      :validate-on-rule-change="false"
     >
       <template v-slot:form-meterList>
         <elm-table
@@ -75,6 +76,10 @@
           feeList: [],
           spaceList: [],
           customerList: [],
+          objTypeList: [
+            { label: '公区', value: 'PUBLICAREA' },
+            { label: '房屋', value: 'HOUSE' },
+          ],
         },
         form: {
           projectName: '',
@@ -83,12 +88,13 @@
           productId: '',
           priorPeriodReading: undefined,
           currentPeriodReading: undefined,
-          amount: '',
+          amount: undefined,
           receivableAmount: undefined,
           currentPeriodUsage: '',
           readingStatus: '4',
           meterList: [],
           customerId: '',
+          objType: 'HOUSE',
         },
         formData: {
           ref: null,
@@ -167,21 +173,7 @@
     async created() {
       this.isLoading = true;
       sendThis(this);
-      this.form = { ...this.form, ...this.updateRow };
-      this.listTypeInfo.buildingsList = await this.getSelectData({
-        apiName: 'buildingsList',
-        params: { projectId: this.form.projectId },
-        keepRest: true,
-      });
-      if (this.form.buildingId) await this.getSpaceList();
-      if (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) {
-        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
-        this.getCustomers(this.listTypeInfo.spaceList[this.form.spaceId]?.customers);
-        if (this.form.customerId && this.form.customerType) {
-          await this.getFeeList();
-        }
-      }
-      const disabledArr = ['buildingId', 'spaceId', 'productId', 'receivableMonth', 'customerId'];
+      const disabledArr = ['objType', 'buildingId', 'spaceId', 'productId', 'receivableMonth', 'customerId'];
       this.formData.fieldList =
         this.form.source !== 'import'
           ? [
@@ -222,6 +214,25 @@
               },
             ]
           : FIELD_LIST;
+      this.form.objType =
+        this.updateRow.type === 'create'
+          ? this.form.objType
+          : this.updateRow.publicArea
+          ? this.updateRow.chargeObjectType
+          : 'HOUSE';
+      await this.handleEvent('objType', this.form.objType);
+      this.form = { ...this.form, ...this.updateRow };
+      if (this.form.buildingId) await this.getSpaceList({ buildingId: this.form.buildingId });
+      if (
+        (this.form.buildingId && this.form.chargeObjectId && this.form.chargeObjectType) ||
+        (this.updateRow.publicArea && this.form.chargeObjectId && this.form.chargeObjectType)
+      ) {
+        this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
+        this.getCustomers(this.listTypeInfo.spaceList[this.form.spaceId]?.customers);
+        if (this.form.customerId && this.form.customerType) {
+          await this.getFeeList();
+        }
+      }
       await this.handleEvent('receivableMonth');
       this.isLoading = false;
     },
@@ -235,7 +246,7 @@
         this.listTypeInfo.feeList = await this.getSelectData({
           apiName: 'relationRoomFeeList',
           params: {
-            projectId: this.form.projectId,
+            projectId: this.form.projectId || this.updateRow.projectId,
             buildingId: this.form.buildingId,
             customerId: this.form.customerId,
             customerType: this.form.customerType,
@@ -245,14 +256,21 @@
           keepRest: true,
         });
       },
-      async getSpaceList() {
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.form.projectId || this.updateRow.projectId },
+          keepRest: true,
+        });
+      },
+      async getSpaceList(obj) {
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
           params: {
-            projectId: this.form.projectId,
-            buildingId: this.form.buildingId,
+            projectId: this.form.projectId || this.updateRow.projectId,
             isIncludeDisabled: false,
             isIncludeDisabledCustomer: false,
+            ...obj,
           },
           alias: { label: 'fullName', value: ['sourceId', 'type'] },
           keepRest: true,
@@ -261,9 +279,43 @@
       getCustomers(list) {
         this.listTypeInfo.customerList = formatObj(list, { label: 'name', value: 'id' }, true);
       },
+      // 批量重置字段
+      resetFieldItems(items) {
+        items.forEach((i) => {
+          const obj = this.formData.ref.fields.find((f) => f.prop === i);
+          obj ? obj?.resetField() : (this.form[i] = '');
+        });
+      },
 
       async handleEvent(ev, val) {
         switch (ev) {
+          case 'objType':
+            if (val === 'HOUSE') {
+              await this.getBuildingsList();
+            } else if (val === 'PUBLICAREA') {
+              await this.getSpaceList({ type: val });
+              this.listTypeInfo.buildingsList = [];
+            }
+            this.formData.fieldList.forEach((item) => {
+              if (item.value === 'buildingId') item.show = val === 'HOUSE';
+              if (item.value === 'spaceId') item.label = val === 'HOUSE' ? '房间号' : val === 'PUBLICAREA' ? '公区名称' : '';
+            });
+            this.resetFieldItems([
+              'buildingId',
+              'spaceId',
+              'chargeObjectId',
+              'chargeObjectType',
+              'customerId',
+              'customerType',
+              'productId',
+            ]);
+            this.form.priorPeriodReading = undefined;
+            this.form.currentPeriodReading = undefined;
+            this.form.amount = undefined;
+            this.form.receivableAmount = undefined;
+            this.listTypeInfo.customerList = [];
+            this.listTypeInfo.feeList = [];
+            break;
           case 'buildingId':
           case 'spaceId':
           case 'customerId':
@@ -271,40 +323,29 @@
           case 'receivableMonth':
             switch (ev) {
               case 'buildingId':
-                this.form.spaceId = '';
-                this.form.chargeObjectType = '';
-                this.form.chargeObjectId = '';
-                this.form.customerId = '';
-                this.form.customerType = '';
-                this.form.productId = '';
-                if (val) {
-                  this.getSpaceList();
-                } else {
-                  this.listTypeInfo.spaceList = [];
-                  this.listTypeInfo.feeList = [];
-                }
+                this.resetFieldItems([
+                  'spaceId',
+                  'chargeObjectId',
+                  'chargeObjectType',
+                  'customerId',
+                  'customerType',
+                  'productId',
+                ]);
+                this.getSpaceList({ buildingId: this.form.buildingId });
+                this.listTypeInfo.customerList = [];
+                this.listTypeInfo.feeList = [];
                 break;
               case 'spaceId':
-                this.form.customerId = '';
-                this.form.customerType = '';
-                this.form.productId = '';
-                if (val) {
-                  this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
-                  this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
-                  this.getCustomers(this.listTypeInfo.spaceList[val]?.customers);
-                } else {
-                  this.listTypeInfo.customerList = [];
-                  this.listTypeInfo.feeList = [];
-                }
+                this.resetFieldItems(['customerId', 'customerType', 'productId']);
+                this.form.chargeObjectType = this.listTypeInfo.spaceList[val]?.type;
+                this.form.chargeObjectId = this.listTypeInfo.spaceList[val]?.sourceId;
+                this.getCustomers(this.listTypeInfo.spaceList[val]?.customers);
+                this.listTypeInfo.feeList = [];
                 break;
               case 'customerId':
-                this.form.productId = '';
-                if (val) {
-                  this.form.customerType = this.listTypeInfo.customerList[val]?.type;
-                  this.getFeeList();
-                } else {
-                  this.listTypeInfo.feeList = [];
-                }
+                this.resetFieldItems(['productId']);
+                this.form.customerType = this.listTypeInfo.customerList[val]?.type;
+                this.getFeeList();
                 break;
               case 'productId':
                 this.form.costWarnThreshold = this.listTypeInfo.feeList[val]?.costWarnThreshold;
@@ -323,7 +364,7 @@
                   : await getSubMeterList(this.form);
               this.form.meterList = await Promise.all(
                 meterList.map(async (i) => {
-                  const amount = this.updateRow.type === 'create' ? '' : await calProductAmount({ ...this.form, ...i });
+                  const amount = this.updateRow.type === 'create' ? undefined : await calProductAmount({ ...this.form, ...i });
                   return {
                     ...i,
                     currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
@@ -350,7 +391,7 @@
               });
               if (this.form.priorPeriodReading === undefined) {
                 this.form.currentPeriodReading = undefined;
-                this.form.amount = '';
+                this.form.amount = undefined;
                 this.form.receivableAmount = undefined;
               }
             }
