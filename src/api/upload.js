@@ -90,13 +90,14 @@ const exportTemplateUrls = Object.assign(
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
 export default {
-  upload(data, type) {
+  upload(data, type, configParams = {}) {
     return request({
       url: `${uploadUrls[type]}`,
       method: 'post',
       data,
       dataType: 'formData',
       responseType: 'blob',
+      ...configParams,
     });
   },
   export(data, type) {
@@ -107,12 +108,13 @@ export default {
       responseType: 'blob',
     });
   },
-  exportTemplate(data, type) {
+  exportTemplate(data, type, configParams = {}) {
     return request({
       url: `${exportTemplateUrls[type]}`,
       method: 'post',
       data,
       responseType: 'blob',
+      ...configParams,
     });
   },
 };

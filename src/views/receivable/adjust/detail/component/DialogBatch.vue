@@ -261,7 +261,11 @@
               productList: list.filter((i) => Boolean(i.adjustAmount === 0 ? true : i.adjustAmount)),
               projectId: this.dialogData.data.projectId,
             },
-            'batchSave'
+            'batchSave',
+            {
+              timeout: 5 * 60 * 1000,
+              retry: 0,
+            }
           );
           this.$message.success('提交成功');
           this.$refs.batchDialog.submitLoading = false;
