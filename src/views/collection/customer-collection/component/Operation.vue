@@ -18,6 +18,10 @@
         this.upload({
           file,
           projectId: sessionStorage.getItem('projectId'),
+          configParams: {
+            timeout: 5 * 60 * 1000,
+            retry: 0,
+          },
         });
       },
       downloadTemp() {
