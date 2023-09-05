@@ -120,6 +120,12 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.productName || '-'}</span>,
   },
   {
+    label: '红冲金额',
+    minWidth: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.redHedgeAmount ?? '-'}</span>,
+  },
+  {
     label: '调整前应收金额',
     minWidth: 120,
     showOverflowTooltip: true,
