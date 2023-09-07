@@ -141,13 +141,4 @@
   ::v-deep .el-form-item--small.el-form-item {
     margin-bottom: 18px;
   }
-  ::v-deep .el-input__inner {
-    border-color: #ddd !important;
-    &:hover {
-      border-color: #aaa !important;
-    }
-    &:focus {
-      border-color: $--color-primary !important;
-    }
-  }
 </style>

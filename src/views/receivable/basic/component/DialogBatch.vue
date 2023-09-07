@@ -81,19 +81,12 @@
         },
         formData: {
           ref: null,
-          rules: {
-            chargeObjects: [
-              {
-                required: true,
-                message: `请选择计费对象`,
-                trigger: 'change',
-              },
-            ],
-          },
+          rules: {},
           fieldList: [
             {
               label: '计费对象',
               value: 'chargeObjects',
+              required: this.updateRow.dialogAction !== 'batchPrint' && this.updateRow.dialogAction !== 'batchGenRec',
               type: 'slot',
               show: this.updateRow.dialogAction !== 'handleRec',
             },
@@ -179,6 +172,9 @@
           case 'handleRec':
           case 'batchGenRec':
             this.formData.ref.validate(async (valid) => {
+              if (evName === 'batchGenRec' && this.form.chargeObjects.length === 0) {
+                return this.$message.warning('请选择计费对象');
+              }
               if (valid) {
                 try {
                   this.btnLoading = true;
@@ -218,6 +214,9 @@
             break;
           case 'batchPrint':
             this.formData.ref.validate(async (valid) => {
+              if (this.form.chargeObjects.length === 0) {
+                return this.$message.warning('请选择计费对象');
+              }
               if (valid) {
                 try {
                   const params = {
