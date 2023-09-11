@@ -37,13 +37,14 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      ...mapActions('upload', ['exportFile']),
+      ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
       async handleTable(action, row) {
+        const params = this.$refs.search.getFormData();
         switch (action) {
           case 'create':
             const {
@@ -105,6 +106,16 @@
             break;
           case 'export':
             this.exportFile();
+            break;
+          case 'import':
+            await this.upload({
+              ...params,
+              file: row,
+            });
+            this.$store.dispatch(`table/getTableData`);
+            break;
+          case 'exportTemplate':
+            this.exportTemplate(params);
             break;
           default:
             break;

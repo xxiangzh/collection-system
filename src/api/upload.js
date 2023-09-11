@@ -23,6 +23,8 @@ const uploadUrls = Object.assign(
       'reward-detail-pm': 'clear-debts-detail/addpmbyimport',
       'defendant-detail': 'clear-defendant-detail/addbyimport',
       'receivable-meter-share': 'meter/share/reading/import',
+      'charge-collection-sign': 'chr/collectioncontract/import/offlineBankContract',
+      'charge-collection-manage': 'chr/collection/import/offlineBankCollection',
     },
     base
   ),
@@ -52,6 +54,7 @@ const exportUrls = Object.assign(
       'reward-detail-pm': 'clear-debts-detail/pmexport',
       'deduct-export': 'penal/deductexport',
       'charge-monthclose': 'chr/monthclose/export',
+      'charge-collection-operation': 'chr/collection/manual/offlineBank',
     },
     base
   ),
@@ -77,6 +80,7 @@ const exportTemplateUrls = Object.assign(
       'reward-detail': 'clear-debts-detail/templateforpm',
       'defendant-detail': 'clear-defendant-detail/template',
       'receivable-meter-share': 'meter/share/reading/export/template',
+      'charge-collection-sign': 'chr/collectioncontract/export/offlineBankContractTemplate',
     },
     base
   ),

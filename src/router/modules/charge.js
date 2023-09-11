@@ -205,6 +205,7 @@ export default [
             component: () => import('@/views/charge/collection/operation/index.vue'),
             meta: {
               title: '手动托收',
+              typeName: 'charge-collection-operation',
               activeMenu: '/charge/collection-layout',
               isHiddenTitle: true,
             },
