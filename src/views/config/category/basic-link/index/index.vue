@@ -1,8 +1,8 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
-      <!-- <page-operation @behavior="handleTable" /> -->
+      <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -12,7 +12,7 @@
 <script>
   import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
-  // import pageOperation from './component/Operation.vue';
+  import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import { isRelationProductTable } from './service/interactors';
@@ -22,7 +22,7 @@
       pageTable,
       SearchForm,
       DialogForm,
-      // pageOperation,
+      pageOperation,
     },
     data() {
       return {
@@ -32,29 +32,18 @@
     },
     methods: {
       ...mapActions('isEnable', ['enableData']),
+      ...mapActions('upload', ['exportFile']),
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
       async handleTable(action, row) {
-        console.log(action, row);
+        const params = this.$refs.search.getFormData();
         switch (action) {
-          // case 'batch':
-          //   this.$router.push({
-          //     path: '/config/category/basic-link/batch',
-          //   });
-          //   break;
-          // case 'batch-cancel':
-          //   this.$router.push({
-          //     path: '/config/category/basic-link/cancel',
-          //   });
-          //   break;
-          // case 'batch-manage':
-          //   this.$router.push({
-          //     path: '/config/category/basic-link/manage',
-          //   });
-          //   break;
+          case 'export':
+            this.exportFile(params);
+            break;
           case 'edit':
             this.uData = { ...row, isEdit: true, action };
             this.dialogShow = true;

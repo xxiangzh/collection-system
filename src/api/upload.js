@@ -55,6 +55,7 @@ const exportUrls = Object.assign(
       'deduct-export': 'penal/deductexport',
       'charge-monthclose': 'chr/monthclose/export',
       'charge-collection-operation': 'chr/collection/manual/offlineBank',
+      'config-basic-link': 'fee/product/relation/export',
     },
     base
   ),

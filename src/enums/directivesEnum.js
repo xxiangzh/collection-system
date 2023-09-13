@@ -283,7 +283,7 @@ export default {
     directives: [{ name: 'permission', value: 'HANDLE_REC' }],
   },
   priceVersion: {
-    // 价格版本
+    // 收费项版本
     directives: [{ name: 'permission', value: 'PRICE_VERSION' }],
   },
   enableDetail: {
@@ -341,5 +341,9 @@ export default {
   rewardObject: {
     // 奖励对象
     directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
+  },
+  linkData: {
+    // 关联信息
+    directives: [{ name: 'permission', value: 'LINK_DATA' }],
   },
 };

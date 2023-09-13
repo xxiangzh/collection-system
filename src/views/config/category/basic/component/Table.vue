@@ -1,12 +1,8 @@
 <template>
-  <div class="table" v-loading="isLoading">
-    <!-- <div class="sub-descript">
-      <svg-icon name="warning"></svg-icon>
-      收费类别 <span>{{ total }}</span> 个
-    </div> -->
+  <div class="table">
     <elm-table
       border
-      @pageChange="getTableList"
+      @pageChange="getTableData"
       :columns="columns"
       :data="tableData"
       :total="total"
@@ -14,12 +10,10 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-      :load="load"
-      lazy
+      :tree-props="{ children: 'feeProductDetailsVOS' }"
+      default-expand-all
       ref="table"
-      v-if="!isLoading"
-      @expand-change="handleExpandChange"
+      v-loading="isLoading"
       max-height="633px"
     />
     <div style="height: 540px" v-if="isLoading"></div>
@@ -29,16 +23,14 @@
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
-  import { useProject } from '@/hooks/event/useProject';
   import { COLUMNS } from '../constant/columns';
-  import { getChildTable } from '../service/interactors';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData.map((item) => ({ ...item, hasChildren: true })),
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -56,7 +48,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 180,
+            width: 245,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -87,7 +79,12 @@
                 ) : null,
                 priceVersion: row.categoryId ? (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'priceVersion', row)}>
-                    价格版本
+                    收费项版本
+                  </el-button>
+                ) : null,
+                linkData: row.categoryId ? (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'linkData', row)}>
+                    关联信息
                   </el-button>
                 ) : null,
               };
@@ -100,36 +97,6 @@
     },
     methods: {
       ...mapActions('table', ['getTableData']),
-      getTableList() {
-        this.getTableData();
-      },
-      // TODO: 表格懒加载实现重载
-      toggleRowExpansion(row) {
-        // console.log(this.$refs.tablee.store.states)
-        // this.$refs.table.store.states.treeData = {};
-        for (const i of this.tableData) {
-          if (i.id !== row.id) {
-            this.$refs.table.toggleRowExpansion(i, false);
-          }
-        }
-      },
-      handleExpandChange(row, expanded) {
-        if (expanded) {
-          this.toggleRowExpansion(row);
-        }
-      },
-      async load(row, treeNode, resolve) {
-        row.resolve = resolve;
-        await getChildTable(
-          {
-            categoryId: row.id,
-            categoryName: row.name,
-            projectId: useProject().projectId,
-            orderBuzCode: row.orderBuzCode,
-          },
-          resolve
-        );
-      },
     },
   };
 </script>
