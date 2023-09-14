@@ -75,7 +75,7 @@
           },
           {
             title: '计费对象类型',
-            field: 'chargeObjectType',
+            field: 'chargeObjectTypeText',
           },
           {
             title: '计费对象',
