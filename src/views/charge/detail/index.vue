@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" ref="table" />
@@ -141,6 +141,10 @@
               title: '收费项清单',
               data: value,
             };
+            break;
+          case 'serialNo':
+            this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
+            this.$refs.search.searchFun();
             break;
           case 'red':
             this.dialogNewRedData = {
