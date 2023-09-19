@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { collectionStrategyTypes } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -12,6 +13,14 @@ export const COLUMNS = [
     label: '催收策略编码',
     prop: 'code',
     showOverflowTooltip: true,
+  },
+  {
+    label: '催收策略类型',
+    prop: 'type',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{collectionStrategyTypes[row.type]?.label}</span>;
+    },
   },
   {
     label: '启用时间',
