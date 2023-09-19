@@ -46,7 +46,7 @@
     },
     data() {
       return {
-        acts: this.data,
+        acts: [],
         listTypeInfo: {
           conditionList: [],
           connectList: [
@@ -67,18 +67,22 @@
       };
     },
     watch: {
-      data() {
-        if (this.acts !== this.data) {
-          this.acts = this.data;
-          this.activeNames = this.acts.map(this.getUniqueId);
-        }
+      data: {
+        handler() {
+          if (this.acts !== this.data) {
+            this.acts = this.data;
+            if (!this.acts.length) {
+              this.handleAdd();
+            } else {
+              this.activeNames = this.acts.map(this.getUniqueId);
+            }
+          }
+        },
+        immediate: true,
       },
     },
     async created() {
       await this.init();
-      if (!this.acts.length) {
-        this.handleAdd();
-      }
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
