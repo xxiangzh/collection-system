@@ -108,7 +108,7 @@ const actions = {
     console.log(payload, 'payload');
     console.log(_, '_');
     const { keywords } = _.rootState.common;
-    const typeName = router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
       text: EXPORT_TEXT,

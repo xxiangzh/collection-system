@@ -25,6 +25,7 @@ const uploadUrls = Object.assign(
       'receivable-meter-share': 'meter/share/reading/import',
       'charge-collection-sign': 'chr/collectioncontract/import/offlineBankContract',
       'charge-collection-manage': 'chr/collection/import/offlineBankCollection',
+      'contract-manage': 'contract/multi/importMissPreviewLine',
     },
     base
   ),
@@ -82,6 +83,7 @@ const exportTemplateUrls = Object.assign(
       'defendant-detail': 'clear-defendant-detail/template',
       'receivable-meter-share': 'meter/share/reading/export/template',
       'charge-collection-sign': 'chr/collectioncontract/export/offlineBankContractTemplate',
+      'contract-manage': 'contract/multi/exportMissPreviewLine',
     },
     base
   ),
