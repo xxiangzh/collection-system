@@ -42,7 +42,7 @@
               :rules="[{ required: true, message: `${item.title}月结时间不能为空` }]"
             >
               <el-date-picker
-                :disabled="formData.data.isNature"
+                :disabled="!(!disabledMonth.includes(item.month) && !formData.data.isNature)"
                 :default-value="new Date(new Date().getFullYear(), item.month - 1, 1)"
                 popper-class="autoMonthPicker"
                 v-model="formData.data[item.prop]"
@@ -82,6 +82,7 @@
   import { mapState } from 'vuex';
   import { getMonthDays, formatTime, deepClone } from '@/utils/util';
   import { COLUMNS } from '../constant/columns';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -98,6 +99,7 @@
             isNature: false,
           },
         },
+        disabledMonth: [],
       };
     },
     computed: {
@@ -108,7 +110,7 @@
     },
     watch: {
       'dialogData.show': {
-        handler(val) {
+        async handler(val) {
           if (val) {
             const usedProject = this.tableData
               .reduce((acc, cur) => {
@@ -139,6 +141,8 @@
                 ];
                 this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
               }
+              const { data: disabledMonth } = await Api.baseApi({ id: this.dialogData.data.id }, 'closeMonthList');
+              this.disabledMonth = disabledMonth;
             }
           }
         },
@@ -199,7 +203,9 @@
         const v = new Date();
         const y = v.getFullYear();
         COLUMNS.forEach((item) => {
-          this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 23:59:59`));
+          if (!this.disabledMonth.includes(item.month)) {
+            this.$set(this.formData.data, item.prop, formatTime(`${y}-${item.month}-${getMonthDays(y, item.month)} 23:59:59`));
+          }
         });
       },
     },
