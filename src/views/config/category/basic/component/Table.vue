@@ -24,13 +24,18 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
+  import { childTableTranslators } from '../service/translators.js';
 
   export default {
     name: 'PageTable',
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
+        tableData: (state) =>
+          state.table.tableData.map((item) => ({
+            ...item,
+            feeProductDetailsVOS: childTableTranslators(item.feeProductDetailsVOS, {}),
+          })),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
