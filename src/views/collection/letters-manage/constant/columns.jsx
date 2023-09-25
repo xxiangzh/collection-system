@@ -155,3 +155,24 @@ export const COLUMNS = [
     },
   },
 ];
+
+export const COLUMNS_WAYBILL_STATUS = [
+  {
+    label: '运单号',
+    prop: 'waybillNo',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '时间',
+    prop: 'opTime',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '状态',
+    prop: 'wayBillStatusText',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+]

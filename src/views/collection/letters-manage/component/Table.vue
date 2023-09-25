@@ -54,23 +54,39 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 180,
+            width: 240,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
-              return (
-                <div>
-                  <el-button type="text" {...this.directives.update} on-click={() => this.$emit('action', 'edit', row)}>
+              const BTN_ARR = {
+                update: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'edit', row)}>
                     修改
                   </el-button>
-                  <el-button type="text" {...this.directives.waybillNo} on-click={() => this.$emit('action', 'waybillNo', row)}>
+                ),
+                waybillNo: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'waybillNo', row)}>
                     运单号
                   </el-button>
-                  <el-button type="text" {...this.directives.upload} on-click={() => this.$emit('action', 'upload', row)}>
+                ),
+                upload: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
                     上传附件
                   </el-button>
-                </div>
-              );
+                ),
+                queryWaybill: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'queryWaybill', row)}>
+                    查询面单
+                  </el-button>
+                ),
+                trackWaybill: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'trackWaybill', row)}>
+                    查询运单状态
+                  </el-button>
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

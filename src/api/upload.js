@@ -66,6 +66,7 @@ const exportUrls = Object.assign(
       'collection-strategy': 'urge/collectionRule/export/excel',
       'letters-manage': 'urge/collectionLetter/export/excel',
       'sms-combination': 'urge/smsCombine/export/excel',
+      'letters-manage-export-address': 'urge/collectionLetter/exportAddress',
     },
     idc
   )

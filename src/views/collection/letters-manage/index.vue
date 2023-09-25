@@ -1,12 +1,17 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
       <page-operation @action="handleTable" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <dialog-file v-if="dialogUpload" v-model="dialogUpload" :update-row="uData" @input="refreshTable"></dialog-file>
+    <no-edit-table
+      v-if="dialogWaybillStatusData.show"
+      v-model="dialogWaybillStatusData.show"
+      :dialogData="dialogWaybillStatusData"
+    ></no-edit-table>
   </div>
 </template>
 
@@ -17,7 +22,9 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogFile from './component/DialogFile.vue';
+  import NoEditTable from '@/components/NoEditTable/index.vue';
   import api from './constant/api';
+  import { COLUMNS_WAYBILL_STATUS } from './constant/columns.jsx';
 
   export default {
     components: {
@@ -26,11 +33,16 @@
       pageOperation,
       DialogForm,
       DialogFile,
+      NoEditTable,
     },
     data() {
       return {
         dialogShow: false,
         dialogUpload: false,
+        dialogWaybillStatusData: {
+          show: false,
+          data: {},
+        },
         uData: null,
         selectColumns: [], // 选择打印的列表项
       };
@@ -38,8 +50,12 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('isEnable', ['enableData']),
+      ...mapActions('upload', ['exportFile']),
 
       async handleTable(action, row) {
+        const ids = this.selectColumns.map((item) => {
+          return item.id;
+        });
         switch (action) {
           case 'edit':
             this.uData = { ...row, source: 'edit' };
@@ -61,15 +77,49 @@
             this.selectColumns = row;
             break;
           case 'printLetters':
-            const ids = this.selectColumns.map((item) => {
-              return item.id;
-            });
             if (ids.length === 0) {
               this.$message.warning('请选择需要打印的函件');
               return;
             }
             const { data } = await api.baseApi({ ids }, 'printLetters', { timeout: 0 });
             window.open(data.url, '_blank');
+            break;
+          case 'exportAddress':
+            const params = this.$refs.search.getFormData();
+            await this.exportFile({ ...params, typeName: 'letters-manage-export-address' });
+            break;
+          case 'createOrder':
+            if (ids.length === 0) {
+              this.$message.warning('请选择需要下单的函件');
+              return;
+            }
+            await api.baseApi(ids, 'createOrder');
+            this.$message.success('操作成功');
+            this.getTableData();
+            break;
+          case 'queryWaybill':
+            const { data: queryWaybillData } = await api.baseApi({ ids: [row.id] }, 'queryWaybill');
+            window.open(queryWaybillData[0].wayBillUrl, '_blank');
+            break;
+          case 'printWaybill':
+            if (ids.length === 0) {
+              this.$message.warning('请选择需要打印的面单');
+              return;
+            }
+            const { data: printWaybillData } = await api.baseApi({ ids }, 'printWaybill');
+            window.open(printWaybillData.url, '_blank');
+            break;
+          case 'trackWaybill':
+            this.dialogWaybillStatusData = {
+              show: true,
+              params: {
+                id: row.id,
+              },
+              columns: COLUMNS_WAYBILL_STATUS,
+              showPagination: false,
+              typeName: 'track-collection-letter',
+              type: 'log',
+            };
             break;
           default:
             break;
