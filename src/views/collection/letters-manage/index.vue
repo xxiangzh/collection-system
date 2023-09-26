@@ -98,12 +98,17 @@
             this.getTableData();
             break;
           case 'queryWaybill':
-            const { data: queryWaybillData } = await api.baseApi({ ids: [row.id] }, 'queryWaybill');
-            window.open(queryWaybillData[0].wayBillUrl, '_blank');
+            if (ids.length === 0) {
+              this.$message.warning('请选择需要查询面单的函件');
+              return;
+            }
+            await api.baseApi({ ids }, 'queryWaybill');
+            this.$message.success('操作成功');
+            this.getTableData();
             break;
           case 'printWaybill':
             if (ids.length === 0) {
-              this.$message.warning('请选择需要打印的面单');
+              this.$message.warning('请选择需要打印面单的函件');
               return;
             }
             const { data: printWaybillData } = await api.baseApi({ ids }, 'printWaybill');
@@ -112,6 +117,7 @@
           case 'trackWaybill':
             this.dialogWaybillStatusData = {
               show: true,
+              title: '查询运单状态',
               params: {
                 id: row.id,
               },

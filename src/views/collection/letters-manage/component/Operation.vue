@@ -7,6 +7,7 @@
     <el-button @click="() => exportFile()" v-permission="'EXPORT'">导出</el-button>
     <el-button @click="() => handleAction('exportAddress')" v-permission="'EXPORT_ADDRESS'">收寄件地址</el-button>
     <el-button @click="() => handleAction('createOrder')" v-permission="'CREATE_ORDER'">EMS下单</el-button>
+    <el-button @click="() => handleAction('queryWaybill')" v-permission="'QUERY_WAYBILL'">查询面单</el-button>
     <el-button @click="() => handleAction('printWaybill')" v-permission="'BATCH_PRINT_WAYBILL'">批量打印面单</el-button>
   </div>
 </template>

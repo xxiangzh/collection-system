@@ -330,10 +330,6 @@ export default {
     // 运单号
     directives: [{ name: 'permission', value: 'WAYBILL_NO' }],
   },
-  queryWaybill: {
-    // 查询面单
-    directives: [{ name: 'permission', value: 'QUERY_WAYBILL' }],
-  },
   trackWaybill: {
     // 查询运单状态
     directives: [{ name: 'permission', value: 'TRACK_WAYBILL' }],

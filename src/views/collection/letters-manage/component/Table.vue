@@ -54,7 +54,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 240,
+            width: 272,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -72,11 +72,6 @@
                 upload: (
                   <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
                     上传附件
-                  </el-button>
-                ),
-                queryWaybill: (
-                  <el-button type="text" on-click={() => this.$emit('action', 'queryWaybill', row)}>
-                    查询面单
                   </el-button>
                 ),
                 trackWaybill: (
