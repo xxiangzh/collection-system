@@ -128,6 +128,11 @@
                   this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
                   this.$emit('save', this.form);
                 } else if (this.form.type === 'editReading') {
+                  if (this.form.priorPeriodReadingNew > this.form.currentPeriodReading) {
+                    return this.$message.error(
+                      `修改后上期读数【${this.form.priorPeriodReadingNew}】不能大于本期读数【${this.form.currentPeriodReading}】`
+                    );
+                  }
                   await updateReceivable(
                     {
                       amount: this.form.amount,
