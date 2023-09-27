@@ -71,7 +71,7 @@ export const COLUMNS = [
   {
     label: '下单状态',
     render: (h, { row }) => {
-      return <ElmBadge status={row.isDownOrder === true ? 'success' : ''} text={row.isDownOrder ? '已下单' : '未下单'} />;
+      return <ElmBadge status={row.isSendEms === true ? 'success' : ''} text={row.isSendEms ? '已下单' : '未下单'} />;
     },
   },
   {

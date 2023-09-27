@@ -102,6 +102,10 @@
               this.$message.warning('请选择需要查询面单的函件');
               return;
             }
+            if (this.selectColumns.some((item) => !item.isSendEms)) {
+              this.$message.error('所选数据存在未下单，无法查询');
+              return;
+            }
             await api.baseApi({ ids }, 'queryWaybill');
             this.$message.success('操作成功');
             this.getTableData();
