@@ -23,6 +23,8 @@ const actions = {
    */
   async upload(_, payload) {
     const { file, ...rest } = payload;
+    const { configParams } = rest;
+    delete rest.configParams;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const formData = new FormData();
     formData.append('file', file);
@@ -37,7 +39,7 @@ const actions = {
     });
     return new Promise(async (resolve, reject) => {
       try {
-        const res = await uploadApi.upload(formData, typeName);
+        const res = await uploadApi.upload(formData, typeName, configParams);
         loadingInstance.close();
         if (res?.data?.type === 'application/json') {
           const reader = new FileReader();

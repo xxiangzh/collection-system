@@ -62,11 +62,14 @@
       const { buildingsList, parksList } = _lists;
       const finalBuildList = await Promise.all([
         ...parksList.map(async (it) => {
-          const parklotList = await this.getSelectData({
-            apiName: 'parklotList',
-            params: { projectId: this.updateRow.projectId, parkId: it.id },
-            format: false,
-          });
+          const { data: parklotList } = await Api.baseApi(
+            {
+              projectId: this.updateRow.projectId,
+              chargeObjectType: 'EXCLUSIVELOT',
+              buildingId: it.id,
+            },
+            'chargeobjectlist'
+          );
 
           return {
             ...it,
@@ -74,13 +77,11 @@
             children: parklotList.map((item) => {
               return {
                 ...item,
-                name: item.no,
-                chargeObjectId: item.id,
-                chargeObjectType: 'EXCLUSIVELOT',
-                chargeObjectName: item.no,
-                customerId: item.customerId,
-                customerType: item.customerType,
-                treeId: `${item.id}'EXCLUSIVELOT'${item.customerId}${item.customerType}`,
+                name: item.buildingUnitName
+                  ? `${item.buildingUnitName}-${item.roomNo}${item.customerName ? `（${item.customerName}）` : ''}`
+                  : item.roomNo,
+                chargeObjectName: item.buildingUnitName ? `${item.buildingUnitName}-${item.roomNo}` : item.roomNo,
+                treeId: `${item.chargeObjectId}${item.chargeObjectType}${item.customerId}${item.customerType}`,
                 leaf: true,
               };
             }),

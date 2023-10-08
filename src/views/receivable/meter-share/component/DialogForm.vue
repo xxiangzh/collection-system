@@ -127,7 +127,10 @@
                     },
                   };
                   if (this.form.readingStatus === 2) {
-                    await updateReceivable(payload.params);
+                    await updateReceivable(
+                      payload.params,
+                      this.Big(this.updateRow.amount).gt(0) ? 'updateMeterReadingNoZero' : 'updateReceivable'
+                    );
                     this.$store.dispatch(`table/getTableData`);
                   } else {
                     await this.handleUpdate(payload);

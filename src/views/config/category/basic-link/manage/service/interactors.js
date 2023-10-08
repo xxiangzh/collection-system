@@ -20,7 +20,11 @@ export async function getTableList(type, params) {
         case 'room':
           res = await Api.baseApi(Query, 'roomTable');
           break;
+        case 'publicArea':
+          res = await Api.baseApi({ ...Query, chargeObjectType: 'PUBLICAREA' }, 'roomTable');
+          break;
         default:
+          res = await Api.baseApi({ ...Query, chargeObjectType: 'EXCLUSIVELOT' }, 'roomTable');
           break;
       }
       resolve(res.data);

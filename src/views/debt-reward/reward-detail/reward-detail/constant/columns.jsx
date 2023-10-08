@@ -174,13 +174,13 @@ export const COLUMNS_LOG = [
   },
   {
     label: '操作人',
-    prop: 'updateBy',
+    prop: 'createBy',
     minWidth: 150,
     showOverflowTooltip: true,
   },
   {
     label: '操作时间',
-    prop: 'updateTime',
+    prop: 'createTime',
     minWidth: 150,
     showOverflowTooltip: true,
   },

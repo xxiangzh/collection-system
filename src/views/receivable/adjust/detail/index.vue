@@ -86,6 +86,10 @@
             await this.upload({
               file: row,
               projectId: useProject().projectId,
+              configParams: {
+                timeout: 5 * 60 * 1000,
+                retry: 0,
+              },
             });
             this.$store.dispatch(`table/getTableData`);
             break;

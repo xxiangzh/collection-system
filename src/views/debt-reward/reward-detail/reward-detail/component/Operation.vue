@@ -1,7 +1,7 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
-    <!-- <el-button type="primary" @click="$emit('action', 'manualTransfer')" v-permission="'MANUAL_TRANSFER'">手动划拨</el-button> -->
+    <el-button type="primary" @click="$emit('action', 'depositManually')" v-permission="'DEPOSIT_MANUALLY'">手动划拨</el-button>
     <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_PM'">下载负责人模板</el-button>
     <el-upload
       action="#"

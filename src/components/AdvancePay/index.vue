@@ -16,7 +16,7 @@
           <template slot="title">
             <div class="collapse-header">
               <el-checkbox-group v-model="checkboxActive" @change="countTotalAmount">
-                <el-checkbox :label="i.accountId">{{ i.accountName }}</el-checkbox>
+                <el-checkbox :label="i.accountId" :disabled="unselectable(i)">{{ i.accountName }}</el-checkbox>
               </el-checkbox-group>
               <div>
                 <span>小计：</span>
@@ -25,7 +25,7 @@
               </div>
             </div>
           </template>
-          <div class="collapse-content">
+          <el-form class="collapse-content" :model="ruleForm" label-width="70px" :disabled="unselectable(i)">
             <div class="mb-20" v-if="!i.isGeneral && i.arrears">
               <span class="mr-20 collapse-content-label">基本费</span>
               <span class="mr-40 waring-color">{{ i.base }} 元</span>
@@ -101,7 +101,7 @@
                 />
               </el-form-item>
             </div>
-          </div>
+          </el-form>
         </el-collapse-item>
       </el-collapse>
       <div class="advanceConfig-des">
@@ -175,6 +175,16 @@
         collapseActive: [0],
         checkboxActive: [],
       };
+    },
+    computed: {
+      unselectable() {
+        return (i) => {
+          const { checkboxActive, listData } = this;
+          if (!checkboxActive?.length) return false;
+          const item = listData.find((_) => checkboxActive.includes(_.accountId));
+          return item?.chargeObjectId !== i.chargeObjectId || item?.chargeObjectType !== i.chargeObjectType;
+        };
+      },
     },
     methods: {
       // 计算总价

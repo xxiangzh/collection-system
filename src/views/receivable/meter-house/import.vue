@@ -47,6 +47,13 @@
             showOverflowTooltip: true,
           },
           {
+            label: '公区',
+            prop: 'publicArea',
+            showOverflowTooltip: true,
+            fixed: 'left',
+            width: 140,
+          },
+          {
             label: '楼栋单元',
             prop: 'buildUnitName',
             showOverflowTooltip: true,

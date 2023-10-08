@@ -33,11 +33,18 @@
         handler(val) {
           if (val) {
             this.$nextTick(async () => {
-              const { chargeObjectId, chargeObjectType, projectId, customerId, customerType } = this.dialogData.data;
+              const { chargeObjectId, chargeObjectType, projectId, customerId, customerType, parkLotIds } = this.dialogData.data;
+              const parkLotChargeObjects =
+                parkLotIds?.split(',').map((parkLotId) => ({
+                  chargeObjectId: parkLotId,
+                  chargeObjectType: 'EXCLUSIVELOT',
+                  customerId,
+                  customerType,
+                })) ?? [];
               const _productList = this.getSelectData({
                 apiName: 'isRelationProductList',
                 params: {
-                  chargeObjects: [{ chargeObjectId, chargeObjectType, customerId, customerType }],
+                  chargeObjects: [{ chargeObjectId, chargeObjectType, customerId, customerType }].concat(parkLotChargeObjects),
                   projectId,
                 },
                 alias: { label: 'name', value: 'productId' },

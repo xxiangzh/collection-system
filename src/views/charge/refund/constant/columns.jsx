@@ -15,7 +15,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '楼栋单元',
+      label: '楼栋单元/车场',
       prop: 'buildingName',
       minWidth: 130,
       showOverflowTooltip: true,

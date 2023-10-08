@@ -194,7 +194,7 @@ export default {
             </el-button>
           ),
           red: (
-            <el-button type="text" size="medium" disabled={!row.isRedHedgedAvailable} on-click={() => vm.$emit('action', 'red', row)}>
+            <el-button type="text" size="medium" disabled={!row.isInvalidAvailable} on-click={() => vm.$emit('action', 'red', row)}>
               作废
             </el-button>
           ),

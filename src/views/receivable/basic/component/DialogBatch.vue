@@ -7,7 +7,7 @@
       lock-scroll
       class="normal-dialog"
       :visible.sync="dialogVisible"
-      width="500px"
+      :width="isBatchTreeAll ? '568px' : '500px'"
     >
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -16,9 +16,11 @@
         :rules="formData.rules"
         @handleClick="handleClick"
         label-width="80px"
+        :class="curType"
       >
         <template v-slot:form-chargeObjects>
-          <BatchTree
+          <component
+            :is="isBatchTreeAll ? 'BatchTreeAll' : 'BatchTree'"
             ref="batchTree"
             :leafApi="'chargeobjectlist'"
             @checkChange="checkChange"
@@ -48,6 +50,7 @@
   import { formatTime } from '@/utils/util';
   import { fetch } from '../service/interactors.js';
   import BatchTree from '@/components/BatchTree/index.vue';
+  import BatchTreeAll from '@/components/BatchTree/BatchTreeAll.vue';
 
   export default {
     name: 'DialogForm',
@@ -60,6 +63,7 @@
     components: {
       DialogProgress,
       BatchTree,
+      BatchTreeAll,
     },
     data() {
       return {
@@ -82,7 +86,7 @@
             {
               label: '计费对象',
               value: 'chargeObjects',
-              required: true,
+              required: this.updateRow.dialogAction !== 'batchPrint' && this.updateRow.dialogAction !== 'batchGenRec',
               type: 'slot',
               show: this.updateRow.dialogAction !== 'handleRec',
             },
@@ -138,6 +142,10 @@
       ...mapState({
         params: (state) => state.common.tableQuery,
       }),
+      // 计费对象是否用有公区的
+      isBatchTreeAll() {
+        return this.curType === 'batchPrint' || this.curType === 'batchGenRec';
+      },
     },
     async created() {
       this.curType = this.updateRow.dialogAction;
@@ -152,7 +160,9 @@
         if (data.id === '全部') {
           this.form.whole = checked;
         }
-        this.form.chargeObjects = this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true);
+        this.form.chargeObjects = this.isBatchTreeAll
+          ? this.$refs.batchTree.getCheckedNodes()
+          : this.$refs.batchTree.$refs.chargeObjTree.getCheckedNodes(true);
         this.formData.ref.validateField('chargeObjects');
       },
       // 处理表单点击事件
@@ -162,6 +172,9 @@
           case 'handleRec':
           case 'batchGenRec':
             this.formData.ref.validate(async (valid) => {
+              if (evName === 'batchGenRec' && this.form.chargeObjects.length === 0) {
+                return this.$message.warning('请选择计费对象');
+              }
               if (valid) {
                 try {
                   this.btnLoading = true;
@@ -201,6 +214,9 @@
             break;
           case 'batchPrint':
             this.formData.ref.validate(async (valid) => {
+              if (this.form.chargeObjects.length === 0) {
+                return this.$message.warning('请选择计费对象');
+              }
               if (valid) {
                 try {
                   const params = {
@@ -263,5 +279,14 @@
 <style lang="scss" scoped>
   ::v-deep .el-dialog__footer {
     margin: 0;
+  }
+  ::v-deep .el-form.batchGenRec > .el-form-item,
+  ::v-deep .el-form.batchPrint > .el-form-item {
+    > .el-form-item__label[for='chargeObjects'] {
+      display: none;
+      + .el-form-item__content {
+        margin-left: 0 !important;
+      }
+    }
   }
 </style>

@@ -108,7 +108,7 @@ export async function fetch(params, type, configParams = {}) {
   });
 }
 
-export async function updateReceivable(params) {
+export async function updateReceivable(params, type) {
   return new Promise(async (resolve, reject) => {
     const loading = Loading.service({
       lock: true,
@@ -117,7 +117,7 @@ export async function updateReceivable(params) {
       fullscreen: true,
     });
     try {
-      const { data } = await Api.baseApi({ ...params }, 'updateReceivable', { timeout: 0 });
+      const { data } = await Api.baseApi({ ...params }, type, { timeout: 0 });
       loading.close();
       Message.success('修改成功');
       resolve(data);
