@@ -44,7 +44,7 @@
         total: 0,
         params: {
           pageNo: 1,
-          pageSize: 10,
+          pageSize: 100,
         },
         columns: COLUMNS_LOGS,
       };
