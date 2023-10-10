@@ -108,14 +108,30 @@
             content: '收费实收金额=收费明细实收',
             errorDetails: '',
           },
+          {
+            id: '08',
+            state: '3',
+            content: '收款流水列表页面金额=详情页面金额',
+            errorDetails: '',
+          },
+          {
+            id: '09',
+            state: '3',
+            content: '应收总览页面欠费金额=收费详情页面未收金额',
+            errorDetails: '',
+          },
+          {
+            id: '010',
+            state: '3',
+            content: '应收总览预收余额=详情页面流水金额计算的余额',
+            errorDetails: '',
+          },
         ],
         // isLoading: false,
       };
     },
     mounted() {
-      // columnsObj.sendThis(this);
       this.$refs.tableRef.toggleAllSelection();
-      // this.selectedRow = this.tableData;
     },
     methods: {
       handleSelectRow(selection) {

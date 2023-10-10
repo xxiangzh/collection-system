@@ -5,8 +5,7 @@
       <page-operation :disableCheck="disableCheck" @action="handleCheck" />
       <page-table :checkResult="checkResult" :isLoading="loading" @action="handleTable" />
     </div>
-    <!-- <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview> -->
-    <!-- <no-edit-table v-if="dialogData.show" v-model="dialogData.show" :dialogData="dialogData"></no-edit-table> -->
+    <DialogCheck v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
   </div>
 </template>
 
@@ -14,7 +13,9 @@
   import pageTable from './component/Table.vue';
   import SearchForm from './component/SearchForm.vue';
   import pageOperation from './component/Operation.vue';
+  import DialogCheck from './component/DialogCheck.vue';
   import { fetch } from './service/interactors';
+  import { deepClone } from '@/utils/util';
 
   export default {
     name: 'dataCheck',
@@ -22,7 +23,7 @@
       pageTable,
       SearchForm,
       pageOperation,
-      // DialogPreview,
+      DialogCheck,
     },
     data() {
       return {
@@ -30,6 +31,11 @@
         selectionRow: [],
         checkResult: {},
         loading: false,
+        dialogCheckData: {
+          data: {},
+          show: false,
+          title: '',
+        },
       };
     },
     computed: {
@@ -39,21 +45,38 @@
     },
     methods: {
       handleTable(selectionRow = []) {
-        if (selectionRow.length === 0) {
-          return;
-        }
         this.selectionRow = selectionRow;
       },
       async handleCheck() {
-        const params = {
-          idList: this.selectionRow.map((item) => item.id),
-          receivableMonth: this.searchParams.receivableMonth,
-          projectId: this.searchParams.projectId,
-        };
-        this.loading = true;
-        const data = await fetch(params, 'dataCheck');
-        this.loading = false;
-        this.checkResult = data;
+        try {
+          const params = {
+            idList: this.selectionRow.map((item) => item.id),
+            receivableMonth: this.searchParams.receivableMonth,
+            projectId: this.searchParams.projectId,
+          };
+          this.loading = true;
+          const data = await fetch(params, 'dataCheck');
+          this.loading = false;
+          this.checkResult = deepClone(data);
+
+          const dialogKeyArr = ['08', '09', '010']; // 需要展示弹窗的row
+          const selectDialogRow = this.selectionRow.filter((i) => dialogKeyArr.includes(i.id));
+          selectDialogRow.forEach((i) => {
+            this.checkResult[i.id].errorDetails = '';
+          });
+          if (selectDialogRow?.length > 0) {
+            const dataArr = [];
+            selectDialogRow.forEach((i) => dataArr.push(...data[i.id].errorDetails));
+            this.dialogCheckData = {
+              show: true,
+              data: dataArr,
+              title: '校验结果',
+            };
+          }
+        } catch (error) {
+          console.log(error);
+          this.loading = false;
+        }
       },
     },
   };
