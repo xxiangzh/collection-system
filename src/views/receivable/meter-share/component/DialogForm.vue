@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="442px"
+    width="450px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="122px"
+      label-width="110px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
     />
@@ -76,7 +76,7 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow.type === 'editReading' ? '修改上期读数' : '抄表读数修改';
+        return '抄表读数修改';
       },
     },
     async created() {
@@ -88,10 +88,7 @@
         chargeObjectType: this.updateRow.spaceType,
         chargeObjectId: this.updateRow.spaceId,
       };
-      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled =
-        this.updateRow.readingStatus === 2 || this.updateRow.type === 'editReading';
-      this.$findItem(this.formData.fieldList, 'currentPeriodReading').el.disabled = this.updateRow.type === 'editReading';
-      this.$findItem(this.formData.fieldList, 'priorPeriodReadingNew').show = this.updateRow.type === 'editReading';
+      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
     },
     methods: {
       ...mapActions('updates', {
@@ -101,13 +98,9 @@
         switch (ev) {
           case 'priorPeriodReading':
           case 'currentPeriodReading':
-          case 'priorPeriodReadingNew':
             console.log(this.form, 'this.form');
             // 计算金额
-            const amount = await calProductAmount({
-              ...this.form,
-              priorPeriodReading: this.form[ev === 'priorPeriodReadingNew' ? 'priorPeriodReadingNew' : 'priorPeriodReading'],
-            });
+            const amount = await calProductAmount(this.form);
             this.form.amount = amount > 0 ? amount : 0;
             // this.form.receivableAmount = this.form.amount;
             break;
@@ -127,24 +120,6 @@
                 if (this.form.source === 'import') {
                   this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
                   this.$emit('save', this.form);
-                } else if (this.form.type === 'editReading') {
-                  if (this.form.priorPeriodReadingNew > this.form.currentPeriodReading) {
-                    return this.$message.error(
-                      `修改后上期读数【${this.form.priorPeriodReadingNew}】不能大于本期读数【${this.form.currentPeriodReading}】`
-                    );
-                  }
-                  await updateReceivable(
-                    {
-                      amount: this.form.amount,
-                      currentPeriodReading: this.form.currentPeriodReading,
-                      meterReadingId: this.form.meterReadingId,
-                      priorPeriodReading: this.form.priorPeriodReadingNew,
-                      receivableAmount: this.form.receivableAmount,
-                      receivableMonth: this.form.receivableMonth,
-                    },
-                    'updatePriorPeriodReading'
-                  );
-                  this.$store.dispatch(`table/getTableData`);
                 } else {
                   const payload = {
                     params: {

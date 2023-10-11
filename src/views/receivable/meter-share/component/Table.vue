@@ -72,24 +72,20 @@
           {
             label: '操作',
             width: 60,
-            prop: 'operation',
+            prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                update: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    修改
-                  </el-button>
-                ),
-                updatePriorPeriodReading: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'editReading', row)}>
-                    修改上期读数
-                  </el-button>
-                ),
+                update:
+                  this.status === '4' || this.status === '2' ? (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                      修改
+                    </el-button>
+                  ) : (
+                    '-'
+                  ),
               };
-              const SHOW_BTN_ARR = this.getPermissionBtn(
-                this.status === '4' ? ['update'] : ['update', 'updatePriorPeriodReading']
-              );
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
@@ -120,7 +116,6 @@
               }
             : obj
         );
-        this.columns.find((v) => v.prop === 'operation').width = this.status === '4' ? 60 : 150;
 
         useSearch({ ...this.keywords, readingStatus: this.status });
         // this.$nextTick(() => {

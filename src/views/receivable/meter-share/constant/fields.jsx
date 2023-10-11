@@ -49,20 +49,6 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '修改后上期读数',
-    value: 'priorPeriodReadingNew',
-    type: 'inputNumber',
-    event: 'priorPeriodReadingNew',
-    required: true,
-    show: false,
-    el: {
-      precision: Precision.Reading,
-      min: 0,
-      controls: false,
-      placeholder: '请输入修改后上期读数',
-    },
-  },
-  {
     label: '本期读数',
     value: 'currentPeriodReading',
     type: 'inputNumber',
