@@ -121,7 +121,7 @@
             errorDetails: '',
           },
           {
-            id: '010',
+            id: '10',
             state: '3',
             content: '应收总览预收余额=详情页面流水金额计算的余额',
             errorDetails: '',

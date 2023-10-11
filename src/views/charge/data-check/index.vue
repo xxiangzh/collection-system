@@ -59,19 +59,25 @@
           this.loading = false;
           this.checkResult = deepClone(data);
 
-          const dialogKeyArr = ['08', '09', '010']; // 需要展示弹窗的row
+          const dialogKeyArr = ['02', '08', '09', '10']; // 需要展示弹窗的row
           const selectDialogRow = this.selectionRow.filter((i) => dialogKeyArr.includes(i.id));
           selectDialogRow.forEach((i) => {
             this.checkResult[i.id].errorDetails = '';
           });
           if (selectDialogRow?.length > 0) {
             const dataArr = [];
-            selectDialogRow.forEach((i) => dataArr.push(...data[i.id].errorDetails));
-            this.dialogCheckData = {
-              show: true,
-              data: dataArr,
-              title: '校验结果',
-            };
+            selectDialogRow.forEach((i) => {
+              if (!data[i.id].state) {
+                dataArr.push(...data[i.id].errorDetails);
+              }
+            });
+            if (dataArr?.length > 0) {
+              this.dialogCheckData = {
+                show: true,
+                data: dataArr,
+                title: '校验结果',
+              };
+            }
           }
         } catch (error) {
           console.log(error);
