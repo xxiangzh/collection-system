@@ -23,6 +23,19 @@
           <div class="step__description" v-if="item.content">
             {{ item.content }}
           </div>
+          <!-- 运单号 -->
+          <div v-if="item.waybillNo">运单号: {{ item.waybillNo }}</div>
+          <!-- 运单状态 -->
+          <div v-if="item.expressTrackVOS" class="mt-20">
+            <el-timeline :reverse="true">
+              <el-timeline-item v-for="(track, trackIndex) in item.expressTrackVOS" :key="trackIndex" hideTimestamp>
+                <span>{{ track.opTime }}</span>
+                <span class="mr-50 ml-50">{{ track.wayBillStatusText }}</span>
+                <span>{{ track.opName }}</span>
+                <div>{{ track.opDesc }}</div>
+              </el-timeline-item>
+            </el-timeline>
+          </div>
           <div class="step__img" v-if="item.imgUrlList && item.imgUrlList.length > 0">
             <div v-for="(img, index2) in item.imgUrlList" :key="index2">
               <img class="img" :src="img" />
@@ -35,10 +48,15 @@
 </template>
 
 <script>
+  import { Timeline, TimelineItem, Loading } from 'element-ui';
   import api from '../service/api';
 
   export default {
     name: 'collectionTemp',
+    components: {
+      [Timeline.name]: Timeline,
+      [TimelineItem.name]: TimelineItem,
+    },
     props: {
       params: {
         type: Object,
@@ -74,9 +92,19 @@
     methods: {
       // 获取打印数据
       async getPrintData() {
-        const { autoPrint, ...rst } = this.params;
-        const { data } = await api.baseApi(rst, this.apiName);
-        this.data = data ?? {};
+        const loadingInstance = Loading.service({
+          fullscreen: true,
+          text: '处理中，请稍等',
+        });
+        try {
+          const { autoPrint, ...rst } = this.params;
+          const { data } = await api.baseApi(rst, this.apiName);
+          this.data = data ?? {};
+        } catch (error) {
+          console.log(error);
+        } finally {
+          loadingInstance.close();
+        }
       },
     },
   };
@@ -152,6 +180,14 @@
       .img {
         max-width: 100%;
         height: auto;
+      }
+    }
+
+    ::v-deep .el-timeline-item {
+      line-height: 18px;
+      .el-timeline-item__node {
+        background-color: #fff;
+        border: 2px solid #999;
       }
     }
   }
