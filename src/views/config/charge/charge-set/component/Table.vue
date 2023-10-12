@@ -49,7 +49,12 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 assign: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'assign', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'assign', row)}
+                    disabled={row.payChannel !== 'PAY_KUAIQIAN'}
+                  >
                     分账
                   </el-button>
                 ),
