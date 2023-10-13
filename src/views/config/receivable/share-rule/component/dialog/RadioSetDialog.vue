@@ -42,11 +42,11 @@
   import { RULES, RADIO_FIELD_LIST } from '../../constant/dialogFields';
 
   const dataObj = {
-    startFloor: '',
-    endFloor: '',
-    startRate: undefined,
-    incRate: '',
-    incFloors: undefined,
+    startFloor: 0,
+    endFloor: 0,
+    startRate: 0,
+    incRate: 0,
+    incFloors: 0,
   };
 
   export default {
