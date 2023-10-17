@@ -220,6 +220,7 @@ export const collectionReduceTypes = [
   //   value: 'AMOUNT',
   // },
 ];
+
 const YearList = [];
 for (let i = new Date().getFullYear(); i >= 1900; i--) {
   YearList.push({
