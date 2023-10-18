@@ -16,10 +16,11 @@ const urls = {
 };
 
 export default {
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${idc}/${urls[type]}`,
       method: 'post',
+      ...configParams,
       data,
     });
   },
