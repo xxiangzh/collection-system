@@ -3,6 +3,16 @@ import qs from 'qs';
 
 const pending = new Map();
 
+// 数组长度超过 45000 会导致 RangeError: Maximum call stack size exceeded
+// 可能出现的场景：催收策略-分配
+const stringify = (...rest) => {
+  try {
+    return qs.stringify(...rest);
+  } catch (error) {
+    return '';
+  }
+};
+
 /**
  * 移除请求
  * @param {Object} config
@@ -11,8 +21,8 @@ export const removePending = (config) => {
   const url = [
     config?.method,
     config?.url,
-    qs.stringify(config?.params),
-    qs.stringify(typeof config?.data === 'string' ? JSON.parse(config?.data) : config?.data), // 请求的data为对象，相应的data为字符串，所以需加判断
+    stringify(config?.params),
+    stringify(typeof config?.data === 'string' ? JSON.parse(config?.data) : config?.data), // 请求的data为对象，相应的data为字符串，所以需加判断
   ].join('&');
   if (pending.has(url)) {
     const cancel = pending.get(url);
@@ -26,7 +36,7 @@ export const removePending = (config) => {
  * @param {Object} config
  */
 export const addPending = (config) => {
-  const url = [config.method, config.url, qs.stringify(config.params), qs.stringify(config.data)].join('&');
+  const url = [config.method, config.url, stringify(config.params), stringify(config.data)].join('&');
   config.cancelToken =
     config.cancelToken ||
     new axios.CancelToken((cancel) => {
