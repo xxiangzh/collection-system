@@ -389,7 +389,10 @@
                   items,
                   id: this.updateRow?.id,
                 },
-                'distribute'
+                'distribute',
+                {
+                  timeout: 5 * 60 * 1000,
+                }
               );
               this.$message.success('分配成功');
               this.$emit('input', {
