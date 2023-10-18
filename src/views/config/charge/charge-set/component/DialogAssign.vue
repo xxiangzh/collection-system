@@ -278,9 +278,9 @@
                     errorText = `${curLabel}-${sharingNo}的分账比例不能为空`;
                   }
                   if (errorText) break;
-                  const _curRatio = ratioObj?.[`${chargeBusinessType}${categoryId}${sharingNo}`]?.num || 0;
-                  ratioObj[`${chargeBusinessType}${categoryId}${sharingNo}`] = {
-                    label: `${curLabel}-${sharingNo}`,
+                  const _curRatio = ratioObj?.[`${chargeBusinessType}${categoryId}`]?.num || 0;
+                  ratioObj[`${chargeBusinessType}${categoryId}`] = {
+                    label: `${curLabel}`,
                     num: this.Big(_curRatio).plus(sharingRatio).toNumber(),
                   };
                   // 处理数据
