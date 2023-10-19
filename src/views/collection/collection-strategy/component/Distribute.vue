@@ -28,8 +28,9 @@
                 class="el-cascader-node"
                 :class="{ 'in-active-path': projectId === item.projectId }"
               >
-                <label class="el-checkbox" :class="{ 'is-checked': item.isCheck }">
+                <label class="el-checkbox" :class="{ 'is-checked': item.isCheck, 'el-icon-loading': item.isLoading }">
                   <span
+                    v-show="!item.isLoading"
                     class="el-checkbox__input"
                     :class="{
                       'is-checked': item.isCheck || item.isAssignedAll,
@@ -118,7 +119,7 @@
       <el-button
         type="primary"
         @click="handleClick('save')"
-        :disabled="JSON.stringify(selectData) === '{}'"
+        :disabled="JSON.stringify(selectData) === '{}' || Object.values(projectList).some((i) => i.isLoading)"
         :loading="disableSubmit"
         >确定</el-button
       >
@@ -158,13 +159,19 @@
             {
               collectionRuleId: this.updateRow?.id,
             },
-            'noAssignProjects'
+            'noAssignProjects',
+            {
+              timeout: 5 * 60 * 1000,
+            }
           ),
           api.baseApi(
             {
               collectionRuleId: this.updateRow?.id,
             },
-            'assignedProjects'
+            'assignedProjects',
+            {
+              timeout: 5 * 60 * 1000,
+            }
           ),
         ]);
         const obj = {};
@@ -233,31 +240,44 @@
         }
       },
       async queryRooms(projectId) {
-        const [{ data = [] }, { data: assignedData }] = await Promise.all([
-          api.baseApi(
-            {
-              collectionRuleId: this.updateRow?.id,
-              projectId,
-            },
-            'noAssignRooms'
-          ),
-          api.baseApi(
-            {
-              collectionRuleId: this.updateRow?.id,
-              projectId,
-              pageNo: 1,
-              pageSize: 3000, // 这里应该查所有，暂时只查3000条
-            },
-            'assignedRooms'
-          ),
-        ]);
-        assignedData?.records?.forEach((room) => {
-          room.isAssigned = true;
-          data.push(room);
-        });
-        data.sort((a, b) => (a.planHouseId > b.planHouseId ? 1 : -1));
-        this.projectList[projectId].roomList = data; // 请求过一次的房屋列表存在对应的物业项目中
-        return data;
+        this.$set(this.projectList[projectId], 'isLoading', true);
+        try {
+          const [{ data = [] }, { data: assignedData }] = await Promise.all([
+            api.baseApi(
+              {
+                collectionRuleId: this.updateRow?.id,
+                projectId,
+              },
+              'noAssignRooms',
+              {
+                timeout: 5 * 60 * 1000,
+              }
+            ),
+            api.baseApi(
+              {
+                collectionRuleId: this.updateRow?.id,
+                projectId,
+                pageNo: 1,
+                pageSize: 3000, // 这里应该查所有，暂时只查3000条
+              },
+              'assignedRooms',
+              {
+                timeout: 5 * 60 * 1000,
+              }
+            ),
+          ]);
+          assignedData?.records?.forEach((room) => {
+            room.isAssigned = true;
+            data.push(room);
+          });
+          data.sort((a, b) => (a.planHouseId > b.planHouseId ? 1 : -1));
+          this.projectList[projectId].roomList = data; // 请求过一次的房屋列表存在对应的物业项目中
+          this.$set(this.projectList[projectId], 'isLoading', false);
+          return data;
+        } catch (error) {
+          this.$set(this.projectList[projectId], 'isLoading', false);
+          throw new Error(error);
+        }
       },
       // 项目和楼栋勾选时的共用事件
       async selectCommon(item, type) {
