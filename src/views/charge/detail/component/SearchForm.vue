@@ -76,7 +76,7 @@
             payWayList: [],
             businessTypeList: [],
             buildingIdList: [],
-            serialNo: '',
+            // serialNo: '',
           },
           fieldList: [
             {
@@ -95,15 +95,15 @@
                 'collapse-tags': true,
               },
             },
-            {
-              label: '支付单号',
-              value: 'serialNo',
-              type: 'input',
-              el: {
-                clearable: true,
-                placeholder: '请输入支付单号',
-              },
-            },
+            // {
+            //   label: '支付单号',
+            //   value: 'serialNo',
+            //   type: 'input',
+            //   el: {
+            //     clearable: true,
+            //     placeholder: '请输入支付单号',
+            //   },
+            // },
             {
               label: '收款时间',
               value: 'chargeTime',
@@ -279,8 +279,8 @@
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
       },
-      searchFun() {
-        this.$refs.search.handleClick('search');
+      searchFun(val) {
+        this.$refs.search.handleClick('search', val);
       },
     },
   };
