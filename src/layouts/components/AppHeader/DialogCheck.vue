@@ -9,7 +9,7 @@
   >
     <el-empty description="暂无数据" :image-size="100" v-if="isEmpty" />
     <div v-else v-loading="loading">
-      <div>
+      <div v-if="!loading">
         <i class="el-icon-warning" style="color: #ffaa32" />
         <span class="warningTip"> 您有新的预警任务需要马上执行</span>
       </div>
@@ -41,10 +41,9 @@
 </template>
 
 <script lang="jsx">
-  import Api from './service/api';
-
   export default {
     name: 'DialogCheck',
+    props: ['getErrorList'],
     data() {
       return {
         dialogVisible: true,
@@ -57,23 +56,15 @@
     async created() {
       try {
         this.loading = true;
-        const { data } = await Api.baseApi({}, 'dataCheck');
-        this.loading = false;
+        const { data, tableData } = await this.getErrorList();
         this.checkResult = data;
-        data.forEach((item) => {
-          Object.values(item.result).forEach((i) => {
-            if (i.errorDetails) {
-              i.errorDetails.forEach((v) => {
-                v.receivableMonth = item.receivableMonth;
-              });
-              this.tableData.push(...i.errorDetails);
-            }
-          });
-        });
+        this.tableData = tableData;
         this.isEmpty = !this.tableData.length;
-      } catch (error) {
-        console.log(error);
+        this.$emit('count', tableData.length);
         this.loading = false;
+      } catch (error) {
+        this.loading = false;
+        this.isEmpty = true;
       }
     },
     methods: {

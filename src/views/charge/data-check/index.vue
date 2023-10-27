@@ -74,7 +74,7 @@
             OBJ[it] = {
               ...checkResult[it],
               errorDetails: checkResult[it].errorDetails
-                ? checkResult[it].errorDetails.map((i) => `${i.chargeObjectType}|${i.chargeObjectId}`).join(',')
+                ? checkResult[it].errorDetails.map((i) => `${i.chargeObjectName} | ${i.customerName}`).join(', ')
                 : '',
             };
           });

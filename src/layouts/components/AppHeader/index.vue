@@ -5,13 +5,18 @@
     </div>
     <div class="user-avatar-container">
       <div v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</div>
-      <!-- <el-badge :value="messageCount" :max="99" :hidden="messageCount === 0" class="item" style="margin-right: 15px;"> -->
-      <i class="el-icon-bell" style="font-size: 18px; margin-left: 15px; cursor: pointer" @click="showMessageDialog = true" />
-      <!-- </el-badge> -->
+      <el-badge :value="messageCount" :max="99" :hidden="messageCount === 0" class="item" style="margin-right: 15px">
+        <i class="el-icon-bell" style="font-size: 18px; margin-left: 15px; cursor: pointer" @click="showMessageDialog = true" />
+      </el-badge>
       <div class="user-avatar"><img :src="userData.imageUrl ? userData.imageUrl : avatarUrl" /></div>
       <Avatar v-if="userData.userName" :userName="userData.userName" :operate="operate" @click="onClick"> </Avatar>
     </div>
-    <DialogCheck v-if="showMessageDialog" v-model="showMessageDialog" />
+    <DialogCheck
+      v-if="showMessageDialog"
+      v-model="showMessageDialog"
+      :getErrorList="getErrorList"
+      @count="(v) => (messageCount = v)"
+    />
   </el-header>
 </template>
 
@@ -24,6 +29,7 @@
   import heardPng from '@/assets/head.png';
   import Avatar from './Avatar.vue';
   import DialogCheck from './DialogCheck.vue';
+  import Api from './service/api';
 
   export default {
     components: {
@@ -37,7 +43,7 @@
         isActive: true,
         avatarUrl: heardPng, // 头像
         operate: ['退出登录', '返回上级'], // 头像下拉菜单
-        // messageCount: 1,
+        messageCount: 0,
         showMessageDialog: false,
       };
     },
@@ -59,6 +65,33 @@
         this.$emit('toggleSideBar', this.isActive);
         this.isActive = !this.isActive;
       },
+      async getErrorList() {
+        try {
+          const { data } = await Api.baseApi({}, 'dataCheck');
+          const tableData = [];
+          data.forEach((item) => {
+            Object.values(item.result).forEach((i) => {
+              if (i.errorDetails) {
+                i.errorDetails.forEach((v) => {
+                  v.receivableMonth = item.receivableMonth;
+                });
+                tableData.push(...i.errorDetails);
+              }
+            });
+          });
+          return {
+            data,
+            tableData,
+          };
+        } catch (error) {
+          console.log(error);
+        }
+      },
+    },
+    mounted() {
+      this.getErrorList().then((value) => {
+        this.messageCount = value.tableData.length;
+      });
     },
   };
 </script>
