@@ -4,7 +4,7 @@
       <el-button type="default" plain v-permission="'IMPORT'">导入</el-button>
     </el-upload>
     <el-button @click="() => downloadTemp()" style="margin-left: 10px" v-permission="'DOWNLOAD'">下载模板</el-button>
-    <el-button @click="() => exportFile()" v-permission="'EXPORT'">导出短信</el-button>
+    <el-button @click="() => exportFile()" v-permission="'EXPORT_MESSAGE'">导出短信</el-button>
   </div>
 </template>
 
