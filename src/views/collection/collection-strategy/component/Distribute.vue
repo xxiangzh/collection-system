@@ -6,6 +6,16 @@
     :visible.sync="dialogVisible"
     @close="handleClick('cancel')"
   >
+    <elm-form
+      :data="formData.data"
+      :field-list="formData.fieldList"
+      :rules="formData.rules"
+      :btnList="formData.btnList"
+      :list-type-info="listTypeInfo"
+      label-width="70px"
+      @handleClick="handleClick"
+      inline
+    />
     <div class="allocate-page">
       <div class="cascader-title">
         <div>物业项目</div>
@@ -127,6 +137,8 @@
   </el-dialog>
 </template>
 <script>
+  import { mapActions } from 'vuex';
+  import { useProjectList } from '@/hooks/event/useProject';
   import api from '../constant/api';
 
   export default {
@@ -146,26 +158,112 @@
         selectData: {}, // 所有选中的房间数据
         buildingId: '', // 当前操作的楼栋
         buildingList: [], // 当前显示出来的楼栋列表
+
+        listTypeInfo: {
+          bizTypeList: [
+            { label: '业主自治项目', value: 'OWNERAUTO' },
+            { label: '包干制项目', value: 'RESPONSI' },
+            { label: '酬金制项目', value: 'REWARD' },
+          ],
+          projectStatusList: [
+            { label: '在管', value: 'ONPOST' },
+            { label: '撤场', value: 'WITHDRAW' },
+            { label: '虚拟', value: 'ADDVIRTUAL' },
+            { label: '前期', value: 'QIANQI' },
+            { label: '案场', value: 'ANCHANG' },
+          ],
+          departmentTreeList: [],
+          projectList: [],
+        },
+        formData: {
+          data: {},
+          fieldList: [
+            {
+              label: '业务类型',
+              value: 'bizType',
+              type: 'select',
+              list: 'bizTypeList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                filterable: true,
+                clearable: true,
+              },
+            },
+            {
+              label: '项目状态',
+              value: 'projectStatus',
+              type: 'select',
+              list: 'projectStatusList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                filterable: true,
+                clearable: true,
+              },
+            },
+            {
+              label: '公司',
+              value: 'companyId',
+              type: 'select',
+              list: 'departmentTreeList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                filterable: true,
+                clearable: true,
+              },
+            },
+            {
+              label: '物业项目',
+              value: 'projectId',
+              type: 'select',
+              list: 'projectList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                filterable: true,
+                clearable: true,
+              },
+            },
+            {
+              type: 'button',
+              className: 'form-item--btns',
+            },
+          ],
+          rules: {},
+          btnList: [{ label: '查询', type: 'primary', event: 'search' }],
+        },
       };
     },
     async mounted() {
       this.projectList = await this.getProjects();
+      this.listTypeInfo.departmentTreeList = await this.getSelectData({
+        apiName: 'departmentTreeList',
+        params: {},
+        alias: { label: 'name', value: 'id' },
+      });
+      const { projectList } = await useProjectList();
+      this.listTypeInfo.projectList = projectList;
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       async getProjects() {
+        const params = {
+          collectionRuleId: this.updateRow?.id,
+          ...this.formData.data,
+        };
         const [{ data }, { data: assignedData }] = await Promise.all([
-          api.baseApi(
-            {
-              collectionRuleId: this.updateRow?.id,
-            },
-            'noAssignProjects'
-          ),
-          api.baseApi(
-            {
-              collectionRuleId: this.updateRow?.id,
-            },
-            'assignedProjects'
-          ),
+          api.baseApi(params, 'noAssignProjects'),
+          api.baseApi(params, 'assignedProjects'),
         ]);
         const obj = {};
         (data || []).forEach((project) => {
@@ -403,6 +501,15 @@
             break;
           case 'cancel':
             this.$emit('input', false);
+            break;
+          case 'search':
+            this.projectId = '';
+            this.projectList = {};
+            this.roomList = [];
+            this.selectData = {};
+            this.buildingId = '';
+            this.buildingList = [];
+            this.projectList = await this.getProjects();
             break;
           default:
             break;

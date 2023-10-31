@@ -350,4 +350,8 @@ export default {
     // 关联信息
     directives: [{ name: 'permission', value: 'LINK_DATA' }],
   },
+  generate: {
+    // 生成xxx
+    directives: [{ name: 'permission', value: 'GENERATE' }],
+  },
 };
