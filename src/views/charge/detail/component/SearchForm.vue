@@ -76,6 +76,7 @@
             payWayList: [],
             businessTypeList: [],
             buildingIdList: [],
+            serialNo: '',
           },
           fieldList: [
             {
@@ -95,9 +96,19 @@
               },
             },
             {
+              label: '支付单号',
+              value: 'serialNo',
+              type: 'input',
+              el: {
+                clearable: true,
+                placeholder: '请输入支付单号',
+              },
+            },
+            {
               label: '收款时间',
               value: 'chargeTime',
               type: 'date',
+              hidden: true,
               event: 'chargeTime',
               el: {
                 clearable: true,

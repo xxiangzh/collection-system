@@ -150,6 +150,10 @@
               type: 'redHedgePage',
             };
             break;
+          case 'serialNo':
+            this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
+            this.$refs.search.searchFun();
+            break;
           case 'cancel':
             const elseFun = () => {
               this.dialogNewRedData = {
