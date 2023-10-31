@@ -242,11 +242,11 @@
             break;
         }
       },
-      async handleClick(evName) {
+      async handleClick(evName, val = {}) {
         switch (evName) {
           case 'search':
             // 查询并设置project
-            const data = await useSearch(this.formData.data);
+            const data = await useSearch(Object.values(val)?.length > 0 ? { ...this.formData.data, ...val } : this.formData.data);
             if (this.initProjectList) {
               useProject('set', this.formData.data.projectId);
             }

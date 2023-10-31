@@ -283,7 +283,7 @@ export default {
     directives: [{ name: 'permission', value: 'HANDLE_REC' }],
   },
   priceVersion: {
-    // 价格版本
+    // 收费项版本
     directives: [{ name: 'permission', value: 'PRICE_VERSION' }],
   },
   enableDetail: {
@@ -330,6 +330,10 @@ export default {
     // 运单号
     directives: [{ name: 'permission', value: 'WAYBILL_NO' }],
   },
+  trackWaybill: {
+    // 查询运单状态
+    directives: [{ name: 'permission', value: 'TRACK_WAYBILL' }],
+  },
   allocation: {
     // 分配项目
     directives: [{ name: 'permission', value: 'ALLOCATION' }],
@@ -341,5 +345,9 @@ export default {
   rewardObject: {
     // 奖励对象
     directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
+  },
+  linkData: {
+    // 关联信息
+    directives: [{ name: 'permission', value: 'LINK_DATA' }],
   },
 };

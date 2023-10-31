@@ -14,6 +14,7 @@
     <child-dialog v-if="childDialogShow" v-model="childDialogShow" :update-row="childRow"></child-dialog>
     <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
     <DialogPrice v-if="dialogPriceShow" v-model="dialogPriceShow" :update-row="dialogPriceData" />
+    <DialogLinkData v-if="dialogLinkData.show" v-model="dialogLinkData.show" :dialogData="dialogLinkData" />
   </div>
 </template>
 
@@ -26,6 +27,7 @@
   import ChildDialog from './component/ChildDialog.vue';
   import LinkDialog from './component/LinkDialog.vue';
   import DialogPrice from './component/DialogPrice.vue';
+  import DialogLinkData from './component/DialogLinkData.vue';
   import { deleteChildRow } from './service/interactors.js';
 
   export default {
@@ -37,9 +39,19 @@
       LinkDialog,
       pageOperation,
       DialogPrice,
+      DialogLinkData,
     },
     data() {
+      const dialogOBJ = {};
+      ['dialogLinkData'].forEach((item) => {
+        dialogOBJ[item] = {
+          show: false,
+          title: '',
+          data: {},
+        };
+      });
       return {
+        ...dialogOBJ,
         parentDialogShow: false,
         childDialogShow: false,
         linkDialogShow: false,
@@ -99,6 +111,13 @@
           case 'priceVersion':
             this.dialogPriceData = { ...row };
             this.dialogPriceShow = true;
+            break;
+          case 'linkData':
+            this.dialogLinkData = {
+              show: true,
+              title: '关联信息',
+              data: row,
+            };
             break;
           default:
             break;

@@ -238,3 +238,14 @@ for (let i = 1; i <= 12; i++) {
 }
 
 export { YearList, MonthList };
+
+export const collectionStrategyTypes = {
+  NORMAL: {
+    label: '常规催收',
+    value: 'NORMAL',
+  },
+  SPECIAL: {
+    label: '专项催收',
+    value: 'SPECIAL',
+  },
+};

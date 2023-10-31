@@ -32,6 +32,9 @@ body {
   .colorPrimary {
     color: $--color-text-primary;
   }
+  .colorTheme {
+    color: $--color-primary;
+  }
   // 按钮样式
   .el-button {
     &--primary {

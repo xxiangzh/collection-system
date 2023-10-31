@@ -116,5 +116,10 @@
     async created() {
       this.listTypeInfo.typeList = await useDictionary('LETTP');
     },
+    methods: {
+      getFormData() {
+        return this.formData.data;
+      },
+    },
   };
 </script>

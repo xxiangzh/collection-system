@@ -45,6 +45,7 @@ import {
   CheckboxGroup,
   Transfer,
   Autocomplete,
+  Badge,
 } from 'element-ui';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -91,6 +92,7 @@ Vue.use(Tooltip);
 Vue.use(CheckboxGroup);
 Vue.use(Transfer);
 Vue.use(Autocomplete);
+Vue.use(Badge);
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;

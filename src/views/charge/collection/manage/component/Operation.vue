@@ -1,6 +1,14 @@
 <template>
   <div class="operate-button">
     <el-button v-permission="'EXPORT'" @click="() => handleAction('export')">导出托收清单</el-button>
+    <el-upload
+      action="#"
+      style="margin: 0 10px"
+      :http-request="({ file }) => handleAction('import', file)"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT'">导入线下回盘</el-button>
+    </el-upload>
   </div>
 </template>
 <script>
@@ -8,9 +16,14 @@
     name: 'Operation',
     methods: {
       // 处理按钮的事件
-      handleAction(evName) {
-        this.$emit('behavior', evName);
+      handleAction(evName, file) {
+        this.$emit('behavior', evName, file);
       },
     },
   };
 </script>
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

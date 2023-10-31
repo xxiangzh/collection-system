@@ -106,6 +106,9 @@
         ];
         this.getSpaceList();
       }
+      // 线下银行不需要code
+      this.$findItem(this.formData.fieldList, 'bankCode').show = this.updateRow.collectionOrg !== 'OFFLINE_BANK';
+      this.$findItem(this.formData.fieldList, 'bankName').show = this.updateRow.collectionOrg === 'OFFLINE_BANK';
       // 修改时，禁用表单一些栏目
       const disabledArr = ['spaceId', 'customerName'];
       for (const item of this.formData.fieldList) {
@@ -166,15 +169,10 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            const products = this.form.products.map((item) => {
-              const product =
-                this.listTypeInfo.collectionProductList.find((i) => i.id === item) ??
-                this.updateRow.products.find((i) => i.productId === item);
-              return {
-                productId: item,
-                productName: product.productName,
-              };
-            });
+            const products = this.form.products.map((item) => ({
+              productId: item,
+              productName: this.listTypeInfo.collectionProductList.find((i) => i.productId === item).productName,
+            }));
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 // 修改
@@ -241,7 +239,10 @@
           },
           'collectionProductList'
         );
-        this.listTypeInfo.collectionProductList = collectionProductList;
+        this.listTypeInfo.collectionProductList = [
+          ...collectionProductList,
+          ...this.updateRow.products.filter((it) => !collectionProductList.find((i) => i.productId === it.productId)),
+        ];
       },
     },
   };
