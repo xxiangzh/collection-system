@@ -142,6 +142,10 @@
               data: value,
             };
             break;
+          case 'serialNo':
+            this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
+            this.$refs.search.searchFun({ serialNo: value.sourceSerialNo });
+            break;
           case 'red':
             this.dialogNewRedData = {
               data: value,
@@ -149,10 +153,6 @@
               title: '红冲确认',
               type: 'redHedgePage',
             };
-            break;
-          case 'serialNo':
-            this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
-            this.$refs.search.searchFun();
             break;
           case 'cancel':
             const elseFun = () => {
