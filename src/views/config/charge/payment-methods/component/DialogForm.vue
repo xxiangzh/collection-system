@@ -15,6 +15,7 @@
           collapse-tags
           placeholder="请选择适用范围"
           @change="hangleSelectChange"
+          :class="{ 'hide-tag-delete': isUsed }"
         >
           <el-checkbox
             v-model="checkOption.checkAll"
@@ -23,7 +24,13 @@
             @change="handleCheckAllChange"
             >全选</el-checkbox
           >
-          <el-option v-for="item in listTypeInfo.applyProjects" :key="item.value" :label="item.label" :value="item.value">
+          <el-option
+            v-for="item in listTypeInfo.applyProjects"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+            :disabled="usedApplyProjectsPre.includes(item.value)"
+          >
           </el-option>
         </el-select>
       </template>
@@ -63,6 +70,13 @@
       },
       dialogTitle() {
         return this.dialogRow.isEdit ? '修改配置' : '新建配置';
+      },
+      // 是否被引用
+      isUsed() {
+        return this.dialogRow.isUsed;
+      },
+      usedApplyProjectsPre() {
+        return (this.isUsed && this.dialogRow.applyProjects?.map((item) => item.projectId)) || [];
       },
     },
     watch: {
@@ -117,6 +131,17 @@
       };
     },
     async created() {
+      // 被引用的修改时只能修改适用范围
+      this.formData.fieldList = this.formData.fieldList.map((field) => {
+        const el = field.el ?? {};
+        return {
+          ...field,
+          el: {
+            ...el,
+            disabled: field.value !== 'applyProjectsPre' ? el.disabled || this.isUsed : false,
+          },
+        };
+      });
       // 支付机构来源
       this.listTypeInfo.orgSourceList = this.dealDictionary(await useDictionary('ORGSRC'));
       this.form.orgSource = 'SYSTEM';
@@ -167,13 +192,24 @@
         return result;
       },
       hangleSelectChange() {
+        this.checkUsed();
         const len = this.form.applyProjectsPre.length;
         this.checkOption.indeterminate = len > 0 && len < this.listTypeInfo.applyProjects.length;
         this.checkOption.checkAll = len === this.listTypeInfo.applyProjects.length;
       },
       handleCheckAllChange(e) {
         this.form.applyProjectsPre = e ? this.listTypeInfo.applyProjects.map((item) => item.value) : [];
-        this.checkOption.indeterminate = false;
+        this.hangleSelectChange();
+      },
+      // 原来的不能删除
+      checkUsed() {
+        const result = [...this.usedApplyProjectsPre];
+        this.form.applyProjectsPre.forEach((i) => {
+          if (!result.includes(i)) {
+            result.push(i);
+          }
+        });
+        this.form.applyProjectsPre = result;
       },
       handleClick(evName) {
         switch (evName) {
@@ -221,4 +257,8 @@
   };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+  ::v-deep .el-select.hide-tag-delete .el-select__tags .el-tag__close {
+    display: none;
+  }
+</style>
