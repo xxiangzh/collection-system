@@ -35,7 +35,7 @@ export default {
         const BTN_ARR = {
           update: (
             <el-button
-              disabled={row.isUsed}
+              // disabled={row.isUsed}
               type="text"
               size="medium"
               onClick={() => vm.handleTable('edit', row)}
