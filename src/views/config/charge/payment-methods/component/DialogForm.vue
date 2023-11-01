@@ -73,7 +73,7 @@
       },
       // 是否被引用
       isUsed() {
-        return this.dialogRow.isUsed;
+        return this.dialogRow.isEdit && this.dialogRow.isUsed;
       },
       usedApplyProjectsPre() {
         return (this.isUsed && this.dialogRow.applyProjects?.map((item) => item.projectId)) || [];
