@@ -134,6 +134,7 @@
                 v-model="formData.data[i.value]"
                 :disabled="formData.data.notGenType !== i.value"
                 style="width: 60px"
+                v-inputLimit="{ limit: 0, type: '+', min: 0 }"
                 @click.native.stop
               ></el-input>
             </el-form-item>
