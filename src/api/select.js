@@ -485,4 +485,20 @@ export default {
       data,
     });
   },
+  // 催收策略集合
+  collectionRuleList(data) {
+    return request({
+      url: `${idc}/urge/collectionRule/list`,
+      method: 'get',
+      data,
+    });
+  },
+  // 公司法人
+  departmentTreeList(data) {
+    return request({
+      url: `${core}/org/department/tree`,
+      method: 'post',
+      data,
+    });
+  },
 };
