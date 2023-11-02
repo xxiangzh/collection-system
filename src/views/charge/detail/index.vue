@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" ref="table" />
