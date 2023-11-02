@@ -78,7 +78,7 @@
           this.formData.data.projectName = projectName;
         }
         this.formData.data.configDetailList.forEach((item) => {
-          item.billTypeIdArr = item.billTypeList.map((i) => i.billTypeId);
+          item.billTypeIdArr = item.billTypeList?.map((i) => i.billTypeId) ?? [];
           item.billMonthArr = item.billMonthRange === 2 ? item.billMonth.split('~') : [];
         });
       }
