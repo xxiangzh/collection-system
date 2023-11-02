@@ -118,7 +118,12 @@ export default {
       label: '原单号',
       minWidth: '120px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.sourceSerialNo || '-'}</span>,
+      render: (h, { row }) => 
+      row.sourceSerialNo
+      ? <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'serialNo', row)}>
+          {row.sourceSerialNo}
+        </span>
+      : <span>-</span>,
     },
     {
       label: '收款人',

@@ -195,7 +195,19 @@
       getSummaries,
       async feeSave() {
         try {
-          await Api.baseApi({ checkResult: true, contract: this.formData.data }, 'submit');
+          await Api.baseApi(
+            {
+              checkResult: true,
+              contract: {
+                ...this.formData.data,
+                items: this.formData.data.items.map((i) => ({
+                  ...i,
+                  price: i.feeType === 5 ? '' : i.price,
+                })),
+              },
+            },
+            'submit'
+          );
           this.$message.success('提交成功');
           this.$router.go(-1);
         } catch (error) {

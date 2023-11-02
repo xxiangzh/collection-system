@@ -14,6 +14,8 @@ const urls = {
   details: 'config/charge/config/details',
   applyProject: 'config/charge/config/apply-project',
   applyProjectList: 'config/charge/config/apply-project-list',
+  sharingList: 'config/charge/config/sharingList',
+  sharingSave: 'config/charge/config/sharingSave',
 };
 
 export default {

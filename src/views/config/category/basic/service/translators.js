@@ -22,7 +22,7 @@ export function formTranslators(form) {
  * @resolve 局部挂在父节点方法
  */
 export function childTableTranslators(data, parentData, resolve) {
-  return data.map((i) => ({
+  return data?.map((i) => ({
     ...i,
     ladderPrice: i.ladderPrice ? JSON.parse(i.ladderPrice) : [],
     ladderPriceNum: i.ladderPrice

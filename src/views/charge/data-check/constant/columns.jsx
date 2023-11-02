@@ -28,6 +28,10 @@ export const COLUMNS = [
           row.collectionStatus = '';
           row.collectionStatusText = '待校验';
           break;
+        case '4':
+          row.collectionStatus = '';
+          row.collectionStatusText = '校验中';
+          break;
         // return '-';
         default:
           break;

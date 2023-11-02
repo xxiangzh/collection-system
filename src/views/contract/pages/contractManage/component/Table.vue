@@ -150,7 +150,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 270,
+            width: 290,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -158,6 +158,28 @@
                   <el-button type="text" size="medium" on-click={() => this.detailRoute('detail', row)}>
                     查看
                   </el-button>
+                ),
+                download: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW'}
+                    on-click={() => this.downloadFee(row)}
+                  >
+                    下载模板
+                  </el-button>
+                ),
+                import: (
+                  <el-upload
+                    style="display: inline-block; margin-left: 10px"
+                    action="#"
+                    http-request={({ file }) => this.handleUpload(file, row)}
+                    show-file-list={false}
+                  >
+                    <el-button type="text" disabled={row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW'}>
+                      初始化费用清单
+                    </el-button>
+                  </el-upload>
                 ),
                 update: (
                   <el-button
@@ -237,7 +259,7 @@
                 ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(h, { ...BTN_ARR }, ['rec', ...SHOW_BTN_ARR], 6);
+              return this.TableHandleMore(h, { ...BTN_ARR }, ['rec', ...SHOW_BTN_ARR], 4);
             },
           },
         ],
@@ -248,6 +270,8 @@
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('table', ['getTableData']),
       ...mapActions('statistics', ['getStatisticData']),
+      ...mapActions('upload', ['upload', 'exportTemplate']),
+
       // 路由跳转
       detailRoute(type, row) {
         this.$router.push({
@@ -326,6 +350,22 @@
         } catch (error) {
           console.log(error);
         }
+      },
+      async downloadFee(row) {
+        await this.exportTemplate({
+          contractId: row.contractId,
+          terminateDate: row.endDate,
+          typeName: 'contract-manage',
+        });
+      },
+      async handleUpload(file, row) {
+        await this.upload({
+          file,
+          contractId: row.contractId,
+          terminateDate: row.endDate,
+          typeName: 'contract-manage',
+        });
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };

@@ -43,11 +43,21 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 120,
+            width: 160,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
+                assign: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'assign', row)}
+                    disabled={row.payChannel !== 'PAY_KUAIQIAN'}
+                  >
+                    分账
+                  </el-button>
+                ),
                 update: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     修改

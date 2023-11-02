@@ -22,9 +22,6 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
-    el: {
-      disabled: true,
-    },
   },
   {
     label: '账户名称',

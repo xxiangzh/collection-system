@@ -47,6 +47,10 @@
     <template v-else-if="columnData.type === 'input'" #default="{ row }">
       <el-input v-model="row[columnData.field]" v-bind="columnData.el" />
     </template>
+    <!-- date -->
+    <template v-else-if="columnData.type === 'date'" #default="{ row }">
+      <el-date-picker v-model="row[columnData.field]" v-bind="columnData.el" style="width: 100%" />
+    </template>
     <!-- slot -->
     <template v-else-if="columnData.type === 'slot'">
       <slot :name="columnData.field"></slot>
@@ -109,7 +113,10 @@
 </script>
 
 <style lang="scss" scoped>
-  .vxe-cell .el-input-number--small {
-    width: 100%;
+  .vxe-cell {
+    .el-input-number--small,
+    .el-date-editor.el-input {
+      width: 100%;
+    }
   }
 </style>

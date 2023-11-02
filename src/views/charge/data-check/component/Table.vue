@@ -48,8 +48,14 @@
     watch: {
       checkResult: {
         handler(newVal) {
+          if (newVal?.type === 'checking') {
+            this.tableData.map((item) => {
+              item.state = '4';
+              return item;
+            });
+            return;
+          }
           Object.keys(newVal).forEach((key) => {
-            // this.params[key] = newVal[key];
             this.tableData.map((item) => {
               if (item.id === key) {
                 item.state = newVal[key].state ? '1' : '2';
@@ -68,7 +74,7 @@
         tableData: [
           {
             id: '01',
-            state: '3', // 1 通过 2 不通过，3未知状态
+            state: '3', // 1 通过 2 不通过，3未知状态，4检验中
             content: '单据.应收款=单据.（实收基本费+实收往月欠费+实收上月欠费+本次违约金+新增往月违约金+往月违约金）',
             errorDetails: '',
           },
@@ -108,14 +114,30 @@
             content: '收费实收金额=收费明细实收',
             errorDetails: '',
           },
+          {
+            id: '08',
+            state: '3',
+            content: '收款流水列表页面金额=详情页面金额',
+            errorDetails: '',
+          },
+          {
+            id: '09',
+            state: '3',
+            content: '应收总览页面欠费金额=收费详情页面未收金额',
+            errorDetails: '',
+          },
+          {
+            id: '10',
+            state: '3',
+            content: '应收总览预收余额=详情页面流水金额计算的余额',
+            errorDetails: '',
+          },
         ],
         // isLoading: false,
       };
     },
     mounted() {
-      // columnsObj.sendThis(this);
       this.$refs.tableRef.toggleAllSelection();
-      // this.selectedRow = this.tableData;
     },
     methods: {
       handleSelectRow(selection) {

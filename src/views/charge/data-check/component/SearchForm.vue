@@ -6,6 +6,7 @@
     :list-type-info="listTypeList"
     @handleEvent="handleEvent"
     :initSearch="false"
+    ref="search"
   />
 </template>
 
