@@ -121,14 +121,22 @@
         </el-select>
       </el-form-item>
       <el-form-item v-if="formData.data.collectionActionId === 10" prop="notGenType" :rules="{}" class="mt-15">
-        <el-radio-group v-model="formData.data.notGenType" @change="(val) => handleEvent('notGenType', val)">
-          <el-radio v-for="i in listTypeInfo.notGenTypeList" :key="i.value" :label="i.value">
+        <el-radio-group v-model="formData.data.notGenType">
+          <el-radio
+            v-for="i in listTypeInfo.notGenTypeList"
+            :key="i.value"
+            :label="i.value"
+            @click.native.prevent="handleEvent('notGenType', i.value)"
+          >
             {{ i.label }}
-            <el-input
-              v-model="formData.data[i.value]"
-              :disabled="formData.data.notGenType !== i.value"
-              style="width: 60px"
-            ></el-input>
+            <el-form-item :ref="i.value" :prop="i.value" style="display: inline-block" :rules="notGenTypeRules(i.value)">
+              <el-input
+                v-model="formData.data[i.value]"
+                :disabled="formData.data.notGenType !== i.value"
+                style="width: 60px"
+                @click.native.stop
+              ></el-input>
+            </el-form-item>
             月内不生成
           </el-radio>
         </el-radio-group>
@@ -385,10 +393,12 @@
             )?.templateSendTimeList;
             break;
           case 'notGenType':
+            this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);
             this.listTypeInfo.notGenTypeList.forEach((item) => {
-              if (item.value !== value) {
+              if (item.value !== this.formData.data.notGenType) {
                 this.formData.data[item.value] = null;
               }
+              this.$refs[item.value]?.[0]?.clearValidate();
             });
             break;
           default:
@@ -412,6 +422,16 @@
       },
       handleRemove(index) {
         this.formData.data.conditions.splice(index, 1);
+      },
+      notGenTypeRules(key) {
+        return {
+          validator: (rule, value, callback) => {
+            if (this.formData.data.notGenType === key && !value) {
+              return callback('请填写');
+            }
+            callback();
+          },
+        };
       },
     },
   };
