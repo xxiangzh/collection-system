@@ -61,6 +61,11 @@
         dialogPriceData: null,
       };
     },
+    async mounted() {
+      if (Object.values(this.$route.params).length > 0) {
+        this.handleTableClick('childEdit', this.$route.params);
+      }
+    },
     methods: {
       ...mapActions('deletes', ['deleteData']),
       handleSearch() {

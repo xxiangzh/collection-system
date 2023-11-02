@@ -16,6 +16,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import { isRelationProductTable } from './service/interactors';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -29,6 +30,16 @@
         dialogShow: false,
         uData: null,
       };
+    },
+    async mounted() {
+      if (Object.values(this.$route.params).length > 0) {
+        this.$refs.search.$refs.search.formData.data.projectId = this.$route.params.projectId;
+        this.$refs.search.$refs.search.formData.data.productId = this.$route.params.productId;
+        this.$refs.search.$refs.search.formData.data.chargeObjectNo = this.$route.params.chargeObjectNo;
+      }
+      this.$refs.search.$refs.search.handleClick('search', {
+        projectId: this.$refs.search.$refs.search.formData.data.projectId || useProject().projectId,
+      });
     },
     methods: {
       ...mapActions('isEnable', ['enableData']),

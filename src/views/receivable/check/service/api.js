@@ -5,6 +5,8 @@ const { base } = service;
 
 const urls = {
   manualCheck: 'receivable/manualcheck',
+  checkOne: 'chr/advanceaccount/deduct/retry/checkOne',
+  feeProductDetail: 'fee/product/details',
 };
 
 export default {
