@@ -77,7 +77,7 @@
             this.list.forEach((item) => {
               const obj = newObj();
               Object.keys(obj).forEach((key) => {
-                if (!item[key]) {
+                if (!Object.prototype.hasOwnProperty.call(item, key)) {
                   item[key] = obj[key];
                 }
               });
