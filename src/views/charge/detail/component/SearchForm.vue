@@ -279,6 +279,9 @@
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');
       },
+      searchFun(val) {
+        this.$refs.search.handleClick('search', val);
+      },
     },
   };
 </script>
