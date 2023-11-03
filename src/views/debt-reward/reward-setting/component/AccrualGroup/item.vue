@@ -114,6 +114,7 @@
                     clearable: false,
                     format: 'yyyy-MM',
                     'value-format': 'yyyy-MM',
+                    class: '_error_1_c',
                   },
                 },
                 {
@@ -127,6 +128,7 @@
                     clearable: false,
                     format: 'yyyy-MM',
                     'value-format': 'yyyy-MM',
+                    class: '_error_1_c',
                   },
                 },
               ],

@@ -77,10 +77,11 @@
           this.formData.data.projectId = projectId;
           this.formData.data.projectName = projectName;
         }
-        this.formData.data.configDetailList.forEach((item) => {
-          item.billTypeIdArr = item.billTypeList?.map((i) => i.billTypeId) ?? [];
-          item.billMonthArr = item.billMonthRange === 2 ? item.billMonth.split('~') : [];
-        });
+        this.formData.data.configDetailList = this.formData.data.configDetailList.map((item) => ({
+          ...item,
+          billTypeIdArr: item.billTypeList?.map((i) => i.billTypeId) ?? [],
+          billMonthArr: item.billMonthRange === 2 ? item.billMonth.split('~') : [],
+        }));
       }
 
       // 表单初始化
@@ -180,10 +181,13 @@
                 projectDTOList: projectId ? [{ projectId, projectName }] : [],
                 configDetailList,
               };
+              const errorCallback = ({ message }) => {
+                this.$refs.accrualGroupRef?.errorCheckCode(message);
+              };
               if (this.dialogData.type === 'create') {
-                await this.saveData({ params });
+                await this.saveData({ params, configParams: { errorCallback } });
               } else if (this.dialogData.type === 'update') {
-                await this.updateData({ params });
+                await this.updateData({ params, configParams: { errorCallback } });
               }
               this.$emit('input', false);
             } finally {

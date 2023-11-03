@@ -6,9 +6,15 @@
           <el-button @click.stop="handleRemove(index)" v-if="list.length > 1">删除</el-button>
           <el-button @click.stop="handleAdd" v-if="list.length - 1 === index">添加</el-button>
         </div>
-        <span style="margin-right: auto">计提组{{ index + 1 }}</span>
+        <span style="margin-right: auto">{{ getTitle(index) }}</span>
       </template>
-      <Item ref="itemRef" :itemData="item" :initListTypeInfo="allListTypeInfo" :disabled="disabled"></Item>
+      <Item
+        ref="itemRef"
+        :itemData="item"
+        :initListTypeInfo="allListTypeInfo"
+        :disabled="disabled"
+        :class="{ _error_1: item._error === 1 }"
+      ></Item>
     </el-collapse-item>
   </el-collapse>
 </template>
@@ -16,16 +22,20 @@
 <script>
   import Item from './item.vue';
 
-  const newObj = () => ({
-    clearType: '1', // 奖励类别名称
-    billMonthRange: -1, // 计费月份
-    billMonth: null, // 月份
-    billMonthArr: [], // 月份
-    billTypeIdRange: 0, // 收费类别
-    billTypeIdArr: [], // 收费类别
-    penalInput: '违约金', // 违约金
-    _id: Date.now(),
-  });
+  const newObj = () => {
+    const _id = Date.now();
+    return {
+      clearType: '1', // 奖励类别名称
+      billMonthRange: -1, // 计费月份
+      billMonth: null, // 月份
+      billMonthArr: [], // 月份
+      billTypeIdRange: 0, // 收费类别
+      billTypeIdArr: [], // 收费类别
+      penalInput: '违约金', // 违约金
+      checkCode: _id,
+      _id,
+    };
+  };
 
   export default {
     components: { Item },
@@ -81,6 +91,7 @@
                   item[key] = obj[key];
                 }
               });
+              item.checkCode = this.getUniqueId(item);
             });
             if (!this.list.length) {
               this.handleAdd();
@@ -105,7 +116,38 @@
         this.list.splice(index, 1);
       },
       validate() {
+        this.list.forEach((item) => {
+          this.$set(item, '_error', 0);
+        });
         return Promise.all([...this.$refs.itemRef.map((vm) => vm.formData.ref?.validate())]);
+      },
+      getTitle(index) {
+        return `计提组${index + 1}`;
+      },
+      errorCheckCode(message) {
+        const res = message?.split('code=')[1]?.split(',');
+        if (res) {
+          const indexs = [];
+          this.activeNames = [];
+          this.list.forEach((item, index) => {
+            const code = this.getUniqueId(item);
+            if (res.includes(`${code}`)) {
+              this.activeNames.push(code);
+              this.$set(item, '_error', 1);
+              indexs.push(index);
+            } else {
+              this.$set(item, '_error', 0);
+            }
+          });
+          if (indexs.length) {
+            this.$nextTick(() => {
+              this.$refs.itemRef?.[indexs[0]]?.$parent?.$el.scrollIntoView();
+            });
+            this.$message.error(`${indexs.map(this.getTitle).join('、')}配置交叉`);
+          }
+        } else {
+          this.$message.error(message);
+        }
       },
     },
   };
@@ -129,5 +171,9 @@
         margin-left: 0;
       }
     }
+  }
+  ._error_1 ::v-deep ._error_1_c .el-input__inner,
+  ._error_1 ::v-deep ._error_1_c.el-input__inner {
+    border-color: #f55021;
   }
 </style>
