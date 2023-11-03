@@ -263,14 +263,12 @@
           ...this.formData.data,
         };
         const [{ data }, { data: assignedData }] = await Promise.all([
-          api.baseApi(params, 'noAssignProjects',
-            {
-              timeout: 5 * 60 * 1000,
-            }),
-          api.baseApi(params, 'assignedProjects',
-            {
-              timeout: 5 * 60 * 1000,
-            }),
+          api.baseApi(params, 'noAssignProjects', {
+            timeout: 5 * 60 * 1000,
+          }),
+          api.baseApi(params, 'assignedProjects', {
+            timeout: 5 * 60 * 1000,
+          }),
         ]);
         const obj = {};
         (data || []).forEach((project) => {
@@ -306,11 +304,12 @@
         // 通过请求房间，处理数据后得出楼栋列表
         const _rList = this.projectList[projectId]?.roomList ?? (await this.queryRooms(projectId));
         if (!this.projectList[projectId]?.buildingList) {
+          const buildingList = [];
           _rList.forEach((i) => {
             const { buildingId, buildingName } = i;
-            const _obj = this.buildingList?.find((item) => item.buildingId === buildingId);
+            const _obj = buildingList?.find((item) => item.buildingId === buildingId);
             if (!_obj) {
-              this.buildingList.push({
+              buildingList.push({
                 projectId,
                 buildingId,
                 buildingName,
@@ -323,16 +322,16 @@
               _obj.children.push(i);
             }
           });
-          // 楼栋勾选状态初始化
-          this.buildingList = this.buildingList.map((i) => ({
+          // 缓存
+          this.projectList[projectId].buildingList = buildingList.map((i) => ({
+            // 楼栋勾选状态初始化
             ...i,
             isAssignedAll: i.children.filter((item) => !item.isAssigned).length === 0,
             isIndeterminate:
               i.children.filter((item) => !item.isAssigned).length === 0 ? false : i.children.find((item) => item.isAssigned),
           }));
-          // 缓存
-          this.projectList[projectId].buildingList = this.buildingList;
-        } else {
+        }
+        if (this.projectId === projectId) {
           // 赋值缓存
           this.buildingList = this.projectList[projectId].buildingList;
         }
@@ -420,8 +419,8 @@
       },
       // 勾选楼栋事件
       selectBuilding(item) {
+        this.setRooms(item.buildingId);
         this.selectCommon(item, 'building');
-        this.buildingId = item.buildingId;
 
         // 处理项目状态
         this.projectList[item.projectId].isCheck = this.buildingList.filter((i) => !i.isAssignedAll && !i.isCheck).length === 0;
@@ -431,14 +430,16 @@
       },
       // 物业项目复选框勾选/取消事件
       async selectProject(item) {
+        await this.getRooms(item.projectId);
         await this.selectCommon(item, 'project');
-        this.projectId = item.projectId;
 
-        // 处理楼栋状态
-        this.buildingList.forEach((i) => {
-          i.isIndeterminate = item.isCheck ? false : i.children.find((it) => it.isAssigned);
-          i.isCheck = item.isCheck;
-        });
+        if (this.projectId === item.projectId) {
+          // 处理楼栋状态
+          this.buildingList.forEach((i) => {
+            i.isIndeterminate = item.isCheck ? false : i.children.find((it) => it.isAssigned);
+            i.isCheck = item.isCheck;
+          });
+        }
       },
       // 房间复选框勾选/取消事件
       selectRoom(item, isCheck) {
