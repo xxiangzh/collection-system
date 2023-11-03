@@ -36,10 +36,10 @@
         this.$refs.search.$refs.search.formData.data.projectId = this.$route.params.projectId;
         this.$refs.search.$refs.search.formData.data.productId = this.$route.params.productId;
         this.$refs.search.$refs.search.formData.data.chargeObjectNo = this.$route.params.chargeObjectNo;
+      } else {
+        this.$refs.search.$refs.search.formData.data.projectId = useProject().projectId;
       }
-      this.$refs.search.$refs.search.handleClick('search', {
-        projectId: this.$refs.search.$refs.search.formData.data.projectId || useProject().projectId,
-      });
+      this.$refs.search.$refs.search.handleClick('search');
     },
     methods: {
       ...mapActions('isEnable', ['enableData']),
