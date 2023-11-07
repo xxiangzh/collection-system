@@ -26,13 +26,13 @@ const getters = {};
  */
 const actions = {
   async saveData({ dispatch }, payload, text = ADD_TEXT) {
-    const { params } = payload;
+    const { params, configParams } = payload;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
     const immediateUpdate = payload?.immediate ?? true;
     return new Promise(async (resolve, reject) => {
       try {
-        await sApi.save({ ...params }, typeName);
+        await sApi.save({ ...params }, typeName, configParams);
         if (!payload?.isNoTooltip) {
           Message.success(TEXT);
         }
