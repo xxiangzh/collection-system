@@ -102,17 +102,19 @@
                 params: row,
               });
             } else if (row.errorReasonCode === 'fee_product_is_energy_false') {
-              const { projectId, chargeObjectType, chargeObjectId, productId } = row;
+              const { id, projectId, chargeObjectType, chargeObjectId, productId } = row;
               const data = await fetch({ projectId, chargeObjectType, chargeObjectId, productId }, 'feeProductDetail');
 
               // 是否关联仪表为否，对应功能为【修改收费项】
               this.$router.push({
                 name: '/config/category/basic',
-                params: { ...row, ...data },
+                params: { ...row, ...data, recErrorId: id, errorProductId: productId },
               });
             } else if (row.errorReasonCode === 'advance_account_no_deduct') {
-              const { projectId, chargeObjectType, chargeObjectId, productId } = row;
-              await fetch({ projectId, chargeObjectType, chargeObjectId, productId }, 'checkOne');
+              const { id, projectId, chargeObjectType, chargeObjectId, productId } = row;
+              await fetch({ projectId, chargeObjectType, chargeObjectId, productId, recErrorId: id }, 'checkOne');
+              this.$message.success('操作成功');
+              this.getTableData();
             }
             break;
           case 'export':

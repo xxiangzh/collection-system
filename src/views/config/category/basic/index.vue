@@ -63,7 +63,7 @@
     },
     async mounted() {
       if (Object.values(this.$route.params).length > 0) {
-        this.handleTableClick('childEdit', this.$route.params);
+        this.handleTableClick('childEdit', { ...this.$route.params, fromPage: 'check' });
       }
     },
     methods: {
