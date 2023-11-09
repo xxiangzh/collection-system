@@ -41,6 +41,12 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
     },
     {
+      label: '客户名称',
+      minWidth: '180px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
+    },
+    {
       label: '收费项',
       minWidth: '120px',
       showOverflowTooltip: true,
