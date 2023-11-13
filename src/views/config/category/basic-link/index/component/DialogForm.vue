@@ -29,7 +29,9 @@
         :max-height="500"
         ref="table"
       />
-      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
+      <div class="table-row-add" @click="addRow" v-if="!disabled && updateRow.relationType !== 'CTR'"
+        ><i class="el-icon-plus"></i>添加收费项</div
+      >
     </div>
     <span slot="footer" class="dialog-footer" v-if="updateRow.action === 'editStartTime'">
       <el-button type="primary" @click="handleClick('save')" :disabled="this.tableData.length === 0" v-preventReClick>
@@ -501,6 +503,7 @@
           await relationAppend({
             chargeObjects: [this.form],
             productList: pList,
+            relationType: row.relationType,
           });
           // 编辑
           if (row.editMagnificationStatus) {
