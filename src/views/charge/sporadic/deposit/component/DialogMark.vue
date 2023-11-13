@@ -129,11 +129,11 @@
               value: 'checkStatusText',
               type: 'input',
             },
-            {
-              label: '月结月份:',
-              value: 'closeMonth',
-              type: 'input',
-            },
+            // {
+            //   label: '月结月份:',
+            //   value: 'closeMonth',
+            //   type: 'input',
+            // },
             {
               label: '业务月份:',
               value: 'businessMonth',

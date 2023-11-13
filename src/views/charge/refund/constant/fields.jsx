@@ -44,17 +44,17 @@ export const FIELD_LIST = [
       placeholder: '请输入计费对象',
     },
   },
-  {
-    label: '月结月份',
-    value: 'closeMonth',
-    type: 'date',
-    hidden: true,
-    el: {
-      clearable: true,
-      type: 'month',
-      valueFormat: 'yyyy-MM',
-    },
-  },
+  // {
+  //   label: '月结月份',
+  //   value: 'closeMonth',
+  //   type: 'date',
+  //   hidden: true,
+  //   el: {
+  //     clearable: true,
+  //     type: 'month',
+  //     valueFormat: 'yyyy-MM',
+  //   },
+  // },
   {
     label: '退款方式',
     value: 'refundWayList',

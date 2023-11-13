@@ -41,17 +41,17 @@
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
               },
             },
-            {
-              label: '月结月份',
-              value: 'closeMonth',
-              type: 'date',
-              hidden: true,
-              el: {
-                clearable: true,
-                type: 'month',
-                valueFormat: 'yyyy-MM',
-              },
-            },
+            // {
+            //   label: '月结月份',
+            //   value: 'closeMonth',
+            //   type: 'date',
+            //   hidden: true,
+            //   el: {
+            //     clearable: true,
+            //     type: 'month',
+            //     valueFormat: 'yyyy-MM',
+            //   },
+            // },
             {
               label: '客户名称',
               value: 'customerName',

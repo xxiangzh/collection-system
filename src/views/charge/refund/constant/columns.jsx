@@ -130,12 +130,12 @@ export default {
       render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
       showOverflowTooltip: true,
     },
-    {
-      label: '月结月份',
-      minWidth: 120,
-      render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
-      showOverflowTooltip: true,
-    },
+    // {
+    //   label: '月结月份',
+    //   minWidth: 120,
+    //   render: (h, { row }) => <span>{row.closeMonth ?? '-'}</span>,
+    //   showOverflowTooltip: true,
+    // },
     {
       label: '审核状态',
       minWidth: 120,

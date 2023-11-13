@@ -330,14 +330,14 @@ export const FIELD_LIST_REFUND = [
       disabled: true,
     },
   },
-  {
-    label: '月结月份',
-    value: 'closeMonth',
-    type: 'input',
-    el: {
-      disabled: true,
-    },
-  },
+  // {
+  //   label: '月结月份',
+  //   value: 'closeMonth',
+  //   type: 'input',
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     label: '退款方式',
     value: 'refundWay',
