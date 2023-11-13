@@ -142,6 +142,7 @@
                   chargeObjectType: item.chargeObjectType,
                   receivableMonth: item.receivableMonth,
                   receivableId: item.receivableId,
+                  contractNo: item.contractNo,
                 };
               }),
               projectId: this.dialogData.data.projectId,
