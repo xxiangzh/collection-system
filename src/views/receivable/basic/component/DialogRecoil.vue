@@ -7,7 +7,6 @@
     :dialogWidth="'1400px'"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
-    :orderBuzCode="'01'"
     :sumUpFields="['amount']"
     :getLeftApi="{
       space: 'recoilSpace',
