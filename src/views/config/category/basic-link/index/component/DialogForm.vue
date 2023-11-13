@@ -404,7 +404,7 @@
       };
       this.selectFeeList = await this.getSelectData({
         apiName: 'feeList',
-        params: { projectId: this.form.projectId },
+        params: { projectId: this.form.projectId, orderBuzCode: '01,02' },
         format: false,
       });
       this.isRelationProductTable();

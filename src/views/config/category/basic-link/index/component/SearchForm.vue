@@ -13,6 +13,7 @@
   import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { customerStatusList, OR } from '@/enums/commonEnum';
+  import { relationTypes } from '../constant/enums';
 
   export default {
     name: 'SearchFormPrefix',
@@ -25,6 +26,7 @@
           linkObjectList: [],
           customerStatusList,
           orList: OR,
+          relationTypes,
         },
         formData: {
           ref: null,
@@ -85,6 +87,20 @@
               type: 'select',
               list: 'orList',
               className: 'el-form-label-110',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '关联类型',
+              value: 'relationType',
+              type: 'select',
+              list: 'relationTypes',
               hidden: true,
               defaultProps: {
                 label: 'label',

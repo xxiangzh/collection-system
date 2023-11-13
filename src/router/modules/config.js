@@ -31,7 +31,7 @@ export default [
             path: '/config/category/basic-link-layout',
             redirect: '/config/category/basic-link-parent',
             meta: {
-              title: '常规收费项关联',
+              title: '收费项关联',
             },
           },
           {
@@ -56,7 +56,7 @@ export default [
                 name: '/config/category/basic-link',
                 component: () => import('@/views/config/category/basic-link/index/index.vue'),
                 meta: {
-                  title: '常规收费项关联',
+                  title: '收费项关联',
                   typeName: 'config-basic-link',
                   activeMenu: '/config/category/basic-link-layout',
                   isHiddenTitle: true,
