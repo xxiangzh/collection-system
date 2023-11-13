@@ -127,12 +127,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
-    {
-      label: '月结月份',
-      minWidth: 130,
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
-    },
+    // {
+    //   label: '月结月份',
+    //   minWidth: 130,
+    //   showOverflowTooltip: true,
+    //   render: (h, { row }) => <span>{formatTime(row.closeMonth, '{y}-{m}')}</span>,
+    // },
     {
       label: '备注',
       minWidth: 130,

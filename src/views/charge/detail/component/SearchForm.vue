@@ -117,17 +117,17 @@
                 'default-time': ['00:00:00', '23:59:59'],
               },
             },
-            {
-              label: '月结月份',
-              value: 'closeMonth',
-              type: 'date',
-              hidden: true,
-              el: {
-                clearable: true,
-                type: 'month',
-                valueFormat: 'yyyy-MM',
-              },
-            },
+            // {
+            //   label: '月结月份',
+            //   value: 'closeMonth',
+            //   type: 'date',
+            //   hidden: true,
+            //   el: {
+            //     clearable: true,
+            //     type: 'month',
+            //     valueFormat: 'yyyy-MM',
+            //   },
+            // },
             {
               label: '计费对象',
               value: 'chargeObjectName',

@@ -34,17 +34,17 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '月结月份',
-    value: 'closeMonth',
-    type: 'date',
-    hidden: true,
-    el: {
-      clearable: true,
-      type: 'month',
-      valueFormat: 'yyyy-MM',
-    },
-  },
+  // {
+  //   label: '月结月份',
+  //   value: 'closeMonth',
+  //   type: 'date',
+  //   hidden: true,
+  //   el: {
+  //     clearable: true,
+  //     type: 'month',
+  //     valueFormat: 'yyyy-MM',
+  //   },
+  // },
   {
     label: '业务月份',
     value: 'businessMonth',
