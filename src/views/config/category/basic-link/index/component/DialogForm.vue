@@ -418,7 +418,7 @@
       getFeeList() {
         const productIds = this.tableData.map((i) => i.productId);
         this.feeList = this.selectFeeList.filter((i) => {
-          return !productIds.includes(i.id);
+          return !productIds.includes(i.id) && ![2, 3].includes(i.feeRuleId);
         });
       },
       async isRelationProductTable() {
