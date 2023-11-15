@@ -50,11 +50,11 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                cancel: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'cancel', row)}>
-                    {row.isRevoke ? '取消作废' : '作废'}
-                  </el-button>
-                ),
+                // cancel: (
+                //   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'cancel', row)}>
+                //     {row.isRevoke ? '取消作废' : '作废'}
+                //   </el-button>
+                // ),
                 log: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
                     作废日志
