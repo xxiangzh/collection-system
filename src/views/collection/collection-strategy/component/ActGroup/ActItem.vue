@@ -371,6 +371,12 @@
               }
             } else {
               this.formData.data.combineCode = '';
+              if (!isInit && this.formData.data.collectionActionId !== 10) {
+                this.formData.data.notGenType = '';
+                this.listTypeInfo.notGenTypeList.forEach((item) => {
+                  this.formData.data[item.value] = null;
+                });
+              }
             }
             this.formData.ref.clearValidate();
             break;
