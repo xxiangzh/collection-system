@@ -121,11 +121,11 @@
       if (this.updateRow.source === 'batchUpload') {
         this.listTypeInfo.typeList = {
           SEALLAWYERLETTER: {
-            label: '盖章律师函',
+            label: '律师函',
             value: 'SEALLAWYERLETTER',
           },
           CLTLETTER: {
-            label: '催收律师函',
+            label: '催收函',
             value: 'CLTLETTER',
           },
         };
