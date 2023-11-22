@@ -133,10 +133,10 @@ export const collectionTypes = {
     label: '常规收款',
     value: 'NORMAL',
   },
-  MULTI: {
-    label: '多经收款',
-    value: 'MULTI',
-  },
+  // MULTI: {
+  //   label: '多经收款',
+  //   value: 'MULTI',
+  // },
   ODD: {
     label: '零星收款',
     value: 'ODD',

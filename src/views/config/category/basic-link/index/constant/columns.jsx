@@ -34,6 +34,11 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{OR[row.isCustomer]?.label || '-'}</span>,
   },
   {
+    label: '关联类型',
+    prop: 'relationTypeText',
+    showOverflowTooltip: true,
+  },
+  {
     label: '最近修改时间',
     prop: 'updateTime',
     showOverflowTooltip: true,

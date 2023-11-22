@@ -55,6 +55,7 @@ export async function feeCategoriesProducts() {
     return arr.map(function (item) {
       item.id = item.productId ? item.productId : `${item.id}-categoryId`;
       if (item.products) {
+        item.products = item.products.filter((i) => ![2, 3].includes(i.feeRuleId));
         item.disabled = !item.products.length;
         translators(item.products);
       }

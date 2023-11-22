@@ -139,6 +139,11 @@
             ),
           },
           {
+            label: '合同号',
+            prop: 'contractNos',
+            showOverflowTooltip: true,
+          },
+          {
             label: '操作',
             width: 230,
             fixed: 'right',

@@ -57,6 +57,7 @@ const exportUrls = Object.assign(
       'charge-monthclose': 'chr/monthclose/export',
       'charge-collection-operation': 'chr/collection/manual/offlineBank',
       'config-basic-link': 'fee/product/relation/export',
+      'receivable-check': 'receivable/error/export',
     },
     base
   ),
@@ -67,6 +68,7 @@ const exportUrls = Object.assign(
       'letters-manage': 'urge/collectionLetter/export/excel',
       'sms-combination': 'urge/smsCombine/export/excel',
       'letters-manage-export-address': 'urge/collectionLetter/exportAddress',
+      'customer-collection': 'urge/sms/export/excel',
     },
     idc
   )
