@@ -14,6 +14,11 @@
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
     <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialog-total-refund
+      v-if="dialogTotalRefundData.show"
+      v-model="dialogTotalRefundData.show"
+      :dialogData="dialogTotalRefundData.data"
+    ></dialog-total-refund>
   </div>
 </template>
 
@@ -31,6 +36,8 @@
   import DialogInvoicing from './component/DialogInvoicing.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
   import DialogRed from '../detail/component/DialogRed.vue';
+  import DialogTotalRefund from './component/DialogTotalRefund.vue';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'chargeDetail',
@@ -47,6 +54,7 @@
       DialogInvoicing,
       DialogRefundPreview,
       DialogRed,
+      DialogTotalRefund,
     },
     data() {
       return {
@@ -84,6 +92,10 @@
           show: false,
         },
         dialogRedData: {
+          show: false,
+          data: {},
+        },
+        dialogTotalRefundData: {
           show: false,
           data: {},
         },
@@ -207,6 +219,14 @@
               data: {
                 no: value?.refundSerialNo,
                 type: 'RECEIPT',
+              },
+            };
+            break;
+          case 'totalRefund':
+            this.dialogTotalRefundData = {
+              show: true,
+              data: {
+                ...useProject(),
               },
             };
             break;
