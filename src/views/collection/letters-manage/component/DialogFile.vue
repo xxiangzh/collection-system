@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="上传附件"
+    :title="dialogTitle"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -112,9 +112,24 @@
         },
       };
     },
+    computed: {
+      dialogTitle() {
+        return this.updateRow.source === 'batchUpload' ? '批量上传' : '上传附件';
+      },
+    },
     async created() {
       if (this.updateRow.source === 'batchUpload') {
-        this.formData.fieldList.attachType.show = false;
+        this.listTypeInfo.typeList = {
+          SEALLAWYERLETTER: {
+            label: '律师函',
+            value: 'SEALLAWYERLETTER',
+          },
+          CLTLETTER: {
+            label: '催收函',
+            value: 'CLTLETTER',
+          },
+        };
+        // this.formData.fieldList.attachType.show = false;
       } else {
         this.listTypeInfo.typeList = await useDictionary('UPLOAD');
       }
