@@ -40,7 +40,7 @@ const exportUrls = Object.assign(
       'config-basic-config': 'fee/product/export/excel',
       'config-receivable-date': 'receivable/config/export/excel',
       'receivable-meter-house': 'meter/house/reading/export/excel',
-      'receivable-detail': 'receivable/export/excel', // 应收明细导出
+      'receivable-detail': 'receivable/export', // 应收明细导出
       'share-rule': 'shareRule/export/excel',
       'falsify-detail': 'penal/export/excel', // TODO:暂无此接口，待后端提供
       'receivable-share-detail': 'shareMonth/export/excel',
