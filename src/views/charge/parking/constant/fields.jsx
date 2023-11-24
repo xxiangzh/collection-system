@@ -419,7 +419,7 @@ export const FIELD_LIST_TOTAL_REFUND = [
   },
   {
     label: '实退金额',
-    value: 'refundAmount',
+    value: 'actualRefundAmount',
     type: 'input',
     required: true,
     el: {
@@ -445,20 +445,10 @@ export const FIELD_LIST_TOTAL_REFUND = [
   },
   {
     label: '收款摘要',
-    value: 'unknown2',
+    value: 'receiptRemark',
     type: 'input',
     el: {
-      disabled: true,
-      placeholder: '-',
-    },
-  },
-  {
-    label: '备注',
-    value: 'unknown3',
-    type: 'input',
-    el: {
-      disabled: true,
-      placeholder: '-',
+      clearable: true,
     },
   },
   {

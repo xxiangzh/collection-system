@@ -146,6 +146,15 @@
               return row.isEdit ? <el-input size="mini" v-model={row.amount} disabled /> : <span>{row.amount}</span>;
             },
           },
+          {
+            label: '已退金额',
+            prop: 'refundedAmount',
+            maxWidth: 150,
+            render: (h, { row }) => {
+              const refundedAmount = this.Big(row.amount).minus(row.refundAvailableAmount).toFixed(2);
+              return row.isEdit ? <el-input size="mini" v-model={refundedAmount} disabled /> : <span>{refundedAmount}</span>;
+            },
+          },
           // {
           //   label: '未退金额',
           //   prop: 'refundAvailableAmount',
@@ -174,7 +183,7 @@
                     },
                     {
                       validator: (_, value, callback) => {
-                        if (!value) {
+                        if (value == null) {
                           callback('不可为空');
                         }
                         if (value / 1 > row.refundAvailableAmount) {
@@ -185,7 +194,7 @@
                     },
                   ]}
                 >
-                  <el-input-number size="mini" controls={false} v-model={row.refundAmount} />
+                  <el-input-number size="mini" controls={false} v-model={row.refundAmount} precision={2} min={0} />
                 </el-form-item>
               );
             },
@@ -257,13 +266,25 @@
           customerId: '',
           refundType: 'TO_ADVANCE',
           refundAmount: 0,
+          actualRefundAmount: 0,
           refundWay: '',
           remark: '',
           productDetails: [],
         },
         formData: {
           ref: null,
-          rules: {},
+          rules: {
+            refundAmount: [
+              {
+                validator: (_, value, callback) => {
+                  if (this.Big(value).eq(0)) {
+                    callback('退款金额不能为0');
+                  }
+                  callback();
+                },
+              },
+            ],
+          },
           fieldList: FIELD_LIST_TOTAL_REFUND,
         },
         unSelectedProductDetails: [],
@@ -298,13 +319,17 @@
       isTransferFee() {
         return this.form.refundType === 'TO_ADVANCE';
       },
-      // 总退款金额
-      refundAmount() {
+      // 实退金额
+      actualRefundAmount() {
         if (this.isTransferFee) {
           return this.selectProductArrears.reduce((prev, cur) => prev.plus(cur.deductAmount ?? 0), this.Big(0)).toNumber();
         } else {
-          return this.form.productDetails.reduce((prev, cur) => prev.plus(cur.refundAmount ?? 0), this.Big(0)).toNumber();
+          return this.refundAmount;
         }
+      },
+      // 总退款金额
+      refundAmount() {
+        return this.form.productDetails.reduce((prev, cur) => prev.plus(cur.refundAmount ?? 0), this.Big(0)).toNumber();
       },
       // 备注信息
       remark() {
@@ -338,6 +363,12 @@
       refundAmount: {
         handler(val) {
           this.form.refundAmount = val;
+        },
+        immediate: true,
+      },
+      actualRefundAmount: {
+        handler(val) {
+          this.form.actualRefundAmount = val;
         },
         immediate: true,
       },
@@ -443,6 +474,9 @@
                   },请修改输入的转入金额`
                 );
               }
+              if (!this.Big(this.form.actualRefundAmount).eq(this.form.refundAmount)) {
+                return this.$message.warning('转入金额总计和退款金额不相等');
+              }
             }
           }
           resolve();
@@ -521,13 +555,6 @@
             await Promise.all([this.$refs.form.validate(), this.formData.ref.validate()]);
             this.validProduct()
               .then(() => {
-                if (
-                  !this.form.productDetails
-                    .reduce((prev, cur) => prev.plus(cur.refundAmount ?? 0), this.Big(0))
-                    .eq(this.form.refundAmount)
-                ) {
-                  return this.$message.warning('输入的退款金额总计和转入金额不相等');
-                }
                 const toFixedNum = (val) => {
                   return this.Big(val).toFixed(2);
                 };
