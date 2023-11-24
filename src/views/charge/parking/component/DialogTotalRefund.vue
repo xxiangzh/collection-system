@@ -531,7 +531,7 @@
               id: customerId,
               type: customerType,
               name: customerName,
-              phone: customerMobile,
+              mobile: customerMobile,
             } = this.listTypeInfo.customerList.find((i) => i.id === value);
             this.form = {
               ...this.form,
