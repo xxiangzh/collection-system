@@ -26,9 +26,17 @@
         @handleClick="handleClick"
       />
     </div>
-    <div class="operate-button">
-      <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
-      <el-button type="primary" @click="setRadio" v-if="updateRow.shareRuleType === 'WEIGHT'">设置自动系数</el-button>
+    <div class="operate-button flex-between">
+      <div>
+        <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
+        <el-button type="primary" @click="setRadio" v-if="updateRow.shareRuleType === 'WEIGHT'">设置自动系数</el-button>
+      </div>
+      <div>
+        空置房参与分摊：
+        <el-radio-group :value="updateRow.isExcludeEmpty" disabled>
+          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" :label="i.value">{{ i.label }}</el-radio>
+        </el-radio-group>
+      </div>
     </div>
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
@@ -78,6 +86,7 @@
   import columnsObj from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
   import RadioSetDialog from './RadioSetDialog.vue';
+  import { OR } from '@/enums/commonEnum';
 
   export default {
     name: 'MeterDialog',
@@ -100,6 +109,7 @@
         listTypeInfo: {
           buildingsList: [],
           floorList: [],
+          orList: OR,
         },
         formData: {
           ref: null,

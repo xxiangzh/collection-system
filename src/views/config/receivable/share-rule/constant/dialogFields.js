@@ -117,20 +117,35 @@ export const FIELD_LIST = [
   {
     label: '是否走表',
     value: 'isUseMeter',
-    type: 'slot',
-    className: 'form-col-start-1',
-    el: {
-      clearable: true,
+    type: 'radio',
+    list: 'orList',
+    defaultProps: {
+      label: 'label_1',
+      value: 'value',
     },
+    className: 'form-col-start-1',
+  },
+  {
+    label: '空置房参与分摊',
+    value: 'isExcludeEmpty',
+    type: 'radio',
+    list: 'or',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    className: 'form-col-start-1',
   },
   {
     label: '状态',
     value: 'isEnable',
-    type: 'slot',
-    className: 'form-col-start-1',
-    el: {
-      clearable: true,
+    type: 'radio',
+    list: 'orList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
     },
+    className: 'form-col-start-1',
   },
 ];
 export const RADIO_FIELD_LIST = [
@@ -163,7 +178,7 @@ export const RADIO_FIELD_LIST = [
     required: true,
     el: {
       controls: false,
-      precision: 2,
+      precision: 4,
       clearable: true,
       placeholder: '请输入起始系数',
     },
@@ -187,7 +202,7 @@ export const RADIO_FIELD_LIST = [
     required: true,
     el: {
       controls: false,
-      precision: 2,
+      precision: 4,
       clearable: true,
       placeholder: '请输入递增系数',
     },
