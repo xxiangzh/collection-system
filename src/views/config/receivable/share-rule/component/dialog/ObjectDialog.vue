@@ -34,7 +34,7 @@
       <div>
         空置房参与分摊：
         <el-radio-group :value="updateRow.isExcludeEmpty" disabled>
-          <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" :label="i.value">{{ i.label }}</el-radio>
+          <el-radio v-for="(i, index) in listTypeInfo.reverseOrList" :key="index" :label="i.value">{{ i.label }}</el-radio>
         </el-radio-group>
       </div>
     </div>
@@ -86,7 +86,7 @@
   import columnsObj from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
   import RadioSetDialog from './RadioSetDialog.vue';
-  import { OR } from '@/enums/commonEnum';
+  import { REVERSE_OR } from '../../constant/enums';
 
   export default {
     name: 'MeterDialog',
@@ -109,7 +109,7 @@
         listTypeInfo: {
           buildingsList: [],
           floorList: [],
-          orList: OR,
+          reverseOrList: REVERSE_OR,
         },
         formData: {
           ref: null,

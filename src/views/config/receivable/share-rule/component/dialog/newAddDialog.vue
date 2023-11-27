@@ -27,10 +27,11 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import { OR_NUM, OR } from '@/enums/commonEnum';
+  import { OR_NUM } from '@/enums/commonEnum';
   import { useProject } from '@/hooks/event/useProject';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../../constant/dialogFields';
+  import { REVERSE_OR } from '../../constant/enums';
 
   export default {
     name: 'DialogForm',
@@ -57,7 +58,7 @@
         return this.updateRow?.isEdit ? '修改分摊方案' : `新建分摊方案`;
       },
       listType() {
-        return { ...this.listTypeInfo, orList: OR_NUM, or: OR };
+        return { ...this.listTypeInfo, orList: OR_NUM, reverseOrList: REVERSE_OR };
       },
       // isEditFieldList() {
       //   if (this.updateRow?.isEdit) {
@@ -90,7 +91,7 @@
             isEnable: 0, // 是否生效
             isUseMeter: 0, // 是否走表
             productChargeId: undefined, // 指定项目收费项
-            isExcludeEmpty: false,
+            isExcludeEmpty: true,
           },
         },
       };

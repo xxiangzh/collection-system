@@ -129,7 +129,7 @@ export const FIELD_LIST = [
     label: '空置房参与分摊',
     value: 'isExcludeEmpty',
     type: 'radio',
-    list: 'or',
+    list: 'reverseOrList',
     defaultProps: {
       label: 'label',
       value: 'value',
