@@ -1,6 +1,7 @@
 import tabsEnum from '@/enums/tabsEnum';
 import store from '@/store';
 import { findFirstTarget } from '@/utils/util';
+import router from '@/router';
 
 export default [
   {
@@ -118,39 +119,72 @@ export default [
           },
         ],
       },
+      // 抄表
       {
-        path: '/receivable/meter/house',
-        component: () => import('@/views/receivable/meter-house/index.vue'),
+        path: '/receivable/meter-layout',
+        redirect: '/receivable/meter',
         meta: {
-          title: '户表抄表',
-          typeName: 'receivable-meter-house',
-          // keepAlive: true,
-        },
-      },
-      // {
-      //   path: '/receivable/meter/house/import',
-      //   component: () => import('@/views/receivable/meter-house/import.vue'),
-      //   meta: {
-      //     title: '导入',
-      //     isHidden: true,
-      //     activeMenu: '/receivable/meter/house',
-      //   },
-      // },
-      {
-        path: '/receivable/meter/share',
-        component: () => import('@/views/receivable/meter-share/index.vue'),
-        meta: {
-          title: '分摊抄表',
-          typeName: 'receivable-meter-share',
+          title: '抄表',
         },
       },
       {
-        path: '/receivable/share-detail',
-        component: () => import('@/views/receivable/share-detail/index.vue'),
-        meta: {
-          title: '分摊明细',
-          typeName: 'receivable-share-detail',
+        path: '/receivable/meter',
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
         },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/receivable/meter-layout',
+        },
+        children: [
+          {
+            path: '/receivable/meter/house',
+            component: () => import('@/views/receivable/meter-house/index.vue'),
+            meta: {
+              title: '户表抄表',
+              typeName: 'receivable-meter-house',
+              // keepAlive: true,
+              activeMenu: '/receivable/meter-layout',
+              isHiddenTitle: true,
+            },
+          },
+          // {
+          //   path: '/receivable/meter/house/import',
+          //   component: () => import('@/views/receivable/meter-house/import.vue'),
+          //   meta: {
+          //     title: '导入',
+          //     isHidden: true,
+          //     activeMenu: '/receivable/meter/house',
+          //   },
+          // },
+          {
+            path: '/receivable/meter/share',
+            component: () => import('@/views/receivable/meter-share/index.vue'),
+            meta: {
+              title: '分摊抄表',
+              typeName: 'receivable-meter-share',
+              activeMenu: '/receivable/meter-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/receivable/share-detail',
+            component: () => import('@/views/receivable/share-detail/index.vue'),
+            meta: {
+              title: '分摊明细',
+              typeName: 'receivable-share-detail',
+              activeMenu: '/receivable/meter-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/receivable/check',
