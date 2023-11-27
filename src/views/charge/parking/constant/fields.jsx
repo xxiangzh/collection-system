@@ -444,7 +444,7 @@ export const FIELD_LIST_TOTAL_REFUND = [
     },
   },
   {
-    label: '收款摘要',
+    label: '收据摘要',
     value: 'receiptRemark',
     type: 'input',
     el: {
