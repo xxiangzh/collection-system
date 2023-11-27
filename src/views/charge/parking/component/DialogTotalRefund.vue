@@ -151,8 +151,11 @@
             prop: 'refundedAmount',
             maxWidth: 150,
             render: (h, { row }) => {
-              const refundedAmount = this.Big(row.amount).minus(row.refundAvailableAmount).toFixed(2);
-              return row.isEdit ? <el-input size="mini" v-model={refundedAmount} disabled /> : <span>{refundedAmount}</span>;
+              return row.isEdit ? (
+                <el-input size="mini" v-model={row.refundedAmount} disabled />
+              ) : (
+                <span>{row.refundedAmount}</span>
+              );
             },
           },
           // {
@@ -394,21 +397,21 @@
       async init() {
         // 收费项列表
         api.req({ projectId: this.dialogData.projectId }, 'getTotalRefundParkAmount').then(({ data }) => {
-          this.form.productDetails = data
-            .map((i) => {
-              const amount = i.payAmount;
-              const refundAvailableAmount = this.Big(amount).plus(i.refundAmount).toFixed(2);
-              return {
-                projectName: this.dialogData.projectName,
-                productId: i.productId,
-                productName: i.productName,
-                amount,
-                refundAvailableAmount,
-                refundAmount: refundAvailableAmount,
-                isEdit: false,
-              };
-            })
-            .filter((i) => i.refundAvailableAmount > 0);
+          this.form.productDetails = data.map((i) => {
+            const amount = i.payAmount;
+            let refundAvailableAmount = this.Big(amount).plus(i.refundAmount).toFixed(2);
+            refundAvailableAmount = this.Big(refundAvailableAmount).gte(0) ? refundAvailableAmount : '0.00';
+            return {
+              projectName: this.dialogData.projectName,
+              productId: i.productId,
+              productName: i.productName,
+              amount,
+              refundAvailableAmount,
+              refundAmount: refundAvailableAmount,
+              isEdit: false,
+              refundedAmount: this.Big(i.refundAmount).abs().toFixed(2),
+            };
+          });
         });
 
         this.formData.fieldList.find((i) => i.list === 'spaceList').el['remote-method'] = (name) => this.getSpaceList(name);
