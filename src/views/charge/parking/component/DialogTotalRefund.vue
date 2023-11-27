@@ -593,7 +593,7 @@
                     const params = {
                       ...this.dialogData,
                       ...this.form,
-                      details: this.form.productDetails, // this.dealRefundAmountItem(this.form.productDetails, this.refundAmount),
+                      details: this.form.productDetails.filter((item) => this.Big(item.refundAmount).gt(0)), // this.dealRefundAmountItem(this.form.productDetails, this.refundAmount),
                       deductProductDetails:
                         refundType === 'REFUND'
                           ? []
