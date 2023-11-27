@@ -3,9 +3,10 @@
     <elm-table
       border
       :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
+      :data="showType === 'dialog' ? tTable : tableData"
+      :total="showType === 'dialog' ? tTotal : total"
+      :listQuery="showType === 'dialog' ? tParams : params"
+      @update:listQuery="(val) => (showType === 'dialog' ? (tParams = val) : (params = val))"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-key="rowKey"
@@ -18,10 +19,11 @@
 <script lang="jsx">
   import columnsObj from '../constant/columns';
   import tableSelectMixins from '@/mixins/tableSelectMixins';
+  import dialogPageMixins from '@/mixins/dialogPageMixins';
 
   export default {
     name: 'PageTable',
-    mixins: [tableSelectMixins],
+    mixins: [tableSelectMixins, dialogPageMixins],
     computed: {
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
@@ -46,7 +48,7 @@
         if (this.pageDiy.rowCheckboxDisabled) {
           this.pageChange();
         } else {
-          this.getTableData();
+          this?.showType === 'dialog' ? this.tPageChange() : this.getTableData();
           this.reset();
         }
       },

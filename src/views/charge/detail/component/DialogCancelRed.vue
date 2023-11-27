@@ -6,6 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
     width="400px"
+    append-to-body
   >
     <!-- <p class="table-header"
       ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 可核销金额：</span

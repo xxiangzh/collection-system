@@ -6,6 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogData.show"
     :width="dialogData.width || '450px'"
+    append-to-body
   >
     <div v-loading="loading">
       <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'">

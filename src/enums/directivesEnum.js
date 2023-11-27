@@ -342,4 +342,20 @@ export default {
     // 奖励对象
     directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
   },
+  chargeRecord: {
+    // 收款记录
+    directives: [{ name: 'permission', value: 'CHARGE_RECORD' }],
+  },
+  recRecord: {
+    // 应收明细
+    directives: [{ name: 'permission', value: 'REC_RECORD' }],
+  },
+  falsifyRecord: {
+    // 违约金明细
+    directives: [{ name: 'permission', value: 'FALSIFY_RECORD' }],
+  },
+  adjustRecord: {
+    // 调整明细
+    directives: [{ name: 'permission', value: 'ADJUST_RECORD' }],
+  },
 };

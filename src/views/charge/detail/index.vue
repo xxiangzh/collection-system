@@ -1,9 +1,9 @@
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" v-if="showType !== 'dialog'" />
     <div class="table-content">
-      <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" ref="table" />
+      <page-operation @action="handleEvent" v-if="showType !== 'dialog'" />
+      <page-table @action="handleEvent" ref="table" :showType="showType" :rowData="rowData" :typeName="typeName" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check
@@ -50,6 +50,20 @@
 
   export default {
     name: 'chargeDetail',
+    props: {
+      showType: {
+        type: String,
+        default: '',
+      },
+      rowData: {
+        type: Object,
+        default: () => ({}),
+      },
+      typeName: {
+        type: String,
+        default: '',
+      },
+    },
     components: {
       SearchForm,
       pageOperation,

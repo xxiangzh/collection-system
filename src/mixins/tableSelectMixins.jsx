@@ -49,6 +49,7 @@ export default {
     };
   },
   created() {
+    if(this?.showType === 'dialog') return
     this.columns = [
       {
         label: '',
@@ -114,7 +115,7 @@ export default {
     ...mapActions('table', ['getTableData']),
     // 分页操作时保持勾选状态
     async pageChange() {
-      await this.getTableData()
+      this?.showType === 'dialog' ? await this.tPageChange() : await this.getTableData()
       this.selectByStatus()
     },
     // 根据列表勾选状态，保持对应勾选状态

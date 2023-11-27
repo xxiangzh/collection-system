@@ -5,6 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
+    append-to-body
   >
     <div class="dialogCancelBeforeTip"> 请先处理以下单据后再作废本收款。 </div>
     <elm-table
