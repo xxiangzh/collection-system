@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog title="预览" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
+    <el-dialog title="预览" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" append-to-body>
       <div v-loading="loading">
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>

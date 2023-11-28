@@ -55,7 +55,8 @@
                   'set-red'
                 );
                 this.handleClick('cancel');
-                this.getTableData();
+                // this.getTableData();
+                this.$emit('action', 'search');
               });
             } catch (error) {
               this.$set(this.dialogData.data, 'disabledRed', undefined);

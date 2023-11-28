@@ -111,6 +111,7 @@ const actions = {
           button: [
             ...data['/receivable/basic'].button,
             ...data['/charge/detail'].button.filter((i) => ['CANCEL', 'RED', 'CANCEL_RED'].includes(i)),
+            ...data['/charge/receipt/list'].button.filter((i) => ['PREVIEW'].includes(i)),
           ],
         },
       });

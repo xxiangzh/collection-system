@@ -122,7 +122,8 @@
                   },
                   'cancelRedHedgeConfirm'
                 );
-                this.getTableData();
+                // this.getTableData();
+                this.$emit('action', 'search');
                 this.$emit('input', false);
               });
             } catch (error) {
