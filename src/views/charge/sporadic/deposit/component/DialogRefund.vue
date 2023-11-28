@@ -321,6 +321,7 @@
           refundAmount: undefined,
           isEdit: true,
         },
+        selectedProductId: '',
       };
     },
     created() {
@@ -369,6 +370,12 @@
             !this.form.productDetails?.length)
         );
       },
+      selectedProduct() {
+        return this.form.productDetails.find((item) => item.productId === this.selectedProductId);
+      },
+      selectedProductRestAmount() {
+        return this.selectedProduct?.refundAvailableAmount;
+      },
     },
     watch: {
       refundAmount: {
@@ -388,7 +395,21 @@
           if (!val) {
             this.columns = [...this.baseColumns, ...this.operatColumns];
           } else {
-            this.columns = [...this.baseColumns];
+            this.columns = [
+              {
+                label: '',
+                prop: 'selectedProductId',
+                width: 55,
+                render: (h, { row }) => {
+                  return (
+                    <el-radio class="ml-10" v-model={this.selectedProductId} label={row.productId}>
+                      &nbsp;
+                    </el-radio>
+                  );
+                },
+              },
+              ...this.baseColumns,
+            ];
           }
         },
         immediate: true,
@@ -450,13 +471,14 @@
       },
 
       updateEstate(list) {
+        if (!this.selectedProduct) return;
         this.selectProductArrears = list.filter((item) => item.isChecked);
         this.$nextTick(() => {
           if (this.selectProductArrears.length > 0) {
-            if (this.Big(this.restAmount).lt(this.form.refundAmount)) {
+            if (this.Big(this.selectedProductRestAmount).lt(this.form.refundAmount)) {
               return this.$message.warning(
                 `各项抵扣收费项总计金额为${this.form.refundAmount.toFixed(2)}超过了未退金额${
-                  this.restAmount
+                  this.selectedProductRestAmount
                 },请修改输入的转入金额`
               );
             }
@@ -469,6 +491,9 @@
             return this.$message.warning('收费项不能为空');
           }
           if (this.form.refundType === 'TO_ADVANCE') {
+            if (!this.selectedProduct) {
+              return this.$message.warning('请选择要退款的收费项');
+            }
             if (this.selectProductArrears.length <= 0) {
               return this.$message.warning('请先勾选需要抵扣的收费项');
             } else {
@@ -476,10 +501,10 @@
               if (item) {
                 return this.$message.warning(`请输入收费项:${item.productName} 需要抵扣的金额`);
               }
-              if (this.Big(this.restAmount).lt(this.form.refundAmount)) {
+              if (this.Big(this.selectedProductRestAmount).lt(this.form.refundAmount)) {
                 return this.$message.warning(
                   `各项抵扣收费项总计金额为${this.form.refundAmount.toFixed(2)}超过了未退金额${
-                    this.restAmount
+                    this.selectedProductRestAmount
                   },请修改输入的转入金额`
                 );
               }
@@ -494,20 +519,22 @@
         let sum = total;
         let result = [];
         if (this.isTransferFee) {
-          list.forEach((cur) => {
-            if (sum === 0) {
-              cur.refundAmount = 0;
-              return false;
-            }
-            if (cur.refundAvailableAmount >= sum) {
-              cur.refundAmount = sum;
-              sum = 0;
-            } else {
-              cur.refundAmount = cur.refundAvailableAmount;
-              sum = this.Big(sum).minus(cur.refundAvailableAmount).toNumber();
-            }
-            result.push(cur);
-          });
+          list
+            .filter((item) => item.productId === this.selectedProductId)
+            .forEach((cur) => {
+              if (sum === 0) {
+                cur.refundAmount = 0;
+                return false;
+              }
+              if (cur.refundAvailableAmount >= sum) {
+                cur.refundAmount = sum;
+                sum = 0;
+              } else {
+                cur.refundAmount = cur.refundAvailableAmount;
+                sum = this.Big(sum).minus(cur.refundAvailableAmount).toNumber();
+              }
+              result.push(cur);
+            });
         } else {
           result = list;
         }
