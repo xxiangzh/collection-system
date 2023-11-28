@@ -269,7 +269,7 @@
           params: {
             projectId: this.form.projectId || this.updateRow.projectId,
             isIncludeDisabled: false,
-            isIncludeDisabledCustomer: false,
+            isIncludeDisabledCustomer: true,
             ...obj,
           },
           alias: { label: 'fullName', value: ['sourceId', 'type'] },
