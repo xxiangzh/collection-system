@@ -336,7 +336,7 @@
       },
       // 备注信息
       remark() {
-        const text = `退款日期：${this.curDate}，退款类型：${this.listTypeInfo.refundTypeList[this.form.refundType]?.label}`;
+        const text = `总账退款日期：${this.curDate}，退款类型：${this.listTypeInfo.refundTypeList[this.form.refundType]?.label}`;
         if (this.isTransferFee && this.selectProductArrears.length) {
           const str =
             this.selectProductArrears.reduce((prev, cur) => {
@@ -388,6 +388,9 @@
           } else {
             this.columns = [...this.baseColumns];
           }
+          this.$findItem(this.formData.fieldList, 'spaceId').required = val;
+          this.$findItem(this.formData.fieldList, 'customerId').required = val;
+          this.$nextTick(this.formData.ref?.clearValidate);
         },
         immediate: true,
       },
@@ -518,32 +521,39 @@
             this.form.customerType = '';
             this.form.customerName = '';
             this.form.customerMobile = '';
-            this.listTypeInfo.customerList = this.listTypeInfo.spaceList[value].customers;
+            this.listTypeInfo.customerList = value ? this.listTypeInfo.spaceList[value].customers : [];
 
             // 计费对象字段;
-            const { sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
+            const { sourceId, type, fullName } = value ? this.listTypeInfo.spaceList[value] : {};
             this.form = {
               ...this.form,
               chargeObjectId: sourceId,
               chargeObjectType: type,
               chargeObjectName: fullName,
             };
+
+            this.handleEvent('customerId', '');
             break;
           case 'customerId':
-            const {
-              id: customerId,
-              type: customerType,
-              name: customerName,
-              mobile: customerMobile,
-            } = this.listTypeInfo.customerList.find((i) => i.id === value);
-            this.form = {
-              ...this.form,
-              customerId,
-              customerType,
-              customerName,
-              customerMobile,
-            };
-            this.getEstateDetail();
+            if (value) {
+              const {
+                id: customerId,
+                type: customerType,
+                name: customerName,
+                mobile: customerMobile,
+              } = this.listTypeInfo.customerList.find((i) => i.id === value);
+              this.form = {
+                ...this.form,
+                customerId,
+                customerType,
+                customerName,
+                customerMobile,
+              };
+              this.getEstateDetail();
+            } else {
+              this.productArrears = [];
+              this.selectProductArrears = [];
+            }
             break;
           default:
             break;
@@ -611,6 +621,7 @@
                     };
                     try {
                       await api.req(params, 'totalRefundPark');
+                      this.$message.success('退款成功');
                       this.loading = false;
                       this.$emit('input', false);
                     } catch (error) {

@@ -383,6 +383,7 @@ export const FIELD_LIST_TOTAL_REFUND = [
       value: 'value',
     },
     el: {
+      clearable: true,
       filterable: true,
       remote: true,
       loading: false,
@@ -400,6 +401,7 @@ export const FIELD_LIST_TOTAL_REFUND = [
       value: 'id',
     },
     el: {
+      clearable: true,
       filterable: true,
     },
   },
