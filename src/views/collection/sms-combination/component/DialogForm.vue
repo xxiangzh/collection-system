@@ -60,7 +60,7 @@
                 >
                 </el-input>
               </el-form-item>
-              <el-form-item
+              <!-- <el-form-item
                 label="短信发送时间"
                 :prop="`templateList.${index}.sendTime`"
                 :rules="{
@@ -120,7 +120,7 @@
                 >
                   <el-option v-for="item in row.dateList" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
-              </el-form-item>
+              </el-form-item> -->
               <el-form-item
                 label="启用限制名单"
                 :prop="`templateList.${index}.isRestrict`"
@@ -245,7 +245,7 @@
   import { mapActions } from 'vuex';
   import AddMinus from '@/components/Add-minus/index.vue';
   import { deepClone } from '@/utils/util';
-  import { NewDATE, week } from '@/enums/commonEnum';
+  // import { NewDATE, week } from '@/enums/commonEnum';
 
   const templateObj = {
     templateId: '',
@@ -431,10 +431,10 @@
             if (obj[key] === null) obj[key] = undefined;
           });
           obj.validityType = obj.expireDate ? 'date' : 'days';
-          obj.dateList = obj.cycleUnit === 'WEEK' ? week : NewDATE;
-          // 短信发送周期为空时存的是 NONE
-          if (obj.sendCycle === 'NONE') obj.sendCycle = undefined;
-          obj.sendCycle = obj.cycleUnit === 'NOME' || obj.cycleUnit === 'DAY' ? obj.sendCycle : undefined;
+          // obj.dateList = obj.cycleUnit === 'WEEK' ? week : NewDATE;
+          // // 短信发送周期为空时存的是 NONE
+          // if (obj.sendCycle === 'NONE') obj.sendCycle = undefined;
+          // obj.sendCycle = obj.cycleUnit === 'NOME' || obj.cycleUnit === 'DAY' ? obj.sendCycle : undefined;
           return obj;
         });
         this.formData.data = { ...detailsData, templateList };
@@ -446,13 +446,13 @@
               this.formData.data.templateList = [this.formData.data.templateList[0]];
             }
             break;
-          case 'cycleChange':
-            if (value !== 'DAY') {
-              this.formData.data.templateList[index].sendCycle = undefined;
-            }
-            this.formData.data.templateList[index].cycleDay = '';
-            this.formData.data.templateList[index].dateList = value === 'WEEK' ? week : NewDATE;
-            break;
+          // case 'cycleChange':
+          //   if (value !== 'DAY') {
+          //     this.formData.data.templateList[index].sendCycle = undefined;
+          //   }
+          //   this.formData.data.templateList[index].cycleDay = '';
+          //   this.formData.data.templateList[index].dateList = value === 'WEEK' ? week : NewDATE;
+          //   break;
           case 'validityTypeChange':
             if (value === 'days') {
               this.formData.data.templateList[index].expireDate = '';
@@ -475,12 +475,12 @@
                   ...this.formData.data,
                   templateList: this.formData.data.templateList.map((i) => ({
                     ...i,
-                    sendCycle:
-                      i.cycleUnit !== 'NONE' && i.cycleUnit !== 'DAY'
-                        ? 1
-                        : i.sendCycle == null || i.sendCycle === ''
-                        ? 'NONE' // 为空时传 NONE
-                        : i.sendCycle,
+                    // sendCycle:
+                    //   i.cycleUnit !== 'NONE' && i.cycleUnit !== 'DAY'
+                    //     ? 1
+                    //     : i.sendCycle == null || i.sendCycle === ''
+                    //     ? 'NONE' // 为空时传 NONE
+                    //     : i.sendCycle,
                   })),
                 };
                 try {

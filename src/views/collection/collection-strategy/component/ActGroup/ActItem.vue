@@ -197,6 +197,28 @@
       >
       </el-time-picker>
     </template>
+    <template v-slot:form-deadlineHour>
+      <el-input
+        placeholder="请输入"
+        v-model="formData.data.deadlineHour"
+        clearable
+        style="width: 285px"
+        v-inputLimit="{ limit: 0, type: '+', min: 3 }"
+      >
+        <template slot="prepend">执行时间</template>
+        <template slot="append">小时内发送</template>
+      </el-input>
+      <el-input
+        placeholder="请输入"
+        v-model="formData.data.deadlineHour"
+        clearable
+        style="width: 285px"
+        v-inputLimit="{ limit: 0, type: '+', min: 3 }"
+      >
+        <template slot="prepend">超过</template>
+        <template slot="append">小时停止发送</template>
+      </el-input>
+    </template>
   </elm-form>
 </template>
 
@@ -308,6 +330,13 @@
               type: 'slot',
               required: true,
             },
+            deadlineHour: {
+              label: '发送期限',
+              value: 'deadlineHour',
+              type: 'slot',
+              required: true,
+              show: false,
+            },
           },
         },
       };
@@ -369,6 +398,7 @@
               if (!isInit) {
                 this.formData.data.executeTimeList = null;
               }
+              this.formData.fieldList.deadlineHour.show = true;
             } else {
               this.formData.data.combineCode = '';
               if (!isInit && this.formData.data.collectionActionId !== 10) {
@@ -377,6 +407,8 @@
                   this.formData.data[item.value] = null;
                 });
               }
+              this.formData.fieldList.deadlineHour.show = false;
+              this.formData.data.deadlineHour = null;
             }
             this.formData.ref.clearValidate();
             break;
