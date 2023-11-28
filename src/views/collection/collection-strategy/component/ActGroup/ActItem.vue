@@ -177,24 +177,7 @@
       </el-date-picker>
     </template>
     <template v-slot:form-executeTimeList>
-      <el-time-picker
-        v-if="formData.data.collectionActionId !== 1"
-        v-model="executeTimeList"
-        value-format="HH:mm:ss"
-        class="dialog-form__input"
-        placeholder="请选择执行时间"
-      >
-      </el-time-picker>
-      <el-time-picker
-        v-else
-        v-for="(item, index) in executeTimeList || [null]"
-        :key="`${item}${index}`"
-        disabled
-        :value="item"
-        value-format="HH:mm:ss"
-        class="dialog-form__input"
-        placeholder="请选择执行时间"
-      >
+      <el-time-picker v-model="executeTimeList" value-format="HH:mm:ss" class="dialog-form__input" placeholder="请选择执行时间">
       </el-time-picker>
     </template>
     <template v-slot:form-deadlineHour>
@@ -285,6 +268,16 @@
           rules: {
             conditions: [{ required: true, validator, trigger: 'change' }],
             collectionActionId: [{ required: true, message: '请选择催收行为', trigger: 'change' }],
+            executeTimeList: [
+              {
+                validator: (rule, value, callback) => {
+                  if (!value.every((i) => !!i)) {
+                    return callback('请选择执行时间');
+                  }
+                  callback();
+                },
+              },
+            ],
           },
           fieldList: {
             conditions: {
@@ -344,8 +337,8 @@
     computed: {
       executeTimeList: {
         get() {
-          const { collectionActionId, executeTimeList } = this.formData.data;
-          return collectionActionId === 1 ? executeTimeList : executeTimeList?.[0];
+          const { executeTimeList } = this.formData.data;
+          return executeTimeList?.[0];
         },
         set(val) {
           this.$set(this.formData.data, 'executeTimeList', val ? [val] : null);
@@ -427,9 +420,6 @@
             });
             break;
           case 'combineCodeChange':
-            this.formData.data.executeTimeList = this.listTypeInfo.templateList.find(
-              (item) => item.code === value
-            )?.templateSendTimeList;
             break;
           case 'notGenType':
             this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);
