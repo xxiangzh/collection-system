@@ -494,9 +494,9 @@ export default {
     });
   },
   // 公司法人
-  departmentTreeList(data) {
+  companyTreeList(data) {
     return request({
-      url: `${core}/org/department/tree`,
+      url: `${core}/org/company/tree`,
       method: 'post',
       data,
     });

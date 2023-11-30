@@ -1,5 +1,6 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 import { customerStatusList } from '@/enums/commonEnum';
+import { VALID_STATUS } from './index';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -136,6 +137,14 @@ export default {
       render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
+      label: '作废状态',
+      minWidth: '100px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => {
+        return <span>{VALID_STATUS[row.isValid]?.label ?? '-'}</span>;
+      },
+    },
+    {
       label: '审核状态',
       minWidth: '100px',
       showOverflowTooltip: true,
@@ -194,7 +203,12 @@ export default {
             </el-button>
           ),
           red: (
-            <el-button type="text" size="medium" disabled={!row.isInvalidAvailable} on-click={() => vm.$emit('action', 'red', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isInvalidAvailable || row.isValid === false}
+              on-click={() => vm.$emit('action', 'red', row)}
+            >
               作废
             </el-button>
           ),

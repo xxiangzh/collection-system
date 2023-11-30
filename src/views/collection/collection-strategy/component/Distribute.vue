@@ -173,7 +173,7 @@
             { label: '前期', value: 'QIANQI' },
             { label: '案场', value: 'ANCHANG' },
           ],
-          departmentTreeList: [],
+          companyTreeList: [],
           projectList: [],
         },
         formData: {
@@ -211,7 +211,7 @@
               label: '公司',
               value: 'companyId',
               type: 'select',
-              list: 'departmentTreeList',
+              list: 'companyTreeList',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -247,8 +247,8 @@
     },
     async mounted() {
       this.projectList = await this.getProjects();
-      this.listTypeInfo.departmentTreeList = await this.getSelectData({
-        apiName: 'departmentTreeList',
+      this.listTypeInfo.companyTreeList = await this.getSelectData({
+        apiName: 'companyTreeList',
         params: {},
         alias: { label: 'name', value: 'id' },
       });
