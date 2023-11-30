@@ -13,7 +13,7 @@
     <dialog-refund v-if="dialogRefundData.show" v-model="dialogRefundData.show" :dialogData="dialogRefundData.data" />
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
-    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" @action="handleEvent" />
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
   </div>
 </template>
 
@@ -97,9 +97,6 @@
        */
       async handleEvent(type, value) {
         switch (type) {
-          case 'search':
-            this.getTableData();
-            break;
           case 'log':
             this.dialogLogData = {
               show: true,
