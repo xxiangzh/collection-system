@@ -62,6 +62,7 @@
           compareList: [],
           collectionActionList: [],
           cycleList: [],
+          templateList: [],
         },
         activeNames: [],
       };
@@ -92,6 +93,11 @@
         this.listTypeInfo.cycleList = await useDictionary('BHCCPD');
         this.listTypeInfo.collectionActionList = await this.getSelectData({
           apiName: 'collectionActionList',
+          format: false,
+        });
+        this.listTypeInfo.templateList = await this.getSelectData({
+          apiName: 'templateList',
+          params: {},
           format: false,
         });
       },

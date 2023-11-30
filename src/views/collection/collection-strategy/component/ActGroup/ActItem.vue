@@ -255,7 +255,6 @@
       };
       return {
         listTypeInfo: {
-          templateList: [],
           dateList: [],
           notGenTypeList: [
             { label: '生成后', value: 'notGenMonthsAfterGen' },
@@ -383,11 +382,6 @@
             break;
           case 'collectionActionChange':
             if (value === 1) {
-              this.listTypeInfo.templateList = await this.getSelectData({
-                apiName: 'templateList',
-                params: {},
-                format: false,
-              });
               if (!isInit) {
                 this.formData.data.executeTimeList = null;
               }
@@ -420,6 +414,7 @@
             });
             break;
           case 'combineCodeChange':
+            this.$set(this.formData.data, 'combineCode', value);
             break;
           case 'notGenType':
             this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);
