@@ -142,33 +142,6 @@ export default {
     //     );
     //   },
     // },
-    {
-      label: '操作',
-      minWidth: '100',
-      prop: 'name',
-      fixed: 'right',
-      render: (h, { row }) => {
-        const BTN_ARR = {
-          falsifyReduce: (
-            <el-button
-              type="text"
-              size="medium"
-              disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
-              on-click={() => vm.$emit('action', 'reduction', row)}
-            >
-              调整
-            </el-button>
-          ),
-          log: (
-            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
-              日志
-            </el-button>
-          )
-        };
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
-        return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
-      },
-    },
   ],
 };
 

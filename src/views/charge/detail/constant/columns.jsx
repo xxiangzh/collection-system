@@ -270,7 +270,14 @@ export default {
             <el-button type="text" size="medium" disabled={row.checkStatus !== 'NOAPPROVE'} on-click={() => vm.$emit('action', 'remark', row)}>
               备注
             </el-button>
-          )
+          ),
+          preview: (
+            vm?.showType === 'dialog'
+            ? <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+                查看收据
+              </el-button>
+            : null
+          ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

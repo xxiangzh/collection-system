@@ -26,6 +26,8 @@
     <!-- 提前生成应收 -->
     <DialogBeforehandRec v-if="dialogBeforehandRecShow" v-model="dialogBeforehandRecShow" :update-row="uData" />
     <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
+    <!-- 收款记录 -->
+    <DialogRecRecord v-if="dialogRecRecord.show" v-model="dialogRecRecord.show" :dialogData="dialogRecRecord" />
   </div>
 </template>
 
@@ -44,6 +46,7 @@
   import DialogDetail from './component/DialogDetail.vue';
   import DialogReplenishRec from './component/DialogReplenishRec.vue';
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
+  import DialogRecRecord from './component/DialogRecRecord.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -61,11 +64,12 @@
       DialogReplenishRec,
       DialogBeforehandRec,
       // DialogForm,
+      DialogRecRecord,
       pageOperation,
     },
     data() {
       const dialogOBJ = {};
-      ['previewData', 'dialogDetailData', 'dialogBatchData'].forEach((item) => {
+      ['previewData', 'dialogDetailData', 'dialogBatchData', 'dialogRecRecord'].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -163,6 +167,35 @@
           //   break;
           case 'mergePrint':
             this.dialogMergePrintShow = true;
+            break;
+          case 'chargeRecord':
+          case 'recRecord':
+          case 'falsifyRecord':
+          case 'adjustRecord':
+            const _RECORD_OBJ = {
+              chargeRecord: {
+                title: '收款记录',
+                typeName: 'charge-detail',
+              },
+              recRecord: {
+                title: '应收明细',
+                typeName: 'receivable-detail',
+              },
+              falsifyRecord: {
+                title: '违约金明细',
+                typeName: 'falsify-detail',
+              },
+              adjustRecord: {
+                title: '调整明细',
+                typeName: 'receivable-adjust',
+              },
+            };
+            this.dialogRecRecord = {
+              ...this.dialogRecRecord,
+              data: { ...useProject(), ...row },
+              show: true,
+              ..._RECORD_OBJ[action],
+            };
             break;
           default:
             break;

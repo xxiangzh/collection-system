@@ -6,6 +6,7 @@
     class="normal-dialog"
     :visible.sync="dialogRefundShow"
     width="800px"
+    append-to-body
   >
     <div>
       <!-- <div class="refund-dialog-header">

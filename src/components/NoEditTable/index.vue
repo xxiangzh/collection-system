@@ -6,7 +6,14 @@
  * @Description: 适用于弹窗table（无需编辑，纯展示table）
 -->
 <template>
-  <el-dialog :title="title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" :width="combineData.width">
+  <el-dialog
+    :title="title"
+    lock-scroll
+    class="normal-dialog"
+    :visible.sync="dialogData.show"
+    :width="combineData.width"
+    append-to-body
+  >
     <elm-table
       v-loading="isLoading"
       border

@@ -1,9 +1,9 @@
 <template>
   <div>
-    <search-form ref="search" />
+    <search-form ref="search" v-if="showType !== 'dialog'" />
     <div class="table-content">
-      <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" ref="table" />
+      <page-operation @action="handleEvent" v-if="showType !== 'dialog'" />
+      <page-table @action="handleEvent" ref="table" :showType="showType" :rowData="rowData" :typeName="typeName" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-check
@@ -19,15 +19,26 @@
       :dialogData="dialogInvoicingData.data"
     ></dialog-Invoicing>
     <dialog-voucher v-if="dialogVoucher.show" v-model="dialogVoucher.show" :updateRow="dialogVoucher.data"></dialog-voucher>
-    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
-    <dialog-red-new v-if="dialogNewRedData.show" v-model="dialogNewRedData.show" :dialogData="dialogNewRedData" />
-    <dialog-cancel-red v-if="dialogCancelRedData.show" v-model="dialogCancelRedData.show" :dialogData="dialogCancelRedData" />
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" @action="handleEvent" />
+    <dialog-red-new
+      v-if="dialogNewRedData.show"
+      v-model="dialogNewRedData.show"
+      :dialogData="dialogNewRedData"
+      @action="handleEvent"
+    />
+    <dialog-cancel-red
+      v-if="dialogCancelRedData.show"
+      v-model="dialogCancelRedData.show"
+      :dialogData="dialogCancelRedData"
+      @action="handleEvent"
+    />
     <DialogCancelBefore
       v-if="dialogCancelBeforeData.show"
       v-model="dialogCancelBeforeData.show"
       :dialogData="dialogCancelBeforeData"
     />
     <DialogMark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData" />
+    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
   </div>
 </template>
 
@@ -47,9 +58,24 @@
   import DialogCancelBefore from './component/DialogCancelBefore.vue';
   import DialogMark from './component/DialogMark.vue';
   import { fetch } from './service/interactors';
+  import DialogPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
 
   export default {
     name: 'chargeDetail',
+    props: {
+      showType: {
+        type: String,
+        default: '',
+      },
+      rowData: {
+        type: Object,
+        default: () => ({}),
+      },
+      typeName: {
+        type: String,
+        default: '',
+      },
+    },
     components: {
       SearchForm,
       pageOperation,
@@ -64,6 +90,7 @@
       DialogCancelRed,
       DialogCancelBefore,
       DialogMark,
+      DialogPreview,
     },
     data() {
       return {
@@ -108,6 +135,9 @@
         dialogMarkData: {
           show: false,
           data: {},
+        },
+        previewData: {
+          show: false,
         },
       };
     },
@@ -291,6 +321,18 @@
               data: value,
               title: '备注',
               width: '400px',
+            };
+            break;
+          case 'search':
+            this.$refs.table.pageChange();
+            break;
+          case 'preview':
+            this.previewData = {
+              show: true,
+              data: {
+                no: value?.no,
+                type: 'RECEIPT',
+              },
             };
             break;
           default:

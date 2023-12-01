@@ -7,6 +7,7 @@
       class="normal-dialog"
       :visible.sync="dialogData.show"
       @close="$emit('input', false)"
+      append-to-body
     >
       <elm-table
         v-loading="isLoading"

@@ -9,9 +9,10 @@
       border
       @pageChange="getTableList"
       :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
+      :data="showType === 'dialog' ? tTable : tableData"
+      :total="showType === 'dialog' ? tTotal : total"
+      :listQuery="showType === 'dialog' ? tParams : params"
+      @update:listQuery="(val) => (showType === 'dialog' ? (tParams = val) : (params = val))"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       max-height="633px"
@@ -23,9 +24,11 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS } from '../constant/columns';
+  import dialogPageMixins from '@/mixins/dialogPageMixins';
 
   export default {
     name: 'PageTable',
+    mixins: [dialogPageMixins],
     computed: {
       ...mapState({
         total: (state) => state.table.total,
@@ -75,7 +78,7 @@
       ...mapActions('table', ['getTableData']),
       // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
-        this.getTableData();
+        this?.showType === 'dialog' ? this.tPageChange() : this.getTableData();
       },
     },
   };

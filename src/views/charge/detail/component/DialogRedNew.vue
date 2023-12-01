@@ -6,6 +6,7 @@
     class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     width="400px"
+    append-to-body
   >
     <!-- <p class="table-header"
       ><span> {{ dialogData.data.chargeObjectName }} | {{ dialogData.data.customerName }} | 反核销金额：</span
@@ -93,7 +94,8 @@
                   },
                   this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
                 );
-                this.getTableData();
+                // this.getTableData();
+                this.$emit('action', 'search');
                 this.$emit('input', false);
               });
             } catch (error) {

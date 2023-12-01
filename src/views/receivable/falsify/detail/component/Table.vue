@@ -3,9 +3,10 @@
     <elm-table
       border
       :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
+      :data="showType === 'dialog' ? tTable : tableData"
+      :total="showType === 'dialog' ? tTotal : total"
+      :listQuery="showType === 'dialog' ? tParams : params"
+      @update:listQuery="(val) => (showType === 'dialog' ? (tParams = val) : (params = val))"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-key="rowKey"
@@ -18,10 +19,11 @@
 <script lang="jsx">
   import columnsObj from '../constant/columns';
   import tableSelectMixins from '@/mixins/tableSelectMixins';
+  import dialogPageMixins from '@/mixins/dialogPageMixins';
 
   export default {
     name: 'PageTable',
-    mixins: [tableSelectMixins],
+    mixins: [tableSelectMixins, dialogPageMixins],
     computed: {
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
@@ -29,7 +31,38 @@
     },
     data() {
       return {
-        columns: columnsObj.COLUMNS,
+        columns: [
+          ...columnsObj.COLUMNS,
+          this?.showType === 'dialog'
+            ? {}
+            : {
+                label: '操作',
+                minWidth: '100',
+                prop: 'name',
+                fixed: 'right',
+                render: (h, { row }) => {
+                  const BTN_ARR = {
+                    falsifyReduce: (
+                      <el-button
+                        type="text"
+                        size="medium"
+                        disabled={`${row.canReduce}` === '1' || `${row.penalStatus}` === '1'}
+                        on-click={() => this.$emit('action', 'reduction', row)}
+                      >
+                        调整
+                      </el-button>
+                    ),
+                    log: (
+                      <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+                        日志
+                      </el-button>
+                    ),
+                  };
+                  const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+                  return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+                },
+              },
+        ],
         rowKey: 'penalCode',
       };
     },
@@ -46,7 +79,7 @@
         if (this.pageDiy.rowCheckboxDisabled) {
           this.pageChange();
         } else {
-          this.getTableData();
+          this?.showType === 'dialog' ? this.tPageChange() : this.getTableData();
           this.reset();
         }
       },

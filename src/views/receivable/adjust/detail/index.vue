@@ -1,9 +1,9 @@
 <template>
   <div>
-    <search-form />
+    <search-form v-if="showType !== 'dialog'" />
     <div class="table-content">
-      <page-operation @behavior="handleTable" />
-      <page-table @action="handleTable" />
+      <page-operation @behavior="handleTable" v-if="showType !== 'dialog'" />
+      <page-table @action="handleTable" :showType="showType" :rowData="rowData" :typeName="typeName" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <DialogBatch v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
@@ -22,6 +22,20 @@
   import DialogDownload from './component/DialogDownload.vue';
 
   export default {
+    props: {
+      showType: {
+        type: String,
+        default: '',
+      },
+      rowData: {
+        type: Object,
+        default: () => ({}),
+      },
+      typeName: {
+        type: String,
+        default: '',
+      },
+    },
     components: {
       pageTable,
       SearchForm,

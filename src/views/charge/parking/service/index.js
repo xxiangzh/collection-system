@@ -8,6 +8,9 @@ const urls = {
   getCarSpace: `${core}/spc/space/getCarSpace`,
   chargeDetail: `${base}/chr/charge/getChargeDetails`,
   createReceipt: `${base}/chr/receipt/create`,
+  getTotalRefundParkAmount: `${base}/chr/charge/totalRefundParkAmount`,
+  getEstateDetail: `${base}/chr/charge/arrears/product`,
+  totalRefundPark: `${base}/chr/charge/totalRefundPark`,
 };
 
 export default {

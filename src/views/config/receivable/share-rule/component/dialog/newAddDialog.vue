@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog share-new-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="430px"
+    width="444px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -12,23 +12,11 @@
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      :list-type-info="listTypeInfo"
+      :list-type-info="listType"
       @handleEvent="handleEvent"
       @handleClick="handleClick"
-      label-width="110px"
+      label-width="124px"
     >
-      <!-- :disabled="disabled" -->
-      <!-- :btnList="formData.btnList" -->
-      <template v-slot:form-isEnable>
-        <el-radio v-for="(i, index) in listType.orList" :key="index" v-model="formData.data.isEnable" :label="i.value">{{
-          i.label
-        }}</el-radio>
-      </template>
-      <template v-slot:form-isUseMeter>
-        <el-radio v-for="(i, index) in listType.orList" :key="index" v-model="formData.data.isUseMeter" :label="i.value">{{
-          i.label_1
-        }}</el-radio>
-      </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" size="small" @click="handleClick('save')">确认</el-button>
@@ -43,6 +31,7 @@
   import { useProject } from '@/hooks/event/useProject';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../../constant/dialogFields';
+  import { REVERSE_OR } from '../../constant/enums';
 
   export default {
     name: 'DialogForm',
@@ -69,7 +58,7 @@
         return this.updateRow?.isEdit ? '修改分摊方案' : `新建分摊方案`;
       },
       listType() {
-        return { ...this.listTypeInfo, orList: OR_NUM };
+        return { ...this.listTypeInfo, orList: OR_NUM, reverseOrList: REVERSE_OR };
       },
       // isEditFieldList() {
       //   if (this.updateRow?.isEdit) {
@@ -102,6 +91,7 @@
             isEnable: 0, // 是否生效
             isUseMeter: 0, // 是否走表
             productChargeId: undefined, // 指定项目收费项
+            isExcludeEmpty: true,
           },
         },
       };

@@ -6,10 +6,11 @@
       :data="formData.data"
       @handleEvent="handleEvent"
       @init="init"
+      v-if="showType !== 'dialog'"
     />
     <div class="table-content">
-      <page-operation :params="batchParams" @action="handleTable" />
-      <page-table @action="handleTable" />
+      <page-operation :params="batchParams" @action="handleTable" v-if="showType !== 'dialog'" />
+      <page-table @action="handleTable" :showType="showType" :rowData="rowData" :typeName="typeName" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
@@ -32,6 +33,20 @@
   import DialogBatch from './component/DialogBatch.vue';
 
   export default {
+    props: {
+      showType: {
+        type: String,
+        default: '',
+      },
+      rowData: {
+        type: Object,
+        default: () => ({}),
+      },
+      typeName: {
+        type: String,
+        default: '',
+      },
+    },
     components: {
       pageTable,
       DialogForm,

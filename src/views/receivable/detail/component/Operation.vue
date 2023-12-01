@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <!-- <el-button @click="() => exportFile()">导出</el-button> -->
+    <el-button v-permission="'EXPORT'" @click="() => exportFile()">导出</el-button>
     <!-- <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
     <el-upload
       action="#"

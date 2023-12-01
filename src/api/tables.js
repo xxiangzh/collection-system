@@ -69,6 +69,7 @@ const urls = Object.assign(
       'reward-detail': 'clear-debts-detail/page',
       'defendant-detail': 'clear-defendant-detail/page',
       'debt-reward-reward-setting': 'clear/config/page',
+      'charge-data-check-result': 'dataCheckLog/page',
     },
     base
   ),

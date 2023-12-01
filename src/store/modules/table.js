@@ -31,6 +31,7 @@ const actions = {
   async getTableData({ commit, rootState }, payload) {
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const params = payload?.params;
+    const isResetData = payload?.isResetData || false;
     const { keywords, tableQuery } = rootState.common;
     commit(`common/${SET_LOADING}`, true, { root: true });
     try {
@@ -52,21 +53,25 @@ const actions = {
         data: { records, total, ...rest },
         data,
       } = await tableApi.pageList(params ? params : { ...tableQuery, ...keywords }, typeName);
-      if (records && records.length) {
-        commit(SET_TABLE_DATA, records);
-      } else if (data && data.length) {
-        commit(SET_TABLE_DATA, data);
-      } else {
-        commit(SET_TABLE_DATA, []);
-      }
+      if (!isResetData) {
+        if (records && records.length) {
+          commit(SET_TABLE_DATA, records);
+        } else if (data && data.length) {
+          commit(SET_TABLE_DATA, data);
+        } else {
+          commit(SET_TABLE_DATA, []);
+        }
 
-      commit(SET_TOTAL, total);
-      commit(SET_REST, rest);
+        commit(SET_TOTAL, total);
+        commit(SET_REST, rest);
+      }
       commit(`common/${SET_LOADING}`, false, { root: true });
       return data;
     } catch (error) {
-      commit(SET_TABLE_DATA, []);
-      commit(SET_TOTAL, 0);
+      if (!isResetData) {
+        commit(SET_TABLE_DATA, []);
+        commit(SET_TOTAL, 0);
+      }
       commit(`common/${SET_LOADING}`, false, { root: true });
       return Promise.reject(error);
     }

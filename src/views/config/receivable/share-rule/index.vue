@@ -127,6 +127,7 @@
               projectId: row.projectId,
               shareRuleId: row.shareRuleId,
               shareRuleType: row.shareRuleType,
+              isExcludeEmpty: row.isExcludeEmpty,
             };
             this.objectVisible = true;
             break;
