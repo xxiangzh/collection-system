@@ -326,7 +326,7 @@
             this.previewData = {
               show: true,
               data: {
-                no: value?.no,
+                no: value?.receiptNo,
                 type: 'RECEIPT',
               },
             };
