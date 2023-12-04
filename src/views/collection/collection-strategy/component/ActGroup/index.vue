@@ -1,5 +1,5 @@
 <template>
-  <el-collapse v-model="activeNames">
+  <el-collapse v-model="activeNames" v-loading="!isInit">
     <el-collapse-item :name="getUniqueId(item)" v-for="(item, index) in acts" :key="getUniqueId(item)">
       <template slot="title">
         <div v-if="!disabled">
@@ -8,7 +8,7 @@
         </div>
         <span style="margin-right: auto">催收行为组{{ index + 1 }}</span>
       </template>
-      <ActItem ref="actItemRef" :itemData="item" :initListTypeInfo="listTypeInfo" :disabled="disabled"></ActItem>
+      <ActItem v-if="isInit" ref="actItemRef" :itemData="item" :initListTypeInfo="listTypeInfo" :disabled="disabled"></ActItem>
     </el-collapse-item>
   </el-collapse>
 </template>
@@ -65,6 +65,7 @@
           templateList: [],
         },
         activeNames: [],
+        isInit: false,
       };
     },
     watch: {
@@ -100,6 +101,7 @@
           params: {},
           format: false,
         });
+        this.isInit = true;
       },
       getUniqueId(item) {
         return item.id || item._id;
