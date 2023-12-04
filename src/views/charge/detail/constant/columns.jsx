@@ -163,7 +163,7 @@ export default {
     },
     {
       label: '操作',
-      minWidth: 190,
+      minWidth: 220,
       fixed: 'right',
       render: (h, { row }) => {
         const BTN_ARR = {

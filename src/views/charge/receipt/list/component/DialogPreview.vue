@@ -1,6 +1,12 @@
 <template>
   <div>
-    <el-dialog title="预览" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" append-to-body>
+    <el-dialog
+      title="预览"
+      lock-scroll
+      class="normal-dialog receipt-preview-dialog"
+      :visible.sync="dialogData.show"
+      append-to-body
+    >
       <div v-loading="loading">
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>
@@ -51,4 +57,10 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .receipt-preview-dialog {
+    ::v-deep .el-dialog__body {
+      padding-bottom: 80px;
+    }
+  }
+</style>
