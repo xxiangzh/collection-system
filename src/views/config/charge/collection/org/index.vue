@@ -30,11 +30,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="uData.id && uData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in uData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== uData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="uData.id && uData.collectionDates">
+                <span>{{ uData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -91,11 +88,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="bankData.id && bankData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in bankData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== bankData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="bankData.id && bankData.collectionDates">
+                <span>{{ bankData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -135,11 +129,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="TLData.id && TLData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in TLData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== TLData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="TLData.id && TLData.collectionDates">
+                <span>{{ TLData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -192,7 +183,7 @@
         listTypeInfo: {},
         formData: {
           data: {
-            isEnabled: false,
+            // isEnabled: false,
           },
           fieldList: [],
         },
