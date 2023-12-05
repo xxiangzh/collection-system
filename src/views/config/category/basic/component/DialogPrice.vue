@@ -1,10 +1,10 @@
 <template>
   <el-dialog
-    title="价格版本"
+    title="收费项版本"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="650px"
+    width="900px"
     @close="$emit('input', false)"
   >
     <elm-table
@@ -14,11 +14,12 @@
       :data="tableData"
       :showPagination="false"
       :highlight-current-row="false"
+      :maxHeight="500"
     />
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import { getPriceLog } from '../service/interactors';
 
   export default {
@@ -36,9 +37,16 @@
         tableData: [],
         columns: [
           {
-            label: '计费单价',
-            prop: 'priceSnapshot',
+            label: '版本',
+            prop: 'version',
             showOverflowTooltip: true,
+          },
+          {
+            label: '版本修改内容',
+            prop: 'contentList',
+            showOverflowTooltip: true,
+            minWidth: 250,
+            render: (h, { row }) => row.contentList.map((item) => <div>{item}</div>),
           },
           {
             label: '修改账号',
@@ -46,8 +54,9 @@
             showOverflowTooltip: true,
           },
           {
-            label: '保存时间',
+            label: '修改时间',
             prop: 'createTime',
+            minWidth: 150,
             showOverflowTooltip: true,
           },
         ],

@@ -2,6 +2,15 @@
   <div class="operate-button">
     <el-button @click="handleAction('create')" type="primary" icon="el-icon-plus" v-permission="'CREATE'">新建</el-button>
     <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
+    <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'">下载模板</el-button>
+    <el-upload
+      action="#"
+      style="margin: 0 10px"
+      :http-request="({ file }) => handleAction('import', file)"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT'">导入线下签约</el-button>
+    </el-upload>
   </div>
 </template>
 
@@ -10,9 +19,15 @@
     name: 'Operation',
     methods: {
       // 处理按钮的事件
-      handleAction(evName) {
-        this.$emit('behavior', evName);
+      handleAction(evName, file) {
+        this.$emit('behavior', evName, file);
       },
     },
   };
 </script>
+
+<style lang="scss" scoped>
+  .operate-button {
+    display: flex;
+  }
+</style>

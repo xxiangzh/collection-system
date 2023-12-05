@@ -38,7 +38,7 @@ export const COLUMNS = [
     minWidth: 120,
     showOverflowTooltip: true,
     // eslint-disable-next-line no-unused-vars
-    render: (h) => <span>******</span>,
+    render: (h, {row}) => <span>{row.payChannel === 'PAY_PING_PLUS_PLUS' ? '******' : ''}</span>,
   },
   {
     label: '商户编号',

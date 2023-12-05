@@ -1,6 +1,7 @@
 import { Message, MessageBox } from 'element-ui';
 import { formTranslators, childTableTranslators } from './translators';
 import Api from './api';
+import store from '@/store';
 
 /**
  * 子类型表格请求
@@ -9,20 +10,22 @@ import Api from './api';
  * @resolve 局部挂在父节点方法
  */
 export async function getChildTable({ categoryId, categoryName, projectId, orderBuzCode }, resolve) {
-  const { data } = await Api.baseApi(
-    {
-      categoryId,
-      orderBuzCode,
-      pageNo: 1,
-      pageSize: 1000,
-      projectId,
-      isIncludeDisabled: true,
-      isFilterNoRule: false, // 这个地方不需要过滤没有配置计价方式的收费项
-    },
-    'feeProductList'
-  );
   if (resolve) {
+    const { data } = await Api.baseApi(
+      {
+        categoryId,
+        orderBuzCode,
+        pageNo: 1,
+        pageSize: 1000,
+        projectId,
+        isIncludeDisabled: true,
+        isFilterNoRule: false, // 这个地方不需要过滤没有配置计价方式的收费项
+      },
+      'feeProductList'
+    );
     resolve(childTableTranslators(data, { categoryName, orderBuzCode }, resolve));
+  } else {
+    await store.dispatch(`table/getTableData`);
   }
 }
 

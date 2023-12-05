@@ -130,7 +130,7 @@
                 }),
               },
             });
-            window.open(url.href, '_blank');
+            window.open(url.href, '_blank', 'noopener,noreferrer');
             break;
           default:
             break;

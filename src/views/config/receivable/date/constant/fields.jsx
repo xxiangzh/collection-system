@@ -68,6 +68,17 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '推送公众号',
+    value: 'wechatAccountId',
+    type: 'select',
+    list: 'wechatAccountIdList',
+    required: true,
+    defaultProps: {
+      label: 'name',
+      value: 'id',
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },

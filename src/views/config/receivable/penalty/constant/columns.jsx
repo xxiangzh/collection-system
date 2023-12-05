@@ -40,7 +40,11 @@ export default {
       title: '减免本月违约金',
       field: 'deductionFlag',
       render: (h, { row }) => (
-        <span>{OR[row.deductionFlag == null && row.changeFlag != null ? false : row.deductionFlag]?.label ?? '-'}</span>
+        <span>
+          {row.settleType === 'DAY'
+            ? OR[row.deductionFlag == null && row.changeFlag != null ? false : row.deductionFlag]?.label ?? '-'
+            : '-'}
+        </span>
       ),
     },
     {

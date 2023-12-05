@@ -102,6 +102,9 @@
         const chargeObjectList = await useDictionary('SPTPE');
         this.listTypeInfo.linkObjectList = chargeObjectList;
       },
+      getFormData() {
+        return this.formData.data;
+      },
     },
   };
 </script>

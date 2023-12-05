@@ -389,4 +389,8 @@ export const CALCULATE_WAY = [
     label: '总价',
     value: 1
   },
+  {
+    label: '阶梯计价',
+    value: 5
+  },
 ]

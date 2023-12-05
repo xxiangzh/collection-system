@@ -130,7 +130,14 @@ export const COLUMNS = [
     minWidth: 110,
     showOverflowTooltip: true,
     // render: (h, { row }) => <span>{row.curAmount * 1 - row.amount * 1 ?? '-'}</span>,
-    render: (h, { row }) => <span>{obj.vm.Big(row.curAmount).minus(row.amount).toNumber().toFixed(2) ?? '-'}</span>,
+    // render: (h, { row }) => <span>{obj.vm.Big(row.curAmount).minus(row.amount).toNumber().toFixed(2) ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.adjustAmount ?? '-'}</span>,
+  },
+  {
+    label: '红冲金额',
+    minWidth: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.redHedgeAmount ?? '-'}</span>,
   },
   {
     label: '调整后应收金额',

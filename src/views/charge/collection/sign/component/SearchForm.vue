@@ -66,6 +66,9 @@
         this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
         this.listTypeInfo.contractStatusList = await useDictionary('CCTRST');
       },
+      getFormData() {
+        return this.formData.data;
+      },
     },
   };
 </script>
