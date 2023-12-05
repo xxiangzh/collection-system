@@ -1,6 +1,9 @@
 <template>
   <div class="collection-org">
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
+    <div class="operate-button">
+      <el-button v-permission="'EXPORT'" @click="handleClick('export')">导出</el-button>
+    </div>
     <el-row :gutter="15" v-loading="isLoading">
       <el-col :span="8">
         <div class="bg-purple">
@@ -175,6 +178,7 @@
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
   import DialogFormTl from './component/DialogFormTl.vue';
+  import { useProjectList } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -261,6 +265,7 @@
       },
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
@@ -299,6 +304,10 @@
             break;
           case 'bank-edit':
             this.dialogBankShow = true;
+            break;
+          case 'export':
+            const { projectList } = await useProjectList();
+            this.exportFile({ projectIdList: Object.keys(projectList) });
             break;
           default:
             this.dialogTlShow = true;
