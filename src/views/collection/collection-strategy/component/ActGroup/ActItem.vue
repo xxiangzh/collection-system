@@ -186,7 +186,7 @@
         v-model="formData.data.deadlineHour"
         clearable
         style="width: 285px"
-        v-inputLimit="{ limit: 0, type: '+', min: 3 }"
+        v-inputLimit="{ limit: 0, type: '+' }"
       >
         <template slot="prepend">执行时间</template>
         <template slot="append">小时内发送</template>
@@ -196,7 +196,7 @@
         v-model="formData.data.deadlineHour"
         clearable
         style="width: 285px"
-        v-inputLimit="{ limit: 0, type: '+', min: 3 }"
+        v-inputLimit="{ limit: 0, type: '+' }"
       >
         <template slot="prepend">超过</template>
         <template slot="append">小时停止发送</template>
@@ -277,6 +277,16 @@
                 },
               },
             ],
+            deadlineHour: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value != null && value !== '' && value < 3) {
+                    return callback('发送期限最小值为 3');
+                  }
+                  callback();
+                },
+              },
+            ],
           },
           fieldList: {
             conditions: {
@@ -326,7 +336,6 @@
               label: '发送期限',
               value: 'deadlineHour',
               type: 'slot',
-              required: true,
               show: false,
             },
           },
