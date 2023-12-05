@@ -107,13 +107,13 @@ const actions = {
       const { data } = await Api.buttonAuthByApp({ appId: getSystemId() });
       commit('SET_BUTTON_DATA', {
         ...data,
-        '/receivable/basic': {
-          button: [
-            ...data['/receivable/basic'].button,
-            ...data['/charge/detail'].button.filter((i) => ['CANCEL', 'RED', 'CANCEL_RED'].includes(i)),
-            ...data['/charge/receipt/list'].button.filter((i) => ['PREVIEW'].includes(i)),
-          ],
-        },
+        // '/receivable/basic': {
+        //   button: [
+        //     ...data['/receivable/basic'].button,
+        //     ...data['/charge/detail'].button.filter((i) => ['CANCEL', 'RED', 'CANCEL_RED'].includes(i)),
+        //     ...data['/charge/receipt/list'].button.filter((i) => ['PREVIEW'].includes(i)),
+        //   ],
+        // },
       });
     } catch (error) {
       console.log('按钮权限：', error);
