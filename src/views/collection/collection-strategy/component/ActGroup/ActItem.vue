@@ -376,6 +376,9 @@
           this.$set(this.formData.data, 'notGenType', item.value);
         }
       });
+      if (data.executeTimeList?.length > 1) {
+        data.executeTimeList.splice(1);
+      }
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
