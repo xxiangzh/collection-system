@@ -297,6 +297,7 @@
         selectProductArrears: [],
         listTypeInfo: {
           refundTypeList: [],
+          refundWayAllList: {},
           refundWayList: {},
           spaceList: {},
           customerList: [],
@@ -391,6 +392,14 @@
           this.$findItem(this.formData.fieldList, 'spaceId').required = val;
           this.$findItem(this.formData.fieldList, 'customerId').required = val;
           this.$nextTick(this.formData.ref?.clearValidate);
+          const refundWayList = { ...this.listTypeInfo.refundWayAllList };
+          if (!val) {
+            delete refundWayList.DEDUCT;
+          }
+          this.listTypeInfo.refundWayList = refundWayList;
+          if (!refundWayList[this.form.refundWay]) {
+            this.form.refundWay = '';
+          }
         },
         immediate: true,
       },
@@ -426,7 +435,8 @@
         });
 
         // 退款方式
-        useDictionary('RFDWY', ['DEDUCT'], { isAuth: true }).then((data) => {
+        useDictionary('RFDWY', [], { isAuth: true }).then((data) => {
+          this.listTypeInfo.refundWayAllList = data;
           this.listTypeInfo.refundWayList = data;
         });
       },
