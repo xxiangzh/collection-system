@@ -3,6 +3,17 @@ import store from '@/store';
 import { findFirstTarget } from '@/utils/util';
 import router from '@/router';
 
+/*
+ * 菜单Excel修改
+ * 1.菜单Excel父级去掉隐藏，改成菜单名
+ * 2.删掉本用于重定向的菜单
+ *
+ * 代码修改
+ * 1.删掉本用于重定向的菜单
+ * 2.原父级meta增加 title、type，去掉 isHidden
+ * 3.对应子集下children的activeMenu 改成父级path
+ */
+
 export default [
   {
     path: '/config',
@@ -13,9 +24,19 @@ export default [
     children: [
       {
         path: '/config/category',
-        component: () => import('@/layouts/BlankLayout.vue'),
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           title: '收费项配置',
+          type: 'horizontal',
         },
         children: [
           {
@@ -24,73 +45,49 @@ export default [
             meta: {
               title: '常规收费项配置',
               typeName: 'config-basic-config',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
             },
           },
           {
-            path: '/config/category/basic-link-layout',
-            redirect: '/config/category/basic-link-parent',
+            path: '/config/category/basic-link',
+            component: () => import('@/views/config/category/basic-link/index/index.vue'),
             meta: {
-              title: '常规收费项关联',
+              title: '收费项关联',
+              typeName: 'config-basic-link',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
             },
           },
           {
-            path: '/config/category/basic-link-parent',
-            redirect: (route) => {
-              const parentIndex = route.matched.length - 1;
-              const curPath = route.matched[parentIndex].path;
-              const curChildren = router
-                .getRoutes()
-                .filter((i) => i.parent?.path === curPath)
-                .map((i) => i.path);
-              return findFirstTarget(store.state.menu.menuData, curChildren);
-            },
-            component: () => import('@/layouts/horizontalLayout.vue'),
+            path: '/config/category/basic-link/batch',
+            component: () => import('@/views/config/category/basic-link/batch/index.vue'),
             meta: {
-              isHidden: true,
-              activeMenu: '/config/category/basic-link-layout',
+              title: '批量关联',
+              typeName: 'config-basic-link-batch',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
             },
-            children: [
-              {
-                path: '/config/category/basic-link',
-                component: () => import('@/views/config/category/basic-link/index/index.vue'),
-                meta: {
-                  title: '常规收费项关联',
-                  typeName: 'config-basic-link',
-                  activeMenu: '/config/category/basic-link-layout',
-                  isHiddenTitle: true,
-                },
-              },
-              {
-                path: '/config/category/basic-link/batch',
-                component: () => import('@/views/config/category/basic-link/batch/index.vue'),
-                meta: {
-                  title: '批量关联',
-                  typeName: 'config-basic-link-batch',
-                  activeMenu: '/config/category/basic-link-layout',
-                  isHiddenTitle: true,
-                },
-              },
-              {
-                path: '/config/category/basic-link/cancel',
-                component: () => import('@/views/config/category/basic-link/cancel/index.vue'),
-                meta: {
-                  title: '批量取消关联',
-                  typeName: 'config-basic-link-cancel',
-                  activeMenu: '/config/category/basic-link-layout',
-                  isHiddenTitle: true,
-                },
-              },
-              {
-                path: '/config/category/basic-link/manage',
-                component: () => import('@/views/config/category/basic-link/manage/index.vue'),
-                meta: {
-                  title: '收费项关联管理',
-                  typeName: 'config-basic-link-manage',
-                  activeMenu: '/config/category/basic-link-layout',
-                  isHiddenTitle: true,
-                },
-              },
-            ],
+          },
+          {
+            path: '/config/category/basic-link/cancel',
+            component: () => import('@/views/config/category/basic-link/cancel/index.vue'),
+            meta: {
+              title: '批量取消关联',
+              typeName: 'config-basic-link-cancel',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/config/category/basic-link/manage',
+            component: () => import('@/views/config/category/basic-link/manage/index.vue'),
+            meta: {
+              title: '收费项关联管理',
+              typeName: 'config-basic-link-manage',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
+            },
           },
           {
             path: '/config/category/sporadic-config',
@@ -98,6 +95,8 @@ export default [
             meta: {
               title: '零星收费项配置',
               typeName: 'config-sporadic-config-category',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
             },
           },
           {
@@ -106,15 +105,27 @@ export default [
             meta: {
               title: '零星计价方案',
               typeName: 'config-sporadic-valuation',
+              activeMenu: '/config/category',
+              isHiddenTitle: true,
             },
           },
         ],
       },
       {
         path: '/config/receivable',
-        component: () => import('@/layouts/BlankLayout.vue'),
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
         meta: {
           title: '应收配置',
+          type: 'horizontal',
         },
         children: [
           {
@@ -123,6 +134,8 @@ export default [
             meta: {
               title: '应收日期配置',
               typeName: 'config-receivable-date',
+              activeMenu: '/config/receivable',
+              isHiddenTitle: true,
             },
           },
           {
@@ -131,6 +144,8 @@ export default [
             meta: {
               title: '分摊方案',
               typeName: 'share-rule',
+              activeMenu: '/config/receivable',
+              isHiddenTitle: true,
             },
           },
           {
@@ -139,6 +154,8 @@ export default [
             meta: {
               title: '违约金配置',
               typeName: 'config-penalty',
+              activeMenu: '/config/receivable',
+              isHiddenTitle: true,
             },
           },
           {
@@ -147,6 +164,8 @@ export default [
             meta: {
               title: '消息推送配置',
               typeName: 'config-news-push',
+              activeMenu: '/config/receivable',
+              isHiddenTitle: true,
             },
           },
           {
@@ -155,15 +174,30 @@ export default [
             meta: {
               title: '模板配置',
               typeName: 'config-receivable-template',
+              activeMenu: '/config/receivable',
+              isHiddenTitle: true,
             },
           },
         ],
       },
       {
         path: '/config/charge',
-        component: () => import('@/layouts/BlankLayout.vue'),
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        props: {
+          matchedPath: '/config/charge',
+        },
         meta: {
           title: '收款配置',
+          type: 'horizontal',
         },
         children: [
           {
@@ -172,6 +206,8 @@ export default [
             meta: {
               title: '收费设置',
               typeName: 'config-charge-set',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
             },
           },
           {
@@ -180,6 +216,8 @@ export default [
             meta: {
               title: '收费明细配置',
               typeName: 'config-charge-schedule',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
             },
           },
           {
@@ -188,27 +226,21 @@ export default [
             meta: {
               title: '收款方式设置',
               typeName: 'config-payment-methods',
-            },
-          },
-          {
-            path: '/config/charge/collection/layout',
-            redirect: '/config/charge/collection',
-            component: () => import('@/layouts/BlankLayout.vue'),
-            meta: {
-              title: '托收配置',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
             },
           },
           {
             path: '/config/charge/collection',
-            // redirect: '/config/charge/collection/merchant',
             redirect: () => {
               const childrenList = ['/config/charge/collection/merchant', '/config/charge/collection/org'];
               return findFirstTarget(store.state.menu.menuData, childrenList);
             },
             component: () => import('@/layouts/horizontalLayout.vue'),
+            props: { inHorizontal: true },
             meta: {
-              isHidden: true,
-              activeMenu: '/config/charge/collection/layout',
+              title: '托收配置',
+              type: 'horizontal',
               tabsEnum: tabsEnum.collectionConfig,
             },
             children: [
@@ -217,7 +249,7 @@ export default [
                 component: () => import('@/views/config/charge/collection/org/index.vue'),
                 meta: {
                   title: '托收机构',
-                  activeMenu: '/config/charge/collection/layout',
+                  activeMenu: '/config/charge',
                   isHiddenTitle: true,
                   typeName: 'config-collection-org',
                 },
@@ -227,7 +259,7 @@ export default [
                 component: () => import('@/views/config/charge/collection/merchant/index.vue'),
                 meta: {
                   title: '主商户号',
-                  activeMenu: '/config/charge/collection/layout',
+                  activeMenu: '/config/charge',
                   isHiddenTitle: true,
                   typeName: 'config-collection-merchant',
                 },
@@ -240,6 +272,8 @@ export default [
             meta: {
               title: '收款码设置',
               typeName: 'config-charge-code',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
             },
           },
           // {
@@ -256,6 +290,8 @@ export default [
             meta: {
               title: '自动月结配置',
               typeName: 'config-charge-monthclose',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
             },
           },
           // {
