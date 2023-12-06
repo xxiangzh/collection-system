@@ -270,7 +270,7 @@
             executeTimeList: [
               {
                 validator: (rule, value, callback) => {
-                  if (!value.every((i) => !!i)) {
+                  if (!value || !value.every((i) => !!i)) {
                     return callback('请选择执行时间');
                   }
                   callback();
@@ -371,6 +371,7 @@
         this.handleEvent('collectionActionChange', data.collectionActionId, undefined, true);
         this.handleEvent('cycleChange', data.cycleUnit, undefined, true);
       }
+      this.$set(this.formData.data, 'notGenType', '');
       this.listTypeInfo.notGenTypeList.forEach((item) => {
         if (this.formData.data[item.value] != null) {
           this.$set(this.formData.data, 'notGenType', item.value);
@@ -400,14 +401,14 @@
               this.formData.fieldList.deadlineHour.show = true;
             } else {
               this.formData.data.combineCode = '';
-              if (!isInit && this.formData.data.collectionActionId !== 10) {
-                this.formData.data.notGenType = '';
-                this.listTypeInfo.notGenTypeList.forEach((item) => {
-                  this.formData.data[item.value] = null;
-                });
-              }
               this.formData.fieldList.deadlineHour.show = false;
               this.formData.data.deadlineHour = null;
+            }
+            if (!isInit && this.formData.data.collectionActionId !== 10) {
+              this.formData.data.notGenType = '';
+              this.listTypeInfo.notGenTypeList.forEach((item) => {
+                this.formData.data[item.value] = null;
+              });
             }
             this.formData.ref.clearValidate();
             break;
