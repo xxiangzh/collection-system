@@ -112,6 +112,7 @@
       'dialogData.show': {
         async handler(val) {
           if (val) {
+            this.disabledMonth = [];
             const usedProject = this.tableData
               .reduce((acc, cur) => {
                 const arr = acc.concat(cur.projectInfos ?? []);
