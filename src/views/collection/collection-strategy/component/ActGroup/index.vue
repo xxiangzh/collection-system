@@ -20,6 +20,7 @@
 
   const newActObj = () => ({
     collectionActionId: '', // 催收行为
+    combineCode: '',
     conditions: [], // 催收条件组
     cyclePer: '', // 行为周期
     cycleUnit: 'NONE', // 行为周期单位
@@ -30,6 +31,9 @@
     executeTimeList: null, // 执行时间
     time: null, // 生效期限
     _id: Date.now(),
+    notGenMonthsAfterGen: '',
+    notGenMonthsAfterExpress: '',
+    deadlineHour: '',
   });
 
   export default {
