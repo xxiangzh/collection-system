@@ -61,7 +61,9 @@
       async handleTable(action, row) {
         switch (action) {
           case 'edit':
-            this.uData = { ...row };
+          case 'updateCurrentPeriodReading':
+          case 'updatePriorPeriodReading':
+            this.uData = { ...row, type: action };
             this.dialogShow = true;
             break;
           case 'monthMeter':

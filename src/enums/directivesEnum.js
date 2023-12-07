@@ -230,6 +230,10 @@ export default {
     // 修改上期读数
     directives: [{ name: 'permission', value: 'UPDATE_PRIOR_PERIOD_READING' }],
   },
+  updateCurrentPeriodReading: {
+    // 修改本期读数
+    directives: [{ name: 'permission', value: 'UPDATE_CURRENT_PERIOD_READING' }],
+  },
   replenishRec: {
     // 补生成应收
     directives: [{ name: 'permission', value: 'REPLENISH_REC' }],
