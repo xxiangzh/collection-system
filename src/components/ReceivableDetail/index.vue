@@ -323,7 +323,8 @@
         const obj = {
           ...this.dialogData.data,
           ...params,
-          businessCode: businessCodeList[this.dialogData.type],
+          nonCodeFlag: true,
+          // businessCode: businessCodeList[this.dialogData.type],
           showSettled: true,
         };
         const { data } = await Api.baseApi(obj, this.dialogData.type);

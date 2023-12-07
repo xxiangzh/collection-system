@@ -1,0 +1,489 @@
+<template>
+  <elm-form
+    className="dialog-form"
+    :ref-obj.sync="formData.ref"
+    :data="formData.data"
+    :field-list="formData.fieldList"
+    :rules="formData.rules"
+    :list-type-info="allListTypeInfo"
+    label-width="110px"
+    :disabled="disabled"
+  >
+    <template v-slot:form-conditions>
+      <add-minus :value="formData.data.conditions" @add="handleAdd" @remove="handleRemove" :disabled="disabled">
+        <template v-slot="{ row, index }">
+          <div style="white-space: nowrap">
+            <el-select
+              class="dialog-form__input-shorter mr-10"
+              v-if="index !== 0"
+              v-model="row.conditionConnectOperator"
+              filterable
+              placeholder="请选择"
+            >
+              <el-option v-for="item in allListTypeInfo.connectList" :key="item.value" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+            <el-select
+              class="dialog-form__select"
+              v-model="row.condition"
+              filterable
+              placeholder="请选择催收条件"
+              @change="(val) => handleEvent('conditionChange', val, index)"
+            >
+              <el-option v-for="item in allListTypeInfo.conditionList" :key="item.value" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+            <el-select class="dialog-form__input-short" v-model="row.operator" filterable placeholder="请选择关系">
+              <el-option v-for="item in row.compareList" :key="item.value" :label="item.label" :value="item.value"> </el-option>
+            </el-select>
+            <el-input-number
+              v-if="
+                row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON' || row.condition === 'CZMON'
+              "
+              v-model="row.conditionValue"
+              placeholder="请输入条件值"
+              :controls="false"
+              :precision="row.condition === 'CZMON' ? 0 : 2"
+              :min="0"
+            ></el-input-number>
+            <el-input-number
+              v-if="
+                row.operator === 'BETWEEN' &&
+                (row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON' || row.condition === 'CZMON')
+              "
+              v-model="row.conditionValue2"
+              placeholder="请输入条件值"
+              :controls="false"
+              :precision="row.condition === 'CZMON' ? 0 : 2"
+              :min="0"
+            ></el-input-number>
+            <el-date-picker
+              v-if="row.condition === 'CEMON' || row.condition === 'CLMON'"
+              v-model="row.conditionValue"
+              type="month"
+              value-format="yyyyMM"
+              placeholder="请选择月"
+            >
+            </el-date-picker>
+            <el-date-picker
+              v-if="row.operator === 'BETWEEN' && (row.condition === 'CEMON' || row.condition === 'CLMON')"
+              v-model="row.conditionValue2"
+              type="month"
+              value-format="yyyyMM"
+              placeholder="请选择月"
+            >
+            </el-date-picker>
+            <el-select
+              v-if="row.condition === 'PTRSN' || row.condition === 'OWRS' || row.condition === 'RERS'"
+              class="dialog-form__select-long"
+              v-model="row.conditionValue"
+              filterable
+              multiple
+              collapse-tags
+              placeholder="请选择条件值"
+            >
+              <el-option v-for="item in row.valueList" :key="item.value" :label="item.label" :value="item.value"> </el-option>
+            </el-select>
+          </div>
+        </template>
+      </add-minus>
+    </template>
+    <template v-slot:form-collectionActionId>
+      <el-select
+        class="dialog-form__select"
+        v-model="formData.data.collectionActionId"
+        filterable
+        placeholder="请选择催收行为"
+        @change="(val) => handleEvent('collectionActionChange', val)"
+      >
+        <el-option v-for="item in allListTypeInfo.collectionActionList" :key="item.id" :label="item.name" :value="item.id">
+        </el-option>
+      </el-select>
+      <el-form-item
+        v-if="formData.data.collectionActionId === 1"
+        prop="combineCode"
+        :rules="{
+          required: true,
+          message: '请选择短信模板',
+          trigger: 'change',
+        }"
+        style="display: inline-block; margin-bottom: 0"
+      >
+        <el-select
+          class="dialog-form__select"
+          v-model="formData.data.combineCode"
+          filterable
+          placeholder="请选择短信模板"
+          @change="(val) => handleEvent('combineCodeChange', val)"
+        >
+          <el-option v-for="item in allListTypeInfo.templateList" :key="item.code" :label="item.name" :value="item.code">
+          </el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="formData.data.collectionActionId === 10" prop="notGenType" :rules="{}" class="mt-15">
+        <el-radio-group v-model="formData.data.notGenType">
+          <el-radio
+            v-for="i in listTypeInfo.notGenTypeList"
+            :key="i.value"
+            :label="i.value"
+            @click.native.prevent="handleEvent('notGenType', i.value)"
+          >
+            {{ i.label }}
+            <el-form-item :ref="i.value" :prop="i.value" style="display: inline-block" :rules="notGenTypeRules(i.value)">
+              <el-input
+                v-model="formData.data[i.value]"
+                :disabled="formData.data.notGenType !== i.value"
+                style="width: 60px"
+                v-inputLimit="{ limit: 0, type: '+', min: 0 }"
+                @click.native.stop
+              ></el-input>
+            </el-form-item>
+            月内不生成
+          </el-radio>
+        </el-radio-group>
+      </el-form-item>
+    </template>
+    <template v-slot:form-cyclePer>
+      <el-input
+        :disabled="formData.data.cycleUnit !== 'DAY'"
+        type="number"
+        min="1"
+        class="dialog-form__select"
+        v-model="formData.data.cyclePer"
+        placeholder="请输入数量"
+        clearable
+      >
+        <template slot="prefix">每</template>
+      </el-input>
+      <el-select
+        class="dialog-form__select"
+        v-model="formData.data.cycleUnit"
+        filterable
+        placeholder="请选择周期"
+        @change="(val) => handleEvent('cycleChange', val)"
+      >
+        <el-option v-for="item in allListTypeInfo.cycleList" :key="item.value" :label="item.label" :value="item.value">
+        </el-option>
+      </el-select>
+    </template>
+    <template v-slot:form-time>
+      <el-date-picker
+        type="daterange"
+        v-model="formData.data.time"
+        start-placeholder="开始时间"
+        end-placeholder="结束时间"
+        value-format="yyyy-MM-dd"
+      >
+      </el-date-picker>
+    </template>
+    <template v-slot:form-executeTimeList>
+      <el-time-picker
+        v-if="formData.data.collectionActionId !== 1"
+        v-model="executeTimeList"
+        value-format="HH:mm:ss"
+        class="dialog-form__input"
+        placeholder="请选择执行时间"
+      >
+      </el-time-picker>
+      <el-time-picker
+        v-else
+        v-for="(item, index) in executeTimeList || [null]"
+        :key="`${item}${index}`"
+        disabled
+        :value="item"
+        value-format="HH:mm:ss"
+        class="dialog-form__input"
+        placeholder="请选择执行时间"
+      >
+      </el-time-picker>
+    </template>
+  </elm-form>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import addMinus from '@/components/Add-minus/index.vue';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { deepClone } from '@/utils/util';
+  import { NewDATE, week } from '@/enums/commonEnum';
+
+  const conditionObj = {
+    condition: '',
+    conditionConnectOperator: '',
+    operator: '',
+    conditionValue: undefined,
+    conditionValue2: undefined,
+    compareList: [],
+    valueList: [],
+  };
+  export default {
+    components: {
+      addMinus,
+    },
+    props: {
+      itemData: {
+        type: Object,
+        default: () => ({}),
+      },
+      disabled: {
+        type: Boolean,
+        default: false,
+      },
+      initListTypeInfo: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
+    data() {
+      const validator = (rule, value, callback) => {
+        for (let i = 0; i < value.length; i++) {
+          const obj = value[i];
+          i === 0 ? delete obj.conditionConnectOperator : null;
+          obj.operator !== 'BETWEEN' ? delete obj.conditionValue2 : null;
+          if (Object.values(obj).every((item) => item !== '')) {
+            // 催收条件需完整填写可校验通过
+            callback();
+            return;
+          }
+        }
+        callback('请填写完整的催收条件');
+      };
+      return {
+        listTypeInfo: {
+          templateList: [],
+          dateList: [],
+          notGenTypeList: [
+            { label: '生成后', value: 'notGenMonthsAfterGen' },
+            { label: '寄送后', value: 'notGenMonthsAfterExpress' },
+          ],
+        },
+        formData: {
+          ref: null,
+          data: this.itemData,
+          rules: {
+            conditions: [{ required: true, validator, trigger: 'change' }],
+            collectionActionId: [{ required: true, message: '请选择催收行为', trigger: 'change' }],
+          },
+          fieldList: {
+            conditions: {
+              label: '催收条件',
+              value: 'conditions',
+              type: 'slot',
+            },
+            collectionActionId: {
+              label: '催收行为',
+              value: 'collectionActionId',
+              type: 'slot',
+            },
+            cyclePer: {
+              label: '行为周期',
+              value: 'cyclePer',
+              type: 'slot',
+              required: false,
+            },
+            cycleDay: {
+              label: '执行日期',
+              value: 'cycleDay',
+              type: 'select',
+              list: 'dateList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              show: false,
+              el: {
+                style: 'width:240px',
+              },
+            },
+            time: {
+              label: '生效期限',
+              value: 'time',
+              type: 'slot',
+              required: true,
+            },
+            executeTimeList: {
+              label: '执行时间',
+              value: 'executeTimeList',
+              type: 'slot',
+              required: true,
+            },
+          },
+        },
+      };
+    },
+    computed: {
+      executeTimeList: {
+        get() {
+          const { collectionActionId, executeTimeList } = this.formData.data;
+          return collectionActionId === 1 ? executeTimeList : executeTimeList?.[0];
+        },
+        set(val) {
+          this.$set(this.formData.data, 'executeTimeList', val ? [val] : null);
+        },
+      },
+      allListTypeInfo() {
+        return {
+          ...this.initListTypeInfo,
+          ...this.listTypeInfo,
+        };
+      },
+    },
+    async created() {
+      await this.init();
+      const { data } = this.formData;
+      if (!data.conditions.length) {
+        this.handleAdd();
+      } else {
+        data.conditions.forEach((item, index) => {
+          this.getCompareList(item.condition, index);
+        });
+        this.handleEvent('collectionActionChange', data.collectionActionId, undefined, true);
+        this.handleEvent('cycleChange', data.cycleUnit, undefined, true);
+      }
+      this.listTypeInfo.notGenTypeList.forEach((item) => {
+        if (this.formData.data[item.value] != null) {
+          this.$set(this.formData.data, 'notGenType', item.value);
+        }
+      });
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async init() {
+        this.listTypeInfo.dateList = this.formData.data.cycleDay === 'WEEK' ? week : NewDATE;
+      },
+      async handleEvent(evName, value, index, isInit) {
+        switch (evName) {
+          case 'conditionChange':
+            this.formData.data.conditions[index].operator = '';
+            this.formData.data.conditions[index].conditionValue = undefined;
+            this.getCompareList(value, index);
+            break;
+          case 'collectionActionChange':
+            if (value === 1) {
+              this.listTypeInfo.templateList = await this.getSelectData({
+                apiName: 'templateList',
+                params: {},
+                format: false,
+              });
+              if (!isInit) {
+                this.formData.data.executeTimeList = null;
+              }
+            } else {
+              this.formData.data.combineCode = '';
+              if (!isInit && this.formData.data.collectionActionId !== 10) {
+                this.formData.data.notGenType = '';
+                this.listTypeInfo.notGenTypeList.forEach((item) => {
+                  this.formData.data[item.value] = null;
+                });
+              }
+            }
+            this.formData.ref.clearValidate();
+            break;
+          case 'cycleChange':
+            if (value === 'DAY') {
+              this.formData.fieldList.cyclePer.required = true;
+            } else {
+              this.formData.fieldList.cyclePer.required = false;
+              this.formData.data.cyclePer = '';
+            }
+            this.formData.fieldList.cycleDay.show = !(value === 'NONE' || value === 'DAY');
+            if (!isInit) this.formData.data.cycleDay = '';
+            this.listTypeInfo.dateList = value === 'WEEK' ? week : NewDATE;
+            this.$nextTick(() => {
+              this.formData.ref.clearValidate();
+            });
+            break;
+          case 'combineCodeChange':
+            this.formData.data.executeTimeList = this.listTypeInfo.templateList.find(
+              (item) => item.code === value
+            )?.templateSendTimeList;
+            break;
+          case 'notGenType':
+            this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);
+            this.listTypeInfo.notGenTypeList.forEach((item) => {
+              if (item.value !== this.formData.data.notGenType) {
+                this.formData.data[item.value] = null;
+              }
+              this.$refs[item.value]?.[0]?.clearValidate();
+            });
+            break;
+          default:
+            break;
+        }
+      },
+      async getCompareList(value, index) {
+        if (value === 'PTRSN' || value === 'OWRS' || value === 'RERS') {
+          this.formData.data.conditions[index].compareList = Object.values(this.allListTypeInfo.compareList).filter((item) => {
+            return item.value === 'EQ' || item.value === 'NE';
+          });
+          this.formData.data.conditions[index].valueList = await useDictionary(value);
+        } else {
+          this.formData.data.conditions[index].compareList = Object.values(this.allListTypeInfo.compareList).filter((item) => {
+            return item.value !== 'NE';
+          });
+        }
+      },
+      handleAdd() {
+        this.formData.data.conditions.push(deepClone(conditionObj));
+      },
+      handleRemove(index) {
+        this.formData.data.conditions.splice(index, 1);
+      },
+      notGenTypeRules(key) {
+        return {
+          validator: (rule, value, callback) => {
+            if (this.formData.data.notGenType === key && !value) {
+              return callback('请填写');
+            }
+            callback();
+          },
+        };
+      },
+    },
+  };
+</script>
+
+<style lang="scss" scoped>
+  ::v-deep .el-input__prefix {
+    font-size: 14px;
+    color: $--color-text-primary;
+  }
+  ::v-deep .dialog-form .el-date-editor--timerange.el-input__inner,
+  .dialog-form__input {
+    width: 450px;
+    &-short {
+      width: 130px;
+    }
+    &-shorter {
+      width: 80px;
+    }
+  }
+  ::v-deep {
+    .dialog-form .el-date-editor--month,
+    .dialog-form .el-input-number.is-without-controls {
+      width: 130px;
+    }
+  }
+  ::v-deep .el-form-item--small.el-form-item:nth-child(3) {
+    margin-bottom: 0;
+  }
+  .dialog-form__select {
+    width: 240px;
+    @extend .mr-10;
+  }
+  .dialog-form__select-long {
+    width: 260px;
+  }
+  .mr-10 {
+    margin-right: 10px;
+  }
+
+  .dialog-form {
+    background: #fafafa;
+    padding: 18px 0;
+  }
+  ::v-deep.dialog-form > .el-form-item--small.el-form-item:not(:nth-last-child(1)) {
+    margin-bottom: 18px;
+  }
+</style>

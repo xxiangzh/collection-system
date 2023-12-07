@@ -59,7 +59,7 @@
           const _DATA = this.dialogData.data;
           const { data: tableData } = await Api.baseApi(
             {
-              businessCode: _DATA.businessCode,
+              // businessCode: _DATA.businessCode,
               chargeObjectId: _DATA.chargeObjectId,
               chargeObjectType: _DATA.chargeObjectType,
               contractNo: _DATA.contractNo,
@@ -70,6 +70,7 @@
               productId: _DATA.productId,
               projectId: _DATA.projectId,
               receivableMonth: _DATA.receivableMonth,
+              nonCodeFlag: _DATA.nonCodeFlag,
             },
             'billDetail'
           );

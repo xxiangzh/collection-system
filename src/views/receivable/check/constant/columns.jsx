@@ -41,6 +41,12 @@ export default {
       render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
     },
     {
+      label: '客户名称',
+      minWidth: '180px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
+    },
+    {
       label: '收费项',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -89,7 +95,7 @@ export default {
 
     {
       label: '操作',
-      minWidth: '80px',
+      minWidth: '150px',
       fixed: 'right',
       render: (h, { row }) => {
           {/* <el-button
@@ -117,7 +123,18 @@ export default {
           {/* <el-button type="text" size="medium" {...vm.directives.log} on-click={() => vm.$emit('action', 'log', row)}>
             日志
           </el-button> */}
+        const errorArr = ['product_rel_date_is_end', 'fee_product_is_energy_false', 'advance_account_no_deduct']
         const BTN_ARR = {
+          handleUnusual: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!errorArr.includes(row.errorReasonCode )}
+              on-click={() => vm.$emit('action', 'handleUnusual', row)}
+            >
+              处理异常
+            </el-button>
+          ),
           detail: (
             <el-button
               type="text"

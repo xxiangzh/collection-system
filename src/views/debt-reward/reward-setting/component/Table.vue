@@ -45,13 +45,23 @@
       '$store.state.table.tableData': {
         handler(val) {
           this.tableData = [];
-          val.forEach((i) => {
-            if (i.clearType === '1') {
-              this.tableData.push({ conditionType: 'month', rowspan: 2, ...i });
-              this.tableData.push({ conditionType: 'fee', rowspan: 0, ...i });
-            } else {
-              this.tableData.push({ conditionType: 'fee', rowspan: 1, ...i });
-            }
+
+          val.forEach((detail) => {
+            const { configDetailList } = detail;
+            const rowIndex = this.tableData.length;
+            let span = 0;
+
+            configDetailList.forEach((i) => {
+              if (i.clearType === '1') {
+                span += 2;
+                this.tableData.push({ conditionType: 'month', rowspan: 2, rowRowspan: 0, ...i, ...detail });
+                this.tableData.push({ conditionType: 'fee', rowspan: 0, rowRowspan: 0, ...i, ...detail });
+              } else {
+                span += 1;
+                this.tableData.push({ conditionType: 'fee', rowspan: 1, rowRowspan: 0, ...i, ...detail });
+              }
+            });
+            this.tableData[rowIndex].rowRowspan = span;
           });
         },
       },
@@ -64,10 +74,19 @@
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('updates', ['updateData']),
 
-      objectSpanMethod({ row, columnIndex }) {
-        if (columnIndex < 4) {
+      objectSpanMethod({ row, column }) {
+        if (['conditionType', 'enabledTime', 'disabledTime', 'billMonthRange', 'billMonth'].includes(column.property)) {
+          return;
+        }
+        if (['clearType', 'clearRate', 'rewardRate', 'projectName'].includes(column.property)) {
           return {
             rowspan: row.rowspan,
+            colspan: 1,
+          };
+        }
+        if (['clearCode', 'billType', 'clearName', 'operation'].includes(column.property)) {
+          return {
+            rowspan: row.rowRowspan,
             colspan: 1,
           };
         }

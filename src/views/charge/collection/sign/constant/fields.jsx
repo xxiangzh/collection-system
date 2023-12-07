@@ -91,6 +91,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '开户银行',
+    value: 'bankName',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '持卡人姓名',
     value: 'bankAccountName',
     type: 'input',

@@ -69,6 +69,7 @@
         handleUpdate: 'updateData',
       }),
       ...mapActions('selects', ['getSelectData']),
+      ...mapActions('upload', ['exportFile']),
       async handleChange(evName) {
         switch (evName) {
           case 'cityList':
@@ -99,13 +100,17 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.disabled)
-              return this.$message({
-                message: '此项目未配置该托收机构！',
-                type: 'warning',
-              });
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                if (this.form.collectionOrg === 'OFFLINE_BANK') {
+                  await this.exportFile(this.form);
+                  return;
+                }
+                if (this.disabled)
+                  return this.$message({
+                    message: '此项目未配置该托收机构！',
+                    type: 'warning',
+                  });
                 this.form.collectionOrg === 'FINANCE_UNION' ? await financialManual(this.form) : await manual(this.form);
               }
             });

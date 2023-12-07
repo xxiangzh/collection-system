@@ -195,7 +195,7 @@
                 },
                 'feeProductDetail'
               );
-              const { isEnergy, meters } = productDetail.data;
+              const { isEnergy, meters, isLadderPrice, priceString, ladderPrice } = productDetail.data;
               return {
                 ...i,
                 uIndex: index,
@@ -203,6 +203,9 @@
                 termStr: diffDate(i.startDate, i.endDate).str,
                 penalRate: `${this.Big(i.penalRate).times(100).toNumber()}%`,
                 isEnergy,
+                isLadderPrice,
+                ladderPrice,
+                price: i.feeType === 5 ? priceString : i.price,
                 meters,
                 feeList: await this.getSelectData({
                   apiName: 'multiProductList',
@@ -322,6 +325,7 @@
             items: this.formData.data.items.map((i) => {
               return {
                 ...i,
+                price: i.feeType === 5 ? '' : i.price,
                 feeList: [],
               };
             }),

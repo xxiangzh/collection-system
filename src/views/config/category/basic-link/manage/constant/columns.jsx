@@ -158,4 +158,9 @@ export const LINK_OBJECT_COLUMN = [
     prop: 'price',
     showOverflowTooltip: true,
   },
+  {
+    label: '关联类型',
+    prop: 'relationTypeText',
+    showOverflowTooltip: true,
+  },
 ];

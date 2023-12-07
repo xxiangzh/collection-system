@@ -287,6 +287,10 @@
           case 'save':
             await this.formData.ref.validate();
             this.$refs.ladder ? await this.$refs.ladder.validate() : '';
+            // 如果从数据校验来的，productId对得上就补充状态接口
+            if (this.$route.params?.errorProductId === this.form.productId) {
+              this.form.fromPage = 'check';
+            }
             await saveChild({
               ...this.form,
               penaltyRatio: this.Big(this.form.penaltyRatio).div(100).toNumber(),

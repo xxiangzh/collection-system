@@ -41,6 +41,7 @@ export default [
         children: [
           {
             path: '/config/category/basic',
+            name: '/config/category/basic',
             component: () => import('@/views/config/category/basic/index.vue'),
             meta: {
               title: '常规收费项配置',
@@ -51,6 +52,7 @@ export default [
           },
           {
             path: '/config/category/basic-link',
+            name: '/config/category/basic-link',
             component: () => import('@/views/config/category/basic-link/index/index.vue'),
             meta: {
               title: '收费项关联',

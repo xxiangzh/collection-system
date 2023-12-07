@@ -43,6 +43,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
+  import Api from '../service/api';
 
   export default {
     name: 'DialogForm',
@@ -76,6 +77,7 @@
           dateList: NewDATE,
           periodList: [],
           generateMonthList: [],
+          wechatAccountIdList: [],
         },
         form: {
           projectId: '',
@@ -103,6 +105,8 @@
         format: false,
         alias: { label: 'name', value: 'productId' },
       });
+      const { data: wechatAccountIdList } = await Api.portalApi({}, 'wechatList');
+      this.listTypeInfo.wechatAccountIdList = wechatAccountIdList;
       if (this.updateRow?.isEdit) {
         this.handleEvent('priodChange', this.updateRow.period);
         const [generateDate] = this.updateRow.generateDate ? this.updateRow.generateDate.split(' ') : ['', ''];

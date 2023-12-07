@@ -80,7 +80,7 @@
                 rules={{ required: true, message: `请选择${column.label}` }}
               >
                 <el-select
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   type="text"
                   v-model={row[column.property]}
                   placeholder="请选择收费项目"
@@ -111,7 +111,7 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择起租日期"
@@ -150,7 +150,7 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择到租日期"
@@ -195,12 +195,17 @@
                 <el-select
                   v-model={row[column.property]}
                   disabled={
-                    this.$route.meta.typeName === 'detail' || row.feeList[this.formData.data.items[$index].productId]?.isEnergy
+                    this.$route.meta.typeName === 'detail' ||
+                    (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                   }
                 >
-                  {CALCULATE_WAY.map((item) => (
-                    <el-option label={item.label} value={item.value} />
-                  ))}
+                  {CALCULATE_WAY.map((item) => {
+                    // 补充阶梯
+                    return (!row.isLadderPrice && item.value !== 5) || row.isLadderPrice ? (
+                      <el-option label={item.label} value={item.value} />
+                    ) : null;
+                  })}
                 </el-select>
               </el-form-item>
             ),
@@ -242,7 +247,9 @@
                       ]}
                     >
                       <el-input-number
-                        disabled={this.$route.meta.typeName === 'detail'}
+                        disabled={
+                          this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                        }
                         v-model={row[column.property]}
                         controls={false}
                         clearable={true}
@@ -287,24 +294,30 @@
                   },
                 ]}
               >
-                <el-input-number
-                  disabled={
-                    this.$route.meta.typeName === 'detail' || row.feeList[this.formData.data.items[$index].productId]?.isEnergy
-                  }
-                  v-model={row[column.property]}
-                  onInput={() => {
-                    const curValueArr = `${row[column.property]}`.split('.');
-                    if (curValueArr[1]?.length > 10) {
-                      this.$nextTick(() => {
-                        this.$set(row, column.property, Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`));
-                      });
+                {row.feeType === 5 ? (
+                  <el-input disabled v-model={row[column.property]} />
+                ) : (
+                  <el-input-number
+                    disabled={
+                      this.$route.meta.typeName === 'detail' ||
+                      (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                      row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                     }
-                  }}
-                  controls={false}
-                  clearable={true}
-                  style={{ width: '100%' }}
-                  max={100000000}
-                />
+                    v-model={row[column.property]}
+                    onInput={() => {
+                      const curValueArr = `${row[column.property]}`.split('.');
+                      if (curValueArr[1]?.length > 10) {
+                        this.$nextTick(() => {
+                          this.$set(row, column.property, Number(`${curValueArr[0]}.${curValueArr[1].substring(0, 10)}`));
+                        });
+                      }
+                    }}
+                    controls={false}
+                    clearable={true}
+                    style={{ width: '100%' }}
+                    max={100000000}
+                  />
+                )}
               </el-form-item>
             ),
             renderHeader: (h, { column }) => (
@@ -338,6 +351,7 @@
                   chargeObjectType: i.chargeObjectType,
                   index,
                 }),
+                isNewItem: true,
               };
             })
           )),
@@ -378,10 +392,12 @@
         return productList;
       },
       async productSelect(val, row, $index) {
-        const { price, penaltyRatio, isEnergy } = row.feeList[val];
+        const { penaltyRatio, isEnergy, isLadderPrice, ladderPrice, priceString } = row.feeList[val];
         this.$set(row, 'penalRate', `${multipliedByHundred(penaltyRatio)}%`);
-        this.$set(row, 'price', price);
-        this.$set(row, 'feeType', isEnergy ? 4 : 1);
+        this.$set(row, 'price', priceString);
+        this.$set(row, 'ladderPrice', ladderPrice);
+        this.$set(row, 'isLadderPrice', isLadderPrice);
+        this.$set(row, 'feeType', isEnergy ? (isLadderPrice ? 5 : 4) : 1); // 补充阶梯
         if (isEnergy) {
           const { data } = await CommonApi.baseApi(
             {
@@ -420,7 +436,10 @@
           : [
               {
                 type: 'selection',
-                selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+                selectable: (row) =>
+                  this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                    ? false
+                    : true,
               },
               ...this.COLUMNS,
             ];

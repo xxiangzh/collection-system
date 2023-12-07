@@ -6,6 +6,7 @@
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData" />
     <dialogProject v-if="dialogProjectShow" v-model="dialogProjectShow" :update-row="uData" />
+    <DialogAssign v-if="DialogAssignShow" v-model="DialogAssignShow" :update-row="uData" />
   </div>
 </template>
 
@@ -14,6 +15,7 @@
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogProject from './component/DialogProject.vue';
+  import DialogAssign from './component/DialogAssign.vue';
 
   export default {
     components: {
@@ -21,11 +23,13 @@
       DialogForm,
       DialogProject,
       pageOperation,
+      DialogAssign,
     },
     data() {
       return {
         dialogShow: false,
         dialogProjectShow: false,
+        DialogAssignShow: false,
         uData: null,
       };
     },
@@ -43,6 +47,10 @@
           case 'allocation':
             this.uData = { ...row };
             this.dialogProjectShow = true;
+            break;
+          case 'assign':
+            this.uData = { ...row };
+            this.DialogAssignShow = true;
             break;
           default:
             break;

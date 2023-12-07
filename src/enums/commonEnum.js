@@ -133,10 +133,10 @@ export const collectionTypes = {
     label: '常规收款',
     value: 'NORMAL',
   },
-  MULTI: {
-    label: '多经收款',
-    value: 'MULTI',
-  },
+  // MULTI: {
+  //   label: '多经收款',
+  //   value: 'MULTI',
+  // },
   ODD: {
     label: '零星收款',
     value: 'ODD',
@@ -238,3 +238,14 @@ for (let i = 1; i <= 12; i++) {
 }
 
 export { YearList, MonthList };
+
+export const collectionStrategyTypes = {
+  NORMAL: {
+    label: '常规催收',
+    value: 'NORMAL',
+  },
+  SPECIAL: {
+    label: '专项催收',
+    value: 'SPECIAL',
+  },
+};

@@ -1,14 +1,6 @@
-<!--
- * @Author: your name
- * @Date: 2021-10-29 09:26:25
- * @LastEditTime: 2021-11-05 16:53:12
- * @LastEditors: your name
- * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- * @FilePath: \collection-system\src\views\charge\collecting\manage\index.vue
--->
 <template>
   <div>
-    <search-form />
+    <search-form ref="search" />
     <div class="table-content">
       <page-operation @behavior="handleTable" />
       <page-table @action="handleTable" />
@@ -36,14 +28,14 @@
       };
     },
     methods: {
-      ...mapActions('upload', ['exportFile']),
+      ...mapActions('upload', ['upload', 'exportFile']),
       /**
        * @create 新增
        * @edit 修改
        * @delete 删除
        */
-      handleTable(action, row) {
-        console.log(action, row);
+      async handleTable(action, row) {
+        const params = this.$refs.search.getFormData();
         switch (action) {
           case 'offer': // 批量报盘
             this.dialogTipShow = true;
@@ -55,6 +47,13 @@
             break;
           case 'export':
             this.exportFile();
+            break;
+          case 'import':
+            await this.upload({
+              ...params,
+              file: row,
+            });
+            this.$store.dispatch(`table/getTableData`);
             break;
           default:
             break;

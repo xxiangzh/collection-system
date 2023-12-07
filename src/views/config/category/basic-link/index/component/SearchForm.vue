@@ -1,5 +1,11 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    ref="search"
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    :initSearch="false"
+  />
 </template>
 
 <script>
@@ -7,6 +13,7 @@
   import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { customerStatusList, OR } from '@/enums/commonEnum';
+  import { relationTypes } from '../constant/enums';
 
   export default {
     name: 'SearchFormPrefix',
@@ -19,6 +26,7 @@
           linkObjectList: [],
           customerStatusList,
           orList: OR,
+          relationTypes,
         },
         formData: {
           ref: null,
@@ -88,6 +96,20 @@
                 clearable: true,
               },
             },
+            {
+              label: '关联类型',
+              value: 'relationType',
+              type: 'select',
+              list: 'relationTypes',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
@@ -101,6 +123,9 @@
         // TODO: 关联对象数据字段只要经营房屋/规划房间/专有产权车位数据
         const chargeObjectList = await useDictionary('SPTPE');
         this.listTypeInfo.linkObjectList = chargeObjectList;
+      },
+      getFormData() {
+        return this.formData.data;
       },
     },
   };

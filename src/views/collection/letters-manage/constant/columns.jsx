@@ -34,6 +34,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '催收策略',
+    prop: 'collectionRuleName',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '基本费欠费金额',
     prop: 'receivableTotalAmount',
     minWidth: 120,
@@ -71,7 +77,7 @@ export const COLUMNS = [
   {
     label: '下单状态',
     render: (h, { row }) => {
-      return <ElmBadge status={row.isDownOrder === true ? 'success' : ''} text={row.isDownOrder ? '已下单' : '未下单'} />;
+      return <ElmBadge status={row.isSendEms === true ? 'success' : ''} text={row.isSendEms ? '已下单' : '未下单'} />;
     },
   },
   {
@@ -155,3 +161,24 @@ export const COLUMNS = [
     },
   },
 ];
+
+export const COLUMNS_WAYBILL_STATUS = [
+  {
+    label: '运单号',
+    prop: 'waybillNo',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '时间',
+    prop: 'opTime',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '状态',
+    prop: 'wayBillStatusText',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+]

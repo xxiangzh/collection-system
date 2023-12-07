@@ -95,6 +95,7 @@ export const COLUMNS = [
   },
   {
     label: '操作',
+    prop: 'operation',
     width: 200,
     fixed: 'right',
     render: (h, { row }) => {

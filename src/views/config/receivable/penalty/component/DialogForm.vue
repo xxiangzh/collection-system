@@ -213,8 +213,10 @@
                     immediate: false,
                   });
                 }
-                this.dialogVisible = false;
-                this.$emit('updateTable');
+                setTimeout(() => {
+                  this.dialogVisible = false;
+                  this.$emit('updateTable');
+                }, 0);
               }
             });
             break;

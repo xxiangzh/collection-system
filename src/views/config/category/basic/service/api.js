@@ -17,7 +17,11 @@ const urls = {
   linkObject: 'fee/product/relation/object/page',
   linkSave: 'fee/product/relation/mapper/cover',
   deleteChildRow: 'fee/product/delete',
-  priceLog: 'fee/product/priceLog/list',
+  priceLog: 'fee/product/modifyLog/list',
+  relInfo: 'fee/product/relInfo/list',
+  relationManage: 'fee/product/relation/manage/withIndependentTime',
+  multiCancel: 'fee/product/relation/mapper/cancel',
+  errorUpdateStatus: 'receivable/error/update/status',
 };
 
 export default {

@@ -19,6 +19,7 @@ export async function isRelationProductTable(params) {
           customerId: params.customerId,
           customerType: params.customerType,
           masterOwnerId: params.masterOwnerId,
+          relationType: params.relationType,
         },
         'isRelationProductTable'
       );

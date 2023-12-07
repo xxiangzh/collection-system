@@ -3,6 +3,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import searchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
 
@@ -23,6 +24,7 @@
             { label: '已邮寄', value: 'DOWN' },
           ],
           typeList: [],
+          collectionRuleList: [],
         },
         formData: {
           ref: null,
@@ -33,6 +35,7 @@
             isPrint: '',
             sendStatus: '',
             letterType: '',
+            ruleIds: [],
           },
           rules: {},
           btnList: [
@@ -109,12 +112,39 @@
                 clearable: true,
               },
             },
+            {
+              label: '催收策略',
+              value: 'ruleIds',
+              type: 'select',
+              list: 'collectionRuleList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
           ],
         },
       };
     },
     async created() {
       this.listTypeInfo.typeList = await useDictionary('LETTP');
+      this.listTypeInfo.collectionRuleList = await this.getSelectData({
+        apiName: 'collectionRuleList',
+        alias: { label: 'name', value: 'id' },
+      });
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      getFormData() {
+        return this.formData.data;
+      },
     },
   };
 </script>
