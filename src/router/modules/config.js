@@ -20,6 +20,7 @@ export default [
         children: [
           {
             path: '/config/category/basic',
+            name: '/config/category/basic',
             component: () => import('@/views/config/category/basic/index.vue'),
             meta: {
               title: '常规收费项配置',
@@ -30,7 +31,7 @@ export default [
             path: '/config/category/basic-link-layout',
             redirect: '/config/category/basic-link-parent',
             meta: {
-              title: '常规收费项关联',
+              title: '收费项关联',
             },
           },
           {
@@ -52,9 +53,10 @@ export default [
             children: [
               {
                 path: '/config/category/basic-link',
+                name: '/config/category/basic-link',
                 component: () => import('@/views/config/category/basic-link/index/index.vue'),
                 meta: {
-                  title: '常规收费项关联',
+                  title: '收费项关联',
                   typeName: 'config-basic-link',
                   activeMenu: '/config/category/basic-link-layout',
                   isHiddenTitle: true,

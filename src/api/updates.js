@@ -61,11 +61,12 @@ const urls = Object.assign(
 );
 
 export default {
-  update(data, type, reqType = 'post') {
+  update(data, type, reqType = 'post', configParams = {}) {
     return request({
       url: `${urls[type]}`,
       method: reqType,
       data,
+      ...configParams,
     });
   },
 };

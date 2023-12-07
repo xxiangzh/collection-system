@@ -7,7 +7,6 @@
     :dialogWidth="'1400px'"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
-    :orderBuzCode="'01'"
     :sumUpFields="['amount']"
     :getLeftApi="{
       space: 'recoilSpace',
@@ -143,6 +142,7 @@
                   chargeObjectType: item.chargeObjectType,
                   receivableMonth: item.receivableMonth,
                   receivableId: item.receivableId,
+                  contractNo: item.contractNo,
                 };
               }),
               projectId: this.dialogData.data.projectId,

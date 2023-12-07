@@ -131,6 +131,11 @@
               type: 'log',
             };
             break;
+          case 'generate':
+            await api.baseApi({ id: row.id }, 'generate');
+            this.$message.success('操作成功');
+            this.getTableData();
+            break;
           default:
             break;
         }

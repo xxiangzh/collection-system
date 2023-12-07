@@ -128,9 +128,13 @@ server.interceptors.response.use(
               window.location.replace(`${unifiedURI()}`);
               break;
             default:
-              Message.error({
-                message: res.message,
-              });
+              if (response.config?.errorCallback) {
+                response.config?.errorCallback(res);
+              } else {
+                Message.error({
+                  message: res.message,
+                });
+              }
               return Promise.reject(res);
           }
           return false;

@@ -21,6 +21,7 @@ const urls = {
   relInfo: 'fee/product/relInfo/list',
   relationManage: 'fee/product/relation/manage/withIndependentTime',
   multiCancel: 'fee/product/relation/mapper/cancel',
+  errorUpdateStatus: 'receivable/error/update/status',
 };
 
 export default {

@@ -34,6 +34,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '催收策略',
+    prop: 'collectionRuleName',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '基本费欠费金额',
     prop: 'receivableTotalAmount',
     minWidth: 120,

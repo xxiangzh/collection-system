@@ -29,6 +29,7 @@
   import DialogPrice from './component/DialogPrice.vue';
   import DialogLinkData from './component/DialogLinkData.vue';
   import { deleteChildRow } from './service/interactors.js';
+  import { childTableTranslators } from './service/translators.js';
 
   export default {
     components: {
@@ -60,6 +61,17 @@
         childRow: null,
         dialogPriceData: null,
       };
+    },
+    async mounted() {
+      if (Object.values(this.$route.params).length > 0) {
+        this.handleTableClick(
+          'childEdit',
+          childTableTranslators(
+            [{ ...this.$route.params, fromPage: 'check', feeRuleId: this.$route.params.feeRuleId / 1 }],
+            {}
+          )[0]
+        );
+      }
     },
     methods: {
       ...mapActions('deletes', ['deleteData']),

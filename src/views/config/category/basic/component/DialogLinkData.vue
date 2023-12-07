@@ -82,6 +82,10 @@
             field: 'chargeObjectName',
           },
           {
+            title: '关联类型',
+            field: 'relationTypeText',
+          },
+          {
             title: '关联时间',
             field: 'relTime',
           },

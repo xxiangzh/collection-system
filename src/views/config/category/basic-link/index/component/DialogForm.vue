@@ -29,7 +29,9 @@
         :max-height="500"
         ref="table"
       />
-      <div class="table-row-add" @click="addRow" v-if="!disabled"><i class="el-icon-plus"></i>添加收费项</div>
+      <div class="table-row-add" @click="addRow" v-if="!disabled && updateRow.relationType !== 'CTR'"
+        ><i class="el-icon-plus"></i>添加收费项</div
+      >
     </div>
     <span slot="footer" class="dialog-footer" v-if="updateRow.action === 'editStartTime'">
       <el-button type="primary" @click="handleClick('save')" :disabled="this.tableData.length === 0" v-preventReClick>
@@ -404,7 +406,7 @@
       };
       this.selectFeeList = await this.getSelectData({
         apiName: 'feeList',
-        params: { projectId: this.form.projectId },
+        params: { projectId: this.form.projectId, orderBuzCode: '01,02' },
         format: false,
       });
       this.isRelationProductTable();
@@ -416,7 +418,7 @@
       getFeeList() {
         const productIds = this.tableData.map((i) => i.productId);
         this.feeList = this.selectFeeList.filter((i) => {
-          return !productIds.includes(i.id);
+          return !productIds.includes(i.id) && ![2, 3].includes(i.feeRuleId);
         });
       },
       async isRelationProductTable() {
@@ -501,6 +503,7 @@
           await relationAppend({
             chargeObjects: [this.form],
             productList: pList,
+            relationType: row.relationType,
           });
           // 编辑
           if (row.editMagnificationStatus) {

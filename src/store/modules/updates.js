@@ -26,14 +26,14 @@ const getters = {};
  */
 const actions = {
   updateData({ dispatch }, payload, text = UPDATE_TEXT) {
-    const { params = {} } = payload;
+    const { params = {}, configParams } = payload;
     const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const reqType = payload?.reqType || 'post';
     const TEXT = payload?.text || text;
     const immediateUpdate = payload?.immediate ?? true;
     return new Promise(async (resolve, reject) => {
       try {
-        await uApi.update({ ...params }, typeName, reqType);
+        await uApi.update({ ...params }, typeName, reqType, configParams);
         Message.success(TEXT);
         if (immediateUpdate) {
           dispatch('table/getTableData', { typeName }, { root: true });

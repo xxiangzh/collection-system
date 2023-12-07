@@ -52,11 +52,12 @@ const urls = Object.assign(
 );
 
 export default {
-  save(data, type) {
+  save(data, type, configParams = {}) {
     return request({
       url: `${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
     });
   },
 };

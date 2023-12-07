@@ -143,7 +143,7 @@
             };
             break;
           case 'serialNo':
-            // this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
+            this.$refs.search.formData.data.serialNo = value.sourceSerialNo;
             this.$refs.search.searchFun({ serialNo: value.sourceSerialNo });
             break;
           case 'red':

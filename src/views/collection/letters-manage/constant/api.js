@@ -10,6 +10,7 @@ const urls = {
   createOrder: `${idc}/urge/collectionLetter/express/createOrder`,
   queryWaybill: `${idc}/urge/collectionLetter/express/waybill`,
   printWaybill: `${idc}/urge/collectionLetter/print/wayBill/batch`,
+  generate: `${idc}/urge/collectionLetter/manual/generate`,
 };
 
 export default {

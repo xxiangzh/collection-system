@@ -37,22 +37,24 @@
               <el-option v-for="item in row.compareList" :key="item.value" :label="item.label" :value="item.value"> </el-option>
             </el-select>
             <el-input-number
-              v-if="row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON'"
+              v-if="
+                row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON' || row.condition === 'CZMON'
+              "
               v-model="row.conditionValue"
               placeholder="请输入条件值"
               :controls="false"
-              :precision="2"
+              :precision="row.condition === 'CZMON' ? 0 : 2"
               :min="0"
             ></el-input-number>
             <el-input-number
               v-if="
                 row.operator === 'BETWEEN' &&
-                (row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON')
+                (row.condition === 'CGAMT' || row.condition === 'PTAMT' || row.condition === 'CGMON' || row.condition === 'CZMON')
               "
               v-model="row.conditionValue2"
               placeholder="请输入条件值"
               :controls="false"
-              :precision="2"
+              :precision="row.condition === 'CZMON' ? 0 : 2"
               :min="0"
             ></el-input-number>
             <el-date-picker
@@ -117,6 +119,28 @@
           <el-option v-for="item in allListTypeInfo.templateList" :key="item.code" :label="item.name" :value="item.code">
           </el-option>
         </el-select>
+      </el-form-item>
+      <el-form-item v-if="formData.data.collectionActionId === 10" prop="notGenType" :rules="{}" class="mt-15">
+        <el-radio-group v-model="formData.data.notGenType">
+          <el-radio
+            v-for="i in listTypeInfo.notGenTypeList"
+            :key="i.value"
+            :label="i.value"
+            @click.native.prevent="handleEvent('notGenType', i.value)"
+          >
+            {{ i.label }}
+            <el-form-item :ref="i.value" :prop="i.value" style="display: inline-block" :rules="notGenTypeRules(i.value)">
+              <el-input
+                v-model="formData.data[i.value]"
+                :disabled="formData.data.notGenType !== i.value"
+                style="width: 60px"
+                v-inputLimit="{ limit: 0, type: '+', min: 0 }"
+                @click.native.stop
+              ></el-input>
+            </el-form-item>
+            月内不生成
+          </el-radio>
+        </el-radio-group>
       </el-form-item>
     </template>
     <template v-slot:form-cyclePer>
@@ -228,6 +252,10 @@
         listTypeInfo: {
           templateList: [],
           dateList: [],
+          notGenTypeList: [
+            { label: '生成后', value: 'notGenMonthsAfterGen' },
+            { label: '寄送后', value: 'notGenMonthsAfterExpress' },
+          ],
         },
         formData: {
           ref: null,
@@ -313,6 +341,11 @@
         this.handleEvent('collectionActionChange', data.collectionActionId, undefined, true);
         this.handleEvent('cycleChange', data.cycleUnit, undefined, true);
       }
+      this.listTypeInfo.notGenTypeList.forEach((item) => {
+        if (this.formData.data[item.value] != null) {
+          this.$set(this.formData.data, 'notGenType', item.value);
+        }
+      });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -338,6 +371,12 @@
               }
             } else {
               this.formData.data.combineCode = '';
+              if (!isInit && this.formData.data.collectionActionId !== 10) {
+                this.formData.data.notGenType = '';
+                this.listTypeInfo.notGenTypeList.forEach((item) => {
+                  this.formData.data[item.value] = null;
+                });
+              }
             }
             this.formData.ref.clearValidate();
             break;
@@ -360,6 +399,15 @@
               (item) => item.code === value
             )?.templateSendTimeList;
             break;
+          case 'notGenType':
+            this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);
+            this.listTypeInfo.notGenTypeList.forEach((item) => {
+              if (item.value !== this.formData.data.notGenType) {
+                this.formData.data[item.value] = null;
+              }
+              this.$refs[item.value]?.[0]?.clearValidate();
+            });
+            break;
           default:
             break;
         }
@@ -381,6 +429,16 @@
       },
       handleRemove(index) {
         this.formData.data.conditions.splice(index, 1);
+      },
+      notGenTypeRules(key) {
+        return {
+          validator: (rule, value, callback) => {
+            if (this.formData.data.notGenType === key && !value) {
+              return callback('请填写');
+            }
+            callback();
+          },
+        };
       },
     },
   };

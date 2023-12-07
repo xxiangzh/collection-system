@@ -80,7 +80,7 @@
                 rules={{ required: true, message: `请选择${column.label}` }}
               >
                 <el-select
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   type="text"
                   v-model={row[column.property]}
                   placeholder="请选择收费项目"
@@ -111,7 +111,7 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择起租日期"
@@ -150,7 +150,7 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail'}
+                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择到租日期"
@@ -195,7 +195,9 @@
                 <el-select
                   v-model={row[column.property]}
                   disabled={
-                    this.$route.meta.typeName === 'detail' || row.feeList[this.formData.data.items[$index].productId]?.isEnergy
+                    this.$route.meta.typeName === 'detail' ||
+                    (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                   }
                 >
                   {CALCULATE_WAY.map((item) => {
@@ -245,7 +247,9 @@
                       ]}
                     >
                       <el-input-number
-                        disabled={this.$route.meta.typeName === 'detail'}
+                        disabled={
+                          this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                        }
                         v-model={row[column.property]}
                         controls={false}
                         clearable={true}
@@ -295,7 +299,9 @@
                 ) : (
                   <el-input-number
                     disabled={
-                      this.$route.meta.typeName === 'detail' || row.feeList[this.formData.data.items[$index].productId]?.isEnergy
+                      this.$route.meta.typeName === 'detail' ||
+                      (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                      row.feeList[this.formData.data.items[$index].productId]?.isEnergy
                     }
                     v-model={row[column.property]}
                     onInput={() => {
@@ -345,6 +351,7 @@
                   chargeObjectType: i.chargeObjectType,
                   index,
                 }),
+                isNewItem: true,
               };
             })
           )),
@@ -429,7 +436,10 @@
           : [
               {
                 type: 'selection',
-                selectable: () => (this.$route.meta.typeName === 'detail' ? false : true),
+                selectable: (row) =>
+                  this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                    ? false
+                    : true,
               },
               ...this.COLUMNS,
             ];

@@ -79,6 +79,11 @@
                     查询运单状态
                   </el-button>
                 ),
+                generate: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'generate', row)}>
+                    生成律师函
+                  </el-button>
+                ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
