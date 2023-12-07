@@ -342,4 +342,12 @@ export default {
     // 奖励对象
     directives: [{ name: 'permission', value: 'REWARD_OBJECT' }],
   },
+  linkData: {
+    // 关联信息
+    directives: [{ name: 'permission', value: 'LINK_DATA' }],
+  },
+  receiptRemark: {
+    // 收据摘要
+    directives: [{ name: 'permission', value: 'RECEIPT_REMARK' }],
+  },
 };
