@@ -44,27 +44,27 @@
       return {
         columns: [
           ...COLUMNS,
-          {
-            label: '操作',
-            minWidth: 160,
-            fixed: 'right',
-            render: (h, { row }) => {
-              const BTN_ARR = {
-                cancel: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'cancel', row)}>
-                    {row.isRevoke ? '取消作废' : '作废'}
-                  </el-button>
-                ),
-                log: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
-                    作废日志
-                  </el-button>
-                ),
-              };
-              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
-            },
-          },
+          // {
+          //   label: '操作',
+          //   minWidth: 160,
+          //   fixed: 'right',
+          //   render: (h, { row }) => {
+          //     const BTN_ARR = {
+          //       cancel: (
+          //         <el-button type="text" size="medium" on-click={() => this.$emit('action', 'cancel', row)}>
+          //           {row.isRevoke ? '取消作废' : '作废'}
+          //         </el-button>
+          //       ),
+          //       log: (
+          //         <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
+          //           作废日志
+          //         </el-button>
+          //       ),
+          //     };
+          //     const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+          //     return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+          //   },
+          // },
         ],
       };
     },

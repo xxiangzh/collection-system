@@ -163,6 +163,7 @@
                       value: 'id',
                       emitPath: false,
                     },
+                    popperClass: 'cascader-popper',
                   },
                 },
                 {
@@ -258,5 +259,12 @@
   }
   ::v-deep.elm-form > .el-form-item--small.el-form-item:not(:nth-last-child(1)) {
     margin-bottom: 18px;
+  }
+</style>
+
+<style>
+  .cascader-popper .el-cascader-panel {
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
   }
 </style>
