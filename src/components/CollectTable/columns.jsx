@@ -1,7 +1,4 @@
-import Vue from 'vue';
-import SvgIcon from '@/components/SvgIcon/index.vue';
-import { useProject } from '@/hooks/event/useProject';
-import Api from './api.js';
+import renderShareMeterDetails from './renderShareMeterDetails';
 
 const obj = {};
 export const sendObj = (name, val) => {
@@ -123,108 +120,7 @@ export const columnsDetail = [
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
           />
           <div style="text-overflow: ellipsis;overflow: hidden;">{row.productName}</div>
-          <el-popover placement="bottom" width="1107" trigger="click" append-to-body={false}>
-            <SvgIcon
-              class="ml-5"
-              slot="reference"
-              name="ic_detail"
-              size="14"
-              nativeOnClick={async () => {
-                if (!row.shareMeterDetails) {
-                  Vue.set(row, 'loadingShareMeterDetails', true);
-                  try {
-                    const { chargeObjectId, chargeObjectType, productId, productName, receivableMonth, relationOrderId } = row;
-                    const { data } = await Api.baseApi(
-                      {
-                        chargeObjectId,
-                        chargeObjectType,
-                        orderId: relationOrderId,
-                        productId,
-                        productName,
-                        projectId: useProject().projectId,
-                        receivableMonth,
-                      },
-                      'shareMeterDetails'
-                    );
-                    row.shareMeterDetails = data;
-                    row.loadingShareMeterDetails = false;
-                  } catch (e) {
-                    row.loadingShareMeterDetails = false;
-                  }
-                }
-              }}
-            ></SvgIcon>
-            <elm-table
-              border
-              columns={[
-                {
-                  label: '仪表号',
-                  prop: 'meterNo',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '是否分表',
-                  prop: 'feeTypeText',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '倍率',
-                  prop: 'feeTypeText',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整前本期读数',
-                  prop: 'currentReadingBefore',
-                  width: 120,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整前上期读数',
-                  prop: 'priorReadingBefore',
-                  width: 120,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整前金额',
-                  prop: 'shareAmountBefore',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整后本期读数',
-                  prop: 'currentReadingAfter',
-                  width: 120,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整后上期读数',
-                  prop: 'priorReadingAfter',
-                  width: 120,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整后金额',
-                  prop: 'shareAmountAfter',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-                {
-                  label: '调整时间',
-                  prop: 'createTime',
-                  width: 100,
-                  showOverflowTooltip: true,
-                },
-              ]}
-              data={row.shareMeterDetails ?? []}
-              showPagination={false}
-              highlight-current-row={false}
-              max-height={500}
-              v-loading={row.loadingShareMeterDetails}
-            />
-          </el-popover>
+          {renderShareMeterDetails.render(h, { row, $index, obj })}
         </div>
       );
     },
