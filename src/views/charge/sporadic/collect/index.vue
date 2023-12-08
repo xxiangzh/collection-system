@@ -21,6 +21,11 @@
       v-model="dialogTransferOtherRoomShow"
       :update-row="rowData"
     ></dialog-transfer-other-room>
+    <dialog-total-refund
+      v-if="dialogTotalRefundData.show"
+      v-model="dialogTotalRefundData.show"
+      :dialogData="dialogTotalRefundData.data"
+    ></dialog-total-refund>
   </div>
 </template>
 
@@ -69,6 +74,10 @@
         },
         previewData: {
           show: false,
+        },
+        dialogTotalRefundData: {
+          show: false,
+          data: {},
         },
 
         // ----------------------searchForm-data-------------------------------
@@ -146,6 +155,15 @@
           case 'transferOtherRoom':
             this.rowData = { ...row };
             this.dialogTransferOtherRoomShow = true;
+            break;
+          case 'totalRefund':
+            this.dialogTotalRefundData = {
+              show: true,
+              data: {
+                ...useProject(),
+                apiType: 'odd',
+              },
+            };
             break;
           default:
             break;
