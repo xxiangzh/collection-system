@@ -11,7 +11,13 @@
     <ChargeDetail
       v-if="dialogData.typeName === 'charge-detail'"
       :showType="'dialog'"
-      :rowData="dialogData.data"
+      :rowData="{
+        projectId: dialogData.data.projectId,
+        chargeObjectId: dialogData.data.chargeObjectId,
+        chargeObjectType: dialogData.data.chargeObjectType,
+        customerId: dialogData.data.customerId,
+        customerType: dialogData.data.customerType,
+      }"
       :typeName="dialogData.typeName"
     />
     <RecDetail
