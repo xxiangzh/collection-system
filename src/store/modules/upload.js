@@ -26,6 +26,7 @@ const actions = {
     const { configParams } = rest;
     delete rest.configParams;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+    delete rest?.typeName;
     const formData = new FormData();
     formData.append('file', file);
     if (rest && Object.keys(rest).length) {
@@ -109,6 +110,7 @@ const actions = {
     console.log(_, '_');
     const { keywords } = _.rootState.common;
     const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+    delete payload?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
       text: EXPORT_TEXT,

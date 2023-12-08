@@ -10,6 +10,17 @@
     </el-upload>
     <el-button @click="handleAction('batchPrint')" v-permission="'BATCH_PRINT'">批量打印当月通知单</el-button>
     <el-button @click="handleAction('mergePrint')" v-permission="'MERGE_PRINT'">合并打印</el-button>
+    <el-upload
+      action="#"
+      style="margin: 0 10px"
+      :http-request="({ file }) => handleUpload(file, 'advance-import')"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'ADVANCE_IMPORT'">预收导入</el-button>
+    </el-upload>
+    <el-button @click="() => exportTemplateFun({ typeName: 'advance-download' })" v-permission="'ADVANCE_DOWNLOAD'"
+      >预收下载模版</el-button
+    >
   </div>
 </template>
 
@@ -25,16 +36,23 @@
       handleAction(evName) {
         this.$emit('behavior', evName);
       },
-      async handleUpload(file) {
+      async handleUpload(file, typeName = '') {
         await this.upload({
           file,
           projectId: useProject().projectId,
+          typeName,
           configParams: {
             timeout: 5 * 60 * 1000,
             retry: 0,
           },
         });
         this.$store.dispatch(`table/getTableData`);
+      },
+      exportTemplateFun(params = {}) {
+        this.exportTemplate({
+          projectId: useProject().projectId,
+          ...params,
+        });
       },
     },
   };

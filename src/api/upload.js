@@ -27,6 +27,7 @@ const uploadUrls = Object.assign(
       'charge-collection-manage': 'chr/collection/import/offlineBankCollection',
       'contract-manage': 'contract/multi/importMissPreviewLine',
       'charge-collection-sign-bank': 'chr/collectioncontract/import/bankContract',
+      'advance-import': '/receivable/import/advanceinitial',
     },
     base
   ),
@@ -93,6 +94,7 @@ const exportTemplateUrls = Object.assign(
       'charge-collection-sign': 'chr/collectioncontract/export/offlineBankContractTemplate',
       'contract-manage': 'contract/multi/exportMissPreviewLine',
       'charge-collection-sign-bank': 'chr/collectioncontract/export/bankContractTemplate',
+      'advance-download': '/receivable/export/initial/advancetemplate',
     },
     base
   ),
