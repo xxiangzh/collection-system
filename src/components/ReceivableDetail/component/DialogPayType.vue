@@ -65,7 +65,7 @@
       <el-form-item label="收据摘要" prop="receiptRemark" v-permission="'RECEIPT_REMARK'">
         <el-input v-model="form.receiptRemark" type="textarea" />
       </el-form-item>
-      <el-form-item label="收款备注" prop="remark" v-permission="'REMARK'">
+      <el-form-item label="收款备注" prop="remark" v-permission="'PAY_REMARK'">
         <el-input v-model="form.remark" type="textarea" maxlength="500" show-word-limit />
       </el-form-item>
     </el-form>

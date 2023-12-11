@@ -362,4 +362,8 @@ export default {
     // 收据摘要
     directives: [{ name: 'permission', value: 'RECEIPT_REMARK' }],
   },
+  payRemark: {
+    // 收款备注
+    directives: [{ name: 'permission', value: 'PAY_REMARK' }],
+  },
 };
