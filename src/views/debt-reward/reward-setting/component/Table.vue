@@ -56,6 +56,10 @@
                 span += 2;
                 this.tableData.push({ conditionType: 'month', rowspan: 2, rowRowspan: 0, ...i, ...detail });
                 this.tableData.push({ conditionType: 'fee', rowspan: 0, rowRowspan: 0, ...i, ...detail });
+              } else if (i.clearType === '3') {
+                span += 2;
+                this.tableData.push({ conditionType: 'orderDate', rowspan: 2, rowRowspan: 0, ...i, ...detail });
+                this.tableData.push({ conditionType: 'orderAmount', rowspan: 0, rowRowspan: 0, ...i, ...detail });
               } else {
                 span += 1;
                 this.tableData.push({ conditionType: 'fee', rowspan: 1, rowRowspan: 0, ...i, ...detail });
