@@ -25,6 +25,7 @@
   import { REVOKE_STATUS } from '../constant/index';
   import Api from '../service/api';
   import { bizTypeList } from '../../../reward-setting/constant/enums';
+  import { getSystemId } from '@/utils/auth';
 
   export default {
     name: 'SearchForm',
@@ -39,10 +40,17 @@
           ref: null,
           data: {
             rewardPersonType: '',
+            bizType: 'CLEAR',
           },
           fieldList: FIELD_LIST,
         },
       };
+    },
+    created() {
+      // 收费系统只能查看清欠奖励的
+      const systemId = getSystemId();
+      this.formData.data.bizType = systemId === '8' ? 'CLEAR' : '';
+      this.$findItem(this.formData.fieldList, 'bizType').show = systemId === '8' ? false : true;
     },
     mounted() {
       this.init();

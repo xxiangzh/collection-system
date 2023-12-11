@@ -32,6 +32,7 @@
   import { FIELD_LIST } from '../constant/fields';
   import AccrualGroup from './AccrualGroup/index.vue';
   import { bizTypeList } from '../constant/enums';
+  import { getSystemId } from '@/utils/auth';
 
   export default {
     name: 'DialogForm',
@@ -140,6 +141,8 @@
         this.$findItem(this.formData.fieldList, 'projectId').show = item.billType === '2';
         // 社区团购时显示 分润时间
         this.$findItem(this.formData.fieldList, 'debtsTimeType').show = item.bizType === 'GROUP';
+        // 收费系统只能查看清欠奖励的
+        this.$findItem(this.formData.fieldList, 'bizType').el.disabled = getSystemId() === '8' ? true : false;
       },
 
       async handleEvent(ev, val) {

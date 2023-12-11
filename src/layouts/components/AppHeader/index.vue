@@ -5,7 +5,14 @@
     </div>
     <div class="user-avatar-container">
       <div v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</div>
-      <el-badge :value="messageCount" :max="99" :hidden="messageCount === 0" class="item" style="margin-right: 15px">
+      <el-badge
+        v-if="isSFSystem"
+        :value="messageCount"
+        :max="99"
+        :hidden="messageCount === 0"
+        class="item"
+        style="margin-right: 15px"
+      >
         <i class="el-icon-bell" style="font-size: 18px; margin-left: 15px; cursor: pointer" @click="showMessageDialog = true" />
       </el-badge>
       <div class="user-avatar"><img :src="userData.imageUrl ? userData.imageUrl : avatarUrl" /></div>
@@ -30,6 +37,7 @@
   import Avatar from './Avatar.vue';
   import DialogCheck from './DialogCheck.vue';
   import Api from './service/api';
+  import { getSystemId } from '@/utils/auth';
 
   export default {
     components: {
@@ -49,6 +57,9 @@
     },
     computed: {
       ...mapState('user', ['userData']),
+      isSFSystem() {
+        return getSystemId() === '8';
+      },
     },
     methods: {
       ...mapMutations('user', [SET_USER_DATA]),
@@ -89,9 +100,10 @@
       },
     },
     mounted() {
-      this.getErrorList().then((value) => {
-        this.messageCount = value.tableData.length;
-      });
+      this.isSFSystem &&
+        this.getErrorList().then((value) => {
+          this.messageCount = value.tableData.length;
+        });
     },
   };
 </script>

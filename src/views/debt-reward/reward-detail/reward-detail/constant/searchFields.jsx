@@ -71,5 +71,6 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
     },
+    show: false,
   },
 ];

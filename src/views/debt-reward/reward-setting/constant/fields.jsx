@@ -12,6 +12,7 @@ export const FIELD_LIST = [
     },
     el: {
       style: 'width: 350px',
+      disabled: false,
     },
   },
   {
