@@ -21,11 +21,11 @@
       v-model="dialogTransferOtherRoomShow"
       :update-row="rowData"
     ></dialog-transfer-other-room>
-    <dialog-total-refund
+    <dialog-total-refund-common
       v-if="dialogTotalRefundData.show"
       v-model="dialogTotalRefundData.show"
       :dialogData="dialogTotalRefundData.data"
-    ></dialog-total-refund>
+    ></dialog-total-refund-common>
   </div>
 </template>
 
