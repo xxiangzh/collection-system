@@ -106,26 +106,30 @@ const actions = {
    * @typeName 必传，表示是哪个类型的列表
    */
   async exportTemplate(_, payload) {
-    console.log(payload, 'payload');
-    console.log(_, '_');
-    const { keywords } = _.rootState.common;
-    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
-    delete payload?.typeName;
-    const loadingInstance = Loading.service({
-      fullscreen: true,
-      text: EXPORT_TEXT,
-    });
+    return new Promise(async (resolve, reject) => {
+      console.log(payload, 'payload');
+      console.log(_, '_');
+      const { keywords } = _.rootState.common;
+      const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+      delete payload?.typeName;
+      const loadingInstance = Loading.service({
+        fullscreen: true,
+        text: EXPORT_TEXT,
+      });
 
-    try {
-      const params = isEmpty(payload) ? keywords : payload;
-      const res = await uploadApi.exportTemplate({ ...params }, typeName);
-      loadingInstance.close();
-      downloadFile(res);
-      // Message.success('下载成功');
-    } catch (error) {
-      Message.error('下载模板失败');
-      loadingInstance.close();
-    }
+      try {
+        const params = isEmpty(payload) ? keywords : payload;
+        const res = await uploadApi.exportTemplate({ ...params }, typeName);
+        loadingInstance.close();
+        downloadFile(res);
+        resolve();
+        // Message.success('下载成功');
+      } catch (error) {
+        Message.error('下载模板失败');
+        reject(error);
+        loadingInstance.close();
+      }
+    });
   },
 };
 
