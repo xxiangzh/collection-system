@@ -132,8 +132,14 @@
         return form;
       },
       calPeriodUsage() {
-        const form = this.getFormResult();
-        const periodUsage = form.currentPeriodReading - form.priorPeriodReading;
+        const { currentPeriodReading, currentPeriodReadingNew, priorPeriodReading, priorPeriodReadingNew, meterMagnification } =
+          this.form;
+        const periodUsage = this.Big(
+          currentPeriodReadingNew != null && currentPeriodReadingNew !== '' ? currentPeriodReadingNew : currentPeriodReading
+        )
+          .minus(priorPeriodReadingNew != null && priorPeriodReadingNew !== '' ? priorPeriodReadingNew : priorPeriodReading)
+          .times(meterMagnification ?? 1)
+          .toNumber();
         this.$set(this.form, 'periodUsage', periodUsage > 0 ? periodUsage : 0);
       },
       // 处理表单点击事件
