@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">月中抄表</el-button>
+      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">分摊抄表</el-button>
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
