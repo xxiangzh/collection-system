@@ -105,7 +105,7 @@ export const columnsDetail = [
   {
     label: '收费项',
     prop: 'productName',
-    showOverflowTooltip: true,
+    // showOverflowTooltip: true,
     minWidth: 100,
     merge: true,
     render: (h, { row, $index }) => {
@@ -119,7 +119,9 @@ export const columnsDetail = [
             }
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
           />
-          <div style="text-overflow: ellipsis;overflow: hidden;">{row.productName}</div>
+          <el-tooltip class="item" effect="dark" content={row.productName} placement="top">
+            <div style="text-overflow: ellipsis;overflow: hidden;white-space: nowrap;">{row.productName}</div>
+          </el-tooltip>
           {renderShareMeterDetails.render(h, { row, $index, obj })}
         </div>
       );
