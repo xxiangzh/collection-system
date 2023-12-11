@@ -24,6 +24,7 @@
   import { FIELD_LIST } from '../constant/searchFields';
   import { REVOKE_STATUS } from '../constant/index';
   import Api from '../service/api';
+  import { bizTypeList } from '../../../reward-setting/constant/enums';
 
   export default {
     name: 'SearchForm',
@@ -32,6 +33,7 @@
         listTypeInfo: {
           revokeStatusList: REVOKE_STATUS,
           rewardPersonTypeList: [],
+          bizTypeList,
         },
         formData: {
           ref: null,

@@ -84,7 +84,7 @@
             colspan: 1,
           };
         }
-        if (['clearCode', 'billType', 'clearName', 'operation'].includes(column.property)) {
+        if (['bizTypeText', 'clearCode', 'billType', 'clearName', 'operation'].includes(column.property)) {
           return {
             rowspan: row.rowRowspan,
             colspan: 1,

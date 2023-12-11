@@ -18,7 +18,6 @@
 
 <script>
   export default {
-    inject: ['dataForm'],
     props: {
       itemData: {
         type: Object,
@@ -29,6 +28,10 @@
         default: false,
       },
       initListTypeInfo: {
+        type: Object,
+        default: () => ({}),
+      },
+      dataForm: {
         type: Object,
         default: () => ({}),
       },

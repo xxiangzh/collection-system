@@ -9,6 +9,7 @@
 
 <script>
   import { OR } from '@/enums/commonEnum';
+  import { bizTypeList } from '../constant/enums';
 
   export default {
     name: 'SearchForm',
@@ -16,6 +17,7 @@
       return {
         listTypeInfo: {
           isEnabledList: OR,
+          bizTypeList,
         },
         formData: {
           ref: null,
@@ -43,6 +45,19 @@
                 clearable: true,
               },
             },
+            // {
+            //   label: '分润业务',
+            //   value: 'bizType',
+            //   type: 'select',
+            //   list: 'bizTypeList',
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
           ],
         },
       };

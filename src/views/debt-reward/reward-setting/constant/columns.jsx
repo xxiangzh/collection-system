@@ -5,6 +5,13 @@ export const sendThis = (_this) => {
 
 export const COLUMNS = [
   {
+    label: '分润业务',
+    prop: 'bizTypeText',
+    showOverflowTooltip: true,
+    fixed: 'left',
+    width: 100,
+  },
+  {
     label: '分润方案编码',
     prop: 'clearCode',
     showOverflowTooltip: true,
