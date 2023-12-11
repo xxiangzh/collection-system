@@ -4,6 +4,22 @@ import SvgIcon from '@/components/SvgIcon/index.vue';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api.js';
 
+function renderReading(
+  h,
+  { type, currentReadingBefore, priorReadingBefore, currentReadingAfter, priorReadingAfter },
+  readingType
+) {
+  return (
+    <el-tooltip class="item" effect="dark" content={type === 'CURRENT' ? '本期读数' : '上期读数'} placement="top">
+      {readingType === 'before' ? (
+        <div>{type === 'CURRENT' ? currentReadingBefore : priorReadingBefore}</div>
+      ) : (
+        <div>{type === 'CURRENT' ? currentReadingAfter : priorReadingAfter}</div>
+      )}
+    </el-tooltip>
+  );
+}
+
 export default ({ row, $index, obj }) => {
   return (
     <span>
@@ -78,7 +94,7 @@ export default ({ row, $index, obj }) => {
                     showOverflowTooltip: true,
                     /* eslint-disable-next-line no-shadow */
                     render: (h, { row }) => {
-                      return <span>{row.type === 'CURRENT' ? row.currentReadingBefore : row.priorReadingBefore}</span>;
+                      return renderReading(h, row, 'before');
                     },
                   },
                   {
@@ -100,7 +116,7 @@ export default ({ row, $index, obj }) => {
                     showOverflowTooltip: true,
                     /* eslint-disable-next-line no-shadow */
                     render: (h, { row }) => {
-                      return <span>{row.type === 'CURRENT' ? row.currentReadingAfter : row.priorReadingAfter}</span>;
+                      return renderReading(h, row, 'after');
                     },
                   },
                   {
@@ -152,7 +168,7 @@ export default ({ row, $index, obj }) => {
                     showOverflowTooltip: true,
                     /* eslint-disable-next-line no-shadow */
                     render: (h, { row }) => {
-                      return <span>{row.type === 'CURRENT' ? row.currentReadingBefore : row.priorReadingBefore}</span>;
+                      return renderReading(h, row, 'before');
                     },
                   },
                   {
@@ -174,7 +190,7 @@ export default ({ row, $index, obj }) => {
                     showOverflowTooltip: true,
                     /* eslint-disable-next-line no-shadow */
                     render: (h, { row }) => {
-                      return <span>{row.type === 'CURRENT' ? row.currentReadingAfter : row.priorReadingAfter}</span>;
+                      return renderReading(h, row, 'after');
                     },
                   },
                   {
