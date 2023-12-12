@@ -90,7 +90,7 @@
           currentPeriodReading: undefined,
           amount: undefined,
           receivableAmount: undefined,
-          currentPeriodUsage: '',
+          currentPeriodUsage: undefined,
           readingStatus: '4',
           meterList: [],
           customerId: '',
@@ -136,7 +136,10 @@
                   min={row[column.property] || row[column.property] === 0 ? Number(row.priorPeriodReading) : -Infinity}
                   onBlur={async () => {
                     if (row[column.property]) {
-                      row.currentPeriodUsage = this.Big(row.currentPeriodReading).minus(row.priorPeriodReading).toNumber();
+                      row.currentPeriodUsage = this.Big(row.currentPeriodReading)
+                        .minus(row.priorPeriodReading)
+                        .times(row.magnification ?? 1)
+                        .toNumber();
                       this.$set(this.form.meterList[$index], 'amount', await calProductAmount({ ...this.form, ...row }));
                     } else {
                       row.currentPeriodUsage = '';
@@ -147,6 +150,11 @@
                 />
               </el-form-item>
             ),
+          },
+          {
+            label: '用量',
+            prop: 'currentPeriodUsage',
+            showOverflowTooltip: true,
           },
           {
             label: '金额',
@@ -188,6 +196,18 @@
                     }
                   : item;
               }),
+              {
+                label: '用量',
+                value: 'currentPeriodUsage',
+                type: 'inputNumber',
+                show: false,
+                el: {
+                  precision: Precision.Reading,
+                  controls: false,
+                  min: 0,
+                  disabled: true,
+                },
+              },
               {
                 label: '金额',
                 value: 'amount',
@@ -376,7 +396,11 @@
             }
             // 根据是否有分表，展示对应内容
             this.formData.fieldList.forEach((item) => {
-              if (['priorPeriodReading', 'currentPeriodReading', 'amount', 'receivableAmount'].includes(item.value)) {
+              if (
+                ['priorPeriodReading', 'currentPeriodReading', 'currentPeriodUsage', 'amount', 'receivableAmount'].includes(
+                  item.value
+                )
+              ) {
                 item.show = !this.isSubMeter;
               }
               if (['meterList'].includes(item.value)) {
@@ -401,6 +425,7 @@
             // 计算金额
             this.form.currentPeriodUsage = this.Big(this.form.currentPeriodReading)
               .minus(this.form.priorPeriodReading)
+              .times(this.form.magnification ?? 1)
               .toNumber();
             this.form.amount = await calProductAmount(this.form);
             this.form.receivableAmount = this.form.amount;

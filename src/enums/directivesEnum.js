@@ -234,6 +234,14 @@ export default {
     // 修改本期读数
     directives: [{ name: 'permission', value: 'UPDATE_CURRENT_PERIOD_READING' }],
   },
+  adjustPriorPeriodReading: {
+    // 上期读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_PRIOR_PERIOD_READING' }],
+  },
+  adjustCurrentPeriodReading: {
+    // 本期读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_CURRENT_PERIOD_READING' }],
+  },
   replenishRec: {
     // 补生成应收
     directives: [{ name: 'permission', value: 'REPLENISH_REC' }],
