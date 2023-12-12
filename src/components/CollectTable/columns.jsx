@@ -122,7 +122,7 @@ export const columnsDetail = [
           <el-tooltip class="item" effect="dark" content={row.productName} placement="top">
             <div style="text-overflow: ellipsis;overflow: hidden;white-space: nowrap;">{row.productName}</div>
           </el-tooltip>
-          {renderShareMeterDetails.render(h, { row, $index, obj })}
+          {row.isEnergy && renderShareMeterDetails.render(h, { row, $index, obj })}
         </div>
       );
     },
