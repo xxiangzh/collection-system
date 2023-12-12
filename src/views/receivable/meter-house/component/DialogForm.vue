@@ -234,6 +234,10 @@
               },
             ]
           : FIELD_LIST;
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      if (this.updateRow.type === 'create' && !btnArr.includes('PAGE_UPDATE_PRIOR_PERIOD_READING')) {
+        this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = true;
+      }
       this.form.objType =
         this.updateRow.type === 'create'
           ? this.form.objType

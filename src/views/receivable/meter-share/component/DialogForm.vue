@@ -92,8 +92,11 @@
         chargeObjectType: this.updateRow.spaceType,
         chargeObjectId: this.updateRow.spaceId,
       };
-      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
-      this.$findItem(this.formData.fieldList, 'currentPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled =
+        this.updateRow.readingStatus === 2 || !btnArr.includes('PAGE_UPDATE_PRIOR_PERIOD_READING');
+      this.$findItem(this.formData.fieldList, 'currentPeriodReading').el.disabled =
+        this.updateRow.readingStatus === 2 || !btnArr.includes('PAGE_UPDATE_CURRENT_PERIOD_READING');
       this.$findItem(this.formData.fieldList, 'priorPeriodReadingNew').show = this.updateRow.type === 'updatePriorPeriodReading';
       this.$findItem(this.formData.fieldList, 'currentPeriodReadingNew').show =
         this.updateRow.type === 'updateCurrentPeriodReading';
