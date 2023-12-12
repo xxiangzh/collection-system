@@ -213,7 +213,7 @@ export const COLUMNS = [
                 new Date(row.receivableMonth).getMonth() === new Date().getMonth()
               )
             }
-            on-click={() => vm.$emit('action', 'editReading', row)}
+            on-click={() => vm.$emit('action', 'adjustMeterPeriod', row)}
           >
             上期读数调整
           </el-button>
@@ -228,7 +228,7 @@ export const COLUMNS = [
                 new Date(row.receivableMonth).getMonth() === new Date().getMonth()
               )
             }
-            on-click={() => vm.$emit('action', 'adjustMeter', row)}
+            on-click={() => vm.$emit('action', 'adjustMeterCurrent', row)}
           >
             本期读数调整
           </el-button>
