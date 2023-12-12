@@ -25,7 +25,7 @@ const actions = {
     const { file, ...rest } = payload;
     const { configParams } = rest;
     delete rest.configParams;
-    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     delete rest?.typeName;
     const formData = new FormData();
     formData.append('file', file);
@@ -84,7 +84,7 @@ const actions = {
    */
   async exportFile(_, payload) {
     const { keywords } = _.rootState.common;
-    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
       text: EXPORT_TEXT,
@@ -110,7 +110,7 @@ const actions = {
       console.log(payload, 'payload');
       console.log(_, '_');
       const { keywords } = _.rootState.common;
-      const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+      const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
       delete payload?.typeName;
       const loadingInstance = Loading.service({
         fullscreen: true,
