@@ -29,28 +29,26 @@ export default ({ row, $index, obj }) => {
         size="14"
         nativeOnClick={async (event) => {
           event.stopPropagation();
-          if (!row.shareMeterDetails) {
-            try {
-              const { chargeObjectId, chargeObjectType, productId, productName, receivableMonth, relationOrderId } = row;
-              const { data } = await Api.baseApi(
-                {
-                  chargeObjectId,
-                  chargeObjectType,
-                  customerId: obj?._activeRow?.customerId,
-                  customerType: obj?._activeRow?.customerType,
-                  masterOwnerId: obj?._activeRow?.masterOwnerId,
-                  orderId: relationOrderId,
-                  productId,
-                  productName,
-                  projectId: useProject().projectId,
-                  receivableMonth,
-                },
-                'shareMeterDetails'
-              );
-              row.shareMeterDetails = data;
-            } catch (e) {
-              console.log(e);
-            }
+          try {
+            const { chargeObjectId, chargeObjectType, productId, productName, receivableMonth, relationOrderId } = row;
+            const { data } = await Api.baseApi(
+              {
+                chargeObjectId,
+                chargeObjectType,
+                customerId: obj?._activeRow?.customerId,
+                customerType: obj?._activeRow?.customerType,
+                masterOwnerId: obj?._activeRow?.masterOwnerId,
+                orderId: relationOrderId,
+                productId,
+                productName,
+                projectId: useProject().projectId,
+                receivableMonth,
+              },
+              'shareMeterDetails'
+            );
+            row.shareMeterDetails = data;
+          } catch (e) {
+            console.log(e);
           }
           if (!row.shareMeterDetails?.length) {
             Message.warning('暂无调整记录');
