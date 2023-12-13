@@ -6,6 +6,7 @@
     class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     :width="dialogData.width"
+    append-to-body
   >
     <elm-form
       :ref-obj.sync="formData.ref"

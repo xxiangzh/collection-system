@@ -3,9 +3,10 @@
     <elm-table
       border
       :columns="columns"
-      :data="tableData"
-      :total="total"
-      :listQuery.sync="params"
+      :data="showType === 'dialog' ? tTable : tableData"
+      :total="showType === 'dialog' ? tTotal : total"
+      :listQuery="showType === 'dialog' ? tParams : params"
+      @update:listQuery="(val) => (showType === 'dialog' ? (tParams = val) : (params = val))"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :row-key="rowKey"
@@ -20,10 +21,11 @@
   import { mapActions, mapState } from 'vuex';
   import columnsObj from '../constant/columns';
   import tableSelectMixins from '@/mixins/tableSelectMixins';
+  import dialogPageMixins from '@/mixins/dialogPageMixins';
 
   export default {
     name: 'PageTable',
-    mixins: [tableSelectMixins],
+    mixins: [tableSelectMixins, dialogPageMixins],
     computed: {
       ...mapState({
         isLoading: (state) => state.common.isLoading,

@@ -354,4 +354,20 @@ export default {
     // 生成xxx
     directives: [{ name: 'permission', value: 'GENERATE' }],
   },
+  chargeRecord: {
+    // 收款记录
+    directives: [{ name: 'permission', value: 'CHARGE_RECORD' }],
+  },
+  recRecord: {
+    // 应收明细
+    directives: [{ name: 'permission', value: 'REC_RECORD' }],
+  },
+  falsifyRecord: {
+    // 违约金明细
+    directives: [{ name: 'permission', value: 'FALSIFY_RECORD' }],
+  },
+  adjustRecord: {
+    // 调整明细
+    directives: [{ name: 'permission', value: 'ADJUST_RECORD' }],
+  },
 };

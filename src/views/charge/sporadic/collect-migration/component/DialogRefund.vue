@@ -6,7 +6,7 @@
       lock-scroll
       class="normal-dialog sporadic-collect-dialog"
       :visible.sync="dialogRefundShow"
-      width="820px"
+      width="1015px"
       top="40px"
       v-loading="loading"
     >
@@ -33,7 +33,7 @@
         >
         <div class="mt-25 mb-25">
           <el-row>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item
                 label="退款类型"
                 prop="refundType"
@@ -44,8 +44,9 @@
                     trigger: 'blur',
                   },
                 ]"
+                label-width="95px"
               >
-                <el-select v-model="form.refundType" placeholder="请选择退款类型">
+                <el-select v-model="form.refundType" placeholder="请选择退款类型" style="width: 220px">
                   <el-option
                     v-for="item in listTypeInfo.refundTypeList"
                     :key="item.value"
@@ -56,7 +57,27 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
+              <el-form-item
+                label="退款方式"
+                prop="refundWay"
+                :rules="[
+                  {
+                    required: true,
+                    message: '退款方式不可为空',
+                    trigger: 'change',
+                  },
+                ]"
+                v-if="!isTransferFee"
+                label-width="90px"
+              >
+                <el-select v-model="form.refundWay" placeholder="请选择退款方式" style="width: 220px">
+                  <el-option v-for="item in listTypeInfo.refundWayList" :key="item.value" :label="item.label" :value="item.value">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
               <el-form-item
                 label="退款金额"
                 prop="refundAmount"
@@ -67,28 +88,12 @@
                     trigger: 'blur',
                   },
                 ]"
+                label-width="90px"
               >
                 <el-input v-model="form.refundAmount" disabled></el-input>
               </el-form-item>
             </el-col>
           </el-row>
-          <el-form-item
-            label="退款方式"
-            prop="refundWay"
-            :rules="[
-              {
-                required: true,
-                message: '退款方式不可为空',
-                trigger: 'change',
-              },
-            ]"
-            v-if="!isTransferFee"
-          >
-            <el-select v-model="form.refundWay" placeholder="请选择退款方式">
-              <el-option v-for="item in listTypeInfo.refundWayList" :key="item.value" :label="item.label" :value="item.value">
-              </el-option>
-            </el-select>
-          </el-form-item>
         </div>
         <div v-if="isTransferFee">
           <div class="title_wrap">
@@ -102,7 +107,7 @@
             <estate-detail :product-arrears="productArrears" @updateEstate="updateEstate"></estate-detail>
           </div>
         </div>
-        <el-form-item label="备注" class="mt-25">
+        <el-form-item label="备注" class="mt-25" label-width="95px">
           <el-input type="textarea" v-model="form.remark" rows="3" class="wid_100" :show-word-limit="false"></el-input>
         </el-form-item>
       </el-form>
@@ -316,6 +321,7 @@
           refundAmount: undefined,
           isEdit: true,
         },
+        selectedProductId: '',
       };
     },
     created() {
@@ -346,6 +352,7 @@
               if (cur.deductAmount > cur.arrearsAmount) {
                 return `${prev}（${cur.productName}）、`;
               }
+              return prev;
             }, '') ?? '';
           return str ? `${text}, 转入${str.slice(0, str.length - 1)}预收` : text;
         } else {
@@ -362,6 +369,12 @@
           ((this.form.productDetails?.length && !this.form.productDetails[this.form.productDetails.length - 1]?.isEdit) ||
             !this.form.productDetails?.length)
         );
+      },
+      selectedProduct() {
+        return this.form.productDetails.find((item) => item.productId === this.selectedProductId);
+      },
+      selectedProductRestAmount() {
+        return this.selectedProduct?.refundAvailableAmount;
       },
     },
     watch: {
@@ -382,7 +395,21 @@
           if (!val) {
             this.columns = [...this.baseColumns, ...this.operatColumns];
           } else {
-            this.columns = [...this.baseColumns];
+            this.columns = [
+              {
+                label: '',
+                prop: 'selectedProductId',
+                width: 55,
+                render: (h, { row }) => {
+                  return (
+                    <el-radio class="ml-10" v-model={this.selectedProductId} label={row.productId}>
+                      &nbsp;
+                    </el-radio>
+                  );
+                },
+              },
+              ...this.baseColumns,
+            ];
           }
         },
         immediate: true,
@@ -444,14 +471,15 @@
       },
 
       updateEstate(list) {
+        if (!this.selectedProduct) return;
         this.selectProductArrears = list.filter((item) => item.isChecked);
         this.$nextTick(() => {
           if (this.selectProductArrears.length > 0) {
-            if (this.Big(this.restAmount).lt(this.form.refundAmount)) {
+            if (this.Big(this.selectedProductRestAmount).lt(this.form.refundAmount)) {
               return this.$message.warning(
                 `各项抵扣收费项总计金额为${this.form.refundAmount.toFixed(2)}超过了未退金额${
-                  this.restAmount
-                },请修改输入的抵扣金额`
+                  this.selectedProductRestAmount
+                },请修改输入的转入金额`
               );
             }
           }
@@ -463,6 +491,9 @@
             return this.$message.warning('收费项不能为空');
           }
           if (this.form.refundType === 'TO_ADVANCE') {
+            if (!this.selectedProduct) {
+              return this.$message.warning('请选择要退款的收费项');
+            }
             if (this.selectProductArrears.length <= 0) {
               return this.$message.warning('请先勾选需要抵扣的收费项');
             } else {
@@ -470,11 +501,11 @@
               if (item) {
                 return this.$message.warning(`请输入收费项:${item.productName} 需要抵扣的金额`);
               }
-              if (this.Big(this.restAmount).lt(this.form.refundAmount)) {
+              if (this.Big(this.selectedProductRestAmount).lt(this.form.refundAmount)) {
                 return this.$message.warning(
                   `各项抵扣收费项总计金额为${this.form.refundAmount.toFixed(2)}超过了未退金额${
-                    this.restAmount
-                  },请修改输入的抵扣金额`
+                    this.selectedProductRestAmount
+                  },请修改输入的转入金额`
                 );
               }
             }
@@ -488,20 +519,22 @@
         let sum = total;
         let result = [];
         if (this.isTransferFee) {
-          list.forEach((cur) => {
-            if (sum === 0) {
-              cur.refundAmount = 0;
-              return false;
-            }
-            if (cur.refundAvailableAmount >= sum) {
-              cur.refundAmount = sum;
-              sum = 0;
-            } else {
-              cur.refundAmount = cur.refundAvailableAmount;
-              sum = this.Big(sum).minus(cur.refundAvailableAmount).toNumber();
-            }
-            result.push(cur);
-          });
+          list
+            .filter((item) => item.productId === this.selectedProductId)
+            .forEach((cur) => {
+              if (sum === 0) {
+                cur.refundAmount = 0;
+                return false;
+              }
+              if (cur.refundAvailableAmount >= sum) {
+                cur.refundAmount = sum;
+                sum = 0;
+              } else {
+                cur.refundAmount = cur.refundAvailableAmount;
+                sum = this.Big(sum).minus(cur.refundAvailableAmount).toNumber();
+              }
+              result.push(cur);
+            });
         } else {
           result = list;
         }
@@ -535,9 +568,11 @@
                               <div class="item_flag">：</div>
                              </div>
                             <div>
-                              欠费金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，抵扣金额：<span>${toFixedNum(
+                              欠费金额：<span>${toFixedNum(item.arrearsAmount)}</span>元，转入金额：<span>${toFixedNum(
                           item.deductAmount
-                        )}</span>元
+                        )}</span>元${
+                          item.advanceAmount != null ? `，预收金额：<span>${toFixedNum(item.advanceAmount)}</span>元` : ''
+                        }
                             </div>
                           </li>`;
                       });

@@ -164,6 +164,26 @@
                     收预收款
                   </el-button>
                 ),
+                chargeRecord: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'chargeRecord', row)}>
+                    收款记录
+                  </el-button>
+                ),
+                recRecord: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'recRecord', row)}>
+                    应收明细
+                  </el-button>
+                ),
+                falsifyRecord: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'falsifyRecord', row)}>
+                    违约金明细
+                  </el-button>
+                ),
+                adjustRecord: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'adjustRecord', row)}>
+                    调整明细
+                  </el-button>
+                ),
                 receivable: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'generate-receivables', row)}>
                     生成不整月应收

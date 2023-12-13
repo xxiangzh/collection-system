@@ -6,6 +6,7 @@
     class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
     width="400px"
+    append-to-body
   >
     <el-form :model="form" ref="form" label-width="55px">
       <el-form-item label="备注" prop="remark" :rules="[{ required: true, message: '请输入备注' }]">
@@ -54,7 +55,8 @@
                   'set-red'
                 );
                 this.handleClick('cancel');
-                this.getTableData();
+                // this.getTableData();
+                this.$emit('action', 'search');
               });
             } catch (error) {
               this.$set(this.dialogData.data, 'disabledRed', undefined);

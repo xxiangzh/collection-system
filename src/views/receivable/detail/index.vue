@@ -1,9 +1,9 @@
 <template>
   <div>
-    <search-form />
+    <search-form v-if="showType !== 'dialog'" :showType="showType" />
     <div class="table-content">
-      <page-operation @action="handleTable('create')" />
-      <page-table @action="handleTable" />
+      <page-operation @action="handleTable('create')" v-if="showType !== 'dialog'" />
+      <page-table @action="handleTable" :showType="showType" :rowData="rowData" :typeName="typeName" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
   </div>
@@ -22,6 +22,20 @@
       SearchForm,
       DialogForm,
       pageOperation,
+    },
+    props: {
+      showType: {
+        type: String,
+        default: '',
+      },
+      rowData: {
+        type: Object,
+        default: () => ({}),
+      },
+      typeName: {
+        type: String,
+        default: '',
+      },
     },
     data() {
       return {

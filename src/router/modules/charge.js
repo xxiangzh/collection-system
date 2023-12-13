@@ -1,6 +1,7 @@
 import tabsEnum from '@/enums/tabsEnum';
 import store from '@/store';
 import { findFirstTarget } from '@/utils/util';
+import router from '@/router';
 
 export default [
   {
@@ -295,12 +296,51 @@ export default [
         ],
       },
       {
-        path: '/charge/data-check',
-        component: () => import('@/views/charge/data-check/index.vue'),
+        path: '/charge/data-check-layout',
+        component: () => import('@/layouts/BlankLayout.vue'),
+        redirect: '/charge/data-check-parent',
         meta: {
           title: '数据校验',
-          typeName: 'charge-data-check',
         },
+      },
+      {
+        path: '/charge/data-check-parent',
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/data-check-layout',
+        },
+        children: [
+          {
+            path: '/charge/data-check',
+            component: () => import('@/views/charge/data-check/index.vue'),
+            meta: {
+              title: '数据校验',
+              typeName: 'charge-data-check',
+              activeMenu: '/charge/data-check-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/data-check-result',
+            component: () => import('@/views/charge/data-check-result/index.vue'),
+            meta: {
+              title: '数据校验结果',
+              typeName: 'charge-data-check-result',
+              activeMenu: '/charge/data-check-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
     ],
   },
