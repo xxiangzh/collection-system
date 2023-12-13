@@ -11,11 +11,11 @@ export const COLUMNS = [
     prop: 'code',
     showOverflowTooltip: true,
   },
-  {
-    label: '发送周期',
-    prop: 'sendCycle',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '发送周期',
+  //   prop: 'sendCycle',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '模版数',
     prop: 'templateNum',

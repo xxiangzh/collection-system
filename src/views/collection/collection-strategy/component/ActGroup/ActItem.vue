@@ -177,25 +177,30 @@
       </el-date-picker>
     </template>
     <template v-slot:form-executeTimeList>
-      <el-time-picker
-        v-if="formData.data.collectionActionId !== 1"
-        v-model="executeTimeList"
-        value-format="HH:mm:ss"
-        class="dialog-form__input"
-        placeholder="请选择执行时间"
-      >
+      <el-time-picker v-model="executeTimeList" value-format="HH:mm:ss" class="dialog-form__input" placeholder="请选择执行时间">
       </el-time-picker>
-      <el-time-picker
-        v-else
-        v-for="(item, index) in executeTimeList || [null]"
-        :key="`${item}${index}`"
-        disabled
-        :value="item"
-        value-format="HH:mm:ss"
-        class="dialog-form__input"
-        placeholder="请选择执行时间"
+    </template>
+    <template v-slot:form-deadlineHour>
+      <el-input
+        placeholder="请输入"
+        v-model="formData.data.deadlineHour"
+        clearable
+        style="width: 285px"
+        v-inputLimit="{ limit: 0, type: '+' }"
       >
-      </el-time-picker>
+        <template slot="prepend">执行时间</template>
+        <template slot="append">小时内发送</template>
+      </el-input>
+      <el-input
+        placeholder="请输入"
+        v-model="formData.data.deadlineHour"
+        clearable
+        style="width: 285px"
+        v-inputLimit="{ limit: 0, type: '+' }"
+      >
+        <template slot="prepend">超过</template>
+        <template slot="append">小时停止发送</template>
+      </el-input>
     </template>
   </elm-form>
 </template>
@@ -250,7 +255,6 @@
       };
       return {
         listTypeInfo: {
-          templateList: [],
           dateList: [],
           notGenTypeList: [
             { label: '生成后', value: 'notGenMonthsAfterGen' },
@@ -263,6 +267,26 @@
           rules: {
             conditions: [{ required: true, validator, trigger: 'change' }],
             collectionActionId: [{ required: true, message: '请选择催收行为', trigger: 'change' }],
+            executeTimeList: [
+              {
+                validator: (rule, value, callback) => {
+                  if (!value || !value.every((i) => !!i)) {
+                    return callback('请选择执行时间');
+                  }
+                  callback();
+                },
+              },
+            ],
+            deadlineHour: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value != null && value !== '' && value < 3) {
+                    return callback('发送期限最小值为 3');
+                  }
+                  callback();
+                },
+              },
+            ],
           },
           fieldList: {
             conditions: {
@@ -308,6 +332,12 @@
               type: 'slot',
               required: true,
             },
+            deadlineHour: {
+              label: '发送期限',
+              value: 'deadlineHour',
+              type: 'slot',
+              show: false,
+            },
           },
         },
       };
@@ -315,8 +345,8 @@
     computed: {
       executeTimeList: {
         get() {
-          const { collectionActionId, executeTimeList } = this.formData.data;
-          return collectionActionId === 1 ? executeTimeList : executeTimeList?.[0];
+          const { executeTimeList } = this.formData.data;
+          return executeTimeList?.[0];
         },
         set(val) {
           this.$set(this.formData.data, 'executeTimeList', val ? [val] : null);
@@ -341,11 +371,15 @@
         this.handleEvent('collectionActionChange', data.collectionActionId, undefined, true);
         this.handleEvent('cycleChange', data.cycleUnit, undefined, true);
       }
+      this.$set(this.formData.data, 'notGenType', '');
       this.listTypeInfo.notGenTypeList.forEach((item) => {
         if (this.formData.data[item.value] != null) {
           this.$set(this.formData.data, 'notGenType', item.value);
         }
       });
+      if (data.executeTimeList?.length > 1) {
+        data.executeTimeList.splice(1);
+      }
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -361,22 +395,20 @@
             break;
           case 'collectionActionChange':
             if (value === 1) {
-              this.listTypeInfo.templateList = await this.getSelectData({
-                apiName: 'templateList',
-                params: {},
-                format: false,
-              });
               if (!isInit) {
                 this.formData.data.executeTimeList = null;
               }
+              this.formData.fieldList.deadlineHour.show = true;
             } else {
               this.formData.data.combineCode = '';
-              if (!isInit && this.formData.data.collectionActionId !== 10) {
-                this.formData.data.notGenType = '';
-                this.listTypeInfo.notGenTypeList.forEach((item) => {
-                  this.formData.data[item.value] = null;
-                });
-              }
+              this.formData.fieldList.deadlineHour.show = false;
+              this.formData.data.deadlineHour = null;
+            }
+            if (!isInit && this.formData.data.collectionActionId !== 10) {
+              this.formData.data.notGenType = '';
+              this.listTypeInfo.notGenTypeList.forEach((item) => {
+                this.formData.data[item.value] = null;
+              });
             }
             this.formData.ref.clearValidate();
             break;
@@ -395,9 +427,7 @@
             });
             break;
           case 'combineCodeChange':
-            this.formData.data.executeTimeList = this.listTypeInfo.templateList.find(
-              (item) => item.code === value
-            )?.templateSendTimeList;
+            this.$set(this.formData.data, 'combineCode', value);
             break;
           case 'notGenType':
             this.$set(this.formData.data, 'notGenType', this.formData.data.notGenType === value ? '' : value);

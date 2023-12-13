@@ -1,5 +1,5 @@
 <template>
-  <el-collapse v-model="activeNames">
+  <el-collapse v-model="activeNames" v-loading="!isInit">
     <el-collapse-item :name="getUniqueId(item)" v-for="(item, index) in acts" :key="getUniqueId(item)">
       <template slot="title">
         <div v-if="!disabled">
@@ -8,7 +8,7 @@
         </div>
         <span style="margin-right: auto">催收行为组{{ index + 1 }}</span>
       </template>
-      <ActItem ref="actItemRef" :itemData="item" :initListTypeInfo="listTypeInfo" :disabled="disabled"></ActItem>
+      <ActItem v-if="isInit" ref="actItemRef" :itemData="item" :initListTypeInfo="listTypeInfo" :disabled="disabled"></ActItem>
     </el-collapse-item>
   </el-collapse>
 </template>
@@ -20,6 +20,7 @@
 
   const newActObj = () => ({
     collectionActionId: '', // 催收行为
+    combineCode: '',
     conditions: [], // 催收条件组
     cyclePer: '', // 行为周期
     cycleUnit: 'NONE', // 行为周期单位
@@ -30,6 +31,9 @@
     executeTimeList: null, // 执行时间
     time: null, // 生效期限
     _id: Date.now(),
+    notGenMonthsAfterGen: '',
+    notGenMonthsAfterExpress: '',
+    deadlineHour: '',
   });
 
   export default {
@@ -62,8 +66,10 @@
           compareList: [],
           collectionActionList: [],
           cycleList: [],
+          templateList: [],
         },
         activeNames: [],
+        isInit: false,
       };
     },
     watch: {
@@ -94,6 +100,12 @@
           apiName: 'collectionActionList',
           format: false,
         });
+        this.listTypeInfo.templateList = await this.getSelectData({
+          apiName: 'templateList',
+          params: {},
+          format: false,
+        });
+        this.isInit = true;
       },
       getUniqueId(item) {
         return item.id || item._id;
