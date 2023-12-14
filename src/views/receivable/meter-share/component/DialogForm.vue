@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  import { calProductAmount, updateReceivable } from '../service/interactors';
+  import { calProductAmount, updateReceivable, updateShareMeterReadingConfirm } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -166,17 +166,16 @@
                         : `修改后本期读数不能小于上期读数`
                     );
                   }
-                  await updateReceivable(
-                    {
-                      amount: form.amount,
-                      currentPeriodReading: form.currentPeriodReading,
-                      meterReadingId: form.meterReadingId,
-                      priorPeriodReading: form.priorPeriodReading,
-                      receivableAmount: form.receivableAmount,
-                      receivableMonth: form.receivableMonth,
-                    },
-                    'updatePriorPeriodReading'
-                  );
+                  const params = {
+                    amount: form.amount,
+                    currentPeriodReading: form.currentPeriodReading,
+                    meterReadingId: form.meterReadingId,
+                    priorPeriodReading: form.priorPeriodReading,
+                    receivableAmount: form.receivableAmount,
+                    receivableMonth: form.receivableMonth,
+                  };
+                  await updateShareMeterReadingConfirm(params);
+                  await updateReceivable(params, 'updatePriorPeriodReading');
                   this.$store.dispatch(`table/getTableData`);
                 } else {
                   const payload = {

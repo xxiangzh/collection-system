@@ -253,6 +253,9 @@
       color: #2d73da;
     }
   }
+  .colorPrimary {
+    color: $--color-text-primary;
+  }
 }
 .danger-msg.small-btn{
   max-width: 800px;

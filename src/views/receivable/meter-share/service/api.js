@@ -21,6 +21,7 @@ const urls = {
   updateReceivable: 'meter/share/reading/updateReceivable',
   updateMeterReadingNoZero: 'meter/share/reading/updateMeterReadingNoZero',
   updatePriorPeriodReading: 'meter/share/reading/updatePriorPeriodReading',
+  updateShareMeterReadingConfirm: 'meter/share/reading/updateShareMeterReadingConfirm',
 };
 
 export default {
