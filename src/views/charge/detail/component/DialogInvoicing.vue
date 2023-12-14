@@ -154,6 +154,8 @@
             //   return;
             // }
             const params = {
+              chargeObjectId: this.dialogData.chargeObjectId,
+              chargeObjectType: this.dialogData.chargeObjectType,
               serialNo: this.dialogData.no,
               projectId: this.dialogData.projectId,
               details: this.tableData
