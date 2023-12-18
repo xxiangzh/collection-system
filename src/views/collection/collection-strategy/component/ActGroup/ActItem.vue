@@ -120,7 +120,12 @@
           </el-option>
         </el-select>
       </el-form-item>
-      <el-form-item v-if="formData.data.collectionActionId === 10" prop="notGenType" :rules="{}" class="mt-15">
+      <el-form-item
+        v-if="formData.data.collectionActionCode === 'EXPRESS_DELIVERY_LAWYER_LETTER'"
+        prop="notGenType"
+        :rules="{}"
+        class="mt-15"
+      >
         <el-radio-group v-model="formData.data.notGenType">
           <el-radio
             v-for="i in listTypeInfo.notGenTypeList"
@@ -394,6 +399,11 @@
             this.getCompareList(value, index);
             break;
           case 'collectionActionChange':
+            this.$set(
+              this.formData.data,
+              'collectionActionCode',
+              this.allListTypeInfo.collectionActionList?.find((item) => item.id === value)?.code
+            );
             if (value === 1) {
               if (!isInit) {
                 this.formData.data.executeTimeList = null;
@@ -404,7 +414,7 @@
               this.formData.fieldList.deadlineHour.show = false;
               this.formData.data.deadlineHour = null;
             }
-            if (!isInit && this.formData.data.collectionActionId !== 10) {
+            if (!isInit && this.formData.data.collectionActionCode !== 'EXPRESS_DELIVERY_LAWYER_LETTER') {
               this.formData.data.notGenType = '';
               this.listTypeInfo.notGenTypeList.forEach((item) => {
                 this.formData.data[item.value] = null;

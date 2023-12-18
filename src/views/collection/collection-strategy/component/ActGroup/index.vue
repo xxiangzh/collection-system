@@ -31,8 +31,8 @@
     executeTimeList: null, // 执行时间
     time: null, // 生效期限
     _id: Date.now(),
-    notGenMonthsAfterGen: '',
-    notGenMonthsAfterExpress: '',
+    notGenMonthsAfterGen: null,
+    notGenMonthsAfterExpress: null,
     deadlineHour: '',
   });
 
