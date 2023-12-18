@@ -7,7 +7,7 @@
     <el-upload
       action="#"
       style="display: inline-block; margin: 0 10px"
-      :http-request="({ file }) => upload({ file })"
+      :http-request="({ file }) => handleUpload({ file })"
       :show-file-list="false"
     >
       <el-button v-permission="'IMPORT'">导入</el-button>
@@ -25,6 +25,10 @@
       // 处理按钮的事件
       handleAction(evName) {
         this.$emit('action', evName);
+      },
+      async handleUpload({ file }) {
+        await this.upload({ file });
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };
