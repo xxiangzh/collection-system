@@ -3,7 +3,7 @@
     <search-form ref="search" />
     <div class="table-content" v-loading="$store.state.common.isLoading">
       <page-operation @behavior="handleTable" />
-      <page-table @action="handleTable" />
+      <page-table ref="table" @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
     <DialogDetail :dialogData="dialogDetailData" />
@@ -26,6 +26,7 @@
     <!-- 提前生成应收 -->
     <DialogBeforehandRec v-if="dialogBeforehandRecShow" v-model="dialogBeforehandRecShow" :update-row="uData" />
     <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
+    <DialogBillNew v-if="dialogBillNewShow" v-model="dialogBillNewShow" :update-row="uData" />
   </div>
 </template>
 
@@ -44,6 +45,7 @@
   import DialogDetail from './component/DialogDetail.vue';
   import DialogReplenishRec from './component/DialogReplenishRec.vue';
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
+  import DialogBillNew from './component/DialogBillNew/index.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -62,6 +64,7 @@
       DialogBeforehandRec,
       // DialogForm,
       pageOperation,
+      DialogBillNew,
     },
     data() {
       const dialogOBJ = {};
@@ -84,6 +87,7 @@
         dialogReplenishRecShow: false,
         dialogBeforehandRecShow: false,
         dialogMergePrintShow: false,
+        dialogBillNewShow: false,
         uData: null,
       };
     },
@@ -163,6 +167,14 @@
           //   break;
           case 'mergePrint':
             this.dialogMergePrintShow = true;
+            break;
+          case 'billNew':
+            const currentRow = this.$refs.table?.currentRow;
+            if (!currentRow) {
+              return this.$message.warning('请选中数据');
+            }
+            this.uData = { ...useProject(), ...currentRow };
+            this.dialogBillNewShow = true;
             break;
           default:
             break;

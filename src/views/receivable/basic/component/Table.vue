@@ -12,6 +12,8 @@
       row-key="id"
       v-loading="isLoading"
       max-height="633"
+      :row-class-name="rowClassName"
+      @row-click="rowClick"
     />
   </div>
 </template>
@@ -180,6 +182,7 @@
             },
           },
         ],
+        currentRow: null,
       };
     },
     methods: {
@@ -203,6 +206,16 @@
         });
         this.$set(row, 'table', [data] ?? []);
         this.$set(row, 'show', true);
+      },
+      rowClassName({ row }) {
+        const result =
+          `${this.currentRow?.chargeObjectId}${this.currentRow?.customerId}` === `${row.chargeObjectId}${row.customerId}`
+            ? 'current-row'
+            : '';
+        return result;
+      },
+      rowClick(row) {
+        this.currentRow = row;
       },
     },
   };
