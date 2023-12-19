@@ -355,7 +355,7 @@
                 collectionRuleId: this.updateRow?.id,
                 projectId,
                 pageNo: 1,
-                pageSize: 3000, // 这里应该查所有，暂时只查3000条
+                pageSize: 100000, // 这里应该查所有，传100000，模拟去除分页
               },
               'assignedRooms',
               {
