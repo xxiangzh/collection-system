@@ -30,6 +30,7 @@ const uploadUrls = Object.assign(
       'advance-import': '/receivable/import/advanceinitial',
       'share-rule': 'shareRule/importShareRule',
       'charge-sporadic-deposit': 'chr/charge/importChargeOdd',
+      'contract-multi': 'contract/multi/importContract',
     },
     base
   ),
@@ -99,6 +100,7 @@ const exportTemplateUrls = Object.assign(
       'advance-download': '/receivable/export/initial/advancetemplate',
       'share-rule': 'shareRule/exportShareRule',
       'charge-sporadic-deposit': 'chr/charge/exportChargeOddTemplate',
+      'contract-multi': 'contract/multi/exportContract',
     },
     base
   ),
