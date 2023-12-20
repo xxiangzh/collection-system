@@ -48,6 +48,11 @@
         },
       },
     },
+    watch: {
+      tableData() {
+        this.currentRow = null;
+      },
+    },
     data() {
       return {
         columns: [
