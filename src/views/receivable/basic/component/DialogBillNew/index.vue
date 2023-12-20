@@ -186,9 +186,12 @@
       ...mapActions('table', ['getTableData']),
       handleAmountAll(type) {
         this.billDetails.forEach((item) => {
-          item.balanceAmount = item.balanceAll;
           if (type === 'all') {
+            item.balanceAmount = item.balanceAll;
             item.penalAmount = item.penalAll;
+          } else if (type === 'balance') {
+            item.balanceAmount = item.balanceAll;
+            item.penalAmount = '';
           }
         });
       },
