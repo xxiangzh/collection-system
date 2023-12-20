@@ -29,6 +29,7 @@ const uploadUrls = Object.assign(
       'charge-collection-sign-bank': 'chr/collectioncontract/import/bankContract',
       'advance-import': '/receivable/import/advanceinitial',
       'share-rule': 'shareRule/importShareRule',
+      'charge-sporadic-deposit': 'chr/charge/importChargeOdd',
     },
     base
   ),
@@ -97,6 +98,7 @@ const exportTemplateUrls = Object.assign(
       'charge-collection-sign-bank': 'chr/collectioncontract/export/bankContractTemplate',
       'advance-download': '/receivable/export/initial/advancetemplate',
       'share-rule': 'shareRule/exportShareRule',
+      'charge-sporadic-deposit': 'chr/charge/exportChargeOddTemplate',
     },
     base
   ),
