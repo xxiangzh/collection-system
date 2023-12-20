@@ -12,6 +12,7 @@ const { base } = service;
 
 const urls = {
   billnew: 'receivable/overview/billnew',
+  requestPayBillNew: 'chr/charge/requestPayBillNew',
 };
 
 export default {

@@ -25,7 +25,7 @@
 
 <script>
   import payType from '@/components/PayType/index.vue';
-  import pApi from '@/api/pay';
+  import Api from '../service/api';
   import { loadingFun } from '@/utils/util';
 
   export default {
@@ -76,7 +76,7 @@
         }
       },
       async createBill() {
-        await pApi.pay(
+        await Api.baseApi(
           {
             chargeChannel: 'WEB',
             chargeObjectId: this.form.chargeObjectId,
@@ -85,7 +85,7 @@
             customerId: this.form.customerId,
             customerType: this.form.customerType,
             payAmount: this.form.payAmount,
-            payChannel: this.form.payChannel,
+            payWay: this.form.payChannel,
             products: this.form.billDetails
               .filter((item) => {
                 return this.Big(item.balanceAmount || 0)
@@ -99,6 +99,7 @@
                   payPenalAmount: item.penalAmount || 0,
                   payPenals: item.unPayPenalList,
                   productId: item.productId,
+                  productName: item.productName,
                 };
               }),
             projectId: this.form.projectId,

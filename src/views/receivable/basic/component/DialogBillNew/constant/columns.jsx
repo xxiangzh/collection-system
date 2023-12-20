@@ -1,4 +1,5 @@
 import Big from 'big.js';
+import { Message } from 'element-ui';
 import DblclickInput from '@/components/DblclickInput/index.vue';
 import { formatTime } from '@/utils/util';
 
@@ -24,6 +25,7 @@ const TABLE_COLUMNS = [
             fillValue={row.balanceAll}
             clearable={true}
             group="balanceAmount"
+            inputLimit={{ limit: 2, type: '+', min: 0 }}
           ></DblclickInput>
         );
       }.call(vm);
@@ -36,7 +38,19 @@ const TABLE_COLUMNS = [
     render: (h, { row }) => {
       return function () {
         return (
-          <DblclickInput v-model={row.penalAmount} fillValue={row.penalAll} clearable={true} group="penalAmount"></DblclickInput>
+          <DblclickInput
+            v-model={row.penalAmount}
+            fillValue={row.penalAll}
+            clearable={true}
+            group="penalAmount"
+            inputLimit={{ limit: 2, type: '+', min: 0 }}
+            onBlur={() => {
+              if (row.penalAmount && Big(row.penalAmount).gt(row.penalAll)) {
+                Message.warning('违约金实收不能大于欠收');
+                row.penalAmount = row.penalAll;
+              }
+            }}
+          ></DblclickInput>
         );
       }.call(vm);
     },
@@ -117,9 +131,17 @@ const DETAIL_COLUMNS = [
   },
   {
     label: '基本费-应收',
-    prop: 'totalBalanceAmount',
     minWidth: 150,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return (
+        <span>
+          {Big(row.totalBalanceAmount || 0)
+            .plus(row.paidBalanceAmount || 0)
+            .toNumber()}
+        </span>
+      );
+    },
   },
   {
     label: '基本费-累计已收',
@@ -132,23 +154,23 @@ const DETAIL_COLUMNS = [
   },
   {
     label: '基本费-欠收',
+    prop: 'totalBalanceAmount',
+    minWidth: 150,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '违约金-应收',
     minWidth: 150,
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return (
         <span>
-          {Big(row.totalBalanceAmount || 0)
-            .minus(row.paidBalanceAmount || 0)
+          {Big(row.totalPenalAmount || 0)
+            .plus(row.paidPenalAmount || 0)
             .toNumber()}
         </span>
       );
     },
-  },
-  {
-    label: '违约金-应收',
-    prop: 'totalPenalAmount',
-    minWidth: 150,
-    showOverflowTooltip: true,
   },
   {
     label: '违约金-累计已收',
@@ -161,17 +183,9 @@ const DETAIL_COLUMNS = [
   },
   {
     label: '违约金-欠收',
+    prop: 'totalPenalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return (
-        <span>
-          {Big(row.totalPenalAmount || 0)
-            .minus(row.paidPenalAmount || 0)
-            .toNumber()}
-        </span>
-      );
-    },
   },
 ];
 

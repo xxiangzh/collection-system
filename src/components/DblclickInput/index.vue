@@ -7,6 +7,7 @@
     :value="inputValue"
     @blur="handleBlur"
     @keyup.native.enter="handleEnter"
+    v-inputLimit="inputLimit ? inputLimit : false"
   ></el-input>
   <div class="el-input dblclick-input" v-else @dblclick="dblclick" :class="groupClass">
     {{ !isEmpty ? inputValue : '双击进入编辑' }}
@@ -20,6 +21,7 @@
       value: [String, Number],
       fillValue: [String, Number],
       group: String,
+      inputLimit: Object,
     },
     data() {
       return {
