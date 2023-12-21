@@ -145,11 +145,25 @@
       billDetails: {
         handler() {
           let payAmount = this.Big(0);
+          const radioTypeMap = {
+            all: true,
+            balance: true,
+          };
           this.billDetails.forEach((item) => {
             payAmount = payAmount.plus(item.balanceAmount || 0).plus(item.penalAmount || 0);
             const advanceAmount = this.Big(item.balanceAmount || 0).minus(item.balanceAll);
             item.advanceAmount = advanceAmount.gte(0) ? advanceAmount.toFixed(2) : '0.00';
+            if (
+              radioTypeMap.all &&
+              (item.balanceAmount * 1 !== item.balanceAll * 1 || item.penalAmount * 1 !== item.penalAll * 1)
+            ) {
+              radioTypeMap.all = false;
+            }
+            if (radioTypeMap.balance && (item.balanceAmount * 1 !== item.balanceAll * 1 || item.penalAmount > 0)) {
+              radioTypeMap.balance = false;
+            }
           });
+          this.radioType = radioTypeMap.all ? 'all' : radioTypeMap.balance ? 'balance' : '';
           this.formData.data.payAmount = payAmount.toFixed(2);
           this.$refs.table?.$refs.xTable?.updateFooter();
         },
