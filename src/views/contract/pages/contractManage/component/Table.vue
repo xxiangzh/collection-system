@@ -365,7 +365,8 @@
           terminateDate: row.endDate,
           typeName: 'contract-manage',
         });
-        this.$store.dispatch(`table/getTableData`);
+        await this.$store.dispatch(`table/getTableData`);
+        this.detailRoute('detail', row);
       },
     },
   };
