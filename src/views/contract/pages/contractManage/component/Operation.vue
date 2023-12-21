@@ -17,14 +17,14 @@
       <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
         >新建</el-button
       >
-      <el-button @click="exportTemplate()" v-permission="'DOWNLOAD'">下载模板</el-button>
+      <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载模板</el-button>
       <el-upload
         action="#"
         style="display: inline-block; margin: 0 10px"
         :http-request="({ file }) => handleUpload({ file })"
         :show-file-list="false"
       >
-        <el-button v-permission="'IMPORT'">导入</el-button>
+        <el-button v-permission="'IMPORT_CONTRACT'">导入</el-button>
       </el-upload>
     </div>
   </div>
