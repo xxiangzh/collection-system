@@ -32,7 +32,7 @@
         });
       },
       async handleUpload({ file }) {
-        await this.upload({ file });
+        await this.upload({ file, configParams: { timeout: 10 * 60 * 1000 } });
         this.$store.dispatch(`table/getTableData`);
       },
     },
