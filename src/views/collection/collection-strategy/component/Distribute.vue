@@ -47,7 +47,7 @@
                       'is-indeterminate': item.isIndeterminate,
                       'is-disabled': item.isAssignedAll,
                     }"
-                    @change="!item.isAssignedAll && selectProject(item)"
+                    @change="!item.isAssignedAll && !item.isLoading && selectProject(item)"
                   >
                     <span class="el-checkbox__inner"></span>
                     <input type="checkbox" class="el-checkbox__original" />
@@ -301,6 +301,10 @@
         this.projectId = projectId;
         this.buildingList = [];
 
+        if (this.projectList[projectId]?.isLoading === true) {
+          return;
+        }
+
         // 通过请求房间，处理数据后得出楼栋列表
         const _rList = this.projectList[projectId]?.roomList ?? (await this.queryRooms(projectId));
         if (!this.projectList[projectId]?.buildingList) {
@@ -355,7 +359,7 @@
                 collectionRuleId: this.updateRow?.id,
                 projectId,
                 pageNo: 1,
-                pageSize: 3000, // 这里应该查所有，暂时只查3000条
+                pageSize: 100000, // 这里应该查所有，传100000，模拟去除分页
               },
               'assignedRooms',
               {
@@ -433,13 +437,11 @@
         await this.getRooms(item.projectId);
         await this.selectCommon(item, 'project');
 
-        if (this.projectId === item.projectId) {
-          // 处理楼栋状态
-          this.buildingList.forEach((i) => {
-            i.isIndeterminate = item.isCheck ? false : i.children.find((it) => it.isAssigned);
-            i.isCheck = item.isCheck;
-          });
-        }
+        // 处理楼栋状态
+        this.projectList[item.projectId]?.buildingList?.forEach((i) => {
+          i.isIndeterminate = item.isCheck ? false : i.children.find((it) => it.isAssigned);
+          i.isCheck = item.isCheck;
+        });
       },
       // 房间复选框勾选/取消事件
       selectRoom(item, isCheck) {

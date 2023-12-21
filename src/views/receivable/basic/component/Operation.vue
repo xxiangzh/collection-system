@@ -22,6 +22,7 @@
       <el-button @click="() => exportTemplateFun({ typeName: 'advance-download' })" v-permission="'ADVANCE_DOWNLOAD'"
         >预收下载模版</el-button
       >
+      <el-button @click="handleAction('billNew')" v-permission="'BILL_NEW'">收款</el-button>
     </div>
     <el-dialog
       @close="handleClick('cancel')"
