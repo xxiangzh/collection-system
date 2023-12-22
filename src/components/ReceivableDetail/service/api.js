@@ -20,6 +20,10 @@ const urls = {
   getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
   // 账单明细
   billDetail: 'receivable/overview/bill/details',
+  // 应收调整明细列表
+  listbybill: 'receivable/adjust/listbybill',
+  // 应收调整根据明细列表调整
+  adjustBatch: 'receivable/adjust/batch/byRelationOrderId',
 };
 
 export default {
