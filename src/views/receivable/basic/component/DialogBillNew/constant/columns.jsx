@@ -96,21 +96,21 @@ const TABLE_COLUMNS = [
     field: 'advanceAmount',
     showOverflowTooltip: true,
   },
-  {
-    title: '操作',
-    field: 'operation',
-    width: 80,
-    showOverflowTooltip: true,
-    render: (h, { row }) => {
-      return (
-        <div>
-          <el-button type="text" size="medium" on-click={() => vm.handleClick('detail', row)}>
-            明细
-          </el-button>
-        </div>
-      );
-    },
-  },
+  // {
+  //   title: '操作',
+  //   field: 'operation',
+  //   width: 80,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => {
+  //     return (
+  //       <div>
+  //         <el-button type="text" size="medium" on-click={() => vm.handleClick('detail', row)}>
+  //           明细
+  //         </el-button>
+  //       </div>
+  //     );
+  //   },
+  // },
 ];
 
 const DETAIL_COLUMNS = [
@@ -131,6 +131,7 @@ const DETAIL_COLUMNS = [
   },
   {
     label: '基本费-应收',
+    prop: 'receivableBalanceAmount',
     minWidth: 150,
     showOverflowTooltip: true,
     render: (h, { row }) => {
@@ -159,7 +160,26 @@ const DETAIL_COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '基本费-实收',
+    prop: 'balanceAmount',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return function () {
+        return (
+          <DblclickInput
+            v-model={row.balanceAmount}
+            fillValue={row.totalBalanceAmount}
+            clearable={true}
+            group="balanceAmount"
+            inputLimit={{ limit: 2, type: '+', min: 0 }}
+          ></DblclickInput>
+        );
+      }.call(vm);
+    },
+  },
+  {
     label: '违约金-应收',
+    prop: 'receivablePenalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
     render: (h, { row }) => {
@@ -186,6 +206,30 @@ const DETAIL_COLUMNS = [
     prop: 'totalPenalAmount',
     minWidth: 150,
     showOverflowTooltip: true,
+  },
+  {
+    label: '违约金-实收',
+    prop: 'penalAmount',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return function () {
+        return (
+          <DblclickInput
+            v-model={row.penalAmount}
+            fillValue={row.totalPenalAmount}
+            clearable={true}
+            group="penalAmount"
+            inputLimit={{ limit: 2, type: '+', min: 0 }}
+            onBlur={() => {
+              if (row.penalAmount && Big(row.penalAmount).gt(row.totalPenalAmount)) {
+                Message.warning('违约金实收不能大于欠收');
+                row.penalAmount = row.totalPenalAmount;
+              }
+            }}
+          ></DblclickInput>
+        );
+      }.call(vm);
+    },
   },
 ];
 

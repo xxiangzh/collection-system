@@ -47,6 +47,7 @@
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.form = { ...this.form, ...this.dialogData.data };
+        this.type = this.dialogData.type || 'detail';
       });
     },
     methods: {
@@ -86,21 +87,31 @@
             customerType: this.form.customerType,
             payAmount: this.form.payAmount,
             payWay: this.form.payChannel,
-            products: this.form.billDetails
+            products: this.form[this.type === 'detail' ? 'billDetails' : 'billDetailsByMonth']
               .filter((item) => {
                 return this.Big(item.balanceAmount || 0)
                   .plus(item.penalAmount || 0)
                   .gt(0);
               })
               .map((item) => {
-                return {
-                  payOrderAmount: item.balanceAmount || 0,
-                  payOrders: item.unPayOrderList,
-                  payPenalAmount: item.penalAmount || 0,
-                  payPenals: item.unPayPenalList,
-                  productId: item.productId,
-                  productName: item.productName,
-                };
+                return this.type === 'detail'
+                  ? {
+                      payOrderAmount: item.balanceAmount || 0,
+                      payOrders: item.unPayOrderList,
+                      payPenalAmount: item.penalAmount || 0,
+                      payPenals: item.unPayPenalList,
+                      productId: item.productId,
+                      productName: item.productName,
+                    }
+                  : {
+                      payOrderAmount: item.balanceAmount || 0,
+                      payOrders: item.unPayOrderListByMonth,
+                      payPenalAmount: item.penalAmount || 0,
+                      payPenals: item.unPayPenalListByMonth,
+                      productId: item.productId,
+                      productName: item.productName,
+                      receivableMonth: item.receivableMonth,
+                    };
               }),
             projectId: this.form.projectId,
             receiptRemark: this.form.receiptRemark,
