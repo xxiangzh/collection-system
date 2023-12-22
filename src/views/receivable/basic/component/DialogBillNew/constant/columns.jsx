@@ -172,6 +172,12 @@ const DETAIL_COLUMNS = [
             clearable={true}
             group="balanceAmount"
             inputLimit={{ limit: 2, type: '+', min: 0 }}
+            onBlur={() => {
+              if (row.balanceAmount && Big(row.balanceAmount).gt(row.totalBalanceAmount)) {
+                Message.warning('基本费实收不能大于欠收');
+                row.balanceAmount = row.totalBalanceAmount;
+              }
+            }}
           ></DblclickInput>
         );
       }.call(vm);
