@@ -27,7 +27,11 @@
           <!-- <el-button type="text" @click="handleClick('remarkLog')">修改日志</el-button> -->
         </template>
       </elm-form>
-      <div class="mt-15">
+      <el-tabs v-model="activeTab" type="card" class="tabs-card mb-15 mt-15">
+        <el-tab-pane label="收费项收款" name="detail"></el-tab-pane>
+        <el-tab-pane label="月收款明细" name="detailByMonth"></el-tab-pane>
+      </el-tabs>
+      <div class="mt-15" v-if="activeTab === 'detail'">
         <el-button @click="handleAmountAll('all')">
           <el-radio v-model="radioType" label="all">全缴</el-radio>
         </el-button>
@@ -36,6 +40,7 @@
         </el-button>
       </div>
       <VxeTableTemplate
+        v-if="activeTab === 'detail'"
         ref="table"
         class="mt-15"
         :table-data="billDetails"
@@ -47,6 +52,12 @@
         :showFooter="sumUpFields.length > 0 && billDetails.length > 0"
         :sumUpFields="sumUpFields"
         row-key="id"
+      />
+      <DetailByMonth
+        ref="monthTable"
+        v-if="activeTab === 'detailByMonth'"
+        :data="billDetailsByMonth"
+        @payAmount="formData.data.payAmount = $event"
       />
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="handleClick('confirm')" :disabled="!(formData.data.payAmount > 0)">确认</el-button>
@@ -86,9 +97,10 @@
   import { FIELD_LIST } from './constant/fields.jsx';
   import columnsObj from './constant/columns.jsx';
   import DialogPayNew from './component/DialogPayNew.vue';
+  import DetailByMonth from './component/DetailByMonth.vue';
 
   export default {
-    components: { DialogPayNew },
+    components: { DialogPayNew, DetailByMonth },
     props: {
       updateRow: {
         type: Object,
@@ -128,6 +140,7 @@
         dialogPayData: {
           show: false,
         },
+        activeTab: 'detail',
       };
     },
     computed: {
@@ -142,6 +155,17 @@
       },
     },
     watch: {
+      activeTab() {
+        this.$nextTick(() => {
+          const tableDataField = this.activeTab === 'detail' ? 'billDetails' : 'billDetailsByMonth';
+          this[tableDataField] = this[tableDataField].map((item) => ({
+            ...item,
+            balanceAmount: '',
+            penalAmount: '',
+            advanceAmount: '',
+          }));
+        });
+      },
       billDetails: {
         handler() {
           let payAmount = this.Big(0);
@@ -200,6 +224,7 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       handleAmountAll(type) {
+        this.radioType = type;
         this.billDetails.forEach((item) => {
           if (type === 'all') {
             item.balanceAmount = item.balanceAll;
@@ -236,11 +261,12 @@
           case 'confirm':
             this.dialogPayData = {
               show: true,
+              type: this.activeTab,
               data: {
                 ...this.updateRow,
                 ...this.formData.data,
                 billDetails: this.billDetails,
-                billDetailsByMonth: this.billDetailsByMonth,
+                billDetailsByMonth: this.$refs.monthTable?.getTableData(),
               },
             };
             break;
