@@ -7,7 +7,7 @@
     <el-upload
       action="#"
       style="display: inline-block; margin: 0 10px"
-      :http-request="({ file }) => upload({ file, typeName: 'config-basic-category' })"
+      :http-request="({ file }) => handleUpload({ file, typeName: 'config-basic-category' })"
       :show-file-list="false"
     >
       <el-button v-permission="'IMPORT_CATEGORY'">导入收费类别</el-button>
@@ -18,7 +18,7 @@
     <el-upload
       action="#"
       style="display: inline-block; margin: 0 10px"
-      :http-request="({ file }) => upload({ file, typeName: 'config-basic-product' })"
+      :http-request="({ file }) => handleUpload({ file, typeName: 'config-basic-product' })"
       :show-file-list="false"
     >
       <el-button v-permission="'IMPORT_PRODUCT'">导入收费项</el-button>
@@ -37,6 +37,10 @@
       // 处理按钮的事件
       handleAction(evName) {
         this.$emit('action', evName);
+      },
+      async handleUpload(...rest) {
+        await this.upload(...rest);
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };
