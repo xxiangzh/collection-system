@@ -31,6 +31,8 @@ const uploadUrls = Object.assign(
       'share-rule': 'shareRule/importShareRule',
       'charge-sporadic-deposit': 'chr/charge/importChargeOdd',
       'contract-multi': 'contract/multi/importContract',
+      'config-basic-category': 'fee/category/import',
+      'config-basic-product': 'fee/product/import',
     },
     base
   ),
@@ -101,6 +103,8 @@ const exportTemplateUrls = Object.assign(
       'share-rule': 'shareRule/exportShareRule',
       'charge-sporadic-deposit': 'chr/charge/exportChargeOddTemplate',
       'contract-multi': 'contract/multi/exportContract',
+      'config-basic-category': 'fee/category/downloadTemplate',
+      'config-basic-product': 'fee/product/downloadTemplate',
     },
     base
   ),
