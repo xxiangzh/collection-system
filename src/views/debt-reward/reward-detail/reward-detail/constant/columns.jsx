@@ -7,6 +7,12 @@ export const COLUMNS = [
     width: 50,
   },
   {
+    label: '分润业务',
+    prop: 'bizTypeText',
+    minWidth: '100px',
+    showOverflowTooltip: true,
+  },
+  {
     label: '分润单据编码',
     prop: 'clearCode',
     minWidth: '110px',

@@ -9,6 +9,8 @@
 
 <script>
   import { OR } from '@/enums/commonEnum';
+  import { bizTypeList } from '../constant/enums';
+  import { getSystemId } from '@/utils/auth';
 
   export default {
     name: 'SearchForm',
@@ -16,10 +18,13 @@
       return {
         listTypeInfo: {
           isEnabledList: OR,
+          bizTypeList,
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            bizType: getSystemId() === '8' ? 'CLEAR' : '', // 收费系统只能查看清欠奖励的
+          },
           fieldList: [
             {
               label: '分润方案名称',
@@ -43,6 +48,19 @@
                 clearable: true,
               },
             },
+            // {
+            //   label: '分润业务',
+            //   value: 'bizType',
+            //   type: 'select',
+            //   list: 'bizTypeList',
+            //   defaultProps: {
+            //     label: 'label',
+            //     value: 'value',
+            //   },
+            //   el: {
+            //     clearable: true,
+            //   },
+            // },
           ],
         },
       };

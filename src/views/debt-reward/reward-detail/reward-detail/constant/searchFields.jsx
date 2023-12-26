@@ -58,4 +58,19 @@ export const FIELD_LIST = [
       placeholder: '请输入房间号或客户姓名',
     },
   },
+  {
+    label: '分润业务',
+    value: 'bizType',
+    type: 'select',
+    list: 'bizTypeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+    show: false,
+  },
 ];
