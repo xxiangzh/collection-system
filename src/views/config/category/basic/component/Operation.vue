@@ -41,6 +41,7 @@
       async handleUpload(...rest) {
         await this.upload(...rest);
         this.$store.dispatch(`table/getTableData`);
+        this.handleAction('updateFeesCategoriesList');
       },
     },
   };
