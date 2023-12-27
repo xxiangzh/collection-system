@@ -9,6 +9,26 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="handleAction('add')">新建</el-button>
+    <el-button @click="() => exportTemplate()" v-permission="'DOWNLOAD'">下载模板</el-button>
+    <el-upload
+      action="#"
+      style="display: inline-block; margin: 0 10px"
+      :http-request="({ file }) => handleUpload({ file })"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT'">导入</el-button>
+    </el-upload>
+    <el-button @click="() => exportTemplate({ typeName: 'config-sporadic-valuation-assign' })" v-permission="'DOWNLOAD_ASSIGN'"
+      >下载项目分配模板</el-button
+    >
+    <el-upload
+      action="#"
+      style="display: inline-block; margin: 0 10px"
+      :http-request="({ file }) => handleUpload({ file, typeName: 'config-sporadic-valuation-assign' })"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT_ASSIGN'">导入项目分配</el-button>
+    </el-upload>
   </div>
 </template>
 
@@ -18,10 +38,14 @@
   export default {
     name: 'Operation',
     methods: {
-      ...mapActions('upload', ['exportFile']),
+      ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       // 处理按钮的事件
       handleAction(evName) {
         this.$emit('behavior', evName);
+      },
+      async handleUpload(...rest) {
+        await this.upload(...rest);
+        this.$store.dispatch(`table/getTableData`);
       },
     },
   };

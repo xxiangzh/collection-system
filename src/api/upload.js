@@ -33,6 +33,8 @@ const uploadUrls = Object.assign(
       'contract-multi': 'contract/multi/importContract',
       'config-basic-category': 'fee/category/import',
       'config-basic-product': 'fee/product/import',
+      'config-sporadic-valuation': 'cal/fee/odd/rule/import',
+      'config-sporadic-valuation-assign': 'cal/fee/odd/rule/importProjectAssign',
     },
     base
   ),
@@ -105,6 +107,8 @@ const exportTemplateUrls = Object.assign(
       'contract-multi': 'contract/multi/exportContract',
       'config-basic-category': 'fee/category/downloadTemplate',
       'config-basic-product': 'fee/product/downloadTemplate',
+      'config-sporadic-valuation': 'cal/fee/odd/rule/downloadTemplate',
+      'config-sporadic-valuation-assign': 'cal/fee/odd/rule/downloadAssignTemplate',
     },
     base
   ),
