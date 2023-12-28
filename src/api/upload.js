@@ -35,6 +35,7 @@ const uploadUrls = Object.assign(
       'config-basic-product': 'fee/product/import',
       'config-sporadic-valuation': 'cal/fee/odd/rule/import',
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/importProjectAssign',
+      'config-basic-link': 'fee/product/relation/import',
     },
     base
   ),
@@ -109,6 +110,7 @@ const exportTemplateUrls = Object.assign(
       'config-basic-product': 'fee/product/downloadTemplate',
       'config-sporadic-valuation': 'cal/fee/odd/rule/downloadTemplate',
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/downloadAssignTemplate',
+      'config-basic-link': 'fee/product/relation/downloadTemplate',
     },
     base
   ),
