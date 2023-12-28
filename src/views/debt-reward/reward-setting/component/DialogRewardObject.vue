@@ -124,7 +124,10 @@
         Api.baseApi({}, 'getRewardType'),
         Api.baseApi({ id: this.dialogData.data.id }, 'getRewardObj'),
       ]);
-      this.listTypeInfo.ratioList = ratioList;
+      this.listTypeInfo.ratioList = ratioList.map((item) => ({
+        ...item,
+        name: item.name === '清欠员工' && this.dialogData.data.bizType === 'GROUP' ? '员工' : item.name,
+      }));
       this.formData.data.clearName = this.dialogData.data.clearName;
       this.formData.data.clearId = this.dialogData.data.id;
       this.formData.data.bonusList = rewardObj.ratioList?.length === 0 ? [deepClone(bonusObj)] : rewardObj.ratioList;
