@@ -117,6 +117,20 @@
           case 'exportTemplate':
             this.exportTemplate(params);
             break;
+          case 'importBank':
+            await this.upload({
+              ...params,
+              file: row,
+              typeName: 'charge-collection-sign-bank',
+            });
+            this.$store.dispatch(`table/getTableData`);
+            break;
+          case 'exportTemplateBank':
+            this.exportTemplate({
+              ...params,
+              typeName: 'charge-collection-sign-bank',
+            });
+            break;
           default:
             break;
         }

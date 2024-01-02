@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">月中抄表</el-button>
+      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">分摊抄表</el-button>
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
@@ -72,20 +72,29 @@
           {
             label: '操作',
             width: 60,
-            prop: 'name',
+            prop: 'operation',
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                update:
-                  this.status === '4' || this.status === '2' ? (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                      修改
-                    </el-button>
-                  ) : (
-                    '-'
-                  ),
+                update: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                    修改
+                  </el-button>
+                ),
+                updateCurrentPeriodReading: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'updateCurrentPeriodReading', row)}>
+                    修改本期读数
+                  </el-button>
+                ),
+                updatePriorPeriodReading: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'updatePriorPeriodReading', row)}>
+                    修改上期读数
+                  </el-button>
+                ),
               };
-              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              const SHOW_BTN_ARR = this.getPermissionBtn(
+                this.status === '4' ? ['update'] : ['updateCurrentPeriodReading', 'updatePriorPeriodReading']
+              );
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
@@ -116,6 +125,7 @@
               }
             : obj
         );
+        this.columns.find((v) => v.prop === 'operation').width = this.status === '4' ? 60 : 220;
 
         useSearch({ ...this.keywords, readingStatus: this.status });
         // this.$nextTick(() => {

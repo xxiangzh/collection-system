@@ -1,6 +1,9 @@
 <template>
   <div class="horizontal-layout">
-    <div style="padding: 15px; padding-bottom: 0; flex: 1; display: flex; flex-direction: column">
+    <div
+      style="flex: 1; display: flex; flex-direction: column"
+      :style="{ padding: inHorizontal ? 0 : '15px', 'padding-bottom': 0 }"
+    >
       <el-menu
         mode="horizontal"
         :default-active="activeMenu"
@@ -24,6 +27,10 @@
   import { AppMain } from './components';
 
   export default {
+    props: {
+      matchedPath: String,
+      inHorizontal: Boolean,
+    },
     components: {
       [Menu.name]: Menu,
       AppMain,
@@ -36,6 +43,11 @@
       },
       activeMenu() {
         const { path } = this.$route;
+        if (!this.routes.find((item) => item.path === path)) {
+          const parentIndex = this.$route.matched.length - 2;
+          const parent = this.$route.matched[parentIndex];
+          return parent?.path;
+        }
         return path;
       },
     },
@@ -47,7 +59,7 @@
     methods: {
       getMenuTabs() {
         const parentIndex = this.$route.matched.length - 2;
-        const curPath = this.$route.matched[parentIndex].path;
+        const curPath = this.matchedPath ?? this.$route.matched[parentIndex].path;
         const routeList = this.$store.state.menu.menuData;
         const getPath = (routes) => {
           for (let i = 0; i < routes.length; i++) {

@@ -2,7 +2,7 @@
   <div>
     <search-form @search="handleSearch" ref="searchForm" />
     <div class="table-content">
-      <page-operation @action="handleTableClick('create')" />
+      <page-operation @action="handleTableClick" />
       <page-table @action="handleTableClick" ref="table" />
     </div>
     <parent-dialog
@@ -130,6 +130,9 @@
               title: '关联信息',
               data: row,
             };
+            break;
+          case 'updateFeesCategoriesList':
+            this.updateFeesCategoriesList();
             break;
           default:
             break;

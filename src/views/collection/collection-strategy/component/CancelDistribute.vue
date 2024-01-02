@@ -2,7 +2,7 @@
   <el-dialog
     class="normal-dialog"
     title="催收策略取消分配"
-    width="720px"
+    width="800px"
     :visible.sync="dialogVisible"
     @close="handleClick('cancel')"
   >

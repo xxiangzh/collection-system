@@ -230,6 +230,18 @@ export default {
     // 修改上期读数
     directives: [{ name: 'permission', value: 'UPDATE_PRIOR_PERIOD_READING' }],
   },
+  updateCurrentPeriodReading: {
+    // 修改本期读数
+    directives: [{ name: 'permission', value: 'UPDATE_CURRENT_PERIOD_READING' }],
+  },
+  adjustPriorPeriodReading: {
+    // 上期读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_PRIOR_PERIOD_READING' }],
+  },
+  adjustCurrentPeriodReading: {
+    // 本期读数调整
+    directives: [{ name: 'permission', value: 'ADJUST_CURRENT_PERIOD_READING' }],
+  },
   replenishRec: {
     // 补生成应收
     directives: [{ name: 'permission', value: 'REPLENISH_REC' }],
@@ -369,5 +381,13 @@ export default {
   adjustRecord: {
     // 调整明细
     directives: [{ name: 'permission', value: 'ADJUST_RECORD' }],
+  },
+  receiptRemark: {
+    // 收据摘要
+    directives: [{ name: 'permission', value: 'RECEIPT_REMARK' }],
+  },
+  payRemark: {
+    // 收款备注
+    directives: [{ name: 'permission', value: 'PAY_REMARK' }],
   },
 };

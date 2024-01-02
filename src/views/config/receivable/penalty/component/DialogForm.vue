@@ -82,12 +82,26 @@
        */
       deductionFlag: {
         get() {
-          return this.form[this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag'];
+          if (this.dialogRow.isEdit) {
+            return this.form.changeFlag ?? this.form.deductionFlag ?? false;
+          }
+          return this.form.deductionFlag ?? false;
         },
         set(val) {
           this.$set(this.form, this.dialogRow.isEdit ? 'changeFlag' : 'deductionFlag', val);
         },
       },
+      reallyIsShowDeductionFlag() {
+        return this.isShowDeductionFlag && this.form.settleType === 'DAY';
+      },
+    },
+    watch: {
+      reallyIsShowDeductionFlag: {
+        handler(val) {
+          this.$findItem(this.formData.fieldList, 'deductionFlag').show = val;
+        },
+      },
+      immediate: true,
     },
     data() {
       return {
@@ -162,17 +176,11 @@
       this.listTypeInfo.baseTypeList = this.dealDictionary(await useDictionary('PENALBASETYPE'));
       // 违约金结算周期
       this.listTypeInfo.settleTypeList = this.dealDictionary(await useDictionary('RENALSETTLEPERIOD'));
-      // 新增时`是否减免本月违约金`默认为是
-      // 注意：如果某个项目没有这个配置的权限或者没有进行违约金配置，默认是不减免的
-      // 所以判断新增并且有权限才赋值
-      if (!this.dialogRow?.isEdit && this.isShowDeductionFlag) {
-        this.$set(this.form, 'deductionFlag', true);
-      }
       if (this.dialogRow?.isEdit) {
-        this.form = { ...this.dialogRow, deductionFlag: this.dialogRow.deductionFlag ?? false };
+        this.form = { ...this.dialogRow };
       }
 
-      this.checkIsShowDeductionFlag();
+      this.handleEvent('settleType');
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -201,6 +209,12 @@
                     params: {
                       ...this.form,
                       id: this.dialogRow.id,
+                      changeFlag: this.reallyIsShowDeductionFlag ? this.form.changeFlag : false,
+                      deductionFlag: this.reallyIsShowDeductionFlag
+                        ? this.dialogRow.penalCreateFlag
+                          ? this.form.deductionFlag
+                          : this.form.changeFlag
+                        : false,
                     },
                     immediate: false,
                   });
@@ -209,6 +223,7 @@
                     params: {
                       ...this.form,
                       startMonthPeriodType: this.dialogRow.startMonthPeriodType,
+                      deductionFlag: this.reallyIsShowDeductionFlag ? this.form.deductionFlag : null,
                     },
                     immediate: false,
                   });
@@ -232,16 +247,15 @@
       handleEvent(ev) {
         switch (ev) {
           case 'settleType':
-            this.checkIsShowDeductionFlag();
+            // 新增时`是否减免本月违约金`默认为是
+            if (this.reallyIsShowDeductionFlag && !this.dialogRow?.isEdit) {
+              this.$set(this.form, 'deductionFlag', true);
+            }
             break;
 
           default:
             break;
         }
-      },
-      checkIsShowDeductionFlag() {
-        this.$findItem(this.formData.fieldList, 'deductionFlag').show =
-          this.isShowDeductionFlag && this.form.settleType === 'DAY';
       },
     },
   };

@@ -19,6 +19,13 @@ export const COLUMNS = [
     fixed: 'left'
   },
   {
+    label: '仪表名称',
+    prop: 'meterName',
+    showOverflowTooltip: true,
+    minWidth: 180,
+    fixed: 'left',
+  },
+  {
     label: '仪表位置',
     prop: 'spaceName',
     minWidth: 180,

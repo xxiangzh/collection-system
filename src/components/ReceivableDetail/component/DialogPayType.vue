@@ -62,8 +62,11 @@
           <el-option v-for="item in toAdvanceProductList" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="form.remark" type="textarea" />
+      <el-form-item label="收据摘要" prop="receiptRemark" v-permission="'RECEIPT_REMARK'">
+        <el-input v-model="form.receiptRemark" type="textarea" />
+      </el-form-item>
+      <el-form-item label="收款备注" prop="remark" v-permission="'PAY_REMARK'">
+        <el-input v-model="form.remark" type="textarea" maxlength="500" show-word-limit />
       </el-form-item>
     </el-form>
     <span slot="footer">
@@ -93,6 +96,8 @@
           toAdvanceProductId: '',
           oddSerialNo: '',
           refundAvailableAmount: '',
+          remark: '',
+          receiptRemark: '',
         },
         dialogVisible: false, // 用于在支付方式组件监听show字段
         toAdvanceProductList: [],
@@ -217,6 +222,7 @@
             receivableMonths: this.form.multipleTable.map((i) => `${i.receivableMonth}-01 08:00:00`),
             chargeChannel: 'WEB',
             remark: this.form.remark,
+            receiptRemark: this.form.receiptRemark,
             payAmount: this.form.amount, // 支付金额
             toAdvanceProductId: this.form.toAdvanceProductId, // 金额多收转预收的收费项id
             oddSerialNo: this.form.oddSerialNo, // 零星收款单号

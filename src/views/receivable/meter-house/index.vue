@@ -115,7 +115,8 @@
             this.uData = { ...row, meterState: this.meterState };
             this.dialogMoreMeterShow = true;
             break;
-          case 'adjustMeter':
+          case 'adjustMeterPeriod':
+          case 'adjustMeterCurrent':
           case 'editReading':
             this.uData = { ...row, type: action };
             this.dialogEditReadingShow = true;

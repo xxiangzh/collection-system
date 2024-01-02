@@ -13,14 +13,20 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-button
-      type="primary"
-      icon="el-icon-plus"
-      style="margin-bottom: 10px"
-      v-permission="'CREATE'"
-      @click="$router.push(`${$route.path}/detail/add`)"
-      >新建</el-button
-    >
+    <div style="margin-bottom: 10px">
+      <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
+        >新建</el-button
+      >
+      <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载模板</el-button>
+      <el-upload
+        action="#"
+        style="display: inline-block; margin: 0 10px"
+        :http-request="({ file }) => handleUpload({ file })"
+        :show-file-list="false"
+      >
+        <el-button v-permission="'IMPORT_CONTRACT'">导入</el-button>
+      </el-upload>
+    </div>
   </div>
 </template>
 
@@ -95,6 +101,11 @@
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('table', ['getTableData']),
+      ...mapActions('upload', ['exportFile', 'exportTemplate', 'upload']),
+      async handleUpload({ file }) {
+        await this.upload({ file });
+        this.$store.dispatch(`table/getTableData`);
+      },
       // 设置contractStatus为默认参数，并更新搜索筛选中contractStatus
       keywordsFun() {
         this.$emit('changeForm', {

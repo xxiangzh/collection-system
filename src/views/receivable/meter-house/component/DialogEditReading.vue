@@ -13,6 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       label-width="130px"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-meterList>
         <elm-table border :columns="meterListColumns" :data="form.meterList" max-height="336" />
@@ -41,7 +42,11 @@
     },
     computed: {
       dialogTitle() {
-        return this.updateRow.type === 'editReading' ? '修改上期读数' : '读数调整';
+        return this.updateRow.type === 'editReading'
+          ? '修改上期读数'
+          : this.updateRow.type === 'adjustMeterPeriod'
+          ? '上期读数调整'
+          : '本期读数调整';
       },
       isSubMeter() {
         // 是否分表
@@ -133,7 +138,7 @@
                 min: 0,
                 controls: false,
                 placeholder: '请输入上期读数',
-                disabled: this.updateRow.type === 'editReading',
+                disabled: true,
               },
             },
             {
@@ -150,15 +155,31 @@
               },
             },
             {
-              label: `修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
+              label: `修改后${
+                this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod' ? '上期' : '本期'
+              }读数`,
               value: 'priorPeriodReadingNew',
               type: 'inputNumber',
-              required: this.updateRow.type === 'editReading',
+              event: 'priorPeriodReadingNew',
+              required: true,
               el: {
                 precision: Precision.Reading,
                 min: 0,
                 controls: false,
-                placeholder: `请输入修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
+                placeholder: `请输入修改后${
+                  this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod' ? '上期' : '本期'
+                }读数`,
+              },
+            },
+            {
+              label: '用量',
+              value: 'currentPeriodUsage',
+              type: 'inputNumber',
+              el: {
+                precision: Precision.Reading,
+                min: 0,
+                controls: false,
+                disabled: true,
               },
             },
             {
@@ -192,7 +213,9 @@
             showOverflowTooltip: true,
           },
           {
-            label: `修改后${this.updateRow.type === 'editReading' ? '上期' : '本期'}读数`,
+            label: `修改后${
+              this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod' ? '上期' : '本期'
+            }读数`,
             prop: 'priorPeriodReadingNew',
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
@@ -203,17 +226,26 @@
                 precision={Precision.Reading}
                 style={{ width: '100%' }}
                 min={
-                  this.updateRow.type === 'adjustMeter' && (row[column.property] || row[column.property] === 0)
+                  this.updateRow.type === 'adjustMeterCurrent' && (row[column.property] || row[column.property] === 0)
                     ? Number(row.priorPeriodReading)
                     : -Infinity
                 }
                 max={
-                  this.updateRow.type === 'editReading' && (row[column.property] || row[column.property] === 0)
+                  this.updateRow.type === 'editReading' ||
+                  (this.updateRow.type === 'adjustMeterPeriod' && (row[column.property] || row[column.property] === 0))
                     ? Number(row.currentPeriodReading)
                     : Infinity
                 }
+                on-change={() => {
+                  this.updateCurrentPeriodUsage(row);
+                }}
               />
             ),
+          },
+          {
+            label: '用量',
+            prop: 'currentPeriodUsage',
+            showOverflowTooltip: true,
           },
         ],
       };
@@ -246,6 +278,35 @@
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('updates', ['updateData']),
+
+      async handleEvent(ev) {
+        switch (ev) {
+          case 'priorPeriodReadingNew':
+            this.updateCurrentPeriodUsage(this.form);
+            break;
+          default:
+            break;
+        }
+      },
+
+      updateCurrentPeriodUsage(data) {
+        const { currentPeriodReading, priorPeriodReading, priorPeriodReadingNew, magnification } = data;
+        const currentPeriodUsage = this.Big(
+          this.updateRow.type === 'adjustMeterCurrent' && priorPeriodReadingNew != null && priorPeriodReadingNew !== ''
+            ? priorPeriodReadingNew
+            : currentPeriodReading
+        )
+          .minus(
+            (this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod') &&
+              priorPeriodReadingNew != null &&
+              priorPeriodReadingNew !== ''
+              ? priorPeriodReadingNew
+              : priorPeriodReading
+          )
+          .times(magnification)
+          .toNumber();
+        data.currentPeriodUsage = currentPeriodUsage > 0 ? currentPeriodUsage : 0;
+      },
 
       // 处理表单点击事件
       handleClick(evName) {
@@ -285,7 +346,11 @@
                 } else {
                   try {
                     await adjustMeter({
-                      dataItemList: paramsList.map((i) => ({ ...i, currentPeriodReading: i.priorPeriodReadingNew })),
+                      dataItemList: paramsList.map((i) => ({
+                        ...i,
+                        [this.updateRow.type === 'adjustMeterPeriod' ? 'priorPeriodReading' : 'currentPeriodReading']:
+                          i.priorPeriodReadingNew,
+                      })),
                     });
                     this.$message.success('提交成功');
                     this.handleClick('cancel');

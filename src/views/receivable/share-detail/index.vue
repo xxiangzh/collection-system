@@ -31,7 +31,7 @@
 
 <script>
   import { mapState, mapActions } from 'vuex';
-  import { MessageBox, Message } from 'element-ui';
+  import { MessageBox, Message, Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   import { useSearch } from '@/hooks/event/useSearch';
   import { QUERY_DATA } from '@/store/Enums';
@@ -42,6 +42,7 @@
   import pageOperation from './component/Operation.vue';
   import DialogShareObj from './component/DialogShareObj.vue';
   import DialogShareAccount from './component/DialogShareAccount.vue';
+  import Api from './service/api';
 
   export default {
     name: 'ShareDetail',
@@ -59,6 +60,7 @@
         shareAccountVisible: false,
         rowData: {},
         shareMonthIdList: [],
+        selectedRows: [],
         curTab: '2',
         /* ------------search data--------------------- */
         // #region
@@ -83,6 +85,7 @@
     },
     created() {
       this.params = { ...QUERY_DATA, state: this.curTab };
+      this.formData.data.receivableMonth = getDefaultDate();
     },
     computed: {
       ...mapState('common', ['keywords']),
@@ -129,6 +132,9 @@
               pageType: 'createdReceivable',
             };
             break;
+          case 'batchCreatedReceivable':
+            this.handleBatchCreatedReceivable();
+            break;
           case 'account':
             this.rowData = { ...rowData };
             this.shareAccountVisible = true;
@@ -141,8 +147,44 @@
         }
       },
 
+      async handleBatchCreatedReceivable() {
+        if (this.selectedRows.length === 0) {
+          return Message.warning('请选择要生成应收的分摊明细');
+        }
+        const currentMonth = getDefaultDate();
+        if (this.selectedRows.some((item) => item.receivableMonth !== currentMonth)) {
+          return Message.warning('只能生成当月的应收');
+        }
+        const shareRuleIds = this.selectedRows.map((item) => item.shareRuleId);
+        const loading = Loading.service({
+          lock: true,
+          text: '处理中，请稍等',
+          background: 'rgba(0, 0, 0, 0)',
+          fullscreen: true,
+        });
+        try {
+          await Api.baseApi(
+            {
+              projectId: useProject().projectId,
+              shareRuleIds,
+              receivableMonth: `${this.selectedRows[0].receivableMonth}-01`,
+            },
+            'createdReceivable',
+            {
+              timeout: 20 * 60 * 1000,
+            }
+          );
+          this.$message.success('生成应收成功');
+          this.$store.dispatch('table/getTableData');
+          loading.close();
+        } catch (error) {
+          loading.close();
+        }
+      },
+
       selectRow(rows) {
         this.shareMonthIdList = rows.map((item) => item.shareMonthId);
+        this.selectedRows = rows;
       },
 
       handleComputed() {
@@ -162,7 +204,6 @@
       /* ---------------------- searchForm 组件方法 ---------------------*/
       // #region
       async getSelect() {
-        this.formData.data.receivableMonth = getDefaultDate();
         // 物业项目
         const { projectId } = await useProject();
         // 分摊方案

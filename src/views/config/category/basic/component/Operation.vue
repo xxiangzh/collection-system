@@ -1,16 +1,29 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="handleAction('create')">新建收费类别</el-button>
-    <!-- <el-button @click="() => exportTemplate()">下载模板</el-button> -->
-    <!-- <el-upload
+    <el-button @click="() => exportTemplate({ typeName: 'config-basic-category' })" v-permission="'DOWNLOAD_CATEGORY'"
+      >下载收费类别模板</el-button
+    >
+    <el-upload
       action="#"
-      style="margin: 0 10px"
-      :http-request="({ file }) => upload({ file })"
+      style="display: inline-block; margin: 0 10px"
+      :http-request="({ file }) => handleUpload({ file, typeName: 'config-basic-category' })"
       :show-file-list="false"
     >
-      <el-button>导入</el-button>
+      <el-button v-permission="'IMPORT_CATEGORY'">导入收费类别</el-button>
     </el-upload>
-    <el-button @click="() => exportFile()">导出</el-button> -->
+    <el-button @click="() => exportTemplate({ typeName: 'config-basic-product' })" v-permission="'DOWNLOAD_PRODUCT'"
+      >下载收费项模板</el-button
+    >
+    <el-upload
+      action="#"
+      style="display: inline-block; margin: 0 10px"
+      :http-request="({ file }) => handleUpload({ file, typeName: 'config-basic-product' })"
+      :show-file-list="false"
+    >
+      <el-button v-permission="'IMPORT_PRODUCT'">导入收费项</el-button>
+    </el-upload>
+    <!-- <el-button @click="() => exportFile()">导出</el-button> -->
   </div>
 </template>
 
@@ -24,6 +37,11 @@
       // 处理按钮的事件
       handleAction(evName) {
         this.$emit('action', evName);
+      },
+      async handleUpload(...rest) {
+        await this.upload(...rest);
+        this.$store.dispatch(`table/getTableData`);
+        this.handleAction('updateFeesCategoriesList');
       },
     },
   };
