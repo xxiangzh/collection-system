@@ -236,7 +236,10 @@
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) && !row.subMeterNo ? (
+              const hasMultiSubMeter = (row.subMeterIdList ?? row.subMeterList ?? []).length > 1;
+              return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) &&
+                !row.subMeterNo &&
+                !hasMultiSubMeter ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -244,7 +247,7 @@
                   style={{ width: '100%' }}
                 ></el-input-number>
               ) : (
-                <span>{row.isEnergy ? row.magnification : '-'}</span>
+                <span>{row.isEnergy && !hasMultiSubMeter ? row.magnification : '-'}</span>
               );
             },
           },
