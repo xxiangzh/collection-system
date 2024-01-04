@@ -339,6 +339,7 @@
                         customerType,
                         ownerName,
                         isFromContract,
+                        orderLineId: item.orderLineId,
                       })),
                       'adjustBatch'
                     );
