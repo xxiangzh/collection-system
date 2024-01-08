@@ -150,7 +150,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 290,
+            width: 342,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -166,7 +166,7 @@
                     disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.downloadFee(row)}
                   >
-                    下载模板
+                    下载费用清单模板
                   </el-button>
                 ),
                 import: (
