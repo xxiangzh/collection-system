@@ -17,7 +17,7 @@
       <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
         >新建</el-button
       >
-      <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载模板</el-button>
+      <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载合同模板</el-button>
       <el-upload
         action="#"
         style="display: inline-block; margin: 0 10px"
