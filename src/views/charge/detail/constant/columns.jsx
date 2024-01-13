@@ -126,6 +126,12 @@ export default {
       : <span>-</span>,
     },
     {
+      label: '交易流水号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
+    },
+    {
       label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
