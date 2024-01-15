@@ -64,6 +64,7 @@
     },
     async created() {
       this.form = {
+        isAnnualPayment: false,
         ...this.form,
         ...this.updateRow,
         projectName: useProject().projectName,
@@ -104,6 +105,7 @@
             payChannel: this.form.payChannel,
             chargeChannel: this.form.chargeChannel,
             productList: this.form.productList, // 减免本月违约金收费项
+            isAnnualPayment: this.form.isAnnualPayment, // 是否年缴费
           },
           'basicAdvancePay'
         );

@@ -10,7 +10,7 @@
     height="300px"
   >
     <div class="mb-15 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
-    <el-form :model="ruleForm" label-width="70px" v-loading="isLoading">
+    <el-form :model="ruleForm" label-width="85px" v-loading="isLoading">
       <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
         <el-collapse-item :name="index" v-for="(i, index) of listData" :key="index">
           <template slot="title">
@@ -105,6 +105,12 @@
         </el-collapse-item>
       </el-collapse>
       <div class="advanceConfig-des">
+        <el-form-item label="是否年缴费">
+          <el-radio-group :value="form.isAnnualPayment" @input="(val) => $set(form, 'isAnnualPayment', val)">
+            <el-radio class="normal" :label="true">是</el-radio>
+            <el-radio class="normal" :label="false">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
         <el-form-item label="备注">
           <el-input
             type="textarea"
@@ -325,7 +331,7 @@
       font-weight: bolder;
     }
 
-    ::v-deep .el-radio {
+    ::v-deep .el-radio:not(.normal) {
       margin-right: 5px;
       .el-radio__input {
         display: none;
