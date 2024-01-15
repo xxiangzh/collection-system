@@ -38,7 +38,7 @@
       :dialogData="dialogCancelBeforeData"
     />
     <DialogMark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData" />
-    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
+    <dialog-receipt-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-receipt-preview>
   </div>
 </template>
 
@@ -58,7 +58,7 @@
   import DialogCancelBefore from './component/DialogCancelBefore.vue';
   import DialogMark from './component/DialogMark.vue';
   import { fetch } from './service/interactors';
-  import DialogPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
+  import DialogReceiptPreview from './component/DialogReceiptPreview.vue';
 
   export default {
     name: 'chargeDetail',
@@ -90,7 +90,7 @@
       DialogCancelRed,
       DialogCancelBefore,
       DialogMark,
-      DialogPreview,
+      DialogReceiptPreview,
     },
     data() {
       return {
@@ -330,10 +330,31 @@
             this.previewData = {
               show: true,
               data: {
-                no: value?.receiptNo,
-                type: 'RECEIPT',
+                serialNo: value?.no,
               },
             };
+            break;
+          case 'invalidReceipt':
+            await this.$confirm(`请确认是否作废收据？`, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+            });
+            await fetch({ no: value.receiptNo }, 'invalidReceipt');
+            this.$message.success('作废成功');
+            this.$refs.table?.tPageChange?.();
+            break;
+          case 'createReceipt':
+            await this.$confirm(`请确认是否开立收据？`, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+            });
+            await fetch({ no: value.no }, 'createReceipt');
+            this.$message.success('开立成功');
+            this.$refs.table?.tPageChange?.();
             break;
           default:
             break;

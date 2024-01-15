@@ -17,6 +17,7 @@
   import pageOperation from './component/Operation.vue';
   import DialogPreview from './component/DialogPreview.vue';
   import DialogProduct from './component/DialogProduct.vue';
+  import Api from './service/api';
 
   export default {
     components: {
@@ -138,6 +139,28 @@
                 type: 'RECEIPT',
               },
             };
+            break;
+          case 'invalidReceipt':
+            await this.$confirm(`请确认是否作废收据？`, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+            });
+            await Api.baseApi({ no: value.no }, 'invalidReceipt');
+            this.$message.success('作废成功');
+            this.getTableData();
+            break;
+          case 'createReceipt':
+            await this.$confirm(`请确认是否开立收据？`, '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg',
+              center: true,
+            });
+            await Api.baseApi({ no: value.serialNo }, 'createReceipt');
+            this.$message.success('开立成功');
+            this.getTableData();
             break;
           default:
             console.log(value);

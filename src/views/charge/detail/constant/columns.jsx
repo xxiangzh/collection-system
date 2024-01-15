@@ -284,6 +284,28 @@ export default {
               </el-button>
             : null
           ),
+          invalidReceipt:
+            vm?.showType === 'dialog' ? (
+              <el-button
+                type="text"
+                size="medium"
+                disabled={!row.receiptStatus}
+                on-click={() => vm.$emit('action', 'invalidReceipt', row)}
+              >
+                作废收据
+              </el-button>
+            ) : null,
+          createReceipt:
+            vm?.showType === 'dialog' ? (
+              <el-button
+                type="text"
+                size="medium"
+                disabled={row.receiptStatus}
+                on-click={() => vm.$emit('action', 'createReceipt', row)}
+              >
+                开立收据
+              </el-button>
+            ) : null,
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

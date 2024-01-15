@@ -370,4 +370,12 @@ export default {
     // 调整明细
     directives: [{ name: 'permission', value: 'ADJUST_RECORD' }],
   },
+  invalidReceipt: {
+    // 作废收据
+    directives: [{ name: 'permission', value: 'INVALID_RECEIPT' }],
+  },
+  createReceipt: {
+    // 开立收据
+    directives: [{ name: 'permission', value: 'CREATE_RECEIPT' }],
+  },
 };
