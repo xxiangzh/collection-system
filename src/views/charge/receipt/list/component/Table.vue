@@ -93,16 +93,16 @@
                     作废收据
                   </el-button>
                 ),
-                createReceipt: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={row.isEnabled}
-                    on-click={() => this.$emit('action', 'createReceipt', row)}
-                  >
-                    开立收据
-                  </el-button>
-                ),
+                // createReceipt: (
+                //   <el-button
+                //     type="text"
+                //     size="medium"
+                //     disabled={row.isEnabled}
+                //     on-click={() => this.$emit('action', 'createReceipt', row)}
+                //   >
+                //     开立收据
+                //   </el-button>
+                // ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
