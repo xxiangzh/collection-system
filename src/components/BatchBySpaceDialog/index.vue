@@ -151,6 +151,11 @@
         type: Object,
         default: () => ({}),
       },
+      spaceMustParams: {
+        // 房间时是否一定要选择条件后才可查询（违约金批量调整场景限制）
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       VxeTableTemplate,
@@ -190,7 +195,33 @@
         leftTable: {
           total: 0,
           loading: false,
-          columns: COLUMNS,
+          columns: {
+            ...COLUMNS,
+            buildingRadio: [
+              {
+                width: 50,
+                render: (h, { row }) => {
+                  return (
+                    <span class="ml-5" on-click={() => this.handleSelectionChange([row])}>
+                      <el-radio value={this.leftTable.selectionRows.some((item) => item.id === row.id)} label={true}>
+                        <span v-show={false}></span>
+                      </el-radio>
+                    </span>
+                  );
+                },
+              },
+              {
+                label: '楼栋单元',
+                showOverflowTooltip: true,
+                render: (h, { row }) => (
+                  <span>
+                    {row.name}
+                    {row.unitName}
+                  </span>
+                ),
+              },
+            ],
+          },
           tableData: [],
           selectionRows: [],
         },
@@ -240,6 +271,16 @@
         switch (ev) {
           case 'customerType':
             this.leftDataInit();
+            if (
+              this.spaceMustParams &&
+              this.formData.data.customerType === 'space' &&
+              !this.formData.data.buildingId &&
+              !this.formData.data.roomNo?.trim()
+            ) {
+              this.leftTable.tableData = [];
+              this.leftTable.total = 0;
+              return;
+            }
             this.handleClick('search', val);
             break;
           default:
@@ -265,6 +306,14 @@
       },
       async getLeftTable() {
         try {
+          if (
+            this.spaceMustParams &&
+            this.formData.data.customerType === 'space' &&
+            !this.formData.data.buildingId &&
+            !this.formData.data.roomNo?.trim()
+          ) {
+            return this.$message.warning('请选择楼栋单元或输入房间号');
+          }
           this.leftTable.loading = true;
           // 如果是房间时的搜索入参
           const _form =
@@ -327,6 +376,9 @@
       // 清空
       handleClear() {
         this.$refs.leftTable.clearSelection();
+        if (this.leftTable.selectionRows.length) {
+          this.handleSelectionChange([]);
+        }
       },
     },
     created() {
