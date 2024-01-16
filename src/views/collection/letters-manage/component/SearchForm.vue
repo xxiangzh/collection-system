@@ -6,6 +6,7 @@
   import { mapActions } from 'vuex';
   import searchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { iocConfirmErrorList } from '../constant/enums';
 
   export default {
     name: 'SearchForm',
@@ -25,6 +26,7 @@
           ],
           typeList: [],
           collectionRuleList: [],
+          iocConfirmErrorList,
         },
         formData: {
           ref: null,
@@ -127,6 +129,20 @@
                 filterable: true,
                 multiple: true,
                 'collapse-tags': true,
+              },
+            },
+            {
+              label: '确认结果',
+              value: 'iocConfirmErrorFlag',
+              type: 'select',
+              list: 'iocConfirmErrorList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],

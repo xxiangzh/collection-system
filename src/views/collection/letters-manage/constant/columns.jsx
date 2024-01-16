@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { iocConfirmErrorList } from './enums';
 
 export const COLUMNS = [
   {
@@ -36,6 +37,12 @@ export const COLUMNS = [
   {
     label: '催收策略',
     prop: 'collectionRuleName',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '催收策略编码',
+    prop: 'collectionRuleCode',
     minWidth: 120,
     showOverflowTooltip: true,
   },
@@ -159,6 +166,20 @@ export const COLUMNS = [
         </el-dropdown-menu>
       </el-dropdown>;
     },
+  },
+  {
+    label: '确认结果',
+    minWidth: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{iocConfirmErrorList[row.iocConfirmErrorFlag]?.label ?? '-'}</span>;
+    },
+  },
+  {
+    label: '备注',
+    prop: 'iocConfirmRemark',
+    minWidth: 120,
+    showOverflowTooltip: true,
   },
 ];
 
