@@ -95,6 +95,7 @@
                 i.isPayPenal && this.form.productList?.includes(i.productId)
                   ? this.Big(i.amount).minus(i.deductAmount).toNumber()
                   : i.amount,
+              deductAmount: undefined, // 违约金减免金额叫这个，年缴费减免金额也叫这个，这里违约金减免不要传这个
             })),
             chargeObjectId,
             chargeObjectType,
