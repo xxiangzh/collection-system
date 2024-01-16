@@ -61,7 +61,9 @@
       async handleTable(action, row) {
         switch (action) {
           case 'edit':
-            this.uData = { ...row };
+          case 'updateCurrentPeriodReading':
+          case 'updatePriorPeriodReading':
+            this.uData = { ...row, type: action };
             this.dialogShow = true;
             break;
           case 'monthMeter':
@@ -75,7 +77,7 @@
               'initShareMeter'
             );
             this.getTableData();
-            this.$message.success('月中抄表成功');
+            this.$message.success('分摊抄表成功');
             break;
           // case 'lock':
           //   await getLockNumSum([row.meterReadingId]);

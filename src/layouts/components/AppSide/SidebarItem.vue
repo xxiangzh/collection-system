@@ -59,6 +59,12 @@
       },
     },
     computed: {
+      horizontalType() {
+        return (
+          this.item.meta?.type === 'horizontal' ||
+          this.$router?.getRoutes().find((i) => i.path === this.item.path)?.meta?.type === 'horizontal'
+        );
+      },
       showingChildNumber() {
         if (this.item.children) {
           const showingChildren = this.item.children.filter((item) => {
@@ -72,7 +78,7 @@
         return 0;
       },
       nodeChild() {
-        if (this.showingChildNumber > 1) {
+        if (this.showingChildNumber > 1 && !this.horizontalType) {
           return null;
         }
         return { ...this.item };
@@ -80,7 +86,8 @@
       isLinkMenu() {
         return (
           (this.nodeChild && this.nodeChild.children && this.nodeChild.children.length === 0) ||
-          (this.nodeChild && !this.nodeChild.children)
+          (this.nodeChild && !this.nodeChild.children) ||
+          (this.nodeChild && this.nodeChild.children && this.nodeChild.children.length > 0 && this.horizontalType)
         );
       },
     },

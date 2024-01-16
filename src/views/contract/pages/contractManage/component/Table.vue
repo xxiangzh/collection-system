@@ -150,7 +150,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 290,
+            width: 342,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -163,10 +163,10 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW'}
+                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
                     on-click={() => this.downloadFee(row)}
                   >
-                    下载模板
+                    下载费用清单模板
                   </el-button>
                 ),
                 import: (
@@ -176,7 +176,7 @@
                     http-request={({ file }) => this.handleUpload(file, row)}
                     show-file-list={false}
                   >
-                    <el-button type="text" disabled={row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW'}>
+                    <el-button type="text" disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}>
                       初始化费用清单
                     </el-button>
                   </el-upload>
@@ -365,7 +365,8 @@
           terminateDate: row.endDate,
           typeName: 'contract-manage',
         });
-        this.$store.dispatch(`table/getTableData`);
+        await this.$store.dispatch(`table/getTableData`);
+        this.detailRoute('detail', row);
       },
     },
   };

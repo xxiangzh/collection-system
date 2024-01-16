@@ -13,6 +13,7 @@
       分摊明细 <span>{{ total || 0 }}</span> 条
     </div> -->
     <elm-table
+      ref="table"
       border
       :columns="columns"
       :data="tableData"
@@ -68,14 +69,14 @@
           if (val === '2') {
             this.columns.push({
               label: '操作',
-              width: 130,
+              width: 70,
               render: (h, { row }) => {
                 const BTN_ARR = {
-                  receivable: (
-                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createdReceivable', row)}>
-                      生成应收
-                    </el-button>
-                  ),
+                  // receivable: (
+                  //   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createdReceivable', row)}>
+                  //     生成应收
+                  //   </el-button>
+                  // ),
                   delete: (
                     <el-button type="text" size="medium" on-click={() => this.$emit('action', 'delete', row)}>
                       删除
@@ -89,6 +90,7 @@
           } else if (val === '1') {
             this.columns = this.columns.slice(0, -1);
           }
+          this.$nextTick(this.$refs.table?.$refs.elmTable?.clearSelection);
         },
         immediate: true,
       },

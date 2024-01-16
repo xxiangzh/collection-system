@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="450px"
+    width="442px"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :btnList="formData.btnList"
       :list-type-info="listTypeInfo"
-      label-width="110px"
+      label-width="122px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
     />
@@ -24,7 +24,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
-  import { calProductAmount, updateReceivable } from '../service/interactors';
+  import { calProductAmount, updateReceivable, updateShareMeterReadingConfirm } from '../service/interactors';
 
   export default {
     name: 'DialogForm',
@@ -76,7 +76,11 @@
     },
     computed: {
       dialogTitle() {
-        return '抄表读数修改';
+        return this.updateRow.type === 'updateCurrentPeriodReading'
+          ? '修改本期读数'
+          : this.updateRow.type === 'updatePriorPeriodReading'
+          ? '修改上期读数'
+          : '抄表读数修改';
       },
     },
     async created() {
@@ -88,7 +92,15 @@
         chargeObjectType: this.updateRow.spaceType,
         chargeObjectId: this.updateRow.spaceId,
       };
-      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled = this.updateRow.readingStatus === 2;
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(this.formData.fieldList, 'priorPeriodReading').el.disabled =
+        this.updateRow.readingStatus === 2 || !btnArr.includes('PAGE_UPDATE_PRIOR_PERIOD_READING');
+      this.$findItem(this.formData.fieldList, 'currentPeriodReading').el.disabled =
+        this.updateRow.readingStatus === 2 || !btnArr.includes('PAGE_UPDATE_CURRENT_PERIOD_READING');
+      this.$findItem(this.formData.fieldList, 'priorPeriodReadingNew').show = this.updateRow.type === 'updatePriorPeriodReading';
+      this.$findItem(this.formData.fieldList, 'currentPeriodReadingNew').show =
+        this.updateRow.type === 'updateCurrentPeriodReading';
+      this.calPeriodUsage();
     },
     methods: {
       ...mapActions('updates', {
@@ -98,15 +110,40 @@
         switch (ev) {
           case 'priorPeriodReading':
           case 'currentPeriodReading':
+          case 'priorPeriodReadingNew':
+          case 'currentPeriodReadingNew':
             console.log(this.form, 'this.form');
             // 计算金额
-            const amount = await calProductAmount(this.form);
+            const form = this.getFormResult();
+            const amount = await calProductAmount(form);
+            this.calPeriodUsage();
             this.form.amount = amount > 0 ? amount : 0;
             // this.form.receivableAmount = this.form.amount;
             break;
           default:
             break;
         }
+      },
+      getFormResult() {
+        const form = { ...this.form };
+        if (this.updateRow.type === 'updatePriorPeriodReading') {
+          form.priorPeriodReading = form.priorPeriodReadingNew;
+        }
+        if (this.updateRow.type === 'updateCurrentPeriodReading') {
+          form.currentPeriodReading = form.currentPeriodReadingNew;
+        }
+        return form;
+      },
+      calPeriodUsage() {
+        const { currentPeriodReading, currentPeriodReadingNew, priorPeriodReading, priorPeriodReadingNew, meterMagnification } =
+          this.form;
+        const periodUsage = this.Big(
+          currentPeriodReadingNew != null && currentPeriodReadingNew !== '' ? currentPeriodReadingNew : currentPeriodReading
+        )
+          .minus(priorPeriodReadingNew != null && priorPeriodReadingNew !== '' ? priorPeriodReadingNew : priorPeriodReading)
+          .times(meterMagnification ?? 1)
+          .toNumber();
+        this.$set(this.form, 'periodUsage', periodUsage > 0 ? periodUsage : 0);
       },
       // 处理表单点击事件
       handleClick(evName) {
@@ -120,21 +157,33 @@
                 if (this.form.source === 'import') {
                   this.form.currentPeriodUsage = this.form.currentPeriodReading - this.form.priorPeriodReading;
                   this.$emit('save', this.form);
+                } else if (['updatePriorPeriodReading', 'updateCurrentPeriodReading'].includes(this.updateRow.type)) {
+                  const form = this.getFormResult();
+                  if (form.priorPeriodReading > form.currentPeriodReading) {
+                    return this.$message.error(
+                      this.updateRow.type === 'updatePriorPeriodReading'
+                        ? `修改后上期读数不能大于本期读数`
+                        : `修改后本期读数不能小于上期读数`
+                    );
+                  }
+                  const params = {
+                    amount: form.amount,
+                    currentPeriodReading: form.currentPeriodReading,
+                    meterReadingId: form.meterReadingId,
+                    priorPeriodReading: form.priorPeriodReading,
+                    receivableAmount: form.receivableAmount,
+                    receivableMonth: form.receivableMonth,
+                  };
+                  await updateShareMeterReadingConfirm(params);
+                  await updateReceivable(params, 'updatePriorPeriodReading');
+                  this.$store.dispatch(`table/getTableData`);
                 } else {
                   const payload = {
                     params: {
                       ...this.form,
                     },
                   };
-                  if (this.form.readingStatus === 2) {
-                    await updateReceivable(
-                      payload.params,
-                      this.Big(this.updateRow.amount).gt(0) ? 'updateMeterReadingNoZero' : 'updateReceivable'
-                    );
-                    this.$store.dispatch(`table/getTableData`);
-                  } else {
-                    await this.handleUpdate(payload);
-                  }
+                  await this.handleUpdate(payload);
                 }
                 this.$emit('input', false);
               }

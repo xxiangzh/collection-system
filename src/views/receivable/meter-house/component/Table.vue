@@ -83,8 +83,9 @@
       };
     },
     watch: {
-      status() {
+      status(val) {
         this.clearSelection();
+        this.columns[this.columns.length - 1].width = val === '4' ? 180 : 280;
       },
     },
     created() {

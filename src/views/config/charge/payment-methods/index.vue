@@ -2,7 +2,7 @@
   <div>
     <search-template @init="searchInit" @updateFormData="updateFormData" :initProjectId="initProjectId" />
     <div class="table-content">
-      <page-operation @behavior="handleTable('create')" />
+      <page-operation @behavior="handleTable" />
       <vxe-table-template
         :table-data="tableData"
         :page-data="pageData"
@@ -65,6 +65,7 @@
       columnsObj.sendThis(this);
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       ...mapActions('deletes', ['deleteData']),
       searchInit(projectId) {
         this.formData.projectId = projectId;
@@ -119,6 +120,9 @@
           case 'delete':
             await this.deleteData({ id: row.id, text: '您确定是否删除该条收款方式?', refresh: false });
             this.getTableData();
+            break;
+          case 'export':
+            this.exportFile(this.formData);
             break;
           default:
             break;

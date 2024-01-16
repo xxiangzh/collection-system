@@ -1,6 +1,7 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="handleAction('new')">新建收款</el-button>
+    <el-button @click="handleAction('totalRefund')" v-permission="'TOTAL_REFUND'">总账退款</el-button>
   </div>
 </template>
 

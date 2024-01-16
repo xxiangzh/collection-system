@@ -127,3 +127,16 @@ export async function updateReceivable(params, type) {
     }
   });
 }
+
+export async function updateShareMeterReadingConfirm(params) {
+  const { data } = await Api.baseApi(params, 'updateShareMeterReadingConfirm');
+  if (data && data.chargeObjCount) {
+    const pText = (text) => `<span class="colorPrimary" style="font-weight: 600">${text}</span>`;
+    await MessageBox.confirm(`反冲并重新生成 ${pText(data.chargeObjCount)} 户 ${pText(data.productName)} 应收明细`, '提示', {
+      dangerouslyUseHTMLString: true,
+      confirmButtonText: '提交调整并反冲应收',
+      cancelButtonText: '取消',
+      customClass: 'danger-msg small-btn',
+    });
+  }
+}

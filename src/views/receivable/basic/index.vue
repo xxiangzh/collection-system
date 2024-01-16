@@ -3,7 +3,7 @@
     <search-form ref="search" />
     <div class="table-content" v-loading="$store.state.common.isLoading">
       <page-operation @behavior="handleTable" />
-      <page-table @action="handleTable" />
+      <page-table ref="table" @action="handleTable" />
     </div>
     <!-- 汇总明细 -->
     <DialogDetail :dialogData="dialogDetailData" />
@@ -28,6 +28,7 @@
     <DialogMergePrint v-if="dialogMergePrintShow" v-model="dialogMergePrintShow"></DialogMergePrint>
     <!-- 收款记录 -->
     <DialogRecRecord v-if="dialogRecRecord.show" v-model="dialogRecRecord.show" :dialogData="dialogRecRecord" />
+    <DialogBillNew v-if="dialogBillNewShow" v-model="dialogBillNewShow" :update-row="uData" />
   </div>
 </template>
 
@@ -47,6 +48,7 @@
   import DialogReplenishRec from './component/DialogReplenishRec.vue';
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import DialogRecRecord from './component/DialogRecRecord.vue';
+  import DialogBillNew from './component/DialogBillNew/index.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -66,6 +68,7 @@
       // DialogForm,
       DialogRecRecord,
       pageOperation,
+      DialogBillNew,
     },
     data() {
       const dialogOBJ = {};
@@ -88,6 +91,7 @@
         dialogReplenishRecShow: false,
         dialogBeforehandRecShow: false,
         dialogMergePrintShow: false,
+        dialogBillNewShow: false,
         uData: null,
       };
     },
@@ -196,6 +200,14 @@
               show: true,
               ..._RECORD_OBJ[action],
             };
+            break;
+          case 'billNew':
+            const currentRow = this.$refs.table?.currentRow;
+            if (!currentRow) {
+              return this.$message.warning('请选中数据');
+            }
+            this.uData = { ...useProject(), ...currentRow };
+            this.dialogBillNewShow = true;
             break;
           default:
             break;

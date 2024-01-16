@@ -1,3 +1,5 @@
+import renderShareMeterDetails from './renderShareMeterDetails';
+
 const obj = {};
 export const sendObj = (name, val) => {
   obj[name] = val;
@@ -103,11 +105,12 @@ export const columnsDetail = [
   {
     label: '收费项',
     prop: 'productName',
-    showOverflowTooltip: true,
+    // showOverflowTooltip: true,
+    minWidth: 100,
     merge: true,
     render: (h, { row, $index }) => {
       return (
-        <div style="overflow: hidden; text-overflow: ellipsis;">
+        <div style="display: flex;align-items: center;">
           <el-checkbox
             style="margin-right: 5px"
             disabled={obj.vm?.configRules?.productRule === 'ALL' || obj.vm?.configRules?.penalRule === 'MUST'}
@@ -116,7 +119,10 @@ export const columnsDetail = [
             }
             onChange={(flag) => bothChange(flag, row, obj._activeRow.detailList[$index + 1])}
           />
-          {row.productName}
+          <el-tooltip class="item" effect="dark" content={row.productName} placement="top">
+            <div style="text-overflow: ellipsis;overflow: hidden;white-space: nowrap;">{row.productName}</div>
+          </el-tooltip>
+          {row.isEnergy && renderShareMeterDetails.render(h, { row, $index, obj })}
         </div>
       );
     },

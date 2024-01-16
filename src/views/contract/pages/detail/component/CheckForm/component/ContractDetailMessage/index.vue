@@ -4,7 +4,11 @@
       <el-tooltip content="请先选择物业项目" placement="top" :disabled="!!formData.data.projectId">
         <div class="el-button" style="padding: 0; border: 0">
           <el-button
-            :disabled="$route.meta.typeName === 'detail' || !formData.data.projectId"
+            :disabled="
+              $route.meta.typeName === 'detail' ||
+              !formData.data.projectId ||
+              ($route.meta.typeName === 'update' && !formData.data.isCreatePreview)
+            "
             type="primary"
             icon="el-icon-plus"
             @click="dialogShow = true"
@@ -80,7 +84,11 @@
                 rules={{ required: true, message: `请选择${column.label}` }}
               >
                 <el-select
-                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
+                  disabled={
+                    this.$route.meta.typeName === 'detail' ||
+                    (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                    (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
+                  }
                   type="text"
                   v-model={row[column.property]}
                   placeholder="请选择收费项目"
@@ -111,7 +119,11 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
+                  disabled={
+                    this.$route.meta.typeName === 'detail' ||
+                    (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                    (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
+                  }
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择起租日期"
@@ -150,7 +162,11 @@
               >
                 <el-date-picker
                   style="width: 100%; padding-right: 0"
-                  disabled={this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)}
+                  disabled={
+                    this.$route.meta.typeName === 'detail' ||
+                    (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                    (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
+                  }
                   value={row[column.property]}
                   type="date"
                   placeholder="请选择到租日期"
@@ -197,7 +213,8 @@
                   disabled={
                     this.$route.meta.typeName === 'detail' ||
                     (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
-                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy
+                    row.feeList[this.formData.data.items[$index].productId]?.isEnergy ||
+                    (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
                   }
                 >
                   {CALCULATE_WAY.map((item) => {
@@ -248,7 +265,9 @@
                     >
                       <el-input-number
                         disabled={
-                          this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                          this.$route.meta.typeName === 'detail' ||
+                          (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                          (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
                         }
                         v-model={row[column.property]}
                         controls={false}
@@ -301,7 +320,8 @@
                     disabled={
                       this.$route.meta.typeName === 'detail' ||
                       (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
-                      row.feeList[this.formData.data.items[$index].productId]?.isEnergy
+                      row.feeList[this.formData.data.items[$index].productId]?.isEnergy ||
+                      (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
                     }
                     v-model={row[column.property]}
                     onInput={() => {
@@ -437,7 +457,9 @@
               {
                 type: 'selection',
                 selectable: (row) =>
-                  this.$route.meta.typeName === 'detail' || (this.$route.meta.typeName === 'modify' && !row.isNewItem)
+                  this.$route.meta.typeName === 'detail' ||
+                  (this.$route.meta.typeName === 'modify' && !row.isNewItem) ||
+                  (this.$route.meta.typeName === 'update' && !this.formData.data.isCreatePreview)
                     ? false
                     : true,
               },

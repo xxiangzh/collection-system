@@ -1,6 +1,9 @@
 <template>
   <div class="collection-org">
     <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
+    <div class="operate-button">
+      <el-button v-permission="'EXPORT'" @click="handleClick('export')">导出</el-button>
+    </div>
     <el-row :gutter="15" v-loading="isLoading">
       <el-col :span="8">
         <div class="bg-purple">
@@ -27,11 +30,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="uData.id && uData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in uData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== uData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="uData.id && uData.collectionDates">
+                <span>{{ uData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -88,11 +88,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="bankData.id && bankData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in bankData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== bankData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="bankData.id && bankData.collectionDates">
+                <span>{{ bankData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -132,11 +129,8 @@
           <ul>
             <li>托收时间：</li>
             <li>
-              <template v-if="TLData.id && TLData.collectionDateArr.length > 0">
-                <span>每月</span
-                ><span v-for="(item, index) in TLData.collectionDateArr" :key="index"
-                  >{{ DATE[item].label }}{{ index + 1 !== TLData.collectionDateArr.length ? '、' : '' }}</span
-                >
+              <template v-if="TLData.id && TLData.collectionDates">
+                <span>{{ TLData.collectionDates }}</span>
               </template>
             </li>
           </ul>
@@ -175,6 +169,7 @@
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
   import DialogFormTl from './component/DialogFormTl.vue';
+  import { useProjectList } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -188,7 +183,7 @@
         listTypeInfo: {},
         formData: {
           data: {
-            isEnabled: false,
+            // isEnabled: false,
           },
           fieldList: [],
         },
@@ -261,6 +256,7 @@
       },
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
@@ -299,6 +295,10 @@
             break;
           case 'bank-edit':
             this.dialogBankShow = true;
+            break;
+          case 'export':
+            const { projectList } = await useProjectList();
+            this.exportFile({ projectIdList: Object.keys(projectList) });
             break;
           default:
             this.dialogTlShow = true;
