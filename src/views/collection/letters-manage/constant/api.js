@@ -11,6 +11,8 @@ const urls = {
   queryWaybill: `${idc}/urge/collectionLetter/express/waybill`,
   printWaybill: `${idc}/urge/collectionLetter/print/wayBill/batch`,
   generate: `${idc}/urge/collectionLetter/manual/generate`,
+  fileSaveRecord: `${idc}/urge/file/saveRecord`,
+  fileListByProject: `${idc}/urge/file/listByProject`,
 };
 
 export default {
