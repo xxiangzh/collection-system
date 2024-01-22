@@ -21,6 +21,7 @@
       v-model="dialogTransferOtherRoomShow"
       :update-row="rowData"
     ></dialog-transfer-other-room>
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
   </div>
 </template>
 
@@ -41,6 +42,7 @@
   import DialogMark from './component/DialogMark.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
   import DialogTransferOtherRoom from './component/DialogTransferOtherRoom.vue';
+  import DialogRed from './component/DialogRed.vue';
 
   export default {
     components: {
@@ -51,6 +53,7 @@
       DialogMark,
       DialogRefundPreview,
       DialogTransferOtherRoom,
+      DialogRed,
     },
     data() {
       return {
@@ -69,6 +72,10 @@
         },
         previewData: {
           show: false,
+        },
+        dialogRedData: {
+          show: false,
+          data: {},
         },
 
         // ----------------------searchForm-data-------------------------------
@@ -146,6 +153,13 @@
           case 'transferOtherRoom':
             this.rowData = { ...row };
             this.dialogTransferOtherRoomShow = true;
+            break;
+          case 'cancel':
+            this.dialogRedData = {
+              data: { ...row },
+              show: true,
+              title: '作废',
+            };
             break;
           default:
             break;

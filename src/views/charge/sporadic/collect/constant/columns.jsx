@@ -233,7 +233,17 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          )
+          ),
+          cancel: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isInvalidAvailable}
+              on-click={() => vm.$emit('action', 'cancel', row)}
+            >
+              作废
+            </el-button>
+          ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

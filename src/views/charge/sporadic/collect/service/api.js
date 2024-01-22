@@ -12,6 +12,7 @@ const urls = {
   getEstateDetail: 'chr/charge/arrears/product',
   refundtoother: '/chr/charge/refundtoother',
   listbycustomernew: '/spc/space/listbycustomernew',
+  'set-red': 'chr/directInvalidConfirm',
 };
 
 export default {
