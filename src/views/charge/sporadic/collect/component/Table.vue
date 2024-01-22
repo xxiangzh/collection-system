@@ -10,7 +10,6 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :max-height="tableHeight"
-      :row-class-name="tableRowClassName"
     />
   </div>
 </template>
@@ -53,17 +52,6 @@
       getTableList() {
         this.getTableData();
       },
-      tableRowClassName({ row }) {
-        if (row.isValid === false && this.Big(row.amount || 0).gt(0)) {
-          return 'table-row-blue';
-        }
-        return '';
-      },
     },
   };
 </script>
-<style lang="scss" scoped>
-  ::v-deep .table-row-blue {
-    background-color: #eaf1fb;
-  }
-</style>
