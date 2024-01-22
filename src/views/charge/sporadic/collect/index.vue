@@ -84,6 +84,16 @@
           approveList: [], // 审批状态
           buildingsList: [],
           customerStatusList,
+          validStatusList: {
+            VALID: {
+              label: '未作废',
+              value: 'VALID',
+            },
+            INVALID: {
+              label: '已作废',
+              value: 'INVALID',
+            },
+          },
         },
         formData: {
           ref: null,
