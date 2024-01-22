@@ -39,6 +39,11 @@
     />
     <DialogMark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData" />
     <dialog-receipt-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-receipt-preview>
+    <dialog-receipt-remark
+      v-if="dialogReceiptRemarkData.show"
+      v-model="dialogReceiptRemarkData.show"
+      :updateRow="dialogReceiptRemarkData.data"
+    ></dialog-receipt-remark>
   </div>
 </template>
 
@@ -59,6 +64,7 @@
   import DialogMark from './component/DialogMark.vue';
   import { fetch } from './service/interactors';
   import DialogReceiptPreview from './component/DialogReceiptPreview.vue';
+  import DialogReceiptRemark from './component/DialogReceiptRemark.vue';
 
   export default {
     name: 'chargeDetail',
@@ -91,6 +97,7 @@
       DialogCancelBefore,
       DialogMark,
       DialogReceiptPreview,
+      DialogReceiptRemark,
     },
     data() {
       return {
@@ -138,6 +145,10 @@
         },
         previewData: {
           show: false,
+        },
+        dialogReceiptRemarkData: {
+          show: false,
+          data: {},
         },
       };
     },
@@ -355,6 +366,12 @@
             await fetch({ no: value.no }, 'createReceipt');
             this.$message.success('开立成功');
             this.$refs.table?.tPageChange?.();
+            break;
+          case 'receiptRemark':
+            this.dialogReceiptRemarkData = {
+              show: true,
+              data: value,
+            };
             break;
           default:
             break;

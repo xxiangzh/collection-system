@@ -125,6 +125,20 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '作废状态',
+    value: 'validStatus',
+    type: 'select',
+    list: 'validStatusList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
 ];
 export const FIELD_DIALOG_LIST = [
   {

@@ -158,6 +158,12 @@ export default {
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
+    {
+      label: '作废状态',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.validStatusText ?? '-'}</span>,
+    },
     // {
     //   label: '月结月份',
     //   minWidth: 130,
@@ -233,7 +239,17 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          )
+          ),
+          cancel: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isInvalidAvailable}
+              on-click={() => vm.$emit('action', 'cancel', row)}
+            >
+              作废
+            </el-button>
+          ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

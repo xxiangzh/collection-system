@@ -378,4 +378,8 @@ export default {
     // 开立收据
     directives: [{ name: 'permission', value: 'CREATE_RECEIPT' }],
   },
+  receiptRemarkBtn: {
+    // 收据摘要按钮
+    directives: [{ name: 'permission', value: 'RECEIPT_REMARK_BTN' }],
+  },
 };
