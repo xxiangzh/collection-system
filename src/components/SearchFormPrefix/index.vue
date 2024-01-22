@@ -81,6 +81,10 @@
         type: Boolean,
         default: false,
       },
+      showCity: {
+        type: Boolean,
+        default: true,
+      },
     },
     data() {
       return {
@@ -107,6 +111,7 @@
         tableData: {},
         FIELD_LIST: [
           {
+            show: this.showCity,
             label: '所在城市',
             value: 'cityCode',
             type: 'select',

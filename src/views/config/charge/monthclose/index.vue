@@ -1,6 +1,12 @@
 <template>
   <div>
-    <search-form-prefix />
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      :initProjectId="true"
+      :showCity="false"
+    />
     <div style="background-color: #fff; padding: 15px; border-top: 1px solid #eeeeee">
       <page-operation @action="handleEvent" />
     </div>
@@ -14,6 +20,7 @@
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import DialogForm from './component/DialogForm.vue';
+  import { OR } from '@/enums/commonEnum';
 
   export default {
     components: {
@@ -28,6 +35,28 @@
           title: '',
           type: '',
           data: {},
+        },
+        listTypeInfo: {
+          isEnabledList: OR,
+        },
+        formData: {
+          ref: null,
+          data: {},
+          fieldList: [
+            {
+              label: '启用状态',
+              value: 'isEnabled',
+              type: 'select',
+              list: 'isEnabledList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+          ],
         },
       };
     },
