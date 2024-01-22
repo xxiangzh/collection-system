@@ -173,6 +173,12 @@ export default {
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
     {
+      label: '是否年缴费',
+      minWidth: '100px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.isAnnualPayment ? '是' : '否'}</span>,
+    },
+    {
       label: '操作',
       minWidth: 220,
       fixed: 'right',
