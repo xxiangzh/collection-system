@@ -77,9 +77,9 @@
         type: Boolean,
         default: true,
       },
-      isProjectMulti: {
-        type: Boolean,
-        default: false,
+      projectMultiKey: {
+        type: String,
+        default: '',
       },
       showCity: {
         type: Boolean,
@@ -98,7 +98,6 @@
           data: {
             cityCode: '',
             projectId: '',
-            projectIdList: [],
           },
           rules: {},
           btnList: [
@@ -127,7 +126,7 @@
           },
           {
             label: '物业项目',
-            value: this.isProjectMulti ? 'projectIdList' : 'projectId',
+            value: this.projectMultiKey || 'projectId',
             type: 'select',
             list: 'projectList',
             event: 'projectId',
@@ -137,13 +136,17 @@
             },
             el: {
               filterable: true,
-              multiple: this.isProjectMulti,
+              multiple: Boolean(this.projectMultiKey),
+              clearable: Boolean(this.projectMultiKey),
             },
           },
         ],
       };
     },
     async created() {
+      if (this.projectMultiKey) {
+        this.$set(this.formData.data, this.projectMultiKey, []);
+      }
       // 拼接默认表单项initFields与页面组件传过来的表单项fieldList
       this.fieldAllList = [
         ...this.initFields,
@@ -203,8 +206,8 @@
             if (item.value === 'projectId') item.el.clearable = this.initProjectId;
             return item;
           });
-          if (this.isProjectMulti) {
-            this.formData.data.projectIdList = this.initProjectId ? [] : [projectId];
+          if (this.projectMultiKey) {
+            this.formData.data[this.projectMultiKey] = this.initProjectId ? [] : [projectId];
           } else {
             this.formData.data.projectId = this.initProjectId ? '' : projectId;
           }
@@ -236,8 +239,8 @@
           case 'projectManageList':
             const { projectId, projectList } = await useProjectList(this.formData.data);
             this.listTypeInfoList.projectList = projectList;
-            if (this.isProjectMulti) {
-              this.formData.data.projectIdList = this.initProjectId ? [] : [projectId];
+            if (this.projectMultiKey) {
+              this.formData.data[this.projectMultiKey] = this.initProjectId ? [] : [projectId];
             } else {
               this.formData.data.projectId = this.initProjectId ? '' : projectId;
             }
@@ -273,7 +276,7 @@
             });
             const result = await resetSearch(
               this.formData.data,
-              !this.initProjectList || this.initProjectId || this.isProjectMulti
+              !this.initProjectList || this.initProjectId || Boolean(this.projectMultiKey)
             );
             // 重置城市-重新请求项目数据
             if (this.initProjectList) {
