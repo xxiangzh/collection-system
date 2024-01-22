@@ -58,6 +58,7 @@ const exportUrls = Object.assign(
       'charge-collection-operation': 'chr/collection/manual/offlineBank',
       'config-basic-link': 'fee/product/relation/export',
       'receivable-check': 'receivable/error/export',
+      'receivable-status': 'monitor/export',
     },
     base
   ),
