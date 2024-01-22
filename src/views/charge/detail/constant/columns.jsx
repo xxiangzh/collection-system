@@ -306,6 +306,11 @@ export default {
                 开立收据
               </el-button>
             ) : null,
+          receiptRemarkBtn: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'receiptRemark', row)}>
+              收据摘要
+            </el-button>
+          ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
