@@ -59,9 +59,9 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            try {
-              this.formData.ref.validate(async (valid) => {
-                if (valid) {
+            this.formData.ref.validate(async (valid) => {
+              if (valid) {
+                try {
                   this.saveLoading = true;
                   const params = {
                     receiptRemark: this.formData.data.receiptRemark,
@@ -71,12 +71,13 @@
                   this.getTableData();
                   this.$message.success('操作成功');
                   this.handleClick('cancel');
+                } catch (error) {
+                  this.saveLoading = false;
+                  console.log(error);
                 }
-              });
-            } catch (error) {
-              this.saveLoading = false;
-              console.log(error);
-            }
+              }
+            });
+
             break;
           case 'cancel':
             this.dialogVisible = false;
