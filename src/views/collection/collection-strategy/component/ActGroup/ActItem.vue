@@ -148,7 +148,10 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item
-        v-if="formData.data.collectionActionCode === 'HQ_POST_LAW_LETTER'"
+        v-if="
+          formData.data.collectionActionCode === 'HQ_POST_LAW_LETTER' ||
+          formData.data.collectionActionCode === 'HQ_POST_URGE_LETTER'
+        "
         prop="needConfirmFlag"
         :rules="{
           required: true,
@@ -440,7 +443,11 @@
                 this.formData.data[item.value] = null;
               });
             }
-            if (!isInit && this.formData.data.collectionActionCode !== 'HQ_POST_LAW_LETTER') {
+            if (
+              !isInit &&
+              this.formData.data.collectionActionCode !== 'HQ_POST_LAW_LETTER' &&
+              this.formData.data.collectionActionCode !== 'HQ_POST_URGE_LETTER'
+            ) {
               this.formData.data.needConfirmFlag = '';
             }
             this.formData.ref.clearValidate();
