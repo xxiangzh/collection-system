@@ -201,7 +201,8 @@ export default {
               size="medium"
               disabled={
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
-                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) || // 非押金退款只有非押金类的人才能退款
+                row.isValid === false
               }
               on-click={() => vm.$emit('action', 'refund', row)}
             >
@@ -223,7 +224,8 @@ export default {
               size="medium"
               disabled={
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
-                (row.tempProductCount <= 0 && !btnCode.includes('TRANFER_OTHER_ROOM_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+                (row.tempProductCount <= 0 && !btnCode.includes('TRANFER_OTHER_ROOM_DEPOSIT')) || // 非押金退款只有非押金类的人才能退款
+                row.isValid === false
               }
               on-click={() => vm.$emit('action', 'transferOtherRoom', row)}
             >
