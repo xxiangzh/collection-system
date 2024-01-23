@@ -44,6 +44,7 @@ const urls = {
   getPenalConfigByProjectId: 'penalConfig/getConfigByProjectId',
   // 获取各收费项本月违约金
   getDeductAmount: '/penal/getDeductAmount',
+  billpushsingle: 'receivable/overview/normal/billpushsingle',
 };
 
 // 需要请求上次请求的接口集合

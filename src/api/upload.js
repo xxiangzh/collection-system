@@ -72,6 +72,7 @@ const exportUrls = Object.assign(
       'config-charge-schedule': 'config/charge/bill/exportList',
       'config-payment-methods': 'config/charge/org/custom/exportList',
       'config-collection-org': 'config/collection/config/exportCollectionContractList',
+      'receivable-status': 'monitor/export',
     },
     base
   ),

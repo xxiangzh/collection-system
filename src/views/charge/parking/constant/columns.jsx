@@ -131,6 +131,12 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
+      label: '交易流水号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
+    },
+    {
       label: '收款时间',
       minWidth: '170px',
       showOverflowTooltip: true,

@@ -187,12 +187,43 @@ export default [
         ],
       },
       {
-        path: '/receivable/check',
-        component: () => import('@/views/receivable/check/index.vue'),
+        path: '/receivable/check-layout',
         meta: {
           title: '应收校验',
-          typeName: 'receivable-check',
+          type: 'horizontal',
         },
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        children: [
+          {
+            path: '/receivable/check',
+            component: () => import('@/views/receivable/check/index.vue'),
+            meta: {
+              title: '应收校验',
+              typeName: 'receivable-check',
+              activeMenu: '/receivable/check-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/receivable/status',
+            component: () => import('@/views/receivable/status/index.vue'),
+            meta: {
+              title: '应收状态',
+              typeName: 'receivable-status',
+              activeMenu: '/receivable/check-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/receivable/adjust-layout',

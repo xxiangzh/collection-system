@@ -26,6 +26,7 @@
       v-model="dialogTotalRefundData.show"
       :dialogData="dialogTotalRefundData.data"
     ></dialog-total-refund-common>
+    <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
   </div>
 </template>
 
@@ -46,6 +47,7 @@
   import DialogMark from './component/DialogMark.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
   import DialogTransferOtherRoom from './component/DialogTransferOtherRoom.vue';
+  import DialogRed from './component/DialogRed.vue';
 
   export default {
     components: {
@@ -56,6 +58,7 @@
       DialogMark,
       DialogRefundPreview,
       DialogTransferOtherRoom,
+      DialogRed,
     },
     data() {
       return {
@@ -79,6 +82,10 @@
           show: false,
           data: {},
         },
+        dialogRedData: {
+          show: false,
+          data: {},
+        },
 
         // ----------------------searchForm-data-------------------------------
         listTypeInfo: {
@@ -86,6 +93,16 @@
           approveList: [], // 审批状态
           buildingsList: [],
           customerStatusList,
+          validStatusList: {
+            VALID: {
+              label: '未作废',
+              value: 'VALID',
+            },
+            INVALID: {
+              label: '已作废',
+              value: 'INVALID',
+            },
+          },
         },
         formData: {
           ref: null,
@@ -163,6 +180,13 @@
                 ...useProject(),
                 apiType: 'odd',
               },
+            };
+            break;
+          case 'cancel':
+            this.dialogRedData = {
+              data: { ...row },
+              show: true,
+              title: '作废',
             };
             break;
           default:

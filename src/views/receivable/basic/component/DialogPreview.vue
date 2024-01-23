@@ -71,7 +71,19 @@
         switch (type) {
           case 'push':
             await this.getNo();
-            await fetch({ no: this.no }, 'paymentNoticePush');
+            // await fetch({ no: this.no }, 'paymentNoticePush');
+            const { chargeObjectId, chargeObjectType, customerId, customerType, masterOwnerId } = this.dialogData;
+            await fetch(
+              {
+                projectId: useProject().projectId,
+                chargeObjectId,
+                chargeObjectType,
+                customerId,
+                customerType,
+                masterOwnerId,
+              },
+              'billpushsingle'
+            );
             this.$message.success('推送成功');
             this.$emit('input', false);
             break;

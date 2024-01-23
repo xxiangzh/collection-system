@@ -390,4 +390,16 @@ export default {
     // 收款备注
     directives: [{ name: 'permission', value: 'PAY_REMARK' }],
   },
+  invalidReceipt: {
+    // 作废收据
+    directives: [{ name: 'permission', value: 'INVALID_RECEIPT' }],
+  },
+  createReceipt: {
+    // 开立收据
+    directives: [{ name: 'permission', value: 'CREATE_RECEIPT' }],
+  },
+  receiptRemarkBtn: {
+    // 收据摘要按钮
+    directives: [{ name: 'permission', value: 'RECEIPT_REMARK_BTN' }],
+  },
 };

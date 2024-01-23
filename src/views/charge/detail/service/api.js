@@ -20,6 +20,10 @@ const urls = {
   cancelRedHedgeConfirm: 'chr/cancelRedHedgeConfirm',
   invalidCheckPage: 'chr/invalidCheckPage',
   getCheckInfo: 'chr/charge/checkInfo',
+  queryReceiptBySerialNo: 'chr/receipt/query/serial-no',
+  invalidReceipt: 'chr/receipt/invalid',
+  createReceipt: 'chr/receipt/createbysn',
+  updateReceiptRemark: 'chr/receipt/updateReceiptRemark',
 };
 
 export default {

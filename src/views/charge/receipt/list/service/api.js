@@ -5,6 +5,8 @@ const { base } = service;
 
 const urls = {
   productNamesDetail: 'chr/receipt/getReceiptDetails',
+  invalidReceipt: 'chr/receipt/invalid',
+  createReceipt: 'chr/receipt/createbysn',
 };
 
 export default {
