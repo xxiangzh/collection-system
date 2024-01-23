@@ -217,6 +217,10 @@
               if (this.dialogData.type === 'create') {
                 await this.saveData({ params, configParams: { errorCallback } });
               } else if (this.dialogData.type === 'update') {
+                if (this.formData.data.bizType === 'CLEAR') {
+                  params.debtsTimeDays = null;
+                  params.orderAmountRange = null;
+                }
                 await this.updateData({ params, configParams: { errorCallback } });
               }
               this.$emit('input', false);
