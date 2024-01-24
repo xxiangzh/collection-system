@@ -61,7 +61,7 @@
     methods: {
       async init() {
         const { data } = await Api.baseApi({ serialNo: this.dialogData.data.serialNo }, 'queryReceiptBySerialNo');
-        this.previewList = data;
+        this.previewList = data?.reverse();
         this.load();
       },
       async load(index = 0) {
