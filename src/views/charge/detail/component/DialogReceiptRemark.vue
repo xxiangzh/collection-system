@@ -65,7 +65,7 @@
                   this.saveLoading = true;
                   const params = {
                     receiptRemark: this.formData.data.receiptRemark,
-                    no: this.formData.data.receiptNo,
+                    serialNo: this.formData.data.no,
                   };
                   await Api.baseApi(params, 'updateReceiptRemark');
                   this.getTableData();
