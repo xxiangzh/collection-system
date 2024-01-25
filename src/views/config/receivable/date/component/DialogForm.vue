@@ -111,6 +111,9 @@
         this.handleEvent('priodChange', this.updateRow.period);
         const [generateDate] = this.updateRow.generateDate ? this.updateRow.generateDate.split(' ') : ['', ''];
         this.form = { ...this.updateRow, generateDate };
+        if (this.form.wechatAccountId) {
+          this.form.wechatAccountId = `${this.form.wechatAccountId}`;
+        }
         // 转为字符串
         this.form.generateMonth = `${this.form.generateMonth}`;
       } else {
