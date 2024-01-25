@@ -4,6 +4,7 @@
       :field-list="formData.fieldList"
       :list-type-info="listTypeInfo"
       :data="formData.data"
+      label-width="85px"
       @handleEvent="handleEvent"
     />
     <div class="table-content">
