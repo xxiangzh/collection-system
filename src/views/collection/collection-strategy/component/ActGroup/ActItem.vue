@@ -189,7 +189,17 @@
         placeholder="请选择周期"
         @change="(val) => handleEvent('cycleChange', val)"
       >
-        <el-option v-for="item in allListTypeInfo.cycleList" :key="item.value" :label="item.label" :value="item.value">
+        <el-option
+          v-for="item in allListTypeInfo.cycleList"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+          :disabled="
+            item.value === 'DAY' &&
+            formData.data.collectionActionCode !== 'SMS' &&
+            formData.data.collectionActionCode !== 'INTELLIGENT_CALL'
+          "
+        >
         </el-option>
       </el-select>
     </template>
@@ -449,6 +459,14 @@
               this.formData.data.collectionActionCode !== 'HQ_POST_URGE_LETTER'
             ) {
               this.formData.data.needConfirmFlag = '';
+            }
+            if (
+              !isInit &&
+              this.formData.data.cycleUnit === 'DAY' &&
+              this.formData.data.collectionActionCode !== 'SMS' &&
+              this.formData.data.collectionActionCode !== 'INTELLIGENT_CALL'
+            ) {
+              this.formData.data.cycleUnit = '';
             }
             this.formData.ref.clearValidate();
             break;
