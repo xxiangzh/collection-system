@@ -119,6 +119,15 @@ export const FIELD_LIST = [
   //     value: 'value',
   //   },
   // },
+  {
+    label: '交易流水号',
+    value: 'externalTradeNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];
 export const FIELD_DIALOG_LIST = [
   {
