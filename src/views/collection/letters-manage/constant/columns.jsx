@@ -1,5 +1,4 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
-import { iocConfirmErrorList } from './enums';
 
 export const COLUMNS = [
   {
@@ -172,7 +171,7 @@ export const COLUMNS = [
     minWidth: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <span>{iocConfirmErrorList[row.iocConfirmErrorFlag]?.label ?? '-'}</span>;
+      return <span>{row.iocConfirmErrorText}</span>;
     },
   },
   {
