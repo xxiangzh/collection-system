@@ -121,6 +121,7 @@
         }
       },
       async handleSuccess(res, file, fileList) {
+        this.$emit('success', res, file, fileList);
         // 全都存起来，不符合的去掉
         const fList = fileList
           .filter((item) => item.response && item.response.errorCode === 0)
@@ -135,6 +136,7 @@
         }
       },
       handleError(err, file, fileList) {
+        this.$emit('error', err, file, fileList);
         console.log(err, file, fileList, 'error');
       },
       handleExceed() {

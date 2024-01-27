@@ -147,6 +147,28 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
+      <el-form-item
+        v-if="
+          formData.data.collectionActionCode === 'HQ_POST_LAW_LETTER' ||
+          formData.data.collectionActionCode === 'HQ_POST_URGE_LETTER'
+        "
+        prop="needConfirmFlag"
+        :rules="{
+          required: true,
+          message: '请选择是否邮寄确认',
+          trigger: 'change',
+        }"
+        style="display: inline-block; margin-bottom: 0"
+      >
+        <el-select
+          class="dialog-form__select"
+          v-model="formData.data.needConfirmFlag"
+          filterable
+          placeholder="请选择是否邮寄确认"
+        >
+          <el-option v-for="item in allListTypeInfo.orList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+        </el-select>
+      </el-form-item>
     </template>
     <template v-slot:form-cyclePer>
       <el-input
@@ -167,7 +189,17 @@
         placeholder="请选择周期"
         @change="(val) => handleEvent('cycleChange', val)"
       >
-        <el-option v-for="item in allListTypeInfo.cycleList" :key="item.value" :label="item.label" :value="item.value">
+        <el-option
+          v-for="item in allListTypeInfo.cycleList"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+          :disabled="
+            item.value === 'DAY' &&
+            formData.data.collectionActionCode !== 'SMS' &&
+            formData.data.collectionActionCode !== 'INTELLIGENT_CALL'
+          "
+        >
         </el-option>
       </el-select>
     </template>
@@ -215,7 +247,7 @@
   import addMinus from '@/components/Add-minus/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { deepClone } from '@/utils/util';
-  import { NewDATE, week } from '@/enums/commonEnum';
+  import { NewDATE, week, OR } from '@/enums/commonEnum';
 
   const conditionObj = {
     condition: '',
@@ -265,6 +297,7 @@
             { label: '生成后', value: 'notGenMonthsAfterGen' },
             { label: '寄送后', value: 'notGenMonthsAfterExpress' },
           ],
+          orList: OR,
         },
         formData: {
           ref: null,
@@ -419,6 +452,21 @@
               this.listTypeInfo.notGenTypeList.forEach((item) => {
                 this.formData.data[item.value] = null;
               });
+            }
+            if (
+              !isInit &&
+              this.formData.data.collectionActionCode !== 'HQ_POST_LAW_LETTER' &&
+              this.formData.data.collectionActionCode !== 'HQ_POST_URGE_LETTER'
+            ) {
+              this.formData.data.needConfirmFlag = '';
+            }
+            if (
+              !isInit &&
+              this.formData.data.cycleUnit === 'DAY' &&
+              this.formData.data.collectionActionCode !== 'SMS' &&
+              this.formData.data.collectionActionCode !== 'INTELLIGENT_CALL'
+            ) {
+              this.formData.data.cycleUnit = '';
             }
             this.formData.ref.clearValidate();
             break;
