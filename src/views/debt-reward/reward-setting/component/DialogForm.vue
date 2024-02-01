@@ -16,6 +16,7 @@
           ref="accrualGroupRef"
           :data="formData.data.configDetailList"
           :initListTypeInfo="listTypeInfo"
+          :dataForm="formData.data"
         ></AccrualGroup>
       </template>
     </elm-form>
@@ -30,15 +31,12 @@
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/fields';
   import AccrualGroup from './AccrualGroup/index.vue';
+  import { bizTypeList } from '../constant/enums';
+  import { getSystemId } from '@/utils/auth';
 
   export default {
     name: 'DialogForm',
     components: { AccrualGroup },
-    provide() {
-      return {
-        dataForm: this.formData.data,
-      };
-    },
     props: ['dialogData'],
     data() {
       return {
@@ -52,13 +50,21 @@
             { label: '租户级', value: '1' },
             { label: '项目级', value: '2' },
           ],
+          bizTypeList,
+          debtsTimeTypeList: [
+            { label: '下单后', value: 'AFTER_ORDER' },
+            { label: '收货后', value: 'AFTER_RECEIVE' },
+          ],
         },
         formData: {
           ref: null,
           data: {
+            bizType: 'CLEAR',
             billType: '1',
             clearName: '',
             projectId: '',
+            debtsTimeType: '',
+            debtsTimeDays: '',
             configDetailList: [],
           },
           rules: {},
@@ -79,8 +85,15 @@
         }
         this.formData.data.configDetailList = this.formData.data.configDetailList.map((item) => ({
           ...item,
-          billTypeIdArr: item.billTypeList?.map((i) => i.billTypeId) ?? [],
-          billMonthArr: item.billMonthRange === 2 ? item.billMonth.split('~') : [],
+          ...(this.formData.data.bizType === 'CLEAR'
+            ? {
+                billTypeIdArr: item.billTypeList?.map((i) => i.billTypeId) ?? [],
+                billMonthArr: item.billMonthRange === 2 ? item.billMonth.split('~') : [],
+              }
+            : {
+                orderDateArr: item.billMonthRange === 2 ? item.orderDate.split('~') : [],
+                orderAmountArr: item.orderAmountRange === 2 ? item.orderAmount.split('~') : [],
+              }),
         }));
       }
 
@@ -126,10 +139,20 @@
       handleFields(item) {
         // 项目级时显示 物业项目
         this.$findItem(this.formData.fieldList, 'projectId').show = item.billType === '2';
+        // 社区团购时显示 分润时间
+        this.$findItem(this.formData.fieldList, 'debtsTimeType').show = item.bizType === 'GROUP';
+        // 收费系统只能查看清欠奖励的
+        this.$findItem(this.formData.fieldList, 'bizType').el.disabled = getSystemId() === '8' ? true : false;
       },
 
       async handleEvent(ev, val) {
         switch (ev) {
+          case 'bizType':
+            this.$findItem(this.formData.fieldList, 'debtsTimeType').show = val === 'GROUP';
+            this.formData.data.debtsTimeType = val === 'GROUP' ? 'AFTER_ORDER' : '';
+            this.formData.data.debtsTimeDays = '';
+            this.formData.data.configDetailList = [];
+            break;
           case 'billType':
             this.formData.data.projectId = '';
             this.formData.data.projectName = '';
@@ -170,11 +193,18 @@
               const { projectId, projectName } = this.formData.data;
               const configDetailList = this.formData.data.configDetailList.map((item) => ({
                 ...item,
-                billTypeList: item.billTypeIdArr.map((i) => ({
-                  billTypeId: i,
-                  billName: this.allProjectObj[i].name,
-                })),
-                billMonth: item.billMonthRange === 2 ? item.billMonthArr.join('~') : item.billMonth,
+                ...(this.formData.data.bizType === 'CLEAR'
+                  ? {
+                      billTypeList: item.billTypeIdArr.map((i) => ({
+                        billTypeId: i,
+                        billName: this.allProjectObj[i].name,
+                      })),
+                      billMonth: item.billMonthRange === 2 ? item.billMonthArr.join('~') : item.billMonth,
+                    }
+                  : {
+                      orderDate: item.billMonthRange === 2 ? item.orderDateArr.join('~') : item.orderDate,
+                      orderAmount: item.orderAmountRange === 2 ? item.orderAmountArr.join('~') : item.orderAmount,
+                    }),
               }));
               const params = {
                 ...this.formData.data,
@@ -187,6 +217,10 @@
               if (this.dialogData.type === 'create') {
                 await this.saveData({ params, configParams: { errorCallback } });
               } else if (this.dialogData.type === 'update') {
+                if (this.formData.data.bizType === 'CLEAR') {
+                  params.debtsTimeDays = null;
+                  params.orderAmountRange = null;
+                }
                 await this.updateData({ params, configParams: { errorCallback } });
               }
               this.$emit('input', false);

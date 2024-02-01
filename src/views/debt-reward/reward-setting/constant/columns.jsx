@@ -5,6 +5,13 @@ export const sendThis = (_this) => {
 
 export const COLUMNS = [
   {
+    label: '分润业务',
+    prop: 'bizTypeText',
+    showOverflowTooltip: true,
+    fixed: 'left',
+    width: 100,
+  },
+  {
     label: '分润方案编码',
     prop: 'clearCode',
     showOverflowTooltip: true,
@@ -31,14 +38,16 @@ export const COLUMNS = [
     prop: 'clearType',
     showOverflowTooltip: true,
     width: 80,
-    render: (h, { row }) => <span>{row.clearType === '1' ? '本金' : row.clearType === '2' ? '违约金' : ''}</span>,
+    render: (h, { row }) => <span>{{ 1: '本金', 2: '违约金', 3: '订单金额' }[row.clearType]}</span>,
   },
   {
     label: '条件字段',
     prop: 'conditionType',
     showOverflowTooltip: true,
     width: 80,
-    render: (h, { row }) => <span>{row.conditionType === 'month' ? '计费月份' : row.conditionType === 'fee' ? '收费类别' : ''}</span>,
+    render: (h, { row }) => (
+      <span>{{ month: '计费月份', fee: '收费类别', orderDate: '订单日期', orderAmount: '订单金额' }[row.conditionType]}</span>
+    ),
   },
   {
     label: '启用时间',
@@ -57,22 +66,54 @@ export const COLUMNS = [
     prop: 'billMonthRange',
     showOverflowTooltip: true,
     width: 80,
-    render: (h, { row }) => <span>{
-      row.conditionType === 'month' ?
-        row.billMonthRange === -1 ? '早于'
-        : row.billMonthRange === 0 ? '等于'
-        : row.billMonthRange === 1 ? '晚于'
-        : row.billMonthRange === 2 ? '范围于'
-        : ''
-      : row.conditionType === 'fee' ? '等于' : ''
-    }</span>,
+    render: (h, { row }) => (
+      <span>
+        {row.conditionType === 'month' || row.conditionType === 'orderDate'
+          ? row.billMonthRange === -1
+            ? '早于'
+            : row.billMonthRange === 0
+            ? '等于'
+            : row.billMonthRange === 1
+            ? '晚于'
+            : row.billMonthRange === 2
+            ? '范围于'
+            : ''
+          : row.conditionType === 'orderAmount'
+          ? row.orderAmountRange === -1
+            ? '小于'
+            : row.orderAmountRange === 0
+            ? '等于'
+            : row.orderAmountRange === 1
+            ? '大于'
+            : row.orderAmountRange === 2
+            ? '范围于'
+            : ''
+          : row.conditionType === 'fee'
+          ? '等于'
+          : ''}
+      </span>
+    ),
   },
   {
     label: '条件值',
     width: 'billMonth',
     showOverflowTooltip: true,
     minWidth: 200,
-    render: (h, { row }) => <span>{row.clearType === '1' ? row.conditionType === 'month' ? row.billMonth : row.conditionType === 'fee' ? row.billTypeList.map(i => i.billName).join(',') : '' : '违约金'}</span>,
+    render: (h, { row }) => (
+      <span>
+        {row.clearType === '1'
+          ? row.conditionType === 'month'
+            ? row.billMonth
+            : row.conditionType === 'fee'
+            ? row.billTypeList.map((i) => i.billName).join(',')
+            : ''
+          : row.clearType === '3'
+          ? row.conditionType === 'orderDate'
+            ? row.orderDate
+            : row.orderAmount
+          : '违约金'}
+      </span>
+    ),
   },
   {
     label: '欠款回收比例',
