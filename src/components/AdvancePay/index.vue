@@ -105,7 +105,7 @@
         </el-collapse-item>
       </el-collapse>
       <div class="advanceConfig-des">
-        <el-form-item label="是否年缴费">
+        <!-- <el-form-item label="是否年缴费">
           <el-radio-group
             :value="form.isAnnualPayment"
             @input="
@@ -118,7 +118,7 @@
             <el-radio class="normal" :label="true">是</el-radio>
             <el-radio class="normal" :label="false">否</el-radio>
           </el-radio-group>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="备注">
           <el-input
             type="textarea"
