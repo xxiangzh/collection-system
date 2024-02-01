@@ -58,7 +58,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 140,
+            width: 200,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -83,6 +83,26 @@
                     打印
                   </el-button>
                 ),
+                invalidReceipt: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!row.isEnabled}
+                    on-click={() => this.$emit('action', 'invalidReceipt', row)}
+                  >
+                    作废收据
+                  </el-button>
+                ),
+                // createReceipt: (
+                //   <el-button
+                //     type="text"
+                //     size="medium"
+                //     disabled={row.isEnabled}
+                //     on-click={() => this.$emit('action', 'createReceipt', row)}
+                //   >
+                //     开立收据
+                //   </el-button>
+                // ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

@@ -119,6 +119,12 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
+      label: '交易流水号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
+    },
+    {
       label: '审核状态',
       minWidth: '120px',
       showOverflowTooltip: true,

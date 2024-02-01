@@ -4,7 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-    :isProjectMulti="true"
+    :projectMultiKey="'projectIdList'"
   />
 </template>
 

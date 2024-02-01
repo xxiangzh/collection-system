@@ -48,6 +48,9 @@
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
       tableRowClassName({ row }) {
+        if (row.isValid === false && this.Big(row.amount || 0).gt(0)) {
+          return 'table-row-blue';
+        }
         if (row.isRed) {
           return 'table-row-red';
         }
@@ -73,6 +76,9 @@
   .detail-table {
     .el-table .table-row-red {
       background-color: #fff1f4;
+    }
+    .el-table .table-row-blue {
+      background-color: #eaf1fb;
     }
   }
 </style>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="34px" height="34px" viewBox="0 0 34 34" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
+    <title>ic_leftarrow</title>
+    <desc>Created with Sketch.</desc>
+    <g id="应收总览-常规" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="01-应收总览-收款记录-查看收据" transform="translate(-277.000000, -428.000000)">
+            <g id="编组" transform="translate(263.000000, 147.000000)">
+                <g id="ic_leftarrow" transform="translate(15.000000, 282.000000)">
+                    <circle id="椭圆形" stroke="#DDDDDD" fill="#FFFFFF" cx="16" cy="16" r="16"></circle>
+                    <path d="M13,10 C13.5128358,10 13.9355072,10.3860402 13.9932723,10.8833789 L14,11 L14,19.1464844 L22.0722656,19.1464844 C22.6245504,19.1464844 23.0722656,19.5941996 23.0722656,20.1464844 C23.0722656,20.6593202 22.6862254,21.0819915 22.1888868,21.1397566 L22.0722656,21.1464844 L14,21.1464844 C12.9456382,21.1464844 12.0818349,20.3306066 12.0054857,19.2957467 L12,19.1464844 L12,11 C12,10.4477153 12.4477153,10 13,10 Z" id="路径-2" fill="#2D73DA" fill-rule="nonzero" transform="translate(17.536133, 15.573242) rotate(45.000000) translate(-17.536133, -15.573242) "></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

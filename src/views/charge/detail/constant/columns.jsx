@@ -126,6 +126,12 @@ export default {
       : <span>-</span>,
     },
     {
+      label: '交易流水号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
+    },
+    {
       label: '收款人',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -165,6 +171,18 @@ export default {
       minWidth: '120px',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
+    },
+    {
+      label: '是否年缴费',
+      minWidth: '100px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.isAnnualPayment ? '是' : '否'}</span>,
+    },
+    {
+      label: '收据摘要',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receiptRemark ?? '-'}</span>,
     },
     {
       label: '操作',
@@ -277,6 +295,33 @@ export default {
                 查看收据
               </el-button>
             : null
+          ),
+          invalidReceipt:
+            vm?.showType === 'dialog' ? (
+              <el-button
+                type="text"
+                size="medium"
+                disabled={!row.receiptStatus}
+                on-click={() => vm.$emit('action', 'invalidReceipt', row)}
+              >
+                作废收据
+              </el-button>
+            ) : null,
+          createReceipt:
+            vm?.showType === 'dialog' ? (
+              <el-button
+                type="text"
+                size="medium"
+                disabled={row.receiptStatus}
+                on-click={() => vm.$emit('action', 'createReceipt', row)}
+              >
+                开立收据
+              </el-button>
+            ) : null,
+          receiptRemarkBtn: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'receiptRemark', row)}>
+              收据摘要
+            </el-button>
           ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));

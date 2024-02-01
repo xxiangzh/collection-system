@@ -95,7 +95,9 @@ const actions = {
       const res = await uploadApi.export({ ...params }, typeName);
       loadingInstance.close();
       downloadFile(res);
-      Message.success('导出成功');
+      if (res?.data?.type !== 'application/json') {
+        Message.success('导出成功');
+      }
     } catch (error) {
       loadingInstance.close();
     }

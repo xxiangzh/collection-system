@@ -126,6 +126,12 @@ export default {
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
+      label: '交易流水号',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
+    },
+    {
       label: '审核状态',
       minWidth: '120px',
       showOverflowTooltip: true,
@@ -151,6 +157,12 @@ export default {
       minWidth: 130,
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
+    },
+    {
+      label: '作废状态',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.validStatusText ?? '-'}</span>,
     },
     // {
     //   label: '月结月份',
@@ -189,7 +201,8 @@ export default {
               size="medium"
               disabled={
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
-                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+                (row.tempProductCount <= 0 && !btnCode.includes('REFUND_DEPOSIT')) || // 非押金退款只有非押金类的人才能退款
+                row.isValid === false
               }
               on-click={() => vm.$emit('action', 'refund', row)}
             >
@@ -211,7 +224,8 @@ export default {
               size="medium"
               disabled={
                 (row.refundAmount || 0) * 1 >= row.amount * 1 ||
-                (row.tempProductCount <= 0 && !btnCode.includes('TRANFER_OTHER_ROOM_DEPOSIT')) // 非押金退款只有非押金类的人才能退款
+                (row.tempProductCount <= 0 && !btnCode.includes('TRANFER_OTHER_ROOM_DEPOSIT')) || // 非押金退款只有非押金类的人才能退款
+                row.isValid === false
               }
               on-click={() => vm.$emit('action', 'transferOtherRoom', row)}
             >
@@ -227,7 +241,17 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          )
+          ),
+          cancel: (
+            <el-button
+              type="text"
+              size="medium"
+              disabled={!row.isInvalidAvailable}
+              on-click={() => vm.$emit('action', 'cancel', row)}
+            >
+              作废
+            </el-button>
+          ),
         }
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

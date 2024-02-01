@@ -168,6 +168,7 @@
                     receivableMonth: el.receivableMonth,
                   };
                 }),
+              receiptRemark: this.dialogData.receiptRemark,
             };
             await fetch(params, 'create-receipt');
             this.getTableData();

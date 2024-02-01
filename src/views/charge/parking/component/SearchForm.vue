@@ -3,6 +3,7 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    label-width="85px"
     @handleEvent="handleEvent"
   />
 </template>
@@ -127,6 +128,15 @@
             //     clearable: true,
             //   },
             // },
+            {
+              label: '交易流水号',
+              value: 'externalTradeNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
