@@ -183,6 +183,12 @@ export default {
       showOverflowTooltip: true,
     },
     {
+      label: '收据摘要',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receiptRemark || '-'}</span>,
+    },
+    {
       label: '操作',
       minWidth: 220,
       fixed: 'right',
@@ -235,6 +241,11 @@ export default {
           update: (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'update', row)}>
               修改备注
+            </el-button>
+          ),
+          receiptRemarkBtn: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'receiptRemark', row)}>
+              收据摘要
             </el-button>
           ),
           log: (
