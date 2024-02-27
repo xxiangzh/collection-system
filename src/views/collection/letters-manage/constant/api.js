@@ -13,6 +13,7 @@ const urls = {
   generate: `${idc}/urge/collectionLetter/manual/generate`,
   fileSaveRecord: `${idc}/urge/file/saveRecord`,
   fileListByProject: `${idc}/urge/file/listByProject`,
+  getUrl: `${idc}/urge/collectionLetter/getUrl`,
 };
 
 export default {

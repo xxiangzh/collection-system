@@ -17,6 +17,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
       label-width="80px"
     >
       <template v-slot:form-files>
@@ -62,6 +63,9 @@
       :isShowPager="false"
       :maxHeight="580"
     />
+    <div v-if="updateRow.source === 'upload' && formData.data.attachType === 'EMSFACEVENEER'" v-loading="collectionLetterLoading">
+      <el-image v-show="!collectionLetterLoading" :src="collectionLetterUrl" :preview-src-list="[collectionLetterUrl]"></el-image>
+    </div>
     <template v-slot:footer>
       <el-button type="primary" @click="handleClick('save')" :loading="disableSubmit">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -105,6 +109,7 @@
               value: 'attachType',
               type: 'select',
               list: 'typeList',
+              event: 'attachType',
               required: true,
               defaultProps: {
                 label: 'label',
@@ -194,6 +199,8 @@
             },
           },
         ],
+        collectionLetterLoading: false,
+        collectionLetterUrl: '',
       };
     },
     computed: {
@@ -246,6 +253,20 @@
           'fileSaveRecord'
         );
         await this.getTableData();
+      },
+      async handleEvent(ev, val) {
+        switch (ev) {
+          case 'attachType':
+            if (this.updateRow.source === 'upload' && val === 'EMSFACEVENEER') {
+              this.collectionLetterLoading = true;
+              const res = await api.baseApi({ id: this.updateRow.id }, 'getUrl');
+              this.collectionLetterUrl = res?.data;
+              this.collectionLetterLoading = false;
+            }
+            break;
+          default:
+            break;
+        }
       },
       // 处理表单点击事件
       handleClick(evName) {
