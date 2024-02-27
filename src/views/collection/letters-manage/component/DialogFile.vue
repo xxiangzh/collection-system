@@ -260,7 +260,7 @@
                 }
                 this.disableSubmit = true;
                 try {
-                  await api.baseApi(
+                  const res = await api.baseApi(
                     {
                       attachFileName: files[0].name,
                       attachFileUrl: files[0].url,
@@ -270,6 +270,18 @@
                     },
                     this.updateRow.source
                   );
+                  /* 如果是盖章律师函，会返回ocr校验结果。
+                  checkResult  校验结果 true通过 false不通过
+                  如果不通过，会返回错误信息errorVOList */
+                  if (
+                    this.updateRow.source === 'upload' &&
+                    attachType === 'SEALLAWYERLETTER' &&
+                    res?.data?.checkResult === false
+                  ) {
+                    const msg = res.data.errorVOList?.map((item) => item.msg).join(';') || '校验结果不通过';
+                    this.$message.error(msg);
+                    throw new Error(msg);
+                  }
                   this.$message.success('保存成功');
                   this.$emit('input', {
                     value: false,
