@@ -282,7 +282,7 @@
               event: 'templateUniqueId',
               required: true,
               defaultProps: {
-                label: 'templateId',
+                label: 'combineName',
                 value: 'id',
               },
               el: {
