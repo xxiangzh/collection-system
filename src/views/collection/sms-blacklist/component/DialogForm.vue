@@ -166,6 +166,17 @@
               },
             },
             {
+              label: '到期日',
+              value: 'expirationDate',
+              type: 'date',
+              required: true,
+              el: {
+                type: 'date',
+                clearable: true,
+                valueFormat: 'yyyy-MM-dd',
+              },
+            },
+            {
               label: '备注',
               value: 'comment',
               type: 'input',

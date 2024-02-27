@@ -1,3 +1,5 @@
+import { formatTime } from '@/utils/util';
+
 export const COLUMNS = [
   {
     type: 'selection',
@@ -53,11 +55,24 @@ export const COLUMNS = [
     },
   },
   {
+    label: '到期日',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.expirationDate ? formatTime(row.expirationDate, '{y}-{m}-{d}') : '-'}</span>;
+    },
+  },
+  {
     label: '备注',
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <span>{row.comment || '-'}</span>;
     },
+  },
+  {
+    label: '创建人',
+    prop: 'createBy',
+    showOverflowTooltip: true,
   },
   {
     label: '创建时间',
