@@ -9,6 +9,7 @@ const urls = {
   generate: 'urge/receivableObject/collection/sms/content',
   export: 'urge/collectionTask/downloadByReceivableObject',
   record: 'urge/collectionTask/page',
+  taskRecord: 'urge/task/pcPage',
   detail: 'urge/billDetails/query',
   querybyreduceid: 'urge/bill/querybyreduceid',
 };
