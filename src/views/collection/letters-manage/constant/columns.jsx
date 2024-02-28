@@ -40,6 +40,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '催收策略编码',
+    prop: 'collectionRuleCode',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '基本费欠费金额',
     prop: 'receivableTotalAmount',
     minWidth: 120,
@@ -159,6 +165,20 @@ export const COLUMNS = [
         </el-dropdown-menu>
       </el-dropdown>;
     },
+  },
+  {
+    label: '确认结果',
+    minWidth: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.iocConfirmErrorText}</span>;
+    },
+  },
+  {
+    label: '备注',
+    prop: 'iocConfirmRemark',
+    minWidth: 120,
+    showOverflowTooltip: true,
   },
 ];
 

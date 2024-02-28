@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="550px"
+    :width="updateRow.source === 'batchUpload' ? '800px' : '550px'"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -32,6 +32,7 @@
               $set(formData.data, 'files', val);
             }
           "
+          @success="(res, file) => saveRecord(res, file)"
         >
           <el-button size="small" type="primary">点击上传</el-button>
         </UploadFile>
@@ -52,6 +53,15 @@
         </UploadFile>
       </template>
     </elm-form>
+    <vxe-table-template
+      v-if="updateRow.source === 'batchUpload'"
+      :table-data="tableData"
+      :is-loading="isLoading"
+      :pad="15"
+      :tableColumns="tableColumn"
+      :isShowPager="false"
+      :maxHeight="580"
+    />
     <template v-slot:footer>
       <el-button type="primary" @click="handleClick('save')" :loading="disableSubmit">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -59,10 +69,12 @@
   </el-dialog>
 </template>
 
-<script>
+<script lang="jsx">
   import UploadFile from '@/components/UploadFile/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import api from '../constant/api';
+  import ElmBadge from '@/components/Elm-badge/index.vue';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogFile',
@@ -110,6 +122,78 @@
             },
           },
         },
+        tableData: [],
+        isLoading: false,
+        tableColumn: [
+          {
+            title: '文件名称',
+            field: 'attachFileName',
+            render: (h, { row }) => {
+              return (
+                <el-button type="text" on-click={() => window.open(row.attachFileUrl)}>
+                  {row.attachFileName}
+                </el-button>
+              );
+            },
+          },
+          {
+            title: '文件大小',
+            field: 'attachFileSize',
+            render: (h, { row }) => {
+              return (
+                <span>
+                  {row.attachFileSize > 1024 * 1024
+                    ? `${(row.attachFileSize / 1024 / 1024).toFixed(2)}MB`
+                    : `${(row.attachFileSize / 1024).toFixed(0)}kb`}
+                </span>
+              );
+            },
+          },
+          {
+            title: '函件数',
+            field: 'bizNum',
+          },
+          {
+            title: '上传状态',
+            field: 'uploadState',
+            render: (h, { row }) => {
+              const { text, status } = {
+                0: {
+                  text: '未知',
+                },
+                1: {
+                  text: '上传成功',
+                  status: 'success',
+                },
+                '-1': {
+                  text: '上传失败',
+                  status: 'error',
+                },
+              }[row.uploadState];
+              return <ElmBadge status={status} text={text}></ElmBadge>;
+            },
+          },
+          {
+            title: '识别状态',
+            field: 'identifyState',
+            render: (h, { row }) => {
+              const { text, status } = {
+                0: {
+                  text: '未知',
+                },
+                1: {
+                  text: '已识别',
+                  status: 'success',
+                },
+                '-1': {
+                  text: '未识别',
+                  status: 'error',
+                },
+              }[row.identifyState];
+              return <ElmBadge status={status} text={text}></ElmBadge>;
+            },
+          },
+        ],
       };
     },
     computed: {
@@ -129,12 +213,40 @@
             value: 'CLTLETTER',
           },
         };
+        await this.getTableData();
         // this.formData.fieldList.attachType.show = false;
       } else {
         this.listTypeInfo.typeList = await useDictionary('UPLOAD');
       }
     },
     methods: {
+      async getTableData() {
+        this.isLoading = true;
+        try {
+          const { data } = await api.baseApi({ id: useProject().projectId }, 'fileListByProject');
+          this.tableData = data;
+          this.isLoading = false;
+        } catch (error) {
+          this.isLoading = false;
+        }
+      },
+      async saveRecord(res, file) {
+        console.log(res, file);
+        const isSuccess = res.errorCode === 0;
+        await api.baseApi(
+          {
+            attachFileName: file.name,
+            attachFileSize: file.size,
+            attachFileUrl: isSuccess ? res.data : '',
+            attachType: 'TempAttach',
+            collectionLetterId: 0,
+            projectId: useProject().projectId,
+            uploadState: isSuccess ? 1 : -1,
+          },
+          'fileSaveRecord'
+        );
+        await this.getTableData();
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -154,6 +266,7 @@
                       attachFileUrl: files[0].url,
                       attachType: attachType || 'SEALED_LAWYER_LETTER',
                       collectionLetterId: this.updateRow.id,
+                      projectId: useProject().projectId,
                     },
                     this.updateRow.source
                   );
