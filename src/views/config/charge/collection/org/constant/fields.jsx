@@ -59,6 +59,9 @@ export const FIELD_LIST = [
     value: 'collectionTime',
     type: 'time',
     required: true,
+    el: {
+      'value-format': 'HH:mm:ss',
+    }
   },
   {
     label: '优先级',
@@ -249,6 +252,9 @@ export const FIELD_TL_LIST = [
     value: 'collectionTime',
     type: 'time',
     required: true,
+    el: {
+      'value-format': 'HH:mm:ss',
+    }
   },
   {
     label: '优先级',
