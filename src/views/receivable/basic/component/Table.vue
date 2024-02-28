@@ -14,6 +14,7 @@
       max-height="633"
       :row-class-name="rowClassName"
       @row-click="rowClick"
+      @sort-change="sortChange"
     />
   </div>
 </template>
@@ -60,6 +61,7 @@
             label: '计费对象',
             prop: 'chargeObjectName',
             minWidth: 100,
+            sortable: 'custom',
             showOverflowTooltip: true,
             render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
@@ -71,6 +73,7 @@
           {
             label: '楼栋单元',
             prop: 'buildingName',
+            sortable: 'custom',
             showOverflowTooltip: true,
           },
           {
@@ -241,6 +244,15 @@
       },
       rowClick(row) {
         this.currentRow = row;
+      },
+      sortChange({ order }) {
+        const _OBJ = {
+          ascending: 0,
+          descending: 1,
+          null: '',
+        };
+        this.params.orderBy = _OBJ[order];
+        this.getTableData();
       },
     },
   };

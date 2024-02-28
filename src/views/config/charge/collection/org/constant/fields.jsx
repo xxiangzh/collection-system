@@ -38,7 +38,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
@@ -53,6 +53,12 @@ export const FIELD_LIST = [
       multiple: true,
       'multiple-limit': 3
     },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'time',
+    required: true,
   },
   {
     label: '优先级',
@@ -142,7 +148,7 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
@@ -222,7 +228,7 @@ export const FIELD_TL_LIST = [
     },
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
@@ -237,6 +243,12 @@ export const FIELD_TL_LIST = [
       multiple: true,
       'multiple-limit': 3
     },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'time',
+    required: true,
   },
   {
     label: '优先级',
