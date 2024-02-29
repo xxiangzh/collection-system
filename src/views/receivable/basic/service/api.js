@@ -45,10 +45,11 @@ const urls = {
   // 获取各收费项本月违约金
   getDeductAmount: '/penal/getDeductAmount',
   billpushsingle: 'receivable/overview/normal/billpushsingle',
+  getRec: 'fee/product/relation/listforbatch',
 };
 
 // 需要请求上次请求的接口集合
-const cancelList = ['getRecoil'];
+const cancelList = ['getRecoil', 'getRec'];
 
 export default {
   cancel: () => {},

@@ -14,6 +14,8 @@
     <!-- 生成应收 -->
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
     <!-- 批量生成应收 -->
+    <DialogBatchRec v-if="dialogBatchRecData.show" v-model="dialogBatchRecData.show" :dialogData="dialogBatchRecData" />
+    <!-- 批量打印当月通知单 -->
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
     <!-- 批量反冲 -->
     <dialog-recoil v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
@@ -49,6 +51,7 @@
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import DialogRecRecord from './component/DialogRecRecord.vue';
   import DialogBillNew from './component/DialogBillNew/index.vue';
+  import DialogBatchRec from './component/DialogBatchRec.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -69,10 +72,11 @@
       DialogRecRecord,
       pageOperation,
       DialogBillNew,
+      DialogBatchRec,
     },
     data() {
       const dialogOBJ = {};
-      ['previewData', 'dialogDetailData', 'dialogBatchData', 'dialogRecRecord'].forEach((item) => {
+      ['previewData', 'dialogDetailData', 'dialogBatchData', 'dialogRecRecord', 'dialogBatchRecData'].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -138,7 +142,6 @@
             this.uData = { ...row, dialogAction: action, projectId: useProject().projectId };
             this.dialogGenRecShow = true;
             break;
-          case 'batchGenRec': // 批量生成应收
           case 'batchPrint':
           case 'handleRec':
             this.uData = { ...row, dialogAction: action, searchFormData: this.$refs.search.formData.data };
@@ -160,6 +163,16 @@
               },
               show: true,
               title: '批量反冲',
+            };
+            break;
+          case 'batchGenRec': // 批量生成应收
+            this.dialogBatchRecData = {
+              ...this.dialogBatchRecData,
+              data: {
+                ...useProject(),
+              },
+              show: true,
+              title: '批量生成应收',
             };
             break;
           // case 'SMSPush':
