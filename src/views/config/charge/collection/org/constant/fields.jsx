@@ -51,7 +51,8 @@ export const FIELD_LIST = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
   },
   {
@@ -164,7 +165,8 @@ export const FIELD_LIST_BANKING = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
   },
   {
@@ -244,7 +246,8 @@ export const FIELD_TL_LIST = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
   },
   {
