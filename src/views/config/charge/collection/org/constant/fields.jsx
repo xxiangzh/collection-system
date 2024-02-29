@@ -58,7 +58,6 @@ export const FIELD_LIST = [
     label: '托收时间',
     value: 'collectionTime',
     type: 'time',
-    required: true,
     el: {
       'value-format': 'HH:mm:ss',
     }
@@ -252,7 +251,6 @@ export const FIELD_TL_LIST = [
     label: '托收时间',
     value: 'collectionTime',
     type: 'time',
-    required: true,
     el: {
       'value-format': 'HH:mm:ss',
     }
