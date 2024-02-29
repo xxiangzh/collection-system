@@ -43,7 +43,6 @@ export const FIELD_LIST = [
     list: 'collectionDateList',
     event: 'collectionDateArr',
     type: 'select',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -238,7 +237,6 @@ export const FIELD_TL_LIST = [
     list: 'collectionDateList',
     event: 'collectionDateArr',
     type: 'select',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
