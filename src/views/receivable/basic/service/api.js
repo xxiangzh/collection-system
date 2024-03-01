@@ -46,6 +46,10 @@ const urls = {
   getDeductAmount: '/penal/getDeductAmount',
   billpushsingle: 'receivable/overview/normal/billpushsingle',
   getRec: 'fee/product/relation/listforbatch',
+  billforadjust: 'receivable/overview/billforadjust',
+  // 应收调整根据明细列表调整
+  adjustBatch: 'receivable/adjust/batch/byRelationOrderId',
+  batchReduction: 'penal/batchReduction',
 };
 
 // 需要请求上次请求的接口集合

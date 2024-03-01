@@ -31,6 +31,7 @@
     <!-- 收款记录 -->
     <DialogRecRecord v-if="dialogRecRecord.show" v-model="dialogRecRecord.show" :dialogData="dialogRecRecord" />
     <DialogBillNew v-if="dialogBillNewShow" v-model="dialogBillNewShow" :update-row="uData" />
+    <DialogAdjust v-if="dialogAdjustShow" v-model="dialogAdjustShow" :update-row="uData" />
   </div>
 </template>
 
@@ -52,6 +53,7 @@
   import DialogRecRecord from './component/DialogRecRecord.vue';
   import DialogBillNew from './component/DialogBillNew/index.vue';
   import DialogBatchRec from './component/DialogBatchRec.vue';
+  import DialogAdjust from './component/DialogAdjust.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -73,6 +75,7 @@
       pageOperation,
       DialogBillNew,
       DialogBatchRec,
+      DialogAdjust,
     },
     data() {
       const dialogOBJ = {};
@@ -96,6 +99,7 @@
         dialogBeforehandRecShow: false,
         dialogMergePrintShow: false,
         dialogBillNewShow: false,
+        dialogAdjustShow: false,
         uData: null,
       };
     },
@@ -221,6 +225,10 @@
             }
             this.uData = { ...useProject(), ...currentRow };
             this.dialogBillNewShow = true;
+            break;
+          case 'adjust':
+            this.uData = { ...useProject(), ...row };
+            this.dialogAdjustShow = true;
             break;
           default:
             break;

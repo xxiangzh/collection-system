@@ -34,8 +34,8 @@
     },
     computed: {
       columnsDetailList() {
-        const store = this.$store.state.menu?.buttonData || [];
-        const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
+        // const store = this.$store.state.menu?.buttonData || [];
+        // const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
         const cList = this.columnsDetail.length > 0 ? this.columnsDetail : columnsDetail;
         return [
           ...cList,
@@ -45,7 +45,7 @@
             width: 100,
             render: (h, { row }) => (
               <div>
-                {row.lineType === '基本费' ? (
+                {/* row.lineType === '基本费' ? (
                   <el-button
                     type="text"
                     {...this.directives.basicAdjust}
@@ -63,7 +63,7 @@
                   >
                     调整
                   </el-button>
-                )}
+                ) */}
                 <el-button type="text" onClick={() => this.$emit('action', 'detail', row)}>
                   明细
                 </el-button>
