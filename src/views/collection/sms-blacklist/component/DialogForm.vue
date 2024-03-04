@@ -53,6 +53,7 @@
   import { OR } from '@/enums/commonEnum';
   import DialogCustomerSelect from './DialogCustomerSelect.vue';
   import { isValidPhone } from '@/utils/validate';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'DialogForm',
@@ -174,6 +175,11 @@
                 type: 'date',
                 clearable: true,
                 valueFormat: 'yyyy-MM-dd',
+                'picker-options': {
+                  disabledDate(time) {
+                    return time.getTime() < new Date(`${formatTime(new Date(), '{y}-{m}-{d}')} 00:00:00`).getTime();
+                  },
+                },
               },
             },
             {
