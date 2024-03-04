@@ -507,7 +507,7 @@
       margin-bottom: 0;
     }
   }
-  ::v-deep .vxe-table--body .vxe-body--row .vxe-body--column .vxe-cell {
+  ::v-deep .vxe-table--body .vxe-body--row .vxe-body--column:nth-last-of-type(2) .vxe-cell {
     overflow: visible !important;
   }
 </style>
