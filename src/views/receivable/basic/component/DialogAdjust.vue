@@ -470,13 +470,16 @@
                 );
               }
               this.$message.success('操作成功');
-              this.$store.dispatch(`table/getTableData`);
               this.handleClick('cancel');
             } catch (error) {
+              // 接口报错也要刷新，同时调整多条，有个别的调整不了会有提示
+              this.getTableData();
               this.loading = false;
             }
+            this.shouldRefresh = true;
             break;
           case 'cancel':
+            this.shouldRefresh && this.$store.dispatch(`table/getTableData`);
             this.dialogVisible = false;
             setTimeout(() => {
               this.loading = false;
