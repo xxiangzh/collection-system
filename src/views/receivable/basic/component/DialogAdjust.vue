@@ -407,7 +407,6 @@
               customerId,
               customerType,
               ownerName,
-              isFromContract,
             } = this.formData.data;
             try {
               this.loading = true;
@@ -437,7 +436,7 @@
                     customerId,
                     customerType,
                     ownerName,
-                    isFromContract,
+                    isFromContract: false,
                     orderLineId: item.orderLineId,
                   })),
                   'adjustBatch'
