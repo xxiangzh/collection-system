@@ -90,13 +90,14 @@
                     <el-form-item
                       label="年份"
                       :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueYearRange`"
-                      :rules="{
-                        required: true,
-                        message: '请选择年份',
-                        trigger: 'change',
-                      }"
                     >
-                      <el-select v-model="row1.overdueYearRange" clearable placeholder="请选择年份" :style="{ width: '320px' }">
+                      <el-select
+                        :disabled="!!row1.overdueStartDate || !!row1.overdueEndDate"
+                        v-model="row1.overdueYearRange"
+                        clearable
+                        placeholder="请选择年份"
+                        :style="{ width: '320px' }"
+                      >
                         <el-option
                           v-for="item in listTypeInfo.yearRangeList"
                           :key="item.value"
@@ -104,6 +105,31 @@
                           :value="item.value"
                         ></el-option>
                       </el-select>
+                    </el-form-item>
+                    <el-form-item
+                      label="欠费日期"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueYearRange`"
+                    >
+                      <el-date-picker
+                        :disabled="!!row1.overdueYearRange"
+                        :value="
+                          row1.overdueStartDate && row1.overdueEndDate ? [row1.overdueStartDate, row1.overdueEndDate] : null
+                        "
+                        @input="
+                          (range) => {
+                            $set(row1, 'overdueStartDate', range && range[0]);
+                            $set(row1, 'overdueEndDate', range && range[1]);
+                            range && (row1.overdueYearRange = null);
+                          }
+                        "
+                        clearable
+                        type="monthrange"
+                        start-placeholder="欠费开始日期"
+                        end-placeholder="欠费结束日期"
+                        value-format="yyyy-MM"
+                        :style="{ width: '320px' }"
+                      >
+                      </el-date-picker>
                     </el-form-item>
                     <el-form-item
                       label="减免方式"
