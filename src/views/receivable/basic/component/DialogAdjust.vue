@@ -408,6 +408,16 @@
               customerType,
               ownerName,
             } = this.formData.data;
+            const catchApi = async (...rest) => {
+              this.shouldRefresh = true;
+              try {
+                await Api.baseApi(...rest);
+              } catch (error) {
+                // 接口报错也要刷新，同时调整多条，有个别的调整不了会有提示
+                this.getTableData();
+                throw new Error(error);
+              }
+            };
             try {
               this.loading = true;
               await this.$refs.tableForm.validate();
@@ -419,7 +429,7 @@
                 throw new Error();
               }
               if (this.formData.data.feeType === 1) {
-                await Api.baseApi(
+                await catchApi(
                   tableData.map((item) => ({
                     adjustType: item.adjustType,
                     description: item.description,
@@ -458,7 +468,7 @@
                       .toNumber();
                   }
                 };
-                await Api.baseApi(
+                await catchApi(
                   tableData.map((item) => ({
                     adjustReason: item.description,
                     deductionAmount: getDeductionAmount(item),
@@ -472,11 +482,8 @@
               this.$message.success('操作成功');
               this.handleClick('cancel');
             } catch (error) {
-              // 接口报错也要刷新，同时调整多条，有个别的调整不了会有提示
-              this.getTableData();
               this.loading = false;
             }
-            this.shouldRefresh = true;
             break;
           case 'cancel':
             this.shouldRefresh && this.$store.dispatch(`table/getTableData`);
@@ -510,6 +517,7 @@
       margin-bottom: 0;
     }
   }
+  ::v-deep .vxe-table--body .vxe-body--row .vxe-body--column:nth-last-of-type(1) .vxe-cell,
   ::v-deep .vxe-table--body .vxe-body--row .vxe-body--column:nth-last-of-type(2) .vxe-cell {
     overflow: visible !important;
   }
