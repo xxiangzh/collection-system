@@ -1,9 +1,10 @@
 <template>
   <search-form-prefix
-    :resetSearchFields="true"
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    :initProjectId="true"
+    :showCity="false"
   />
 </template>
 
@@ -24,6 +25,7 @@
           ref: null,
           data: {
             bizType: getSystemId() === '8' ? 'CLEAR' : '', // 收费系统只能查看清欠奖励的
+            bizTypeList: getSystemId() === '8' ? ['CLEAR'] : [],
           },
           fieldList: [
             {
@@ -48,22 +50,27 @@
                 clearable: true,
               },
             },
-            // {
-            //   label: '分润业务',
-            //   value: 'bizType',
-            //   type: 'select',
-            //   list: 'bizTypeList',
-            //   defaultProps: {
-            //     label: 'label',
-            //     value: 'value',
-            //   },
-            //   el: {
-            //     clearable: true,
-            //   },
-            // },
+            {
+              label: '分润业务',
+              value: 'bizTypeList',
+              type: 'select',
+              list: 'bizTypeList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                multiple: true,
+              },
+            },
           ],
         },
       };
+    },
+    created() {
+      const systemId = getSystemId();
+      this.$findItem(this.formData.fieldList, 'bizTypeList').show = systemId === '8' ? false : true;
     },
   };
 </script>

@@ -19,6 +19,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '分润方案名称',
+    prop: 'clearName',
+    minWidth: '110px',
+    showOverflowTooltip: true,
+  },
+  {
     label: '物业项目',
     prop: 'projectName',
     minWidth: '110px',
