@@ -155,7 +155,7 @@
         prop="needConfirmFlag"
         :rules="{
           required: true,
-          message: '请选择是否邮寄确认',
+          message: '邮寄请选择是否需要项目确认',
           trigger: 'change',
         }"
         style="display: inline-block; margin-bottom: 0"
@@ -164,7 +164,7 @@
           class="dialog-form__select"
           v-model="formData.data.needConfirmFlag"
           filterable
-          placeholder="请选择是否邮寄确认"
+          placeholder="邮寄请选择是否需要项目确认"
         >
           <el-option v-for="item in allListTypeInfo.orList" :key="item.value" :label="item.label" :value="item.value"></el-option>
         </el-select>
