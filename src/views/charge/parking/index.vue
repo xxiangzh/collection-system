@@ -19,6 +19,11 @@
       v-model="dialogTotalRefundData.show"
       :dialogData="dialogTotalRefundData.data"
     ></dialog-total-refund>
+    <dialogReconciliationExport
+      v-if="dialogReconciliationExportData.show"
+      v-model="dialogReconciliationExportData.show"
+      :updateRow="dialogReconciliationExportData.data"
+    ></dialogReconciliationExport>
   </div>
 </template>
 
@@ -96,6 +101,10 @@
           data: {},
         },
         dialogTotalRefundData: {
+          show: false,
+          data: {},
+        },
+        dialogReconciliationExportData: {
           show: false,
           data: {},
         },
@@ -230,6 +239,14 @@
               show: true,
               data: {
                 ...useProject(),
+              },
+            };
+            break;
+          case 'reconciliationExport':
+            this.dialogReconciliationExportData = {
+              show: true,
+              data: {
+                chargeBusinessTypeList: ['PARK_LOT', 'CAR_CARD', 'PARKING', 'PARK'],
               },
             };
             break;

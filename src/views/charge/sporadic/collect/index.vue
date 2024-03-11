@@ -28,6 +28,11 @@
       :dialogData="dialogTotalRefundData.data"
     ></dialog-total-refund-common>
     <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialogReconciliationExport
+      v-if="dialogReconciliationExportData.show"
+      v-model="dialogReconciliationExportData.show"
+      :updateRow="dialogReconciliationExportData.data"
+    ></dialogReconciliationExport>
   </div>
 </template>
 
@@ -84,6 +89,10 @@
           data: {},
         },
         dialogRedData: {
+          show: false,
+          data: {},
+        },
+        dialogReconciliationExportData: {
           show: false,
           data: {},
         },
@@ -188,6 +197,14 @@
               data: { ...row },
               show: true,
               title: '作废',
+            };
+            break;
+          case 'reconciliationExport':
+            this.dialogReconciliationExportData = {
+              show: true,
+              data: {
+                chargeBusinessTypeList: ['ODD'],
+              },
             };
             break;
           default:
