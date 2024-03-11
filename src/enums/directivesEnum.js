@@ -402,4 +402,8 @@ export default {
     // 收据摘要按钮
     directives: [{ name: 'permission', value: 'RECEIPT_REMARK_BTN' }],
   },
+  adjust: {
+    // 调整
+    directives: [{ name: 'permission', value: 'ADJUST' }],
+  },
 };

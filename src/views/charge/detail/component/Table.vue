@@ -13,6 +13,7 @@
       :max-height="tableHeight"
       :row-class-name="tableRowClassName"
       @pageChange="pageChange"
+      @sort-change="sortChange"
     />
   </div>
 </template>
@@ -68,6 +69,15 @@
         });
         this.$set(row, 'table', [data] ?? []);
         this.$set(row, 'show', true);
+      },
+      sortChange({ order }) {
+        const _OBJ = {
+          ascending: 0,
+          descending: 1,
+          null: '',
+        };
+        this.params.orderBy = _OBJ[order];
+        this.getTableData();
       },
     },
   };

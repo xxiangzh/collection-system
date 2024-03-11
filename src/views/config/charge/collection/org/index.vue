@@ -28,10 +28,18 @@
             <li>{{ uData.shopperAccount }}</li>
           </ul>
           <ul>
-            <li>托收时间：</li>
+            <li>托收日期：</li>
             <li>
               <template v-if="uData.id && uData.collectionDates">
                 <span>{{ uData.collectionDates }}</span>
+              </template>
+            </li>
+          </ul>
+          <ul>
+            <li>托收时间：</li>
+            <li>
+              <template v-if="uData.id && uData.collectionTime">
+                <span>{{ uData.collectionTime }}</span>
               </template>
             </li>
           </ul>
@@ -86,7 +94,7 @@
             <li>{{ bankData.shopperName }}</li>
           </ul>
           <ul>
-            <li>托收时间：</li>
+            <li>托收日期：</li>
             <li>
               <template v-if="bankData.id && bankData.collectionDates">
                 <span>{{ bankData.collectionDates }}</span>
@@ -127,10 +135,18 @@
             <li>{{ TLData.shopperAccount }}</li>
           </ul>
           <ul>
-            <li>托收时间：</li>
+            <li>托收日期：</li>
             <li>
               <template v-if="TLData.id && TLData.collectionDates">
                 <span>{{ TLData.collectionDates }}</span>
+              </template>
+            </li>
+          </ul>
+          <ul>
+            <li>托收时间：</li>
+            <li>
+              <template v-if="TLData.id && TLData.collectionTime">
+                <span>{{ TLData.collectionTime }}</span>
               </template>
             </li>
           </ul>

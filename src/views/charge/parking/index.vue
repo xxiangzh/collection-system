@@ -19,6 +19,11 @@
       v-model="dialogTotalRefundData.show"
       :dialogData="dialogTotalRefundData.data"
     ></dialog-total-refund>
+    <dialog-receipt-remark
+      v-if="dialogReceiptRemarkData.show"
+      v-model="dialogReceiptRemarkData.show"
+      :updateRow="dialogReceiptRemarkData.data"
+    ></dialog-receipt-remark>
   </div>
 </template>
 
@@ -96,6 +101,10 @@
           data: {},
         },
         dialogTotalRefundData: {
+          show: false,
+          data: {},
+        },
+        dialogReceiptRemarkData: {
           show: false,
           data: {},
         },
@@ -231,6 +240,12 @@
               data: {
                 ...useProject(),
               },
+            };
+            break;
+          case 'receiptRemark':
+            this.dialogReceiptRemarkData = {
+              show: true,
+              data: value,
             };
             break;
           default:

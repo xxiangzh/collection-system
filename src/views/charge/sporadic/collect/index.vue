@@ -28,6 +28,11 @@
       :dialogData="dialogTotalRefundData.data"
     ></dialog-total-refund-common>
     <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" />
+    <dialog-receipt-remark
+      v-if="dialogReceiptRemarkData.show"
+      v-model="dialogReceiptRemarkData.show"
+      :updateRow="dialogReceiptRemarkData.data"
+    ></dialog-receipt-remark>
   </div>
 </template>
 
@@ -84,6 +89,10 @@
           data: {},
         },
         dialogRedData: {
+          show: false,
+          data: {},
+        },
+        dialogReceiptRemarkData: {
           show: false,
           data: {},
         },
@@ -188,6 +197,12 @@
               data: { ...row },
               show: true,
               title: '作废',
+            };
+            break;
+          case 'receiptRemark':
+            this.dialogReceiptRemarkData = {
+              show: true,
+              data: row,
             };
             break;
           default:

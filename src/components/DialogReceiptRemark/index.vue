@@ -24,7 +24,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import Api from '../service/api';
+  import Api from './service/api';
 
   export default {
     name: 'DialogReceiptRemark',
@@ -42,7 +42,6 @@
               label: '收据摘要',
               value: 'receiptRemark',
               type: 'input',
-              required: true,
               el: {
                 type: 'textarea',
                 rows: 4,

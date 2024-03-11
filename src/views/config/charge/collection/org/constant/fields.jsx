@@ -38,12 +38,11 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
     type: 'select',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -51,8 +50,17 @@ export const FIELD_LIST = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'time',
+    el: {
+      'value-format': 'HH:mm:ss',
+    }
   },
   {
     label: '优先级',
@@ -142,7 +150,7 @@ export const FIELD_LIST_BANKING = [
     required: true,
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
@@ -155,7 +163,8 @@ export const FIELD_LIST_BANKING = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
   },
   {
@@ -222,12 +231,11 @@ export const FIELD_TL_LIST = [
     },
   },
   {
-    label: '托收时间',
+    label: '托收日期',
     value: 'collectionDateArr',
     list: 'collectionDateList',
     event: 'collectionDateArr',
     type: 'select',
-    required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -235,8 +243,17 @@ export const FIELD_TL_LIST = [
     el: {
       filterable: true,
       multiple: true,
-      'multiple-limit': 3
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
+  },
+  {
+    label: '托收时间',
+    value: 'collectionTime',
+    type: 'time',
+    el: {
+      'value-format': 'HH:mm:ss',
+    }
   },
   {
     label: '优先级',

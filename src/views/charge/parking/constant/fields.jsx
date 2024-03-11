@@ -119,6 +119,14 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '收据摘要',
+    value: 'receiptRemark',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },
@@ -232,6 +240,14 @@ export const FIELD_LIST_MONTH = [
   //   value: 'des',
   //   type: 'slot',
   // },
+  {
+    label: '收据摘要',
+    value: 'receiptRemark',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
   {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
