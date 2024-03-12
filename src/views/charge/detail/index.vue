@@ -383,10 +383,21 @@
             };
             break;
           case 'reconciliationExport':
+            const { businessTypeList } = this.$refs.search.formData.data;
             this.dialogReconciliationExportData = {
               show: true,
               data: {
-                chargeBusinessTypeList: ['NORMAL', 'MULTI'],
+                chargeBusinessTypeList: (businessTypeList?.length > 0 ? businessTypeList : ['NORMAL', 'ODD']).reduce(
+                  (res, item) => {
+                    return res.concat(
+                      {
+                        NORMAL: ['NORMAL', 'MULTI'],
+                        ODD: ['ODD'],
+                      }[item]
+                    );
+                  },
+                  []
+                ),
               },
             };
             break;
