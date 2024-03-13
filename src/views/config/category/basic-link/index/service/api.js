@@ -18,6 +18,7 @@ const urls = {
   editStartTime: 'fee/product/relation/modifyReceivable',
   getArea: 'spc/space/getArea',
   getSubMeter: 'meter/house/reading/getSubMeter',
+  getMeterList: 'fee/product/relation/getMeterList',
 };
 
 export default {

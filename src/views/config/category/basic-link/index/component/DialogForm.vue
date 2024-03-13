@@ -56,7 +56,7 @@
     isRelationProductTable,
     relationDelete,
     editStartTime,
-    getSubMeter,
+    getMeterList,
   } from '../service/interactors.js';
   import api from '../service/api';
 
@@ -181,7 +181,7 @@
             },
           },
           {
-            label: '分表',
+            label: '仪表',
             prop: 'subMeterIdList',
             width: 170,
             render: (h, { row }) => {
@@ -192,17 +192,17 @@
                     this.$set(row, 'subMeterIdList', val);
                   }}
                   disabled={row.isDisabled}
-                  placeholder="请选择分表"
+                  placeholder="请选择仪表"
                   size="mini"
                   filterable
                   multiple
                 >
                   {row.subMeterAllList?.map((item) => {
-                    return <el-option key={item.id} label={item.no} value={item.id}></el-option>;
+                    return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
                   })}
                 </el-select>
               ) : (
-                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
+                <span>{row.subMeterList?.map((_) => _.name).join(',') || '-'}</span>
               );
             },
           },
@@ -231,6 +231,29 @@
             prop: 'priceString',
             showOverflowTooltip: true,
             render: (h, { row }) => <span>{(row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>,
+          },
+          {
+            label: '仪表号',
+            prop: 'subMeterNoList',
+            width: 170,
+            render: (h, { row }) => {
+              return row.editStatus || row.editMagnificationStatus ? (
+                <span>
+                  {row.subMeterIdList?.map((item) => row.subMeterAllList?.find(({ id }) => item === id)?.no).join(',') || '-'}
+                </span>
+              ) : (
+                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
+              );
+            },
+          },
+          {
+            label: '仪表类型',
+            prop: 'subMeterTypeList',
+            width: 80,
+            render: (h, { row }) => {
+              const length = (row.editStatus || row.editMagnificationStatus ? row.subMeterIdList : row.subMeterList)?.length;
+              return <span>{length > 0 ? (length > 1 ? '分表' : '户表') : '-'}</span>;
+            },
           },
           {
             label: '倍率',
@@ -333,7 +356,12 @@
                             this.$set(
                               row,
                               'subMeterAllList',
-                              await getSubMeter({ ...this.form, productId: row.productId, meterType: row.meterType })
+                              await getMeterList({ ...this.form, productId: row.productId, meterType: row.meterType })
+                            );
+                            this.$set(
+                              row,
+                              'subMeterIdList',
+                              row.subMeterList?.map((_) => _.id)
                             );
                             this.$set(row, 'editMagnificationStatus', true);
                           }}
@@ -485,7 +513,7 @@
         this.$set(this.tableData, this.tableData.length - 1, {
           ...row,
           ...detail,
-          subMeterAllList: await getSubMeter({ ...this.form, productId: row.productId, meterType: detail.meterType }),
+          subMeterAllList: await getMeterList({ ...this.form, productId: row.productId, meterType: detail.meterType }),
         });
       },
       // 添加一行
