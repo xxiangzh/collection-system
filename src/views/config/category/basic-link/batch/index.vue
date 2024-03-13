@@ -86,7 +86,14 @@
   import { QUERY_DATA } from '@/store/Enums';
   import DialogProducts from '@/components/DialogProducts/index.vue';
   import SearchForm from './component/SearchForm.vue';
-  import { BUILDING_COLUMNS, ROOT_COLUMNS, PUBLICAREA_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
+  import {
+    BUILDING_COLUMNS,
+    ROOT_COLUMNS,
+    PUBLICAREA_COLUMNS,
+    CARPORT_COLUMNS,
+    LINK_OBJECT_COLUMN,
+    SUB_METER_COLUMN,
+  } from './constant/columns';
   import { getTableList, productDetailList, feeCategoriesProducts, relation, isRelationProductList } from './service/interactors';
 
   export default {
@@ -152,6 +159,7 @@
               reserveSelection: true,
             },
             ...commonColumns,
+            ...(this.pageType === 'room' ? SUB_METER_COLUMN : []),
             {
               label: '倍率',
               prop: 'magnification',

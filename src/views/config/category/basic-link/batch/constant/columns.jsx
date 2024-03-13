@@ -158,3 +158,20 @@ export const LINK_OBJECT_COLUMN = [
     showOverflowTooltip: true,
   },
 ];
+
+export const SUB_METER_COLUMN = [
+  {
+    label: '仪表',
+    prop: 'subMeterList',
+    showOverflowTooltip: true,
+    width: '120',
+    render: (h, { row }) => <span>{row.subMeterList?.map((item) => item.name).join(',') || '-'}</span>,
+  },
+  {
+    label: '仪表号',
+    prop: 'subMeterNoList',
+    showOverflowTooltip: true,
+    width: '120',
+    render: (h, { row }) => <span>{row.subMeterList?.map((item) => item.no).join(',') || '-'}</span>,
+  },
+];
