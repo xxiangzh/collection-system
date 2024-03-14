@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="560px"
+    width="580px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
-      label-width="80px"
+      label-width="100px"
       :disabled="updateRow && updateRow.isDetail"
     >
       <template v-slot:form-reduceRuleInfoDTOList>
@@ -77,7 +77,7 @@
                 :value="row.overdueRangeDTOS"
                 :btnStyleObj="{
                   position: 'absolute',
-                  left: '400px',
+                  left: '420px',
                   bottom: '2px',
                 }"
                 @add="handleAdd1(index)"
@@ -107,26 +107,45 @@
                       </el-select>
                     </el-form-item>
                     <el-form-item
-                      label="欠费日期"
-                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueYearRange`"
+                      label="欠费开始日期"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueStartDate`"
                     >
                       <el-date-picker
                         :disabled="!!row1.overdueYearRange"
-                        :value="
-                          row1.overdueStartDate && row1.overdueEndDate ? [row1.overdueStartDate, row1.overdueEndDate] : null
-                        "
-                        @input="
-                          (range) => {
-                            $set(row1, 'overdueStartDate', range && range[0]);
-                            $set(row1, 'overdueEndDate', range && range[1]);
-                            range && (row1.overdueYearRange = null);
-                          }
-                        "
+                        v-model="row1.overdueStartDate"
                         clearable
-                        type="monthrange"
-                        start-placeholder="欠费开始日期"
-                        end-placeholder="欠费结束日期"
+                        type="month"
+                        placeholder="欠费开始日期"
                         value-format="yyyy-MM"
+                        :picker-options="{
+                          disabledDate: (time) => {
+                            return row1.overdueEndDate
+                              ? time.getTime() > new Date(`${row1.overdueEndDate}-01 00:00:00`).getTime()
+                              : false;
+                          },
+                        }"
+                        :style="{ width: '320px' }"
+                      >
+                      </el-date-picker>
+                    </el-form-item>
+                    <el-form-item
+                      label="欠费结束日期"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueEndDate`"
+                    >
+                      <el-date-picker
+                        :disabled="!!row1.overdueYearRange"
+                        v-model="row1.overdueEndDate"
+                        clearable
+                        type="month"
+                        placeholder="欠费结束日期"
+                        value-format="yyyy-MM"
+                        :picker-options="{
+                          disabledDate: (time) => {
+                            return row1.overdueStartDate
+                              ? time.getTime() < new Date(`${row1.overdueStartDate}-01 00:00:00`).getTime()
+                              : false;
+                          },
+                        }"
                         :style="{ width: '320px' }"
                       >
                       </el-date-picker>
@@ -234,7 +253,7 @@
         disableSubmit: false,
         btnStyleObj: {
           position: 'absolute',
-          left: '450px',
+          left: '470px',
           bottom: '-20px',
         },
         listTypeInfo: {
@@ -434,7 +453,7 @@
     }
   }
   .increase-area {
-    margin-left: -80px;
+    margin-left: -100px;
   }
   .percent {
     display: inline-block;
