@@ -64,6 +64,18 @@ export const COLUMNS = [
     },
   },
   {
+    label: '欠费原因',
+    prop: 'overdueReasonText',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '欠费说明',
+    prop: 'overdueDesc',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: `${year-1}年欠费`,
     prop: 'n1',
     minWidth: 100,
