@@ -71,6 +71,7 @@ const urls = Object.assign(
       'debt-reward-reward-setting': 'clear/config/page',
       'charge-data-check-result': 'dataCheckLog/page',
       'receivable-status': 'monitor/page',
+      'config-receivable-template-logo': 'config/logo/list',
     },
     base
   ),

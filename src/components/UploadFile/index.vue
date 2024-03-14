@@ -12,7 +12,7 @@
       :action="action"
       :auto-upload="autoUpload"
       :data="data"
-      multiple
+      :multiple="multiple"
       :before-upload="handleBeforUpload"
       :on-remove="setFileList"
       :on-change="setFileList"
@@ -20,6 +20,7 @@
       :on-error="handleError"
       :on-exceed="handleExceed"
       :file-list="fileList"
+      :show-file-list="showFileList"
     >
       <slot />
       <div v-if="showBtnTip" class="el-upload__tip" slot="tip">注：{{ acceptListMessage }}</div>
@@ -98,6 +99,14 @@
       showBtnTip: {
         type: Boolean,
         default: false,
+      },
+      showFileList: {
+        type: Boolean,
+        default: true,
+      },
+      multiple: {
+        type: Boolean,
+        default: true,
       },
     },
     computed: {

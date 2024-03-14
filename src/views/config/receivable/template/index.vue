@@ -12,6 +12,7 @@
       v-model="dialogPreviewData.show"
       :htmlContent="dialogPreviewData.htmlContent"
     ></dialog-preview>
+    <dialog-logo-manage v-if="dialogLogoManageShow" v-model="dialogLogoManageShow"></dialog-logo-manage>
   </div>
 </template>
 
@@ -22,6 +23,7 @@
   import DialogCreate from './component/DialogCreate.vue';
   import DialogAllot from './component/DialogAllot.vue';
   import DialogPreview from './component/DialogPreview.vue';
+  import DialogLogoManage from './component/DialogLogoManage.vue';
 
   export default {
     name: 'chargeDetail',
@@ -32,6 +34,7 @@
       DialogCreate,
       DialogAllot,
       DialogPreview,
+      DialogLogoManage,
     },
     data() {
       return {
@@ -48,6 +51,7 @@
           htmlContent: '',
         },
         detailVisible: false,
+        dialogLogoManageShow: false,
       };
     },
     methods: {
@@ -82,6 +86,9 @@
               show: true,
               htmlContent: value?.contentHtml,
             };
+            break;
+          case 'logoManage':
+            this.dialogLogoManageShow = true;
             break;
           default:
             break;
