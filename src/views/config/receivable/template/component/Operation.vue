@@ -9,6 +9,7 @@
 <template>
   <div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$emit('action', 'create')">新建</el-button>
+    <el-button type="primary" v-permission="'LOGO_MANAGE'" @click="$emit('action', 'logoManage')">Logo管理</el-button>
   </div>
 </template>
 
