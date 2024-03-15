@@ -93,6 +93,7 @@
     CARPORT_COLUMNS,
     LINK_OBJECT_COLUMN,
     SUB_METER_COLUMN,
+    SUB_METER_NONE_COLUMN,
   } from './constant/columns';
   import { getTableList, productDetailList, feeCategoriesProducts, relation, isRelationProductList } from './service/interactors';
 
@@ -188,6 +189,7 @@
         } else {
           return [
             ...commonColumns,
+            ...SUB_METER_NONE_COLUMN,
             {
               label: '倍率',
               prop: 'magnification',
