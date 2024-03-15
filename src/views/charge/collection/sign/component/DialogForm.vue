@@ -109,6 +109,9 @@
       // 线下银行不需要code
       this.$findItem(this.formData.fieldList, 'bankCode').show = this.updateRow.collectionOrg !== 'OFFLINE_BANK';
       this.$findItem(this.formData.fieldList, 'bankName').show = this.updateRow.collectionOrg === 'OFFLINE_BANK';
+      // 线下银行签约协议号和身份证号为非必填
+      this.$findItem(this.formData.fieldList, 'signCode').required = this.updateRow.collectionOrg !== 'OFFLINE_BANK';
+      this.$findItem(this.formData.fieldList, 'certNo').required = this.updateRow.collectionOrg !== 'OFFLINE_BANK';
       // 修改时，禁用表单一些栏目
       const disabledArr = ['spaceId', 'customerName'];
       for (const item of this.formData.fieldList) {
