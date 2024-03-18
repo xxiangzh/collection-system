@@ -190,8 +190,16 @@
                   value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
                   onChange={(val) => {
                     this.$set(row, 'subMeterIdList', val);
+                    /* 第一次关联仪表默认倍率取getMeterList里对应表的倍率 */
+                    if (row.editStatus) {
+                      if (val && val.length === 1) {
+                        row.magnification = row.subMeterAllList.find((item) => item.id === val[0]).magnification;
+                      } else {
+                        row.magnification = 1;
+                      }
+                    }
                   }}
-                  disabled={row.isDisabled}
+                  disabled={row.isDisabled || !(row.feeRuleId === '4' && row.isEnergy)}
                   placeholder="请选择仪表"
                   size="mini"
                   filterable
@@ -268,6 +276,7 @@
                   controls={false}
                   v-model={row.magnification}
                   style={{ width: '100%' }}
+                  disabled={row.relationType === 'CTR'}
                 ></el-input-number>
               ) : (
                 <span>{row.isEnergy && !hasMultiSubMeter ? row.magnification : '-'}</span>
@@ -299,6 +308,7 @@
                       return row.effectEndDate && time.getTime() > new Date(row.effectEndDate).getTime();
                     },
                   }}
+                  disabled={row.relationType === 'CTR'}
                 />
               ) : (
                 <span>{row.effectStartDate}</span>
@@ -322,6 +332,7 @@
                       return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
                     },
                   }}
+                  disabled={row.relationType === 'CTR'}
                 />
               ) : (
                 <span>{row.effectEndDate}</span>
