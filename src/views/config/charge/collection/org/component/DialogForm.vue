@@ -56,7 +56,7 @@
           collectionDate: '',
           collectionOrg: 'GUANGZHOU_UNION',
           isEnabled: false,
-          collectionTime: '',
+          collectionTime: null,
         },
         formData: {
           ref: null,
