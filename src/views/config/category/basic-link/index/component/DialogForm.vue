@@ -190,12 +190,12 @@
                   value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
                   onChange={(val) => {
                     this.$set(row, 'subMeterIdList', val);
-                    /* 第一次关联仪表默认倍率取getMeterList里对应表的倍率 */
-                    if (row.editStatus) {
+                    /* 关联仪表时无论什么时候选表一个表时都按表的倍率默认写入倍率的框 */
+                    if (row.relationType !== 'CTR') {
                       if (val && val.length === 1) {
                         row.magnification = row.subMeterAllList.find((item) => item.id === val[0]).magnification;
                       } else {
-                        row.magnification = 1;
+                        row.magnification = row.isEnergy ? 1 : '';
                       }
                     }
                   }}
