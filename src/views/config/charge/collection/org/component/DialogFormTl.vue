@@ -89,7 +89,7 @@
           collectionDate: '',
           collectionOrg: 'COMMON_UNION',
           isEnabled: false,
-          collectionTime: '',
+          collectionTime: null,
         },
         formData: {
           ref: null,
