@@ -244,7 +244,7 @@
         );
         this.listTypeInfo.collectionProductList = [
           ...collectionProductList,
-          ...this.updateRow.products.filter((it) => !collectionProductList.find((i) => i.productId === it.productId)),
+          ...(this.updateRow.products?.filter((it) => !collectionProductList.find((i) => i.productId === it.productId)) ?? []),
         ];
       },
     },
