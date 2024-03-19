@@ -138,6 +138,7 @@
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('updates', ['updateData']),
       ...mapActions('saves', ['saveData']),
+      ...mapActions('table', ['getTableData']),
       async handleEvent(evName, value, fromInit) {
         switch (evName) {
           case 'spaceId':
@@ -145,6 +146,9 @@
             this.form.certNo = '';
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
+            this.form.chargeObjectId = sourceId;
+            this.form.chargeObjectType = type;
+            this.form.chargeObjectName = fullName;
             this.form.chargeObjects = [
               {
                 projectId,
@@ -161,6 +165,8 @@
               type: customerType,
             } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
             this.form.certNo = certNo;
+            this.form.customerId = customerId;
+            this.form.customerType = customerType;
             this.form.chargeObjects = [
               {
                 ...this.form.chargeObjects[0],
@@ -225,18 +231,25 @@
                     data: { requestSerialNo },
                   } = await Api.baseApi({}, 'getVerifyCode');
                   this.form.chargeObjects[0].customerName = this.form.customerName;
-                  await this.saveData({
-                    params: {
-                      ...this.form,
-                      requestSerialNo,
-                      // 证件类型默认0，账户类型默认00，验证码随便传
-                      certType: '0',
-                      bankAccountType: '00',
-                      isNeedVerify: false,
-                      verifyCode: '123456',
-                      products,
-                    },
-                  });
+                  const params = {
+                    ...this.form,
+                    requestSerialNo,
+                    // 证件类型默认0，账户类型默认00，验证码随便传
+                    certType: '0',
+                    bankAccountType: '00',
+                    isNeedVerify: false,
+                    verifyCode: '123456',
+                    products,
+                  };
+                  if (this.form.collectionOrg === 'OFFLINE_BANK') {
+                    await Api.baseApi(params, 'saveContract');
+                    this.$message.success('新增成功');
+                    this.getTableData();
+                  } else {
+                    await this.saveData({
+                      params,
+                    });
+                  }
                 }
                 this.$emit('input', false);
               }
@@ -283,6 +296,7 @@
       async getCollectionConfigDetail() {
         const list = [];
         const { data } = (await Api.baseApi({ projectId: this.form?.projectId }, 'collectionConfigDetail')) || { data: [] };
+        data.sort((a, b) => (a.priority > b.priority ? -1 : 1));
         data.forEach(
           ({ collectionOrg, collectionOrgText, isEnabled }) =>
             isEnabled &&
