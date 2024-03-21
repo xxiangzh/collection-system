@@ -1,0 +1,70 @@
+<template>
+  <search-form-prefix
+    ref="search"
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  >
+  </search-form-prefix>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { FIELD_LIST } from '../constant/searchFields';
+  // import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { useProject } from '@/hooks/event/useProject';
+
+  export default {
+    name: 'SearchForm',
+    data() {
+      return {
+        listTypeInfo: {
+          meterTypeList: [
+            // 业务类型：1户表 2缴费 3公区 4分摊
+            { label: '户表', value: 1 },
+            { label: '缴费表', value: 2 },
+            { label: '公区表', value: 3 },
+            { label: '公摊表', value: 4 },
+          ],
+          buildingsList: [],
+        },
+        formData: {
+          ref: null,
+          data: {
+            meterType: 1,
+          },
+          fieldList: FIELD_LIST,
+        },
+      };
+    },
+    async created() {
+      this.getSelect(useProject().projectId);
+      // useDictionary('METTP').then((data) => {
+      //   this.listTypeInfo.meterTypeList = data;
+      // });
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async getSelect(projectId) {
+        const [buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'projectId':
+            this.getSelect(val);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+<style lang="scss" scoped></style>
