@@ -45,7 +45,20 @@ export const COLUMNS = [
     render: (h, { row }) => {
       return <span>{row.disableTime || '-'}</span>;
     },
-  }
+  },
+  {
+    label: '创建人',
+    prop: 'createBy',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '创建时间',
+    width: 180,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.createTime || '-'}</span>;
+    },
+  },
 ];
 
 export const UPDATE_LOGS_COLUMNS = [

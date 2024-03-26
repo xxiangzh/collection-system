@@ -69,7 +69,7 @@
             chargeObjectId,
             chargeObjectType,
           },
-          'record'
+          'taskRecord'
         );
         this.isLoading = false;
         this.tableData = records;

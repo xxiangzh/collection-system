@@ -17,6 +17,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
+      @handleEvent="handleEvent"
       label-width="80px"
     >
       <template v-slot:form-files>
@@ -62,6 +63,9 @@
       :isShowPager="false"
       :maxHeight="580"
     />
+    <div v-if="updateRow.source === 'upload' && formData.data.attachType === 'EMSFACEVENEER'" v-loading="collectionLetterLoading">
+      <el-image v-show="!collectionLetterLoading" :src="collectionLetterUrl" :preview-src-list="[collectionLetterUrl]"></el-image>
+    </div>
     <template v-slot:footer>
       <el-button type="primary" @click="handleClick('save')" :loading="disableSubmit">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -105,6 +109,7 @@
               value: 'attachType',
               type: 'select',
               list: 'typeList',
+              event: 'attachType',
               required: true,
               defaultProps: {
                 label: 'label',
@@ -194,6 +199,8 @@
             },
           },
         ],
+        collectionLetterLoading: false,
+        collectionLetterUrl: '',
       };
     },
     computed: {
@@ -247,6 +254,20 @@
         );
         await this.getTableData();
       },
+      async handleEvent(ev, val) {
+        switch (ev) {
+          case 'attachType':
+            if (this.updateRow.source === 'upload' && val === 'EMSFACEVENEER') {
+              this.collectionLetterLoading = true;
+              const res = await api.baseApi({ id: this.updateRow.id }, 'getUrl');
+              this.collectionLetterUrl = res?.data;
+              this.collectionLetterLoading = false;
+            }
+            break;
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
@@ -260,7 +281,7 @@
                 }
                 this.disableSubmit = true;
                 try {
-                  await api.baseApi(
+                  const res = await api.baseApi(
                     {
                       attachFileName: files[0].name,
                       attachFileUrl: files[0].url,
@@ -270,6 +291,18 @@
                     },
                     this.updateRow.source
                   );
+                  /* 如果是盖章律师函，会返回ocr校验结果。
+                  checkResult  校验结果 true通过 false不通过
+                  如果不通过，会返回错误信息errorVOList */
+                  if (
+                    this.updateRow.source === 'upload' &&
+                    attachType === 'SEALLAWYERLETTER' &&
+                    res?.data?.checkResult === false
+                  ) {
+                    const msg = res.data.errorVOList?.map((item) => item.msg).join(';') || '校验结果不通过';
+                    this.$message.error(msg);
+                    throw new Error(msg);
+                  }
                   this.$message.success('保存成功');
                   this.$emit('input', {
                     value: false,
