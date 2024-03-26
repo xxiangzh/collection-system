@@ -71,7 +71,7 @@ const urls = Object.assign(
       'debt-reward-reward-setting': 'clear/config/page',
       'charge-data-check-result': 'dataCheckLog/page',
       'receivable-status': 'monitor/page',
-      'energy-give-alarm': 'engy/receivable/overview/normal/page',
+      'energy-give-alarm': 'engy/reading/page',
     },
     base
   ),

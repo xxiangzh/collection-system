@@ -58,7 +58,7 @@ export const COLUMNS = [
   {
     label: '本次读数',
     minWidth: 80,
-    prop: 'thisTimeReading',
+    prop: 'currentMonthReading',
     showOverflowTooltip: true,
   },
   {
