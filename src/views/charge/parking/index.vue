@@ -24,6 +24,11 @@
       v-model="dialogReceiptRemarkData.show"
       :updateRow="dialogReceiptRemarkData.data"
     ></dialog-receipt-remark>
+    <dialogReconciliationExport
+      v-if="dialogReconciliationExportData.show"
+      v-model="dialogReconciliationExportData.show"
+      :updateRow="dialogReconciliationExportData.data"
+    ></dialogReconciliationExport>
   </div>
 </template>
 
@@ -105,6 +110,10 @@
           data: {},
         },
         dialogReceiptRemarkData: {
+          show: false,
+          data: {},
+        },
+        dialogReconciliationExportData: {
           show: false,
           data: {},
         },
@@ -246,6 +255,14 @@
             this.dialogReceiptRemarkData = {
               show: true,
               data: value,
+            };
+            break;
+          case 'reconciliationExport':
+            this.dialogReconciliationExportData = {
+              show: true,
+              data: {
+                chargeBusinessTypeList: ['PARK_LOT', 'CAR_CARD', 'PARKING', 'PARK'],
+              },
             };
             break;
           default:

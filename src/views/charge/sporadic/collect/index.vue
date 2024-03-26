@@ -33,6 +33,11 @@
       v-model="dialogReceiptRemarkData.show"
       :updateRow="dialogReceiptRemarkData.data"
     ></dialog-receipt-remark>
+    <dialogReconciliationExport
+      v-if="dialogReconciliationExportData.show"
+      v-model="dialogReconciliationExportData.show"
+      :updateRow="dialogReconciliationExportData.data"
+    ></dialogReconciliationExport>
   </div>
 </template>
 
@@ -93,6 +98,10 @@
           data: {},
         },
         dialogReceiptRemarkData: {
+          show: false,
+          data: {},
+        },
+        dialogReconciliationExportData: {
           show: false,
           data: {},
         },
@@ -203,6 +212,14 @@
             this.dialogReceiptRemarkData = {
               show: true,
               data: row,
+            };
+            break;
+          case 'reconciliationExport':
+            this.dialogReconciliationExportData = {
+              show: true,
+              data: {
+                chargeBusinessTypeList: ['ODD'],
+              },
             };
             break;
           default:
