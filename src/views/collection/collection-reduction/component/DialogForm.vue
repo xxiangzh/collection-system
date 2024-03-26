@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="560px"
+    width="580px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -14,7 +14,7 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
-      label-width="80px"
+      label-width="100px"
       :disabled="updateRow && updateRow.isDetail"
     >
       <template v-slot:form-reduceRuleInfoDTOList>
@@ -73,52 +73,132 @@
                   ></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item
-                label="减免方式"
-                :prop="`reduceRuleInfoDTOList.${index}.reduceThreshold`"
-                :rules="{
-                  required: true,
-                  message: '请输入减免金额/比例',
-                  trigger: 'blur',
+              <add-minus
+                :value="row.overdueRangeDTOS"
+                :btnStyleObj="{
+                  position: 'absolute',
+                  left: '420px',
+                  bottom: '2px',
                 }"
+                @add="handleAdd1(index)"
+                @remove="handleRemove1(index, $event)"
+                :hideBtn="updateRow && updateRow.isDetail"
+                style="width: 400px"
               >
-                <el-select
-                  v-model="row.reduceType"
-                  clearable
-                  placeholder="请选择比例或金额"
-                  :style="{ width: '200px' }"
-                  @change="row.reduceThreshold = undefined"
-                >
-                  <el-option
-                    v-for="item in listTypeInfo.reduceTypeList"
-                    :key="item.value"
-                    :label="item.label"
-                    :value="item.value"
-                  ></el-option>
-                </el-select>
-                <div class="percent" v-if="row.reduceType === 'RATIO' || row.reduceType === 'HIGHEST_RATIO'">
-                  <el-input-number
-                    v-model="row.reduceThreshold"
-                    :controls="false"
-                    :precision="2"
-                    :placeholder="`请输入${row.reduceType === 'RATIO' ? '减免' : '最高减免'}比例`"
-                    :min="0"
-                    :max="100"
-                    :style="{ width: '160px' }"
-                  >
-                  </el-input-number>
-                  <span>%</span>
-                </div>
-                <el-input-number
-                  v-if="row.reduceType === 'AMOUNT'"
-                  v-model="row.reduceThreshold"
-                  :controls="false"
-                  :precision="2"
-                  :min="0"
-                  placeholder="请输入减免金额"
-                  :style="{ width: '160px', 'margin-left': '10px' }"
-                ></el-input-number>
-              </el-form-item>
+                <template v-slot="{ row: row1, index: index1 }">
+                  <div>
+                    <el-form-item
+                      label="年份"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueYearRange`"
+                    >
+                      <el-select
+                        :disabled="!!row1.overdueStartDate || !!row1.overdueEndDate"
+                        v-model="row1.overdueYearRange"
+                        clearable
+                        placeholder="请选择年份"
+                        :style="{ width: '320px' }"
+                      >
+                        <el-option
+                          v-for="item in listTypeInfo.yearRangeList"
+                          :key="item.value"
+                          :label="item.label"
+                          :value="item.value"
+                        ></el-option>
+                      </el-select>
+                    </el-form-item>
+                    <el-form-item
+                      label="欠费开始日期"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueStartDate`"
+                    >
+                      <el-date-picker
+                        :disabled="!!row1.overdueYearRange"
+                        v-model="row1.overdueStartDate"
+                        clearable
+                        type="month"
+                        placeholder="欠费开始日期"
+                        value-format="yyyy-MM"
+                        :picker-options="{
+                          disabledDate: (time) => {
+                            return row1.overdueEndDate
+                              ? time.getTime() > new Date(`${row1.overdueEndDate}-01 00:00:00`).getTime()
+                              : false;
+                          },
+                        }"
+                        :style="{ width: '320px' }"
+                      >
+                      </el-date-picker>
+                    </el-form-item>
+                    <el-form-item
+                      label="欠费结束日期"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.overdueEndDate`"
+                    >
+                      <el-date-picker
+                        :disabled="!!row1.overdueYearRange"
+                        v-model="row1.overdueEndDate"
+                        clearable
+                        type="month"
+                        placeholder="欠费结束日期"
+                        value-format="yyyy-MM"
+                        :picker-options="{
+                          disabledDate: (time) => {
+                            return row1.overdueStartDate
+                              ? time.getTime() < new Date(`${row1.overdueStartDate}-01 00:00:00`).getTime()
+                              : false;
+                          },
+                        }"
+                        :style="{ width: '320px' }"
+                      >
+                      </el-date-picker>
+                    </el-form-item>
+                    <el-form-item
+                      label="减免方式"
+                      :prop="`reduceRuleInfoDTOList.${index}.overdueRangeDTOS.${index1}.reduceThreshold`"
+                      :rules="{
+                        required: true,
+                        message: '请输入减免金额/比例',
+                        trigger: 'blur',
+                      }"
+                    >
+                      <el-select
+                        v-model="row1.reduceType"
+                        clearable
+                        placeholder="请选择比例或金额"
+                        :style="{ width: '155px' }"
+                        @change="row1.reduceThreshold = undefined"
+                      >
+                        <el-option
+                          v-for="item in listTypeInfo.reduceTypeList"
+                          :key="item.value"
+                          :label="item.label"
+                          :value="item.value"
+                        ></el-option>
+                      </el-select>
+                      <div class="percent" v-if="row1.reduceType === 'RATIO' || row1.reduceType === 'HIGHEST_RATIO'">
+                        <el-input-number
+                          v-model="row1.reduceThreshold"
+                          :controls="false"
+                          :precision="2"
+                          :placeholder="`请输入${row1.reduceType === 'RATIO' ? '减免' : '最高减免'}比例`"
+                          :min="0"
+                          :max="100"
+                          :style="{ width: '155px' }"
+                        >
+                        </el-input-number>
+                        <span>%</span>
+                      </div>
+                      <el-input-number
+                        v-if="row1.reduceType === 'AMOUNT'"
+                        v-model="row1.reduceThreshold"
+                        :controls="false"
+                        :precision="2"
+                        :min="0"
+                        placeholder="请输入减免金额"
+                        :style="{ width: '155px', 'margin-left': '10px' }"
+                      ></el-input-number>
+                    </el-form-item>
+                  </div>
+                </template>
+              </add-minus>
             </div>
           </template>
         </add-minus>
@@ -139,10 +219,14 @@
   import { collectionReduceTypes } from '@/enums/commonEnum';
 
   const reduceObj = {
+    overdueRangeDTOS: [
+      {
+        reduceType: '',
+        reduceThreshold: undefined,
+      },
+    ],
     chargeType: '',
     categoryIds: [],
-    reduceType: '',
-    reduceThreshold: undefined,
   };
 
   export default {
@@ -169,8 +253,8 @@
         disableSubmit: false,
         btnStyleObj: {
           position: 'absolute',
-          left: '450px',
-          bottom: '2px',
+          left: '470px',
+          bottom: '-20px',
         },
         listTypeInfo: {
           chargeTypeList: [
@@ -185,6 +269,32 @@
           ],
           categoryTypeList: [],
           reduceTypeList: collectionReduceTypes,
+          yearRangeList: [
+            {
+              label: '1年内',
+              value: '1',
+            },
+            {
+              label: '1年至2年',
+              value: '1-2',
+            },
+            {
+              label: '2年至3年',
+              value: '2-3',
+            },
+            {
+              label: '3年至4年',
+              value: '3-4',
+            },
+            {
+              label: '4年至5年',
+              value: '4-5',
+            },
+            {
+              label: '5年以上',
+              value: '5-N',
+            },
+          ],
         },
         formData: {
           ref: null,
@@ -298,6 +408,15 @@
         this.formData.data.reduceRuleInfoDTOList.splice(index, 1);
         this.categoryIdsChange();
       },
+      handleAdd1(index) {
+        this.formData.data.reduceRuleInfoDTOList[index].overdueRangeDTOS.push({
+          reduceType: '',
+          reduceThreshold: undefined,
+        });
+      },
+      handleRemove1(index, index1) {
+        this.formData.data.reduceRuleInfoDTOList[index].overdueRangeDTOS.splice(index1, 1);
+      },
       categoryIdsChange() {
         let arr = [];
         this.formData.data.reduceRuleInfoDTOList.forEach((i) => {
@@ -313,6 +432,16 @@
     .el-select {
       width: 370px;
     }
+    .increase-area > div > .add-minus--item {
+      padding-top: 18px;
+      border-top: 1px solid #eee;
+    }
+    .add-minus > div:last-child .add-minus--item {
+      margin-bottom: 18px !important;
+    }
+    .add-minus > div:last-child > .add-minus--item {
+      margin-bottom: 0px !important;
+    }
     .add-minus--item .el-form-item {
       margin-bottom: 18px;
     }
@@ -324,7 +453,7 @@
     }
   }
   .increase-area {
-    margin-left: -80px;
+    margin-left: -100px;
   }
   .percent {
     display: inline-block;
