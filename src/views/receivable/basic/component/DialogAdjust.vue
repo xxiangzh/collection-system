@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     @close="handleClick('cancel')"
-    title="调整"
+    :title="dialogTitle"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -120,6 +120,7 @@
               },
               el: {
                 clearable: false,
+                disabled: true,
               },
             },
           ],
@@ -324,10 +325,15 @@
         tableLoading: false,
       };
     },
+    computed: {
+      dialogTitle() {
+        return `${this.listTypeInfo.feeTypeList.find((item) => item.value === this.updateRow.feeType)?.label || ''}调整`;
+      },
+    },
     created() {
       this.$nextTick(async () => {
         this.dialogVisible = true;
-        this.formData.data = { ...this.updateRow, feeType: 1 };
+        this.formData.data = { ...this.updateRow };
         this.getTableData();
       });
     },

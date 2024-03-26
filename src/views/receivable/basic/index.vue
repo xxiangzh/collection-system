@@ -226,8 +226,12 @@
             this.uData = { ...useProject(), ...currentRow };
             this.dialogBillNewShow = true;
             break;
-          case 'adjust':
-            this.uData = { ...useProject(), ...row };
+          case 'basicAdjust':
+            this.uData = { ...useProject(), ...row, feeType: 1 };
+            this.dialogAdjustShow = true;
+            break;
+          case 'penalAdjust':
+            this.uData = { ...useProject(), ...row, feeType: 2 };
             this.dialogAdjustShow = true;
             break;
           default:
