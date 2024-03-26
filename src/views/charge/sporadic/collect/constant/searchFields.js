@@ -198,4 +198,12 @@ export const FIELD_DIALOG_LIST = [
       controls: false,
     },
   },
+  {
+    label: '收据摘要',
+    value: 'receiptRemark',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
 ];

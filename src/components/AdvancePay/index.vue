@@ -130,6 +130,14 @@
           />
         </el-form-item>
       </div>
+      <el-form-item label="收据摘要" class="mt-20">
+        <el-input
+          :value="form.receiptRemark"
+          @input="(val) => $set(form, 'receiptRemark', val)"
+          placeholder="请输入收据摘要"
+          clearable
+        />
+      </el-form-item>
     </el-form>
     <span slot="footer" class="dialog-footer">
       <div class="flex-between">

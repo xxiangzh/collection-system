@@ -64,7 +64,6 @@
   import DialogMark from './component/DialogMark.vue';
   import { fetch } from './service/interactors';
   import DialogReceiptPreview from './component/DialogReceiptPreview.vue';
-  import DialogReceiptRemark from './component/DialogReceiptRemark.vue';
 
   export default {
     name: 'chargeDetail',
@@ -97,7 +96,6 @@
       DialogCancelBefore,
       DialogMark,
       DialogReceiptPreview,
-      DialogReceiptRemark,
     },
     data() {
       return {

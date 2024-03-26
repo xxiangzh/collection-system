@@ -107,6 +107,7 @@
             chargeChannel: this.form.chargeChannel,
             productList: this.form.productList, // 减免本月违约金收费项
             isAnnualPayment: this.form.isAnnualPayment, // 是否年缴费
+            receiptRemark: this.form.receiptRemark, // 收据摘要
           },
           'basicAdvancePay'
         );

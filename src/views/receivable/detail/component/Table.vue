@@ -16,6 +16,7 @@
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
       :max-height="tableHeight"
+      @sort-change="sortChange"
     />
   </div>
 </template>
@@ -80,6 +81,15 @@
       // ...mapActions('statistics', ['getStatisticData']),
       getTableList() {
         this?.showType === 'dialog' ? this.tPageChange() : this.getTableData();
+      },
+      sortChange({ order }) {
+        const _OBJ = {
+          ascending: 0,
+          descending: 1,
+          null: '',
+        };
+        this.params.orderBy = _OBJ[order];
+        this.getTableData();
       },
     },
   };

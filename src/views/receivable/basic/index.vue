@@ -14,6 +14,8 @@
     <!-- 生成应收 -->
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData" />
     <!-- 批量生成应收 -->
+    <DialogBatchRec v-if="dialogBatchRecData.show" v-model="dialogBatchRecData.show" :dialogData="dialogBatchRecData" />
+    <!-- 批量打印当月通知单 -->
     <dialog-batch v-if="dialogBatchShow" v-model="dialogBatchShow" :update-row="uData" />
     <!-- 批量反冲 -->
     <dialog-recoil v-if="dialogBatchData.show" v-model="dialogBatchData.show" :dialogData="dialogBatchData" />
@@ -29,6 +31,7 @@
     <!-- 收款记录 -->
     <DialogRecRecord v-if="dialogRecRecord.show" v-model="dialogRecRecord.show" :dialogData="dialogRecRecord" />
     <DialogBillNew v-if="dialogBillNewShow" v-model="dialogBillNewShow" :update-row="uData" />
+    <DialogAdjust v-if="dialogAdjustShow" v-model="dialogAdjustShow" :update-row="uData" />
   </div>
 </template>
 
@@ -49,6 +52,8 @@
   import DialogBeforehandRec from './component/DialogBeforehandRec.vue';
   import DialogRecRecord from './component/DialogRecRecord.vue';
   import DialogBillNew from './component/DialogBillNew/index.vue';
+  import DialogBatchRec from './component/DialogBatchRec.vue';
+  import DialogAdjust from './component/DialogAdjust.vue';
 
   // import DialogForm from './component/DialogForm.vue';
 
@@ -69,10 +74,12 @@
       DialogRecRecord,
       pageOperation,
       DialogBillNew,
+      DialogBatchRec,
+      DialogAdjust,
     },
     data() {
       const dialogOBJ = {};
-      ['previewData', 'dialogDetailData', 'dialogBatchData', 'dialogRecRecord'].forEach((item) => {
+      ['previewData', 'dialogDetailData', 'dialogBatchData', 'dialogRecRecord', 'dialogBatchRecData'].forEach((item) => {
         dialogOBJ[item] = {
           show: false,
           title: '',
@@ -92,6 +99,7 @@
         dialogBeforehandRecShow: false,
         dialogMergePrintShow: false,
         dialogBillNewShow: false,
+        dialogAdjustShow: false,
         uData: null,
       };
     },
@@ -138,7 +146,6 @@
             this.uData = { ...row, dialogAction: action, projectId: useProject().projectId };
             this.dialogGenRecShow = true;
             break;
-          case 'batchGenRec': // 批量生成应收
           case 'batchPrint':
           case 'handleRec':
             this.uData = { ...row, dialogAction: action, searchFormData: this.$refs.search.formData.data };
@@ -160,6 +167,16 @@
               },
               show: true,
               title: '批量反冲',
+            };
+            break;
+          case 'batchGenRec': // 批量生成应收
+            this.dialogBatchRecData = {
+              ...this.dialogBatchRecData,
+              data: {
+                ...useProject(),
+              },
+              show: true,
+              title: '批量生成应收',
             };
             break;
           // case 'SMSPush':
@@ -208,6 +225,14 @@
             }
             this.uData = { ...useProject(), ...currentRow };
             this.dialogBillNewShow = true;
+            break;
+          case 'basicAdjust':
+            this.uData = { ...useProject(), ...row, feeType: 1 };
+            this.dialogAdjustShow = true;
+            break;
+          case 'penalAdjust':
+            this.uData = { ...useProject(), ...row, feeType: 2 };
+            this.dialogAdjustShow = true;
             break;
           default:
             break;

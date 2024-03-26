@@ -168,6 +168,12 @@ export default {
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
     {
+      label: '收据摘要',
+      minWidth: '120px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.receiptRemark ?? '-'}</span>,
+    },
+    {
       label: '操作',
       minWidth: 220,
       fixed: 'right',
@@ -246,6 +252,11 @@ export default {
               on-click={() => vm.$emit('action', 'refundInvoicing', row)}
             >
               查看退款收据
+            </el-button>
+          ),
+          receiptRemarkBtn: (
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'receiptRemark', row)}>
+              收据摘要
             </el-button>
           ),
           log: (

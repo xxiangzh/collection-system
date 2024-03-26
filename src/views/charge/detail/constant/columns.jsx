@@ -27,13 +27,15 @@ export default {
       prop: 'chargeObjectName',
       minWidth: '120px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+      sortable: 'custom',
       showOverflowTooltip: true,
     },
     {
       label: '楼栋单元/车场',
       prop: 'buildingName',
-      minWidth: '120px',
+      minWidth: '140px',
       render: (h, { row }) => <span>{row.buildingName ?? '-'}</span>,
+      sortable: 'custom',
       showOverflowTooltip: true,
     },
     {
