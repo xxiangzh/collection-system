@@ -204,9 +204,14 @@
                     补生成应收
                   </el-button>
                 ),
-                adjust: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'adjust', row)}>
-                    调整
+                basicAdjust: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'basicAdjust', row)}>
+                    基本费调整
+                  </el-button>
+                ),
+                penalAdjust: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'penalAdjust', row)}>
+                    违约金调整
                   </el-button>
                 ),
               };
