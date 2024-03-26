@@ -260,3 +260,11 @@ export async function adjustMeter(params) {
   const { data } = await Api.baseApi(params, 'adjustMeter');
   return data;
 }
+
+// 读数调整
+export async function readingRef(params) {
+  const { data } = await Api.baseApi(params, 'readingRef');
+  Message.success('引用成功');
+  await store.dispatch(`table/getTableData`);
+  return data;
+}
