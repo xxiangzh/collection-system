@@ -70,14 +70,15 @@
     watch: {
       'form.payChannel': {
         handler(val) {
-          const _p = ['accountNo', 'userName', 'password'];
-          const _s = ['merchantNo'];
+          const showMap = {
+            accountNo: ['PAY_PING_PLUS_PLUS'],
+            userName: ['PAY_PING_PLUS_PLUS', 'PAY_COMM_UNION'],
+            password: ['PAY_PING_PLUS_PLUS', 'PAY_COMM_UNION'],
+            merchantNo: ['PAY_SUIXINGFU', 'PAY_COMM_UNION'],
+          };
           this.formData.fieldList.forEach((i) => {
-            if (_p.includes(i.value)) {
-              i.show = val === 'PAY_PING_PLUS_PLUS';
-            }
-            if (_s.includes(i.value)) {
-              i.show = val === 'PAY_SUIXINGFU';
+            if (Object.prototype.hasOwnProperty.call(showMap, i.value)) {
+              i.show = showMap[i.value].includes(val);
             }
           });
         },
