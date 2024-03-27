@@ -113,14 +113,14 @@
         async handler(val) {
           if (val) {
             this.disabledMonth = [];
-            const usedProject = this.tableData
-              .reduce((acc, cur) => {
-                const arr = acc.concat(cur.projectInfos ?? []);
-                return arr;
-              }, [])
-              .map((item) => item?.projectId);
+            // const usedProject = this.tableData
+            //   .reduce((acc, cur) => {
+            //     const arr = acc.concat(cur.projectInfos ?? []);
+            //     return arr;
+            //   }, [])
+            //   .map((item) => item?.projectId);
             this.transferData = Object.values(this.projectList)
-              .filter((project) => !usedProject.includes(project.value))
+              // .filter((project) => !usedProject.includes(project.value))
               .map((item) => {
                 return {
                   key: item.value,
@@ -132,13 +132,13 @@
               if (this.dialogData.data.projectInfos) {
                 this.transferData = [
                   ...this.transferData,
-                  ...this.dialogData.data.projectInfos.map((item) => {
-                    return {
-                      key: item.projectId,
-                      label: item.projectName,
-                      disabled: !this.projectList[item.projectId],
-                    };
-                  }),
+                  // ...this.dialogData.data.projectInfos.map((item) => {
+                  //   return {
+                  //     key: item.projectId,
+                  //     label: item.projectName,
+                  //     disabled: !this.projectList[item.projectId],
+                  //   };
+                  // }),
                 ];
                 this.transferSelectData = this.dialogData.data.projectInfos.map((item) => item.projectId);
               }

@@ -388,10 +388,13 @@
                   : await getSubMeterList(this.form);
               this.form.meterList = await Promise.all(
                 meterList.map(async (i) => {
-                  const amount = this.updateRow.type === 'create' ? undefined : await calProductAmount({ ...this.form, ...i });
+                  // 新建时，田丁能耗那里抄表有记录会把读数返回，然后显示返回的本期读数和用量
+                  const hasReading = i.currentPeriodReading > 0 && i.currentPeriodUsage > 0;
+                  const amount =
+                    this.updateRow.type === 'create' && !hasReading ? undefined : await calProductAmount({ ...this.form, ...i });
                   return {
                     ...i,
-                    currentPeriodReading: this.updateRow.type === 'create' ? undefined : i.currentPeriodReading,
+                    currentPeriodReading: this.updateRow.type === 'create' && !hasReading ? undefined : i.currentPeriodReading,
                     amount,
                     receivableAmount: amount,
                   };

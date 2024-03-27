@@ -9,7 +9,7 @@
     top="30px"
   >
     <div style="display: flex">
-      <div style="margin-right: 20px; width: 310px">
+      <div style="margin-right: 20px; width: 310px" v-if="!household">
         <elm-form
           :ref-obj.sync="formData.ref"
           :data="formData.data"
@@ -66,6 +66,36 @@
       <div style="flex: 1; overflow: hidden">
         <el-form ref="form" :model="form" label-width="70px" label-position="left">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
+            <template v-if="household">
+              <el-form-item label="楼栋单元" label-width="80px" required class="mr-20">
+                <el-select v-model="formData.data.buildingId" @change="buildingIdChange" style="width: 220px">
+                  <el-option
+                    v-for="item in listTypeInfo.buildingsList"
+                    :label="item.label"
+                    :value="item.value"
+                    :key="item.value"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="房间号" required class="mr-20">
+                <el-select
+                  :value="query.spaceIdList && query.spaceIdList[0]"
+                  @input="
+                    (val) => {
+                      query.spaceIdList = val ? [val] : [];
+                    }
+                  "
+                  style="width: 220px"
+                >
+                  <el-option
+                    v-for="item in listTypeInfo.roomNoList"
+                    :label="item.roomNo"
+                    :value="item.id"
+                    :key="item.id"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+            </template>
             <el-form-item label="收费项" label-width="55px">
               <el-cascader
                 v-model="query.productIdList"
@@ -156,6 +186,11 @@
         type: Boolean,
         default: false,
       },
+      // 是否按户
+      household: {
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       VxeTableTemplate,
@@ -184,6 +219,7 @@
         listTypeInfo: {
           buildingsList: [],
           customerTypeList: CUSTOMER_TYPE_LIST,
+          roomNoList: [],
         },
         formData: {
           ref: null,
@@ -232,6 +268,12 @@
     watch: {
       query: {
         handler(val) {
+          if (this.household) {
+            if (val?.spaceIdList?.length > 0) {
+              this.$emit('getRightTable', val);
+            }
+            return;
+          }
           const isGet = this.isGetRightTable && this.query[`${this.formData.data.customerType}IdList`].length !== 0;
           this.$emit('getRightTable', isGet ? val : false, this.leftTable.selectionRows, this.formData.data.customerType);
           this.isGetRightTable = true;
@@ -380,8 +422,29 @@
           this.handleSelectionChange([]);
         }
       },
+      async buildingIdChange() {
+        this.query.spaceIdList = [];
+        const { data } = await Api.fetch(
+          {
+            buildingId: this.formData.data.buildingId,
+            isExcludeParkLot: true,
+            isCancel: false,
+            chargeObjectType: '',
+            projectId: useProject().projectId,
+          },
+          'chargeObjList'
+        );
+        this.listTypeInfo.roomNoList =
+          data.map((i) => ({
+            rowKey: i.id,
+            ...i,
+          })) || [];
+      },
     },
     created() {
+      if (this.household) {
+        this.formData.data.customerType = 'space';
+      }
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.leftDataInit();

@@ -56,7 +56,7 @@
     isRelationProductTable,
     relationDelete,
     editStartTime,
-    getSubMeter,
+    getMeterList,
   } from '../service/interactors.js';
   import api from '../service/api';
 
@@ -181,7 +181,7 @@
             },
           },
           {
-            label: '分表',
+            label: '仪表',
             prop: 'subMeterIdList',
             width: 170,
             render: (h, { row }) => {
@@ -190,19 +190,27 @@
                   value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
                   onChange={(val) => {
                     this.$set(row, 'subMeterIdList', val);
+                    /* 关联仪表时无论什么时候选表一个表时都按表的倍率默认写入倍率的框 */
+                    if (row.relationType !== 'CTR') {
+                      if (val && val.length === 1) {
+                        row.magnification = row.subMeterAllList.find((item) => item.id === val[0]).magnification;
+                      } else {
+                        row.magnification = row.isEnergy ? 1 : '';
+                      }
+                    }
                   }}
-                  disabled={row.isDisabled}
-                  placeholder="请选择分表"
+                  disabled={row.isDisabled || !(row.feeRuleId === '4' && row.isEnergy)}
+                  placeholder="请选择仪表"
                   size="mini"
                   filterable
                   multiple
                 >
                   {row.subMeterAllList?.map((item) => {
-                    return <el-option key={item.id} label={item.no} value={item.id}></el-option>;
+                    return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
                   })}
                 </el-select>
               ) : (
-                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
+                <span>{row.subMeterList?.map((_) => _.name).join(',') || '-'}</span>
               );
             },
           },
@@ -233,10 +241,35 @@
             render: (h, { row }) => <span>{(row.isLadderPrice ? `${row.priceString}` : `${row.price}`) || '-'}</span>,
           },
           {
+            label: '仪表号',
+            prop: 'subMeterNoList',
+            width: 170,
+            render: (h, { row }) => {
+              return row.editStatus || row.editMagnificationStatus ? (
+                <span>
+                  {row.subMeterIdList?.map((item) => row.subMeterAllList?.find(({ id }) => item === id)?.no).join(',') || '-'}
+                </span>
+              ) : (
+                <span>{row.subMeterList?.map((_) => _.no).join(',') || '-'}</span>
+              );
+            },
+          },
+          {
+            label: '仪表类型',
+            prop: 'subMeterTypeList',
+            width: 80,
+            render: (h, { row }) => {
+              const length = (row.editStatus || row.editMagnificationStatus ? row.subMeterIdList : row.subMeterList)?.length;
+              return <span>{length > 0 ? (length > 1 ? '分表' : '户表') : '-'}</span>;
+            },
+          },
+          {
             label: '倍率',
             prop: 'magnification',
             render: (h, { row }) => {
-              const hasMultiSubMeter = (row.subMeterIdList ?? row.subMeterList ?? []).length > 1;
+              const subMeterLength = (row.subMeterIdList ?? row.subMeterList ?? []).length;
+              const hasMultiSubMeter = subMeterLength > 1;
+              const hasSubMeter = subMeterLength > 0;
               return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) &&
                 !row.subMeterNo &&
                 !hasMultiSubMeter ? (
@@ -245,6 +278,7 @@
                   controls={false}
                   v-model={row.magnification}
                   style={{ width: '100%' }}
+                  disabled={row.relationType === 'CTR' || hasSubMeter}
                 ></el-input-number>
               ) : (
                 <span>{row.isEnergy && !hasMultiSubMeter ? row.magnification : '-'}</span>
@@ -276,6 +310,7 @@
                       return row.effectEndDate && time.getTime() > new Date(row.effectEndDate).getTime();
                     },
                   }}
+                  disabled={row.relationType === 'CTR'}
                 />
               ) : (
                 <span>{row.effectStartDate}</span>
@@ -299,6 +334,7 @@
                       return row.effectStartDate && time.getTime() < new Date(row.effectStartDate).getTime();
                     },
                   }}
+                  disabled={row.relationType === 'CTR'}
                 />
               ) : (
                 <span>{row.effectEndDate}</span>
@@ -333,7 +369,12 @@
                             this.$set(
                               row,
                               'subMeterAllList',
-                              await getSubMeter({ ...this.form, productId: row.productId, meterType: row.meterType })
+                              await getMeterList({ ...this.form, productId: row.productId, meterType: row.meterType })
+                            );
+                            this.$set(
+                              row,
+                              'subMeterIdList',
+                              row.subMeterList?.map((_) => _.id)
                             );
                             this.$set(row, 'editMagnificationStatus', true);
                           }}
@@ -485,7 +526,7 @@
         this.$set(this.tableData, this.tableData.length - 1, {
           ...row,
           ...detail,
-          subMeterAllList: await getSubMeter({ ...this.form, productId: row.productId, meterType: detail.meterType }),
+          subMeterAllList: await getMeterList({ ...this.form, productId: row.productId, meterType: detail.meterType }),
         });
       },
       // 添加一行

@@ -12,8 +12,11 @@
                   @click.stop.prevent
                   style="display: flex; justify-content: center; align-items: center"
                 >
+                  <el-button type="text" @click="$emit('action', 'history', row)">历史记录</el-button>
+                  <el-divider direction="vertical" />
                   <span style="margin-right: 10px">{{ row.isEnabled ? '启用' : '禁用' }}</span>
-                  <el-switch v-model="row.isEnabled" @change="(val) => $emit('action', 'enable', row, val)" style="zoom: 0.9" />
+                  <span v-show="false">测试</span>
+                  <el-switch :value="row.isEnabled" @input="(val) => $emit('action', 'enable', row, val)" style="zoom: 0.9" />
                 </div>
                 <el-divider direction="vertical" />
                 <i
@@ -27,14 +30,7 @@
             </div>
           </template>
           <div style="padding: 15px 15px 0 15px">
-            <div style="display: flex">
-              <div class="tableTitle">自动月结时间</div>
-              <elm-table border :columns="columns" :data="[row]" style="flex: 1" />
-            </div>
-            <div class="projectTitle">适用物业项目</div>
-            <div style="display: flex; flex-wrap: wrap">
-              <div class="projectItem" v-for="item in row.projectInfos" :key="item.id">{{ item.projectName }}</div>
-            </div>
+            <month-item :row="row"></month-item>
           </div>
         </el-collapse-item>
       </el-collapse>
@@ -44,10 +40,11 @@
 
 <script lang="jsx">
   import { mapState } from 'vuex';
-  import { COLUMNS } from '../constant/columns';
+  import MonthItem from './MonthItem.vue';
 
   export default {
     name: 'PageTable',
+    components: { MonthItem },
     computed: {
       ...mapState({
         tableData: (state) => state.table.tableData,
@@ -57,7 +54,6 @@
     data() {
       return {
         activeNames: [],
-        columns: COLUMNS,
       };
     },
     watch: {
@@ -99,30 +95,5 @@
       font-weight: normal;
       color: #5d5f64;
     }
-  }
-  .projectTitle {
-    font-size: 16px;
-    font-weight: bold;
-    color: $--color-text-primary;
-    margin: 10px 0;
-  }
-  .projectItem {
-    padding: 4px 15px;
-    background: #f3f4f6;
-    color: $--color-text-primary;
-    font-size: 14px;
-    margin: 0 10px 10px 0;
-  }
-  .tableTitle {
-    font-size: 16px;
-    font-weight: bold;
-    color: $--color-text-primary;
-    white-space: nowrap;
-    padding: 0 22px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid #ebeef5;
-    border-right: none;
   }
 </style>

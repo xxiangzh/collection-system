@@ -69,6 +69,24 @@ export async function getSubMeter(params) {
 }
 
 /**
+ * 获取仪表数据
+ * @id 子类型id
+ */
+export async function getMeterList(params) {
+  const { data } = await Api.baseApi(
+    {
+      chargeObjectId: params.chargeObjectId,
+      chargeObjectType: params.chargeObjectType,
+      productId: params.productId,
+      projectId: useProject().projectId,
+      meterType: params.meterType,
+    },
+    'getMeterList'
+  );
+  return data;
+}
+
+/**
  * 关联
  * @chargeObjectId 关联对象id
  * @chargeObjectType 关联对象类型

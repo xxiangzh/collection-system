@@ -12,21 +12,29 @@
     </div>
     <page-table @action="handleEvent" />
     <dialog-form @action="handleEvent" :dialogData="dialogFormData" />
+    <no-edit-table v-if="dialogHistoryData.show" v-model="dialogHistoryData.show" :dialogData="dialogHistoryData"></no-edit-table>
+    <dialog-history-detail
+      v-if="dialogHistoryDetailData.show"
+      v-model="dialogHistoryDetailData.show"
+      :updateRow="dialogHistoryDetailData.data"
+    ></dialog-history-detail>
   </div>
 </template>
 
-<script>
+<script lang="jsx">
   import { mapActions } from 'vuex';
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import DialogForm from './component/DialogForm.vue';
   import { OR } from '@/enums/commonEnum';
+  import DialogHistoryDetail from './component/DialogHistoryDetail.vue';
 
   export default {
     components: {
       pageTable,
       pageOperation,
       DialogForm,
+      DialogHistoryDetail,
     },
     data() {
       return {
@@ -34,6 +42,14 @@
           show: false,
           title: '',
           type: '',
+          data: {},
+        },
+        dialogHistoryData: {
+          show: false,
+          data: {},
+        },
+        dialogHistoryDetailData: {
+          show: false,
           data: {},
         },
         listTypeInfo: {
@@ -95,6 +111,55 @@
             break;
           case 'enable':
             this.enableData({ params: { id: value.id, isEnabled: val } });
+            break;
+          case 'history':
+            this.dialogHistoryData = {
+              show: true,
+              title: '历史记录',
+              params: {
+                ...value,
+              },
+              showPagination: false,
+              typeName: 'monthclose-history-version',
+              columns: [
+                {
+                  label: '版本号',
+                  prop: 'templateVersion',
+                  minWidth: 150,
+                  showOverflowTooltip: true,
+                  render: (h, { row }) => {
+                    return (
+                      <el-button
+                        type="text"
+                        onClick={() => {
+                          this.handleEvent('historyDetail', row);
+                        }}
+                      >
+                        {row.templateVersion}
+                      </el-button>
+                    );
+                  },
+                },
+                {
+                  label: '日期',
+                  prop: 'createTime',
+                  minWidth: 150,
+                  showOverflowTooltip: true,
+                },
+                {
+                  label: '修改用户',
+                  prop: 'createBy',
+                  minWidth: 150,
+                  showOverflowTooltip: true,
+                },
+              ],
+            };
+            break;
+          case 'historyDetail':
+            this.dialogHistoryDetailData = {
+              show: true,
+              data: { ...value },
+            };
             break;
           default:
             break;
