@@ -33,6 +33,7 @@
           ref: null,
           data: {
             meterType: 1,
+            buildingId: null,
           },
           fieldList: FIELD_LIST,
         },
@@ -59,6 +60,9 @@
         switch (ev) {
           case 'projectId':
             this.getSelect(val);
+            break;
+          case 'buildingId':
+            this.formData.data.buildingId = val || null;
             break;
           default:
             break;

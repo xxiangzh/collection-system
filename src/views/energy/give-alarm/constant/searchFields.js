@@ -22,6 +22,7 @@ export const FIELD_LIST = [
     label: '楼栋单元',
     value: 'buildingId',
     type: 'select',
+    event: 'buildingId',
     list: 'buildingsList',
     hidden: true,
     defaultProps: {
