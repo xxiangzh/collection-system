@@ -29,7 +29,7 @@
   import DialogMoreMeter from './component/DialogMoreMeter.vue';
   import DialogEditReading from './component/DialogEditReading.vue';
   import Import from './import.vue';
-  import { getRecFun } from './service/interactors';
+  import { getRecFun, readingRef } from './service/interactors';
 
   export default {
     components: {
@@ -93,6 +93,13 @@
             this.exportFile({
               ...data,
               exportSearchCondition: params,
+            });
+            break;
+          case 'readingRef':
+            await readingRef({
+              productId: params.productId,
+              projectId: params.projectId,
+              receivableMonth: params.receivableMonth,
             });
             break;
           default:

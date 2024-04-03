@@ -24,6 +24,7 @@ const urls = {
   getPriorPeriodReading: 'meter/house/reading/getPriorPeriodReading',
   getRec: 'receivable/meterReading-create',
   adjustMeter: 'meter/house/reading/updateV2',
+  readingRef: 'meter/house/reading/ref',
 };
 
 export default {

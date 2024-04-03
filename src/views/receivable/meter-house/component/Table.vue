@@ -15,6 +15,7 @@
         <el-button v-permission="'IMPORT'">导入</el-button>
       </el-upload>
       <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
+      <el-button @click="() => handleAction('readingRef')" v-permission="'READING_REF'" v-if="status === '4'">引用</el-button>
     </div>
     <div class="table" v-loading="isLoading">
       <elm-table

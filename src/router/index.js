@@ -10,6 +10,7 @@ import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
+import energy from './modules/energy';
 
 Vue.use(VueRouter);
 // 路由导航冗余报错（路由重复）
@@ -39,6 +40,7 @@ const defaultRoute = {
     ...collection,
     ...errorPage,
     ...debtReward,
+    ...energy,
   ],
 };
 

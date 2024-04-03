@@ -72,6 +72,7 @@ const urls = Object.assign(
       'charge-data-check-result': 'dataCheckLog/page',
       'receivable-status': 'monitor/page',
       'config-receivable-template-logo': 'config/logo/list',
+      'energy-give-alarm': 'engy/reading/page',
     },
     base
   ),
