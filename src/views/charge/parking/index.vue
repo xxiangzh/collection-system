@@ -24,6 +24,11 @@
       v-model="dialogReceiptRemarkData.show"
       :updateRow="dialogReceiptRemarkData.data"
     ></dialog-receipt-remark>
+    <dialog-receipt-preview
+      v-if="receiptPreviewData.show"
+      v-model="receiptPreviewData.show"
+      :dialogData="receiptPreviewData"
+    ></dialog-receipt-preview>
   </div>
 </template>
 
@@ -43,6 +48,7 @@
   import DialogRed from '../detail/component/DialogRed.vue';
   import DialogTotalRefund from './component/DialogTotalRefund.vue';
   import { useProject } from '@/hooks/event/useProject';
+  import DialogReceiptPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
 
   export default {
     name: 'chargeDetail',
@@ -60,6 +66,7 @@
       DialogRefundPreview,
       DialogRed,
       DialogTotalRefund,
+      DialogReceiptPreview,
     },
     data() {
       return {
@@ -105,6 +112,10 @@
           data: {},
         },
         dialogReceiptRemarkData: {
+          show: false,
+          data: {},
+        },
+        receiptPreviewData: {
           show: false,
           data: {},
         },
@@ -246,6 +257,16 @@
             this.dialogReceiptRemarkData = {
               show: true,
               data: value,
+            };
+            break;
+          case 'receiptPreview':
+            this.receiptPreviewData = {
+              show: true,
+              title: '收据',
+              data: {
+                no: value?.receiptNo,
+                type: 'RECEIPT',
+              },
             };
             break;
           default:
