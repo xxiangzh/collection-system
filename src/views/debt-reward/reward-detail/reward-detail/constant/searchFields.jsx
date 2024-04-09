@@ -73,4 +73,22 @@ export const FIELD_LIST = [
     },
     show: false,
   },
+  {
+    label: '分润方案名称',
+    value: 'clearName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收款单号',
+    value: 'receiptNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];
