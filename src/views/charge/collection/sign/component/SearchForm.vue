@@ -12,6 +12,7 @@
       return {
         listTypeInfo: {
           contractStatusList: [],
+          collectionOrgList: [],
         },
         formData: {
           ref: null,
@@ -43,6 +44,21 @@
               value: 'contractStatus',
               type: 'select',
               list: 'contractStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+              },
+            },
+            {
+              label: '托收机构',
+              value: 'collectionOrg',
+              type: 'select',
+              list: 'collectionOrgList',
               hidden: true,
               defaultProps: {
                 label: 'label',

@@ -23,6 +23,7 @@ const urls = Object.assign(
       'reward-detail-revoke': 'clear-debts-detail/revokelog', // 分润明细作废日志
       'defendant-detail': 'clear-defendant-detail/log', // 涉诉客户日志
       'debt-reward-reward-setting': 'clear/config/log', // 分润设置日志
+      'monthclose-history-version': 'config/charge/monthclose/historyVersion',
     },
     base
   ),
