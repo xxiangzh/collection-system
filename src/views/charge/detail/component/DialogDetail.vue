@@ -11,6 +11,7 @@
     >
       <div class="table-container reset-style">
         <elm-table
+          ref="table"
           class="mb-10"
           v-loading="isLoading"
           border
@@ -68,6 +69,12 @@
           };
         });
         this.tableData = Object.values(_tableDataObj);
+        if (this.tableData.length > 0) {
+          this.$nextTick(() => {
+            this.currentRow = this.tableData[0];
+            console.log(this.$refs.table.$refs.elmTable.setCurrentRow(this.currentRow));
+          });
+        }
       } finally {
         this.isLoading = false;
       }
