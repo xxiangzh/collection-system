@@ -152,6 +152,19 @@
               },
               show: true,
               title: '批量调整',
+              type: 'batch',
+            };
+            break;
+          case 'householdReduce':
+            this.dialogBatchData = {
+              ...this.dialogBatchData,
+              data: {
+                feeTypeLabel: '违约金',
+                ...useProject(),
+              },
+              show: true,
+              title: '按户调整',
+              type: 'household',
             };
             break;
           case 'checked':

@@ -9,6 +9,7 @@ const urls = {
   cancel: 'chr/collectioncontract/removeHouse',
   getVerifyCode: 'chr/charge/verify/getVerifyCode',
   collectionProductList: 'fee/product/relation/product/list/collection',
+  saveContract: 'chr/collectioncontract/saveContract',
 };
 
 export default {

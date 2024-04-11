@@ -48,6 +48,11 @@
       v-model="dialogReceiptRemarkData.show"
       :updateRow="dialogReceiptRemarkData.data"
     ></dialog-receipt-remark>
+    <dialogReconciliationExport
+      v-if="dialogReconciliationExportData.show"
+      v-model="dialogReconciliationExportData.show"
+      :updateRow="dialogReconciliationExportData.data"
+    ></dialogReconciliationExport>
     <dialog-receipt-preview
       v-if="receiptPreviewData.show"
       v-model="receiptPreviewData.show"
@@ -156,6 +161,10 @@
           show: false,
         },
         dialogReceiptRemarkData: {
+          show: false,
+          data: {},
+        },
+        dialogReconciliationExportData: {
           show: false,
           data: {},
         },
@@ -384,6 +393,25 @@
             this.dialogReceiptRemarkData = {
               show: true,
               data: value,
+            };
+            break;
+          case 'reconciliationExport':
+            const { businessTypeList } = this.$refs.search.formData.data;
+            this.dialogReconciliationExportData = {
+              show: true,
+              data: {
+                chargeBusinessTypeList: (businessTypeList?.length > 0 ? businessTypeList : ['NORMAL', 'ODD']).reduce(
+                  (res, item) => {
+                    return res.concat(
+                      {
+                        NORMAL: ['NORMAL', 'MULTI'],
+                        ODD: ['ODD'],
+                      }[item]
+                    );
+                  },
+                  []
+                ),
+              },
             };
             break;
           case 'receiptPreview':

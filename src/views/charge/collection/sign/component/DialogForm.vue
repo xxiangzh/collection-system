@@ -49,6 +49,7 @@
           spaceList: {},
           collectionProductList: [],
           customerNameList: [],
+          collectionOrgList: [],
         },
         form: {
           projectName: '',
@@ -56,8 +57,10 @@
           productNames: '',
           customerName: '',
           certNo: '',
+          collectionOrg: '',
           collectionOrgText: '',
           bankCode: '',
+          bankName: '',
           bankAccountName: '',
           bankAccount: '',
           products: [],
@@ -80,14 +83,9 @@
         ...this.form,
         ...this.updateRow,
       };
-      this.getSelectData({
-        apiName: 'bankList',
-        params: { collectionOrg: this.form?.collectionOrg, projectId: this.form?.projectId },
-        alias: { label: 'name', value: 'code' },
-      }).then((data) => {
-        this.listTypeInfo.bankList = data;
-      });
+
       if (this.form.isEdit) {
+        this.handleEvent('collectionOrg', this.form.collectionOrg, true);
         this.formData.fieldList = FIELD_LIST;
         this.form.products = this.form.products?.map((item) => item.productId);
         this.form.spaceId = `${this.form.chargeObjectId}${this.form.chargeObjectType}`;
@@ -105,10 +103,25 @@
           },
         ];
         this.getSpaceList();
+        const index = this.formData.fieldList.findIndex((item) => item.value === 'collectionOrgText');
+        this.formData.fieldList.splice(index, 1, {
+          label: '托收机构',
+          value: 'collectionOrg',
+          type: 'select',
+          event: 'collectionOrg',
+          list: 'collectionOrgList',
+          required: true,
+          defaultProps: {
+            label: 'label',
+            value: 'value',
+          },
+          el: {
+            clearable: false,
+          },
+        });
+        this.getCollectionConfigDetail();
       }
-      // 线下银行不需要code
-      this.$findItem(this.formData.fieldList, 'bankCode').show = this.updateRow.collectionOrg !== 'OFFLINE_BANK';
-      this.$findItem(this.formData.fieldList, 'bankName').show = this.updateRow.collectionOrg === 'OFFLINE_BANK';
+
       // 修改时，禁用表单一些栏目
       const disabledArr = ['spaceId', 'customerName'];
       for (const item of this.formData.fieldList) {
@@ -125,13 +138,17 @@
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('updates', ['updateData']),
       ...mapActions('saves', ['saveData']),
-      async handleEvent(evName, value) {
+      ...mapActions('table', ['getTableData']),
+      async handleEvent(evName, value, fromInit) {
         switch (evName) {
           case 'spaceId':
             this.form.customerName = '';
             this.form.certNo = '';
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
+            this.form.chargeObjectId = sourceId;
+            this.form.chargeObjectType = type;
+            this.form.chargeObjectName = fullName;
             this.form.chargeObjects = [
               {
                 projectId,
@@ -148,6 +165,8 @@
               type: customerType,
             } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
             this.form.certNo = certNo;
+            this.form.customerId = customerId;
+            this.form.customerType = customerType;
             this.form.chargeObjects = [
               {
                 ...this.form.chargeObjects[0],
@@ -157,6 +176,29 @@
             ];
             await this.getCollectionProductList(this.form.chargeObjects[0]);
             this.form.products = Object.values(this.listTypeInfo.collectionProductList).map((i) => i.productId);
+            break;
+          case 'collectionOrg':
+            this.getSelectData({
+              apiName: 'bankList',
+              params: { collectionOrg: this.form?.collectionOrg, projectId: this.form?.projectId },
+              alias: { label: 'name', value: 'code' },
+            }).then((data) => {
+              this.listTypeInfo.bankList = data;
+            });
+            // 线下银行不需要code
+            this.$findItem(this.formData.fieldList, 'bankCode').show = this.form.collectionOrg !== 'OFFLINE_BANK';
+            this.$findItem(this.formData.fieldList, 'bankName').show = this.form.collectionOrg === 'OFFLINE_BANK';
+            // 线下银行签约协议号和身份证号为非必填
+            this.$findItem(this.formData.fieldList, 'signCode').required = this.form.collectionOrg !== 'OFFLINE_BANK';
+            this.$findItem(this.formData.fieldList, 'certNo').required = this.form.collectionOrg !== 'OFFLINE_BANK';
+            if (fromInit !== true) {
+              this.form.collectionOrgText = this.listTypeInfo.collectionOrgList.find(
+                (item) => item.value === this.form.collectionOrg
+              )?.label;
+              this.form.bankCode = '';
+              this.form.bankName = '';
+            }
+            this.$nextTick(this.formData.ref?.clearValidate);
             break;
           case 'bankCode':
             this.form.bankName = this.listTypeInfo.bankList[value].label;
@@ -189,18 +231,25 @@
                     data: { requestSerialNo },
                   } = await Api.baseApi({}, 'getVerifyCode');
                   this.form.chargeObjects[0].customerName = this.form.customerName;
-                  await this.saveData({
-                    params: {
-                      ...this.form,
-                      requestSerialNo,
-                      // 证件类型默认0，账户类型默认00，验证码随便传
-                      certType: '0',
-                      bankAccountType: '00',
-                      isNeedVerify: false,
-                      verifyCode: '123456',
-                      products,
-                    },
-                  });
+                  const params = {
+                    ...this.form,
+                    requestSerialNo,
+                    // 证件类型默认0，账户类型默认00，验证码随便传
+                    certType: '0',
+                    bankAccountType: '00',
+                    isNeedVerify: false,
+                    verifyCode: '123456',
+                    products,
+                  };
+                  if (this.form.collectionOrg === 'OFFLINE_BANK') {
+                    await Api.baseApi(params, 'saveContract');
+                    this.$message.success('新增成功');
+                    this.getTableData();
+                  } else {
+                    await this.saveData({
+                      params,
+                    });
+                  }
                 }
                 this.$emit('input', false);
               }
@@ -241,8 +290,26 @@
         );
         this.listTypeInfo.collectionProductList = [
           ...collectionProductList,
-          ...this.updateRow.products.filter((it) => !collectionProductList.find((i) => i.productId === it.productId)),
+          ...(this.updateRow.products?.filter((it) => !collectionProductList.find((i) => i.productId === it.productId)) ?? []),
         ];
+      },
+      async getCollectionConfigDetail() {
+        const list = [];
+        const { data } = (await Api.baseApi({ projectId: this.form?.projectId }, 'collectionConfigDetail')) || { data: [] };
+        data.sort((a, b) => (a.priority > b.priority ? -1 : 1));
+        data.forEach(
+          ({ collectionOrg, collectionOrgText, isEnabled }) =>
+            isEnabled &&
+            !list.find((item) => item.value === collectionOrg) &&
+            list.push({ label: collectionOrgText, value: collectionOrg })
+        );
+        list.push({
+          label: '线下银行',
+          value: 'OFFLINE_BANK',
+        });
+        this.listTypeInfo.collectionOrgList = list;
+        this.form.collectionOrg = list[0].value;
+        this.handleEvent('collectionOrg', this.form.collectionOrg, true);
       },
     },
   };

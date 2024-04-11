@@ -10,6 +10,7 @@
     :sumUpFields="['actualPenalAmount', 'adjustAmount']"
     :leftColumns="{ building: 'buildingRadio' }"
     spaceMustParams
+    :household="dialogData.type === 'household'"
   >
     <template #form>
       <el-form-item label="费用类型" class="ml-20 flex-1">

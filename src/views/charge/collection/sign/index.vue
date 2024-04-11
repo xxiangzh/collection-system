@@ -47,14 +47,9 @@
         const params = this.$refs.search.getFormData();
         switch (action) {
           case 'create':
-            const {
-              data: [collectionObj],
-            } = (await Api.baseApi({ projectId: useProject().projectId }, 'collectionConfigDetail')) || { data: [] };
             this.uData = {
               ...useProject(),
               isEdit: false,
-              collectionOrg: collectionObj?.collectionOrg,
-              collectionOrgText: collectionObj?.collectionOrgText,
             };
             this.dialogShow = true;
             break;
