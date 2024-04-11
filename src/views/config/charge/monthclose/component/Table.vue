@@ -15,7 +15,6 @@
                   <el-button type="text" @click="$emit('action', 'history', row)">历史记录</el-button>
                   <el-divider direction="vertical" />
                   <span style="margin-right: 10px">{{ row.isEnabled ? '启用' : '禁用' }}</span>
-                  <span v-show="false">测试</span>
                   <el-switch :value="row.isEnabled" @input="(val) => $emit('action', 'enable', row, val)" style="zoom: 0.9" />
                 </div>
                 <el-divider direction="vertical" />
