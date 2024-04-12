@@ -60,7 +60,7 @@ export const FIELD_LIST = [
     type: 'time',
     el: {
       'value-format': 'HH:mm:ss',
-    }
+    },
   },
   {
     label: '优先级',
@@ -80,6 +80,17 @@ export const FIELD_LIST = [
   //   type: 'slot',
   //   required: true,
   // },
+  {
+    label: '是否托收违约金',
+    value: 'isCollectPenal',
+    type: 'radio',
+    list: 'orList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+  },
 ];
 
 export const FIELD_LIST_BANKING = [
@@ -253,7 +264,7 @@ export const FIELD_TL_LIST = [
     type: 'time',
     el: {
       'value-format': 'HH:mm:ss',
-    }
+    },
   },
   {
     label: '优先级',
@@ -265,6 +276,17 @@ export const FIELD_TL_LIST = [
       precision: 0,
       controls: false,
       placeholder: '请输入优先级',
+    },
+  },
+  {
+    label: '是否托收违约金',
+    value: 'isCollectPenal',
+    type: 'radio',
+    list: 'orList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
     },
   },
 ];
