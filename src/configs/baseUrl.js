@@ -74,4 +74,20 @@ export const ownerMobileUrl = () => {
   }
 };
 
+export const tmsUrl = () => {
+  switch (import.meta.env.VITE_MODE_API_KEY) {
+    case 'production':
+      return 'https://ownerapp-cdn.itianding.com';
+    case 'uat':
+      return 'https://ownerapp-uat.itianding.com';
+    case 'test':
+      return 'https://tms-test.itianding.com';
+    case 'development':
+    case 'localhost':
+      return 'https://tms-test.itianding.com';
+    default:
+      return 'https://tms-test.itianding.com';
+  }
+};
+
 export default baseUrl();
