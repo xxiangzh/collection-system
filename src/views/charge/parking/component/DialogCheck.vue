@@ -105,9 +105,19 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            const params = {
+            let params = {
               serialNos: this.dialogData.data.map((item) => item.no),
             };
+            if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
+              const { checkedAll, exceptArr, keywords } = this.dialogData.otherData;
+              params = {
+                ...params,
+                selectAll: checkedAll,
+                excludeSerialNos: exceptArr.map((i) => i.no),
+                selectPageParam: keywords,
+                selectPageType: 3,
+              };
+            }
             if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
               params.checkStatus = 'APPROVED';
               await handleReCheck(params);
