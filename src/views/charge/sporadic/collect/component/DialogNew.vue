@@ -103,7 +103,7 @@
             yuejieyuefen: new Date(),
           },
           rules: {},
-          fieldList: FIELD_DIALOG_LIST,
+          fieldList: [],
         },
         projectName: '',
         resource: '扫码支付',
@@ -251,6 +251,11 @@
         ],
         tableData: [],
       };
+    },
+    created() {
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(FIELD_DIALOG_LIST, 'receiptRemark').show = btnArr?.includes('RECEIPT_REMARK_ADD');
+      this.formData.fieldList = FIELD_DIALOG_LIST;
     },
     async mounted() {
       this.projectName = useProject().projectName;

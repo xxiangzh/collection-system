@@ -130,7 +130,7 @@
           />
         </el-form-item>
       </div>
-      <el-form-item label="收据摘要" class="mt-20">
+      <el-form-item label="收据摘要" class="mt-20" v-permission="'RECEIPT_REMARK_ADVANCE'">
         <el-input
           :value="form.receiptRemark"
           @input="(val) => $set(form, 'receiptRemark', val)"

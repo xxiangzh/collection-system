@@ -51,6 +51,8 @@
       },
     },
     async created() {
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(FIELD_LIST, 'receiptRemark').show = btnArr?.includes('RECEIPT_REMARK_ADD');
       this.formData.fieldList = FIELD_LIST;
       this.initFormValue(this.formData.fieldList);
       this.init('parkProduct');

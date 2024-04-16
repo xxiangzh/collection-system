@@ -59,6 +59,8 @@
       },
     },
     created() {
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(FIELD_LIST_MONTH, 'receiptRemark').show = btnArr?.includes('RECEIPT_REMARK_MONTH');
       this.formData.fieldList = FIELD_LIST_MONTH;
       this.initFormValue(this.formData.fieldList);
       this.init('parkProduct');
