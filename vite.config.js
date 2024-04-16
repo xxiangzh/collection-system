@@ -8,7 +8,7 @@ import { loadEnv } from 'vite';
 import path from 'path';
 
 import { createVitePlugins } from './build/vite/plugin';
-import { createProxy } from './build/vite/proxy';
+// import { createProxy } from './build/vite/proxy';
 import { formatEnv } from './build/utils';
 
 const resolve = (dir) => {
@@ -22,7 +22,7 @@ export default ({ command, mode }) => {
   console.log(env, 'env');
   const vitEnv = formatEnv(env);
 
-  const { VITE_PUBLIC_PATH, VITE_PROXY, VITE_PORT } = vitEnv;
+  const { VITE_PUBLIC_PATH } = vitEnv;
 
   const isBuild = command === 'build';
 
@@ -44,11 +44,16 @@ export default ({ command, mode }) => {
     base: VITE_PUBLIC_PATH,
 
     server: {
-      host: '0.0.0.0',
-      port: VITE_PORT,
-      open: true,
-      cors: true,
-      proxy: createProxy(VITE_PROXY),
+      // host: '0.0.0.0',
+      // port: VITE_PORT,
+      // open: true,
+      // cors: true,
+      // proxy: createProxy(VITE_PROXY),
+      port: 443,
+      https: {
+        key: path.resolve(__dirname, 'certs/key.pem'),
+        cert: path.resolve(__dirname, 'certs/cert.pem'),
+      },
     },
 
     css: {
