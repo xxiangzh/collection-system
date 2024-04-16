@@ -149,7 +149,10 @@
       handleClick(evName) {
         switch (evName) {
           case 'save':
-            if (this.form.priorPeriodReading > this.form.currentPeriodReading) {
+            if (
+              !['updatePriorPeriodReading', 'updateCurrentPeriodReading'].includes(this.updateRow.type) &&
+              this.form.priorPeriodReading > this.form.currentPeriodReading
+            ) {
               return this.$message.error('本期读数要大于上期读数!');
             }
             this.formData.ref.validate(async (valid) => {
