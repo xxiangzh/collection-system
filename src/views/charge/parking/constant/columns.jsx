@@ -10,11 +10,11 @@ const sendThis = (_this) => {
 export default {
   sendThis,
   COLUMNS: [
-    {
-      type: 'selection',
-      minWidth: '50px',
-      selectable: (row) => !row.closeMonth,
-    },
+    // {
+    //   type: 'selection',
+    //   minWidth: '50px',
+    //   selectable: (row) => !row.closeMonth,
+    // },
     {
       label: '物业项目',
       prop: 'projectName',
