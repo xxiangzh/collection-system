@@ -14,6 +14,7 @@
 
 <script lang="jsx">
   import { tmsUrl } from '@/configs/baseUrl';
+  import { getToken } from '@/utils/auth';
 
   export default {
     data() {
@@ -33,7 +34,7 @@
     computed: {
       iframeUrl() {
         console.log(`${tmsUrl()}`);
-        return `${tmsUrl()}${this.$route.path}`;
+        return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}`;
       },
       btnArr() {
         const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
