@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import { strategyLevelList } from './enums';
 
 export const COLUMNS = [
   {
@@ -10,6 +11,14 @@ export const COLUMNS = [
     label: '减免策略编码',
     prop: 'code',
     showOverflowTooltip: true,
+  },
+  {
+    label: '适用范围',
+    prop: 'strategyLevel',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{strategyLevelList[row.strategyLevel]?.label || '-'}</span>;
+    },
   },
   {
     label: '启用时间',
