@@ -414,7 +414,7 @@
       if (this.updateRow) {
         await this.getDetail();
         this.categoryIdsChange();
-        this.handleEvent('strategyLevel');
+        this.handleEvent('strategyLevel', this.formData.data.strategyLevel, true);
       } else {
         this.formData.data.reduceRuleInfoDTOList.push(deepClone(reduceObj));
       }
@@ -433,7 +433,7 @@
         });
         this.formData.data = { ...res, reduceRuleInfoDTOList: res.reduceRuleInfoVOList };
       },
-      handleEvent(ev) {
+      handleEvent(ev, val, isInit) {
         switch (ev) {
           case 'strategyLevel':
             const projectShow = this.formData.data.strategyLevel === 'PROJECT';
@@ -441,11 +441,11 @@
             if (!projectShow) {
               this.$set(this.formData.data, 'projectId', null);
             }
-            this.handleEvent('projectId');
+            this.handleEvent('projectId', this.formData.data.projectId, isInit);
             break;
           case 'projectId':
             this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
-              this.getProductList(row);
+              this.getProductList(row, isInit);
             });
             break;
 
@@ -526,7 +526,7 @@
         });
         this.categoryIdsSelected = Array.from(new Set(arr));
       },
-      async getProductList(row) {
+      async getProductList(row, isInit = false) {
         if (this.formData.data.projectId && row.categoryIds?.length > 0) {
           const data = await this.getSelectData({
             apiName: 'productList',
@@ -536,7 +536,9 @@
         } else {
           this.$set(row, 'productList', []);
         }
-        this.$set(row, 'productIds', []);
+        if (!isInit) {
+          this.$set(row, 'productIds', []);
+        }
       },
       productIdsChange() {},
     },
