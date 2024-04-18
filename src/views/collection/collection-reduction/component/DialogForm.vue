@@ -361,6 +361,9 @@
                 label: 'label',
                 value: 'value',
               },
+              el: {
+                disabled: false,
+              },
             },
             {
               label: '物业项目',
@@ -373,6 +376,9 @@
               defaultProps: {
                 label: 'label',
                 value: 'value',
+              },
+              el: {
+                disabled: false,
               },
             },
             {
@@ -412,6 +418,8 @@
         params: {},
       });
       if (this.updateRow) {
+        this.$findItem(this.formData.fieldList, 'strategyLevel').el.disabled = true;
+        this.$findItem(this.formData.fieldList, 'projectId').el.disabled = true;
         await this.getDetail();
         this.categoryIdsChange();
         this.handleEvent('strategyLevel', this.formData.data.strategyLevel, true);
