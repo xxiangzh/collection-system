@@ -1,7 +1,6 @@
 <template>
   <div class="operate-button">
-    <!--  v-permission="'CREATE'" -->
-    <el-button type="primary" icon="el-icon-plus" @click="$emit('action', 'create')">新建</el-button>
+    <el-button v-permission="'CREATE'" type="primary" icon="el-icon-plus" @click="$emit('action', 'create')">新建</el-button>
   </div>
 </template>
 
