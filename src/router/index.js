@@ -74,6 +74,15 @@ const routes = [
     ],
   },
   {
+    name: 'ebank',
+    path: '/ebank/index',
+    component: () => import('@/views/ebank/index.vue'),
+    meta: {
+      isHidden: true,
+      title: '网银支付',
+    },
+  },
+  {
     path: '*',
     redirect: '/error-page/404',
     meta: {

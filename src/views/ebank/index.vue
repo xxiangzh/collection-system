@@ -1,0 +1,414 @@
+<template>
+  <div>
+    <div class="header flex-between">
+      <div class="title-icon"></div>
+    </div>
+    <div class="content">
+      <elm-form
+        class="pt-15"
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :field-list="formData.fieldList"
+        :rules="{}"
+        :list-type-info="listTypeInfo"
+        inline
+        label-position="left"
+        label-width="auto"
+        @handleEvent="handleEvent"
+      >
+      </elm-form>
+      <div class="print-template-dom">
+        <div v-loading="loading">
+          <div v-if="htmlContent" class="flex-between pt-5 pb-15" style="color: #333">
+            <div class="flex-between">
+              <div class="sub-icon mr-10"></div>
+              <span style="font-weight: 600; font-size: 20px" ref="title"></span>
+            </div>
+            <span>客户代码：<span ref="customerID"></span> | 房屋编号：<span ref="loudongName"></span></span>
+          </div>
+          <div v-if="htmlContent" id="checkPageCompleteJs" v-html="htmlContent" ref="content"></div>
+          <el-empty v-else description="暂无数据"></el-empty>
+        </div>
+      </div>
+    </div>
+    <span class="footer flex-center">
+      <el-button @click="handleClick('cancel')">取消</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="disabled">网银支付</el-button>
+    </span>
+  </div>
+</template>
+
+<script>
+  import { mapActions } from 'vuex';
+  import { useProjectList } from '@/hooks/event/useProject';
+  import Api from './service/api';
+  import { paymentNoticePreview } from '@/api/common';
+  import { formatTime } from '@/utils/util.js';
+
+  export default {
+    data() {
+      return {
+        listTypeInfo: {
+          projectList: [],
+          buildingsList: [],
+          roomNoList: [],
+          customerList: [],
+        },
+        formData: {
+          ref: null,
+          data: {
+            projectId: '',
+            buildingId: '',
+            roomId: '',
+            customerId: '',
+          },
+          fieldList: [
+            {
+              label: '物业项目',
+              value: 'projectId',
+              type: 'select',
+              list: 'projectList',
+              event: 'projectId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                filterable: true,
+                clearable: false,
+                disabled: true,
+              },
+            },
+            {
+              label: '楼栋单元',
+              value: 'buildingId',
+              type: 'select',
+              list: 'buildingsList',
+              event: 'buildingId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: false,
+                filterable: true,
+              },
+            },
+            {
+              label: '房屋',
+              value: 'roomId',
+              type: 'select',
+              list: 'roomNoList',
+              event: 'roomId',
+              defaultProps: {
+                label: 'roomNo',
+                value: 'id',
+              },
+              el: {
+                clearable: false,
+                filterable: true,
+              },
+            },
+            {
+              label: '客户',
+              value: 'customerId',
+              type: 'select',
+              list: 'customerList',
+              event: 'customerId',
+              defaultProps: {
+                label: 'name',
+                value: 'id',
+              },
+              el: {
+                clearable: false,
+                filterable: true,
+              },
+            },
+          ],
+        },
+        loading: false,
+        htmlContent: ``,
+        disabled: true,
+      };
+    },
+    async created() {
+      const { projectList } = await useProjectList(this.formData.data);
+      this.formData.data.projectId = this.$route.query.projectId / 1;
+      this.listTypeInfo.projectList = projectList;
+      this.getBuildingsList();
+    },
+    methods: {
+      ...mapActions('selects', ['getSelectData']),
+      async getBuildingsList() {
+        this.listTypeInfo.buildingsList = await this.getSelectData({
+          apiName: 'buildingsList',
+          params: { projectId: this.formData.data.projectId },
+          keepRest: true,
+        });
+        console.log(this.listTypeInfo.buildingsList);
+      },
+      async getRoomNoList() {
+        const { data } = await Api.fetch(
+          {
+            buildingId: this.formData.data.buildingId,
+            isExcludeParkLot: true,
+            isCancel: false,
+            chargeObjectType: '',
+            projectId: this.formData.data.projectId,
+          },
+          'chargeObjList'
+        );
+        this.listTypeInfo.roomNoList = data;
+        console.log(this.listTypeInfo.roomNoList);
+      },
+      async getCustomerList() {
+        const spaceList = await this.getSelectData({
+          apiName: 'spaceList',
+          params: {
+            projectId: this.formData.data.projectId,
+            buildingId: this.formData.data.buildingId,
+            id: this.formData.data.chargeObjectId,
+          },
+          isCancel: true,
+          keepRest: true,
+          alias: { label: 'fullName', value: ['sourceId', 'type'] },
+        });
+        this.listTypeInfo.customerList = Object.values(spaceList)[0]?.customers ?? [];
+        console.log(spaceList);
+      },
+      async preview() {
+        try {
+          this.loading = true;
+          const { chargeObjectId, chargeObjectName, chargeObjectType, projectId, customerId, customerType } = this.formData.data;
+          const { data } = await paymentNoticePreview({
+            chargeObjectId,
+            chargeObjectName,
+            chargeObjectType,
+            projectId,
+            customerId,
+            customerType,
+          });
+          console.log(data);
+          this.htmlContent = data.contentHtml;
+          this.disabled = false;
+          this.loading = false;
+          this.$nextTick(() => {
+            const proName = this.$refs.content.querySelector('.proName').innerText;
+            const monthTitle = this.$refs.content.querySelector('.monthTitle').innerText;
+            const loudongName = this.$refs.content.querySelector('.loudongName').innerText;
+            this.$refs.title.innerText = `${proName} | ${monthTitle}收费通知单`;
+            this.$refs.customerID.innerText = this.formData.data.customerId;
+            this.$refs.loudongName.innerText = loudongName;
+          });
+        } catch (error) {
+          this.htmlContent = '';
+          this.disabled = true;
+          this.loading = false;
+        }
+      },
+      getAllPayOrders(list) {
+        const [payOrders, payPenals] = [[], []];
+        let payAmount = this.Big(0);
+        list?.forEach((item) => {
+          payAmount = payAmount.plus(item.totalPendingAmount);
+          item.billItems.forEach((tmp) => {
+            payOrders.push(...tmp.unPayOrderList.filter((i) => this.Big(i.orderLineAmount).toNumber() > 0));
+            if (Number(tmp.penalAmount)) {
+              payPenals.push(...tmp.unPayPenalList);
+            }
+          });
+        });
+        return { payOrders, payPenals, payAmount: payAmount.toNumber() };
+      },
+      handleEvent(ev) {
+        switch (ev) {
+          case 'projectId':
+            this.getBuildingsList();
+            break;
+          case 'buildingId':
+            this.getRoomNoList();
+            this.formData.data.roomId = null;
+            this.formData.data.customerId = null;
+            break;
+          case 'roomId':
+            const room = this.listTypeInfo.roomNoList.find((item) => item.id === this.formData.data.roomId);
+            this.formData.data.chargeObjectId = room.chargeObjectId;
+            this.formData.data.chargeObjectType = room.chargeObjectType;
+            this.formData.data.chargeObjectName = room.roomNo;
+            this.getCustomerList();
+            this.formData.data.customerId = null;
+            break;
+          case 'customerId':
+            const customer = this.listTypeInfo.customerList.find((item) => item.id === this.formData.data.customerId);
+            this.formData.data.customerType = customer.type;
+            this.formData.data.customerName = customer.name;
+            this.preview();
+            break;
+
+          default:
+            break;
+        }
+      },
+      async handleClick(ev) {
+        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType, customerName } = this.formData.data;
+        switch (ev) {
+          case 'save':
+            const {
+              data: { billDetails },
+            } = await Api.fetch(
+              { projectId, customerId, customerType, chargeObjectId, chargeObjectType, customerName, businessCode: 100101 },
+              'bill'
+            );
+            const { payOrders, payPenals, payAmount } = this.getAllPayOrders(billDetails);
+            console.log({ payOrders, payPenals, payAmount });
+            const {
+              data: [serialNo],
+            } = await Api.fetch({}, 'getSerialNo', { method: 'get' });
+            const { userName, employeeId } = this.$store.state.user.userData;
+            const { data } = await Api.fetch(
+              JSON.stringify({
+                projectId,
+                payChannel: 'PAY_KUAIQIAN',
+                payWay: 'ONLINE_PAY',
+                submitTime: formatTime(new Date()),
+                serialNo,
+                payAmount,
+                chargeChannel: 'WEB',
+                terminalIp: '192.168.4.48',
+                oldSys: false,
+                sharingDataList: [],
+                payOrders,
+                payPenals,
+                chargeBusinessType: 'NORMAL',
+                advanceType: 'NORMAL',
+                paySubChannel: '14',
+                customerId,
+                customerType,
+                chargeObjectId,
+                chargeObjectType,
+                chargeEmployeeId: employeeId,
+                payUser: userName,
+                payeeUser: userName,
+              }),
+              'payRequest'
+            );
+            window.open(data, '_self');
+            break;
+          case 'cancel':
+            window.close();
+            break;
+
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style scoped lang="scss">
+  .header {
+    background: #f5f9fb;
+    height: 48px;
+    line-height: 48px;
+    padding-left: calc(50% - 604px);
+    font-size: 24px;
+    font-weight: 600;
+    color: #444444;
+    .title-icon {
+      width: 84px;
+      height: 32px;
+      background: url('@/assets/img/title_icon.png') no-repeat;
+      background-size: cover;
+    }
+  }
+  .content {
+    width: 1208px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+    ::v-deep {
+      .el-form-item {
+        .el-form-item__label-wrap {
+          margin-left: 0px !important;
+        }
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+    .sub-icon {
+      width: 24px;
+      height: 24px;
+      background: url('@/assets/img/sub_icon.png') no-repeat;
+      background-size: cover;
+    }
+  }
+  .footer {
+    position: fixed;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    background: #f5f9fb;
+    box-shadow: inset 0px 1px 0px 0px #eeeeee;
+    padding: 15px 0;
+    .el-button {
+      width: 120px;
+      height: 42px;
+    }
+    .el-button--primary {
+      background: #14c9cc;
+      border-color: #14c9cc;
+      &:hover {
+        background: #41d3d5;
+        border-color: #41d3d5;
+      }
+      &.is-disabled {
+        background: #84e1e3;
+        border-color: #84e1e3;
+      }
+    }
+  }
+  .print-template-dom ::v-deep {
+    padding: 0;
+    .TopHead {
+      display: none;
+    }
+    .receipt-title {
+      display: none;
+    }
+
+    .receipt-table {
+      tr {
+        height: 36px;
+      }
+      td {
+        border: none;
+        padding: 0 10px;
+        border-right: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+        color: #555;
+        font-size: 14px !important;
+      }
+      thead td {
+        background: #f5f9fb;
+        color: #333;
+        font-weight: 600;
+      }
+      td[valign='top'] {
+        p {
+          line-height: 36px;
+        }
+      }
+    }
+
+    table {
+      border-left: 1px solid #eee;
+      border-top: 1px solid #eee;
+      border-collapse: unset;
+    }
+  }
+</style>
+<style lang="scss">
+  @import '@/components/PrintTemplate/common.scss';
+</style>
