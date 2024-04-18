@@ -99,27 +99,27 @@
           ],
         },
         transferData: [],
+        logoProjectVOList: [],
         transferSelectData: [],
       };
     },
     async created() {
       if (this.dialogData?.isAllocate || this.dialogData?.isDetail) {
+        this.logoProjectVOList = this.dialogData.data.logoProjectVOList ?? [];
         const { data: allocateProjectList } = await Api.baseApi({}, 'getAllocateProject');
-        const { data: allocatedList } = await Api.baseApi({ id: this.dialogData.data.id }, 'detail', {
-          params: { logoId: this.dialogData.data.id },
-        });
         const { projectList } = await useProjectList();
         this.transferData = Object.values(projectList)
           .filter(
             ({ value }) =>
-              allocateProjectList.find(({ id }) => id === value) || allocatedList.find(({ projectId }) => projectId === value)
+              allocateProjectList.find(({ id }) => id === value) ||
+              this.logoProjectVOList.find(({ projectId }) => projectId === value)
           )
           .map((item) => ({
             key: item.value,
             label: item.label,
             disabled: this.dialogData?.isDetail,
           }));
-        this.transferSelectData = allocatedList.map((item) => item.projectId);
+        this.transferSelectData = this.logoProjectVOList.map((item) => item.projectId);
         this.formData.data = {
           ...this.formData.data,
           ...this.dialogData.data,
@@ -139,8 +139,22 @@
                     ...this.formData.data,
                     logoId: this.formData.data.id,
                     logoProjectList: this.transferData
-                      .filter((item) => this.transferSelectData.includes(item.key))
-                      .map((item) => ({ projectId: item.key, projectName: item.label })),
+                      .filter((item) => {
+                        const originInclude = this.logoProjectVOList.find(({ projectId }) => projectId === item.key);
+                        const currentInclude = this.transferSelectData.includes(item.key);
+                        return (originInclude || currentInclude) && !(originInclude && currentInclude);
+                      })
+                      .map((item) => {
+                        const res = {
+                          projectId: item.key,
+                          projectName: item.label,
+                          isValid: this.transferSelectData.includes(item.key),
+                        };
+                        if (!res.isValid) {
+                          res.id = this.logoProjectVOList.find(({ projectId }) => projectId === item.key)?.id;
+                        }
+                        return res;
+                      }),
                   },
                   this.dialogData?.isAllocate ? 'allocate' : 'save'
                 );

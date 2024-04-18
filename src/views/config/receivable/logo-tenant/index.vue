@@ -46,14 +46,14 @@
             this.dialogCreateData = {
               isDetail: true,
               show: true,
-              data: { ...value, id: '1780801412531441666' },
+              data: { ...value },
             };
             break;
           case 'allocation':
             this.dialogCreateData = {
               isAllocate: true,
               show: true,
-              data: { ...value, id: '1780801412531441666' },
+              data: { ...value },
             };
             break;
           default:
