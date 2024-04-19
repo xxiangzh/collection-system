@@ -8,7 +8,6 @@
       ref="iframe"
       sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups"
     />
-    <button></button>
   </div>
 </template>
 
@@ -18,48 +17,45 @@
 
   export default {
     data() {
-      return {
-        vv: '',
-      };
+      return {};
     },
-    mounted() {
-      this.$refs.iframe.onload = () => {
-        // 获取子页面的window对象
-        const iframeWindow = this.$refs.iframe.contentWindow;
+    // mounted() {
+    //   this.$refs.iframe.onload = () => {
+    //     // 获取子页面的window对象
+    //     const iframeWindow = this.$refs.iframe.contentWindow;
 
-        // 控制子页面中的按钮显示和隐藏
-        this.toggleButtonVisibility(iframeWindow); // 默认显示按钮
-      };
-    },
+    //     // 控制子页面中的按钮显示和隐藏
+    //     this.toggleButtonVisibility(iframeWindow); // 默认显示按钮
+    //   };
+    // },
     computed: {
       iframeUrl() {
-        console.log(`${tmsUrl()}`);
-        return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}`;
+        return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
       },
-      btnArr() {
+      btnPerms() {
         const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+        console.log(btnArr);
         return btnArr;
       },
     },
     methods: {
-      toggleButtonVisibility(iframeWindow) {
-        console.log(iframeWindow, 'iframeWindow');
-        const elements = iframeWindow.document.querySelectorAll('[permCode]');
-        elements.forEach((element) => {
-          element.style.display = 'none';
-        });
-
-        this.btnArr.forEach((i) => {
-          // 选择子页面中的按钮元素
-          const buttonElements = iframeWindow.document.querySelector(`[permCode="${i}"]`);
-          // 根据show参数来控制按钮的显示和隐藏
-          if (buttonElements && buttonElements.length) {
-            buttonElements.forEach((element) => {
-              element.style.display = 'block';
-            });
-          }
-        });
-      },
+      // toggleButtonVisibility(iframeWindow) {
+      //   console.log(iframeWindow, 'iframeWindow');
+      //   const elements = iframeWindow.document.querySelectorAll('[permCode]');
+      //   elements.forEach((element) => {
+      //     element.style.display = 'none';
+      //   });
+      //   this.btnArr.forEach((i) => {
+      //     // 选择子页面中的按钮元素
+      //     const buttonElements = iframeWindow.document.querySelector(`[permCode="${i}"]`);
+      //     // 根据show参数来控制按钮的显示和隐藏
+      //     if (buttonElements && buttonElements.length) {
+      //       buttonElements.forEach((element) => {
+      //         element.style.display = 'block';
+      //       });
+      //     }
+      //   });
+      // },
     },
   };
 </script>
