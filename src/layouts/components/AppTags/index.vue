@@ -74,7 +74,8 @@
             this.tagsList.shift();
           }
           this.tagsList.push({
-            title: route.meta.title,
+            title:
+              this.$store.state.menu.flatMenuData?.find((item) => item?.path === route.path)?.meta?.title ?? route.meta.title,
             path: route.path,
             name: route.matched[1].components.default.name,
           });
