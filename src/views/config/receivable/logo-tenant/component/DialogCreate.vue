@@ -25,7 +25,7 @@
           :accept="'.jpg, .png'"
           :acceptList="['image/png', 'image/jpeg']"
           :acceptListMessage="'附件只允许.png和.jpg格式'"
-          :maxSize="1"
+          :maxSize="5"
           :showFileList="false"
           @getFileList="
             (val) => {
