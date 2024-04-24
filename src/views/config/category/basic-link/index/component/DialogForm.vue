@@ -107,7 +107,7 @@
                     return (
                       <el-option
                         key={item.id}
-                        label={`${item.name} ${item.code ? `(${item.code})` : ''}`}
+                        label={`${item.code ? `(${item.code}) ` : ''}${item.name}`}
                         value={item.id}
                       ></el-option>
                     );
