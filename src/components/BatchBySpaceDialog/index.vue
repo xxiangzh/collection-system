@@ -107,7 +107,7 @@
                 placeholder="请选择收费项"
               >
                 <template slot-scope="{ node, data }">
-                  {{ (node && node.level) > 1 ? `${data.name}(${data.code})` : data.name }}
+                  {{ (node && node.level) > 1 ? `(${data.code})${data.name}` : data.name }}
                 </template>
               </el-cascader>
             </el-form-item>
