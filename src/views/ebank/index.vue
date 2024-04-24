@@ -256,7 +256,15 @@
             const {
               data: { billDetails },
             } = await Api.fetch(
-              { projectId, customerId, customerType, chargeObjectId, chargeObjectType, customerName, businessCode: 100101 },
+              {
+                projectId,
+                chargeObjectId,
+                chargeObjectType,
+                customerId,
+                customerType,
+                customerName,
+                nonCodeFlag: true,
+              },
               'bill'
             );
             const { payOrders, payPenals, payAmount } = this.getAllPayOrders(billDetails);
