@@ -40,12 +40,19 @@
           contractNoticeBatchPrint,
         },
         loading: false,
+        originPrint: null,
       };
     },
     mounted() {
       this.initPrint();
 
       this.init();
+    },
+    beforeDestroy() {
+      document.removeEventListener('keydown', this.keydownListener);
+      if (this.originPrint) {
+        window.print = this.originPrint;
+      }
     },
     watch: {
       htmlData(val) {
@@ -139,15 +146,16 @@
           if (!batchPrint && type === 'RECEIPT') window.localStorage.setItem('isPrint', true);
         }
       },
+      keydownListener(event) {
+        if (event.ctrlKey && event.key === 'p') {
+          event.preventDefault();
+          window.print();
+        }
+      },
       initPrint() {
         // ctrl p 监听
-        document.addEventListener('keydown', (event) => {
-          if (event.ctrlKey && event.key === 'p') {
-            event.preventDefault();
-            window.print();
-          }
-        });
-        const originPrint = window.print;
+        document.addEventListener('keydown', this.keydownListener);
+        this.originPrint = window.print.bind(window);
         window.print = async () => {
           // 打印容器
           const dom = document.querySelector('.print-template-dom');
@@ -190,7 +198,7 @@
             console.error(error);
           }
           setTimeout(() => {
-            originPrint();
+            this.originPrint();
             afterPrint();
           }, 500);
         };
@@ -200,4 +208,15 @@
 </script>
 <style lang="scss">
   @import './common.scss';
+</style>
+<style lang="scss" scoped>
+  .print-template-dom ::v-deep img {
+    user-select: none !important;
+    pointer-events: none !important;
+
+    -webkit-user-drag: none; /* For Webkit-based browsers like Safari and Chrome */
+    -moz-user-drag: none; /* For Firefox */
+    -ms-user-drag: none; /* For Edge */
+    user-drag: none; /* Standard property */
+  }
 </style>
