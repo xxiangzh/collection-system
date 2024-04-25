@@ -163,17 +163,21 @@
             //     img.parentElement.removeChild(img);
             //   }
             // });
-            const dataUrl = await htmlToImage.toJpeg(node, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' });
+            try {
+              const dataUrl = await htmlToImage.toJpeg(node, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' });
+              const img = new Image();
+              img.style.width = '100%';
+              img.src = dataUrl;
+              dom.appendChild(img);
+              image = img;
 
-            const img = new Image();
-            img.style.width = '100%';
-            img.src = dataUrl;
-            dom.appendChild(img);
-            image = img;
-
-            // 恢复宽度以自适应其他纸张大小
-            dom.style.width = 'inherit';
-            node.style.display = 'none';
+              // 恢复宽度以自适应其他纸张大小
+              dom.style.width = 'inherit';
+              node.style.display = 'none';
+            } catch (error) {
+              dom.style.width = 'inherit';
+              throw new Error(error);
+            }
           };
           const afterPrint = () => {
             node.style.display = 'block';
