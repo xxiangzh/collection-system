@@ -8,6 +8,7 @@
 </template>
 
 <script>
+  import * as htmlToImage from 'html-to-image';
   import {
     receiptPreview,
     paymentNoticePreview,
@@ -42,6 +43,8 @@
       };
     },
     mounted() {
+      this.initPrint();
+
       this.init();
     },
     watch: {
@@ -135,6 +138,57 @@
           this.loading = false;
           if (!batchPrint && type === 'RECEIPT') window.localStorage.setItem('isPrint', true);
         }
+      },
+      initPrint() {
+        // ctrl p 监听
+        document.addEventListener('keydown', (event) => {
+          if (event.ctrlKey && event.key === 'p') {
+            event.preventDefault();
+            window.print();
+          }
+        });
+        const originPrint = window.print;
+        window.print = async () => {
+          // 打印容器
+          const dom = document.querySelector('.print-template-dom');
+          // 模板内容
+          const node = document.querySelector('#checkPageCompleteJs');
+          let image = null;
+          const beforePrint = async () => {
+            // a4 纸长度 210mm 打印默认边距 10mm 需要纸长度 - 边距生成的图片打印时才不会变形
+            dom.style.width = 'calc(210mm - 20mm)';
+            node.style.paddingBottom = '100px';
+            // Array.from(node.querySelectorAll('img')).forEach((img) => {
+            //   if (img.src?.includes('bop-core')) {
+            //     img.parentElement.removeChild(img);
+            //   }
+            // });
+            const dataUrl = await htmlToImage.toJpeg(node, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' });
+
+            const img = new Image();
+            img.style.width = '100%';
+            img.src = dataUrl;
+            dom.appendChild(img);
+            image = img;
+
+            node.style.display = 'none';
+          };
+          const afterPrint = () => {
+            dom.style.width = 'inherit';
+            node.style.display = 'block';
+            image && dom.removeChild(image);
+          };
+
+          try {
+            await beforePrint();
+          } catch (error) {
+            console.error(error);
+          }
+          setTimeout(() => {
+            originPrint();
+            afterPrint();
+          }, 500);
+        };
       },
     },
   };
