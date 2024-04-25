@@ -171,10 +171,11 @@
             dom.appendChild(img);
             image = img;
 
+            // 恢复宽度以自适应其他纸张大小
+            dom.style.width = 'inherit';
             node.style.display = 'none';
           };
           const afterPrint = () => {
-            dom.style.width = 'inherit';
             node.style.display = 'block';
             image && dom.removeChild(image);
           };
