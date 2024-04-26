@@ -120,6 +120,19 @@
               },
               show: true,
               title: '批量应收调整',
+              type: 'batch',
+            };
+            break;
+          case 'householdAdjust':
+            this.dialogBatchData = {
+              ...this.dialogBatchData,
+              data: {
+                feeTypeLabel: '基本费',
+                ...useProject(),
+              },
+              show: true,
+              title: '按户调整',
+              type: 'household',
             };
             break;
           default:

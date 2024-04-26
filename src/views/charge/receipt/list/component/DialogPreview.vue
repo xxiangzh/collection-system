@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      title="预览"
+      :title="dialogData.title || '预览'"
       lock-scroll
       class="normal-dialog receipt-preview-dialog"
       :visible.sync="dialogData.show"

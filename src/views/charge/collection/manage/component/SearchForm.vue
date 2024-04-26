@@ -62,14 +62,18 @@
               },
             },
             {
-              label: '托收月份',
-              value: 'collectionMonth',
+              label: '托收日期',
+              value: 'chargeTimeArr',
+              event: 'chargeTimeArr',
               type: 'date',
               hidden: true,
               el: {
                 clearable: true,
-                type: 'month',
-                valueFormat: 'yyyy-MM',
+                type: 'daterange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
+                'start-placeholder': '开始日期',
+                'end-placeholder': '结束日期',
               },
             },
             {
@@ -177,6 +181,10 @@
         switch (ev) {
           case 'projectId':
             this.getSelect(val);
+            break;
+          case 'chargeTimeArr':
+            this.formData.data.chargeTimeStart = val?.[0];
+            this.formData.data.chargeTimeEnd = val?.[1];
             break;
           default:
             break;

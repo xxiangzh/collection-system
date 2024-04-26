@@ -38,7 +38,11 @@
       :dialogData="dialogCancelBeforeData"
     />
     <DialogMark v-if="dialogMarkData.show" v-model="dialogMarkData.show" :dialogData="dialogMarkData" />
-    <dialog-receipt-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-receipt-preview>
+    <dialog-receipt-preview-all
+      v-if="previewData.show"
+      v-model="previewData.show"
+      :dialogData="previewData"
+    ></dialog-receipt-preview-all>
     <dialog-receipt-remark
       v-if="dialogReceiptRemarkData.show"
       v-model="dialogReceiptRemarkData.show"
@@ -49,6 +53,11 @@
       v-model="dialogReconciliationExportData.show"
       :updateRow="dialogReconciliationExportData.data"
     ></dialogReconciliationExport>
+    <dialog-receipt-preview
+      v-if="receiptPreviewData.show"
+      v-model="receiptPreviewData.show"
+      :dialogData="receiptPreviewData"
+    ></dialog-receipt-preview>
   </div>
 </template>
 
@@ -68,7 +77,8 @@
   import DialogCancelBefore from './component/DialogCancelBefore.vue';
   import DialogMark from './component/DialogMark.vue';
   import { fetch } from './service/interactors';
-  import DialogReceiptPreview from './component/DialogReceiptPreview.vue';
+  import DialogReceiptPreviewAll from './component/DialogReceiptPreview.vue';
+  import DialogReceiptPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
 
   export default {
     name: 'chargeDetail',
@@ -100,6 +110,7 @@
       DialogCancelRed,
       DialogCancelBefore,
       DialogMark,
+      DialogReceiptPreviewAll,
       DialogReceiptPreview,
     },
     data() {
@@ -154,6 +165,10 @@
           data: {},
         },
         dialogReconciliationExportData: {
+          show: false,
+          data: {},
+        },
+        receiptPreviewData: {
           show: false,
           data: {},
         },
@@ -396,6 +411,16 @@
                   },
                   []
                 ),
+              },
+            };
+            break;
+          case 'receiptPreview':
+            this.receiptPreviewData = {
+              show: true,
+              title: '收据',
+              data: {
+                no: value?.receiptNo,
+                type: 'RECEIPT',
               },
             };
             break;
