@@ -1,4 +1,5 @@
 import axios from 'axios';
+import qs from 'qs';
 import { Message, MessageBox } from 'element-ui';
 import { removeToken, getToken } from '@/utils/auth';
 import { removePending, addPending } from '@/utils/pending';
@@ -125,6 +126,13 @@ server.interceptors.response.use(
                 type: 'warning',
               });
               removeToken();
+              if (window.location.href.includes('ebank/index')) {
+                const query = qs.parse(window.location.href.split('?')[1]);
+                window.location.replace(
+                  `${unifiedURI()}#/login?cb=${window.encodeURIComponent(window.location.href)}&tId=${query.tenantId}`
+                );
+                return;
+              }
               window.location.replace(`${unifiedURI()}`);
               break;
             default:
