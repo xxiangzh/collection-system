@@ -52,7 +52,7 @@ const chartDataTranslator = (data, option = {}) => {
 
 // 仪表用量分析左侧菜单
 export async function getMeterNavi(params) {
-  const { data } = await Api.baseApi(params, 'meterNavi');
+  const { data } = await Api._baseApi(params, 'meterNavi');
   data.forEach((item) => {
     switch (item.meterType) {
       // 户表图标
@@ -80,19 +80,19 @@ export async function getMeterNavi(params) {
 
 // 仪表用量分析图表数据
 export async function getMeterData(params) {
-  const { data } = await Api.baseApi(params, 'meterData');
+  const { data } = await Api._baseApi(params, 'meterData');
   return chartDataTranslator(data);
 }
 
 // 回路用量分析左侧菜单
 export async function getCircuitNavi(params) {
-  const { data } = await Api.baseApi(params, 'circuitNavi');
+  const { data } = await Api._baseApi({ ...params, meterType: 'PUBLIC' }, 'circuitNavi');
   return data;
 }
 
 // 回路用量分析图表数据
 export async function getCircuitData(params) {
-  const { data } = await Api.baseApi(params, 'circuitData');
+  const { data } = await Api._baseApi(params, 'circuitData');
   return chartDataTranslator(data, {
     nameMap: {
       meters: '用量',
