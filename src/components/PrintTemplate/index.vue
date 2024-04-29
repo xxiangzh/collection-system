@@ -118,7 +118,7 @@
               this.htmlContent = htmlStr;
               setTimeout(() => {
                 window.print();
-                window.close();
+                // window.close();
               }, 500);
             }
           } else if (cacheSessionKey) {
