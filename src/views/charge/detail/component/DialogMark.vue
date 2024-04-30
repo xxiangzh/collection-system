@@ -45,6 +45,7 @@
               required: true,
               el: {
                 type: 'textarea',
+                placeholder: this.$receiptDes.summary,
               },
             },
           ],

@@ -43,6 +43,7 @@
               value: 'receiptRemark',
               type: 'input',
               el: {
+                placeholder: this.$receiptDes.remark,
                 type: 'textarea',
                 rows: 4,
               },

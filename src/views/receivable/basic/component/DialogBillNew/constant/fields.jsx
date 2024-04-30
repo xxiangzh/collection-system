@@ -1,3 +1,5 @@
+import Vue from 'vue';
+
 export const FIELD_LIST = [
   {
     label: '应收金额',
@@ -43,6 +45,8 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       style: 'width:100%',
+      placeholder: Vue.$receiptDes.remark,
+      type: 'textarea',
     },
   },
   {
@@ -58,6 +62,8 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       style: 'width:100%',
+      placeholder: Vue.$receiptDes.summary,
+      type: 'textarea',
     },
   },
   {

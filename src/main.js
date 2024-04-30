@@ -32,6 +32,11 @@ import directivesEnum from './enums/directivesEnum.js';
 // 全局路由拦截器
 import '@/router/beforeEach.global';
 
+import { receiptDes } from './enums/commonEnum.js';
+
+// eslint-disable-next-line no-multi-assign
+Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
+
 Vue.use(ElmUi);
 Vue.use(preventReClick);
 Vue.use(inputLimit);

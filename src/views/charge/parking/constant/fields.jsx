@@ -1,3 +1,4 @@
+import Vue from 'vue';
 import { isValidPlateNo, isValidPhone } from '@/utils/validate';
 
 export const RULES = {
@@ -115,7 +116,8 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       type: 'textarea',
-      rows: 1,
+      placeholder: Vue.$receiptDes.summary,
+      rows: 2,
     },
   },
   {
@@ -124,6 +126,8 @@ export const FIELD_LIST = [
     type: 'input',
     el: {
       clearable: true,
+      placeholder: Vue.$receiptDes.remark,
+      type: 'textarea',
     },
   },
   {
@@ -246,6 +250,8 @@ export const FIELD_LIST_MONTH = [
     type: 'input',
     el: {
       clearable: true,
+      placeholder: Vue.$receiptDes.remark,
+      type: 'textarea',
     },
   },
   {
@@ -374,6 +380,7 @@ export const FIELD_LIST_REFUND = [
       disabled: true,
       type: 'textarea',
       rows: 1,
+      placeholder: Vue.$receiptDes.remark,
     },
   },
   {
@@ -467,6 +474,8 @@ export const FIELD_LIST_TOTAL_REFUND = [
     type: 'input',
     el: {
       clearable: true,
+      placeholder: Vue.$receiptDes.remark,
+      type: 'textarea',
     },
   },
   {

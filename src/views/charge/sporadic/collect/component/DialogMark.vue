@@ -19,7 +19,7 @@
     />
     <div class="dis_flex">
       <span>备注</span>
-      <el-input type="textarea" v-model="form.remark" placeholder="请输入备注" rows="1"></el-input>
+      <el-input type="textarea" v-model="form.remark" rows="1" :placeholder="this.$receiptDes.summary"></el-input>
     </div>
     <span slot="footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>保 存</el-button>
