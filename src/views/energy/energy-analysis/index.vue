@@ -10,7 +10,7 @@
       </el-radio-group>
       <div style="height: calc(100% - 42px); padding-top: 15px; display: flex">
         <div style="width: 240px; height: 100%; background: #f7f7f7">
-          <div class="title">仪表试图</div>
+          <div class="title">仪表视图</div>
           <el-virtual-tree
             style="height: calc(100% - 54px)"
             :data="leftTreeData"

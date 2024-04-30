@@ -19,8 +19,8 @@ import Api from './api';
 const chartDataTranslator = (data, option = {}) => {
   const { nameMap, labelName, label, value } = {
     nameMap: {
-      meters: '供电局用量',
-      sum: '抄表汇总用量',
+      meters: '抄表汇总用量',
+      sum: '供电局用量',
     },
     labelName: '月份',
     label: 'month',
@@ -31,18 +31,20 @@ const chartDataTranslator = (data, option = {}) => {
   const rows = [];
   Object.keys(data ?? {}).forEach((key) => {
     const columnName = nameMap[key];
-    columns.push(columnName);
-    data[key].forEach((item) => {
-      const existRow = rows.find((_) => _[labelName] === item[label]);
-      if (existRow) {
-        existRow[columnName] = item[value];
-      } else {
-        rows.push({
-          [labelName]: item[label],
-          [columnName]: item[value],
-        });
-      }
-    });
+    if (columnName) {
+      columns.push(columnName);
+      data[key].forEach((item) => {
+        const existRow = rows.find((_) => _[labelName] === item[label]);
+        if (existRow) {
+          existRow[columnName] = item[value];
+        } else {
+          rows.push({
+            [labelName]: item[label],
+            [columnName]: item[value],
+          });
+        }
+      });
+    }
   });
   return {
     columns,
@@ -81,7 +83,12 @@ export async function getMeterNavi(params) {
 // 仪表用量分析图表数据
 export async function getMeterData(params) {
   const { data } = await Api._baseApi(params, 'meterData');
-  return chartDataTranslator(data);
+  if (params.meterType === 'FEE') return chartDataTranslator(data);
+  return chartDataTranslator(data, {
+    nameMap: {
+      meters: '用量',
+    },
+  });
 }
 
 // 回路用量分析左侧菜单
