@@ -40,30 +40,21 @@
           contractNoticeBatchPrint,
         },
         loading: false,
-        originPrint: null,
       };
     },
     mounted() {
-      this.initPrint();
-
       this.init();
-    },
-    beforeDestroy() {
-      document.removeEventListener('keydown', this.keydownListener);
-      if (this.originPrint) {
-        window.print = this.originPrint;
-      }
     },
     watch: {
       htmlData(val) {
-        this.htmlContent = val;
+        this.setHtmlContent(val);
       },
     },
     methods: {
       async init() {
         if (this.isPreview) {
           // 预览模式
-          this.htmlContent = this.htmlData;
+          await this.setHtmlContent(this.htmlData);
           return;
         }
         const {
@@ -103,7 +94,7 @@
                 type: 'warning',
               })
                 .then(async () => {
-                  this.htmlContent = htmlStr;
+                  await this.setHtmlContent(htmlStr);
                   this.loading = false;
                   setTimeout(() => {
                     window.print();
@@ -114,8 +105,8 @@
                   window.close();
                 });
             } else {
+              await this.setHtmlContent(htmlStr);
               this.loading = false;
-              this.htmlContent = htmlStr;
               setTimeout(() => {
                 window.print();
                 window.close();
@@ -123,7 +114,7 @@
             }
           } else if (cacheSessionKey) {
             // 支持从 session 中取出打印
-            this.htmlContent = sessionStorage.getItem(cacheSessionKey);
+            await this.setHtmlContent(sessionStorage.getItem(cacheSessionKey));
             this.loading = false;
             setTimeout(() => {
               window.print();
@@ -131,7 +122,7 @@
             }, 500);
           } else {
             const { data } = await this.apiList[api]({ no, type });
-            this.htmlContent = data?.contentHtml;
+            await this.setHtmlContent(data?.contentHtml);
             this.loading = false;
             if (autoPrint) {
               setTimeout(() => {
@@ -146,62 +137,88 @@
           if (!batchPrint && type === 'RECEIPT') window.localStorage.setItem('isPrint', true);
         }
       },
-      keydownListener(event) {
-        if (event.ctrlKey && event.key === 'p') {
-          event.preventDefault();
-          window.print();
+      setHtmlContent(val) {
+        this.htmlContent = val;
+        return new Promise((resolve) => {
+          setTimeout(async () => {
+            try {
+              if (this.isPreview) {
+                await this.canvasSeal();
+              } else if (this.$route.query?.type === 'RECEIPT') {
+                await this.canvasAll();
+              }
+              resolve();
+            } catch (error) {
+              resolve();
+            }
+          }, 500);
+        });
+      },
+      async canvasSeal() {
+        const node = document.querySelector('#checkPageCompleteJs');
+        const img = node && node.querySelector('.receipt-seal img');
+        if (!img) return;
+        try {
+          const canvas = await htmlToImage.toCanvas(img, { quality: 1, pixelRatio: 3, backgroundColor: '#ffffff00' });
+          canvas.style.width = `${img.width}px`;
+          canvas.style.height = `${img.height}px`;
+          img.parentElement.appendChild(canvas);
+          img.parentElement.removeChild(img);
+        } catch (error) {
+          console.log(error);
         }
       },
-      initPrint() {
-        // ctrl p 监听
-        document.addEventListener('keydown', this.keydownListener);
-        this.originPrint = window.print.bind(window);
-        window.print = async () => {
-          // 打印容器
-          const dom = document.querySelector('.print-template-dom');
-          // 模板内容
-          const node = document.querySelector('#checkPageCompleteJs');
-          let image = null;
-          const beforePrint = async () => {
-            // a4 纸长度 210mm 打印默认边距 10mm 需要纸长度 - 边距生成的图片打印时才不会变形
-            dom.style.width = 'calc(210mm - 20mm)';
-            node.style.paddingBottom = '100px';
-            // Array.from(node.querySelectorAll('img')).forEach((img) => {
-            //   if (img.src?.includes('bop-core')) {
-            //     img.parentElement.removeChild(img);
-            //   }
-            // });
-            try {
-              const dataUrl = await htmlToImage.toJpeg(node, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' });
-              const img = new Image();
-              img.style.width = '100%';
-              img.src = dataUrl;
-              dom.appendChild(img);
-              image = img;
+      async canvasAll() {
+        // 打印容器
+        const dom = document.querySelector('.print-template-dom');
+        // 模板内容
+        const node = document.querySelector('#checkPageCompleteJs');
+        try {
+          // a4 纸长度 210mm 打印默认边距 10mm 需要纸长度 - 边距生成的图片打印时才不会变形
+          dom.style.width = 'calc(210mm - 20mm)';
 
-              // 恢复宽度以自适应其他纸张大小
-              dom.style.width = 'inherit';
-              node.style.display = 'none';
-            } catch (error) {
-              dom.style.width = 'inherit';
-              throw new Error(error);
-            }
-          };
-          const afterPrint = () => {
-            node.style.display = 'block';
-            image && dom.removeChild(image);
-          };
+          // Array.from(node.querySelectorAll('img')).forEach((img) => {
+          //   if (img.src?.includes('bop-charge')) {
+          //     img.parentElement.removeChild(img);
+          //   }
+          // });
 
-          try {
-            await beforePrint();
-          } catch (error) {
-            console.error(error);
-          }
-          setTimeout(() => {
-            this.originPrint();
-            afterPrint();
-          }, 500);
-        };
+          const printAreaArray = Array.from(node.querySelectorAll('.printArea'));
+          const containerArray = await Promise.all(
+            printAreaArray.map(async (printArea, index) => {
+              const container = document.createElement('div');
+              if (index !== printAreaArray.length - 1) {
+                container.style.pageBreakAfter = 'always';
+              }
+
+              printArea.style.paddingBottom = '100px';
+              const [canvas /* , dataUrl */] = await Promise.all([
+                htmlToImage.toCanvas(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' }),
+                // htmlToImage.toJpeg(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' }),
+              ]);
+
+              canvas.style.width = `${printArea.clientWidth}px`;
+              canvas.style.height = `${(printArea.clientWidth / canvas.width) * canvas.height}px`;
+              container.appendChild(canvas);
+
+              // const img = new Image();
+              // img.style.width = '100%';
+              // // img.style.display = 'none';
+              // img.src = dataUrl;
+              // container.appendChild(img);
+
+              return container;
+            })
+          );
+
+          node.innerHTML = '';
+          containerArray.forEach((container) => {
+            node.appendChild(container);
+          });
+        } catch (error) {
+          console.error(error);
+          dom.style.width = 'inherit';
+        }
       },
     },
   };
@@ -210,7 +227,7 @@
   @import './common.scss';
 </style>
 <style lang="scss" scoped>
-  .print-template-dom ::v-deep img {
+  .print-template-dom {
     user-select: none !important;
     pointer-events: none !important;
 
