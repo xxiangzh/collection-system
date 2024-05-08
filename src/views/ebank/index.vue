@@ -39,16 +39,18 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapActions, mapState } from 'vuex';
   import { useProjectList } from '@/hooks/event/useProject';
   import Api from './service/api';
   import { paymentNoticePreview } from '@/api/common';
   import { formatTime } from '@/utils/util.js';
+  import { setToken } from '@/utils/auth';
 
   export default {
     data() {
       return {
         listTypeInfo: {
+          tenantList: [],
           projectList: [],
           buildingsList: [],
           roomNoList: [],
@@ -57,12 +59,28 @@
         formData: {
           ref: null,
           data: {
+            tenantId: '',
             projectId: '',
             buildingId: '',
             roomId: '',
             customerId: '',
           },
           fieldList: [
+            {
+              label: '租户',
+              value: 'tenantId',
+              type: 'select',
+              list: 'tenantList',
+              event: 'tenantId',
+              defaultProps: {
+                label: 'name',
+                value: 'id',
+              },
+              el: {
+                filterable: true,
+                clearable: false,
+              },
+            },
             {
               label: '物业项目',
               value: 'projectId',
@@ -76,7 +94,7 @@
               el: {
                 filterable: true,
                 clearable: false,
-                disabled: true,
+                // disabled: true,
               },
             },
             {
@@ -131,14 +149,30 @@
         disabled: true,
       };
     },
+    computed: {
+      ...mapState('user', ['userData']),
+    },
     async created() {
-      const { projectList } = await useProjectList(this.formData.data);
-      this.formData.data.projectId = this.$route.query.projectId / 1;
-      this.listTypeInfo.projectList = projectList;
-      this.getBuildingsList();
+      const { data: tenantList } = await Api.fetch({}, 'getListTenant');
+      this.listTypeInfo.tenantList = tenantList;
+      this.formData.data.tenantId = this.userData.tenantId;
+      await this.getProjectList();
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      async switchTenant() {
+        const {
+          data: { token },
+        } = await Api.fetch({ account: this.userData.account, tenantId: this.formData.data.tenantId }, 'switchTenant');
+        setToken(token);
+        await this.getProjectList();
+      },
+      async getProjectList() {
+        const { projectList, projectId } = await useProjectList(this.formData.data);
+        this.formData.data.projectId = projectId;
+        this.listTypeInfo.projectList = projectList;
+        this.handleEvent('projectId');
+      },
       async getBuildingsList() {
         this.listTypeInfo.buildingsList = await this.getSelectData({
           apiName: 'buildingsList',
@@ -222,8 +256,14 @@
       },
       handleEvent(ev) {
         switch (ev) {
+          case 'tenantId':
+            this.switchTenant();
+            break;
           case 'projectId':
             this.getBuildingsList();
+            this.formData.data.buildingId = null;
+            this.formData.data.roomId = null;
+            this.formData.data.customerId = null;
             break;
           case 'buildingId':
             this.getRoomNoList();
@@ -331,7 +371,7 @@
     }
   }
   .content {
-    width: 1208px;
+    width: 1218px;
     margin: 0 auto;
     padding-bottom: 100px;
     ::v-deep {
