@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
+    <title>编组 6</title>
+    <desc>Created with Sketch.</desc>
+    <g id="田丁能耗" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="田丁能耗-能耗分析-仪表（户表、公区、分摊）" transform="translate(-281.000000, -584.000000)">
+            <rect fill="#F2F8F9" x="0" y="0" width="1440" height="947"></rect>
+            <rect id="bg-grey" fill="#F0F2F5" x="0" y="0" width="1440" height="947"></rect>
+            <path d="M237,120 L1423,120 C1424.10457,120 1425,120.895431 1425,122 L1425,930 C1425,931.104569 1424.10457,932 1423,932 L237,932 C235.895431,932 235,931.104569 235,930 L235,122 C235,120.895431 235.895431,120 237,120 Z" id="Rectangle-5" fill="#FFFFFF"></path>
+            <g id="编组-10" transform="translate(250.000000, 198.000000)">
+                <polygon id="Rectangle-5" fill="#F7F7F7" points="0 0 240 0 240 719 0 719"></polygon>
+                <g id="编组-4" transform="translate(15.000000, 306.000000)" fill-rule="nonzero" stroke="#979797">
+                    <g id="编组-4备份-9" transform="translate(0.000000, 72.000000)">
+                        <g id="编组-6" transform="translate(16.000000, 8.000000)">
+                            <path d="M7.68406723,1.52214932 C4.2265726,1.77790256 1.50051921,4.6644812 1.5,8.18779234 C1.5,11.8793459 4.49251365,14.8718596 8.18406723,14.8718596 C11.7074308,14.8718596 14.594001,12.1458166 14.8497159,8.68779234 L7.68406723,8.68779234 L7.68406723,1.52214932 Z" id="路径"></path>
+                            <path d="M9.5,1.59888289 L9.5,6.63805956 L14.5391767,6.63805956 C13.9699369,4.1311645 12.0068951,2.16812264 9.5,1.59888289 Z" id="路径"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

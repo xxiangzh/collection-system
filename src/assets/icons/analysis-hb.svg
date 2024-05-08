@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
+    <title>户表抄表统计</title>
+    <desc>Created with Sketch.</desc>
+    <g id="田丁能耗" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="田丁能耗-能耗分析-仪表（户表、公区、分摊）" transform="translate(-281.000000, -262.000000)" fill="#999999" fill-rule="nonzero">
+            <g id="编组-10" transform="translate(250.000000, 198.000000)">
+                <g id="编组-4备份-6" transform="translate(15.000000, 54.000000)">
+                    <g id="户表抄表统计" transform="translate(16.000000, 10.000000)">
+                        <path d="M13.8,15 L2.2,15 C1.5,15 1,14.4 1,13.6 L1,3.4 C1,2.6 1.5,2 2.2,2 L13.8,2 C14.5,2 15,2.6 15,3.4 L15,13.6 C15,14.4 14.5,15 13.8,15 Z M2.2,3.2 C2.1,3.2 2,3.3 2,3.4 L2,13.6 C2,13.7 2.1,13.8 2.2,13.8 L13.8,13.8 C13.9,13.8 14,13.7 14,13.6 L14,3.4 C14,3.3 13.9,3.2 13.8,3.2 L2.2,3.2 Z" id="形状"></path>
+                        <path d="M4.6,10.4 C4.5,10.4 4.3,10.3 4.2,10.2 C4,10.1 4,9.8 4.2,9.6 L6.6,7.3 C6.7,7.1 6.9,7.1 7,7.1 C7.1,7.1 7.3,7.2 7.4,7.3 L9.3,9.3 L11.4,7.4 C11.6,7.2 11.9,7.2 12.1,7.4 C12.3,7.6 12.3,7.9 12.1,8.1 L9.6,10.3 C9.4,10.5 9.1,10.5 8.9,10.3 L7,8.3 L4.9,10.3 C4.8,10.4 4.7,10.4 4.6,10.4 Z" id="路径"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
