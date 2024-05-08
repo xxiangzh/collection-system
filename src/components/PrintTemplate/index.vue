@@ -159,7 +159,12 @@
         const img = node && node.querySelector('.receipt-seal img');
         if (!img) return;
         try {
-          const canvas = await htmlToImage.toCanvas(img, { quality: 1, pixelRatio: 3, backgroundColor: '#ffffff00' });
+          const canvas = await htmlToImage.toCanvas(img, {
+            quality: 1,
+            pixelRatio: 3,
+            backgroundColor: '#ffffff00',
+            cacheBust: true,
+          });
           canvas.style.width = `${img.width}px`;
           canvas.style.height = `${img.height}px`;
           img.parentElement.appendChild(canvas);
@@ -193,8 +198,8 @@
 
               printArea.style.paddingBottom = '100px';
               const [canvas /* , dataUrl */] = await Promise.all([
-                htmlToImage.toCanvas(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' }),
-                // htmlToImage.toJpeg(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff' }),
+                htmlToImage.toCanvas(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff', cacheBust: true }),
+                // htmlToImage.toJpeg(printArea, { quality: 1, pixelRatio: 3, backgroundColor: '#fff',cacheBust:true }),
               ]);
 
               canvas.style.width = `${printArea.clientWidth}px`;
