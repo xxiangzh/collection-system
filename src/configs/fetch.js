@@ -168,14 +168,14 @@ server.interceptors.response.use(
         message: '网络错误，请检查网络是否正常',
       });
       return Promise.reject();
-    } else if (code === 'ECONNABORTED' || message.includes('timeout')) {
+    } else if (code === 'ECONNABORTED' || message.includes('timeout') || message === 'Network Error') {
       /**
        * 请求超时处理
        * 并在设置的请求次数内，重新请求数据
        */
       // 设置变量即跟踪重试次数
       config.__retryCount = config.__retryCount || 1;
-      if (config.__retryCount >= config.retry) {
+      if (config.__retryCount >= (message === 'Network Error' ? 5 : config.retry)) {
         Message.error({
           message: '请求超时，请检查网络是否正常',
         });
@@ -190,6 +190,7 @@ server.interceptors.response.use(
       });
       // 返回重试请求
       return resquestAgain.then(() => {
+        config.cancelToken = null;
         return server.request(config);
       });
     } else {
