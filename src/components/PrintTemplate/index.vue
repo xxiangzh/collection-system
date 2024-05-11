@@ -144,7 +144,7 @@
             try {
               if (this.isPreview) {
                 await this.canvasSeal();
-              } else if (this.$route.query?.type === 'RECEIPT') {
+              } else if (this.$route.query?.type === 'RECEIPT' && this.$route.query?.autoPrint) {
                 await this.canvasAll();
               }
               resolve();
@@ -191,6 +191,10 @@
           const printAreaArray = Array.from(node.querySelectorAll('.printArea'));
           const containerArray = await Promise.all(
             printAreaArray.map(async (printArea, index) => {
+              const table = printArea.querySelector('.receipt-table');
+              if (table?.clientWidth > dom.clientWidth - 20) {
+                dom.style.width = `${table.clientWidth + 20}px`;
+              }
               const container = document.createElement('div');
               if (index !== printAreaArray.length - 1) {
                 container.style.pageBreakAfter = 'always';
