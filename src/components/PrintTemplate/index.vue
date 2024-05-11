@@ -140,18 +140,23 @@
       setHtmlContent(val) {
         this.htmlContent = val;
         return new Promise((resolve) => {
-          setTimeout(async () => {
-            try {
-              if (this.isPreview) {
-                await this.canvasSeal();
-              } else if (this.$route.query?.type === 'RECEIPT' && this.$route.query?.autoPrint) {
-                await this.canvasAll();
+          const delayFn = (fn) => {
+            setTimeout(async () => {
+              try {
+                await fn();
+                resolve();
+              } catch (error) {
+                resolve();
               }
-              resolve();
-            } catch (error) {
-              resolve();
-            }
-          }, 500);
+            }, 500);
+          };
+          if (this.isPreview) {
+            delayFn(this.canvasSeal);
+          } else if (this.$route.query?.type === 'RECEIPT' && this.$route.query?.autoPrint) {
+            delayFn(this.canvasAll);
+          } else {
+            resolve();
+          }
         });
       },
       async canvasSeal() {
