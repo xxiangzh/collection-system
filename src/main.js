@@ -26,7 +26,7 @@ import 'element-ui/lib/theme-chalk/icon.css';
 import './styles/index.scss';
 
 // Register icon Sprite
-import 'vite-plugin-svg-icons/register';
+import 'virtual:svg-icons-register';
 import globalEnums from './enums/globalEnum.js';
 import directivesEnum from './enums/directivesEnum.js';
 // 全局路由拦截器
