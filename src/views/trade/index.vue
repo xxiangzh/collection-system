@@ -30,7 +30,7 @@
     // },
     computed: {
       iframeUrl() {
-        return `${tmsUrl()}/pm${this.$route.path}?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
+        return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
       },
       btnPerms() {
         const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
