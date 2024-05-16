@@ -7,7 +7,7 @@ export default [
     },
     children: [
       {
-        path: '/trade/order/tradeIndex',
+        path: '/pm/trade/order/tradeIndex',
         component: () => import('@/views/trade/index.vue'),
         meta: {
           title: '交易订单',
