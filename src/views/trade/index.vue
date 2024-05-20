@@ -12,6 +12,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import { tmsUrl } from '@/configs/baseUrl';
   import { getToken } from '@/utils/auth';
 
@@ -29,8 +30,13 @@
     //   };
     // },
     computed: {
+      ...mapState('user', ['userData']),
       iframeUrl() {
-        return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
+        if (this.userData.account === 'superadmin' && this.$route.path === '/pm/trade/order/tradeIndex') {
+          return `${tmsUrl()}/trade/order/tradeIndex?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
+        } else {
+          return `${tmsUrl()}${this.$route.path}?access_token=${getToken()}&btnPerms=${this.btnPerms}`;
+        }
       },
       btnPerms() {
         const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
