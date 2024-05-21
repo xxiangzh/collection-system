@@ -119,13 +119,13 @@ server.interceptors.response.use(
         } else {
           switch (res.errorCode) {
             case 512345:
-              await MessageBox.confirm('进入该系统前需要重新登录, 点击确定跳转登录页', '提示', {
+              await MessageBox.confirm('登录已失效, 点击确定跳转登录页', '提示', {
                 confirmButtonText: '确定',
                 cancelButtonText: '取消',
                 type: 'warning',
               });
               removeToken();
-              window.location.replace(`${unifiedURI()}`);
+              window.location.replace(`${unifiedURI()}#/login`);
               break;
             default:
               if (response.config?.errorCallback) {
