@@ -65,7 +65,7 @@ const server = axios.create({
     return true;
   },
   // 设置全局请求次数
-  retry: 1,
+  retry: 3,
   // 设置全局请求间隙
   retryDelay: 1000,
 });
@@ -168,7 +168,7 @@ server.interceptors.response.use(
         message: '网络错误，请检查网络是否正常',
       });
       return Promise.reject();
-    } else if (code === 'ECONNABORTED' || message.includes('timeout')) {
+    } else if (code === 'ECONNABORTED' || message.includes('timeout') || message.includes('Network Error')) {
       /**
        * 请求超时处理
        * 并在设置的请求次数内，重新请求数据
@@ -190,6 +190,7 @@ server.interceptors.response.use(
       });
       // 返回重试请求
       return resquestAgain.then(() => {
+        config.cancelToken = null;
         return server.request(config);
       });
     } else {
