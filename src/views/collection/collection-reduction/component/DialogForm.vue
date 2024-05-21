@@ -14,8 +14,9 @@
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
-      label-width="100px"
+      label-width="108px"
       :disabled="updateRow && updateRow.isDetail"
+      @handleEvent="handleEvent"
     >
       <template v-slot:form-reduceRuleInfoDTOList>
         <add-minus
@@ -60,7 +61,10 @@
                   filterable
                   multiple
                   v-model="row.categoryIds"
-                  @change="categoryIdsChange"
+                  @change="
+                    categoryIdsChange();
+                    getProductListDebounce(row);
+                  "
                   placeholder="请选择一个或者多个收费类别"
                 >
                   <el-option
@@ -70,6 +74,31 @@
                     :key="item.id"
                     :label="item.name"
                     :value="item.id"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item
+                v-if="formData.data.strategyLevel === 'PROJECT'"
+                label="收费项"
+                :prop="`reduceRuleInfoDTOList.${index}.productIds`"
+                :rules="{
+                  required: true,
+                  message: '请选择收费项',
+                  trigger: 'change',
+                }"
+              >
+                <el-select
+                  filterable
+                  multiple
+                  v-model="row.productIds"
+                  @change="productIdsChange"
+                  placeholder="请选择一个或者多个收费项"
+                >
+                  <el-option
+                    v-for="item in row.productList || []"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value"
                   ></el-option>
                 </el-select>
               </el-form-item>
@@ -214,9 +243,11 @@
 <script>
   import { mapActions } from 'vuex';
   import AddMinus from '@/components/Add-minus/index.vue';
-  import { deepClone } from '@/utils/util';
+  import { deepClone, debounce } from '@/utils/util';
   // import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { collectionReduceTypes } from '@/enums/commonEnum';
+  import { collectionReduceTypes, OR } from '@/enums/commonEnum';
+  import { useProjectList } from '@/hooks/event/useProject';
+  import { strategyLevelList } from '../constant/enums';
 
   const reduceObj = {
     overdueRangeDTOS: [
@@ -227,6 +258,7 @@
     ],
     chargeType: '',
     categoryIds: [],
+    productIds: [],
   };
 
   export default {
@@ -295,6 +327,10 @@
               value: '5-N',
             },
           ],
+          strategyLevelList,
+          orList: OR,
+          productList: [],
+          projectList: [],
         },
         formData: {
           ref: null,
@@ -315,6 +351,51 @@
               },
             },
             {
+              label: '适用范围',
+              value: 'strategyLevel',
+              type: 'select',
+              list: 'strategyLevelList',
+              event: 'strategyLevel',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                disabled: false,
+              },
+            },
+            {
+              label: '物业项目',
+              value: 'projectId',
+              type: 'select',
+              list: 'projectList',
+              event: 'projectId',
+              show: false,
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                disabled: false,
+              },
+            },
+            {
+              label: '是否同步APP',
+              value: 'appDeductFlag',
+              type: 'radio',
+              list: 'orList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                style: 'width: 240px',
+              },
+            },
+            {
               label: '',
               value: 'reduceRuleInfoDTOList',
               type: 'slot',
@@ -327,6 +408,9 @@
       };
     },
     async created() {
+      this.getProductListDebounce = debounce(this.getProductList, 1000);
+      const { projectList } = await useProjectList({});
+      this.listTypeInfo.projectList = projectList;
       // this.listTypeInfo.reduceTypeList = await useDictionary('IDCDTN');
       this.listTypeInfo.categoryTypeList = await this.getSelectData({
         apiName: 'categoryList',
@@ -334,8 +418,11 @@
         params: {},
       });
       if (this.updateRow) {
+        this.$findItem(this.formData.fieldList, 'strategyLevel').el.disabled = true;
+        this.$findItem(this.formData.fieldList, 'projectId').el.disabled = true;
         await this.getDetail();
         this.categoryIdsChange();
+        this.handleEvent('strategyLevel', this.formData.data.strategyLevel, true);
       } else {
         this.formData.data.reduceRuleInfoDTOList.push(deepClone(reduceObj));
       }
@@ -354,15 +441,38 @@
         });
         this.formData.data = { ...res, reduceRuleInfoDTOList: res.reduceRuleInfoVOList };
       },
+      handleEvent(ev, val, isInit) {
+        switch (ev) {
+          case 'strategyLevel':
+            const projectShow = this.formData.data.strategyLevel === 'PROJECT';
+            this.$findItem(this.formData.fieldList, 'projectId').show = projectShow;
+            if (!projectShow) {
+              this.$set(this.formData.data, 'projectId', null);
+            }
+            this.handleEvent('projectId', this.formData.data.projectId, isInit);
+            break;
+          case 'projectId':
+            this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
+              this.getProductList(row, isInit);
+            });
+            break;
+
+          default:
+            break;
+        }
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { name, reduceRuleInfoDTOList } = this.formData.data;
+                const { name, strategyLevel, projectId, appDeductFlag, reduceRuleInfoDTOList } = this.formData.data;
                 const params = {
                   name,
+                  strategyLevel,
+                  projectId,
+                  appDeductFlag,
                   reduceRuleInfoDTOList,
                 };
                 if (reduceRuleInfoDTOList.length > 1) {
@@ -424,6 +534,21 @@
         });
         this.categoryIdsSelected = Array.from(new Set(arr));
       },
+      async getProductList(row, isInit = false) {
+        if (this.formData.data.projectId && row.categoryIds?.length > 0) {
+          const data = await this.getSelectData({
+            apiName: 'productList',
+            params: { projectId: this.formData.data.projectId, categoryIdList: row.categoryIds },
+          });
+          this.$set(row, 'productList', data);
+        } else {
+          this.$set(row, 'productList', []);
+        }
+        if (!isInit) {
+          this.$set(row, 'productIds', []);
+        }
+      },
+      productIdsChange() {},
     },
   };
 </script>
@@ -453,7 +578,7 @@
     }
   }
   .increase-area {
-    margin-left: -100px;
+    margin-left: -108px;
   }
   .percent {
     display: inline-block;

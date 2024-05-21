@@ -45,6 +45,14 @@
               :controls="false"
               :precision="row.condition === 'CZMON' ? 0 : 2"
               :min="0"
+              :data-tip="
+                row.conditionValue == null || row.conditionValue === 1
+                  ? '条件值为1时取当前月欠费'
+                  : row.conditionValue === 0
+                  ? '条件值0无效，条件值为1时取当前月欠费'
+                  : ''
+              "
+              :class="{ czmon_tip: row.condition === 'CZMON' }"
             ></el-input-number>
             <el-input-number
               v-if="
@@ -573,5 +581,12 @@
   }
   ::v-deep.dialog-form > .el-form-item--small.el-form-item:not(:nth-last-child(1)) {
     margin-bottom: 18px;
+  }
+  .czmon_tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    font-size: 12px;
+    color: #f55021;
+    line-height: 16px;
   }
 </style>
