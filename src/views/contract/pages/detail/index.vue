@@ -316,6 +316,7 @@
               }),
               isCustomer: true,
               type: 'PERSONAL',
+              isContract: 1,
             },
             'renterAppend'
           );
