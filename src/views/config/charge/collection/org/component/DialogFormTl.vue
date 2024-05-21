@@ -12,7 +12,7 @@
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      label-width="110px"
+      label-width="122px"
       :list-type-info="listTypeInfo"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
@@ -59,7 +59,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_TL_LIST } from '../constant/fields.jsx';
-  import { DATE } from '@/enums/commonEnum';
+  import { DATE, OR } from '@/enums/commonEnum';
   import UploadFile from '@/components/UploadFile/index.vue';
 
   export default {
@@ -100,6 +100,7 @@
         rsaPfxUrl: [],
         listTypeInfo: {
           collectionDateList: DATE,
+          orList: OR,
         },
       };
     },

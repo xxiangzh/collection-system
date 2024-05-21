@@ -68,17 +68,18 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 update: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'edit', row)}
+                    disabled={row.createType === 2}
+                  >
                     编辑
                   </el-button>
                 ),
               };
-              // const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(
-                h,
-                BTN_ARR,
-                Object.keys(BTN_ARR).filter((i) => BTN_ARR[i])
-              );
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
             },
           },
         ],

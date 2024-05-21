@@ -84,6 +84,19 @@ export default {
       render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
     },
     {
+      label: '收据号',
+      minWidth: '100px',
+      render: (h, { row }) =>
+        row.receiptNo ? (
+          <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'receiptPreview', row)}>
+            {row.receiptNo}
+          </span>
+        ) : (
+          <span>-</span>
+        ),
+      showOverflowTooltip: true,
+    },
+    {
       label: '实收金额',
       minWidth: 130,
       showOverflowTooltip: true,

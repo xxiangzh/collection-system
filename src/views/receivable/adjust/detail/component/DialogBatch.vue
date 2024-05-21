@@ -8,7 +8,8 @@
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
     :sumUpFields="['balanceAmount', 'adjustAmount']"
-    :dialogWidth="'1440px'"
+    :dialogWidth="dialogData.type === 'household' ? '1300px' : '1440px'"
+    :household="dialogData.type === 'household'"
   >
     <template #form>
       <el-form-item label="费用类型">
@@ -81,6 +82,7 @@
         { label: '按金额', value: 'AMOUNT' },
         { label: '自定义', value: 'CUSTOMIZE' },
       ];
+      const household = this.dialogData.type === 'household';
       return {
         adjustTypeList: ADJUST_TYPE,
         monthRangeData: null,
@@ -111,12 +113,12 @@
             {
               title: '房间号',
               field: 'room',
-              width: 65,
+              width: household ? 135 : 65,
             },
             {
               title: '客户',
               field: 'customerName',
-              width: 70,
+              width: household ? 135 : 70,
             },
             {
               title: '收费项',
@@ -126,7 +128,7 @@
             {
               title: '应收月份',
               field: 'receivableMonth',
-              width: 77,
+              width: household ? 135 : 77,
             },
             {
               title: '应收金额',

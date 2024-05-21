@@ -10,11 +10,11 @@ const sendThis = (_this) => {
 export default {
   sendThis,
   COLUMNS: [
-    {
-      type: 'selection',
-      minWidth: '50px',
-      selectable: (row) => !row.closeMonth,
-    },
+    // {
+    //   type: 'selection',
+    //   minWidth: '50px',
+    //   selectable: (row) => !row.closeMonth,
+    // },
     {
       label: '物业项目',
       prop: 'projectName',
@@ -40,6 +40,19 @@ export default {
       label: '车牌号',
       minWidth: '100px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+      showOverflowTooltip: true,
+    },
+    {
+      label: '收据号',
+      minWidth: '100px',
+      render: (h, { row }) =>
+        row.receiptNo ? (
+          <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'receiptPreview', row)}>
+            {row.receiptNo}
+          </span>
+        ) : (
+          <span>-</span>
+        ),
       showOverflowTooltip: true,
     },
     {

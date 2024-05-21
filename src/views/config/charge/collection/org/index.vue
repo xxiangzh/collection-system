@@ -47,6 +47,10 @@
             <li>优先级：</li>
             <li>{{ uData.priority }}</li>
           </ul>
+          <ul>
+            <li>是否托收违约金：</li>
+            <li>{{ (OR[uData.isCollectPenal] && OR[uData.isCollectPenal].label) || '' }}</li>
+          </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
               uData.id ? '修改' : '新建'
@@ -154,6 +158,10 @@
             <li>优先级：</li>
             <li>{{ TLData.priority }}</li>
           </ul>
+          <ul>
+            <li>是否托收违约金：</li>
+            <li>{{ (OR[TLData.isCollectPenal] && OR[TLData.isCollectPenal].label) || '' }}</li>
+          </ul>
           <div class="collection-org-footer">
             <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
               TLData.id ? '编辑' : '新建'
@@ -180,7 +188,7 @@
 
 <script>
   import { mapState, mapActions } from 'vuex';
-  import { ISENABLEDLIST, DATE } from '@/enums/commonEnum';
+  import { ISENABLEDLIST, DATE, OR } from '@/enums/commonEnum';
   // import { getByProject } from './service/interactors';
   import DialogForm from './component/DialogForm.vue';
   import DialogFormBank from './component/DialogFormBank.vue';
@@ -196,6 +204,7 @@
     data() {
       return {
         DATE,
+        OR,
         listTypeInfo: {},
         formData: {
           data: {
@@ -349,7 +358,7 @@
         margin-bottom: 20px;
         &:first-child {
           text-align: right;
-          width: 70px;
+          width: 120px;
         }
 
         &:last-child {
@@ -362,7 +371,7 @@
       li {
         margin-bottom: 20px;
         &:first-child {
-          width: 85px;
+          width: 120px;
           margin-left: -10px;
         }
       }

@@ -13,7 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="110px"
+      label-width="122px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
     />
@@ -28,7 +28,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from '../constant/fields.jsx';
-  import { DATE } from '@/enums/commonEnum';
+  import { DATE, OR } from '@/enums/commonEnum';
 
   export default {
     name: 'DialogForm',
@@ -44,6 +44,7 @@
         listTypeInfo: {
           banksList: [],
           collectionDateList: DATE,
+          orList: OR,
         },
         form: {
           projectId: '',
