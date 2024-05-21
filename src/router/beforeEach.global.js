@@ -39,8 +39,8 @@ router.beforeEach(async (to, from, next) => {
       (state) => {
         return state.user.token;
       },
-      async () => {
-        await store.dispatch(`menu/getAuth`);
+      () => {
+        store.dispatch(`menu/getAuth`);
       }
     );
 
