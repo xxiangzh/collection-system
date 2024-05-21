@@ -2,20 +2,6 @@ export const RULES = {};
 
 export const FIELD_LIST = [
   {
-    label: '收费类型',
-    value: 'chargeBusinessTypesArr',
-    type: 'select',
-    list: 'chargeBusinessTypeList',
-    required: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      multiple: true,
-    },
-  },
-  {
     label: '支付机构',
     value: 'payChannel',
     type: 'select',
