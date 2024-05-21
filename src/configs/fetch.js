@@ -160,15 +160,12 @@ server.interceptors.response.use(
     if (response) {
       errorHandle(response.status, response.data.message);
       return Promise.reject(response);
-    } else if (!window.navigator.onLine) {
-      /**
-       * 处理断网的情况
-       */
-      Message.error({
-        message: '网络错误，请检查网络是否正常',
-      });
-      return Promise.reject();
-    } else if (code === 'ECONNABORTED' || message.includes('timeout') || message.includes('Network Error')) {
+    } else if (
+      code === 'ECONNABORTED' ||
+      message.includes('timeout') ||
+      message.includes('Network Error') ||
+      !window.navigator.onLine
+    ) {
       /**
        * 请求超时处理
        * 并在设置的请求次数内，重新请求数据

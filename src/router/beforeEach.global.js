@@ -34,15 +34,8 @@ router.beforeEach(async (to, from, next) => {
     const systemId = to.query?.system_id;
     if (systemId) setSystemId(systemId);
 
-    store.commit(`user/SET_ACCESS_TOKEN`);
-    store.watch(
-      (state) => {
-        return state.user.token;
-      },
-      () => {
-        store.dispatch(`menu/getAuth`);
-      }
-    );
+    // eslint-disable-next-line no-use-before-define
+    tokenWatchFun();
 
     /* 防止二次请求菜单 */
     const { inited } = router;
@@ -70,6 +63,36 @@ router.beforeEach(async (to, from, next) => {
   }
 });
 
+function tokenWatchFun() {
+  store.commit(`user/SET_ACCESS_TOKEN`);
+  store.watch(
+    (state) => {
+      return state.user.token;
+    },
+    (newValue, oldValue) => {
+      if (oldValue && newValue !== oldValue) {
+        router.go(0);
+      }
+    }
+  );
+}
+
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible') {
+    console.log('Tab回到了当前页面');
+    tokenWatchFun();
+  }
+});
+
 window.addEventListener('vite:preloadError', () => {
-  window.location.reload(); // 例如，刷新页面
+  MessageBox.confirm('检测到新版本，点击确定刷新页面体验最新功能！', '提示', {
+    confirmButtonText: '确定',
+    type: 'warning',
+  })
+    .then(() => {
+      window.location.reload();
+    })
+    .catch(() => {
+      window.location.reload();
+    });
 });
