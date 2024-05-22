@@ -87,7 +87,7 @@ document.addEventListener('visibilitychange', function () {
   }
 });
 
-window.addEventListener('vite:preloadError', () => {
+router.onError((error) => {
   let count = 3;
   const interval = 1000; // 1秒间隔
   let timerId = null;
@@ -99,6 +99,7 @@ window.addEventListener('vite:preloadError', () => {
     type: 'warning',
     duration: 0, // 不自动关闭
     customClass: 'custom-notification', // 用于定制样式
+    dangerouslyUseHTMLString: true,
     onClose: () => {
       // 清理定时器
       if (timerId) {
