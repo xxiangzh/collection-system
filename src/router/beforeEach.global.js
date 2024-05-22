@@ -1,4 +1,4 @@
-import { Loading, MessageBox } from 'element-ui';
+import { Loading, Notification } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
@@ -85,14 +85,36 @@ document.addEventListener('visibilitychange', function () {
 });
 
 window.addEventListener('vite:preloadError', () => {
-  MessageBox.confirm('检测到新版本，点击确定刷新页面体验最新功能！', '提示', {
-    confirmButtonText: '确定',
+  let count = 3;
+  const interval = 1000; // 1秒间隔
+  let timerId = null;
+
+  // 初始化通知
+  const notificationInstance = Notification({
+    title: '警告',
+    message: `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`,
     type: 'warning',
-  })
-    .then(() => {
+    duration: 0, // 不自动关闭
+    customClass: 'custom-notification', // 用于定制样式
+    onClose: () => {
+      // 清理定时器
+      if (timerId) {
+        clearInterval(timerId);
+      }
+    },
+  });
+
+  // 开始倒计时
+  timerId = setInterval(() => {
+    count -= 1;
+    if (count <= 0) {
+      // 停止倒计时，刷新页面
+      clearInterval(timerId);
       window.location.reload();
-    })
-    .catch(() => {
-      window.location.reload();
-    });
+    } else {
+      // 更新通知内容
+      notificationInstance.title = '警告';
+      notificationInstance.message = `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`;
+    }
+  }, interval);
 });
