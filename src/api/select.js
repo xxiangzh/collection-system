@@ -7,10 +7,11 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import memoize from 'memoize';
 
 const { base, config, core, idc } = service;
 
-export default {
+const sApi = {
   // 数据字典api
   dictList(data) {
     return request({
@@ -502,3 +503,20 @@ export default {
     });
   },
 };
+
+// 不管请求参数强制缓存
+const forcedCacheKey = () => '_';
+
+[
+  {
+    apiName: 'projectList',
+    options: {
+      cacheKey: forcedCacheKey,
+    },
+  },
+  { apiName: 'listCitiesByCurrentEmployee' },
+].forEach(({ apiName, options = {} }) => {
+  sApi[apiName] = memoize(sApi[apiName], options);
+});
+
+export default sApi;
