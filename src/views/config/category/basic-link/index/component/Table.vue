@@ -5,7 +5,7 @@
       关联房间 <span>{{ statistData.planHouseCount }}</span> 条，关联车位<span> {{ statistData.parkLotCount }}</span>
       个
     </div> -->
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

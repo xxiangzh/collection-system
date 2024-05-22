@@ -1,6 +1,6 @@
 <template>
   <div class="table">
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableData"
       :columns="columns"

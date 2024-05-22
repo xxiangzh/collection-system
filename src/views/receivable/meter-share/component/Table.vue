@@ -14,7 +14,7 @@
       </el-upload>
     </div>
     <div class="table" v-loading="isLoading">
-      <elm-table
+      <elm-vxe-table
         border
         @pageChange="getTableList"
         :columns="columns"

@@ -4,7 +4,7 @@
       <svg-icon name="warning"></svg-icon>
       零星收费类别 <span>{{ total }}</span> 条
     </div> -->
-    <elm-table
+    <elm-vxe-table
       v-if="!isLoading"
       lazy
       border

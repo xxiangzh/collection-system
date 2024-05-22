@@ -7,6 +7,7 @@ export const COLUMNS = [
     prop: 'name',
     width: 180,
     showOverflowTooltip: true,
+    treeNode: true,
   },
   {
     label: '收费项编码',

@@ -3,7 +3,7 @@
     <div style="margin-bottom: 10px">
       <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$emit('action', 'add')">新建印章</el-button>
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       @pageChange="getTableData"

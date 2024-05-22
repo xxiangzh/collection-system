@@ -9,7 +9,7 @@
         <el-button @click="cancel">取消</el-button>
       </div>
     </div>
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableData"
       :columns="columns"

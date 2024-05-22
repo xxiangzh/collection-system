@@ -1,6 +1,6 @@
 <template>
   <div class="table receivable-basic">
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -248,7 +248,7 @@
       rowClassName({ row }) {
         const result =
           `${this.currentRow?.chargeObjectId}${this.currentRow?.customerId}` === `${row.chargeObjectId}${row.customerId}`
-            ? 'current-row'
+            ? 'current-row row--current'
             : '';
         return result;
       },

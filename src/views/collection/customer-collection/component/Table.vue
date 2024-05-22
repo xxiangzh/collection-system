@@ -5,7 +5,7 @@
       催收客户 <span>{{ statistData.chargeObjectsCount || 0 }}</span> 个，总欠费金额
       <span>{{ statistData.totalAmount || 0 }}</span> 元
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       max-height="600"

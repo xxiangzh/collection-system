@@ -14,6 +14,7 @@ export default {
     //   type: 'selection',
     //   minWidth: '50px',
     //   selectable: (row) => !row.closeMonth,
+    // fixed: 'left',
     // },
     {
       label: '物业项目',

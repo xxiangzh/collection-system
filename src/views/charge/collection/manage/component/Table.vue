@@ -4,7 +4,7 @@
       <svg-icon name="warning"></svg-icon>
       托收管理 <span>{{ total }}</span> 条
     </div> -->
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

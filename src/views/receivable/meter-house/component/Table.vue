@@ -17,7 +17,7 @@
       <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
     </div>
     <div class="table" v-loading="isLoading">
-      <elm-table
+      <elm-vxe-table
         border
         @pageChange="getTableData"
         :columns="columns"

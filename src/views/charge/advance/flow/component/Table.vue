@@ -1,6 +1,6 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <elm-table
+    <elm-vxe-table
       ref="elTable"
       border
       @pageChange="getTableData"

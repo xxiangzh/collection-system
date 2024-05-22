@@ -4,7 +4,7 @@
       <svg-icon name="warning"></svg-icon>
       短信组合 <span>{{ total || 0 }}</span> 条
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       max-height="600"

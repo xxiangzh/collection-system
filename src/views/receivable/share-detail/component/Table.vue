@@ -12,7 +12,7 @@
       <svg-icon name="warning"></svg-icon>
       分摊明细 <span>{{ total || 0 }}</span> 条
     </div> -->
-    <elm-table
+    <elm-vxe-table
       ref="table"
       border
       :columns="columns"
