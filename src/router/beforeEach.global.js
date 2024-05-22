@@ -1,4 +1,4 @@
-import { Loading, MessageBox } from 'element-ui';
+import { Loading, Notification } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
@@ -37,24 +37,8 @@ router.beforeEach(async (to, from, next) => {
     const systemId = to.query?.system_id;
     if (systemId) setSystemId(systemId);
 
-    store.commit(`user/SET_ACCESS_TOKEN`);
-    store.watch(
-      (state) => {
-        return state.user.token;
-      },
-      () => {
-        MessageBox.confirm('信息已变更，点击确定刷新页面', '提示', {
-          confirmButtonText: '确定',
-          type: 'warning',
-        })
-          .then(() => {
-            window.location.reload();
-          })
-          .catch(() => {
-            window.location.reload();
-          });
-      }
-    );
+    // eslint-disable-next-line no-use-before-define
+    tokenWatchFun();
 
     /* 防止二次请求菜单 */
     const { inited } = router;
@@ -82,16 +66,58 @@ router.beforeEach(async (to, from, next) => {
   }
 });
 
-router.onError((error) => {
-  console.log('routerError', error);
-  MessageBox.confirm('信息已变更，点击确定刷新页面', '提示', {
-    confirmButtonText: '确定',
+function tokenWatchFun() {
+  store.commit(`user/SET_ACCESS_TOKEN`);
+  store.watch(
+    (state) => {
+      return state.user.token;
+    },
+    (newValue, oldValue) => {
+      if (oldValue && newValue !== oldValue) {
+        router.go(0);
+      }
+    }
+  );
+}
+
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible') {
+    console.log('Tab回到了当前页面');
+    tokenWatchFun();
+  }
+});
+
+window.addEventListener('vite:preloadError', () => {
+  let count = 3;
+  const interval = 1000; // 1秒间隔
+  let timerId = null;
+
+  // 初始化通知
+  const notificationInstance = Notification({
+    title: '警告',
+    message: `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`,
     type: 'warning',
-  })
-    .then(() => {
+    duration: 0, // 不自动关闭
+    customClass: 'custom-notification', // 用于定制样式
+    onClose: () => {
+      // 清理定时器
+      if (timerId) {
+        clearInterval(timerId);
+      }
+    },
+  });
+
+  // 开始倒计时
+  timerId = setInterval(() => {
+    count -= 1;
+    if (count <= 0) {
+      // 停止倒计时，刷新页面
+      clearInterval(timerId);
       window.location.reload();
-    })
-    .catch(() => {
-      window.location.reload();
-    });
+    } else {
+      // 更新通知内容
+      notificationInstance.title = '警告';
+      notificationInstance.message = `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`;
+    }
+  }, interval);
 });

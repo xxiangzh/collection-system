@@ -65,7 +65,7 @@ const server = axios.create({
     return true;
   },
   // 设置全局请求次数
-  retry: 1,
+  retry: 3,
   // 设置全局请求间隙
   retryDelay: 1000,
 });
@@ -119,13 +119,13 @@ server.interceptors.response.use(
         } else {
           switch (res.errorCode) {
             case 512345:
-              await MessageBox.confirm('进入该系统前需要重新登录, 点击确定跳转登录页', '提示', {
+              await MessageBox.confirm('登录已失效, 点击确定跳转登录页', '提示', {
                 confirmButtonText: '确定',
                 cancelButtonText: '取消',
                 type: 'warning',
               });
               removeToken();
-              window.location.replace(`${unifiedURI()}`);
+              window.location.replace(`${unifiedURI()}#/login`);
               break;
             default:
               if (response.config?.errorCallback) {
@@ -160,15 +160,12 @@ server.interceptors.response.use(
     if (response) {
       errorHandle(response.status, response.data.message);
       return Promise.reject(response);
-    } else if (!window.navigator.onLine) {
-      /**
-       * 处理断网的情况
-       */
-      Message.error({
-        message: '网络错误，请检查网络是否正常',
-      });
-      return Promise.reject();
-    } else if (code === 'ECONNABORTED' || message.includes('timeout')) {
+    } else if (
+      code === 'ECONNABORTED' ||
+      message.includes('timeout') ||
+      message.includes('Network Error') ||
+      !window.navigator.onLine
+    ) {
       /**
        * 请求超时处理
        * 并在设置的请求次数内，重新请求数据
@@ -190,6 +187,7 @@ server.interceptors.response.use(
       });
       // 返回重试请求
       return resquestAgain.then(() => {
+        config.cancelToken = null;
         return server.request(config);
       });
     } else {

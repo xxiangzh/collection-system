@@ -22,7 +22,7 @@ const actions = {
       console.log(error);
     }
     removeToken();
-    window.location.replace(`${unifiedURI()}`);
+    window.location.replace(`${unifiedURI()}#/login`);
   },
   async getUserInfo({ commit }) {
     const { data } = await sApi.userInfo({});
