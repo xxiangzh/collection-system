@@ -1,4 +1,4 @@
-import { Loading, Notification } from 'element-ui';
+import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
@@ -126,5 +126,16 @@ router.onError((error) => {
         }
       }, interval);
     }
+  } else {
+    MessageBox.confirm('网络连接丢失，我们无法加载更多内容。请确保您的设备已联网并重试。', '提示', {
+      confirmButtonText: '确定',
+      type: 'warning',
+    })
+      .then(() => {
+        window.location.reload();
+      })
+      .catch(() => {
+        window.location.reload();
+      });
   }
 });
