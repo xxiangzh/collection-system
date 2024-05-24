@@ -65,7 +65,7 @@ const server = axios.create({
     return true;
   },
   // 设置全局请求次数
-  retry: 30,
+  retry: 10,
   // 设置全局请求间隙
   retryDelay: 1000,
 });
