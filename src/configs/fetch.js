@@ -59,13 +59,13 @@ const server = axios.create({
   // 跨域请求时是否需要使用凭证
   withCredentials: true,
   // 设置超时时间
-  timeout: 60 * 1000,
+  // timeout: 60 * 1000,
   // 使用async-await，处理reject情况较为繁琐，所以全部返回resolve，在业务代码中处理异常
   validateStatus() {
     return true;
   },
   // 设置全局请求次数
-  retry: 3,
+  retry: 30,
   // 设置全局请求间隙
   retryDelay: 1000,
 });
@@ -156,13 +156,15 @@ server.interceptors.response.use(
     if (axios.isCancel(error)) {
       throw new Error('cancel');
     }
-    const { response, config, code, message } = error;
+    const { response, config, message } = error;
     if (response) {
       errorHandle(response.status, response.data.message);
       return Promise.reject(response);
-    } else if (!window.navigator.onLine) {
-      console.log('无网络');
-    } else if (code === 'ECONNABORTED' || message.includes('timeout') || message.includes('Network Error')) {
+    }
+    // else if (!window.navigator.onLine || code === 'ECONNABORTED' || message.includes('timeout')) {
+    //   // 这种情况不处理，一直请求
+    // }
+    else if (message.includes('Network Error')) {
       /**
        * 请求超时处理
        * 并在设置的请求次数内，重新请求数据
@@ -170,9 +172,9 @@ server.interceptors.response.use(
       // 设置变量即跟踪重试次数
       config.__retryCount = config.__retryCount || 1;
       if (config.__retryCount >= config.retry) {
-        Message.error({
-          message: '请求超时，请检查网络是否正常',
-        });
+        // Message.error({
+        //   message: '请求超时，请检查网络是否正常',
+        // });
         return Promise.reject(response?.data || error);
       }
       config.__retryCount += 1;
