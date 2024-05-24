@@ -87,6 +87,8 @@ document.addEventListener('visibilitychange', function () {
 // let isReloading = false;
 router.onError((error) => {
   console.log(error, '路由错误');
+  console.log(error.message, 'message错误');
+  console.log(error.code, 'code错误');
   // if (!isReloading) {
   //   isReloading = true;
 
