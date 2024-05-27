@@ -1,4 +1,4 @@
-import { Loading, Notification } from 'element-ui';
+import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
@@ -87,47 +87,58 @@ document.addEventListener('visibilitychange', function () {
   }
 });
 
-// let isReloading = false;
+let isReloading = false;
 router.onError((error) => {
-  console.log(error, 'router.onError');
-  if (!window.navigator.onLine) {
-    console.log(window.navigator.onLine, 'window.navigator.onLine');
+  console.log(error, '路由错误');
+  console.log(error.message, 'message错误');
+  if (window.navigator.onLine) {
+    if (!isReloading) {
+      isReloading = true;
+
+      let count = 3;
+      const interval = 1000; // 1秒间隔
+      let timerId = null;
+
+      // 初始化通知
+      const notificationInstance = Notification({
+        title: '警告',
+        message: `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`,
+        type: 'warning',
+        duration: 0, // 不自动关闭
+        customClass: 'custom-notification', // 用于定制样式
+        dangerouslyUseHTMLString: true,
+        onClose: () => {
+          // 清理定时器
+          if (timerId) {
+            clearInterval(timerId);
+          }
+        },
+      });
+
+      // 开始倒计时
+      timerId = setInterval(() => {
+        count -= 1;
+        if (count <= 0) {
+          // 停止倒计时，刷新页面
+          clearInterval(timerId);
+          window.location.reload();
+        } else {
+          // 更新通知内容
+          notificationInstance.title = '警告';
+          notificationInstance.message = `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`;
+        }
+      }, interval);
+    }
+  } else {
+    MessageBox.confirm('网络连接丢失，我们无法加载更多内容。请确保您的设备已联网并重试。', '提示', {
+      confirmButtonText: '确定',
+      type: 'warning',
+    })
+      .then(() => {
+        window.location.reload();
+      })
+      .catch(() => {
+        window.location.reload();
+      });
   }
-  // if (!isReloading) {
-  //   isReloading = true;
-
-  //   let count = 3;
-  //   const interval = 1000; // 1秒间隔
-  //   let timerId = null;
-
-  //   // 初始化通知
-  //   const notificationInstance = Notification({
-  //     title: '警告',
-  //     message: `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`,
-  //     type: 'warning',
-  //     duration: 0, // 不自动关闭
-  //     customClass: 'custom-notification', // 用于定制样式
-  //     dangerouslyUseHTMLString: true,
-  //     onClose: () => {
-  //       // 清理定时器
-  //       if (timerId) {
-  //         clearInterval(timerId);
-  //       }
-  //     },
-  //   });
-
-  //   // 开始倒计时
-  //   timerId = setInterval(() => {
-  //     count -= 1;
-  //     if (count <= 0) {
-  //       // 停止倒计时，刷新页面
-  //       clearInterval(timerId);
-  //       window.location.reload();
-  //     } else {
-  //       // 更新通知内容
-  //       notificationInstance.title = '警告';
-  //       notificationInstance.message = `检测到新版本，将在<span style="color: red">${count}</span>秒后自动刷新页面...`;
-  //     }
-  //   }, interval);
-  // }
 });
