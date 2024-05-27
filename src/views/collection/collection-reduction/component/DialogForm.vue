@@ -49,6 +49,56 @@
                 </el-select>
               </el-form-item>
               <el-form-item
+                v-if="formData.data.strategyLevel !== 'PROJECT'"
+                label="收费类别"
+                :prop="`reduceRuleInfoDTOList.${index}.categoryIds`"
+                :rules="{
+                  required: true,
+                  message: '请选择收费类别',
+                  trigger: 'change',
+                }"
+              >
+                <el-cascader
+                  v-model="row.categoryIds"
+                  :props="{
+                    multiple: true,
+                    children: 'products',
+                    label: 'name',
+                    value: 'id',
+                    emitPath: false,
+                  }"
+                  popper-class="cascader-popper"
+                  placeholder="请选择一个或者多个收费类别"
+                  :options="listTypeInfo.categoryTypeList"
+                  @change="categoryIdsChange()"
+                ></el-cascader>
+              </el-form-item>
+              <el-form-item
+                v-if="formData.data.strategyLevel === 'PROJECT'"
+                label="收费类别"
+                :prop="`reduceRuleInfoDTOList.${index}.productIds`"
+                :rules="{
+                  required: true,
+                  message: '请选择收费类别',
+                  trigger: 'change',
+                }"
+              >
+                <el-cascader
+                  v-model="row.productIds"
+                  :props="{
+                    multiple: true,
+                    children: 'products',
+                    label: 'name',
+                    value: 'id',
+                    emitPath: false,
+                  }"
+                  popper-class="cascader-popper"
+                  placeholder="请选择一个或者多个收费类别"
+                  :options="listTypeInfo.productSelectList"
+                  @change="productIdsRowChange(row)"
+                ></el-cascader>
+              </el-form-item>
+              <!-- <el-form-item
                 label="收费类别"
                 :prop="`reduceRuleInfoDTOList.${index}.categoryIds`"
                 :rules="{
@@ -101,7 +151,7 @@
                     :value="item.value"
                   ></el-option>
                 </el-select>
-              </el-form-item>
+              </el-form-item> -->
               <add-minus
                 :value="row.overdueRangeDTOS"
                 :btnStyleObj="{
@@ -331,6 +381,7 @@
           orList: OR,
           productList: [],
           projectList: [],
+          productSelectList: [],
         },
         formData: {
           ref: null,
@@ -452,9 +503,10 @@
             this.handleEvent('projectId', this.formData.data.projectId, isInit);
             break;
           case 'projectId':
-            this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
-              this.getProductList(row, isInit);
-            });
+            // this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
+            //   this.getProductList(row, isInit);
+            // });
+            this.getProductSelectList(isInit);
             break;
 
           default:
@@ -548,12 +600,41 @@
           this.$set(row, 'productIds', []);
         }
       },
+      async getProductSelectList(isInit) {
+        this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
+          if (!isInit) {
+            this.$set(row, 'productIds', []);
+          }
+        });
+        if (this.formData.data.projectId) {
+          this.listTypeInfo.productSelectList = await this.getSelectData({
+            apiName: 'feeCategoriesProducts',
+            params: { projectId: this.formData.data.projectId },
+            keepRest: true,
+            format: false,
+          });
+        } else {
+          this.listTypeInfo.productSelectList = [];
+        }
+      },
       productIdsChange() {},
+      productIdsRowChange(row) {
+        this.$set(
+          row,
+          'categoryIds',
+          this.listTypeInfo.productSelectList
+            .filter((item) => item.products?.find((_) => row.productIds.includes(_.id)))
+            .map((item) => item.id)
+        );
+        this.categoryIdsChange();
+        // console.log(this.listTypeInfo.productSelectList, row);
+      },
     },
   };
 </script>
 <style lang="scss" scoped>
   ::v-deep {
+    .el-cascader,
     .el-select {
       width: 370px;
     }
@@ -590,5 +671,11 @@
       font-size: 14px;
       color: $--color-text-primary;
     }
+  }
+</style>
+<style>
+  .cascader-popper .el-cascader-panel {
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
   }
 </style>
