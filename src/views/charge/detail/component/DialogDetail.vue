@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      width="1020px"
+      width="1100px"
       :title="dialogData.title"
       lock-scroll
       class="normal-dialog"
@@ -59,9 +59,10 @@
         const _tableDataObj = {};
         productDetails.forEach((item) => {
           const _obj = _tableDataObj[item.productId] || { amount: 0, penal: 0, totalAmount: 0, children: [] };
-          const { amount, penal, totalAmount, productName } = item;
+          const { amount, penal, totalAmount, productName, productCode } = item;
           _tableDataObj[item.productId] = {
             productName,
+            productCode,
             amount: this.Big(_obj.amount).plus(amount).toNumber().toFixed(2),
             penal: this.Big(_obj.penal).plus(penal).toNumber().toFixed(2),
             totalAmount: this.Big(_obj.totalAmount).plus(totalAmount).toNumber().toFixed(2),
@@ -87,8 +88,11 @@
           {
             label: '收费项',
             prop: 'productName',
-            width: 120,
+            width: 200,
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <span>{`${row.productCode ? `(${row.productCode}) ` : ''}${row.productName}`}</span>;
+            },
           },
           {
             label: '基本费',
