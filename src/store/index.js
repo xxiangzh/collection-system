@@ -23,26 +23,51 @@ Vue.use(Vuex);
 // const debug = process.env.NODE_ENV !== 'production';
 const debug = false;
 
-export default new Vuex.Store({
-  namespaced: true,
-  modules: {
-    user,
-    common,
-    table,
-    statistics,
-    deletes,
-    saves,
-    updates,
-    upload,
-    selects,
-    dictionary,
-    menu,
-    project,
-    logs,
-    isEnable,
-    details,
-  },
-  getters,
-  strict: debug,
-  plugins: debug ? [createLogger()] : [],
+const createStore = () =>
+  new Vuex.Store({
+    namespaced: true,
+    modules: {
+      user,
+      common,
+      table,
+      statistics,
+      deletes,
+      saves,
+      updates,
+      upload,
+      selects,
+      dictionary,
+      menu,
+      project,
+      logs,
+      isEnable,
+      details,
+    },
+    getters,
+    strict: debug,
+    plugins: debug ? [createLogger()] : [],
+  });
+const store = createStore();
+export default store;
+
+const storeMap = new Map();
+Vue.use(function (_Vue) {
+  _Vue.mixin({
+    beforeCreate() {
+      const path = this.$route?.path;
+      if (path) {
+        this._routePath = path;
+        let s = storeMap.get(path);
+        if (!s) {
+          s = createStore();
+          storeMap.set(path, s);
+        }
+        this.$store = s;
+      }
+    },
+  });
 });
+
+export function getRouteStore() {
+  return storeMap.get(window.app?.__vue__.$route?.path) || store;
+}

@@ -98,6 +98,15 @@
         }
       },
     },
+    activated() {
+      if (this.statistData.length > 0 && this.statistData.find((v) => v.contractStatus === this.curTab)) {
+        this.$router.replace({
+          query: {
+            contractStatus: this.curTab,
+          },
+        });
+      }
+    },
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('table', ['getTableData']),

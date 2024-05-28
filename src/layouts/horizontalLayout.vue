@@ -5,6 +5,7 @@
       :style="{ padding: inHorizontal ? 0 : '15px', 'padding-bottom': 0 }"
     >
       <el-menu
+        ref="menu"
         mode="horizontal"
         :default-active="activeMenu"
         :collapse-transition="false"
@@ -55,6 +56,9 @@
       return {
         defaultSettings,
       };
+    },
+    activated() {
+      this.$refs.menu?.updateActiveIndex(this.activeMenu);
     },
     methods: {
       getMenuTabs() {

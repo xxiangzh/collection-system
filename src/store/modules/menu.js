@@ -48,7 +48,7 @@ function entities(menuData) {
   return data;
 }
 
-const state = () => ({
+const state = {
   buttonData: {},
   menuData: router.options.routes[0].children,
   menuPath: [],
@@ -57,7 +57,7 @@ const state = () => ({
     logoUrl: defaultSettings.logoUrl,
   },
   fullMenuData: [],
-});
+};
 
 const getters = {};
 
