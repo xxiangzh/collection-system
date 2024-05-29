@@ -21,7 +21,7 @@ Object.values(dictConfig).forEach((i) => {
   };
 });
 
-const state = () => states;
+const state = states;
 
 const getters = {};
 

@@ -33,6 +33,7 @@ import directivesEnum from './enums/directivesEnum.js';
 import '@/router/beforeEach.global';
 
 Vue.use(ElmUi);
+Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.use(preventReClick);
 Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据

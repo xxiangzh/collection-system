@@ -27,7 +27,7 @@ Object.values(selectConfig).forEach((i) => {
   };
 });
 
-const state = () => states;
+const state = states;
 
 const getters = {};
 

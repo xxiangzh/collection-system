@@ -11,7 +11,25 @@ import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
 
+const defineProperty = Object.defineProperty;
+Object.defineProperty = function (...rest) {
+  if (rest[0] === Vue.prototype && rest[1] === '$route') {
+    return defineProperty.call(Object, Vue.prototype, '$route', {
+      get: function get() {
+        const _route = this._routerRoot._route;
+        if (!this._inactive) {
+          this._inactiveUseRoute = _route;
+          return _route;
+        } else {
+          return this._inactiveUseRoute || _route;
+        }
+      },
+    });
+  }
+  return defineProperty.call(Object, ...rest);
+};
 Vue.use(VueRouter);
+Object.defineProperty = defineProperty;
 // 路由导航冗余报错（路由重复）
 const originalReplace = VueRouter.prototype.replace;
 VueRouter.prototype.replace = function replace(location) {
