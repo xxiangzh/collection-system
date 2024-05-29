@@ -42,7 +42,7 @@
       },
       tableData: {
         get() {
-          return this.$store.state.table.tableData;
+          return this.$store.state.table.tableData.map((i) => ({ ...i, table: [] }));
         },
         set(v) {
           this.$store.commit('table/SET_TABLE_DATA', v);
@@ -60,9 +60,7 @@
           {
             label: '计费对象',
             prop: 'chargeObjectName',
-            minWidth: 100,
             sortable: 'custom',
-            showOverflowTooltip: true,
             render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
           },
           {
@@ -88,23 +86,21 @@
           },
           {
             label: '客户名称',
-            showOverflowTooltip: true,
             prop: 'customerName',
+            showOverflowTooltip: false,
             render: (h, { row }) => {
               return (
                 <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
-                  {row.show ? (
-                    <el-table data={row.table} class="table" max-height="300">
-                      <el-table-column property="name" label="客户名称"></el-table-column>
-                      <el-table-column property="mobile" label="联系电话"></el-table-column>
-                      <el-table-column property="wechatNo" label="微信号"></el-table-column>
-                    </el-table>
-                  ) : null}
+                  <el-table data={row.table} class="table" max-height="300">
+                    <el-table-column property="name" label="客户名称"></el-table-column>
+                    <el-table-column property="mobile" label="联系电话"></el-table-column>
+                    <el-table-column property="wechatNo" label="微信号"></el-table-column>
+                  </el-table>
 
-                  <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
+                  <span slot="reference">
                     {row.customerName}
                     {row.customerName ? <i name="text" class="el-icon-tickets el-icon--right"></i> : '-'}
-                  </el-button>
+                  </span>
                 </el-popover>
               );
             },
@@ -112,8 +108,6 @@
           {
             label: '业主名称',
             prop: 'ownerName',
-            minWidth: 100,
-            showOverflowTooltip: true,
           },
           {
             label: '业主状态',
@@ -233,17 +227,18 @@
         this.$emit('action', clickKey, row);
       },
       async getCustomerDetail(row) {
-        const data = await this.getSelectData({
-          apiName: 'getCustomerDetails',
-          format: false,
-          params: {
-            id: row.customerId,
-            type: row.customerType,
-            projectId: this.params.projectId || this.keywords.projectId,
-          },
-        });
-        this.$set(row, 'table', [data] ?? []);
-        this.$set(row, 'show', true);
+        if (!row.table?.length) {
+          const data = await this.getSelectData({
+            apiName: 'getCustomerDetails',
+            format: false,
+            params: {
+              id: row.customerId,
+              type: row.customerType,
+              projectId: this.params.projectId || this.keywords.projectId,
+            },
+          });
+          row.table = [data];
+        }
       },
       rowClassName({ row }) {
         const result =

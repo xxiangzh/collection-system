@@ -12,37 +12,27 @@ export default {
     {
       label: '物业项目',
       prop: 'projectName',
-      minWidth: '150px',
-      showOverflowTooltip: true,
     },
     {
       label: '收款类型',
       prop: 'businessTypeText',
-      minWidth: '120px',
       render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '计费对象',
       prop: 'chargeObjectName',
-      minWidth: '120px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
       sortable: 'custom',
-      showOverflowTooltip: true,
     },
     {
       label: '楼栋单元/车场',
       prop: 'buildingName',
-      minWidth: '140px',
       render: (h, { row }) => <span>{row.buildingName ?? '-'}</span>,
       sortable: 'custom',
-      showOverflowTooltip: true,
     },
     {
       label: '客户名称',
       prop: 'customerName',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (['MULTI'].includes(`${row.chargeBusinessType}`)) {
           // 多经预收/多经账单 不展示弹窗
@@ -74,46 +64,32 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '实收金额',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => (
         <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
       ),
     },
     {
       label: '缴费入口',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
     },
     {
       label: '支付机构',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
     },
     {
       label: '付款方式',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
     },
     {
       label: '支付单号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
@@ -131,8 +107,6 @@ export default {
     },
     {
       label: '原单号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => 
       row.sourceSerialNo
       ? <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'serialNo', row)}>
@@ -142,20 +116,14 @@ export default {
     },
     {
       label: '交易流水号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
     },
     {
       label: '收款人',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeEmployeeName ?? '-'}</span>,
     },
     {
       label: '审核状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.checkStatus) {
           return <ElmBadge status={row.checkStatus === 'APPROVED' ? 'success' : ''} text={row.checkStatusText} />;
@@ -165,26 +133,18 @@ export default {
     },
     {
       label: '收款时间',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
       label: '作废状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.validStatusText ?? '-'}</span>,
     },
     {
       label: '开票状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.invoiceStatusText ?? '-'}</span>,
     },
     {
       label: '备注',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
     // {
@@ -195,13 +155,11 @@ export default {
     // },
     {
       label: '收据摘要',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receiptRemark ?? '-'}</span>,
     },
     {
       label: '操作',
-      minWidth: 220,
+      minWidth: 190,
       fixed: 'right',
       render: (h, { row }) => {
         const BTN_ARR = {

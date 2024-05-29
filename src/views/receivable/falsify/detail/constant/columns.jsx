@@ -86,14 +86,14 @@ export default {
     },
     {
       label: '开始时间',
-      minWidth: '90',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.startDate ? `${formatTime(row.startDate, '{y}-{m}-{d}')}` : '-'}</span>,
     },
     {
       label: '终止时间',
       // prop: 'penalDayNumber',
-      minWidth: '90',
+      minWidth: '100',
       showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.endDate ? `${formatTime(row.endDate, '{y}-{m}-{d}')}` : '至今'}</span>,
     },

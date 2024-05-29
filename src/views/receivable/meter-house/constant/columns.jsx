@@ -12,7 +12,6 @@ export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
-    width: 140,
     fixed: 'left',
     showOverflowTooltip: true,
   },
@@ -21,32 +20,27 @@ export const COLUMNS = [
     prop: 'publicArea',
     showOverflowTooltip: true,
     fixed: 'left',
-    width: 140,
   },
   {
     label: '楼栋单元',
     prop: 'buildingName',
     showOverflowTooltip: true,
     fixed: 'left',
-    width: 140,
   },
   {
     label: '房间号',
     prop: 'roomNo',
     fixed: 'left',
-    width: 140,
   },
   {
     label: '客户名称',
     prop: 'customerName',
     fixed: 'left',
-    width: 140,
   },
   {
     label: '收费项',
     prop: 'productName',
     showOverflowTooltip: true,
-    width: 140,
   },
   {
     label: '上期读数',
@@ -148,19 +142,16 @@ export const COLUMNS = [
     label: '抄表来源',
     prop: 'readingSourceText',
     showOverflowTooltip: true,
-    minWidth: 140,
   },
   {
     label: '抄表时间',
     prop: 'readingTime',
-    showOverflowTooltip: true,
-    width: 180,
+    minWidth: 100,
   },
   {
     label: '抄表人',
     prop: 'readingBy',
     showOverflowTooltip: true,
-    width: 100,
   },
   {
     label: '操作',
