@@ -13,9 +13,7 @@ export default {
     {
       label: '物业项目',
       prop: 'projectName',
-      minWidth: 130,
       fixed: 'left',
-      showOverflowTooltip: true,
     },
     // {
     //   label: '收费详情',
@@ -33,22 +31,16 @@ export default {
     {
       label: '计费对象',
       fixed: 'left',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '公区',
       fixed: 'left',
-      minWidth: 90,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.publicAreaName || '-'}</span>,
     },
     {
       label: '客户名称',
       fixed: 'left',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     // {
@@ -60,50 +52,34 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '手机号',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
     },
     {
       label: '实收金额',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.collectAmount || '-'}</span>,
     },
     {
       label: '已退金额',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '退款类型',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundTypeText || '-'}</span>,
     },
     {
       label: '收款人',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payeeUser || '-'}</span>,
     },
     {
       label: '确认状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         switch (row.confirmStatus) {
           case 'NOCONFIRM':
@@ -123,8 +99,7 @@ export default {
     },
     {
       label: '收款时间',
-      minWidth: 130,
-      showOverflowTooltip: true,
+      minWidth: 140,
       render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     // {
@@ -135,8 +110,6 @@ export default {
     // },
     {
       label: '备注',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.remark || '-'}</span>,
     },
     {

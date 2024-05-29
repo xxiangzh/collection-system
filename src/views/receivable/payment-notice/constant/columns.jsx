@@ -17,22 +17,16 @@ export default {
     {
       label: '物业项目',
       prop: 'projectName',
-      minWidth: 120,
       fixed: 'left',
-      showOverflowTooltip: true,
     },
     {
       label: '计费对象',
-      minWidth: 120,
       fixed: 'left',
       prop: 'chargeObjectName',
-      showOverflowTooltip: true,
     },
     {
       label: '客户名称',
       prop: 'customerName',
-      minWidth: 130,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '客户状态',
@@ -43,20 +37,16 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '缴费通知单号',
       prop: 'paymentNoticeNo',
-      minWidth: 200,
+      minWidth: 160,
       // render: (h, { row }) => {
       //   return (
       //     <el-button type="text" size="medium" onClick={() => vm.$emit('action', 'detail', row)}>
@@ -64,13 +54,11 @@ export default {
       //     </el-button>
       //   );
       // },
-      showOverflowTooltip: true,
     },
     {
       label: '账期',
       prop: 'periodTypeText',
-      minWidth: 80,
-      showOverflowTooltip: true,
+      minWidth: 60,
     },
     // {
     //   label: '账单日',
@@ -81,26 +69,18 @@ export default {
     {
       label: '应收月份',
       prop: 'receivableMonth',
-      minWidth: 100,
-      showOverflowTooltip: true,
     },
     {
       label: '往期欠款',
       prop: 'priorPeriodArrears',
-      minWidth: 100,
-      showOverflowTooltip: true,
     },
     {
       label: '往期预收',
       prop: 'priorPeriodReceipts',
-      minWidth: 100,
-      showOverflowTooltip: true,
     },
     {
       label: '本期金额',
       prop: 'curPeriodAmount',
-      minWidth: 100,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '本期应缴',
@@ -111,8 +91,6 @@ export default {
     {
       label: '违约金',
       prop: 'penal',
-      minWidth: 100,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '推送/打印次数',
@@ -123,8 +101,7 @@ export default {
     {
       label: '生成时间',
       prop: 'generationTime',
-      minWidth: 160,
-      showOverflowTooltip: true,
+      minWidth: 150,
     },
     // {
     //   label: '缴费状态',
@@ -135,8 +112,6 @@ export default {
     {
       label: '本期应缴',
       prop: 'curPeriodPayableAmount',
-      minWidth: 120,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '生成方式',
@@ -146,7 +121,7 @@ export default {
     // },
     {
       label: '操作',
-      minWidth: 150,
+      minWidth: 140,
       fixed: 'right',
       render: (h, { row }) => {
         const BTN_ARR = {

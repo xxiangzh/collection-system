@@ -20,32 +20,23 @@ export default {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      minWidth: '100px',
-      showOverflowTooltip: true,
     },
     {
       label: '楼栋单元房间号',
       prop: 'roomFullName',
       fixed: 'left',
-      minWidth: '120px',
       render: (h, { row }) => <span>{row.roomFullName ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '收费项',
-      minWidth: '130px',
       render: (h, { row }) => <span>{row.productNames ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '车牌号',
-      minWidth: '100px',
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '收据号',
-      minWidth: '100px',
       render: (h, { row }) =>
         row.receiptNo ? (
           <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'receiptPreview', row)}>
@@ -54,13 +45,10 @@ export default {
         ) : (
           <span>-</span>
         ),
-      showOverflowTooltip: true,
     },
     {
       label: '客户名称',
       prop: 'customerName',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.customerName) {
           return (
@@ -90,84 +78,60 @@ export default {
     },
     {
       label: '客户身份',
-      minWidth: '120px',
       render: (h, { row }) => <span>{row.customerType ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '车场名称',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.parkName ?? '-'}</span>,
     },
     {
       label: '实收金额',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => (
         <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
       ),
     },
     {
       label: '退款金额',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundAmount ?? '-'}</span>,
     },
     {
       label: '缴费类型',
-      minWidth: '100px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
     {
       label: '缴费入口',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
     },
     {
       label: '支付机构',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
     },
     {
       label: '付款方式',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
     },
     {
       label: '支付单号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.no || '-'}</span>,
+      minWidth: 150,
     },
     {
       label: '交易流水号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
     },
     {
       label: '收款时间',
-      minWidth: '170px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+      minWidth: 150,
     },
     {
       label: '作废状态',
-      minWidth: '100px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         return <span>{VALID_STATUS[row.isValid]?.label ?? '-'}</span>;
       },
     },
     {
       label: '审核状态',
-      minWidth: '100px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.checkStatus) {
           return <ElmBadge status={row.checkStatus === 'APPROVED' ? 'success' : ''} text={row.checkStatusText} />;
@@ -177,14 +141,10 @@ export default {
     },
     {
       label: '备注',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
     {
       label: '收据摘要',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receiptRemark ?? '-'}</span>,
     },
     {

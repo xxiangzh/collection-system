@@ -10,17 +10,13 @@ export default {
   COLUMNS: [
     {
       label: '物业项目',
-      minWidth: '150px',
       fixed: 'left',
       prop: 'projectName',
-      showOverflowTooltip: true,
     },
     {
       label: '应收月份',
-      minWidth: '120px',
       fixed: 'left',
       prop: 'receivableDate',
-      showOverflowTooltip: true,
     },
     // {
     //   label: '应收明细单号',
@@ -30,38 +26,27 @@ export default {
     // },
     {
       label: '校验明细单号',
-      minWidth: '190px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.errorRecordNo ?? '-'}</span>,
+      minWidth: 150,
     },
     {
       label: '计费对象',
-      minWidth: '180px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectNo ?? '-'}</span>,
     },
     {
       label: '客户名称',
-      minWidth: '180px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
     },
     {
       label: '收费项',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.productName ?? '-'}</span>,
     },
     {
       label: '异常原因',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.errorReasonName ?? '-'}</span>,
     },
     {
       label: '处理状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (row.status || `${row.status}` === '0') {
           return (
@@ -76,20 +61,15 @@ export default {
     },
     {
       label: '校验时间',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
+      minWidth: 150,
     },
     {
       label: '操作人',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateBy ?? '-'}</span>,
     },
     {
       label: '操作时间',
-      minWidth: '150px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.updateTime ?? '-'}</span>,
     },
 

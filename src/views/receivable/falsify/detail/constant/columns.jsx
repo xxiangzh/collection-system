@@ -15,35 +15,25 @@ export default {
     {
       label: '违约金明细编码',
       prop: 'penalCode',
-      minWidth: '150',
       fixed: 'left',
-      showOverflowTooltip: true,
     },
     {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      minWidth: '130',
-      showOverflowTooltip: true,
     },
     {
       label: '计费对象',
       fixed: 'left',
-      minWidth: '130',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '楼栋单元/车场',
       prop: 'buildingName',
-      minWidth: '120',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
     {
       label: '客户名称',
-      minWidth: '130',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     // {
@@ -55,58 +45,39 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '应收月份',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receivableMonth}</span>,
       // render: (h, { row }) => <span>{formatTime(row.receivableDate, '{y}-{m}')}</span>,
     },
     {
       label: '收费项',
-      minWidth: '130',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.productName || '-'}</span>,
     },
     {
       label: '基本费',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '开始时间',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.startDate ? `${formatTime(row.startDate, '{y}-{m}-{d}')}` : '-'}</span>,
     },
     {
       label: '终止时间',
-      // prop: 'penalDayNumber',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.endDate ? `${formatTime(row.endDate, '{y}-{m}-{d}')}` : '至今'}</span>,
     },
     {
       label: '违约天数',
-      minWidth: '90',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.penalDayNumber || '-'}</span>,
     },
     {
       label: '违约金额',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         if (!row.penalAmount) {
           return <span>-</span>;
@@ -120,14 +91,10 @@ export default {
     },
     {
       label: '调整金额',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.deductionAmount || '-'}</span>,
     },
     {
       label: '实际应缴',
-      minWidth: '100',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.actualPenalAmount || '-'}</span>,
     },
     // {
