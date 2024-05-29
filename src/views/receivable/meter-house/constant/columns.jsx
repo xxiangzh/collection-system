@@ -48,15 +48,19 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.priorPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
-          {row.show ? (
-            <el-table data={row.table} class="table" max-height="300">
-              <el-table-column property="createBy" label="修改账号" />
-              <el-table-column property="createTime" label="修改时间" width="180" />
-              <el-table-column property="priorReadingBefore" label="修改前值" />
-              <el-table-column property="priorReadingAfter" label="修改后值" />
-            </el-table>
-          ) : null}
+        <el-popover
+          placement="bottom"
+          width="500"
+          trigger="hover"
+          open-delay={400}
+          on-show={() => vm.getReadingDetail(row, 'PRIOR')}
+        >
+          <el-table data={row.table} class="table" max-height="300">
+            <el-table-column property="createBy" label="修改账号" />
+            <el-table-column property="createTime" label="修改时间" width="180" />
+            <el-table-column property="priorReadingBefore" label="修改前值" />
+            <el-table-column property="priorReadingAfter" label="修改后值" />
+          </el-table>
           <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
             {row.priorPeriodReading}
             <i name="text" class="el-icon-tickets el-icon--right"></i>
@@ -72,15 +76,19 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.currentPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
-          {row.show ? (
-            <el-table data={row.table} class="table" max-height="300">
-              <el-table-column property="createBy" label="修改账号" />
-              <el-table-column property="createTime" label="修改时间" width="180" />
-              <el-table-column property="currentReadingBefore" label="修改前值" />
-              <el-table-column property="currentReadingAfter" label="修改后值" />
-            </el-table>
-          ) : null}
+        <el-popover
+          placement="bottom"
+          width="500"
+          trigger="hover"
+          open-delay={400}
+          on-show={() => vm.getReadingDetail(row, 'CURRENT')}
+        >
+          <el-table data={row.table} class="table" max-height="300">
+            <el-table-column property="createBy" label="修改账号" />
+            <el-table-column property="createTime" label="修改时间" width="180" />
+            <el-table-column property="currentReadingBefore" label="修改前值" />
+            <el-table-column property="currentReadingAfter" label="修改后值" />
+          </el-table>
           <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
             {row.currentPeriodReading}
             <i name="text" class="el-icon-tickets el-icon--right"></i>

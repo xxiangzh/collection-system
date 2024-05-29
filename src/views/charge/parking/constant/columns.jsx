@@ -54,18 +54,11 @@ export default {
           return (
             <div>
               <span>{row.customerName}</span>&nbsp;
-              <el-popover
-                trigger="click"
-                on-show={() => {
-                  vm.$set(row, 'show', true);
-                }}
-              >
-                {row.show ? (
-                  <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
-                    <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
-                    <el-table-column width="120" property="phone" label="手机号"></el-table-column>
-                  </el-table>
-                ) : null}
+              <el-popover trigger="hover" open-delay={400}>
+                <el-table data={[{ name: row.customerName, phone: row.customerMobile }]}>
+                  <el-table-column width="130" show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+                  <el-table-column width="120" property="phone" label="手机号"></el-table-column>
+                </el-table>
 
                 <i class="el-icon-tickets pointer" slot="reference"></i>
               </el-popover>
@@ -154,10 +147,10 @@ export default {
       render: (h, { row }) => {
         const BTN_ARR = {
           refund: (
-            <el-button 
-              type="text" 
-              size="medium" 
-              disabled={row.checkStatus !== 'APPROVED' || row.restAmount <= 0} 
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'APPROVED' || row.restAmount <= 0}
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款
@@ -237,9 +230,9 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          )
-        }
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+          ),
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },

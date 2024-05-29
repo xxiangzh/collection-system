@@ -73,7 +73,7 @@
             prop: 'renterName',
             render: (h, { row }) => {
               return (
-                <el-popover placement="right" width="400" trigger="click">
+                <el-popover placement="right" width="400" trigger="hover" open-delay={400}>
                   <el-table data={[row]}>
                     <el-table-column property="renterMobile" label="联系电话" />
                     <el-table-column property="address" label="联系地址" />

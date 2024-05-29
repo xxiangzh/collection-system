@@ -39,13 +39,11 @@ export default {
           return <span>{row.customerName}</span>;
         }
         return (
-          <el-popover placement="right" width="400" trigger="click" on-show={() => vm.getCustomerDetail(row)}>
-            {row.show ? (
-              <el-table data={row.table} class="table">
-                <el-table-column show-overflow-tooltip property="name" label="客户名称"></el-table-column>
-                <el-table-column property="mobile" label="手机号"></el-table-column>
-              </el-table>
-            ) : null}
+          <el-popover width="300" placement="right" trigger="hover" open-delay={400} on-show={() => vm.getCustomerDetail(row)}>
+            <el-table data={row.table} class="table">
+              <el-table-column show-overflow-tooltip property="name" label="客户名称"></el-table-column>
+              <el-table-column property="mobile" label="手机号"></el-table-column>
+            </el-table>
 
             <el-button slot="reference" type="text" style={{ color: '#5D5F64' }} class="text-ellipsis">
               {row.customerName}
@@ -107,12 +105,14 @@ export default {
     },
     {
       label: '原单号',
-      render: (h, { row }) => 
-      row.sourceSerialNo
-      ? <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'serialNo', row)}>
-          {row.sourceSerialNo}
-        </span>
-      : <span>-</span>,
+      render: (h, { row }) =>
+        row.sourceSerialNo ? (
+          <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'serialNo', row)}>
+            {row.sourceSerialNo}
+          </span>
+        ) : (
+          <span>-</span>
+        ),
     },
     {
       label: '交易流水号',
@@ -198,16 +198,16 @@ export default {
               反审
             </el-button>
           ),
-          red: (
-            row.chargeBusinessType !== 'ODD'
-            ? <el-button
+          red:
+            row.chargeBusinessType !== 'ODD' ? (
+              <el-button
                 type="text"
                 size="medium"
                 disabled={!row.isRedHedgedAvailable}
                 // disabled={
                 //   row.checkStatus === 'APPROVED' ||
                 //   row.isRed || // 是否红冲
-                //   row.isBlue ||  
+                //   row.isBlue ||
                 //   row.isRedHedged || // 是否已进行红冲
                 //   row.payChannel === 'DEDUCT_BALANCE' ||
                 //   row.disabledRed || // 请求返回之前禁用按钮
@@ -218,11 +218,10 @@ export default {
               >
                 红冲
               </el-button>
-            : null
-          ),
-          cancelRed: (
-            row.chargeBusinessType !== 'ODD'
-            ? <el-button
+            ) : null,
+          cancelRed:
+            row.chargeBusinessType !== 'ODD' ? (
+              <el-button
                 type="text"
                 size="medium"
                 disabled={!row.isBlueHedgedAvailable}
@@ -230,8 +229,7 @@ export default {
               >
                 取消红冲
               </el-button>
-            : null
-          ),
+            ) : null,
           invoicing: (
             <el-button
               type="text"
@@ -258,17 +256,21 @@ export default {
             </el-button>
           ),
           remark: (
-            <el-button type="text" size="medium" disabled={row.checkStatus !== 'NOAPPROVE'} on-click={() => vm.$emit('action', 'remark', row)}>
+            <el-button
+              type="text"
+              size="medium"
+              disabled={row.checkStatus !== 'NOAPPROVE'}
+              on-click={() => vm.$emit('action', 'remark', row)}
+            >
               备注
             </el-button>
           ),
-          preview: (
-            vm?.showType === 'dialog'
-            ? <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
+          preview:
+            vm?.showType === 'dialog' ? (
+              <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'preview', row)}>
                 查看收据
               </el-button>
-            : null
-          ),
+            ) : null,
           invalidReceipt:
             vm?.showType === 'dialog' ? (
               <el-button
@@ -296,8 +298,8 @@ export default {
               收据摘要
             </el-button>
           ),
-        }
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },

@@ -58,7 +58,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
+        tableData: (state) => state.table.tableData.map((i) => ({ ...i, table: [] })),
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -132,8 +132,7 @@
       },
       async getReadingDetail(row, type) {
         const data = await getReadingLog({ meterReadingId: row.meterReadingId, type });
-        this.$set(row, 'table', data);
-        this.$set(row, 'show', true);
+        row.table = data;
       },
     },
   };

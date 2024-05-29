@@ -90,7 +90,13 @@
             showOverflowTooltip: false,
             render: (h, { row }) => {
               return (
-                <el-popover placement="right" width="400" trigger="click" on-show={() => this.getCustomerDetail(row)}>
+                <el-popover
+                  placement="right"
+                  width="400"
+                  trigger="hover"
+                  open-delay={400}
+                  on-show={() => this.getCustomerDetail(row)}
+                >
                   <el-table data={row.table} class="table" max-height="300">
                     <el-table-column property="name" label="客户名称"></el-table-column>
                     <el-table-column property="mobile" label="联系电话"></el-table-column>

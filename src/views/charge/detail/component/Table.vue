@@ -67,8 +67,8 @@
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
+
         this.$set(row, 'table', [data] ?? []);
-        this.$set(row, 'show', true);
       },
       sortChange({ order }) {
         const _OBJ = {
