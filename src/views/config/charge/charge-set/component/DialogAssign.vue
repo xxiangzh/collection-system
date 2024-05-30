@@ -28,33 +28,19 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { OR } from '@/enums/commonEnum';
+  import { OR, collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
   import Api from '../service/api';
+  import { deepClone } from '@/utils/util';
 
   const _INNER_OBJ = { categoryId: '', sharingNo: '', sharingRatio: '' };
   const _OUTER_OBJ = { chargeBusinessType: '', isCategory: true };
-  const PAYMENT_LIST = {
-    NORMAL: {
-      label: '常规收款',
-      value: 'NORMAL',
-      isCategory: true,
-    },
-    ODD: {
-      label: '零星收款',
-      value: 'ODD',
-      isCategory: false,
-    },
-    CAR_CARD: {
-      label: '月卡车缴费',
-      value: 'CAR_CARD',
-      isCategory: false,
-    },
-    PARKING: {
-      label: '临停车缴费',
-      value: 'PARKING',
-      isCategory: false,
-    },
-  };
+  const PAYMENT_LIST = deepClone({
+    ...collectionTypes,
+    ...parkCollectionTypes,
+  });
+  Object.values(PAYMENT_LIST).forEach((item) => {
+    item.isCategory = ['NORMAL'].includes(item.value);
+  });
   export default {
     name: 'DialogForm',
     props: {
