@@ -155,6 +155,10 @@ export const parkCollectionTypes = {
     label: '临停车缴费',
     value: 'PARKING',
   },
+  CHARGE_CAR: {
+    label: '充值车缴费',
+    value: 'CHARGE_CAR',
+  },
 };
 
 export const customerStatusList = {
