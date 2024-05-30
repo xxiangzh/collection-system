@@ -1,7 +1,7 @@
 // src/services/api.js
 
 async function getVersion(key) {
-    if(key === 'cur') return import.meta.env.VITE_APP_VERSION
+    if(key === 'cur') return window.__APP_VERSION__
     try {
       const { protocol, host } = window.location;
       console.log(`${protocol}//${host}/version.json`);
