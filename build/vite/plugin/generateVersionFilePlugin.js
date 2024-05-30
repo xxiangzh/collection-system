@@ -17,7 +17,7 @@ export function generateVersionFilePlugin() {
     async closeBundle() {
       const version = generateRandomVersion();
       const versionFilePath = resolve(buildOutputDir, 'version.json');
-
+      import.meta.env.VITE_APP_VERSION = version
       await writeFile(versionFilePath, JSON.stringify({ version }, null, 2), 'utf-8');
       console.log(`Generated version file at ${versionFilePath} with version: ${version}`);
     },

@@ -1,10 +1,11 @@
 // src/services/api.js
 
 async function getVersion(key) {
+    if(key === 'cur') return import.meta.env.VITE_APP_VERSION
     try {
       const { protocol, host } = window.location;
       console.log(`${protocol}//${host}/version.json`);
-      const response = await fetch(key === 'new' ? `${protocol}//${host}/version.json` : '../../version.json');
+      const response = await fetch(`${protocol}//${host}/version.json`);
       if (!response.ok) throw new Error('Failed to fetch version.');
       const data = await response.json();
       return data.version;
