@@ -36,7 +36,12 @@ export const removePending = (config) => {
  * @param {Object} config
  */
 export const addPending = (config) => {
-  const url = [config.method, config.url, stringify(config.params), stringify(config.data)].join('&');
+  const url = [
+    config.method,
+    config.url,
+    stringify(config.params),
+    stringify(typeof config?.data === 'string' ? JSON.parse(config?.data) : config?.data),
+  ].join('&');
   config.cancelToken =
     config.cancelToken ||
     new axios.CancelToken((cancel) => {
