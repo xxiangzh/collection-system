@@ -28,6 +28,19 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '实时提现比例',
+    value: 'withdrawRate',
+    type: 'input',
+    slot: 'append',
+    slotName: '%',
+    required: true,
+    'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
+    el: {
+      clearable: true,
+      style: 'width: 350px',
+    },
+  },
+  {
     label: '方案级别',
     value: 'billType',
     event: 'billType',

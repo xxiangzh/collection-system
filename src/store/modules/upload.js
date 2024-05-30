@@ -92,7 +92,9 @@ const actions = {
 
     try {
       const params = isEmpty(payload) ? keywords : payload;
-      const res = await uploadApi.export({ ...params }, typeName);
+      const { configParams } = params;
+      delete params.configParams;
+      const res = await uploadApi.export({ ...params }, typeName, configParams);
       loadingInstance.close();
       downloadFile(res);
       if (res?.data?.type !== 'application/json') {

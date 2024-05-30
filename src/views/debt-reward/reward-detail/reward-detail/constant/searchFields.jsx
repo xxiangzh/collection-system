@@ -91,4 +91,18 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '场景类型',
+    value: 'clearSceneType',
+    type: 'select',
+    list: 'clearSceneTypeList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];

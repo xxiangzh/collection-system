@@ -11,6 +11,7 @@
       v-model="dialogDepositManuallyShow"
       :dialogData="selectedRows"
     ></DialogDepositManually>
+    <DialogCostDeduct v-if="dialogCostDeductShow" v-model="dialogCostDeductShow" :dialogData="selectedRows"></DialogCostDeduct>
   </div>
 </template>
 
@@ -23,6 +24,7 @@
   import { COLUMNS_LOG } from './constant/columns';
   import Api from './service/api';
   import DialogDepositManually from './component/DialogDepositManually.vue';
+  import DialogCostDeduct from './component/DialogCostDeduct.vue';
 
   export default {
     name: 'chargeDetail',
@@ -32,6 +34,7 @@
       pageTable,
       NoEditTable,
       DialogDepositManually,
+      DialogCostDeduct,
     },
     data() {
       return {
@@ -41,6 +44,7 @@
         },
         selectedRows: [],
         dialogDepositManuallyShow: false,
+        dialogCostDeductShow: false,
       };
     },
     methods: {
@@ -74,6 +78,12 @@
               return this.$message.warning('请选择需要手动划拨的数据！');
             }
             this.dialogDepositManuallyShow = true;
+            break;
+          case 'costDeduct':
+            // if (!this.selectedRows.length) {
+            //   return this.$message.warning('请选择数据！');
+            // }
+            this.dialogCostDeductShow = true;
             break;
           default:
             break;

@@ -174,6 +174,12 @@ export const COLUMNS = [
     prop: 'minAmount',
     showOverflowTooltip: true,
   },
+  {
+    label: '场景类型',
+    minWidth: '100px',
+    prop: 'clearSceneTypeText',
+    showOverflowTooltip: true,
+  },
 ];
 
 export const COLUMNS_LOG = [

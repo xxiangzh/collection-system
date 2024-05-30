@@ -36,6 +36,11 @@
           revokeStatusList: REVOKE_STATUS,
           rewardPersonTypeList: [],
           bizTypeList,
+          clearSceneTypeList: [
+            { label: '可提现', value: 'Entry' },
+            { label: '待提现', value: 'WaitEntry' },
+            { label: '成本扣款', value: 'CostDeduct' },
+          ],
         },
         formData: {
           ref: null,
