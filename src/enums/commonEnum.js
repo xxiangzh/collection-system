@@ -117,6 +117,16 @@ NewDATE.L = {
 
 export { NewDATE };
 
+const AllDATE = {};
+for (let i = 1; i <= 31; i++) {
+  AllDATE[i] = {
+    label: `${i}日`,
+    value: `${i}`,
+  };
+}
+
+export { AllDATE };
+
 // export const EXAMINE_STATUS = {
 //   CHECKED: {
 //     label: '已审核',

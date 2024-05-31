@@ -39,7 +39,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { NewDATE } from '@/enums/commonEnum';
+  import { NewDATE, AllDATE } from '@/enums/commonEnum';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { RULES, FIELD_LIST, BTN_LIST } from '../constant/fields.jsx';
@@ -75,6 +75,7 @@
         listTypeInfo: {
           generateDateList: NewDATE,
           dateList: NewDATE,
+          allDateList: AllDATE,
           periodList: [],
           generateMonthList: [],
           wechatAccountIdList: [],
@@ -87,6 +88,7 @@
           generateMonth: '',
           meterGenerateDate: '',
           paymentNoticeDate: '',
+          paymentNoticeDateArr: [],
         },
         formData: {
           ref: null,
@@ -110,7 +112,8 @@
       if (this.updateRow?.isEdit) {
         this.handleEvent('priodChange', this.updateRow.period);
         const [generateDate] = this.updateRow.generateDate ? this.updateRow.generateDate.split(' ') : ['', ''];
-        this.form = { ...this.updateRow, generateDate };
+        const paymentNoticeDateArr = this.updateRow.paymentNoticeDate?.split(',') ?? [];
+        this.form = { ...this.updateRow, generateDate, paymentNoticeDateArr };
         if (this.form.wechatAccountId) {
           this.form.wechatAccountId = `${this.form.wechatAccountId}`;
         }
@@ -147,10 +150,14 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
+                const params = {
+                  ...this.form,
+                  paymentNoticeDate: (this.form.paymentNoticeDateArr ?? []).join(','),
+                };
                 if (this.updateRow?.isEdit) {
                   await this.handleUpdate({
                     params: {
-                      ...this.form,
+                      ...params,
                       id: this.updateRow.id,
                     },
                     immediate: false,
@@ -158,7 +165,7 @@
                 } else {
                   await this.handleSave({
                     params: {
-                      ...this.form,
+                      ...params,
                     },
                     immediate: false,
                   });

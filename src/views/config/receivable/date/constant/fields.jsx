@@ -58,13 +58,18 @@ export const FIELD_LIST = [
   // },
   {
     label: '通知单推送日期',
-    value: 'paymentNoticeDate',
+    value: 'paymentNoticeDateArr',
     type: 'select',
-    list: 'dateList',
+    list: 'allDateList',
     required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
+    },
+    el: {
+      multiple: true,
+      'multiple-limit': 3,
+      hiddenSelectAll: true,
     },
   },
   {
