@@ -1,4 +1,4 @@
-import { NewDATE } from '@/enums/commonEnum';
+import { NewDATE, AllDATE } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -54,7 +54,12 @@ export default {
       title: '通知单推送日',
       field: 'paymentNoticeDate',
       formatter: ({ cellValue }) => {
-        return `${NewDATE[cellValue]?.label ?? ''}`;
+        return `${
+          cellValue
+            ?.split(',')
+            .map((v) => AllDATE[v].label)
+            .join(',') ?? ''
+        }`;
       },
     },
     {
@@ -67,7 +72,7 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.handleTable('edit', row)}>
               修改
             </el-button>
-          )
+          ),
         };
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
