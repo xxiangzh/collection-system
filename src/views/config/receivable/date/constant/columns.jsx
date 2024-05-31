@@ -6,7 +6,7 @@
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \elm-secondaryg:\project\PC\collection-system\src\views\config\receivable\date\constant\columns.jsx
  */
-import { DATE } from '@/enums/commonEnum';
+import { DATE, AllDATE } from '@/enums/commonEnum';
 
 export const COLUMNS = [
   {
@@ -35,7 +35,14 @@ export const COLUMNS = [
   {
     label: '通知单推送日',
     prop: 'paymentNoticeDate',
-    render: (h, { row }) => <span>{DATE[row.paymentNoticeDate]?.label}</span>,
+    render: (h, { row }) => (
+      <span>
+        {row.paymentNoticeDate
+          ?.split(',')
+          .map((v) => AllDATE[v].label)
+          .join(',')}
+      </span>
+    ),
   },
   {
     label: '不计违约金天数',
