@@ -505,13 +505,13 @@ const sApi = {
 };
 
 // 不管请求参数强制缓存
-const forcedCacheKey = () => '_';
+// const forcedCacheKey = () => '_';
 
 [
   {
     apiName: 'projectList',
     options: {
-      cacheKey: forcedCacheKey,
+      cacheKey: JSON.stringify,
     },
   },
   { apiName: 'listCitiesByCurrentEmployee' },
