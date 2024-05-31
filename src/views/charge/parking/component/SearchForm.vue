@@ -70,7 +70,7 @@
               },
             },
             {
-              label: '缴费类型',
+              label: '业务类型',
               value: 'businessType',
               type: 'select',
               list: 'businessTypeList',

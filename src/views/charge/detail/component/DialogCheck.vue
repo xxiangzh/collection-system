@@ -14,7 +14,7 @@
           >物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : projectName }}</div
         >
         <div class="examine-dialog-item"
-          ><span style="white-space: nowrap">收费类型：</span><span>{{ businessTypeText }}</span></div
+          ><span style="white-space: nowrap">业务类型：</span><span>{{ businessTypeText }}</span></div
         >
         <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
         <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length || count }}</div>

@@ -74,7 +74,7 @@
             ),
           },
           {
-            label: '收款分类',
+            label: '业务类型',
             prop: 'chargeBusinessType',
             minWidth: 120,
             render: (h, { row }) => (
@@ -244,7 +244,7 @@
               for (const item of this.tableData) {
                 const { chargeBusinessType, isCategory } = item;
                 if (!chargeBusinessType) {
-                  errorText = '收款分类不能为空';
+                  errorText = '业务类型不能为空';
                 }
                 if (errorText) break;
 

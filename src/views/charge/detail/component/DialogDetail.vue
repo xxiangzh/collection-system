@@ -120,7 +120,7 @@
           //   showOverflowTooltip: true,
           // },
           {
-            label: '收款类型',
+            label: '业务类型',
             prop: 'businessType',
             showOverflowTooltip: true,
           },
