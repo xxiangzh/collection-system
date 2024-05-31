@@ -5,7 +5,7 @@ async function getVersion(key) {
     try {
       const { protocol, host } = window.location;
       console.log(`${protocol}//${host}/version.json`);
-      const response = await fetch(`${protocol}//${host}/version.json`);
+      const response = await fetch(`${protocol}//${host}/version.json?${new Date().getTime()}`);
       if (!response.ok) throw new Error('Failed to fetch version.');
       const data = await response.json();
       return data.version;
