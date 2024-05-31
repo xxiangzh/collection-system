@@ -97,6 +97,9 @@
       $route(newValue) {
         this.setTags(newValue);
       },
+      tagsList() {
+        bus.$emit('tags', this.tagsList);
+      },
     },
     created() {
       this.setTags(this.$route);

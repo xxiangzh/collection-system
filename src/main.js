@@ -31,9 +31,11 @@ import globalEnums from './enums/globalEnum.js';
 import directivesEnum from './enums/directivesEnum.js';
 // 全局路由拦截器
 import '@/router/beforeEach.global';
+import RouterkeepAlive from './plugins/keep-alive';
 
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
+Vue.component('router-keep-alive', RouterkeepAlive);
 Vue.use(preventReClick);
 Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
