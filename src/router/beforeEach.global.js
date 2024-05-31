@@ -11,12 +11,6 @@ const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
-   // 获取服务器版本号
-   const remoteVersion = await getVersion('new');
-   // 获取当前版本号
-   const cachedVersion = await getVersion('cur');
-   console.log(remoteVersion, cachedVersion, remoteVersion && cachedVersion && remoteVersion !== cachedVersion, '版本号');
- 
   /* 重置参数 */
   if (to.name === 'templateIdc' || to.name === 'templatePrint' || from.path === to.path) {
     // templatePrint || 路由不变切换时（例如只增加地址参数）
