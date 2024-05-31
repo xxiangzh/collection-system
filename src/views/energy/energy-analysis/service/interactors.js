@@ -52,31 +52,43 @@ const chartDataTranslator = (data, option = {}) => {
   };
 };
 
+let i = 99;
+
+function dealNaviData(data, params) {
+  data?.forEach((item) => {
+    if (params.energyType) item.energyType = params.energyType;
+    item.nodeKey = ++i;
+    item.isLeaf = !item.childMeters?.length;
+    dealNaviData(item.childMeters, params);
+  });
+}
+
 // 仪表用量分析左侧菜单
 export async function getMeterNavi(params) {
   const { data } = await Api._baseApi(params, 'meterNavi');
   data.forEach((item) => {
     switch (item.meterType) {
       // 户表图标
-      case '1':
+      case 'HOUSE':
         item.icon = 'analysis-hb';
         break;
       // 公区图标
-      case '2':
+      case 'PUBLIC':
         item.icon = 'analysis-gq';
         break;
       // 分摊图标
-      case '3':
+      case 'SHARE':
         item.icon = 'analysis-ft';
         break;
       // 总量图标
-      case '4':
+      case 'FEE':
         item.icon = 'analysis-zl';
         break;
       default:
         break;
     }
   });
+  dealNaviData(data, params);
   return data;
 }
 
@@ -94,6 +106,7 @@ export async function getMeterData(params) {
 // 回路用量分析左侧菜单
 export async function getCircuitNavi(params) {
   const { data } = await Api._baseApi({ ...params, meterType: 'PUBLIC' }, 'circuitNavi');
+  dealNaviData(data, params);
   return data;
 }
 
