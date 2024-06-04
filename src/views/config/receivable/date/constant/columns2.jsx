@@ -57,6 +57,7 @@ export default {
         return `${
           cellValue
             ?.split(',')
+            .filter((_) => _?.trim())
             .map((v) => AllDATE[v].label)
             .join(',') ?? ''
         }`;

@@ -112,7 +112,7 @@
       if (this.updateRow?.isEdit) {
         this.handleEvent('priodChange', this.updateRow.period);
         const [generateDate] = this.updateRow.generateDate ? this.updateRow.generateDate.split(' ') : ['', ''];
-        const paymentNoticeDateArr = this.updateRow.paymentNoticeDate?.split(',') ?? [];
+        const paymentNoticeDateArr = this.updateRow.paymentNoticeDate?.split(',').filter((_) => _?.trim()) ?? [];
         this.form = { ...this.updateRow, generateDate, paymentNoticeDateArr };
         if (this.form.wechatAccountId) {
           this.form.wechatAccountId = `${this.form.wechatAccountId}`;
