@@ -39,6 +39,7 @@ export const COLUMNS = [
       <span>
         {row.paymentNoticeDate
           ?.split(',')
+          .filter((_) => _?.trim())
           .map((v) => AllDATE[v].label)
           .join(',')}
       </span>

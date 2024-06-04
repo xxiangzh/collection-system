@@ -61,7 +61,7 @@ export const FIELD_LIST = [
     value: 'paymentNoticeDateArr',
     type: 'select',
     list: 'allDateList',
-    required: true,
+    // required: true,
     defaultProps: {
       label: 'label',
       value: 'value',
