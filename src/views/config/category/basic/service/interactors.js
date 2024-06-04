@@ -71,7 +71,7 @@ export async function saveLinkObject(form) {
  * @resolve 局部挂在父节点方法
  */
 export async function deleteChildRow(row) {
-  MessageBox.confirm(`您确定是否删除该收费项？`, '信息提示', {
+  return MessageBox.confirm(`您确定是否删除该收费项？`, '信息提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     customClass: 'danger-msg',
@@ -85,13 +85,15 @@ export async function deleteChildRow(row) {
         },
         'deleteChildRow'
       );
-      if (row.resolve) {
-        const childData = await getChildTable(row, row.resolve);
-        row.resolve(childData);
-      }
+      // if (row.resolve) {
+      //   const childData = await getChildTable(row, row.resolve);
+      //   row.resolve(childData);
+      // }
+      return Promise.resolve();
     })
     .catch((err) => {
       console.log(err);
+      return Promise.reject(new Error('cancel delete'));
     });
 }
 

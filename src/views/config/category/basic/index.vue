@@ -83,7 +83,7 @@
        * @edit 修改
        * @delete 删除
        */
-      handleTableClick(action, row) {
+      async handleTableClick(action, row) {
         switch (action) {
           case 'create':
             this.parentRow = null;
@@ -113,7 +113,8 @@
             this.childDialogShow = true;
             break;
           case 'childDelete':
-            deleteChildRow(row);
+            await deleteChildRow(row);
+            this.$store.dispatch(`table/getTableData`);
             this.updateFeesCategoriesList();
             break;
           case 'link':
