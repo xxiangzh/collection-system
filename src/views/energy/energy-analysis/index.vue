@@ -12,12 +12,16 @@
         <div style="width: 240px; height: 100%; background: #f7f7f7">
           <div class="title">仪表视图</div>
           <el-virtual-tree
+            ref="tree"
+            v-if="showTree"
             style="height: calc(100% - 54px)"
-            :data="leftTreeData"
             :props="defaultProps"
             @node-click="handleNodeClick"
             highlight-current
             height="100%"
+            lazy
+            :load="loadNode"
+            nodeKey="nodeKey"
           >
             <template slot-scope="{ data }">
               <div>
@@ -27,13 +31,13 @@
           </el-virtual-tree>
         </div>
         <div style="flex: 1; padding-left: 15px">
-          <el-empty v-if="!currentNode" description="请选择仪表试图" :image-size="100" />
+          <el-empty v-if="!currentData" description="请选择仪表试图" :image-size="100" />
           <el-empty
             v-else-if="!chartData || !chartData.rows || !chartData.rows.length"
             description="暂无数据"
             :image-size="100"
           />
-          <line-chart :data="chartData" :title="currentNode[defaultProps.label]" v-else></line-chart>
+          <line-chart :data="chartData" :title="currentData[defaultProps.label]" v-else></line-chart>
         </div>
       </div>
     </div>
@@ -60,13 +64,15 @@
         defaultProps: {
           children: 'childMeters',
           label: 'meterName',
+          isLeaf: 'isLeaf',
         },
         leftTreeData: [],
-        currentNode: null,
+        currentData: null,
         chartData: {},
         form: {
           projectId: '',
         },
+        showTree: false,
       };
     },
     computed: {},
@@ -78,21 +84,67 @@
       },
       updateFormData(e, formData) {
         this.form = { ...formData };
+        if (!this.form.projectId) return this.$message.warning('物业项目不能为空');
         this.initNavi();
       },
       async initNavi() {
+        this.currentData = null;
+        this.showTree = false;
+        this.$nextTick(() => {
+          this.showTree = true;
+        });
+      },
+      async loadNode(node, resolve) {
         const params = {
           ...this.form,
         };
-        console.log('initNavi', params);
-        this.leftTreeData = await (this.tabActive === 1 ? getMeterNavi(params) : getCircuitNavi(params));
-        this.currentNode = null;
+        console.log(node, params);
+        if (node.level === 0) {
+          resolve(
+            this.tabActive === 1
+              ? [
+                  {
+                    meterName: '水表',
+                    energyType: 'WATER',
+                    topLevel: true,
+                    nodeKey: 1,
+                  },
+                  {
+                    meterName: '电表',
+                    energyType: 'ELECTRICITY',
+                    topLevel: true,
+                    nodeKey: 2,
+                  },
+                  {
+                    meterName: '燃气表',
+                    energyType: 'GAS',
+                    topLevel: true,
+                    nodeKey: 3,
+                  },
+                ]
+              : await getCircuitNavi(params)
+          );
+        } else if (node.level === 1) {
+          resolve(
+            await getMeterNavi({
+              ...params,
+              energyType: node.data.energyType,
+            })
+          );
+        } else {
+          resolve(node.data.childMeters);
+        }
       },
-      async handleNodeClick(node) {
-        if (this.currentNode === node) return;
-        this.currentNode = node;
+      async handleNodeClick(data, node) {
+        if (data.topLevel) {
+          node.isCurrent = false;
+          this.currentData && this.$refs.tree.setCurrentNode(this.currentData);
+          return;
+        }
+        if (this.currentData === data) return;
+        this.currentData = data;
         const params = {
-          ...node,
+          ...data,
           ...this.form,
         };
         console.log('handleNodeClick', params);
