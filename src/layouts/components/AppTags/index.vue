@@ -130,7 +130,6 @@
     overflow: hidden;
     background: #fff;
     padding-right: 120px;
-    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.05);
     border-left: 1px solid #eee;
   }
 
@@ -142,20 +141,17 @@
 
   .tags-li {
     float: left;
-    margin: 3px 5px 2px 3px;
-    border-radius: 3px;
+    margin: 4px 0px;
+    border-radius: 5px;
     font-size: 14px;
-    font-weight: 545;
     overflow: hidden;
     cursor: pointer;
-    height: 40px;
+    height: 36px;
     line-height: 36px;
-    border-right: 1px solid #e9eaec;
-    /* border: 1px solid #e9eaec; */
     background: #fff;
-    padding: 0 8px 0 10px;
+    padding: 0 20px;
     vertical-align: middle;
-    color: #333;
+    color: #333333;
     -webkit-transition: all 0.3s ease-in;
     -moz-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in;
@@ -163,11 +159,8 @@
   .tags-li:hover .tags-li-icon {
     display: inline-block;
   }
-  // .tags-li-icon {
-  //   /* display: none; */
-  // }
-  .tags-li-icon:hover {
-    color: #2d73da;
+  .tags-li-icon {
+    color: #999999;
   }
 
   .tags-li:not(.active):hover {
@@ -175,23 +168,24 @@
   }
 
   .tags-li.active {
-    background-color: #fff !important;
-    color: #2d73da;
+    background-color: #f4f5f7 !important;
+    color: #333333;
+    font-weight: bolder;
   }
 
   .tags-li-title {
     float: left;
     line-height: 36px;
-    max-width: 80px;
+    // max-width: 80px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
     margin-right: 3px;
-    /* color: #666; */
   }
 
   .tags-li.active .tags-li-title {
-    color: rgb(45, 115, 218);
+    color: #333333;
+    font-weight: bolder;
   }
   .tags-close-box {
     cursor: pointer;

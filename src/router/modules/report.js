@@ -4,6 +4,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '报表管理',
+      shortTitle: '报表',
     },
     children: [
       {

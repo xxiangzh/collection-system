@@ -11,7 +11,7 @@
         :collapse-transition="false"
         :background-color="defaultSettings.menuBg"
         :text-color="defaultSettings.menuText"
-        :active-text-color="defaultSettings.menuActiveText"
+        :active-text-color="defaultSettings.horizontalMenuActiveText"
         class="horizontal-layout-menu"
       >
         <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
@@ -90,7 +90,7 @@
   };
 </script>
 
-<style>
+<style lang="scss" scope>
   .horizontal-layout-menu {
     /* margin-top: -15px; */
   }

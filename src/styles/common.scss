@@ -119,10 +119,15 @@ body {
 .search-form {
   background-color: #fff;
   padding: 15px 15px 0 15px;
+  margin-bottom: 10px;
   .el-form-item {
+    margin-right: 15px;
     .el-form-item__label-wrap {
       margin-left: 0px !important;
     }
+  }
+  .el-form-item__label {
+    padding: 0 8px 0 0;
   }
 }
 

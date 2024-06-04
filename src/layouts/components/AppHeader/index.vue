@@ -1,8 +1,6 @@
 <template>
-  <el-header>
-    <div :class="[{ 'is-active': isActive, 'hamburger-btn': true }]" @click="toggleClick">
-      <svg-icon name="hamburger" class="svg-icon"></svg-icon>
-    </div>
+  <el-header height="52px">
+    <div></div>
     <div class="user-avatar-container">
       <div v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</div>
       <el-badge
@@ -31,7 +29,6 @@
   import { mapMutations, mapState, mapActions } from 'vuex';
   import { Header } from 'element-ui';
   import { unifiedURI } from 'configs/baseUrl';
-  import SvgIcon from '@/components/SvgIcon/index.vue';
   import { SET_USER_DATA } from '@/store/mutation-types/user.js';
   import heardPng from '@/assets/head.png';
   import Avatar from './Avatar.vue';
@@ -43,12 +40,10 @@
     components: {
       [Header.name]: Header,
       Avatar,
-      SvgIcon,
       DialogCheck,
     },
     data() {
       return {
-        isActive: true,
         avatarUrl: heardPng, // 头像
         operate: ['退出登录', '返回上级'], // 头像下拉菜单
         messageCount: 0,
@@ -71,10 +66,6 @@
         if (key === '返回上级') {
           window.location.replace(`${unifiedURI()}#/unifiedPortal`);
         }
-      },
-      toggleClick() {
-        this.$emit('toggleSideBar', this.isActive);
-        this.isActive = !this.isActive;
       },
       async getErrorList() {
         try {
@@ -112,18 +103,6 @@
     padding: 0;
     height: 0;
   }
-  .hamburger-btn {
-    padding: 0 20px;
-    cursor: pointer;
-  }
-  .svg-icon {
-    width: 20px;
-    height: 20px;
-    vertical-align: middle;
-  }
-  .is-active {
-    transform: rotate(180deg);
-  }
   .user-avatar-container {
     display: flex;
     align-items: center;
@@ -134,21 +113,6 @@
       color: #252525;
       padding-right: 15px;
       border-right: 1px solid #eee;
-      // position: relative;
-      // &::before {
-      //   content: '租户';
-      //   display: block;
-      //   position: absolute;
-      //   left: -5px;
-      //   top: 50%;
-      //   transform: translate(-100%, -50%);
-      //   padding: 0 8px;
-      //   background: #f3f6fb;
-      //   color: #2d73da;
-      //   height: 24px;
-      //   line-height: 24px;
-      //   font-size: 12px;
-      // }
     }
     .user-avatar {
       padding-left: 15px;

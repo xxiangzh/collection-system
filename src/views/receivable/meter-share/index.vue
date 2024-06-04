@@ -2,7 +2,7 @@
   <div>
     <search-form :status="meterState" ref="search" />
     <div class="table-content">
-      <el-tabs type="card" v-model="meterState" class="tabs-card mb-15">
+      <el-tabs v-model="meterState" class="tabs-line mb-15">
         <el-tab-pane :name="i.value" v-for="i in meterStatusData" :key="i.value">
           <span slot="label"
             >{{ i.label }}<span class="badge ml-5" v-if="i.num">{{ i.num }}</span></span

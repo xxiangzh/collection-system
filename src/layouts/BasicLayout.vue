@@ -1,11 +1,10 @@
 <template>
   <el-container class="wrapper" :class="{ hideSidebar: isCollapse }">
-    <app-side class="wrapper-side" :isCollapse="isCollapse"></app-side>
+    <app-side class="wrapper-side" :isCollapse="isCollapse" @toggleSideBar="(val) => (isCollapse = val)"></app-side>
     <div class="wrapper-container">
-      <app-header class="wrapper-container-header" @toggleSideBar="(val) => (isCollapse = val)"></app-header>
+      <app-header class="wrapper-container-header"></app-header>
       <app-tags></app-tags>
-      <!-- <page-header class="page-header"></page-header> -->
-      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 100px)">
+      <el-main class="wrapper-container-main" style="min-height: calc(100vh - 93px)">
         <app-main />
       </el-main>
     </div>
@@ -87,6 +86,7 @@
       min-width: 1100px;
       margin-left: $sideBarWidth;
       position: relative;
+      overflow: hidden;
       &-header {
         display: flex;
         align-items: center;
@@ -101,11 +101,12 @@
         // min-height: calc(100vh);
         background-color: #f4f4f4;
         > .content {
-          height: calc(100vh - 115px);
+          height: calc(100vh - 94px);
           .router-component {
             height: 100%;
             display: flex;
             flex-direction: column;
+            overflow-y: auto;
           }
         }
       }

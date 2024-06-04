@@ -11,7 +11,7 @@
       @handleEvent="handleEvent"
       @handleClick="handleClick"
       inline
-      label-width="80px"
+      label-width="auto"
     >
     </elm-form>
   </search-layout>
@@ -79,6 +79,8 @@
             value: 'value',
           },
           el: {
+            placeholder: '请选择',
+            style: { width: '120px' },
             clearable: true,
           },
         },

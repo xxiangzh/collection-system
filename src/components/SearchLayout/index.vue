@@ -1,10 +1,10 @@
 <template>
   <div class="search-form search-form-up">
     <slot></slot>
-    <el-button type="text" size="medium" @click="loadMore" v-if="!disabled && isHidden"
+    <el-button type="text" size="medium" @click="loadMore" v-if="!disabled && isHidden" style="color: #666666"
       >更多<i class="el-icon-arrow-down"></i
     ></el-button>
-    <el-button type="text" size="medium" @click="loadHidden" v-if="!disabled && !isHidden"
+    <el-button type="text" size="medium" @click="loadHidden" v-if="!disabled && !isHidden" style="color: #666666"
       >收起<i class="el-icon-arrow-up"></i
     ></el-button>
   </div>

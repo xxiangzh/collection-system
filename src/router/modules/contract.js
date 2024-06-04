@@ -4,6 +4,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '合同管理',
+      shortTitle: '合同',
     },
     children: [
       {

@@ -40,6 +40,12 @@
   .vxe-loading{
     display: none !important;
   }
+  .vxe-table--render-default.vxe-editable .vxe-body--column,
+  .vxe-table--render-default .vxe-header--column.col--ellipsis,
+  .vxe-table--render-default .vxe-body--column.col--ellipsis,
+  .vxe-table--render-default .vxe-footer--column.col--ellipsis {
+    height: 44px;
+  }
   .el-table__fixed-footer-wrapper tbody td,
   .el-table__header-wrapper tbody td,
   .el-table__footer-wrapper tbody td {
@@ -367,20 +373,23 @@
   &-menu {
     padding-left: 15px !important;
   }
+  .horizontal-layout-menu {
+    border: 0px !important;
+  }
   .el-menu--horizontal {
     .menu-item {
       float: left;
-      height: 45px;
-      line-height: 45px;
+      height: 30px;
+      line-height: 36px;
       margin: 0;
-      border-bottom: 3px solid transparent;
+      border-bottom: 5px solid transparent;
       padding: 0;
       margin-right: 20px;
-      font-size: 16px;
+      font-size: 15px;
       background-color: #fff !important;
       color: $--color-text-primary !important;
       &.is-active {
-        border-bottom: 3px solid #409eff;
+        border-bottom: 5px solid #409eff;
         color: $--color-text-primary;
         font-weight: bolder;
       }
@@ -416,6 +425,29 @@
   }
 }
 
+// tabs 样式重置line类型
+.tabs-line {
+  margin-top: -15px;
+  .el-tabs__header {
+    margin: 0px;
+  }
+  .el-tabs__item {
+    height: 36px;
+    line-height: 36px;
+    padding: 0px 10px;
+    &:hover {
+      color: $--color-text-primary;
+    }
+  }
+  .el-tabs__nav-wrap::after {
+    height: 1px;
+  }
+  .el-tabs__item.is-active {
+    color: $--color-text-primary;
+    font-weight: bolder;
+  }
+}
+
 // tabs 样式重置card类型
 .tabs-card {
   .el-tabs__header {
@@ -439,6 +471,7 @@
   //   border-bottom: 1px solid #e4e7ed !important;
   // }
 }
+
 
 // 页面底部操作样式
 .foot-operation {

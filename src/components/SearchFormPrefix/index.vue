@@ -48,7 +48,7 @@
       },
       labelWidth: {
         type: String,
-        default: '80px',
+        default: 'auto',
       },
       initSearch: {
         // 是否一进页面就搜索
@@ -122,6 +122,8 @@
             },
             el: {
               clearable: true,
+              placeholder: '请选择',
+              style: { width: '120px' },
             },
           },
           {

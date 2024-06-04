@@ -28,7 +28,8 @@ router.beforeEach(async (to, from, next) => {
       document.title = `${defaultSettings.title}`;
       const { inited } = router;
       if (inited) return next();
-      await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
+      await store.dispatch(`menu/getAuth`);
+      // await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
       await store.dispatch(`user/getUserInfo`);
       router.inited = true;
       if (isLocalMenu) return next();
