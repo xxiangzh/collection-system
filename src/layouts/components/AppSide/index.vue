@@ -8,7 +8,7 @@
   >
     <div class="sidebar-logo">
       <img :src="systemInfo.logoUrl" />
-      <span v-show="!isCollapse && showTitle">{{ systemInfo.title }}</span>
+      <span>{{ systemInfo.title }}</span>
     </div>
     <div :class="[{ 'is-active': isActive }, 'hamburger-btn']" @click="toggleClick"></div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
@@ -70,24 +70,12 @@
         isActive: true,
         defaultSettings,
         logo: defaultSettings.logoUrl,
-        showTitle: true,
       };
     },
     methods: {
       toggleClick() {
         this.$emit('toggleSideBar', this.isActive);
         this.isActive = !this.isActive;
-      },
-    },
-    watch: {
-      isCollapse(newVal) {
-        if (!newVal) {
-          setTimeout(() => {
-            this.showTitle = true;
-          }, 200); // 延迟0.28秒后显示标题
-        } else {
-          this.showTitle = false;
-        }
       },
     },
   };
@@ -245,6 +233,7 @@
       // justify-content: center;
       border-bottom: 1px solid #eeeeee;
       padding: 0 15px;
+      width: 220px;
       img {
         max-width: 36px;
         max-height: 36px;
