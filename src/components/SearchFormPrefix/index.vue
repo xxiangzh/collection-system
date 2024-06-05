@@ -1,14 +1,12 @@
 <template>
-  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
+  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
-      :btnList="formData.btnList"
       @handleEvent="handleEvent"
-      @handleClick="handleClick"
       inline
       :label-width="labelWidth"
     >
@@ -150,14 +148,7 @@
         this.$set(this.formData.data, this.projectMultiKey, []);
       }
       // 拼接默认表单项initFields与页面组件传过来的表单项fieldList
-      this.fieldAllList = [
-        ...this.initFields,
-        ...this.fieldList,
-        {
-          type: 'button',
-          className: 'form-item--btns',
-        },
-      ];
+      this.fieldAllList = [...this.initFields, ...this.fieldList];
 
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
       this.fieldList.forEach((item) => {

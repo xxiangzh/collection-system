@@ -63,8 +63,11 @@
 
 <style lang="scss" scope>
   .wrapper {
-    min-height: 100vh;
+    // min-height: 100vh;
     width: 100%;
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: hidden;
     .el-main {
       overflow: initial;
       padding: 0px;
