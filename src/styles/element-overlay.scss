@@ -1,5 +1,5 @@
-.colorPrimary{
-  color: $--color-text-primary
+.colorPrimary {
+  color: $--color-text-primary;
 }
 // 重置element组件样式
 #app {
@@ -37,7 +37,7 @@
       padding-bottom: 0px;
     }
   }
-  .vxe-loading{
+  .vxe-loading {
     display: none !important;
   }
   .vxe-table--render-default.vxe-editable .vxe-body--column,
@@ -45,6 +45,19 @@
   .vxe-table--render-default .vxe-body--column.col--ellipsis,
   .vxe-table--render-default .vxe-footer--column.col--ellipsis {
     height: 44px;
+  }
+  .vxe-table--render-default.border--default .vxe-table--header-wrapper,
+  .vxe-table--render-default.border--full .vxe-table--header-wrapper,
+  .vxe-table--render-default.border--outer .vxe-table--header-wrapper {
+    background-color: #f3f4f6;
+  }
+  .vxe-table .vxe-table--header-wrapper {
+    color: #333333;
+  }
+  .vxe-table--render-default.border--full .vxe-header--column,
+  .vxe-table--render-default.border--full .vxe-body--column,
+  .vxe-table--render-default.border--full .vxe-footer--column {
+    background-image: linear-gradient(#eeeeee, #eeeeee), linear-gradient(#eeeeee, #eeeeee);
   }
   .el-table__fixed-footer-wrapper tbody td,
   .el-table__header-wrapper tbody td,
@@ -263,42 +276,42 @@
     color: $--color-text-primary;
   }
 }
-.danger-msg.small-btn{
+.danger-msg.small-btn {
   max-width: 800px;
-  .content_top{
+  .content_top {
     font-size: 16px;
     font-weight: 500;
     color: #333;
-    .el-icon-warning{
-      color: #2D73DA;
+    .el-icon-warning {
+      color: #2d73da;
       font-size: 18px;
     }
   }
-  .detali_desc{
+  .detali_desc {
     margin-top: 16px;
-    background-color: #F3F6FB;
+    background-color: #f3f6fb;
     padding: 20px;
     border-radius: 5px;
     min-width: 600px;
-    >li{
+    > li {
       display: flex;
       margin-bottom: 16px;
-      &:last-child{
+      &:last-child {
         margin-bottom: 0;
       }
-      .item_name{
+      .item_name {
         flex: 0 0 140px;
         text-align: right;
         overflow: hidden; /* 超出隐藏 */
         display: flex;
         justify-content: flex-end;
-        .item_productName{
+        .item_productName {
           max-width: 120px;
           text-overflow: ellipsis; /* 将文本溢出显示... */
-        overflow: hidden; /* 超出隐藏 */
-        white-space: nowrap; /* 强制一行显示 */
+          overflow: hidden; /* 超出隐藏 */
+          white-space: nowrap; /* 强制一行显示 */
         }
-        .item_flag{
+        .item_flag {
           flex: 0 0 16px;
         }
       }
@@ -472,7 +485,6 @@
   // }
 }
 
-
 // 页面底部操作样式
 .foot-operation {
   width: 100%;
@@ -482,22 +494,22 @@
 }
 
 /* form样式 */
-.el_form_wrap{
+.el_form_wrap {
   background-color: #fff;
   padding: 15px 15px 0;
 }
-.el-form-item--small.el-form-item{
+.el-form-item--small.el-form-item {
   margin-bottom: 18px;
 }
-.el-select.el-select--small{
+.el-select.el-select--small {
   width: 240px;
 }
-.el-cascader.el-cascader--small{
+.el-cascader.el-cascader--small {
   width: 240px;
 }
 
 /* vxe-table的表格头部样式 */
-.vxe-table--header-wrapper .bg-f3{
+.vxe-table--header-wrapper .bg-f3 {
   background-color: #f3f4f6;
   font-weight: bolder;
   color: $--color-text-primary;
@@ -505,7 +517,7 @@
 
 .poly-table-form {
   .el-form-item {
-    margin-bottom: 0px  !important;
+    margin-bottom: 0px !important;
     .el-form-item__content {
       margin-left: 0px !important;
       line-height: unset !important;
@@ -513,7 +525,8 @@
     .el-form-item__error {
       position: inherit !important;
     }
-    .el-select, .el-input-number {
+    .el-select,
+    .el-input-number {
       width: 100%;
     }
   }

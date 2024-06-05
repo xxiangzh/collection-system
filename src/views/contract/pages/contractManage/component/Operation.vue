@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
+    <el-tabs v-model="curTab" class="tabs-line" @tab-click="tabClick">
       <el-tab-pane
         v-for="({ contractStatusText, contractStatus, total }, index) in statistData"
         :key="index"
@@ -13,7 +13,7 @@
       </el-tab-pane>
     </el-tabs>
 
-    <div style="margin-bottom: 10px">
+    <div class="mt-15 mb-15">
       <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
         >新建</el-button
       >
@@ -147,12 +147,6 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-tabs__item {
-    background: #f3f6fb;
-    &.is-active {
-      background: #fff;
-    }
-  }
   .tabTotalCount {
     padding: 3px 6px;
     margin-left: 4px;

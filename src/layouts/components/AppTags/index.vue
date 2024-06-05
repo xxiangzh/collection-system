@@ -142,7 +142,7 @@
   .tags-li {
     float: left;
     margin: 4px 0px;
-    border-radius: 5px;
+    border-radius: 5px 5px 0px 0px;
     font-size: 14px;
     overflow: hidden;
     cursor: pointer;

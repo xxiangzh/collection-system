@@ -4,7 +4,6 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-    labelWidth="98px"
   >
     <template #form-staffName>
       <el-input v-model.lazy.trim="formData.data.staffName" placeholder="请输入员工姓名" clearable class="input-with-select">
