@@ -52,7 +52,6 @@
         this.isHidden = false;
         this.$nextTick(() => {
           this.elFormItemElement.forEach((item) => {
-            console.log(item);
             item.classList.remove('isHidden');
           });
         });
@@ -69,7 +68,7 @@
               isShowExpandButton = true;
               item.classList.add('isHidden');
             }
-             // eslint-disable-next-line operator-assignment
+            // eslint-disable-next-line operator-assignment
             formContentWidth = formContentWidth - (item?.offsetWidth + 15); // 15 为每个元素的margin-right值
           });
           this.isShowExpandButton = isShowExpandButton;
