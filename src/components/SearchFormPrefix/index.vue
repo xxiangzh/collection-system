@@ -46,7 +46,7 @@
       },
       labelWidth: {
         type: String,
-        default: 'auto',
+        default: 'initial',
       },
       initSearch: {
         // 是否一进页面就搜索

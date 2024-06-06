@@ -383,24 +383,23 @@
 
 // 水平布局菜单栏
 .horizontal-layout {
-  &-menu {
-    padding-left: 15px !important;
-  }
+  background-color: #fff ;
   .horizontal-layout-menu {
+    padding-left: 15px;
     border: 0px !important;
-  }
-  .el-menu--horizontal {
     .menu-item {
       float: left;
-      height: 30px;
-      line-height: 36px;
+      height: auto;
+      line-height: inherit;
       margin: 0;
       border-bottom: 5px solid transparent;
-      padding: 0;
+      padding: 15px 0 0 0;
       margin-right: 20px;
       font-size: 15px;
-      background-color: #fff !important;
       color: $--color-text-primary !important;
+      &:hover {
+        background: #fff !important;
+      }
       &.is-active {
         border-bottom: 5px solid #409eff;
         color: $--color-text-primary;
@@ -414,6 +413,29 @@
         line-height: 45px;
         border-bottom: 2px solid transparent;
         color: $--color-text-primary;
+      }
+    }
+  }
+  .horizontal-sub-menu {
+    display: flex;
+    justify-content: left;
+    border: 1px solid #ddd;
+    width: fit-content;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px 15px 0px 15px;
+    .menu-item {
+      height: 36px;
+      line-height: 36px;
+      margin: 0;
+      font-size: 14px;
+      background-color: #fff !important;
+      color: $--color-text-primary !important;
+      &.is-active {
+        border-bottom-color: #DDDDDD !important;
+        color: $--color-text-primary;
+        font-weight: bolder;
+        background-color: #EAF1FB!important;
       }
     }
   }
@@ -463,26 +485,48 @@
 
 // tabs 样式重置card类型
 .tabs-card {
+  // .el-tabs__header {
+  //   margin: 0px;
+  // }
+  // .el-tabs__nav {
+  //   background: #f3f6fb;
+  // }
+  // .el-tabs__item {
+  //   color: #5d5f64;
+  //   height: 36px;
+  //   line-height: 36px;
+  //   padding: 0px 15px;
+  // }
+  // .el-tabs__item.is-active {
+  //   background: #fff;
+  //   color: $--color-text-primary;
+  //   font-weight: bolder;
+  // }
   .el-tabs__header {
     margin: 0px;
   }
-  .el-tabs__nav {
-    background: #f3f6fb;
-  }
-  .el-tabs__item {
-    color: #5d5f64;
+  .el-tabs__header .el-tabs__item {
+    border-bottom: 0px;
     height: 36px;
     line-height: 36px;
-    padding: 0px 15px;
+    &:hover{
+      color: #333
+    }
   }
-  .el-tabs__item.is-active {
-    background: #fff;
+  .el-tabs__header {
+    border-bottom: 0px !important;
+  }
+  .el-tabs__header .el-tabs__nav {
+    border-bottom: 1px solid #DDD;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .el-tabs__header .el-tabs__item.is-active {
+    background: #EAF1FB;
     color: $--color-text-primary;
     font-weight: bolder;
   }
-  // .el-tabs__header .el-tabs__nav {
-  //   border-bottom: 1px solid #e4e7ed !important;
-  // }
+  
 }
 
 // 页面底部操作样式

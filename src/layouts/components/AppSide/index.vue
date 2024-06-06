@@ -41,6 +41,7 @@
   import { Aside, Menu, Scrollbar } from 'element-ui';
   import defaultSettings from 'configs/defaultSettings';
   import SidebarItem from './SidebarItem.vue';
+  // import bus from '../AppTags/bus';
 
   export default {
     components: {
@@ -74,6 +75,7 @@
     },
     methods: {
       toggleClick() {
+        // bus.$emit('toggleSideBar', this.isActive);
         this.$emit('toggleSideBar', this.isActive);
         this.isActive = !this.isActive;
       },

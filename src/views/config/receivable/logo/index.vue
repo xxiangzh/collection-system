@@ -1,6 +1,6 @@
 <template>
   <div>
-    <search-form v-if="showType !== 'dialog'" />
+    <search-form v-if="showType !== 'dialog'" class="search-form-line" />
     <search-template v-else :initProjectId="true" @updateFormData="updateFormData"></search-template>
     <div class="table-content">
       <page-operation @action="handleEvent" />

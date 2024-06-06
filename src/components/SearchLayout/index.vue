@@ -15,6 +15,8 @@
 </template>
 
 <script>
+  // import bus from '@/layouts/components/AppTags/bus';
+
   export default {
     props: {
       data: {
@@ -45,6 +47,12 @@
 
         this.loadHidden();
       });
+      // bus.$on('toggleSideBar', () => {
+      //   if (this.isHidden) {
+      //     this.loadMore();
+      //     this.loadHidden();
+      //   }
+      // });
     },
     methods: {
       loadMore() {
@@ -64,12 +72,13 @@
           // 现在控制台打印或处理这些元素
           let formContentWidth = this.formContentWidth;
           this.elFormItemElement.forEach((item) => {
-            if (formContentWidth < item?.offsetWidth) {
+            const itemWidth = item?.offsetWidth || 0 + 15;
+            // eslint-disable-next-line operator-assignment
+            formContentWidth = formContentWidth - itemWidth; // 15 为每个元素的margin-right值
+            if (formContentWidth < itemWidth) {
               isShowExpandButton = true;
               item.classList.add('isHidden');
             }
-            // eslint-disable-next-line operator-assignment
-            formContentWidth = formContentWidth - (item?.offsetWidth + 15); // 15 为每个元素的margin-right值
           });
           this.isShowExpandButton = isShowExpandButton;
         });
