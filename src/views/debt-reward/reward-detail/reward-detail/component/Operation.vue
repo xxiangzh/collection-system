@@ -3,7 +3,14 @@
     <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
     <el-button type="primary" @click="$emit('action', 'depositManually')" v-permission="'DEPOSIT_MANUALLY'">手动划拨</el-button>
     <el-button type="primary" @click="$emit('action', 'costDeduct')" v-permission="'COST_DEDUCT'">分润明细成本扣款</el-button>
-    <el-button @click="exportTemplate({ typeName: 'reward-detail-costDeduct' })" v-permission="'DOWNLOAD_COST_DEDUCT'"
+    <el-button
+      @click="
+        exportTemplate({
+          configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+          typeName: 'reward-detail-costDeduct',
+        })
+      "
+      v-permission="'DOWNLOAD_COST_DEDUCT'"
       >成本扣款下载模板</el-button
     >
     <el-upload action="#" style="margin: 0 10px" :http-request="handleUpload" :show-file-list="false">
