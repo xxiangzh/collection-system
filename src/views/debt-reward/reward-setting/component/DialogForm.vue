@@ -143,12 +143,15 @@
         this.$findItem(this.formData.fieldList, 'debtsTimeType').show = item.bizType === 'GROUP';
         // 收费系统只能查看清欠奖励的
         this.$findItem(this.formData.fieldList, 'bizType').el.disabled = getSystemId() === '8' ? true : false;
+        // 清欠分润时显示 实时提现比例
+        this.$findItem(this.formData.fieldList, 'withdrawRate').show = item.bizType === 'CLEAR';
       },
 
       async handleEvent(ev, val) {
         switch (ev) {
           case 'bizType':
             this.$findItem(this.formData.fieldList, 'debtsTimeType').show = val === 'GROUP';
+            this.$findItem(this.formData.fieldList, 'withdrawRate').show = val === 'CLEAR';
             this.formData.data.debtsTimeType = val === 'GROUP' ? 'AFTER_ORDER' : '';
             this.formData.data.debtsTimeDays = '';
             this.formData.data.configDetailList = [];
