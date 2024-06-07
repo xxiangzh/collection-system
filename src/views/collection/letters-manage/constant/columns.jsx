@@ -97,6 +97,9 @@ export const COLUMNS = [
     prop: 'waybillNo',
     minWidth: 140,
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span style={{ color: row.waybillNo && row.waybillNo.length !== 13 ? 'red' : '' }}>{row.waybillNo}</span>;
+    },
   },
   {
     label: '运单状态',

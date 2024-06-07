@@ -68,7 +68,7 @@ const actions = {
           formatData = data.map((item) => {
             return {
               ...item,
-              name: `${item.name} ${item.code ? `(${item.code})` : ''}`,
+              name: `${item.code ? `(${item.code}) ` : ''}${item.name}`,
             };
           });
         }

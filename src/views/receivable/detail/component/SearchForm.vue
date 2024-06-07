@@ -13,6 +13,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { customerStatusList } from '@/enums/commonEnum';
+  import { dataSourceTypeList } from '../constant/enums.js';
 
   export default {
     name: 'SearchForm',
@@ -22,6 +23,7 @@
           feeList: [],
           customerStatusList,
           buildingsList: [],
+          dataSourceTypeList,
         },
         formData: {
           ref: null,
@@ -120,6 +122,20 @@
               value: 'ownerStatus',
               type: 'select',
               list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '来源',
+              value: 'dataSource',
+              type: 'select',
+              list: 'dataSourceTypeList',
               hidden: true,
               defaultProps: {
                 label: 'label',

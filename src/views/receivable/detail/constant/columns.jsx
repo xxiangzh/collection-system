@@ -1,5 +1,6 @@
 
 import { customerStatusList } from '@/enums/commonEnum';
+import { dataSourceTypeList } from './enums.js';
 
 let obj = {};
 export const sendObj = (name, val) => {
@@ -152,6 +153,18 @@ export const COLUMNS = [
     width: 120,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.description || '-'}</span>,
+  },
+  {
+    label: '来源',
+    width: 100,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{dataSourceTypeList[row.dataSource ?? 0]?.label || ''}</span>,
+  },
+  {
+    label: '导入时间',
+    width: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.createTime || ''}</span>,
   },
   // {
   //   label: '应收来源',

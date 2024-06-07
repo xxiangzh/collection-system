@@ -7,10 +7,16 @@
     :visible.sync="dialogData.show"
     :width="dialogData.width || '450px'"
   >
-    <div class="examine-dialog-content" v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'">
-      <div class="examine-dialog-item">物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : '' }}</div>
+    <div
+      v-loading="loading"
+      class="examine-dialog-content"
+      v-if="dialogData.type === 'examineBatch' || dialogData.type === 'reExamineBatch'"
+    >
+      <div class="examine-dialog-item"
+        >物业项目：{{ dialogData.data.length > 0 ? dialogData.data[0].projectName : projectName }}</div
+      >
       <div class="examine-dialog-item">收款时间：{{ startDate }} 至 {{ endDate }}</div>
-      <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length }}</div>
+      <div class="examine-dialog-item">{{ dialogData.formItemLabel || '审核条数' }}：{{ dialogData.data.length || count }}</div>
       <div class="examine-dialog-item">合计金额：{{ sum }} 元</div>
     </div>
     <div v-if="dialogData.type === 'examine'"> 确定审核通过吗？ </div>
@@ -26,6 +32,7 @@
   import { mapActions } from 'vuex';
   import { handleCheck, handleReCheck } from '@/api/common';
   import { formatTime } from '@/utils/util';
+  import Api from '../service/index';
 
   export default {
     name: 'DialogForm',
@@ -37,29 +44,56 @@
     },
     data() {
       return {
+        loading: false,
         startDate: '',
         endDate: '',
         sum: 0,
+        projectName: '',
+        count: 0,
       };
     },
     computed: {},
 
     watch: {
       'dialogData.data': {
-        handler() {
+        async handler() {
           if (this.dialogData.type !== 'examineBatch' && this.dialogData.type !== 'reExamineBatch') {
             return;
           }
-          const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
-          this.startDate = dateArr[0] ? formatTime(new Date(dateArr[0]), '{y}-{m}-{d}') : '-';
-          this.endDate = dateArr[dateArr.length - 1] ? formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}') : '-';
-          this.sum =
-            this.dialogData.data.length === 0
-              ? 0
-              : this.dialogData.data
-                  .map((item) => item.amount * 1)
-                  .reduce((a, b) => a + b)
-                  .toFixed(2);
+          const { checkedAll, exceptArr, keywords } = this.dialogData.otherData || {};
+          if (checkedAll) {
+            try {
+              this.loading = true;
+              const { data: checkInfoData } = await Api.req(
+                {
+                  excludeSerialNos: exceptArr.map((i) => i.no),
+                  selectPageParam: keywords,
+                  selectPageType: 3,
+                },
+                'getCheckInfo'
+              );
+              const { startTime, endTime, count, amount, projectName } = checkInfoData;
+              this.startDate = formatTime(new Date(startTime), '{y}-{m}-{d}') || '-';
+              this.endDate = formatTime(new Date(endTime), '{y}-{m}-{d}') || '-';
+              this.count = count;
+              this.sum = amount;
+              this.projectName = projectName;
+              this.loading = false;
+            } catch (error) {
+              this.loading = false;
+            }
+          } else {
+            const dateArr = this.dialogData.data.map((item) => new Date(item.chargeTime).getTime()).sort((a, b) => a - b);
+            this.startDate = dateArr[0] ? formatTime(new Date(dateArr[0]), '{y}-{m}-{d}') : '-';
+            this.endDate = dateArr[dateArr.length - 1] ? formatTime(new Date(dateArr[dateArr.length - 1]), '{y}-{m}-{d}') : '-';
+            this.sum =
+              this.dialogData.data.length === 0
+                ? 0
+                : this.dialogData.data
+                    .map((item) => item.amount * 1)
+                    .reduce((a, b) => a + b)
+                    .toFixed(2);
+          }
         },
         immediate: true,
       },
@@ -71,9 +105,19 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
-            const params = {
+            let params = {
               serialNos: this.dialogData.data.map((item) => item.no),
             };
+            if (this.dialogData.type === 'examineBatch' || this.dialogData.type === 'reExamineBatch') {
+              const { checkedAll, exceptArr, keywords } = this.dialogData.otherData;
+              params = {
+                ...params,
+                selectAll: checkedAll,
+                excludeSerialNos: exceptArr.map((i) => i.no),
+                selectPageParam: keywords,
+                selectPageType: 3,
+              };
+            }
             if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {
               params.checkStatus = 'APPROVED';
               await handleReCheck(params);

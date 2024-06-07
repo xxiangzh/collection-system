@@ -11,6 +11,7 @@ const urls = {
   getTotalRefundParkAmount: `${base}/chr/charge/totalRefundParkAmount`,
   getEstateDetail: `${base}/chr/charge/arrears/product`,
   totalRefundPark: `${base}/chr/charge/totalRefundPark`,
+  getCheckInfo: `${base}/chr/charge/checkInfo`,
 };
 
 export default {

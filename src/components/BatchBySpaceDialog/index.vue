@@ -105,7 +105,11 @@
                 collapse-tags
                 clearable
                 placeholder="请选择收费项"
-              />
+              >
+                <template slot-scope="{ node, data }">
+                  {{ (node && node.level) > 1 ? `${data.code ? `(${data.code}) ` : ''}${data.name}` : data.name }}
+                </template>
+              </el-cascader>
             </el-form-item>
             <slot name="form" />
           </div>

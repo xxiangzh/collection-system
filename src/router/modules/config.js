@@ -125,6 +125,9 @@ export default [
           return findFirstTarget(store.state.menu.menuData, curChildren);
         },
         component: () => import('@/layouts/horizontalLayout.vue'),
+        props: {
+          matchedPath: '/config/receivable',
+        },
         meta: {
           title: '应收配置',
           type: 'horizontal',
@@ -179,6 +182,41 @@ export default [
               activeMenu: '/config/receivable',
               isHiddenTitle: true,
             },
+          },
+          {
+            path: '/config/receivable/logo',
+            redirect: () => {
+              const childrenList = ['/config/receivable/logo/project', '/config/receivable/logo/tenant'];
+              return findFirstTarget(store.state.menu.menuData, childrenList);
+            },
+            component: () => import('@/layouts/horizontalLayout.vue'),
+            props: { inHorizontal: true },
+            meta: {
+              title: 'Logo管理',
+              type: 'horizontal',
+            },
+            children: [
+              {
+                path: '/config/receivable/logo/project',
+                component: () => import('@/views/config/receivable/logo/index.vue'),
+                meta: {
+                  title: '项目级',
+                  typeName: 'config-receivable-template-logo',
+                  activeMenu: '/config/receivable',
+                  isHiddenTitle: true,
+                },
+              },
+              {
+                path: '/config/receivable/logo/tenant',
+                component: () => import('@/views/config/receivable/logo-tenant/index.vue'),
+                meta: {
+                  title: '租户级',
+                  typeName: 'config-receivable-template-logo-tenant',
+                  activeMenu: '/config/receivable',
+                  isHiddenTitle: true,
+                },
+              },
+            ],
           },
         ],
       },
