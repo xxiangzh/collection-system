@@ -34,6 +34,7 @@
   import { deepClone } from '@/utils/util';
   import { OR, collectionStrategyTypes } from '@/enums/commonEnum';
   import ActGroup from './ActGroup/index.vue';
+  import { customerTagList } from '../constant/enums';
 
   export default {
     name: 'DialogForm',
@@ -57,6 +58,7 @@
         listTypeInfo: {
           orList: OR,
           collectionStrategyTypes,
+          customerTagList,
         },
         formData: {
           ref: null,
@@ -66,6 +68,7 @@
             name: '',
             type: null,
             acts: [], // 催收行为组
+            customerTags: [],
           },
           rules: {},
           fieldList: {
@@ -116,6 +119,21 @@
                 value: 'value',
               },
               el: {
+                filterable: true,
+              },
+            },
+            customerTags: {
+              label: '客户标签',
+              value: 'customerTags',
+              type: 'select',
+              list: 'customerTagList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                multiple: true,
                 filterable: true,
               },
             },

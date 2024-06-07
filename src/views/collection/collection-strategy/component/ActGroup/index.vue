@@ -34,6 +34,7 @@
     notGenMonthsAfterGen: null,
     notGenMonthsAfterExpress: null,
     deadlineHour: '',
+    taskEndTime: '', // 执行结束日期
   });
 
   export default {

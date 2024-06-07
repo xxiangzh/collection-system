@@ -366,6 +366,16 @@
                 style: 'width:240px',
               },
             },
+            taskEndTime: {
+              label: '任务结束日期',
+              value: 'taskEndTime',
+              type: 'date',
+              required: true,
+              el: {
+                style: 'width:240px',
+                'value-format': 'yyyy-MM-dd',
+              },
+            },
             time: {
               label: '生效期限',
               value: 'time',
