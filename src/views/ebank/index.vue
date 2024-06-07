@@ -168,8 +168,10 @@
       },
       async getProjectList() {
         const { data: projectList } = await Api.fetch({}, 'projectListByCurrentOwner');
-        this.formData.data.projectId = projectList[0]?.id;
-        this.listTypeInfo.projectList = projectList.map((item) => ({ label: item.name, value: item.id }));
+        this.listTypeInfo.projectList = projectList
+          .filter((item) => item.tenantId === this.formData.data.tenantId)
+          .map((item) => ({ label: item.name, value: item.id }));
+        this.formData.data.projectId = this.listTypeInfo.projectList[0]?.value;
         this.handleEvent('projectId');
       },
       async getBuildingsList() {
