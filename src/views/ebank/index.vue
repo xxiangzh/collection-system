@@ -2,6 +2,7 @@
   <div>
     <div class="header flex-between">
       <div class="title-icon"></div>
+      <el-button type="text" @click="loginout">退出登录</el-button>
     </div>
     <div class="content">
       <elm-form
@@ -40,10 +41,11 @@
 
 <script>
   import { mapActions, mapState } from 'vuex';
+  import { unifiedURI } from 'configs/baseUrl';
   import Api from './service/api';
   import { paymentNoticePreview } from '@/api/common';
   import { formatTime } from '@/utils/util.js';
-  import { setToken } from '@/utils/auth';
+  import { setToken, removeToken } from '@/utils/auth';
 
   export default {
     data() {
@@ -383,6 +385,10 @@
             break;
         }
       },
+      loginout() {
+        removeToken();
+        window.location.replace(`${unifiedURI()}#/owner-login?redirect=${window.encodeURIComponent(window.location.href)}`);
+      },
     },
   };
 </script>
@@ -393,6 +399,7 @@
     height: 48px;
     line-height: 48px;
     padding-left: calc(50% - 604px);
+    padding-right: calc(50% - 604px);
     font-size: 24px;
     font-weight: 600;
     color: #444444;
@@ -488,6 +495,9 @@
       border-top: 1px solid #eee;
       border-collapse: unset;
     }
+  }
+  .el-button--text {
+    color: #14c9cc;
   }
 </style>
 <style lang="scss">
