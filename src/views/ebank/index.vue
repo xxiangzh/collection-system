@@ -40,7 +40,6 @@
 
 <script>
   import { mapActions, mapState } from 'vuex';
-  import { useProjectList } from '@/hooks/event/useProject';
   import Api from './service/api';
   import { paymentNoticePreview } from '@/api/common';
   import { formatTime } from '@/utils/util.js';
@@ -168,58 +167,69 @@
         await this.getProjectList();
       },
       async getProjectList() {
-        const { projectList, projectId } = await useProjectList(this.formData.data);
-        this.formData.data.projectId = projectId;
-        this.listTypeInfo.projectList = projectList;
+        const { data: projectList } = await Api.fetch({}, 'projectListByCurrentOwner');
+        this.formData.data.projectId = projectList[0]?.id;
+        this.listTypeInfo.projectList = projectList.map((item) => ({ label: item.name, value: item.id }));
         this.handleEvent('projectId');
       },
       async getBuildingsList() {
-        this.listTypeInfo.buildingsList = await this.getSelectData({
-          apiName: 'buildingsList',
-          params: { projectId: this.formData.data.projectId },
-          keepRest: true,
+        const { data: userHouse } = await Api.fetch({}, 'userHouse');
+        this.userHouse = userHouse.filter((item) => item.projectId === this.formData.data.projectId);
+        const buildingsList = {};
+        this.userHouse.forEach((item) => {
+          if (!buildingsList[item.buildingId]) {
+            buildingsList[item.buildingId] = {
+              label: item.buildingName,
+              value: item.buildingId,
+            };
+          }
         });
+        this.listTypeInfo.buildingsList = Object.values(buildingsList);
+        this.formData.data.buildingId = this.listTypeInfo.buildingsList[0]?.value;
         console.log(this.listTypeInfo.buildingsList);
       },
       async getRoomNoList() {
-        const { data } = await Api.fetch(
-          {
-            buildingId: this.formData.data.buildingId,
-            isExcludeParkLot: true,
-            isCancel: false,
-            chargeObjectType: '',
-            projectId: this.formData.data.projectId,
-          },
-          'chargeObjList'
-        );
-        this.listTypeInfo.roomNoList = data;
+        const roomNoList = {};
+        this.userHouse.forEach((item) => {
+          if (item.buildingId === this.formData.data.buildingId && !roomNoList[item.spaceId]) {
+            roomNoList[item.spaceId] = {
+              roomNo: item.spaceName,
+              id: item.spaceId,
+            };
+          }
+        });
+        this.listTypeInfo.roomNoList = Object.values(roomNoList);
+        this.formData.data.roomId = this.listTypeInfo.roomNoList[0]?.id;
         console.log(this.listTypeInfo.roomNoList);
       },
       async getCustomerList() {
-        const spaceList = await this.getSelectData({
-          apiName: 'spaceList',
-          params: {
-            projectId: this.formData.data.projectId,
-            buildingId: this.formData.data.buildingId,
-            id: this.formData.data.chargeObjectId,
-          },
-          isCancel: true,
-          keepRest: true,
-          alias: { label: 'fullName', value: ['sourceId', 'type'] },
+        const customerList = {};
+        this.userHouse.forEach((item) => {
+          if (
+            item.buildingId === this.formData.data.buildingId &&
+            item.spaceId === this.formData.data.roomId &&
+            !customerList[item.customerId]
+          ) {
+            customerList[item.customerId] = {
+              name: item.customerName,
+              id: item.customerId,
+            };
+          }
         });
-        this.listTypeInfo.customerList = Object.values(spaceList)[0]?.customers ?? [];
-        console.log(spaceList);
+        this.listTypeInfo.customerList = Object.values(customerList);
+        this.formData.data.customerId = this.listTypeInfo.customerList[0]?.id;
       },
       async preview() {
         try {
           this.loading = true;
-          const { chargeObjectId, chargeObjectName, chargeObjectType, projectId, customerId, customerType } = this.formData.data;
+          const { chargeObjectId, chargeObjectName, chargeObjectType, projectId, customerSourceId, customerType } =
+            this.formData.data;
           const { data } = await paymentNoticePreview({
             chargeObjectId,
             chargeObjectName,
             chargeObjectType,
             projectId,
-            customerId,
+            customerId: customerSourceId,
             customerType,
           });
           console.log(data);
@@ -254,35 +264,56 @@
         });
         return { payOrders, payPenals, payAmount: payAmount.toNumber() };
       },
-      handleEvent(ev) {
+      async handleEvent(ev) {
         switch (ev) {
           case 'tenantId':
             this.switchTenant();
             break;
           case 'projectId':
-            this.getBuildingsList();
-            this.formData.data.buildingId = null;
-            this.formData.data.roomId = null;
-            this.formData.data.customerId = null;
+            await this.getBuildingsList();
+            if (!this.inited) {
+              this.handleEvent('buildingId');
+            } else {
+              this.formData.data.buildingId = null;
+              this.formData.data.roomId = null;
+              this.formData.data.customerId = null;
+            }
             break;
           case 'buildingId':
-            this.getRoomNoList();
-            this.formData.data.roomId = null;
-            this.formData.data.customerId = null;
+            await this.getRoomNoList();
+            if (!this.inited) {
+              this.handleEvent('roomId');
+            } else {
+              this.formData.data.roomId = null;
+              this.formData.data.customerId = null;
+            }
             break;
           case 'roomId':
-            const room = this.listTypeInfo.roomNoList.find((item) => item.id === this.formData.data.roomId);
-            this.formData.data.chargeObjectId = room.chargeObjectId;
-            this.formData.data.chargeObjectType = room.chargeObjectType;
-            this.formData.data.chargeObjectName = room.roomNo;
             this.getCustomerList();
-            this.formData.data.customerId = null;
+            if (!this.inited) {
+              this.handleEvent('customerId');
+            } else {
+              this.formData.data.customerId = null;
+            }
             break;
           case 'customerId':
-            const customer = this.listTypeInfo.customerList.find((item) => item.id === this.formData.data.customerId);
-            this.formData.data.customerType = customer.type;
-            this.formData.data.customerName = customer.name;
-            this.preview();
+            const house = this.userHouse.find(
+              (item) =>
+                item.buildingId === this.formData.data.buildingId &&
+                item.spaceId === this.formData.data.roomId &&
+                item.customerId === this.formData.data.customerId
+            );
+            if (house) {
+              this.inited = true;
+              this.formData.data.chargeObjectId = house.chargeObjectId;
+              this.formData.data.chargeObjectType = house.chargeObjectType;
+              this.formData.data.chargeObjectName = house.fullName;
+              this.formData.data.customerType = house.customerType;
+              this.formData.data.customerName = house.customerName;
+              this.formData.data.masterOwnerId = house.masterOwnerId;
+              this.formData.data.customerSourceId = house.customerSourceId;
+              this.preview();
+            }
             break;
 
           default:
@@ -290,7 +321,7 @@
         }
       },
       async handleClick(ev) {
-        const { projectId, customerId, customerType, chargeObjectId, chargeObjectType, customerName } = this.formData.data;
+        const { projectId, customerSourceId, customerType, chargeObjectId, chargeObjectType, customerName } = this.formData.data;
         switch (ev) {
           case 'save':
             const {
@@ -300,7 +331,7 @@
                 projectId,
                 chargeObjectId,
                 chargeObjectType,
-                customerId,
+                customerId: customerSourceId,
                 customerType,
                 customerName,
                 nonCodeFlag: true,
@@ -330,7 +361,7 @@
                 chargeBusinessType: 'NORMAL',
                 advanceType: 'NORMAL',
                 paySubChannel: '14',
-                customerId,
+                customerId: customerSourceId,
                 customerType,
                 chargeObjectId,
                 chargeObjectType,

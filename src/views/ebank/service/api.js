@@ -1,7 +1,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, oms, portal } = service;
+const { base, oms, portal, core } = service;
 
 const urls = {
   bill: `${base}/receivable/overview/bill`,
@@ -10,6 +10,9 @@ const urls = {
   payRequest: `${oms}/pay/request`,
   getListTenant: `${portal}/open/login/listTenant`,
   switchTenant: `${portal}/open/login/switchTenant`,
+  projectListByCurrentOwner: `${core}/org/project/listByCurrentOwner`,
+  buildingsListByCurrent: `${core}/spc/building/listByCurrentOwner`,
+  userHouse: `${core}/udauth/userHouse`,
 };
 
 export default {
