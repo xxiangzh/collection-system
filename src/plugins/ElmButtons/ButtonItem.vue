@@ -23,12 +23,12 @@
         {{ button.name }}
         <i class="el-icon-arrow-down el-icon--right"></i>
       </el-button>
-      <el-dropdown-menu slot="dropdown">
-        <el-dropdown-item v-for="child in button.children" :key="child.name">
+      <el-dropdown-menu slot="dropdown" class="button-item-dropdown">
+        <el-dropdown-item v-for="child in button.children" :key="child.name" v-bind="child">
           <el-upload v-if="child.group === 'upload'" action="#" :http-request="child.click" :show-file-list="false">
             {{ child.name }}
           </el-upload>
-          <span v-else v-on="child">{{ child.name }}</span>
+          <div v-else v-on="child">{{ child.name }}</div>
         </el-dropdown-item>
       </el-dropdown-menu>
     </el-dropdown>
@@ -55,4 +55,14 @@
   };
 </script>
 
-<style></style>
+<style lang="scss">
+  .button-item-dropdown.el-dropdown-menu {
+    padding: 10px 0;
+    .el-dropdown-menu__item {
+      line-height: 30px;
+      &:not(.is-disabled):hover {
+        background-color: transparent;
+      }
+    }
+  }
+</style>
