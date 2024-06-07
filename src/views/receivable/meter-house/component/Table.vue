@@ -1,7 +1,32 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')" icon="el-icon-plus" v-if="status === '4'"
+      <elm-buttons
+        :groupOptions="{}"
+        :buttons="[
+          {
+            name: '新建',
+            type: 'primary',
+            permission: 'CREATE',
+            click: () => {
+              handleAction('create');
+            },
+            icon: 'el-icon-plus',
+          },
+          {
+            name: '下载模板',
+            click: () => {
+              handleAction('exportTemplate');
+            },
+            permission: 'DOWNLOAD',
+            group: 'download',
+          },
+          { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export' },
+          { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
+        ]"
+      >
+      </elm-buttons>
+      <!-- <el-button type="primary" v-permission="'CREATE'" @click="handleAction('create')" icon="el-icon-plus" v-if="status === '4'"
         >新建</el-button
       >
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
@@ -14,7 +39,7 @@
       >
         <el-button v-permission="'IMPORT'">导入</el-button>
       </el-upload>
-      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
+      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button> -->
     </div>
     <div class="table" v-loading="isLoading">
       <elm-vxe-table

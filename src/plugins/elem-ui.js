@@ -47,8 +47,11 @@ import {
   Autocomplete,
   Badge,
 } from 'element-ui';
+import ElmButtons from './ElmButtons/main.vue';
 
 Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
+
+Vue.component('ElmButtons', ElmButtons);
 
 Vue.use(Input);
 Vue.use(InputNumber);

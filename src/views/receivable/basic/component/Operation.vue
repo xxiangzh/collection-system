@@ -1,6 +1,89 @@
 <template>
   <div>
     <div class="operate-button">
+      <elm-buttons
+        :groupOptions="{
+          rec: { name: '生成应收', type: 'primary' },
+        }"
+        :buttons="[
+          {
+            name: '批量反冲',
+            click: () => {
+              handleAction('batchRecoil');
+            },
+            permission: 'RECOIL',
+            type: 'primary',
+          },
+          {
+            name: '批量生成应收',
+            click: () => {
+              handleAction('batchGenRec');
+            },
+            type: 'primary',
+            permission: 'BATCH_RECEIVABLE',
+            group: 'rec',
+          },
+          {
+            name: '手动生成应收',
+            click: () => {
+              handleAction('handleRec');
+            },
+            type: 'primary',
+            permission: 'HANDLE_REC',
+            group: 'rec',
+          },
+          {
+            name: ' 提前生成应收 ',
+            click: () => {
+              handleAction('beforehandRec');
+            },
+            type: 'primary',
+            permission: 'BEFORE_REC',
+            group: 'rec',
+          },
+          { name: '初始化模板下载', click: showDialogFun, permission: 'DOWNLOAD', group: 'download' },
+          { name: '初始化数据导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleUpload(file) },
+          {
+            name: '批量打印当月通知单',
+            click: () => {
+              handleAction('batchPrint');
+            },
+            permission: 'BATCH_PRINT',
+            group: 'print',
+          },
+          {
+            name: '合并打印',
+            click: () => {
+              handleAction('mergePrint');
+            },
+            permission: 'MERGE_PRINT',
+            group: 'print',
+          },
+          {
+            name: '预收导入',
+            permission: 'ADVANCE_IMPORT',
+            group: 'upload',
+            click: ({ file }) => handleUpload(file, 'advance-import'),
+          },
+          {
+            name: '预收下载模版',
+            click: () => exportTemplateFun({ typeName: 'advance-download' }),
+            permission: 'ADVANCE_DOWNLOAD',
+            group: 'download',
+          },
+          {
+            name: '收款',
+            click: () => {
+              handleAction('billNew');
+            },
+            permission: 'BILL_NEW',
+          },
+        ]"
+      >
+      </elm-buttons>
+    </div>
+    <!--
+<div class="operate-button">
       <el-button @click="handleAction('batchRecoil')" v-permission="'RECOIL'" type="primary">批量反冲</el-button>
       <el-button @click="handleAction('batchGenRec')" type="primary" v-permission="'BATCH_RECEIVABLE'">批量生成应收</el-button>
       <el-button @click="handleAction('handleRec')" type="primary" v-permission="'HANDLE_REC'">手动生成应收</el-button>
@@ -24,6 +107,7 @@
       >
       <el-button @click="handleAction('billNew')" v-permission="'BILL_NEW'">收款</el-button>
     </div>
+-->
     <el-dialog
       @close="handleClick('cancel')"
       title="初始化模板下载"

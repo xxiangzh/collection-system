@@ -1,8 +1,33 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '导出',
+          click: () => {
+            exportFile();
+          },
+          permission: 'EXPORT',
+          group: 'export',
+        },
+        {
+          name: '手动划拨',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'depositManually');
+          },
+          permission: 'DEPOSIT_MANUALLY',
+        },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
     <el-button type="primary" @click="$emit('action', 'depositManually')" v-permission="'DEPOSIT_MANUALLY'">手动划拨</el-button>
-    <!-- <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_PM'">下载负责人模板</el-button>
+     <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_PM'">下载负责人模板</el-button>
     <el-upload
       action="#"
       style="margin: 0 10px"
@@ -11,8 +36,9 @@
     >
       <el-button v-permission="'IMPORT_PM'">导入负责人</el-button>
     </el-upload>
-    <el-button @click="exportFile({ typeName: 'reward-detail-pm' })" v-permission="'EXPORT_PM'">导出负责人</el-button> -->
+    <el-button @click="exportFile({ typeName: 'reward-detail-pm' })" v-permission="'EXPORT_PM'">导出负责人</el-button> 
   </div>
+-->
 </template>
 
 <script>

@@ -1,0 +1,58 @@
+<template>
+  <div class="button-item">
+    <el-button
+      v-if="(!button.children || button.children.length === 0) && button.group !== 'upload'"
+      v-bind="button"
+      v-on="button"
+    >
+      {{ button.name }}
+    </el-button>
+    <el-upload
+      v-else-if="(!button.children || button.children.length === 0) && button.group === 'upload'"
+      action="#"
+      :http-request="button.click"
+      :show-file-list="false"
+      class="el-upload-wrapper"
+    >
+      <el-button v-bind="button">
+        {{ button.name }}
+      </el-button>
+    </el-upload>
+    <el-dropdown v-else>
+      <el-button v-bind="button">
+        {{ button.name }}
+        <i class="el-icon-arrow-down el-icon--right"></i>
+      </el-button>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item v-for="child in button.children" :key="child.name">
+          <el-upload v-if="child.group === 'upload'" action="#" :http-request="child.click" :show-file-list="false">
+            {{ child.name }}
+          </el-upload>
+          <span v-else v-on="child">{{ child.name }}</span>
+        </el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+  </div>
+</template>
+
+<script>
+  export default {
+    props: {
+      item: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
+    computed: {
+      button() {
+        const { item } = this;
+        if (item.children && item.children.length === 1) {
+          return item.children[0];
+        }
+        return item;
+      },
+    },
+  };
+</script>
+
+<style></style>

@@ -14,7 +14,30 @@
     </el-tabs>
 
     <div class="mt-15 mb-15">
-      <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
+      <elm-buttons
+        :groupOptions="{}"
+        :buttons="[
+          {
+            name: '新建',
+            type: 'primary',
+            icon: 'el-icon-plus',
+            permission: 'CREATE',
+            click: () => {
+              $router.push(`${$route.path}/detail/add`);
+            },
+          },
+          {
+            name: '下载合同模板',
+            click: () => {
+              exportTemplate();
+            },
+            permission: 'DOWNLOAD_CONTRACT',
+            group: 'download',
+          },
+          { name: '导入', permission: 'IMPORT_CONTRACT', group: 'upload', click: ({ file }) => handleUpload({ file }) },
+        ]"
+      ></elm-buttons>
+      <!-- <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
         >新建</el-button
       >
       <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载合同模板</el-button>
@@ -25,7 +48,7 @@
         :show-file-list="false"
       >
         <el-button v-permission="'IMPORT_CONTRACT'">导入</el-button>
-      </el-upload>
+      </el-upload> -->
     </div>
   </div>
 </template>
