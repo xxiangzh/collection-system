@@ -4,9 +4,8 @@
       v-if="(!button.children || button.children.length === 0) && button.group !== 'upload'"
       v-bind="button"
       v-on="button"
+      >{{ button.name }}</el-button
     >
-      {{ button.name }}
-    </el-button>
     <el-upload
       v-else-if="(!button.children || button.children.length === 0) && button.group === 'upload'"
       action="#"
@@ -14,14 +13,12 @@
       :show-file-list="false"
       class="el-upload-wrapper"
     >
-      <el-button v-bind="button">
-        {{ button.name }}
-      </el-button>
+      <el-button v-bind="button">{{ button.name }}</el-button>
     </el-upload>
     <el-dropdown v-else>
       <el-button v-bind="button">
         {{ button.name }}
-        <i class="el-icon-arrow-down el-icon--right"></i>
+        <svg-icon name="arrow_up" size="8" style="vertical-align: middle"></svg-icon>
       </el-button>
       <el-dropdown-menu slot="dropdown" class="button-item-dropdown">
         <el-dropdown-item v-for="child in button.children" :key="child.name" v-bind="child">
@@ -47,6 +44,9 @@
       button() {
         const { item } = this;
         if (item.children && item.children.length === 1) {
+          if (item.group === 'download') {
+            return { ...item.children[0], icon: 'el-icon-download' };
+          }
           return item.children[0];
         }
         return item;

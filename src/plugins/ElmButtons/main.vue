@@ -55,6 +55,7 @@
               let buttonsGroup = groupButtonsMap.get(item.group);
               if (!buttonsGroup) {
                 buttonsGroup = {
+                  group: item.group,
                   ...groupOption,
                   children: [],
                 };
