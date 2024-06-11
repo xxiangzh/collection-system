@@ -19,6 +19,7 @@
             },
             permission: 'DOWNLOAD',
             group: 'download',
+            show: status === '4',
           },
           { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
         ]"

@@ -12,6 +12,7 @@
               handleAction('create');
             },
             icon: 'el-icon-plus',
+            show: status === '4',
           },
           {
             name: '下载模板',
@@ -20,6 +21,7 @@
             },
             permission: 'DOWNLOAD',
             group: 'download',
+            show: status === '4',
           },
           { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export' },
           { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
