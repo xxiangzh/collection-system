@@ -54,7 +54,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 272,
+            width: 230,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
