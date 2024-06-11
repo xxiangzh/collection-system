@@ -55,14 +55,16 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 update: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.$emit('action', 'edit', row)}
-                    disabled={row.contractStatus === 'CANCELED'}
-                  >
-                    修改
-                  </el-button>
+                  <el-badge is-dot hidden={!row.isUnsigned}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      on-click={() => this.$emit('action', 'edit', row)}
+                      disabled={row.contractStatus === 'CANCELED'}
+                    >
+                      修改
+                    </el-button>
+                  </el-badge>
                 ),
                 log: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'log', row)}>
@@ -96,3 +98,12 @@
     },
   };
 </script>
+<style lang="scss" scoped>
+  ::v-deep .el-badge {
+    margin-top: -1px;
+    margin-right: 10px;
+    .el-badge__content.is-fixed {
+      top: 4px;
+    }
+  }
+</style>
