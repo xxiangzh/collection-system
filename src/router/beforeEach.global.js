@@ -2,7 +2,7 @@ import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
 import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
-import { setToken, setSystemId } from '@/utils/auth';
+import { setToken, setSystemId, getToken } from '@/utils/auth';
 import { clearPending } from '@/utils/pending';
 import defaultSettings from '@/configs/defaultSettings.js';
 
@@ -11,7 +11,10 @@ const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
-  if (to.name === 'templateIdc' || to.name === 'templatePrint' || from.path === to.path) {
+  if (to.name === 'templateIdc' || to.name === 'templatePrint' || from.path === to.path || to.name === 'ebank') {
+    if (to.name === 'ebank' && !getToken()) {
+      setToken();
+    }
     // templatePrint || 路由不变切换时（例如只增加地址参数）
     next();
   } else {
