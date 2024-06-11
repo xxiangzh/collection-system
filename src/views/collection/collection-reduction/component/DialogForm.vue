@@ -96,7 +96,11 @@
                   placeholder="请选择一个或者多个收费类别"
                   :options="listTypeInfo.productSelectList"
                   @change="productIdsRowChange(row)"
-                ></el-cascader>
+                >
+                  <template slot-scope="{ node, data }">
+                    {{ (node && node.level) > 1 ? `${data.code ? `(${data.code}) ` : ''}${data.name}` : data.name }}
+                  </template>
+                </el-cascader>
               </el-form-item>
               <!-- <el-form-item
                 label="收费类别"
