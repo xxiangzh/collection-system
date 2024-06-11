@@ -88,7 +88,7 @@
                   :props="{
                     multiple: true,
                     children: 'products',
-                    label: 'name',
+                    label: 'codeName',
                     value: 'id',
                     emitPath: false,
                   }"
