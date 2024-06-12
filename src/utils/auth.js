@@ -39,7 +39,7 @@ export function setFineToken(token) {
 }
 
 export function getSystemId() {
-  return sessionStorage.getItem('system_id');
+  return sessionStorage.getItem('system_id') || defaultSettings.systemId;
 }
 
 export function setSystemId(id) {
