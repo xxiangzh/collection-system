@@ -24,9 +24,8 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useProjectList } from '@/hooks/event/useProject';
 
-  import { applyProjectList, applyProject } from '../service/interactors';
+  import { applyProjectList, applyProject, unapplyProjectList } from '../service/interactors';
 
   export default {
     name: 'DialogProject',
@@ -47,15 +46,18 @@
       };
     },
     async created() {
-      const [{ projectList }, transferSelectData] = await Promise.all([
-        useProjectList(),
+      const [transferunSelectData, transferSelectData] = await Promise.all([
+        unapplyProjectList({ id: this.updateRow.id }),
         applyProjectList({ id: this.updateRow.id }),
       ]);
-      // 当前租户可选项目
-      this.transferData = Object.values(projectList).map((item) => ({
-        key: item.value,
-        label: item.label,
-      }));
+      // 未选项目
+      const unapplyObjs = {};
+      transferunSelectData.forEach((item) => {
+        unapplyObjs[item.projectId] = {
+          value: item.projectId,
+          label: item.projectName,
+        };
+      });
       // 已选项目
       const applyObjs = {};
       this.transferSelectData = transferSelectData.map((item) => {
@@ -66,8 +68,12 @@
         return item.projectId;
       });
       this.applyProjects = transferSelectData;
-      // 所有项目集合包括 当前租户可选项目 与 已选项目
-      this.allProjectList = { ...projectList, ...applyObjs };
+      // 所有项目集合包括 当前租户未选项目 与 已选项目
+      this.allProjectList = { ...unapplyObjs, ...applyObjs };
+      this.transferData = Object.values(this.allProjectList).map((item) => ({
+        key: item.value,
+        label: item.label,
+      }));
     },
     methods: {
       ...mapActions('table', ['getTableData']),

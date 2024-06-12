@@ -15,3 +15,8 @@ export async function applyProject(obj) {
   const { data } = await Api.baseApi(obj, 'applyProject');
   return data;
 }
+
+export async function unapplyProjectList(obj) {
+  const { data } = await Api.baseApi(obj, 'unapplyProjectList');
+  return data;
+}
