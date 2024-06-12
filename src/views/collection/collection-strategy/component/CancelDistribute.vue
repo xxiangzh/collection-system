@@ -20,7 +20,7 @@
       label-width
     >
     </elm-form>
-    <elm-table
+    <!-- <elm-table
       ref="multipleTable"
       v-loading="isLoading"
       border
@@ -33,7 +33,19 @@
       @pageChange="getTableList"
       @select="handleSelect"
       @select-all="handleSelectAll"
-    />
+    /> -->
+    <div class="cascader-header">
+      <div>物业项目</div>
+      <div>楼栋</div>
+      <div>房间号</div>
+    </div>
+    <el-cascader-panel
+      ref="cascader"
+      v-loading="isLoading"
+      v-model="selectData"
+      :options="options"
+      :props="{ multiple: true, emitPath: false }"
+    ></el-cascader-panel>
     <template slot="footer">
       <el-button type="primary" @click="handleClick('save')" :disabled="!selectData.length" :loading="disableSubmit"
         >确定</el-button
@@ -44,10 +56,12 @@
 </template>
 
 <script>
+  import { CascaderPanel } from 'element-ui';
   import { CANCEL_DISTRIBUTE_COLUMNS } from '../constant/columns';
   import api from '../constant/api';
 
   export default {
+    components: { [CascaderPanel.name]: CascaderPanel },
     props: {
       updateRow: {
         type: Object,
@@ -109,6 +123,8 @@
           pageNo: 1,
           pageSize: 100,
         },
+
+        options: [],
       };
     },
     async created() {
@@ -123,6 +139,7 @@
           collectionRuleId: this.updateRow?.id,
           ...this.formData.data,
           ...this.params,
+          pageSize: 100000,
         };
         const {
           data: { records, total },
@@ -131,33 +148,63 @@
         this.tableData = records;
         this.total = total;
         this.tableDataIds = this.tableData.map((item) => item.planHouseId);
-        // 选中回显
-        const arr = this.tableData.filter((item) => new Set(this.selectData).has(item.planHouseId));
-        this.$nextTick(() => {
-          arr.forEach((row) => {
-            this.$refs.multipleTable.toggleRowSelection(row, true);
+        const projectIdMap = new Map();
+        const buildingIdMap = new Map();
+        this.tableData.forEach((item) => {
+          const { projectId, projectName, buildingId, buildingName } = item;
+          let projectItem = projectIdMap.get(projectId);
+          if (!projectItem) {
+            projectItem = {
+              value: projectId,
+              label: projectName,
+              children: [],
+            };
+            projectIdMap.set(projectId, projectItem);
+          }
+          let buildingItem = buildingIdMap.get(buildingId);
+          if (!buildingItem) {
+            buildingItem = {
+              value: buildingId,
+              label: buildingName,
+              children: [],
+            };
+            buildingIdMap.set(buildingId, buildingItem);
+            projectItem.children.push(buildingItem);
+          }
+          buildingItem.children.push({
+            ...item,
+            label: item.roomNo,
+            value: item.planHouseId,
           });
         });
+        this.options = [...projectIdMap.values()];
+        // 选中回显
+        // const arr = this.tableData.filter((item) => new Set(this.selectData).has(item.planHouseId));
+        // this.$nextTick(() => {
+        //   arr.forEach((row) => {
+        //     this.$refs.multipleTable.toggleRowSelection(row, true);
+        //   });
+        // });
       },
-      // 单选操作
-      handleSelect(selection, row) {
-        if (selection.includes(row)) {
-          this.selectData.push(row.planHouseId);
-        } else {
-          this.selectData.splice(
-            this.selectData.findIndex((item) => item === row.planHouseId),
-            1
-          );
-        }
-      },
-      // 全选操作
-      handleSelectAll(selection) {
-        if (selection.length > 0) {
-          this.selectData = Array.from(new Set([...this.selectData, ...this.tableDataIds]));
-        } else {
-          this.selectData = this.selectData.filter((item) => !new Set(this.tableDataIds).has(item));
-        }
-      },
+      // // 单选操作
+      // handleSelect(selection, row) {
+      //   if (selection.includes(row)) {
+      //     this.selectData.push(row.planHouseId);
+      //   } else {
+      //     this.selectData.splice(
+      //       this.selectData.findIndex((item) => item === row.planHouseId),
+      //       1
+      //     );
+      //   }
+      // },
+      // // 全选操作
+      // handleSelectAll(selection) {
+      //   if (selection.length > 0) {
+      //     this.selectData = Array.from(new Set([...this.selectData, ...this.tableDataIds]));
+      //   } else {
+      //     this.selectData = this.selectData.filter((item) => !new Set(this.tableDataIds).has(item));
+      //   }
+      // },
       async handleClick(evName) {
         switch (evName) {
           case 'search':
@@ -198,5 +245,43 @@
   .anti-allocate-form {
     display: flex;
     align-items: flex-end;
+  }
+  ::v-deep .el-cascader-panel {
+    position: relative;
+    .el-cascader-menu {
+      min-width: 240px;
+    }
+    .el-cascader-menu__wrap {
+      height: 400px;
+    }
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      display: block;
+      height: 392px;
+      width: 1px;
+      background: #ddd;
+      top: 0;
+      left: 239px;
+    }
+    &::after {
+      left: 479px;
+    }
+  }
+  .cascader-header {
+    display: flex;
+    border: solid 1px #ddd;
+    border-bottom: none;
+    > div {
+      border-right: solid 1px #ddd;
+      min-width: 240px;
+      line-height: 20px;
+      padding: 14px 11px;
+      color: #333;
+      &:last-of-type {
+        border-right: none;
+      }
+    }
   }
 </style>
