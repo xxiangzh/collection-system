@@ -39,7 +39,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     fixed: 'left',
     width: 110,
-    render: (h, { row }) => <span>{row.withdrawRate != null ? `${row.withdrawRate}%` : '-'}</span>,
+    render: (h, { row }) => <span>{row.bizType === 'CLEAR' && row.withdrawRate != null ? `${row.withdrawRate}%` : '-'}</span>,
   },
   {
     label: '奖励类别',

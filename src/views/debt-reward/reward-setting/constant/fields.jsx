@@ -34,6 +34,7 @@ export const FIELD_LIST = [
     slot: 'append',
     slotName: '%',
     required: true,
+    show: false,
     'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
     el: {
       clearable: true,

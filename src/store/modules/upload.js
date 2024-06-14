@@ -123,7 +123,9 @@ const actions = {
 
       try {
         const params = isEmpty(payload) ? keywords : payload;
-        const res = await uploadApi.exportTemplate({ ...params }, typeName);
+        const { configParams } = params;
+        delete params.configParams;
+        const res = await uploadApi.exportTemplate({ ...params }, typeName, configParams);
         loadingInstance.close();
         downloadFile(res);
         resolve();
