@@ -20,6 +20,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '客户手机号',
+    prop: 'customerMobile',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '收费项',
     prop: 'productNames',
     minWidth: 180,
