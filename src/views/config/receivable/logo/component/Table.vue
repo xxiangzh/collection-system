@@ -72,7 +72,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'edit', row)}
-                    disabled={row.createType === 2}
+                    /* disabled={row.createType === 2} */
                   >
                     编辑
                   </el-button>
