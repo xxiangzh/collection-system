@@ -123,11 +123,11 @@
               },
             },
             customerTags: {
-              label: '客户标签',
+              label: '禁用客户标签',
               value: 'customerTags',
               type: 'select',
               list: 'customerTagList',
-              required: true,
+              required: false,
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -135,6 +135,9 @@
               el: {
                 multiple: true,
                 filterable: true,
+                placeholder: '选择的客户标签所对应客户将不触发',
+                style: 'width: 260px',
+                clearable: true,
               },
             },
             acts: {
