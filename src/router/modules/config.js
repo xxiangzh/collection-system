@@ -200,7 +200,7 @@ export default [
                 path: '/config/receivable/logo/project',
                 component: () => import('@/views/config/receivable/logo/index.vue'),
                 meta: {
-                  title: '项目级',
+                  title: 'Logo列表',
                   typeName: 'config-receivable-template-logo',
                   activeMenu: '/config/receivable',
                   isHiddenTitle: true,
@@ -210,7 +210,7 @@ export default [
                 path: '/config/receivable/logo/tenant',
                 component: () => import('@/views/config/receivable/logo-tenant/index.vue'),
                 meta: {
-                  title: '租户级',
+                  title: 'Logo分配',
                   typeName: 'config-receivable-template-logo-tenant',
                   activeMenu: '/config/receivable',
                   isHiddenTitle: true,
