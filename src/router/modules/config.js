@@ -20,6 +20,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '配置管理',
+      shortTitle: '配置',
     },
     children: [
       {

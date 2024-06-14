@@ -9,7 +9,7 @@
         >
       </p>
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       max-height="600"
@@ -54,7 +54,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 272,
+            width: 230,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {

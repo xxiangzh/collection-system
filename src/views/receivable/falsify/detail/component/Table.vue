@@ -1,6 +1,6 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <elm-table
+    <elm-vxe-table
       border
       :columns="columns"
       :data="showType === 'dialog' ? tTable : tableData"

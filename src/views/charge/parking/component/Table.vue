@@ -1,6 +1,6 @@
 <template>
   <div class="detail-table" v-loading="isLoading">
-    <elm-table
+    <elm-vxe-table
       border
       :columns="columns"
       :data="tableData"
@@ -47,7 +47,7 @@
 </script>
 <style lang="scss">
   .detail-table {
-    .el-table .table-row-red {
+    .table-row-red {
       background-color: #fff1f4;
     }
   }

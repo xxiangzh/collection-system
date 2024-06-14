@@ -1,5 +1,16 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        { name: '导出托收清单', permission: 'EXPORT', click: () => handleAction('export'), group: 'export' },
+        { name: '导入线下回盘', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button v-permission="'EXPORT'" @click="() => handleAction('export')">导出托收清单</el-button>
     <el-upload
       action="#"
@@ -10,6 +21,7 @@
       <el-button v-permission="'IMPORT'">导入线下回盘</el-button>
     </el-upload>
   </div>
+-->
 </template>
 <script>
   export default {

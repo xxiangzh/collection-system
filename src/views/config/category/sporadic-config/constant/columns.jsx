@@ -14,6 +14,7 @@ export const COLUMNS = [
     prop: 'name',
     minWidth: 180,
     showOverflowTooltip: true,
+    treeNode: true,
   },
   {
     label: '收费项编码',

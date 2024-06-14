@@ -1,7 +1,30 @@
 <template>
   <div>
     <div class="operate-button">
-      <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">分摊抄表</el-button>
+      <elm-buttons
+        :groupOptions="{}"
+        :buttons="[
+          {
+            name: '分摊抄表',
+            type: 'primary',
+            permission: 'METER_INIT',
+            click: () => {
+              $emit('action', 'monthMeter');
+            },
+          },
+          {
+            name: '下载模板',
+            click: () => {
+              handleAction('exportTemplate');
+            },
+            permission: 'DOWNLOAD',
+            group: 'download',
+          },
+          { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
+        ]"
+      >
+      </elm-buttons>
+      <!-- <el-button type="primary" v-permission="'METER_INIT'" @click="$emit('action', 'monthMeter')">分摊抄表</el-button>
       <el-button @click="handleAction('exportTemplate')" v-permission="'DOWNLOAD'" v-if="status === '4'">下载模板</el-button>
       <el-upload
         action="#"
@@ -11,10 +34,10 @@
         v-if="status === '4'"
       >
         <el-button v-permission="'IMPORT'">导入</el-button>
-      </el-upload>
+      </el-upload> -->
     </div>
     <div class="table" v-loading="isLoading">
-      <elm-table
+      <elm-vxe-table
         border
         @pageChange="getTableList"
         :columns="columns"

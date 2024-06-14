@@ -25,7 +25,9 @@
           <img v-if="item.meta && item.meta.icon" :src="item.meta.icon" />
           <!-- <svg-icon v-if="item.meta.icon" :name="item.meta.icon" class="svg-icon" /> -->
           <img v-else-if="item.meta && item.meta.iconUrl" :src="item.meta.iconUrl" />
-          <span v-if="item.meta && item.meta.title">{{ item.meta.title }}</span>
+          <span v-if="item.meta && item.meta.title" class="menu-title">{{ item.meta.title }}</span>
+          <div class="collapsed-text" v-if="shortTitles && shortTitles[item.path]">{{ shortTitles[item.path] }}</div>
+          <!-- 添加这个自定义的span -->
         </template>
         <template v-if="item.children">
           <sidebar-item v-for="child in item.children" :key="child.path" :item="child" :is-collapse="isCollapse" />
@@ -90,6 +92,60 @@
           (this.nodeChild && this.nodeChild.children && this.nodeChild.children.length > 0 && this.horizontalType)
         );
       },
+      shortTitles() {
+        return this.$store.state.menu.shortTitles;
+      },
     },
   };
 </script>
+
+<style lang="scss">
+  .collapsed-text {
+    display: none; /* 默认隐藏 */
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .el-menu--popup {
+    padding: 0px !important;
+    .el-menu-item {
+      height: 48px;
+      line-height: 48px;
+      &:hover {
+        background: $menuActiveBg !important;
+      }
+    }
+  }
+  // 收缩菜单样式
+  .simple-sidebar {
+    .el-menu--collapse {
+      width: auto;
+    }
+    .el-submenu {
+      overflow: hidden;
+      & > .el-submenu__title {
+        padding: 10px 0px !important;
+        height: auto !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        line-height: 21px !important;
+        .el-submenu__icon-arrow {
+          display: none;
+        }
+
+        & > span {
+          display: none;
+        }
+        .svg-icon {
+          margin: auto;
+        }
+        img {
+          margin: auto;
+        }
+        .collapsed-text {
+          display: block; /* 默认隐藏 */
+        }
+      }
+    }
+  }
+</style>

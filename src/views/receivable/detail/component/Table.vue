@@ -5,7 +5,7 @@
       应收明细 <span>{{ total || 0 }}</span> 条，应收金额<span> {{ statistData.totalReceivableAmount }}</span>
       元
     </div> -->
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

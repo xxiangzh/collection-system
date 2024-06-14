@@ -36,6 +36,9 @@ const actions = {
           const ids = Object.values(formatData);
           commit('SET_PROJECT_ID', ids.length ? ids[0].value : '');
           commit('SET_PROJECT_NAME', ids.length ? ids[0].label : '');
+        } else {
+          commit('SET_PROJECT_ID', sessionStorage.getItem('projectId') / 1);
+          commit('SET_PROJECT_NAME', sessionStorage.getItem('projectName'));
         }
         resolve(true);
       } catch (error) {

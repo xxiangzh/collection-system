@@ -33,6 +33,22 @@ function getMenuPath(tree) {
   return paths;
 }
 
+function getshortTitles(tree) {
+  // 无需做权限path
+  const obj = {};
+  function recurs(data) {
+    data.forEach((i) => {
+      if (i?.meta?.shortTitle) {
+        obj[i.path] = i?.meta?.shortTitle;
+      }
+      if (i.children) {
+        recurs(i.children);
+      }
+    });
+  }
+  recurs(tree || []);
+  return obj;
+}
 // 删除按钮node
 function deleteChildrenNode(menuData, type) {
   for (const v of menuData) {
@@ -62,7 +78,7 @@ function entities(menuData) {
   return data;
 }
 
-const state = () => ({
+const state = {
   buttonData: {},
   menuData: router.options.routes[0].children,
   menuPath: [],
@@ -72,7 +88,8 @@ const state = () => ({
   },
   fullMenuData: [],
   flatMenuData: [],
-});
+  shortTitles: getshortTitles(router.options.routes[0].children),
+};
 
 const getters = {};
 

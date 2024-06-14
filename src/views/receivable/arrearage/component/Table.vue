@@ -5,7 +5,7 @@
       欠费房间 <span>{{ total }}</span> 间， 欠费金额<span> {{ statistData.arrearsAmount }}</span>
       元
     </div>
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

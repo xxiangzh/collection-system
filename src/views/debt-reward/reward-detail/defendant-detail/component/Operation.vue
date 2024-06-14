@@ -1,5 +1,41 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '新建涉诉客户',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'create');
+          },
+          permission: 'CREATE',
+          icon: 'el-icon-plus',
+        },
+        {
+          name: '下载模板',
+          click: () => {
+            exportTemplate();
+          },
+          permission: 'DOWNLOAD',
+          group: 'download',
+        },
+        { name: '批量导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => upload({ file }) },
+        {
+          name: '批量解除',
+          click: () => {
+            $emit('action', 'batchDisable');
+          },
+          permission: 'BATCH_DISABLE',
+          disabled: !selectedRows.length,
+          position: 'right',
+        },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" @click="$emit('action', 'create')" v-permission="'CREATE'" icon="el-icon-plus"
       >新建涉诉客户</el-button
     >
@@ -11,6 +47,7 @@
       >批量解除</el-button
     >
   </div>
+-->
 </template>
 
 <script>

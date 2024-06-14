@@ -1,15 +1,13 @@
 <template>
-  <search-layout>
+  <search-layout :data="formData.fieldList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      :btnList="formData.btnList"
-      @handleClick="handleClick"
       inline
-      label-width="80px"
+      label-width="initial"
     >
     </elm-form>
   </search-layout>

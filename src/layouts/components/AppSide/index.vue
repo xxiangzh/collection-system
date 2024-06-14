@@ -8,8 +8,9 @@
   >
     <div class="sidebar-logo">
       <img :src="systemInfo.logoUrl" />
-      <span v-show="!isCollapse">{{ systemInfo.title }}</span>
+      <span>{{ systemInfo.title }}</span>
     </div>
+    <div :class="[{ 'is-active': isActive }, 'hamburger-btn']" @click="toggleClick"></div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
         class="sidebar-menu"
@@ -19,8 +20,8 @@
         :collapse-transition="false"
         :background-color="defaultSettings.menuBg"
         :text-color="defaultSettings.menuText"
-        :active-text-color="defaultSettings.menuActiveText"
         :unique-opened="true"
+        :active-text-color="defaultSettings.menuActiveText"
       >
         <sidebar-item
           v-for="route in menuData"
@@ -40,6 +41,7 @@
   import { Aside, Menu, Scrollbar } from 'element-ui';
   import defaultSettings from 'configs/defaultSettings';
   import SidebarItem from './SidebarItem.vue';
+  // import bus from '../AppTags/bus';
 
   export default {
     components: {
@@ -66,16 +68,49 @@
     },
     data() {
       return {
+        isActive: true,
         defaultSettings,
         logo: defaultSettings.logoUrl,
       };
+    },
+    methods: {
+      toggleClick() {
+        // bus.$emit('toggleSideBar', this.isActive);
+        this.$emit('toggleSideBar', this.isActive);
+        this.isActive = !this.isActive;
+      },
     },
   };
 </script>
 <style lang="scss">
   .sidebar {
     transition: width 0.28s;
-    // box-shadow: 2px 0px 6px 0px rgba(231, 231, 231, 0.5);
+    overflow: visible !important;
+    .hamburger-btn {
+      position: absolute;
+      top: 45%;
+      right: -11px;
+      width: 11px;
+      height: 72px;
+      background: #8491a4;
+      border-radius: 0px 4px 4px 0px;
+      cursor: pointer;
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(0deg);
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 5px 0 5px 5px;
+        border-color: transparent transparent transparent white;
+      }
+      &.is-active::after {
+        transform: translate(-50%, -50%) rotate(180deg);
+      }
+    }
     .sidebar-menu {
       border-right: 0px;
       .el-submenu__icon-arrow {
@@ -137,7 +172,7 @@
 
       &:last-child {
         .is-opened {
-          border-bottom: 0px solid #eeeeee;
+          // border-bottom: 0px solid #eeeeee;
         }
       }
 
@@ -150,8 +185,8 @@
 
       .el-submenu__title,
       .el-menu-item {
-        height: 45px;
-        line-height: 45px;
+        height: 48px;
+        line-height: 48px;
         padding: 0px;
         // margin: 0 15px;
         min-width: auto;
@@ -169,11 +204,11 @@
       .el-submenu__title {
         font-size: 15px;
         color: #333 !important;
-        font-weight: bolder;
+        // font-weight: bolder;
       }
       .el-menu-item.is-active {
         background: $menuActiveBg !important;
-        font-weight: bolder;
+        // font-weight: bolder;
       }
 
       // .el-submenu:hover,
@@ -194,12 +229,13 @@
     }
 
     &-logo {
-      height: 60px;
+      height: 52px;
       display: flex;
       align-items: center;
       // justify-content: center;
       border-bottom: 1px solid #eeeeee;
       padding: 0 15px;
+      width: 220px;
       img {
         max-width: 36px;
         max-height: 36px;
@@ -224,30 +260,6 @@
   }
 
   .el-scrollbar {
-    height: calc(100% - 60px);
-  }
-
-  // 收缩菜单样式
-  .simple-sidebar {
-    .el-menu--collapse {
-      width: auto;
-    }
-    .el-submenu {
-      overflow: hidden;
-      & > .el-submenu__title {
-        padding: 0px !important;
-
-        .el-submenu__icon-arrow {
-          display: none;
-        }
-
-        & > span {
-          display: none;
-        }
-        .svg-icon {
-          margin: auto;
-        }
-      }
-    }
+    height: calc(100% - 52px);
   }
 </style>

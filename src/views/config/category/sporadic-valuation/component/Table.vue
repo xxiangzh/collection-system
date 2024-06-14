@@ -4,7 +4,7 @@
       <svg-icon name="warning"></svg-icon>
       零星计价方案 <span>{{ total || 0 }}</span> 条
     </div> -->
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

@@ -10,33 +10,23 @@ export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
-    showOverflowTooltip: true,
     fixed: 'left',
-    minWidth: '120px',
   },
   {
     label: '预收类型',
     prop: 'advanceTypeText',
-    showOverflowTooltip: true,
-    minWidth: '120px',
   },
   {
     label: '计费对象',
     prop: 'chargeObjectName',
-    showOverflowTooltip: true,
-    minWidth: '120px',
   },
   {
     label: '楼栋单元/车场',
     prop: 'buildingName',
-    showOverflowTooltip: true,
-    minWidth: '120px',
   },
   {
     label: '客户名称',
     prop: 'customerName',
-    showOverflowTooltip: true,
-    minWidth: '120px',
   },
   // {
   //   label: '客户状态',
@@ -46,62 +36,44 @@ export const COLUMNS = [
   {
     label: '业主名称',
     prop: 'ownerName',
-    width: 120,
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
   },
   {
     label: '业主状态',
-    width: 120,
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
   },
   {
     label: '预收金额',
     prop: 'amount',
-    showOverflowTooltip: true,
-    minWidth: '120px',
   },
   {
     label: '缴费入口',
-    minWidth: '120px',
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
   },
   {
     label: '支付机构',
-    minWidth: '120px',
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
   },
   {
     label: '付款方式',
-    minWidth: '120px',
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
   },
   {
     label: '预收流水号',
-    minWidth: '120px',
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.no || '-'}</span>,
   },
   {
     label: '预收对方单号',
-    minWidth: '120px',
-    showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.sourceSerialNo || '-'}</span>,
   },
   {
     label: '收款时间',
     prop: 'chargeTime',
-    width: 160,
-    showOverflowTooltip: true,
+    minWidth: 160,
   },
   {
     label: '审核状态',
     prop: 'checkStatusText',
-    showOverflowTooltip: true,
     render: (h, { row }) => {
       switch (row.checkStatus) {
         case 'NOAPPROVE':
@@ -122,8 +94,6 @@ export const COLUMNS = [
   {
     label: '备注',
     prop: 'description',
-    minWidth: 100,
-    showOverflowTooltip: true,
   },
 ];
 

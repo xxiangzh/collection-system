@@ -5,7 +5,7 @@
         <svg-icon name="warning"></svg-icon>
         {{ curContract }} <span>{{ total }}</span> 条
       </div> -->
-      <elm-table
+      <elm-vxe-table
         border
         @pageChange="getTableData"
         :columns="columns"
@@ -27,7 +27,7 @@
       width="1000px"
       :visible.sync="dialogData.dialogVisible"
     >
-      <elm-table
+      <elm-vxe-table
         border
         max-height="400"
         :columns="dialogData.columns"

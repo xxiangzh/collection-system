@@ -1,14 +1,12 @@
 <template>
-  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
+  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfoList"
-      :btnList="formData.btnList"
       @handleEvent="handleEvent"
-      @handleClick="handleClick"
       inline
       :label-width="labelWidth"
     >
@@ -48,7 +46,7 @@
       },
       labelWidth: {
         type: String,
-        default: '80px',
+        default: 'initial',
       },
       initSearch: {
         // 是否一进页面就搜索
@@ -122,6 +120,8 @@
             },
             el: {
               clearable: true,
+              placeholder: '请选择',
+              style: { width: '120px' },
             },
           },
           {
@@ -148,14 +148,7 @@
         this.$set(this.formData.data, this.projectMultiKey, []);
       }
       // 拼接默认表单项initFields与页面组件传过来的表单项fieldList
-      this.fieldAllList = [
-        ...this.initFields,
-        ...this.fieldList,
-        {
-          type: 'button',
-          className: 'form-item--btns',
-        },
-      ];
+      this.fieldAllList = [...this.initFields, ...this.fieldList];
 
       this.listTypeInfoList = { ...this.listTypeInfoList, ...this.listTypeInfo };
       this.fieldList.forEach((item) => {
@@ -198,7 +191,7 @@
       async init() {
         if (this.initProjectList) {
           // 项目列表
-          const { projectId, projectList } = await useProjectList(this.formData.data);
+          const { projectId, projectList } = await this.useProjectList(this.formData.data);
           this.listTypeInfoList.projectList = projectList;
 
           // initProjectId 项目需要清除图标并无默认值
@@ -237,7 +230,7 @@
           case 'companyList':
           case 'cityList':
           case 'projectManageList':
-            const { projectId, projectList } = await useProjectList(this.formData.data);
+            const { projectId, projectList } = await this.useProjectList(this.formData.data);
             this.listTypeInfoList.projectList = projectList;
             if (this.projectMultiKey) {
               this.formData.data[this.projectMultiKey] = this.initProjectId ? [] : [projectId];
@@ -280,7 +273,7 @@
             );
             // 重置城市-重新请求项目数据
             if (this.initProjectList) {
-              const { projectList } = await useProjectList({});
+              const { projectList } = await this.useProjectList({});
               this.listTypeInfoList.projectList = projectList;
             }
             this.$emit('handleResult', result); // 获取查询结果
@@ -288,6 +281,11 @@
           default:
             break;
         }
+      },
+      useProjectList(data) {
+        return useProjectList({
+          cityCode: data.cityCode,
+        });
       },
     },
   };

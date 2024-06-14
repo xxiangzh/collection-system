@@ -9,6 +9,7 @@ export default [
     component: () => import('@/layouts/BlankLayout.vue'),
     meta: {
       title: '应收管理',
+      shortTitle: '应收',
     },
     children: [
       {

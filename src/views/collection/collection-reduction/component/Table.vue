@@ -9,7 +9,7 @@
         >
       </p>
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       max-height="600"

@@ -1,6 +1,6 @@
 <template>
   <div class="detail-table" v-loading="isLoading">
-    <elm-table
+    <elm-vxe-table
       border
       :columns="columns"
       :data="showType === 'dialog' ? tTable : tableData"
@@ -67,8 +67,8 @@
             projectId: this.params.projectId || this.keywords.projectId,
           },
         });
+
         this.$set(row, 'table', [data] ?? []);
-        this.$set(row, 'show', true);
       },
       sortChange({ order }) {
         const _OBJ = {
@@ -84,10 +84,10 @@
 </script>
 <style lang="scss">
   .detail-table {
-    .el-table .table-row-red {
+    .table-row-red {
       background-color: #fff1f4;
     }
-    .el-table .table-row-blue {
+    .table-row-blue {
       background-color: #eaf1fb;
     }
   }

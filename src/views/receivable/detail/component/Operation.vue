@@ -1,7 +1,15 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[{ name: '导出', permission: 'EXPORT', click: () => exportFile(), group: 'export' }]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button v-permission="'EXPORT'" @click="() => exportFile()">导出</el-button>
-    <!-- <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
+     <el-button @click="() => exportTemplate()">初始化模板下载</el-button>
     <el-upload
       action="#"
       style="margin: 0 10px"
@@ -9,8 +17,9 @@
       :show-file-list="false"
     >
       <el-button>初始化数据导入</el-button>
-    </el-upload> -->
+    </el-upload> 
   </div>
+-->
 </template>
 
 <script>
