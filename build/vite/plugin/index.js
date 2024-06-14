@@ -8,6 +8,7 @@ import { configMockPlugin } from './mock';
 import { configCompressPlugin } from './compress';
 import { configStyleImportPlugin } from './styleImport';
 import { configSvgIconsPlugin } from './svgSprite';
+import { generateVersionFilePlugin } from './generateVersionFilePlugin';
 
 export function createVitePlugins(viteEnv, isBuild) {
   const { VITE_USE_MOCK, VITE_BUILD_COMPRESS, VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE } = viteEnv;
@@ -18,6 +19,7 @@ export function createVitePlugins(viteEnv, isBuild) {
     vueJsx(),
     // 自动导入vite按需组件
     ViteComponents(),
+    generateVersionFilePlugin(),
     // 打包分析
     lifecycle === 'report' ? visualizer({ open: true, brotliSize: true, filename: 'report.html' }) : null,
   ];

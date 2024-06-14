@@ -5,6 +5,7 @@ import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId, getToken } from '@/utils/auth';
 import { clearPending } from '@/utils/pending';
 import defaultSettings from '@/configs/defaultSettings.js';
+import { getVersion } from '@/api/version.js';
 
 const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
 const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
@@ -89,10 +90,17 @@ document.addEventListener('visibilitychange', function () {
 });
 
 let isReloading = false;
-router.onError((error) => {
+router.onError(async (error) => {
   console.log(error, '路由错误');
   console.log(error.message, 'message错误');
-  if (window.navigator.onLine) {
+
+  // 获取服务器版本号
+  const newVersion = await getVersion('new');
+  // 获取当前版本号
+  const curVersion = await getVersion('cur');
+  // 检查版本号是否改变
+  if (newVersion && curVersion && newVersion !== curVersion) {
+    // 版本更新
     if (!isReloading) {
       isReloading = true;
 
@@ -131,6 +139,8 @@ router.onError((error) => {
       }, interval);
     }
   } else {
+    // 网络问题
+    console.log('Version is up-to-date, continuing navigation...');
     MessageBox.confirm('网络连接丢失，我们无法加载更多内容。请确保您的设备已联网并重试。', '提示', {
       confirmButtonText: '确定',
       type: 'warning',
