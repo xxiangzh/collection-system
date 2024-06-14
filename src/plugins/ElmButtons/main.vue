@@ -48,28 +48,30 @@
       transformButtons() {
         const result = [];
         const groupButtonsMap = new Map();
-        this.buttons.filter(this.hasPermission).forEach((item) => {
-          if (item.group) {
-            const groupOption = this.groupOptionsAll[item.group];
-            if (groupOption) {
-              let buttonsGroup = groupButtonsMap.get(item.group);
-              if (!buttonsGroup) {
-                buttonsGroup = {
-                  group: item.group,
-                  ...groupOption,
-                  children: [],
-                };
-                groupButtonsMap.set(item.group, buttonsGroup);
-                result.push(buttonsGroup);
+        this.buttons
+          .filter((item) => this.hasPermission(item) && item.show !== false)
+          .forEach((item) => {
+            if (item.group) {
+              const groupOption = this.groupOptionsAll[item.group];
+              if (groupOption) {
+                let buttonsGroup = groupButtonsMap.get(item.group);
+                if (!buttonsGroup) {
+                  buttonsGroup = {
+                    group: item.group,
+                    ...groupOption,
+                    children: [],
+                  };
+                  groupButtonsMap.set(item.group, buttonsGroup);
+                  result.push(buttonsGroup);
+                }
+                buttonsGroup.children.push(item);
+              } else {
+                result.push(item);
               }
-              buttonsGroup.children.push(item);
             } else {
               result.push(item);
             }
-          } else {
-            result.push(item);
-          }
-        });
+          });
         return result;
       },
     },

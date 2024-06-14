@@ -47,6 +47,13 @@
         },
       },
     },
+    watch: {
+      tableData() {
+        this.$nextTick(() => {
+          this.$refs.table?.$refs.elmTable?.setAllTreeExpand?.(true);
+        });
+      },
+    },
     data() {
       return {
         columns: [

@@ -41,6 +41,9 @@ function keyVal(key, val) {
   if (key === 'v-permission') {
     return `permission:${val}`;
   }
+  if (key === 'v-show') {
+    return `show:${val}`;
+  }
   if (key === '@click') {
     return `click:${expVal(val)}`;
   }
@@ -68,6 +71,9 @@ function getButton(item) {
   }
   if (text?.includes('打印')) {
     res.push(keyVal('group', 'print'));
+  }
+  if (item.if) {
+    res.push(keyVal('v-show', item.if));
   }
   return res;
 }

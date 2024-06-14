@@ -1,7 +1,7 @@
 import { Message, MessageBox } from 'element-ui';
 import { formTranslators, childTableTranslators } from './translators';
 import Api from './api';
-import store from '@/store';
+import { getRouteStore } from '@/store';
 
 /**
  * 子类型表格请求
@@ -25,7 +25,7 @@ export async function getChildTable({ categoryId, categoryName, projectId, order
     );
     resolve(childTableTranslators(data, { categoryName, orderBuzCode }, resolve));
   } else {
-    await store.dispatch(`table/getTableData`);
+    await getRouteStore().dispatch(`table/getTableData`);
   }
 }
 
