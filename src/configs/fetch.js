@@ -125,6 +125,12 @@ server.interceptors.response.use(
                 type: 'warning',
               });
               removeToken();
+              if (window.location.href.includes('ebank/index')) {
+                window.location.replace(
+                  `${unifiedURI()}#/owner-login?redirect=${window.encodeURIComponent(window.location.href)}`
+                );
+                return;
+              }
               window.location.replace(`${unifiedURI()}#/login`);
               break;
             default:

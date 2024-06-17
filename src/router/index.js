@@ -10,6 +10,7 @@ import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
+import trade from './modules/trade';
 
 Vue.use(VueRouter);
 // 路由导航冗余报错（路由重复）
@@ -37,6 +38,7 @@ const defaultRoute = {
     ...config,
     ...report,
     ...collection,
+    ...trade,
     ...errorPage,
     ...debtReward,
   ],
@@ -70,6 +72,15 @@ const routes = [
         },
       },
     ],
+  },
+  {
+    name: 'ebank',
+    path: '/ebank/index',
+    component: () => import('@/views/ebank/index.vue'),
+    meta: {
+      isHidden: true,
+      title: '网银支付',
+    },
   },
   {
     path: '*',

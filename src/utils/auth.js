@@ -10,22 +10,30 @@ import Cookies from 'js-cookie';
 import defaultSettings from '@/configs/defaultSettings';
 
 const TokenKey = `@data_access_token_${import.meta.env.VITE_MODE_API_KEY}`;
+const OwnerTokenKey = `@data_access_owner_token_${import.meta.env.VITE_MODE_API_KEY}`;
 const TokenValue =
-  'eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRzIjoiIiwidXNlckFnZW50IjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzExMi4wLjAuMCBTYWZhcmkvNTM3LjM2IiwidG9rZW4iOiIiLCJoYXNTZXRQYXNzd29yZCI6IiIsInNlcmlhbFZlcnNpb25VSUQiOiIiLCJzdGFnZSI6MiwidXNlckNhY2hlUE9KTyI6eyJpZCI6MzIyNjczMDA1OTc5NzY2NywidGVuYW50SWQiOjEsIm5hbWUiOiLpmYjkv4rkuJwiLCJhY2NvdW50IjoiYmlkLWF1eFlnaXpwZHZLRnhpd3c3MDU5NjIiLCJnZW5kZXIiOm51bGwsImlzRW5hYmxlZCI6MSwiaXNWaXNpYmxlIjpudWxsfSwib25seUxvZ2luIjoiIiwiYWNjb3VudE9iaiI6eyJhY2NvdW50IjoiYmlkLWF1eFlnaXpwZHZLRnhpd3c3MDU5NjIiLCJzdGF0ZSI6MCwibmlja05hbWUiOiLpmYjkv4rkuJwiLCJtb2JpbGUiOiIxODUyOTUxMTAzMyIsImVtYWlsIjoiIiwid2VjaGF0IjpudWxsLCJkaW5nZGluZyI6IiIsImFwcGxlVXNlcklkIjoiMDAxNTUyLmZjMjIxYTdkN2M3MzRlZDlhNjhjMzMzNjc4ZjE5Y2IwLjAxNTUiLCJ1c2VySWQiOjMyMjY3MzAwNTk3OTc2NjcsInRlbmFudElkIjoxLCJlbXBsb3llZUlkIjo4NjUsIm93bmVySWQiOm51bGwsInJlc2lkZW50SWQiOm51bGwsInJlbnRlcklkIjpudWxsfSwidGVuYW50SWQiOjEsImNsaWVudCI6IldFQiIsImV4cCI6MTY4MzUzOTIzNSwiYWNjb3VudCI6ImJpZC1hdXhZZ2l6cGR2S0Z4aXd3NzA1OTYyIn0.em7cGYTkeYonIC79s_-BVQ34bmbFIuBZBTMCwuino6t6OgJVRgNS5vAlZibNyRFZTWcmNdaD-JmfMxgXFwoHsw';
+  'eyJhbGciOiJIUzUxMiJ9.eyJ0ZW5hbnRzIjoiIiwidXNlckFnZW50IjoiTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEyMy4wLjAuMCBTYWZhcmkvNTM3LjM2IiwidG9rZW4iOiIiLCJoYXNTZXRQYXNzd29yZCI6IiIsInNlcmlhbFZlcnNpb25VSUQiOiIiLCJzdGFnZSI6MiwidXNlckNhY2hlUE9KTyI6eyJpZCI6MzIyNjczMDA1OTc5OTE3NSwidGVuYW50SWQiOjE0MCwibmFtZSI6IuadjuiOuSIsImFjY291bnQiOiJiaWQtTEhJZlVoa1BJcVFkT0JDdTkwNjUyNCIsImdlbmRlciI6bnVsbCwiaXNFbmFibGVkIjoxLCJpc1Zpc2libGUiOm51bGx9LCJvbmx5TG9naW4iOiIiLCJhY2NvdW50T2JqIjp7ImFjY291bnQiOiJiaWQtTEhJZlVoa1BJcVFkT0JDdTkwNjUyNCIsInN0YXRlIjowLCJuaWNrTmFtZSI6IuadjuiOuSIsIm1vYmlsZSI6IjE3NjEyNDc2NjkyIiwiZW1haWwiOiIiLCJ3ZWNoYXQiOm51bGwsImRpbmdkaW5nIjoiIiwiYXBwbGVVc2VySWQiOiIiLCJ1c2VySWQiOjMyMjY3MzAwNTk3OTkxNzUsInRlbmFudElkIjoxNDAsImVtcGxveWVlSWQiOjQxNDAsIm93bmVySWQiOm51bGwsInJlc2lkZW50SWQiOm51bGwsInJlbnRlcklkIjpudWxsfSwidGVuYW50SWQiOjE0MCwiY2xpZW50IjoiV0VCIiwiZXhwIjoxNzEzNTI0NzQ2LCJhY2NvdW50IjoiYmlkLUxISWZVaGtQSXFRZE9CQ3U5MDY1MjQifQ.Sgn_gIOwIKPA-CAUVbMzMw51vSpgB7-G4VGJruo2l8egmtZDkWiY3_8yD2f_gHrq98hSRfI-z5Z2DFqBNqZ1xg';
+
+function useTokenKey() {
+  return window.location.hash?.startsWith('#/ebank/index') ? OwnerTokenKey : TokenKey;
+}
+
 export function getToken() {
-  return Cookies.get(TokenKey);
+  return Cookies.get(useTokenKey());
 }
 
 export function setToken(token) {
-  return Cookies.set(TokenKey, token || TokenValue, {
-    domain: ['localhost', '192.168.4.76', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
+  return Cookies.set(useTokenKey(), token || TokenValue, {
+    domain: ['localhost', '192.168.4.76', '192.168.18.108', '192.168.18.106', '120.79.150.108', '.itianding.com'].includes(
+      document.domain
+    )
       ? document.domain
       : '.itianding.com',
   });
 }
 
 export function removeToken() {
-  Cookies.remove(TokenKey, {
+  Cookies.remove(useTokenKey(), {
     domain: ['localhost', '127.0.0.1', '192.168.18.108', '192.168.18.106', '120.79.150.108'].includes(document.domain)
       ? document.domain
       : '.itianding.com',
