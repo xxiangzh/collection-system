@@ -88,7 +88,7 @@ export default {
       render: (h, { row }) => <span>{row.refundAmount ?? '-'}</span>,
     },
     {
-      label: '缴费类型',
+      label: '业务类型',
       render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
     {
