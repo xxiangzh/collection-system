@@ -29,6 +29,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { ISENABLEDLIST } from '@/enums/commonEnum';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
+  import { chargeBusinessTypeList } from '../constant/enums.js';
 
   export default {
     name: 'DialogForm',
@@ -44,6 +45,7 @@
         listTypeInfo: {
           orList: ISENABLEDLIST,
           payingChannelList: [],
+          chargeBusinessTypeList,
         },
         form: {
           payChannel: '',
@@ -53,6 +55,7 @@
           userName: '',
           password: '',
           isEnabled: true,
+          chargeBusinessTypesArr: [],
         },
         formData: {
           ref: null,
@@ -100,6 +103,7 @@
       this.form = {
         ...this.form,
         ...this.updateRow,
+        chargeBusinessTypesArr: this.updateRow.chargeBusinessTypes?.split(',') ?? [],
       };
     },
     methods: {
@@ -122,12 +126,14 @@
                     params: {
                       ...this.form,
                       id: this.updateRow.id,
+                      chargeBusinessTypes: this.form.chargeBusinessTypesArr?.join(','),
                     },
                   });
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.form,
+                      chargeBusinessTypes: this.form.chargeBusinessTypesArr?.join(','),
                     },
                   });
                 }
