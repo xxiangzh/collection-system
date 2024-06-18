@@ -188,6 +188,7 @@
                 multiple: true,
                 'collapse-tags': true,
                 clearable: true,
+                disabled: false,
               },
             },
             {
@@ -284,6 +285,9 @@
             ]);
             this.configRules = configRules;
             this.panelConfig = panelConfig;
+            this.$findItem(this.formData.fieldList, 'productIdList').el.disabled = !!(
+              configRules && configRules.productRule === 'ALL'
+            );
             this.tableColumns = columns.map((i) => {
               let newItem = i;
               // 月份规则为 全选 时，禁用左边选择
