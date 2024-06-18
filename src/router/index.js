@@ -10,6 +10,7 @@ import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
+import payment from './modules/payment';
 
 const defineProperty = Object.defineProperty;
 Object.defineProperty = function (...rest) {
@@ -57,6 +58,7 @@ const defaultRoute = {
     ...collection,
     ...errorPage,
     ...debtReward,
+    ...payment,
   ],
 };
 
