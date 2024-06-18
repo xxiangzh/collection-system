@@ -352,7 +352,7 @@
               JSON.stringify({
                 projectId,
                 payChannel: 'PAY_KUAIQIAN',
-                payWay: 'ONLINE_PAY',
+                payWay: 'KQWY_PAY',
                 submitTime: formatTime(new Date()),
                 serialNo,
                 payAmount,
