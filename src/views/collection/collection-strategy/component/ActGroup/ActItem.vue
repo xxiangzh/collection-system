@@ -406,11 +406,11 @@
                     if (cycleUnit === 'WEEK') {
                       return val === '1' ? '8' : val;
                     }
-                    return val && `${val}`.replace('L-2', '29').replace('L-1', '30').replace('L', '31');
+                    return val && `${val}`.replace('L-2', '29').replace('L-1', '30').replace('L', '31').replace('-', '.');
                   };
                   const isValid = (a, b) => {
                     if (!a || !b) return true;
-                    return a >= b;
+                    return parseFloat(a) >= parseFloat(b);
                   };
                   if (!isValid(reVal(value), reVal(cycleDay))) {
                     return callback('任务结束日期需大于等于执行日期');
