@@ -1,5 +1,5 @@
 <template>
-  <router-keep-alive :include="[]">
+  <router-keep-alive :include="include">
     <router-view :key="$route.path"></router-view>
   </router-keep-alive>
 </template>
