@@ -257,6 +257,69 @@
   import { deepClone } from '@/utils/util';
   import { NewDATE, week, OR } from '@/enums/commonEnum';
 
+  const monthDayList = [];
+  for (let i = 1; i <= 12; i++) {
+    const monthValue = `${i}`.padStart(2, 0);
+    monthDayList.push({
+      label: `${i}月`,
+      value: monthValue,
+      children: Object.values(NewDATE).map(({ label, value }) => {
+        const dateValue = `${monthValue}-${value.includes('L') ? value : value.padStart(2, 0)}`;
+        return {
+          label,
+          value: dateValue,
+        };
+      }),
+    });
+  }
+
+  const typeCascaderField = {
+    label: '执行日期',
+    value: 'cycleDay',
+    type: 'cascader',
+    list: 'monthDayList',
+    required: true,
+    show: false,
+    el: {
+      separator: '',
+      props: {
+        children: 'children',
+        label: 'label',
+        value: 'value',
+        emitPath: false,
+      },
+      'popper-class': 'monthDayList-popper',
+      style: 'width:240px',
+    },
+  };
+
+  const typeSelectField = {
+    label: '执行日期',
+    value: 'cycleDay',
+    type: 'select',
+    list: 'dateList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    show: false,
+    el: {
+      style: 'width:240px',
+    },
+  };
+
+  const typeDateField = {
+    label: '任务结束日期',
+    value: 'taskEndTime',
+    type: 'date',
+    required: true,
+    el: {
+      style: 'width:240px',
+      'value-format': 'yyyy-MM-dd',
+    },
+  };
+
   const conditionObj = {
     condition: '',
     conditionConnectOperator: '',
@@ -300,7 +363,9 @@
       };
       return {
         listTypeInfo: {
-          dateList: [],
+          dateList: NewDATE,
+          weekList: week,
+          monthDayList,
           notGenTypeList: [
             { label: '生成后', value: 'notGenMonthsAfterGen' },
             { label: '寄送后', value: 'notGenMonthsAfterExpress' },
@@ -328,6 +393,27 @@
                 validator: (rule, value, callback) => {
                   if (value != null && value !== '' && value < 3) {
                     return callback('发送期限最小值为 3');
+                  }
+                  callback();
+                },
+              },
+            ],
+            taskEndTime: [
+              {
+                validator: (rule, value, callback) => {
+                  const { cycleUnit, cycleDay } = this.formData.data;
+                  const reVal = (val) => {
+                    if (cycleUnit === 'WEEK') {
+                      return val === '1' ? '8' : val;
+                    }
+                    return val && `${val}`.replace('L-2', '29').replace('L-1', '30').replace('L', '31').replace('-', '.');
+                  };
+                  const isValid = (a, b) => {
+                    if (!a || !b) return true;
+                    return parseFloat(a) >= parseFloat(b);
+                  };
+                  if (!isValid(reVal(value), reVal(cycleDay))) {
+                    return callback('任务结束日期需大于等于执行日期');
                   }
                   callback();
                 },
@@ -439,9 +525,7 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      async init() {
-        this.listTypeInfo.dateList = this.formData.data.cycleDay === 'WEEK' ? week : NewDATE;
-      },
+      init() {},
       async handleEvent(evName, value, index, isInit) {
         switch (evName) {
           case 'conditionChange':
@@ -495,9 +579,45 @@
               this.formData.fieldList.cyclePer.required = false;
               this.formData.data.cyclePer = '';
             }
-            this.formData.fieldList.cycleDay.show = !(value === 'NONE' || value === 'DAY');
-            if (!isInit) this.formData.data.cycleDay = '';
-            this.listTypeInfo.dateList = value === 'WEEK' ? week : NewDATE;
+            if (!isInit) {
+              this.formData.data.cycleDay = '';
+              this.formData.data.taskEndTime = '';
+            }
+            if (value === 'YEAR') {
+              this.formData.fieldList.cycleDay = {
+                ...typeCascaderField,
+              };
+              this.formData.fieldList.taskEndTime = {
+                ...typeCascaderField,
+              };
+            } else {
+              this.formData.fieldList.cycleDay = {
+                ...typeSelectField,
+                list: value === 'WEEK' ? 'weekList' : 'dateList',
+              };
+              if (value === 'MONTH' || value === 'WEEK') {
+                this.formData.fieldList.taskEndTime = {
+                  ...typeSelectField,
+                  list: value === 'WEEK' ? 'weekList' : 'dateList',
+                };
+              } else {
+                this.formData.fieldList.taskEndTime = {
+                  ...typeDateField,
+                };
+              }
+            }
+            this.formData.fieldList.cycleDay = {
+              ...this.formData.fieldList.cycleDay,
+              label: '执行日期',
+              value: 'cycleDay',
+              show: !(value === 'NONE' || value === 'DAY'),
+            };
+            this.formData.fieldList.taskEndTime = {
+              ...this.formData.fieldList.taskEndTime,
+              label: '任务结束日期',
+              value: 'taskEndTime',
+              show: !(value === 'QUATER'),
+            };
             this.$nextTick(() => {
               this.formData.ref.clearValidate();
             });
@@ -598,5 +718,11 @@
     font-size: 12px;
     color: #f55021;
     line-height: 16px;
+  }
+</style>
+<style>
+  .monthDayList-popper .el-cascader-panel .el-cascader-menu__wrap {
+    max-height: 428px;
+    overflow-y: auto;
   }
 </style>
