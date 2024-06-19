@@ -21,6 +21,7 @@ const uploadUrls = Object.assign(
       'penal-batch-adjust': 'penal/batchadjustbyimport',
       'customer-collection': 'receivable/import/initial',
       'reward-detail-pm': 'clear-debts-detail/addpmbyimport',
+      'reward-detail-costDeduct': 'clear-debts-detail/costDeductImport',
       'defendant-detail': 'clear-defendant-detail/addbyimport',
       'receivable-meter-share': 'meter/share/reading/import',
       'charge-collection-sign': 'chr/collectioncontract/import/offlineBankContract',
@@ -63,6 +64,7 @@ const exportUrls = Object.assign(
       'charge-collection-manage': 'chr/charge/exportCollection',
       'reward-detail': 'clear-debts-detail/detailexport',
       'reward-detail-pm': 'clear-debts-detail/pmexport',
+      'reward-detail-waitEntry': 'clear-debts-detail/waitEntryExport',
       'deduct-export': 'penal/deductexport',
       'charge-monthclose': 'chr/monthclose/export',
       'charge-collection-operation': 'chr/collection/manual/offlineBank',
@@ -98,6 +100,7 @@ const exportTemplateUrls = Object.assign(
       'receivable-adjust': 'receivable/adjust/export/template',
       'customer-collection': 'receivable/export/initial/template',
       'reward-detail': 'clear-debts-detail/templateforpm',
+      'reward-detail-costDeduct': 'clear-debts-detail/costDeductTemplate',
       'defendant-detail': 'clear-defendant-detail/template',
       'receivable-meter-share': 'meter/share/reading/export/template',
       'charge-collection-sign': 'chr/collectioncontract/export/offlineBankContractTemplate',
@@ -135,12 +138,13 @@ export default {
       ...configParams,
     });
   },
-  export(data, type) {
+  export(data, type, configParams = {}) {
     return request({
       url: `${exportUrls[type]}`,
       method: 'post',
       data,
       responseType: 'blob',
+      ...configParams,
     });
   },
   exportTemplate(data, type, configParams = {}) {

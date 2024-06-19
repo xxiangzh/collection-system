@@ -34,6 +34,14 @@ export const COLUMNS = [
     minWidth: 150,
   },
   {
+    label: '实时提现比例',
+    prop: 'withdrawRate',
+    showOverflowTooltip: true,
+    fixed: 'left',
+    width: 110,
+    render: (h, { row }) => <span>{row.bizType === 'CLEAR' && row.withdrawRate != null ? `${row.withdrawRate}%` : '-'}</span>,
+  },
+  {
     label: '奖励类别',
     prop: 'clearType',
     showOverflowTooltip: true,
