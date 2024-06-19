@@ -154,7 +154,7 @@
       ...mapState('user', ['userData']),
     },
     async created() {
-      const { data: tenantList } = await Api.fetch({ isOwner: 1 }, 'getListTenant');
+      const { data: tenantList } = await Api.fetch({}, 'getOwnerListTenant');
       this.listTypeInfo.tenantList = tenantList;
       const tenant = tenantList.find(({ id }) => id === this.userData.tenantId);
       if (tenant) {
