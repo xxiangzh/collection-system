@@ -1,7 +1,7 @@
 import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
-import { setToken, setSystemId, getToken } from '@/utils/auth';
+import { setToken, setSystemId } from '@/utils/auth';
 import defaultSettings from '@/configs/defaultSettings.js';
 import { getVersion } from '@/api/version.js';
 
@@ -12,7 +12,6 @@ router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
   if (to.name === 'templateIdc' || to.name === 'templatePrint' || from.path === to.path || to.name === 'ebank') {
     if (to.name === 'ebank') {
-      if (!getToken()) setToken();
       await store.dispatch(`user/getUserInfo`);
     }
     // templatePrint || 路由不变切换时（例如只增加地址参数）
