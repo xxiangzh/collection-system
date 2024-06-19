@@ -16,7 +16,7 @@ export default {
       showOverflowTooltip: true,
     },
     {
-      label: '收款类型',
+      label: '业务类型',
       prop: 'businessTypeText',
       minWidth: '120px',
       render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
@@ -254,7 +254,7 @@ export default {
                 //   row.payChannel === 'DEDUCT_BALANCE' ||
                 //   row.disabledRed || // 请求返回之前禁用按钮
                 //   row.orderType === 'ADVANCE' // 订单类型为预收
-                //   // `${row.businessCode}` === '100201' // 收款类型为多经账单
+                //   // `${row.businessCode}` === '100201' // 业务类型为多经账单
                 // }
                 on-click={() => vm.$emit('action', 'red', row)}
               >
