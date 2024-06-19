@@ -1,6 +1,6 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <elm-table
+    <elm-vxe-table
       ref="elTable"
       border
       @pageChange="getTableData"
@@ -55,7 +55,7 @@
             minWidth: '120px',
             render: (h, { row }) => {
               return (
-                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'product', row)}>
+                <el-button type="text" size="medium" on-click={() => this.$emit('action', 'product', row)} class="text-ellipsis">
                   {row.productNames}
                 </el-button>
               );

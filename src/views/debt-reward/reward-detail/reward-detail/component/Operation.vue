@@ -1,5 +1,61 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '导出',
+          click: () => {
+            exportFile();
+          },
+          permission: 'EXPORT',
+          group: 'export',
+        },
+        {
+          name: '手动划拨',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'depositManually');
+          },
+          permission: 'DEPOSIT_MANUALLY',
+        },
+        {
+          name: '分润明细成本扣款',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'costDeduct');
+          },
+          permission: 'COST_DEDUCT',
+        },
+        {
+          name: '成本扣款下载模板',
+          click: () => {
+            exportTemplate({
+              configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+              typeName: 'reward-detail-costDeduct',
+            });
+          },
+          permission: 'DOWNLOAD_COST_DEDUCT',
+          group: 'download',
+        },
+        { name: '导入成本扣款', permission: 'IMPORT_COST_DEDUCT', group: 'upload', click: handleUpload },
+        {
+          name: '导出待提现数据',
+          click: () => {
+            exportFile({
+              configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+              typeName: 'reward-detail-waitEntry',
+            });
+          },
+          permission: 'EXPORT_WAIT_ENTRY',
+          group: 'export',
+        },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
     <el-button type="primary" @click="$emit('action', 'depositManually')" v-permission="'DEPOSIT_MANUALLY'">手动划拨</el-button>
     <el-button type="primary" @click="$emit('action', 'costDeduct')" v-permission="'COST_DEDUCT'">分润明细成本扣款</el-button>
@@ -27,6 +83,7 @@
       >导出待提现数据</el-button
     >
   </div>
+-->
 </template>
 
 <script>

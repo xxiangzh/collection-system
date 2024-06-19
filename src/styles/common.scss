@@ -119,18 +119,28 @@ body {
 .search-form {
   background-color: #fff;
   padding: 15px 15px 0 15px;
+  margin-bottom: 10px;
   .el-form-item {
+    margin-right: 15px;
     .el-form-item__label-wrap {
       margin-left: 0px !important;
     }
   }
+  .el-form-item__label {
+    padding: 0 8px 0 0;
+  }
+}
+
+.search-form-line {
+  margin-bottom: 0px;
+  border-bottom: 1px solid #EEEEEE;
 }
 
 // 表格content
 .table-content {
   background-color: #fff;
   padding: 15px;
-  border-top: 1px solid #eeeeee;
+  // border-top: 1px solid #eeeeee;
   flex: 1;
   .el-table__row--level-1 {
     background-color: #f9fafd;
@@ -309,7 +319,7 @@ body {
 
 .el-form-label-110 {
   .el-form-item__label {
-    min-width: 110px;
+    // min-width: 110px;
   }
 }
 
@@ -359,3 +369,4 @@ body {
   align-items: flex-start;
   overflow-y: auto;
 }
+

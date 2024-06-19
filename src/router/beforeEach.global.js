@@ -1,9 +1,9 @@
 import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
-import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
+// import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId, getToken } from '@/utils/auth';
-import { clearPending } from '@/utils/pending';
+// import { clearPending } from '@/utils/pending';
 import defaultSettings from '@/configs/defaultSettings.js';
 
 const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
@@ -19,19 +19,23 @@ router.beforeEach(async (to, from, next) => {
     // templatePrint || 路由不变切换时（例如只增加地址参数）
     next();
   } else {
-    await clearPending();
-    store.commit(`common/${SET_SEARCH_KEYS}`, {});
-    store.dispatch(`common/resetQuery`);
-    store.commit(`table/SET_TABLE_DATA`, []);
-    store.commit(`statistics/SET_STATIST_DATA`, {});
+    // await clearPending();
+    // store.commit(`common/${SET_SEARCH_KEYS}`, {});
+    // store.dispatch(`common/resetQuery`);
+    // store.commit(`table/SET_TABLE_DATA`, []);
+    // store.commit(`statistics/SET_STATIST_DATA`, {});
 
     /* 本地设置 */
     if (isLocalhost) {
       setToken();
       setSystemId();
       document.title = `${defaultSettings.title}`;
-      await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
+      const { inited } = router;
+      if (inited) return next();
+      await store.dispatch(`menu/getAuth`);
+      // await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
       await store.dispatch(`user/getUserInfo`);
+      router.inited = true;
       if (isLocalMenu) return next();
     }
 

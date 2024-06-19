@@ -1,6 +1,6 @@
 <template>
   <div class="table">
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableData"
       :columns="columns"
@@ -45,6 +45,13 @@
         set(value) {
           this.$store.commit(`common/${SET_QUERY}`, value);
         },
+      },
+    },
+    watch: {
+      tableData() {
+        this.$nextTick(() => {
+          this.$refs.table?.$refs.elmTable?.setAllTreeExpand?.(true);
+        });
       },
     },
     data() {

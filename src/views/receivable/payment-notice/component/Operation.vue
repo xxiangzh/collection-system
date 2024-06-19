@@ -1,7 +1,25 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '批量打印',
+          type: 'primary',
+          permission: 'BATCH_PRINT',
+          click: () => {
+            handleAction('batchPrint');
+          },
+        },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" v-permission="'BATCH_PRINT'" @click="handleAction('batchPrint')">批量打印</el-button>
   </div>
+-->
 </template>
 
 <script>

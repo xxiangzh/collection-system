@@ -36,6 +36,7 @@
   .search_wrap {
     background-color: #fff;
     padding: 15px 15px 0;
+    margin-bottom: 10px;
     .el-form {
       display: inline;
     }

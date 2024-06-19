@@ -13,8 +13,6 @@ export default {
       label: '物业项目',
       prop: 'projectName',
       fixed: 'left',
-      minWidth: 120,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '收费详情',
@@ -33,29 +31,21 @@ export default {
     {
       label: '计费对象',
       fixed: 'left',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeObjectName || '-'}</span>,
     },
     {
       label: '公区',
       fixed: 'left',
-      minWidth: 90,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.publicAreaName || '-'}</span>,
     },
     {
       label: '楼栋单元',
       fixed: 'left',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
     {
       label: '客户名称',
       fixed: 'left',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
     },
     // {
@@ -67,25 +57,20 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '手机号',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.customerMobile || '-'}</span>,
+      minWidth: 120,
     },
     {
       label: '收据号',
-      minWidth: '100px',
+      minWidth: 140,
       render: (h, { row }) =>
         row.receiptNo ? (
           <span style="cursor: pointer" class="colorTheme" on-click={() => vm.$emit('action', 'receiptPreview', row)}>
@@ -94,60 +79,41 @@ export default {
         ) : (
           <span>-</span>
         ),
-      showOverflowTooltip: true,
     },
     {
       label: '实收金额',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
       label: '退款金额',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.refundAmount || '-'}</span>,
     },
     {
       label: '未退金额',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.restAmount || '-'}</span>,
     },
     {
       label: '缴费入口',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
     },
     {
       label: '支付机构',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payChannelText || '-'}</span>,
     },
     {
       label: '付款方式',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.payWayText || '-'}</span>,
     },
     {
       label: '支付单号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.no || '-'}</span>,
     },
     {
       label: '交易流水号',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
     },
     {
       label: '审核状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => {
         switch (row.checkStatus) {
           case 'NOAPPROVE':
@@ -167,14 +133,11 @@ export default {
     },
     {
       label: '收款时间',
-      minWidth: 130,
-      showOverflowTooltip: true,
+      minWidth: 160,
       render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     {
       label: '作废状态',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.validStatusText ?? '-'}</span>,
     },
     // {
@@ -185,25 +148,19 @@ export default {
     // },
     {
       label: '业务月份',
-      minWidth: 130,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.businessMonth || '-'}</span>,
     },
     {
       label: '备注',
-      minWidth: 120,
       render: (h, { row }) => <span>{row.remark || '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '收据摘要',
-      minWidth: '120px',
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.receiptRemark || '-'}</span>,
     },
     {
       label: '操作',
-      minWidth: 220,
+      minWidth: 210,
       fixed: 'right',
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];

@@ -11,38 +11,26 @@ export default {
     {
       label: '物业项目',
       prop: 'projectName',
-      minWidth: 130,
-      showOverflowTooltip: true,
     },
     {
       label: '楼栋单元/车场',
       prop: 'buildingName',
-      minWidth: 130,
-      showOverflowTooltip: true,
     },
     {
       label: '原单号',
       prop: 'chargeSerialNo',
-      minWidth: 130,
-      showOverflowTooltip: true,
     },
     {
       label: '退款单据号',
       prop: 'no',
-      minWidth: 130,
-      showOverflowTooltip: true,
     },
     {
       label: '退款类型',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.refundTypeText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '业务类型',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.businessTypeText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '收费项',
@@ -59,15 +47,11 @@ export default {
     // },
     {
       label: '计费对象',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '客户名称',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '客户状态',
@@ -78,57 +62,41 @@ export default {
     {
       label: '业主名称',
       prop: 'ownerName',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{row.ownerName || '-'}</span>,
     },
     {
       label: '业主状态',
-      width: 120,
-      showOverflowTooltip: true,
       render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
     },
     {
       label: '手机号',
       minWidth: 130,
       render: (h, { row }) => <span>{row.customerMobile ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '实收金额',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.collectAmount ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '退款金额',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.amount ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '退款方式',
-      minWidth: 120,
       render: (h, { row }) => <span>{row.refundWayText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '操作人',
-      minWidth: 120,
       render: (h, { row }) => <span>{row.payeeUser ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '退款状态',
-      minWidth: 120,
       render: (h, { row }) => <span>{row.confirmStatusText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '退款时间',
       minWidth: 160,
       render: (h, { row }) => <span>{row.createTime ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     // {
     //   label: '月结月份',
@@ -138,15 +106,11 @@ export default {
     // },
     {
       label: '审核状态',
-      minWidth: 120,
       render: (h, { row }) => <span>{row.checkStatusText ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '备注',
-      minWidth: 130,
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
-      showOverflowTooltip: true,
     },
     {
       label: '操作',

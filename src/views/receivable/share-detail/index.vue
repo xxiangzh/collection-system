@@ -11,7 +11,7 @@
     />
     <!-- :initSearch="false" -->
     <div class="table-content">
-      <el-tabs type="card" v-model="curTab" class="tabs-card mb-15" @tab-click="tabClick">
+      <el-tabs v-model="curTab" class="tabs-line mb-15" @tab-click="tabClick">
         <el-tab-pane name="2">
           <span slot="label"
             >待分摊<span class="badge ml-5">{{ tableRestData.shareStayTotal || 0 }}</span></span

@@ -1,22 +1,26 @@
 <template>
-  <div class="horizontal-layout">
+  <div
+    style="flex: 1; display: flex; flex-direction: column"
+    :style="{ padding: inHorizontal ? 0 : '15px', 'padding-bottom': 0 }"
+  >
     <div
-      style="flex: 1; display: flex; flex-direction: column"
-      :style="{ padding: inHorizontal ? 0 : '15px', 'padding-bottom': 0 }"
+      class="horizontal-layout"
+      :style="{ marginBottom: inHorizontal ? '10px' : '0px', paddingBottom: inHorizontal ? '15px' : '0px' }"
     >
       <el-menu
+        ref="menu"
         mode="horizontal"
         :default-active="activeMenu"
         :collapse-transition="false"
         :background-color="defaultSettings.menuBg"
         :text-color="defaultSettings.menuText"
-        :active-text-color="defaultSettings.menuActiveText"
-        class="horizontal-layout-menu"
+        :active-text-color="defaultSettings.horizontalMenuActiveText"
+        :class="[inHorizontal ? 'horizontal-sub-menu' : 'horizontal-layout-menu']"
       >
         <sidebar-item v-for="route in routes" :key="route.path" :item="route" :base-path="route.path" />
       </el-menu>
-      <app-main style="flex: 1" />
     </div>
+    <app-main style="flex: 1" />
   </div>
 </template>
 
@@ -56,6 +60,9 @@
         defaultSettings,
       };
     },
+    activated() {
+      this.$refs.menu?.updateActiveIndex(this.activeMenu);
+    },
     methods: {
       getMenuTabs() {
         const parentIndex = this.$route.matched.length - 2;
@@ -86,7 +93,7 @@
   };
 </script>
 
-<style>
+<style lang="scss" scope>
   .horizontal-layout-menu {
     /* margin-top: -15px; */
   }

@@ -1,5 +1,9 @@
 <template>
-  <search-layout :data="fieldAllList" @getFormFields="(data) => $emit('getFormFields', data)">
+  <search-layout
+    :data="fieldAllList"
+    @getFormFields="(data) => $emit('getFormFields', data)"
+    @handleClick="(data) => $emit('handleClick', data)"
+  >
     <div class="search-form">
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -8,15 +12,13 @@
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
-        @handleClick="(data) => $emit('handleClick', data)"
         inline
-        label-width="100px"
+        label-width="initial"
       >
       </elm-form>
     </div>
   </search-layout>
 </template>
-
 <script>
   import SearchLayout from '@/components/SearchLayout/index.vue';
 

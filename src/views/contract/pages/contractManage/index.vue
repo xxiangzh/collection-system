@@ -1,5 +1,5 @@
 <template>
-  <div :key="$route.meta.typeName">
+  <div>
     <search-form :fData="fData" />
     <div class="table-content">
       <page-operation @changeForm="(form) => (fData = form)" />

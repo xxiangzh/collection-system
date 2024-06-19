@@ -1,5 +1,32 @@
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '新建收款',
+          type: 'primary',
+          icon: 'el-icon-plus',
+          permission: 'CREATE',
+          click: () => {
+            handleAction('new');
+          },
+        },
+        {
+          name: '下载模板',
+          click: () => {
+            handleExportTemplate();
+          },
+          permission: 'DOWNLOAD',
+          group: 'download',
+        },
+        { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleUpload({ file }) },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="handleAction('new')">新建收款</el-button>
     <el-button @click="handleExportTemplate()" v-permission="'DOWNLOAD'">下载模板</el-button>
     <el-upload
@@ -11,6 +38,7 @@
       <el-button v-permission="'IMPORT'">导入</el-button>
     </el-upload>
   </div>
+-->
 </template>
 
 <script>

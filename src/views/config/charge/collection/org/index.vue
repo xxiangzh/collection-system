@@ -1,175 +1,183 @@
 <template>
   <div class="collection-org">
-    <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" @init="init" />
-    <div class="operate-button">
-      <el-button v-permission="'EXPORT'" @click="handleClick('export')">导出</el-button>
+    <search-form-prefix
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :data="formData.data"
+      @init="init"
+      class="search-form-line"
+    />
+    <div class="table-content">
+      <div class="operate-button">
+        <el-button v-permission="'EXPORT'" @click="handleClick('export')">导出</el-button>
+      </div>
+      <el-row :gutter="15" v-loading="isLoading">
+        <el-col :span="8">
+          <div class="bg-purple">
+            <ul class="collection-org-header">
+              <li>广州银联</li>
+              <li
+                >{{ uData.isEnabledName
+                }}<el-switch v-model="uData.isEnabled" class="ml-10" @change="handleSwitchChange(uData)" :disabled="!uData.id">
+                </el-switch
+              ></li>
+            </ul>
+            <ul>
+              <li>子商户号：</li>
+              <li>{{ uData.shopperNo }}</li>
+            </ul>
+            <ul>
+              <li>商户名称：</li>
+              <li>{{ uData.shopperName }}</li>
+            </ul>
+            <ul>
+              <li>用户名：</li>
+              <li>{{ uData.shopperAccount }}</li>
+            </ul>
+            <ul>
+              <li>托收日期：</li>
+              <li>
+                <template v-if="uData.id && uData.collectionDates">
+                  <span>{{ uData.collectionDates }}</span>
+                </template>
+              </li>
+            </ul>
+            <ul>
+              <li>托收时间：</li>
+              <li>
+                <template v-if="uData.id && uData.collectionTime">
+                  <span>{{ uData.collectionTime }}</span>
+                </template>
+              </li>
+            </ul>
+            <ul>
+              <li>优先级：</li>
+              <li>{{ uData.priority }}</li>
+            </ul>
+            <ul>
+              <li>是否托收违约金：</li>
+              <li>{{ (OR[uData.isCollectPenal] && OR[uData.isCollectPenal].label) || '' }}</li>
+            </ul>
+            <div class="collection-org-footer">
+              <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
+                uData.id ? '修改' : '新建'
+              }}</el-button>
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="8">
+          <div class="bg-purple w-85">
+            <ul class="collection-org-header">
+              <li>金融联</li>
+              <li
+                >{{ bankData.isEnabledName }}
+                <el-switch
+                  v-model="bankData.isEnabled"
+                  class="ml-10"
+                  @change="handleSwitchChange(bankData)"
+                  :disabled="!bankData.id"
+                >
+                </el-switch
+              ></li>
+            </ul>
+            <ul>
+              <li>所在城市：</li>
+              <li>{{ bankData.bankCity }}</li>
+            </ul>
+            <ul>
+              <li>托收代码：</li>
+              <li>{{ bankData.collectionCode }}</li>
+            </ul>
+            <ul>
+              <li>银行代码：</li>
+              <li>{{ bankData.bankName }}</li>
+            </ul>
+            <ul>
+              <li>代办机构号：</li>
+              <li>{{ bankData.agentOrgNo }}</li>
+            </ul>
+            <ul>
+              <li>公司代码：</li>
+              <li>{{ bankData.shopperNo }}</li>
+            </ul>
+            <ul>
+              <li>公司名称：</li>
+              <li>{{ bankData.shopperName }}</li>
+            </ul>
+            <ul>
+              <li>托收日期：</li>
+              <li>
+                <template v-if="bankData.id && bankData.collectionDates">
+                  <span>{{ bankData.collectionDates }}</span>
+                </template>
+              </li>
+            </ul>
+            <ul>
+              <li>优先级：</li>
+              <li>{{ bankData.priority }}</li>
+            </ul>
+            <div class="collection-org-footer">
+              <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
+                bankData.id ? '编辑' : '新建'
+              }}</el-button>
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="8">
+          <div class="bg-purple w-85">
+            <ul class="collection-org-header">
+              <li>通联</li>
+              <li
+                >{{ TLData.isEnabledName }}
+                <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(TLData)" :disabled="!TLData.id">
+                </el-switch
+              ></li>
+            </ul>
+            <ul>
+              <li>商户名称：</li>
+              <li>{{ TLData.shopperName }}</li>
+            </ul>
+            <ul>
+              <li>商户号：</li>
+              <li>{{ TLData.shopperNo }}</li>
+            </ul>
+            <ul>
+              <li>用户名：</li>
+              <li>{{ TLData.shopperAccount }}</li>
+            </ul>
+            <ul>
+              <li>托收日期：</li>
+              <li>
+                <template v-if="TLData.id && TLData.collectionDates">
+                  <span>{{ TLData.collectionDates }}</span>
+                </template>
+              </li>
+            </ul>
+            <ul>
+              <li>托收时间：</li>
+              <li>
+                <template v-if="TLData.id && TLData.collectionTime">
+                  <span>{{ TLData.collectionTime }}</span>
+                </template>
+              </li>
+            </ul>
+            <ul>
+              <li>优先级：</li>
+              <li>{{ TLData.priority }}</li>
+            </ul>
+            <ul>
+              <li>是否托收违约金：</li>
+              <li>{{ (OR[TLData.isCollectPenal] && OR[TLData.isCollectPenal].label) || '' }}</li>
+            </ul>
+            <div class="collection-org-footer">
+              <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
+                TLData.id ? '编辑' : '新建'
+              }}</el-button>
+            </div>
+          </div>
+        </el-col>
+      </el-row>
     </div>
-    <el-row :gutter="15" v-loading="isLoading">
-      <el-col :span="8">
-        <div class="bg-purple">
-          <ul class="collection-org-header">
-            <li>广州银联</li>
-            <li
-              >{{ uData.isEnabledName
-              }}<el-switch v-model="uData.isEnabled" class="ml-10" @change="handleSwitchChange(uData)" :disabled="!uData.id">
-              </el-switch
-            ></li>
-          </ul>
-          <ul>
-            <li>子商户号：</li>
-            <li>{{ uData.shopperNo }}</li>
-          </ul>
-          <ul>
-            <li>商户名称：</li>
-            <li>{{ uData.shopperName }}</li>
-          </ul>
-          <ul>
-            <li>用户名：</li>
-            <li>{{ uData.shopperAccount }}</li>
-          </ul>
-          <ul>
-            <li>托收日期：</li>
-            <li>
-              <template v-if="uData.id && uData.collectionDates">
-                <span>{{ uData.collectionDates }}</span>
-              </template>
-            </li>
-          </ul>
-          <ul>
-            <li>托收时间：</li>
-            <li>
-              <template v-if="uData.id && uData.collectionTime">
-                <span>{{ uData.collectionTime }}</span>
-              </template>
-            </li>
-          </ul>
-          <ul>
-            <li>优先级：</li>
-            <li>{{ uData.priority }}</li>
-          </ul>
-          <ul>
-            <li>是否托收违约金：</li>
-            <li>{{ (OR[uData.isCollectPenal] && OR[uData.isCollectPenal].label) || '' }}</li>
-          </ul>
-          <div class="collection-org-footer">
-            <el-button type="primary" v-permission="'CREATE_GZYL'" @click="handleClick('org-edit')">{{
-              uData.id ? '修改' : '新建'
-            }}</el-button>
-          </div>
-        </div>
-      </el-col>
-      <el-col :span="8">
-        <div class="bg-purple w-85">
-          <ul class="collection-org-header">
-            <li>金融联</li>
-            <li
-              >{{ bankData.isEnabledName }}
-              <el-switch
-                v-model="bankData.isEnabled"
-                class="ml-10"
-                @change="handleSwitchChange(bankData)"
-                :disabled="!bankData.id"
-              >
-              </el-switch
-            ></li>
-          </ul>
-          <ul>
-            <li>所在城市：</li>
-            <li>{{ bankData.bankCity }}</li>
-          </ul>
-          <ul>
-            <li>托收代码：</li>
-            <li>{{ bankData.collectionCode }}</li>
-          </ul>
-          <ul>
-            <li>银行代码：</li>
-            <li>{{ bankData.bankName }}</li>
-          </ul>
-          <ul>
-            <li>代办机构号：</li>
-            <li>{{ bankData.agentOrgNo }}</li>
-          </ul>
-          <ul>
-            <li>公司代码：</li>
-            <li>{{ bankData.shopperNo }}</li>
-          </ul>
-          <ul>
-            <li>公司名称：</li>
-            <li>{{ bankData.shopperName }}</li>
-          </ul>
-          <ul>
-            <li>托收日期：</li>
-            <li>
-              <template v-if="bankData.id && bankData.collectionDates">
-                <span>{{ bankData.collectionDates }}</span>
-              </template>
-            </li>
-          </ul>
-          <ul>
-            <li>优先级：</li>
-            <li>{{ bankData.priority }}</li>
-          </ul>
-          <div class="collection-org-footer">
-            <el-button type="primary" v-permission="'CREATE_JRL'" @click="handleClick('bank-edit')">{{
-              bankData.id ? '编辑' : '新建'
-            }}</el-button>
-          </div>
-        </div>
-      </el-col>
-      <el-col :span="8">
-        <div class="bg-purple w-85">
-          <ul class="collection-org-header">
-            <li>通联</li>
-            <li
-              >{{ TLData.isEnabledName }}
-              <el-switch v-model="TLData.isEnabled" class="ml-10" @change="handleSwitchChange(TLData)" :disabled="!TLData.id">
-              </el-switch
-            ></li>
-          </ul>
-          <ul>
-            <li>商户名称：</li>
-            <li>{{ TLData.shopperName }}</li>
-          </ul>
-          <ul>
-            <li>商户号：</li>
-            <li>{{ TLData.shopperNo }}</li>
-          </ul>
-          <ul>
-            <li>用户名：</li>
-            <li>{{ TLData.shopperAccount }}</li>
-          </ul>
-          <ul>
-            <li>托收日期：</li>
-            <li>
-              <template v-if="TLData.id && TLData.collectionDates">
-                <span>{{ TLData.collectionDates }}</span>
-              </template>
-            </li>
-          </ul>
-          <ul>
-            <li>托收时间：</li>
-            <li>
-              <template v-if="TLData.id && TLData.collectionTime">
-                <span>{{ TLData.collectionTime }}</span>
-              </template>
-            </li>
-          </ul>
-          <ul>
-            <li>优先级：</li>
-            <li>{{ TLData.priority }}</li>
-          </ul>
-          <ul>
-            <li>是否托收违约金：</li>
-            <li>{{ (OR[TLData.isCollectPenal] && OR[TLData.isCollectPenal].label) || '' }}</li>
-          </ul>
-          <div class="collection-org-footer">
-            <el-button type="primary" v-permission="'CREATE_TL'" @click="handleClick('tl-edit')">{{
-              TLData.id ? '编辑' : '新建'
-            }}</el-button>
-          </div>
-        </div>
-      </el-col>
-    </el-row>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="{ ...uData }"></dialog-form>
     <dialog-form-bank
       v-if="dialogBankShow"
@@ -336,13 +344,13 @@
 
 <style lang="scss" scoped>
   .collection-org {
-    background: #fff;
-    padding: 15px;
-    font-size: 14px;
-    color: $--color-text-primary;
-    min-height: calc(100vh - 170px);
+    // background: #fff;
+    // padding: 15px;
+    // font-size: 14px;
+    // color: $--color-text-primary;
+    // min-height: calc(100vh - 170px);
     .search-form {
-      padding: 0px !important;
+      // padding: 0px !important;
     }
     .bg-purple {
       padding: 25px;

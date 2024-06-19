@@ -12,7 +12,6 @@ export const COLUMNS = [
   {
     label: '物业项目',
     prop: 'projectName',
-    width: 140,
     fixed: 'left',
     showOverflowTooltip: true,
   },
@@ -21,32 +20,27 @@ export const COLUMNS = [
     prop: 'publicArea',
     showOverflowTooltip: true,
     fixed: 'left',
-    width: 140,
   },
   {
     label: '楼栋单元',
     prop: 'buildingName',
     showOverflowTooltip: true,
     fixed: 'left',
-    width: 140,
   },
   {
     label: '房间号',
     prop: 'roomNo',
     fixed: 'left',
-    width: 140,
   },
   {
     label: '客户名称',
     prop: 'customerName',
     fixed: 'left',
-    width: 140,
   },
   {
     label: '收费项',
     prop: 'productName',
     showOverflowTooltip: true,
-    width: 140,
   },
   {
     label: '上期读数',
@@ -54,15 +48,19 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.priorPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'PRIOR')}>
-          {row.show ? (
-            <el-table data={row.table} class="table" max-height="300">
-              <el-table-column property="createBy" label="修改账号" />
-              <el-table-column property="createTime" label="修改时间" width="180" />
-              <el-table-column property="priorReadingBefore" label="修改前值" />
-              <el-table-column property="priorReadingAfter" label="修改后值" />
-            </el-table>
-          ) : null}
+        <el-popover
+          placement="bottom"
+          width="500"
+          trigger="hover"
+          open-delay={400}
+          on-show={() => vm.getReadingDetail(row, 'PRIOR')}
+        >
+          <el-table data={row.table} class="table" max-height="300">
+            <el-table-column property="createBy" label="修改账号" />
+            <el-table-column property="createTime" label="修改时间" width="180" />
+            <el-table-column property="priorReadingBefore" label="修改前值" />
+            <el-table-column property="priorReadingAfter" label="修改后值" />
+          </el-table>
           <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
             {row.priorPeriodReading}
             <i name="text" class="el-icon-tickets el-icon--right"></i>
@@ -78,15 +76,19 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     render: (h, { row }) =>
       `${row.currentPeriodReading}` ? (
-        <el-popover placement="bottom" width="500" trigger="hover" open-delay={400} on-show={() => vm.getReadingDetail(row, 'CURRENT')}>
-          {row.show ? (
-            <el-table data={row.table} class="table" max-height="300">
-              <el-table-column property="createBy" label="修改账号" />
-              <el-table-column property="createTime" label="修改时间" width="180" />
-              <el-table-column property="currentReadingBefore" label="修改前值" />
-              <el-table-column property="currentReadingAfter" label="修改后值" />
-            </el-table>
-          ) : null}
+        <el-popover
+          placement="bottom"
+          width="500"
+          trigger="hover"
+          open-delay={400}
+          on-show={() => vm.getReadingDetail(row, 'CURRENT')}
+        >
+          <el-table data={row.table} class="table" max-height="300">
+            <el-table-column property="createBy" label="修改账号" />
+            <el-table-column property="createTime" label="修改时间" width="180" />
+            <el-table-column property="currentReadingBefore" label="修改前值" />
+            <el-table-column property="currentReadingAfter" label="修改后值" />
+          </el-table>
           <el-button slot="reference" type="text" style={{ color: '#5D5F64' }}>
             {row.currentPeriodReading}
             <i name="text" class="el-icon-tickets el-icon--right"></i>
@@ -148,19 +150,16 @@ export const COLUMNS = [
     label: '抄表来源',
     prop: 'readingSourceText',
     showOverflowTooltip: true,
-    minWidth: 140,
   },
   {
     label: '抄表时间',
     prop: 'readingTime',
-    showOverflowTooltip: true,
-    width: 180,
+    minWidth: 100,
   },
   {
     label: '抄表人',
     prop: 'readingBy',
     showOverflowTooltip: true,
-    width: 100,
   },
   {
     label: '操作',

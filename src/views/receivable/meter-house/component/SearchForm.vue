@@ -1,17 +1,15 @@
 <template>
   <!-- TODO: 场景特殊，后续再考虑优化为使用 search-form-prefix -->
-  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)">
+  <search-layout :data="fieldAllList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeList"
-      :btnList="formData.btnList"
       @handleEvent="handleEvent"
-      @handleClick="handleClick"
       inline
-      label-width="80px"
+      label-width="initial"
     >
     </elm-form>
   </search-layout>
@@ -79,6 +77,8 @@
             value: 'value',
           },
           el: {
+            placeholder: '请选择',
+            style: { width: '120px' },
             clearable: true,
           },
         },

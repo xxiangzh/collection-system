@@ -4,10 +4,10 @@ import { unifiedURI } from '@/configs/baseUrl';
 import sApi from '@/api/user';
 import { SET_USER_DATA, SET_ACCESS_TOKEN } from '../mutation-types/user';
 
-const state = () => ({
+const state = {
   userData: {},
   token: getToken(),
-});
+};
 
 const getters = {};
 

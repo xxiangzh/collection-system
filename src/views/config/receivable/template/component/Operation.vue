@@ -8,9 +8,36 @@
 -->
 <template>
   <div class="operate-button">
+    <elm-buttons
+      :groupOptions="{}"
+      :buttons="[
+        {
+          name: '新建',
+          type: 'primary',
+          icon: 'el-icon-plus',
+          permission: 'CREATE',
+          click: () => {
+            $emit('action', 'create');
+          },
+        },
+        {
+          name: 'Logo管理',
+          type: 'primary',
+          permission: 'LOGO_MANAGE',
+          click: () => {
+            $emit('action', 'logoManage');
+          },
+        },
+      ]"
+    >
+    </elm-buttons>
+  </div>
+  <!--
+<div class="operate-button">
     <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$emit('action', 'create')">新建</el-button>
     <el-button type="primary" v-permission="'LOGO_MANAGE'" @click="$emit('action', 'logoManage')">Logo管理</el-button>
   </div>
+-->
 </template>
 
 <script>

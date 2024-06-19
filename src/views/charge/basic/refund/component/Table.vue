@@ -5,7 +5,7 @@
       应收调整数量 <span>{{ total }}</span> 条， 应收调整金额<span> {{ statistData.totalAdjustAmount }}</span>
       元
     </div>
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"

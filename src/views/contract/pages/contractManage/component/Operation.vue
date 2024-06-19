@@ -1,6 +1,6 @@
 <template>
   <div class="operate-button">
-    <el-tabs v-model="curTab" type="card" @tab-click="tabClick">
+    <el-tabs v-model="curTab" class="tabs-line" @tab-click="tabClick">
       <el-tab-pane
         v-for="({ contractStatusText, contractStatus, total }, index) in statistData"
         :key="index"
@@ -13,8 +13,31 @@
       </el-tab-pane>
     </el-tabs>
 
-    <div style="margin-bottom: 10px">
-      <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
+    <div class="mt-15 mb-15">
+      <elm-buttons
+        :groupOptions="{}"
+        :buttons="[
+          {
+            name: '新建',
+            type: 'primary',
+            icon: 'el-icon-plus',
+            permission: 'CREATE',
+            click: () => {
+              $router.push(`${$route.path}/detail/add`);
+            },
+          },
+          {
+            name: '下载合同模板',
+            click: () => {
+              exportTemplate();
+            },
+            permission: 'DOWNLOAD_CONTRACT',
+            group: 'download',
+          },
+          { name: '导入', permission: 'IMPORT_CONTRACT', group: 'upload', click: ({ file }) => handleUpload({ file }) },
+        ]"
+      ></elm-buttons>
+      <!-- <el-button type="primary" icon="el-icon-plus" v-permission="'CREATE'" @click="$router.push(`${$route.path}/detail/add`)"
         >新建</el-button
       >
       <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_CONTRACT'">下载合同模板</el-button>
@@ -25,7 +48,7 @@
         :show-file-list="false"
       >
         <el-button v-permission="'IMPORT_CONTRACT'">导入</el-button>
-      </el-upload>
+      </el-upload> -->
     </div>
   </div>
 </template>
@@ -98,6 +121,15 @@
         }
       },
     },
+    activated() {
+      if (this.statistData.length > 0 && this.statistData.find((v) => v.contractStatus === this.curTab)) {
+        this.$router.replace({
+          query: {
+            contractStatus: this.curTab,
+          },
+        });
+      }
+    },
     methods: {
       ...mapActions('statistics', ['getStatisticData']),
       ...mapActions('table', ['getTableData']),
@@ -138,12 +170,6 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-tabs__item {
-    background: #f3f6fb;
-    &.is-active {
-      background: #fff;
-    }
-  }
   .tabTotalCount {
     padding: 3px 6px;
     margin-left: 4px;

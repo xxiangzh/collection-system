@@ -5,7 +5,7 @@
         <svg-icon name="warning"></svg-icon>
         合同审核 <span>{{ total || 0 }}</span> 条
       </div> -->
-      <elm-table
+      <elm-vxe-table
         border
         @pageChange="getTableData"
         :columns="columns"
@@ -26,7 +26,7 @@
       width="1000px"
       :visible.sync="dialogData.dialogVisible"
     >
-      <elm-table
+      <elm-vxe-table
         border
         max-height="400"
         :columns="dialogData.columns"

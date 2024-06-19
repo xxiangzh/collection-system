@@ -7,7 +7,7 @@
  * @FilePath: \collection-system\src\views\receivable\falsify\customer\component\SearchForm.vue
 -->
 <template>
-  <search-layout>
+  <search-layout :data="formData.fieldList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
     <div class="search-form">
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -16,9 +16,8 @@
         :rules="formData.rules"
         :list-type-info="listTypeInfo"
         :btnList="formData.btnList"
-        @handleClick="handleClick"
         inline
-        label-width="80px"
+        label-width="initial"
       >
       </elm-form>
     </div>

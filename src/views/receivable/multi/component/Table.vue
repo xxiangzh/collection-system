@@ -1,5 +1,5 @@
 <template>
-  <elm-table
+  <elm-vxe-table
     border
     @pageChange="getTableData"
     :columns="columns"
@@ -45,8 +45,6 @@
           {
             label: '合同名称',
             prop: 'contractName',
-            width: 200,
-            showOverflowTooltip: true,
             render: (h, { row, column }) => (
               <el-button
                 type="text"
@@ -64,23 +62,18 @@
           {
             label: '合同编号',
             prop: 'contractNo',
-            showOverflowTooltip: true,
-            width: 200,
+            minWidth: 160,
           },
           {
             label: '物业信息',
             prop: 'spaceInfo',
-            showOverflowTooltip: true,
-            width: 200,
           },
           {
             label: '客户名称',
-            showOverflowTooltip: true,
-            width: 200,
             prop: 'renterName',
             render: (h, { row }) => {
               return (
-                <el-popover placement="right" width="400" trigger="click">
+                <el-popover placement="right" width="400" trigger="hover" open-delay={400}>
                   <el-table data={[row]}>
                     <el-table-column property="renterMobile" label="联系电话" />
                     <el-table-column property="address" label="联系地址" />
@@ -96,7 +89,6 @@
           {
             label: '合同状态',
             prop: 'contractStatusText',
-            showOverflowTooltip: true,
             render: (h, { row }) => {
               switch (row.contractStatus) {
                 case 'NEW':
@@ -120,17 +112,14 @@
           {
             label: '应收总额',
             prop: 'totalPayableAmount',
-            showOverflowTooltip: true,
           },
           {
             label: '实收总额',
             prop: 'totalPaidAmount',
-            showOverflowTooltip: true,
           },
           {
             label: '预收余额',
             prop: 'advanceBalanceAmount',
-            showOverflowTooltip: true,
             render: (h, { row }) => (
               <el-button
                 class={Number(row.advanceBalanceAmount) === 0 ? 'normal-color' : ''}
@@ -144,7 +133,6 @@
           {
             label: '未收合计',
             prop: 'totalPendingAmount',
-            showOverflowTooltip: true,
             render: (h, { row }) => (
               <span class={Number(row.totalPendingAmount) !== 0 ? 'waring-color' : 'normal-color'}>{row.totalPendingAmount}</span>
             ),

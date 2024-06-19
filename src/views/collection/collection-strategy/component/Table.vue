@@ -5,7 +5,7 @@
       已启用的催收策略 <span>{{ statistData.enabledCount }}</span> 条，已禁用的催收策略
       <span>{{ statistData.disabledCount }}</span> 条，未启用的催收策略 <span>{{ statistData.noneCount }}</span> 条
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       max-height="600"
@@ -50,7 +50,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 280,
+            width: 260,
             prop: 'name',
             fixed: 'right',
             render: (h, { row, $index }) => {
