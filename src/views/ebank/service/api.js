@@ -9,6 +9,7 @@ const urls = {
   getSerialNo: '/bop-id-generator/serial/get/SERIAL_NO/1',
   payRequest: `${oms}/pay/request`,
   getListTenant: `${portal}/open/login/listTenant`,
+  getOwnerListTenant: `${portal}/open/login/ownerListTenant`,
   switchTenant: `${portal}/open/login/switchTenant`,
   projectListByCurrentOwner: `${core}/org/project/listByCurrentOwner`,
   buildingsListByCurrent: `${core}/spc/building/listByCurrentOwner`,

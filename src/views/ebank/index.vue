@@ -154,9 +154,18 @@
       ...mapState('user', ['userData']),
     },
     async created() {
-      const { data: tenantList } = await Api.fetch({}, 'getListTenant');
+      const { data: tenantList } = await Api.fetch({}, 'getOwnerListTenant');
       this.listTypeInfo.tenantList = tenantList;
-      this.formData.data.tenantId = this.userData.tenantId;
+      const tenant = tenantList.find(({ id }) => id === this.userData.tenantId);
+      if (tenant) {
+        this.formData.data.tenantId = tenant.id;
+      } else {
+        const tenantId = tenantList[0]?.id;
+        if (tenantId != null) {
+          this.formData.data.tenantId = tenantId;
+          await this.switchTenant();
+        }
+      }
       await this.getProjectList();
     },
     methods: {
@@ -166,7 +175,6 @@
           data: { token },
         } = await Api.fetch({ account: this.userData.account, tenantId: this.formData.data.tenantId }, 'switchTenant');
         setToken(token);
-        await this.getProjectList();
       },
       async getProjectList() {
         const { data: projectList } = await Api.fetch({}, 'projectListByCurrentOwner');
@@ -271,7 +279,8 @@
       async handleEvent(ev) {
         switch (ev) {
           case 'tenantId':
-            this.switchTenant();
+            await this.switchTenant();
+            await this.getProjectList();
             break;
           case 'projectId':
             await this.getBuildingsList();
