@@ -31,6 +31,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogModify from './component/DialogModify.vue';
   import DialogNewType from './component/DialogNewType.vue';
+  import { deleteChildRow } from './service/interactors.js';
 
   export default {
     components: {
@@ -86,6 +87,10 @@
             console.log(row, 'row');
             this.rowData = { ...row, isEdit: true };
             this.modifyDialogShow = true;
+            break;
+          case 'childDelete':
+            await deleteChildRow(row);
+            // await this.$store.dispatch(`table/getTableData`);
             break;
           default:
             break;

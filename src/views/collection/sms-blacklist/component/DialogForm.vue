@@ -231,6 +231,7 @@
                 fullName: '',
               };
             }
+            this.$findItem(this.formData.fieldList, 'mobile').required = !val;
             break;
           default:
             break;
