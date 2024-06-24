@@ -1,6 +1,6 @@
 <template>
   <div class="flex-between" style="width: 100%">
-    <div style="display: flex; column-gap: 10px">
+    <div style="display: flex; column-gap: 10px" v-if="leftButtons.length">
       <button-item v-for="item in leftButtons" :key="item.name" :item="item"></button-item>
     </div>
 
