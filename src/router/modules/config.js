@@ -241,16 +241,16 @@ export default [
           type: 'horizontal',
         },
         children: [
-          // {
-          //   path: '/config/charge/charge-set',
-          //   component: () => import('@/views/config/charge/charge-set/index.vue'),
-          //   meta: {
-          //     title: '收费设置',
-          //     typeName: 'config-charge-set',
-          //     activeMenu: '/config/charge',
-          //     isHiddenTitle: true,
-          //   },
-          // },
+          {
+            path: '/config/charge/charge-set',
+            component: () => import('@/views/config/charge/charge-set/index.vue'),
+            meta: {
+              title: '收费设置',
+              typeName: 'config-charge-set',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
+            },
+          },
           {
             path: '/config/charge/charge-schedule',
             component: () => import('@/views/config/charge/charge-schedule/index.vue'),
