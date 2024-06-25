@@ -1,7 +1,9 @@
 import { Loading, Notification, MessageBox } from 'element-ui';
 import router from '@/router';
 import store from '@/store';
+// import { SET_SEARCH_KEYS } from '@/store/mutation-types/common.js';
 import { setToken, setSystemId } from '@/utils/auth';
+// import { clearPending } from '@/utils/pending';
 import defaultSettings from '@/configs/defaultSettings.js';
 import { getVersion } from '@/api/version.js';
 
