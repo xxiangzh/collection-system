@@ -32,7 +32,7 @@
       </el-row>
     </el-form>
     <div style="text-align: center; margin: 15px 0 -15px 0" v-if="formData.data.contractStatus !== 'APPROVED'">
-      <el-button type="primary" @click="feeSave">提交</el-button>
+      <el-button type="primary" @click="feeSave" v-if="isShowSubmit">提交</el-button>
       <el-button @click="reset">重置</el-button>
     </div>
   </div>
@@ -179,6 +179,14 @@
           },
         ],
       };
+    },
+    computed: {
+      isShowSubmit() {
+        const { path, params } = this.$router.currentRoute;
+        const btnArr =
+          this.$store.state.menu?.buttonData?.[params?.id ? path.replace(`${params.id}`, ':id') : path]?.button || [];
+        return btnArr.includes('SUBMIT');
+      },
     },
     watch: {
       'formData.data.previews': {
