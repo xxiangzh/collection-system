@@ -1,5 +1,10 @@
 <template>
-  <search-form-prefix :field-list="formData.fieldList" :list-type-info="listTypeInfo" :data="formData.data" />
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="listTypeInfo"
+    :data="formData.data"
+    @handleEvent="handleEvent"
+  />
 </template>
 
 <script>
@@ -145,6 +150,19 @@
                 clearable: true,
               },
             },
+            {
+              label: '生成时间',
+              value: 'createTime',
+              type: 'date',
+              hidden: true,
+              event: 'createTime',
+              el: {
+                clearable: true,
+                type: 'daterange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
+              },
+            },
           ],
         },
       };
@@ -160,6 +178,17 @@
       ...mapActions('selects', ['getSelectData']),
       getFormData() {
         return this.formData.data;
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'createTime':
+            const [createTimeStart, createTimeEnd] = val || [];
+            this.$set(this.formData.data, 'createTimeStart', createTimeStart);
+            this.$set(this.formData.data, 'createTimeEnd', createTimeEnd);
+            break;
+          default:
+            break;
+        }
       },
     },
   };

@@ -7,14 +7,20 @@
     :initProjectList="true"
     :initProjectId="true"
     :initSearch="false"
+    :listTypeInfo="listTypeInfo"
   />
 </template>
 
 <script>
+  import { OR } from '@/enums/commonEnum';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
+        listTypeInfo: {
+          orList: OR,
+        },
         formData: {
           data: {
             name: '',
@@ -39,6 +45,19 @@
               },
               el: {
                 filterable: true,
+              },
+            },
+            {
+              label: '是否启用',
+              value: 'isEnable',
+              type: 'select',
+              list: 'orList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],
