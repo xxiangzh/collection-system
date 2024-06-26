@@ -75,6 +75,7 @@ const exportUrls = Object.assign(
       'config-payment-methods': 'config/charge/org/custom/exportList',
       'config-collection-org': 'config/collection/config/exportCollectionContractList',
       'receivable-status': 'monitor/export',
+      'receivable-adjust': 'receivable/adjust/export/records',
     },
     base
   ),
