@@ -20,6 +20,14 @@
             handleAction('add');
           },
         },
+        {
+          name: '收费项配置',
+          type: 'primary',
+          click: () => {
+            handleCategorySporadicConfig();
+          },
+          show: hasMenuPermission(categorySporadicConfigRoute.path),
+        },
         { name: '下载模板', click: () => exportTemplate(), permission: 'DOWNLOAD', group: 'download' },
         { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleUpload({ file }) },
         {
@@ -67,9 +75,23 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import CategorySporadicConfigIndex from '@/views/config/category/sporadic-config/index.vue';
+  import { createStore } from '@/store';
+  import { hasMenuPermission } from '@/directives/button.js';
 
   export default {
     name: 'Operation',
+    data() {
+      return {
+        hasMenuPermission,
+        categorySporadicConfigRoute: {
+          path: '/config/category/sporadic-config',
+          meta: {
+            typeName: 'config-sporadic-config-category',
+          },
+        },
+      };
+    },
     methods: {
       ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       // 处理按钮的事件
@@ -79,6 +101,19 @@
       async handleUpload(...rest) {
         await this.upload(...rest);
         this.$store.dispatch(`table/getTableData`);
+      },
+      handleCategorySporadicConfig() {
+        this.$showDialog(
+          CategorySporadicConfigIndex,
+          {
+            title: '零星收费项配置',
+            width: '95%',
+            minHeight: 788,
+          },
+          {
+            useStore: createStore(this.categorySporadicConfigRoute),
+          }
+        );
       },
     },
   };

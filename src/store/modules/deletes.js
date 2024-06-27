@@ -32,7 +32,7 @@ const actions = {
       table: { total },
       common: { tableQuery },
     } = rootState;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const refresh = payload?.refresh ?? true;
     return new Promise(async (resolve, reject) => {
       try {

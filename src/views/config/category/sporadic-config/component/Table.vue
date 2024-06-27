@@ -20,7 +20,6 @@
       :load="load"
       @expand-change="handleExpandChange"
     />
-    <div style="height: 540px" v-if="isLoading"></div>
   </div>
 </template>
 

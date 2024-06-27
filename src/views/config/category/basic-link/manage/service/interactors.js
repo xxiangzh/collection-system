@@ -1,4 +1,4 @@
-import { Message, Loading } from 'element-ui';
+import { Message, Loading, MessageBox } from 'element-ui';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
@@ -68,5 +68,41 @@ export async function batchManage(params, isBatch) {
       loading.close();
       reject(error);
     }
+  });
+}
+
+export async function batchCancel(params) {
+  if (!params.productMapperDTOS.length) {
+    Message.error('请选择要取消的收费项!');
+    throw new Error('要取消的收费项不能为空');
+  }
+  return new Promise(async (resolve, reject) => {
+    MessageBox.confirm(`是否确认取消关联`, '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      customClass: 'danger-msg',
+      center: true,
+    })
+      .then(async () => {
+        const loading = Loading.service({ fullscreen: true });
+        try {
+          await Api.baseApi(
+            {
+              ...params,
+              projectId: useProject().projectId,
+            },
+            'batchCancel'
+          );
+          Message.success('批量取消关联成功');
+          loading.close();
+          resolve(true);
+        } catch (error) {
+          loading.close();
+          reject(error);
+        }
+      })
+      .catch((error) => {
+        reject(error);
+      });
   });
 }

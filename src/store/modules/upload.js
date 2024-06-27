@@ -21,11 +21,11 @@ const actions = {
    * @file 文件
    * @typeName 必传，表示是哪个类型的列表
    */
-  async upload(_, payload) {
+  async upload({ rootState }, payload) {
     const { file, ...rest } = payload;
     const { configParams } = rest;
     delete rest.configParams;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     delete rest?.typeName;
     const formData = new FormData();
     formData.append('file', file);
@@ -82,9 +82,9 @@ const actions = {
    * @params 参数
    * @typeName 必传，表示是哪个类型的列表
    */
-  async exportFile(_, payload) {
-    const { keywords } = _.rootState.common;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+  async exportFile({ rootState }, payload) {
+    const { keywords } = rootState.common;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const loadingInstance = Loading.service({
       fullscreen: true,
       text: EXPORT_TEXT,
@@ -109,12 +109,11 @@ const actions = {
    * 导出文件模板
    * @typeName 必传，表示是哪个类型的列表
    */
-  async exportTemplate(_, payload) {
+  async exportTemplate({ rootState }, payload) {
     return new Promise(async (resolve, reject) => {
       console.log(payload, 'payload');
-      console.log(_, '_');
-      const { keywords } = _.rootState.common;
-      const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+      const { keywords } = rootState.common;
+      const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
       delete payload?.typeName;
       const loadingInstance = Loading.service({
         fullscreen: true,

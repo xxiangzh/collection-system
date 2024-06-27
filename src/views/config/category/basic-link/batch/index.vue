@@ -1,20 +1,20 @@
 <template>
-  <div class="charge-link-batch" style="padding-top: 16px">
-    <el-tabs v-model="active" class="tabs-card" type="card">
-      <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house" :disabled="loadingLeft"></el-tab-pane>
-      <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport" :disabled="loadingLeft"></el-tab-pane>
-      <el-tab-pane :label="isCancel ? '取消关联公区' : '关联公区'" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
-    </el-tabs>
-    <el-row type="flex" :gutter="45">
-      <el-col class="batch-left">
-        <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
-        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区：</div>
-        <div class="flex-between pt-15 pb-15" v-else>
-          <div>请选择客户群：</div>
-          <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
-            <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
-            <el-tab-pane label="房间号" name="room"></el-tab-pane>
-          </el-tabs>
+  <div class="charge-link-batch">
+    <el-row type="flex">
+      <el-col class="batch-left" style="padding: 15px; background: #fafafa">
+        <el-tabs v-model="active" class="tabs-line">
+          <el-tab-pane :label="isCancel ? '取消关联房屋' : '关联房屋'" name="house" :disabled="loadingLeft"></el-tab-pane>
+          <el-tab-pane :label="isCancel ? '取消关联车位' : '关联车位'" name="carport" :disabled="loadingLeft"></el-tab-pane>
+          <el-tab-pane :label="isCancel ? '取消关联公区' : '关联公区'" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
+        </el-tabs>
+        <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位</div>
+        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区</div>
+        <div class="flex-between pt-20 pb-15" v-else>
+          <div>请选择客户群</div>
+          <el-radio-group v-model="active2">
+            <el-radio label="building">楼栋单元</el-radio>
+            <el-radio label="room">房间号</el-radio>
+          </el-radio-group>
         </div>
         <div v-if="pageType === 'room'">
           <search-form @search="handleSearch" :isCancel="isCancel"></search-form>
@@ -46,10 +46,9 @@
           <el-button type="text" @click="handleClear">清空</el-button>
         </div>
       </el-col>
-      <el-col :style="{ flex: 1, width: '100px' }">
-        <div class="flex-between pt-15 pb-15">
+      <el-col :style="{ flex: 1, width: '100px' }" style="padding-left: 15px">
+        <div class="flex-between pb-15">
           <div v-if="isCancel">请选择要取消关联的收费项：</div>
-          <div v-else>请选择收费项：</div>
           <div class="batch-des" v-if="isCancel"
             ><span>*</span>注 ：以下列表会显示所选{{ pageType === 'publicArea' ? '公区' : '楼栋或房号' }}已关联的全部收费类别</div
           >
@@ -68,10 +67,10 @@
           row-key="productId"
       /></el-col>
     </el-row>
-    <div class="foot-operation">
+    <CommonDialogFooter ref="dialogFooter">
       <el-button type="primary" @click="handleClick('save')">保存</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
-    </div>
+    </CommonDialogFooter>
     <DialogProducts
       v-if="dialogShow"
       v-model="dialogShow"
@@ -347,7 +346,7 @@
             ...this.params,
             isCancel: this.isCancel,
           },
-          this.$route.meta.typeName
+          this.$store.state.useRoute.meta.typeName ?? this.$route.meta.typeName
         );
         this.total = total || 0;
         this.tableData = records;
@@ -468,10 +467,11 @@
             // }
 
             await relation(this.isCancel, this.query, this.pageType);
-            this.$router.push({ path: '/config/category/basic-link' });
+            this.handleClick('cancel');
             break;
           case 'cancel':
-            this.$router.push({ path: '/config/category/basic-link' });
+            // this.$router.push({ path: '/config/category/basic-link' });
+            this.$refs.dialogFooter.handleClose();
             break;
           default:
             break;
@@ -484,7 +484,7 @@
 <style lang="scss" scoped>
   ::v-deep.charge-link-batch {
     background: #fff;
-    padding: 0 15px;
+    // padding: 0 15px;
     color: $--color-text-primary;
     .delete-icon .el-button--text {
       color: #ea525a;

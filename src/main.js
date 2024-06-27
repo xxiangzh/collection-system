@@ -32,6 +32,8 @@ import directivesEnum from './enums/directivesEnum.js';
 // 全局路由拦截器
 import '@/router/beforeEach.global';
 import RouterkeepAlive from './plugins/keep-alive';
+import CommonDialog from './plugins/CommonDialog/main.vue';
+import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
@@ -47,6 +49,22 @@ Vue.prototype.getPermissionBtn = directive.getPermissionBtn;
 Vue.prototype.TableHandleMore = TableHandleMore;
 Vue.prototype.$findItem = function (data, key) {
   return data.find((item) => item.value === key);
+};
+Vue.component('CommonDialogFooter', CommonDialogFooter);
+Vue.prototype.$showDialog = function (contentComponent, props, options) {
+  const vm = new (Vue.extend(CommonDialog))({
+    router,
+    store,
+    propsData: {
+      ...props,
+    },
+    data: {
+      contentComponent,
+    },
+    ...options,
+  });
+  vm.$mount();
+  return vm;
 };
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;

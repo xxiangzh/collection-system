@@ -25,9 +25,9 @@ const getters = {};
  * @text 自定义提示文本
  */
 const actions = {
-  async saveData({ dispatch }, payload, text = ADD_TEXT) {
+  async saveData({ dispatch, rootState }, payload, text = ADD_TEXT) {
     const { params, configParams } = payload;
-    const typeName = payload?.typeName ?? router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName ?? rootState.useRoute?.meta?.typeName ?? router.currentRoute.meta?.typeName;
     const TEXT = payload?.text || text;
     const immediateUpdate = payload?.immediate ?? true;
     return new Promise(async (resolve, reject) => {
