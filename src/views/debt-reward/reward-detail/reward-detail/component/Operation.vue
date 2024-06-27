@@ -19,6 +19,37 @@
           },
           permission: 'DEPOSIT_MANUALLY',
         },
+        {
+          name: '分润明细成本扣款',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'costDeduct');
+          },
+          permission: 'COST_DEDUCT',
+        },
+        {
+          name: '成本扣款下载模板',
+          click: () => {
+            exportTemplate({
+              configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+              typeName: 'reward-detail-costDeduct',
+            });
+          },
+          permission: 'DOWNLOAD_COST_DEDUCT',
+          group: 'download',
+        },
+        { name: '导入成本扣款', permission: 'IMPORT_COST_DEDUCT', group: 'upload', click: handleUpload },
+        {
+          name: '导出待提现数据',
+          click: () => {
+            exportFile({
+              configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+              typeName: 'reward-detail-waitEntry',
+            });
+          },
+          permission: 'EXPORT_WAIT_ENTRY',
+          group: 'export',
+        },
       ]"
     >
     </elm-buttons>
@@ -27,16 +58,30 @@
 <div class="operate-button">
     <el-button type="primary" @click="exportFile()" v-permission="'EXPORT'">导出文件</el-button>
     <el-button type="primary" @click="$emit('action', 'depositManually')" v-permission="'DEPOSIT_MANUALLY'">手动划拨</el-button>
-     <el-button @click="exportTemplate()" v-permission="'DOWNLOAD_PM'">下载负责人模板</el-button>
-    <el-upload
-      action="#"
-      style="margin: 0 10px"
-      :http-request="({ file }) => upload({ file, typeName: 'reward-detail-pm' })"
-      :show-file-list="false"
+    <el-button type="primary" @click="$emit('action', 'costDeduct')" v-permission="'COST_DEDUCT'">分润明细成本扣款</el-button>
+    <el-button
+      @click="
+        exportTemplate({
+          configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+          typeName: 'reward-detail-costDeduct',
+        })
+      "
+      v-permission="'DOWNLOAD_COST_DEDUCT'"
+      >成本扣款下载模板</el-button
     >
-      <el-button v-permission="'IMPORT_PM'">导入负责人</el-button>
+    <el-upload action="#" style="margin: 0 10px" :http-request="handleUpload" :show-file-list="false">
+      <el-button v-permission="'IMPORT_COST_DEDUCT'">导入成本扣款</el-button>
     </el-upload>
-    <el-button @click="exportFile({ typeName: 'reward-detail-pm' })" v-permission="'EXPORT_PM'">导出负责人</el-button> 
+    <el-button
+      @click="
+        exportFile({
+          configParams: { params: { projectId: $store.state.common.keywords.projectId } },
+          typeName: 'reward-detail-waitEntry',
+        })
+      "
+      v-permission="'EXPORT_WAIT_ENTRY'"
+      >导出待提现数据</el-button
+    >
   </div>
 -->
 </template>
@@ -48,6 +93,10 @@
     name: 'Operation',
     methods: {
       ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
+      async handleUpload({ file }) {
+        await this.upload({ file, projectId: this.$store.state.common.keywords.projectId, typeName: 'reward-detail-costDeduct' });
+        this.$store.dispatch(`table/getTableData`);
+      },
     },
   };
 </script>

@@ -119,6 +119,13 @@ server.interceptors.response.use(
         } else {
           switch (res.errorCode) {
             case 512345:
+              if (window.location.href.includes('ebank/index')) {
+                removeToken();
+                window.location.replace(
+                  `${unifiedURI()}#/owner-login?redirect=${window.encodeURIComponent(window.location.href)}`
+                );
+                return;
+              }
               await MessageBox.confirm('登录已失效, 点击确定跳转登录页', '提示', {
                 confirmButtonText: '确定',
                 cancelButtonText: '取消',

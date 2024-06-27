@@ -10,6 +10,7 @@ import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
+import trade from './modules/trade';
 import payment from './modules/payment';
 
 const defineProperty = Object.defineProperty;
@@ -56,6 +57,7 @@ const defaultRoute = {
     ...config,
     ...report,
     ...collection,
+    ...trade,
     ...errorPage,
     ...debtReward,
     ...payment,
@@ -90,6 +92,15 @@ const routes = [
         },
       },
     ],
+  },
+  {
+    name: 'ebank',
+    path: '/ebank/index',
+    component: () => import('@/views/ebank/index.vue'),
+    meta: {
+      isHidden: true,
+      title: '网银支付',
+    },
   },
   {
     path: '*',

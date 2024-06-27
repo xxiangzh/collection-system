@@ -31,7 +31,7 @@ export const COLUMNS = [
     },
   },
   {
-    label: '收款类型',
+    label: '业务类型',
     prop: 'businessText',
     showOverflowTooltip: true,
   },

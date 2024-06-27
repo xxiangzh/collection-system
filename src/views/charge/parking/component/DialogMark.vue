@@ -99,7 +99,7 @@
               type: 'input',
             },
             {
-              label: '缴费类型:',
+              label: '业务类型:',
               value: 'chargeChannelText',
               type: 'input',
             },

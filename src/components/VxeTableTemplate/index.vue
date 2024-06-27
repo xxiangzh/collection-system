@@ -19,6 +19,7 @@
       show-overflow="tooltip"
       show-footer-overflow="tooltip"
       :radio-config="radioConfig"
+      :tooltip-config="tooltipConfig"
       @radio-change="$emit('radioChange', $event)"
     >
       <slot name="top"></slot>
@@ -122,6 +123,7 @@
         default: 'total, sizes, prev, pager, next, jumper',
       },
       radioConfig: Object,
+      tooltipConfig: Object,
     },
     components: {
       VxeTableColumn,

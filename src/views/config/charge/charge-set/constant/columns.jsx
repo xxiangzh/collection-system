@@ -11,6 +11,12 @@ export const COLUMNS = [
     prop: 'accountName',
   },
   {
+    label: '收费类型',
+    prop: 'chargeBusinessTypesText',
+    minWidth: 200,
+    showOverflowTooltip: true,
+  },
+  {
     label: '资金管理方式',
     prop: 'shareMoneyMethodText',
   },

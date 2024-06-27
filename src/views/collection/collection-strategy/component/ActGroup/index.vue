@@ -34,6 +34,7 @@
     notGenMonthsAfterGen: null,
     notGenMonthsAfterExpress: null,
     deadlineHour: '',
+    taskEndTime: '', // 执行结束日期
   });
 
   export default {
@@ -96,6 +97,7 @@
         this.listTypeInfo.conditionList = await useDictionary('CLTCD');
         this.listTypeInfo.compareList = await useDictionary('CDOPT');
         this.listTypeInfo.cycleList = await useDictionary('BHCCPD');
+        delete this.listTypeInfo.cycleList.QUATER;
         this.listTypeInfo.collectionActionList = await this.getSelectData({
           apiName: 'collectionActionList',
           format: false,

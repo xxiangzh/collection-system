@@ -72,6 +72,17 @@ const actions = {
             };
           });
         }
+        if (apiName === 'feeCategoriesProducts') {
+          formatData = (function cn(arr) {
+            return arr?.map((item) => {
+              return {
+                ...item,
+                codeName: item.categoryId ? `${item.code ? `(${item.code}) ` : ''}${item.name}` : item.name,
+                products: cn(item.products),
+              };
+            });
+          })(data);
+        }
         formatData = format ? formatObj(formatData, alias, keepRest) : formatData;
 
         if (selectConfig[apiName]) {

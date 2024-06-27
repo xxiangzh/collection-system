@@ -14,7 +14,7 @@
       :data="tableData"
       :total="total"
       :highlight-current-row="false"
-      :row-key="(row) => (row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`)"
+      :row-key="rowKey"
       :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       :showPagination="false"
       :load="load"
@@ -63,6 +63,11 @@
                     新建收费项
                   </el-button>
                 ) : null,
+                delete: row.categoryId ? (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'childDelete', row)}>
+                    删除
+                  </el-button>
+                ) : null,
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
@@ -89,8 +94,22 @@
         }
       },
       async load(row, treeNode, resolve) {
-        row.resolve = resolve;
-        await getChildTable({ categoryId: row.id, categoryName: row.name }, resolve);
+        const refreshResolve = (data) => {
+          resolve(data);
+          const table = this.$refs.table?.$refs.elmTable;
+          if (table) {
+            table.reloadTreeExpand?.(row);
+            const store = table.store;
+            if (store?.states?.lazyTreeNodeMap) {
+              store.$set(store.states.lazyTreeNodeMap, this.rowKey(row), data);
+            }
+          }
+        };
+        row.resolve = refreshResolve;
+        await getChildTable({ categoryId: row.id, categoryName: row.name }, refreshResolve);
+      },
+      rowKey(row) {
+        return row.categoryId ? `${row.categoryId}-${row.id}` : `${row.id}`;
       },
     },
   };

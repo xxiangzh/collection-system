@@ -63,7 +63,8 @@
             :maxHeight="550"
             :isShowPager="false"
             :row-config="{ useKey: true, keyField: 'id' }"
-            :checkbox-config="{ checkField: '_isCheck' }"
+            :checkbox-config="{ checkField: '_isCheck', checkMethod: ({ row }) => !isRowUneditable(row) }"
+            :tooltip-config="{ showAll: true, contentMethod: ({ row }) => rowUneditableContent(row) }"
             @selectionChange="handleSelectLinkObject"
         /></div>
       </el-col>
@@ -276,7 +277,12 @@
                       保存
                     </el-button>
                   ) : (
-                    <el-button type="text" size="medium" on-click={() => this.handleTable('edit', row)}>
+                    <el-button
+                      type="text"
+                      size="medium"
+                      on-click={() => this.handleTable('edit', row)}
+                      disabled={this.isRowUneditable(row)}
+                    >
                       修改
                     </el-button>
                   )}
@@ -347,6 +353,16 @@
     },
     created() {},
     methods: {
+      isRowUneditable(row) {
+        return row.canEdit === false;
+      },
+      rowUneditableContent(row) {
+        if (this.isRowUneditable(row)) {
+          const name = `${row.buildingName}${row.roomNo} ${row.customerName} `;
+          return row.relationType === 'CTR' ? `${name}收费项是多经应收，不可选中` : `${name}收费项已生成应收，不可选中`;
+        }
+        return '';
+      },
       // 查询条件
       handleSearch(form) {
         this.searchForm = form;

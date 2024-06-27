@@ -160,7 +160,7 @@
               hidden: true,
             },
             {
-              label: '收款类型',
+              label: '业务类型',
               value: 'businessTypeList',
               type: 'slot',
               slotName: 'form-businessTypeList',

@@ -7,6 +7,7 @@ const urls = {
   childrenList: 'fee/product/odd/list',
   updateProduct: 'fee/product/update',
   saveProduct: 'fee/product/save',
+  deleteChildRow: 'fee/product/odd/delete',
 };
 
 export default {

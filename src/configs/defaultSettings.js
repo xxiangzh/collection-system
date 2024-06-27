@@ -5,7 +5,7 @@ const settings = {
   horizontalMenuActiveText: 'rgba(45,116,218,0.65)',
   title: '田丁收费系统',
   logoUrl: new URL('../assets/logo.png', import.meta.url),
-  globalRouteAuth: ['/', '/error-page/403', '/error-page/404', '/index', '/error-page/:status'],
+  globalRouteAuth: ['/', '/error-page/403', '/error-page/404', '/index', '/error-page/:status', '/ebank/index'],
   systemId: 8,
 };
 export default settings;
