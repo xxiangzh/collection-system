@@ -112,13 +112,12 @@ const actions = {
       try {
         const { data } = await Api.menuData({ appId: getSystemId() });
         commit('SET_FULL_MENU_DATA', deepClone(data[0].children));
+        commit('SET_FLAT_MENU_DATA', getFlatMenuData(deepClone(data[0].children))); // 平铺的菜单权限
         const { title, logoUrl, children } = entities(data);
         const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
         const menuPath = getMenuPath(children); // 菜单权限
-        const flatMenuData = getFlatMenuData(children); // 平铺的菜单权限
         commit('SET_MENU_DATA', menuData);
         commit('SET_MENU_PATH_DATA', menuPath);
-        commit('SET_FLAT_MENU_DATA', flatMenuData);
         // 系统详细信息
         commit('SET_SYSTEM_INFO', {
           title,

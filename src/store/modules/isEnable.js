@@ -23,9 +23,9 @@ const getters = {};
  * @message 自定义提示文本
  */
 const actions = {
-  async enableData({ dispatch }, payload) {
+  async enableData({ dispatch, rootState }, payload) {
     const { params = {}, message = '', refresh = true } = payload;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const tableTypeName = payload?.tableTypeName || typeName;
     return new Promise(async (resolve, reject) => {
       try {

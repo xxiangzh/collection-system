@@ -1,20 +1,20 @@
 <template>
-  <div class="charge-link-batch" style="padding-top: 16px">
-    <el-tabs v-model="active" class="tabs-card" type="card">
-      <el-tab-pane label="房屋收费项关联管理" name="house" :disabled="loadingLeft"></el-tab-pane>
-      <el-tab-pane label="车位收费项关联管理" name="carport" :disabled="loadingLeft"></el-tab-pane>
-      <el-tab-pane label="公区收费项关联管理" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
-    </el-tabs>
-    <el-row type="flex" :gutter="45">
-      <el-col class="batch-left">
-        <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位：</div>
-        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区：</div>
-        <div class="flex-between pt-15 pb-15" v-else>
-          <div>请选择客户群：</div>
-          <el-tabs type="card" v-model="active2" class="tabs-card" style="border-bottom: 1px solid #e4e7ed">
-            <el-tab-pane label="楼栋单元" name="building"></el-tab-pane>
-            <el-tab-pane label="房间号" name="room"></el-tab-pane>
-          </el-tabs>
+  <div class="charge-link-batch">
+    <el-row type="flex">
+      <el-col class="batch-left" style="padding: 15px; background: #fafafa">
+        <el-tabs v-model="active" class="tabs-line">
+          <el-tab-pane label="房屋收费项" name="house" :disabled="loadingLeft"></el-tab-pane>
+          <el-tab-pane label="车位收费项" name="carport" :disabled="loadingLeft"></el-tab-pane>
+          <el-tab-pane label="公区收费项" name="publicArea" :disabled="loadingLeft"></el-tab-pane>
+        </el-tabs>
+        <div v-if="pageType === 'carport'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择车位</div>
+        <div v-else-if="pageType === 'publicArea'" class="flex-between pt-15 pb-15" :style="{ height: '64px' }">请选择公区</div>
+        <div class="flex-between pt-20 pb-15" v-else>
+          <div>请选择客户群</div>
+          <el-radio-group v-model="active2">
+            <el-radio label="building">楼栋单元</el-radio>
+            <el-radio label="room">房间号</el-radio>
+          </el-radio-group>
         </div>
         <div v-if="pageType === 'building' || pageType === 'room'">
           <search-form @search="handleSearch" :pageType="pageType"></search-form>
@@ -45,13 +45,11 @@
           <el-button type="text" @click="handleClear">清空</el-button>
         </div>
       </el-col>
-      <el-col :style="{ flex: 1, width: '100px' }">
-        <div class="flex-between pt-15 pb-15">
-          <div>请选择要管理的收费项：</div>
-          <div class="batch-des"
-            ><span>*</span>注 ：以下列表会显示所选{{ pageType === 'publicArea' ? '公区' : '楼栋或房号' }}已关联的全部收费类别</div
-          >
-        </div>
+      <el-col :style="{ flex: 1, width: '100px' }" style="padding-left: 15px">
+        <el-tabs type="card" v-model="active3" class="tabs-card mb-15">
+          <el-tab-pane label="批量修改" name="edit"></el-tab-pane>
+          <el-tab-pane label="批量取消关联" name="cancel"></el-tab-pane>
+        </el-tabs>
         <search-form-right @search="handleSearchRight" :pageType="pageType"></search-form-right>
         <div class="mb-15"
           ><VxeTableTemplate
@@ -69,10 +67,10 @@
         /></div>
       </el-col>
     </el-row>
-    <div class="foot-operation">
+    <CommonDialogFooter ref="dialogFooter">
       <el-button type="primary" @click="handleClick('save')" :disabled="linkObjectmultipleTable.length === 0">确认</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
-    </div>
+    </CommonDialogFooter>
     <dialog-form v-if="dialogShow" v-model="dialogShow" @action="handleBatchManage"></dialog-form>
     <dialog-gen-rec v-if="dialogGenRecShow" v-model="dialogGenRecShow" :update-row="uData"></dialog-gen-rec>
   </div>
@@ -85,7 +83,7 @@
   import SearchFormRight from './component/SearchFormRight.vue';
   import DialogForm from './component/DialogForm.vue';
   import { BUILDING_COLUMNS, ROOT_COLUMNS, PUBLICAREA_COLUMNS, CARPORT_COLUMNS, LINK_OBJECT_COLUMN } from './constant/columns';
-  import { getTableList, batchManage, isRelationProductList } from './service/interactors';
+  import { getTableList, batchManage, isRelationProductList, batchCancel } from './service/interactors';
   import DialogGenRec from './component/DialogGenRec.vue';
   import { useProject } from '@/hooks/event/useProject';
   import { formatTime } from '@/utils/util.js';
@@ -101,6 +99,7 @@
       return {
         active: 'house',
         active2: 'building',
+        active3: 'edit',
         // 左侧
         tableData: [],
         total: 0,
@@ -264,7 +263,9 @@
               );
             },
           },
-          {
+        ];
+        if (this.active3 !== 'cancel') {
+          columns.push({
             label: '操作',
             width: 50,
             prop: 'name',
@@ -289,8 +290,8 @@
                 </div>
               );
             },
-          },
-        ];
+          });
+        }
         return columns.map((column) => ({
           ...column,
           field: column.prop,
@@ -350,11 +351,15 @@
         this.params = QUERY_DATA;
         if (this.pageType === 'carport' || this.pageType === 'publicArea') this.getTableList();
       },
+      active3() {
+        this.$refs.linkObjectTable?.$refs.xTable?.clearCheckboxRow();
+        this.$refs.linkObjectTable?.clearSelected();
+      },
     },
     created() {},
     methods: {
       isRowUneditable(row) {
-        return row.canEdit === false;
+        return this.active3 !== 'cancel' && row?.canEdit === false;
       },
       rowUneditableContent(row) {
         if (this.isRowUneditable(row)) {
@@ -373,15 +378,11 @@
       // 关联对象的数据楼栋/房屋/车位
       async getTableList() {
         this.loadingLeft = true;
-        const { total, records } = await getTableList(
-          this.pageType,
-          {
-            ...this.searchForm,
-            ...this.params,
-            isCancel: true,
-          },
-          this.$route.meta.typeName
-        );
+        const { total, records } = await getTableList(this.pageType, {
+          ...this.searchForm,
+          ...this.params,
+          isCancel: true,
+        });
         this.total = total || 0;
         this.tableData = records;
         this.loadingLeft = false;
@@ -462,9 +463,16 @@
         }
       },
       // 页面保存
-      handleClick(evName) {
+      async handleClick(evName) {
         switch (evName) {
           case 'save':
+            if (this.active3 === 'cancel') {
+              await batchCancel({
+                productMapperDTOS: this.linkObjectmultipleTable,
+              });
+              this.handleClick('cancel');
+              return;
+            }
             if (!this.linkObjectmultipleTable.length) {
               return this.$message({
                 message: '请选择要管理的收费项',
@@ -484,7 +492,8 @@
               .catch(() => {});
             break;
           case 'cancel':
-            this.$router.push({ path: '/config/category/basic-link' });
+            // this.$router.push({ path: '/config/category/basic-link' });
+            this.$refs.dialogFooter.handleClose();
             break;
           default:
             break;
@@ -500,7 +509,10 @@
             },
             true
           );
-          this.$router.push({ path: '/config/category/basic-link' });
+          this.dialogShow = false;
+          this.$nextTick(() => {
+            this.handleClick('cancel');
+          });
         });
       },
       async switchSettlement(productList, effectEndDate, callback) {
@@ -550,7 +562,7 @@
 <style lang="scss" scoped>
   ::v-deep.charge-link-batch {
     background: #fff;
-    padding: 0 15px;
+    // padding: 0 15px;
     color: $--color-text-primary;
     .delete-icon .el-button--text {
       color: #ea525a;

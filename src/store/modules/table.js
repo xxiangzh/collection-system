@@ -29,7 +29,7 @@ const getters = {};
  */
 const actions = {
   async getTableData({ commit, rootState }, payload) {
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const params = payload?.params;
     const isResetData = payload?.isResetData || false;
     const { keywords, tableQuery } = rootState.common;

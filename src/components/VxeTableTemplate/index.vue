@@ -5,7 +5,7 @@
       :align="align"
       :data="vxeData"
       border="full"
-      :max-height="defaultMaxHeight + 'px'"
+      :max-height="defaultMaxHeight ? defaultMaxHeight + 'px' : undefined"
       v-loading="isLoading"
       :scroll-y="{ gt: 60 }"
       :row-config="{ isHover: true, ...rowConfig }"

@@ -1,6 +1,6 @@
 <template>
   <div class="flex-between" style="width: 100%">
-    <div style="display: flex; column-gap: 10px">
+    <div style="display: flex; column-gap: 10px" v-if="leftButtons.length">
       <button-item v-for="item in leftButtons" :key="item.name" :item="item"></button-item>
     </div>
 
@@ -12,8 +12,8 @@
 
 <script>
   import ButtonItem from './ButtonItem.vue';
+  import { hasPermission } from '@/directives/button.js';
 
-  const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
   export default {
     components: { ButtonItem },
     props: {
@@ -49,7 +49,7 @@
         const result = [];
         const groupButtonsMap = new Map();
         this.buttons
-          .filter((item) => this.hasPermission(item) && item.show !== false)
+          .filter((item) => hasPermission(item.permission) && item.show !== false)
           .forEach((item) => {
             if (item.group) {
               const groupOption = this.groupOptionsAll[item.group];
@@ -75,14 +75,7 @@
         return result;
       },
     },
-    methods: {
-      hasPermission({ permission: btnCode }) {
-        if (!btnCode || isLocalhost) return true;
-        const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
-        const isPermit = btnArr && btnArr.length && btnArr.includes(btnCode);
-        return isPermit;
-      },
-    },
+    methods: {},
   };
 </script>
 
