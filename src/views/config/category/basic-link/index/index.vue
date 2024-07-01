@@ -16,7 +16,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import { isRelationProductTable } from './service/interactors';
-  import { useProject } from '@/hooks/event/useProject';
+  import { useProject, useProjectList } from '@/hooks/event/useProject';
 
   export default {
     components: {
@@ -37,6 +37,7 @@
         this.$refs.search.$refs.search.formData.data.productId = this.$route.params.productId;
         this.$refs.search.$refs.search.formData.data.chargeObjectNo = this.$route.params.chargeObjectNo;
       } else {
+        await useProjectList();
         this.$refs.search.$refs.search.formData.data.projectId = useProject().projectId;
       }
       this.$refs.search.$refs.search.handleClick('search');

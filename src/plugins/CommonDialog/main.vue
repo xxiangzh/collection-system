@@ -36,6 +36,7 @@
         type: Number,
         default: 0,
       },
+      afterClose: Function,
     },
 
     data() {
@@ -65,6 +66,7 @@
       },
       closed() {
         this.$destroy();
+        this.afterClose?.();
       },
     },
     beforeDestroy() {},

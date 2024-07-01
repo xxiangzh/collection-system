@@ -51,8 +51,9 @@ Vue.prototype.$findItem = function (data, key) {
   return data.find((item) => item.value === key);
 };
 Vue.component('CommonDialogFooter', CommonDialogFooter);
-Vue.prototype.$showDialog = function (contentComponent, props, options) {
+Vue.prototype.$showDialog = function (contentComponent, props, options = {}) {
   const vm = new (Vue.extend(CommonDialog))({
+    ...options,
     router,
     store,
     propsData: {
@@ -61,7 +62,6 @@ Vue.prototype.$showDialog = function (contentComponent, props, options) {
     data: {
       contentComponent,
     },
-    ...options,
   });
   vm.$mount();
   return vm;

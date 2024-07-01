@@ -137,6 +137,9 @@
             width: '95%',
             minHeight: 679,
             showFooter: false,
+            afterClose: () => {
+              this.$store.dispatch(`table/getTableData`);
+            },
           },
           {
             useStore: createStore(this.categoryBatchLinkRoute),
@@ -151,6 +154,9 @@
             width: '95%',
             minHeight: 682,
             showFooter: false,
+            afterClose: () => {
+              this.$store.dispatch(`table/getTableData`);
+            },
           },
           {
             useStore: createStore(this.categoryManageRoute),
