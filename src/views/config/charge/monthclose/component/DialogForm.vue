@@ -151,12 +151,24 @@
     },
     methods: {
       transferChange(arr) {
-        this.formData.data.projectInfos = arr.map((item) => {
-          return {
-            projectId: this.projectList[item].value,
-            projectName: this.projectList[item].label,
-          };
-        });
+        this.formData.data.projectInfos = arr
+          .map((item) => {
+            if (this.projectList[item]) {
+              return {
+                projectId: this.projectList[item].value,
+                projectName: this.projectList[item].label,
+              };
+            }
+            const o = this.dialogData.data?.projectInfos?.find((i) => i.projectId === item);
+            if (o) {
+              return {
+                projectId: o.projectId,
+                projectName: o.projectName,
+              };
+            }
+            return '';
+          })
+          .filter(Boolean);
       },
       selectDate(curDate) {
         if (curDate) {
