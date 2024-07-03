@@ -130,6 +130,14 @@
             if (this.dialogData.type === 'update') {
               this.formData.data = deepClone(this.dialogData.data);
               if (this.dialogData.data.projectInfos) {
+                this.dialogData.data.projectInfos.forEach((item) => {
+                  if (!this.projectList[item.projectId]) {
+                    this.transferData.push({
+                      key: item.projectId,
+                      label: item.projectName,
+                    });
+                  }
+                });
                 this.transferData = [
                   ...this.transferData,
                   // ...this.dialogData.data.projectInfos.map((item) => {
