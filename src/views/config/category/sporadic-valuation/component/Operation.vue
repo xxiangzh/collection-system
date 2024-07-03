@@ -106,8 +106,9 @@
         this.$showDialog(
           CategorySporadicConfigIndex,
           {
+            dialogType: 'drawer',
             title: '零星收费项配置',
-            width: '95%',
+            width: '90%',
             minHeight: 788,
           },
           {

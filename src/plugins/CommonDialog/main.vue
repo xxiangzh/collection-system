@@ -1,5 +1,26 @@
 <template>
+  <el-drawer
+    v-if="dialogType === 'drawer'"
+    ref="dialog"
+    class="normal-dialog common-dialog"
+    :title="title"
+    :size="width"
+    :visible.sync="visible"
+    :direction="direction"
+    :close-on-press-escape="false"
+    :wrapperClosable="false"
+    @closed="closed"
+    append-to-body
+  >
+    <component v-if="rendered && contentComponent" :is="contentComponent"></component>
+    <CommonDialogFooter v-if="showFooter">
+      <span class="flex-center">
+        <el-button @click="handleClose">关闭</el-button>
+      </span>
+    </CommonDialogFooter>
+  </el-drawer>
   <el-dialog
+    v-else
     ref="dialog"
     :title="title"
     :width="width"
@@ -19,7 +40,10 @@
 </template>
 
 <script>
+  import { Drawer } from 'element-ui';
+
   export default {
+    components: { [Drawer.name]: Drawer },
     provide() {
       return {
         parentDialog: this,
@@ -28,6 +52,10 @@
     props: {
       title: String,
       width: String,
+      direction: {
+        type: String,
+        default: 'rtl',
+      },
       showFooter: {
         type: Boolean,
         default: true,
@@ -37,6 +65,10 @@
         default: 0,
       },
       afterClose: Function,
+      dialogType: {
+        type: String,
+        default: 'dialog',
+      },
     },
 
     data() {
@@ -47,20 +79,13 @@
         contentComponent: null,
       };
     },
-    created() {},
     mounted() {
-      this.rendered = true;
+      setTimeout(() => {
+        this.rendered = true;
+      }, 300);
     },
 
     methods: {
-      async handleClick(type) {
-        switch (type) {
-          case '':
-            break;
-          default:
-            break;
-        }
-      },
       handleClose() {
         this.visible = false;
       },
@@ -74,6 +99,7 @@
 </script>
 <style lang="scss">
   .common-dialog {
+    .el-drawer__body,
     .el-dialog__body {
       padding: 15px 20px !important;
     }
@@ -84,6 +110,16 @@
     }
     .table-content {
       padding: 15px 0 0;
+    }
+
+    .el-drawer__header {
+      padding: 15px 20px;
+      background: #fff;
+      box-shadow: 0px 1px 0px 0px #eeeeee;
+      margin-bottom: 0;
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
     }
   }
 </style>
