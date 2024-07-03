@@ -33,10 +33,10 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    type: 'button',
-    className: 'form-item--btns',
-  },
+  // {
+  //   type: 'button',
+  //   className: 'form-item--btns',
+  // },
 ];
 
 // export const typeObj = {
