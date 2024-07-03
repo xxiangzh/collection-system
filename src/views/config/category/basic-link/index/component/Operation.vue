@@ -120,8 +120,9 @@
         this.$showDialog(
           CategoryBasicIndex,
           {
+            dialogType: 'drawer',
             title: '收费项配置',
-            width: '95%',
+            width: '90%',
             minHeight: 788,
           },
           {
@@ -133,8 +134,9 @@
         this.$showDialog(
           CategoryBatchLinkIndex,
           {
+            dialogType: 'drawer',
             title: '收费项关联',
-            width: '95%',
+            width: '90%',
             minHeight: 679,
             showFooter: false,
             afterClose: () => {
@@ -150,8 +152,9 @@
         this.$showDialog(
           CategoryManageIndex,
           {
+            dialogType: 'drawer',
             title: '收费项管理',
-            width: '95%',
+            width: '90%',
             minHeight: 682,
             showFooter: false,
             afterClose: () => {
