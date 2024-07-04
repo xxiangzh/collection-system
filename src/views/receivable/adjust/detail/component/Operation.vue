@@ -27,6 +27,7 @@
           },
           group: 'download',
         },
+        { name: '导出', click: () => exportFile(), permission: 'EXPORT', group: 'export' },
         { name: '批量上传', permission: 'IMPORT', click: ({ file }) => handleAction('import', file), group: 'upload' },
       ]"
     >
@@ -50,9 +51,12 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
+
   export default {
     name: 'Operation',
     methods: {
+      ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件
       handleAction(evName, value) {
         this.$emit('behavior', evName, value);
