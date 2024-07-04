@@ -17,7 +17,7 @@ export default {
     {
       label: '应收月份',
       fixed: 'left',
-      render: (h, { row }) => <span>{ formatTime(row.receivableMonth, '{y}-{d}')}</span>,
+      render: (h, { row }) => <span>{ formatTime(row.receivableMonth, '{y}-{m}')}</span>,
     },
     {
       label: '生成结果',
