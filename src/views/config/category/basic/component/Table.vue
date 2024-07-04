@@ -16,7 +16,6 @@
       v-loading="isLoading"
       max-height="633px"
     />
-    <div style="height: 540px" v-if="isLoading"></div>
   </div>
 </template>
 

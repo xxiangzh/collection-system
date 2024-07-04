@@ -14,9 +14,9 @@ const state = () => {};
 const getters = {};
 
 const actions = {
-  async getDetailsData(_, payload) {
+  async getDetailsData({ rootState }, payload) {
     const { params = {} } = payload;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     return new Promise(async (resolve, reject) => {
       try {
         const { data } = await sApi.details(params, typeName);

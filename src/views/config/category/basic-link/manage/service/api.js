@@ -19,6 +19,7 @@ const urls = {
   detailForRecList: 'fee/product/relation/detailForRecList', // 获取收费项列表
   calProductAmount: 'meter/house/reading/calProductAmount',
   handworkInput: 'meter/house/reading/handwork/input',
+  batchCancel: 'fee/product/relation/mapper/cancelBatch',
 };
 
 // 需要请求上次请求的接口集合

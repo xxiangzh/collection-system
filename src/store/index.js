@@ -23,7 +23,7 @@ Vue.use(Vuex);
 // const debug = process.env.NODE_ENV !== 'production';
 const debug = false;
 
-const createStore = () =>
+export const createStore = (useRoute = { meta: {} }) =>
   new Vuex.Store({
     namespaced: true,
     modules: {
@@ -42,6 +42,9 @@ const createStore = () =>
       logs,
       isEnable,
       details,
+      useRoute: {
+        state: useRoute,
+      },
     },
     getters,
     strict: debug,
@@ -51,23 +54,41 @@ const store = createStore();
 export default store;
 
 const storeMap = new Map();
+const useStoreList = [];
 Vue.use(function (_Vue) {
   _Vue.mixin({
     beforeCreate() {
-      const path = this.$route?.path;
-      if (path) {
-        this._routePath = path;
-        let s = storeMap.get(path);
-        if (!s) {
-          s = createStore();
-          storeMap.set(path, s);
+      if (this.$options.useStore) {
+        useStoreList.push(this.$options.useStore);
+      }
+
+      const useStore = this.$options.useStore || this.$parent?._useStore;
+      if (useStore) {
+        this._useStore = useStore;
+        this.$store = useStore;
+      } else {
+        const path = this.$route?.path;
+        if (path) {
+          this._routePath = path;
+          let s = storeMap.get(path);
+          if (!s) {
+            s = createStore();
+            storeMap.set(path, s);
+          }
+          this.$store = s;
         }
-        this.$store = s;
+      }
+    },
+    beforeDestroy() {
+      if (this.$options.useStore && useStoreList.indexOf(this.$options.useStore) > -1) {
+        useStoreList.splice(useStoreList.indexOf(this.$options.useStore), 1);
       }
     },
   });
 });
 
 export function getRouteStore() {
-  return storeMap.get(window.app?.__vue__.$route?.path) || store;
+  return useStoreList.length > 0
+    ? useStoreList[useStoreList.length - 1]
+    : storeMap.get(window.app?.__vue__.$route?.path) || store;
 }

@@ -25,9 +25,9 @@ const getters = {};
  * @text 自定义提示文本
  */
 const actions = {
-  updateData({ dispatch }, payload, text = UPDATE_TEXT) {
+  updateData({ dispatch, rootState }, payload, text = UPDATE_TEXT) {
     const { params = {}, configParams } = payload;
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const reqType = payload?.reqType || 'post';
     const TEXT = payload?.text || text;
     const immediateUpdate = payload?.immediate ?? true;

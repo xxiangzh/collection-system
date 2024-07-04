@@ -20,8 +20,8 @@ const getters = {};
  * @typeName 必传，表示是哪个类型的列表
  */
 const actions = {
-  async getlogsData(_, payload) {
-    const typeName = payload?.typeName || router.currentRoute.meta?.typeName;
+  async getlogsData({ rootState }, payload) {
+    const typeName = payload?.typeName || rootState.useRoute?.meta?.typeName || router.currentRoute.meta?.typeName;
     const { params } = payload;
     return new Promise(async (resolve, reject) => {
       try {

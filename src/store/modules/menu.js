@@ -4,6 +4,20 @@ import router from '@/router';
 import { getSystemId } from '@/utils/auth';
 import { deepClone } from '@/utils/util';
 
+function getFlatMenuData(tree) {
+  const menus = [];
+  function recurs(data) {
+    data.forEach((i) => {
+      menus.push(i);
+      if (i.children) {
+        recurs(i.children);
+      }
+    });
+  }
+  recurs(tree || []);
+  return menus;
+}
+
 function getMenuPath(tree) {
   // 无需做权限path
   const paths = defaultSettings.globalRouteAuth;
@@ -73,6 +87,7 @@ const state = {
     logoUrl: defaultSettings.logoUrl,
   },
   fullMenuData: [],
+  flatMenuData: [],
   shortTitles: getshortTitles(router.options.routes[0].children),
 };
 
@@ -97,6 +112,7 @@ const actions = {
       try {
         const { data } = await Api.menuData({ appId: getSystemId() });
         commit('SET_FULL_MENU_DATA', deepClone(data[0].children));
+        commit('SET_FLAT_MENU_DATA', getFlatMenuData(deepClone(data[0].children))); // 平铺的菜单权限
         const { title, logoUrl, children } = entities(data);
         const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
         const menuPath = getMenuPath(children); // 菜单权限
@@ -155,6 +171,9 @@ const mutations = {
   },
   SET_FULL_MENU_DATA(state, payload) {
     state.fullMenuData = payload;
+  },
+  SET_FLAT_MENU_DATA(state, payload) {
+    state.flatMenuData = payload;
   },
 };
 

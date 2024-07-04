@@ -11,6 +11,7 @@ import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
 import trade from './modules/trade';
+import payment from './modules/payment';
 
 const defineProperty = Object.defineProperty;
 Object.defineProperty = function (...rest) {
@@ -59,6 +60,7 @@ const defaultRoute = {
     ...trade,
     ...errorPage,
     ...debtReward,
+    ...payment,
   ],
 };
 
