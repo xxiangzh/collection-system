@@ -183,6 +183,16 @@
               params: { collectionOrg: this.form?.collectionOrg, projectId: this.form?.projectId },
               alias: { label: 'name', value: 'code' },
             }).then((data) => {
+              const { collectionOrg, bankCode, bankName } = this.form;
+              if (fromInit === true && bankCode != null && collectionOrg !== 'OFFLINE_BANK') {
+                if (!data[bankCode]) {
+                  data[bankCode] = {
+                    label: bankName,
+                    value: bankCode,
+                  };
+                }
+              }
+              console.log(data);
               this.listTypeInfo.bankList = data;
             });
             // 线下银行不需要code
