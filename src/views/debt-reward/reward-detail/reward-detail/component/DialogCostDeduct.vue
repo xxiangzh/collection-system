@@ -168,9 +168,8 @@
         try {
           this.tableLoading = true;
           const { data } = await Api.baseApi(params, 'getCostDeductPreview');
-          this.tableData = data?.detailIds?.length
-            ? [{ ...params, ...data, waitEntryAmount: data.costAmount, costAmount: null }]
-            : [];
+          this.tableData =
+            data?.map((item) => ({ ...params, ...item, waitEntryAmount: item.costAmount, costAmount: null })) ?? [];
           this.tableLoading = false;
         } catch (error) {
           this.tableData = [];

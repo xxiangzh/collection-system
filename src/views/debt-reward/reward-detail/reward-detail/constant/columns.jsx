@@ -138,18 +138,20 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{WITHDRAW_STATUS[row.withdrawStatus]?.label ?? '-'}</span>,
     showOverflowTooltip: true,
   },
-  // {
-  //   label: '付款时间',
-  //   minWidth: '130px',
-  //   prop: 'paidTime',
-  //   showOverflowTooltip: true,
-  // },
-  // {
-  //   label: '收款时间',
-  //   minWidth: '130px',
-  //   prop: 'orderCreateTime',
-  //   showOverflowTooltip: true,
-  // },
+  {
+    label: '付款时间',
+    minWidth: '130px',
+    prop: 'paidTime',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.clearSceneType === 'CostDeduct' ? '' : row.paidTime}</span>,
+  },
+  {
+    label: '收款时间',
+    minWidth: '130px',
+    prop: 'orderCreateTime',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.clearSceneType === 'CostDeduct' ? '' : row.orderCreateTime}</span>,
+  },
   {
     label: '提现时间',
     minWidth: '130px',
