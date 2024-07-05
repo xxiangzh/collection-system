@@ -115,7 +115,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '划拨时间',
+    label: '划拨/操作时间',
     minWidth: '130px',
     prop: 'transferTime',
     showOverflowTooltip: true,
@@ -138,18 +138,18 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{WITHDRAW_STATUS[row.withdrawStatus]?.label ?? '-'}</span>,
     showOverflowTooltip: true,
   },
-  {
-    label: '付款时间',
-    minWidth: '130px',
-    prop: 'paidTime',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收款时间',
-    minWidth: '130px',
-    prop: 'orderCreateTime',
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '付款时间',
+  //   minWidth: '130px',
+  //   prop: 'paidTime',
+  //   showOverflowTooltip: true,
+  // },
+  // {
+  //   label: '收款时间',
+  //   minWidth: '130px',
+  //   prop: 'orderCreateTime',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '提现时间',
     minWidth: '130px',
