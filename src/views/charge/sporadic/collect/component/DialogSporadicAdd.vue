@@ -105,7 +105,7 @@
         const params = {
           ...this.params,
           ...this.formData.data,
-          isToIoc: false,
+          // isToIoc: false,
         };
         this.isLoading = true;
         const { records, total } = await getTableData(params, 'getSporadicValuation');
