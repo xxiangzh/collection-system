@@ -12,6 +12,9 @@ switch (currentEnv) {
   case 'uat':
     _domain_name = 'https://report.itianding.com'
     break;
+  case 'stage':
+    _domain_name = 'https://report.itianding.com'
+    break;
   default:
     _domain_name = 'http://report.itianding.com'
     break;
