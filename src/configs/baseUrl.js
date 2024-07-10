@@ -12,6 +12,8 @@ const baseUrl = () => {
       return 'http://192.168.18.106:8004';
     case 'development':
       return 'http://192.168.18.108:8004';
+    case 'stage':
+      return 'https://bop-gateway-stage.itianding.com';
     default:
       // return '/basic-api'; // uat
       return 'https://gateway-test.itianding.com';
@@ -52,6 +54,8 @@ export const unifiedURI = () => {
     case 'development':
     case 'localhost':
       return 'http://192.168.18.108:6006/';
+    case 'stage':
+      return 'https://portal-stage.itianding.com/';
     default:
       return 'http://portal-test.itianding.com/';
   }
@@ -69,6 +73,8 @@ export const ownerMobileUrl = () => {
     case 'development':
     case 'localhost':
       return 'https://owner-test.itianding.com/';
+    case 'stage':
+      return 'https://ownerapp-stage.itianding.com/';
     default:
       return 'https://owner-test.itianding.com/';
   }
@@ -84,6 +90,8 @@ export const tmsUrl = () => {
       return 'https://tms-test.itianding.com';
     case 'development':
     case 'localhost':
+      return 'https://tms-test.itianding.com';
+    case 'stage':
       return 'https://tms-test.itianding.com';
     default:
       return 'https://tms-test.itianding.com';

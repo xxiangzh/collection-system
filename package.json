@@ -11,6 +11,7 @@
     "build:it": "vite build --mode integration",
     "build:test": "vite build --mode test",
     "build:uat": "vite build --mode uat",
+    "build:stage": "vite build --mode stage",
     "build:prod": "vite build --mode production",
     "serve": "vite preview",
     "lint": "eslint ./src --ext .js,.vue",
