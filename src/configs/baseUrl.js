@@ -92,7 +92,7 @@ export const tmsUrl = () => {
     case 'localhost':
       return 'https://tms-test.itianding.com';
     case 'stage':
-      return 'https://tms-stage.itianding.com';
+      return 'https://tms-test.itianding.com';
     default:
       return 'https://tms-test.itianding.com';
   }
