@@ -290,6 +290,7 @@
       },
       'popper-class': 'monthDayList-popper',
       style: 'width:240px',
+      clearable: true,
     },
   };
 
@@ -306,6 +307,7 @@
     show: false,
     el: {
       style: 'width:240px',
+      clearable: true,
     },
   };
 
@@ -317,6 +319,7 @@
     el: {
       style: 'width:240px',
       'value-format': 'yyyy-MM-dd',
+      clearable: true,
     },
   };
 
@@ -401,7 +404,10 @@
             taskEndTime: [
               {
                 validator: (rule, value, callback) => {
-                  const { cycleUnit, cycleDay } = this.formData.data;
+                  const { cycleUnit, cycleDay, collectionActionCode } = this.formData.data;
+                  if (!value && collectionActionCode === 'SMS') {
+                    return callback();
+                  }
                   const reVal = (val) => {
                     if (cycleUnit === 'WEEK') {
                       return val === '1' ? '8' : val;
@@ -460,6 +466,7 @@
               el: {
                 style: 'width:240px',
                 'value-format': 'yyyy-MM-dd',
+                clearable: true,
               },
             },
             time: {
@@ -570,7 +577,10 @@
             ) {
               this.formData.data.cycleUnit = '';
             }
-            this.formData.ref.clearValidate();
+            this.formData.fieldList.taskEndTime.required = this.formData.data.collectionActionCode !== 'SMS';
+            this.$nextTick(() => {
+              this.formData.ref.clearValidate();
+            });
             break;
           case 'cycleChange':
             if (value === 'DAY') {
@@ -617,6 +627,7 @@
               label: '任务结束日期',
               value: 'taskEndTime',
               show: !(value === 'QUATER'),
+              required: this.formData.data.collectionActionCode !== 'SMS',
             };
             this.$nextTick(() => {
               this.formData.ref.clearValidate();
