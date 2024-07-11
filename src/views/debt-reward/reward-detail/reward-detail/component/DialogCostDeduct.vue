@@ -86,15 +86,17 @@
               },
             },
             {
-              label: '年份',
+              label: '年月',
               value: 'year',
               type: 'date',
               event: 'year',
               required: true,
               el: {
-                type: 'year',
+                type: 'monthrange',
                 clearable: false,
-                'value-format': 'yyyy',
+                'value-format': 'yyyy-MM',
+                startPlaceholder: '开始年月',
+                endPlaceholder: '结束年月',
               },
             },
           ],
@@ -108,8 +110,8 @@
             showOverflowTooltip: true,
           },
           {
-            title: '年度',
-            field: 'year',
+            title: '年月',
+            field: 'yearMonth',
             // width: 200,
             showOverflowTooltip: true,
           },
@@ -133,7 +135,7 @@
                 >
                   <el-input
                     v-model={row.costAmount}
-                    v-inputLimit={{ limit: 2, type: '+', min: 0, max: row.waitEntryAmount }}
+                    v-inputLimit={{ limit: 2, type: '+', min: 0 }}
                     placeholder="请输入"
                   ></el-input>
                 </el-form-item>
@@ -159,16 +161,15 @@
     methods: {
       async getTableData() {
         const params = { ...this.formData.data };
-        if (!params.employeeId || !params.year) {
+        if (!params.employeeId || !params.ymStart || !params.ymEnd) {
           this.tableData = [];
           return;
         }
         try {
           this.tableLoading = true;
           const { data } = await Api.baseApi(params, 'getCostDeductPreview');
-          this.tableData = data?.detailIds?.length
-            ? [{ ...params, ...data, waitEntryAmount: data.costAmount, costAmount: null }]
-            : [];
+          this.tableData =
+            data?.map((item) => ({ ...params, ...item, waitEntryAmount: item.costAmount, costAmount: null })) ?? [];
           this.tableLoading = false;
         } catch (error) {
           this.tableData = [];
@@ -183,6 +184,9 @@
             this.getTableData();
             break;
           case 'year':
+            const [ymStart, ymEnd] = val ?? [];
+            this.formData.data.ymStart = ymStart;
+            this.formData.data.ymEnd = ymEnd;
             this.getTableData();
             break;
           default:
@@ -196,8 +200,18 @@
               if (valid) {
                 try {
                   this.loading = true;
-                  const { costAmount, detailIds, employeeId, projectId, year } = this.tableData[0];
-                  await Api.baseApi({ costAmount, detailIds, employeeId, projectId, year }, 'costDeduct');
+                  await Api.baseApi(
+                    {
+                      costDeductDetailList: this.tableData.map(({ costAmount, detailIds, yearMonth }) => ({
+                        costAmount,
+                        detailIds,
+                        yearMonth,
+                      })),
+                      employeeId: this.formData.data.employeeId,
+                      projectId: this.formData.data.projectId,
+                    },
+                    'costDeduct'
+                  );
                   this.loading = false;
                   this.$store.dispatch(`table/getTableData`);
                   this.handleClick('cancel');
