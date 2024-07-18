@@ -83,7 +83,7 @@
                 value: 'value',
               },
               el: {
-                style: 'width: 350px',
+                style: 'width: 380px',
                 disabled: true,
               },
             },
@@ -97,7 +97,7 @@
               'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
               el: {
                 clearable: true,
-                style: 'width: 350px',
+                style: 'width: 380px',
               },
             },
             {
