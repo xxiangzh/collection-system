@@ -67,8 +67,22 @@
           v-model="transferSelectData"
           @change="transferChange"
           filterable
-          :data="transferData"
-        ></el-transfer>
+          :data="transferFilterData"
+        >
+          <template slot="left-footer">
+            <div class="left-filter">
+              <elm-form
+                :ref-obj.sync="filterData.ref"
+                :data="filterData.data"
+                :field-list="filterData.fieldList"
+                :rules="{}"
+                :list-type-info="listTypeInfo"
+                inline
+                label-width="auto"
+              ></elm-form>
+            </div>
+          </template>
+        </el-transfer>
       </el-form>
     </div>
     <div class="foot-operation">
@@ -79,10 +93,11 @@
 </template>
 
 <script lang="jsx">
-  import { mapState } from 'vuex';
+  import { mapState, mapActions } from 'vuex';
   import { getMonthDays, formatTime, deepClone } from '@/utils/util';
   import { COLUMNS } from '../constant/columns';
   import Api from '../service/api';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
 
   export default {
     name: 'DialogForm',
@@ -92,21 +107,72 @@
         COLUMNS,
         transferSelectData: [],
         transferData: [],
-        listTypeInfo: {},
+        listTypeInfo: {
+          cityList: [],
+          projectStateList: [],
+        },
         formData: {
           ref: 'autoMonthRef',
           data: {
             isNature: false,
           },
         },
+        filterData: {
+          ref: null,
+          data: {},
+          fieldList: [
+            {
+              label: '项目状态',
+              value: 'projectState',
+              type: 'select',
+              list: 'projectStateList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              event: 'projectStateChange',
+              el: {
+                filterable: true,
+                clearable: true,
+                placeholder: '请选择',
+              },
+            },
+            {
+              label: '城市',
+              value: 'cityCode',
+              type: 'select',
+              list: 'cityList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              event: 'cityChange',
+              el: {
+                filterable: true,
+                clearable: true,
+                placeholder: '请选择',
+              },
+            },
+          ],
+        },
         disabledMonth: [],
       };
     },
     computed: {
-      ...mapState('project', ['projectList']),
+      // ...mapState('project', ['projectList']),
       ...mapState({
         tableData: (state) => state.table.tableData,
       }),
+      transferFilterData() {
+        const { projectState, cityCode } = this.filterData.data;
+        return this.transferData.filter((item) => {
+          return (
+            ((cityCode == null || cityCode === '' || cityCode === item.cityCode) &&
+              (projectState == null || projectState === '' || projectState === item.projectState)) ||
+            this.transferSelectData.includes(item.key)
+          );
+        });
+      },
     },
     watch: {
       'dialogData.show': {
@@ -119,12 +185,22 @@
             //     return arr;
             //   }, [])
             //   .map((item) => item?.projectId);
+            const projectList = await this.getSelectData({
+              apiName: 'projectList',
+              alias: { label: 'name', value: 'id' },
+              format: true,
+              keepRest: true,
+              params: {},
+            });
+            this.projectList = projectList;
             this.transferData = Object.values(this.projectList)
               // .filter((project) => !usedProject.includes(project.value))
               .map((item) => {
                 return {
                   key: item.value,
                   label: item.label,
+                  cityCode: item.cityCode,
+                  projectState: item.projectState,
                 };
               });
             if (this.dialogData.type === 'update') {
@@ -157,7 +233,20 @@
         },
       },
     },
+    async created() {
+      // 城市列表
+      const [cityList, projectStateList] = await Promise.all([
+        this.getSelectData({
+          apiName: 'listCitiesByCurrentEmployee',
+          alias: { label: 'text', value: 'code' },
+        }),
+        useDictionary('PRJST'),
+      ]);
+      this.listTypeInfo.cityList = cityList;
+      this.listTypeInfo.projectStateList = projectStateList;
+    },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       transferChange(arr) {
         this.formData.data.projectInfos = arr
           .map((item) => {
@@ -290,5 +379,32 @@
   }
   ::v-deep .el-textarea .el-input__count {
     background-color: transparent;
+  }
+
+  ::v-deep {
+    .el-transfer-panel__body {
+      height: 324px;
+      &.is-with-footer {
+        height: 254px;
+        margin-top: 70px;
+      }
+      &:not(.is-with-footer) .el-transfer-panel__list.is-filterable {
+        height: 264px;
+      }
+    }
+    .el-transfer-panel__footer {
+      position: absolute;
+      top: 40px;
+    }
+    .left-filter {
+      margin: 15px 15px 0;
+      border-bottom: 1px solid #eee;
+      .el-form-item {
+        margin-right: 0;
+      }
+      .el-select.el-select--small {
+        width: 145px;
+      }
+    }
   }
 </style>
