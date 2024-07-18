@@ -13,7 +13,9 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick v-permission="'SAVE'">保存</el-button>
       </template>
-      <el-button @click="$router.go(-1)">{{ $route.path.includes('/detail/detail') ? '返回' : '取消' }}</el-button>
+      <el-button v-permission="$route.path.includes('/detail/detail') ? 'BACK' : ''" @click="$router.go(-1)">{{
+        $route.path.includes('/detail/detail') ? '返回' : '取消'
+      }}</el-button>
     </div>
 
     <el-dialog
