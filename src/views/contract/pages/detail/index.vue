@@ -13,7 +13,7 @@
         </template>
         <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick v-permission="'SAVE'">保存</el-button>
       </template>
-      <el-button v-permission="$route.path.includes('/detail/detail') ? 'BACK' : ''" @click="$router.go(-1)">{{
+      <el-button v-if="isShowBack" @click="$router.go(-1)">{{
         $route.path.includes('/detail/detail') ? '返回' : '取消'
       }}</el-button>
     </div>
@@ -118,6 +118,17 @@
           },
         },
       };
+    },
+    computed: {
+      isShowBack() {
+        if (!this.$route.path.includes('/detail/detail')) {
+          return true;
+        }
+        const { path, params } = this.$router.currentRoute;
+        const btnArr =
+          this.$store.state.menu?.buttonData?.[params?.id ? path.replace(`${params.id}`, ':id') : path]?.button || [];
+        return btnArr.includes('BACK');
+      },
     },
     watch: {
       '$route.meta.typeName': {
