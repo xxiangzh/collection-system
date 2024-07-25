@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="570px">
+  <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="600px">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"

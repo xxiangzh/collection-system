@@ -56,7 +56,7 @@
                 value: 'value',
               },
               el: {
-                style: 'width: 350px',
+                style: 'width: 380px',
               },
             },
             {
@@ -69,7 +69,8 @@
               'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
               el: {
                 clearable: true,
-                style: 'width: 350px',
+                style: 'width: 380px',
+                placeholder: '收回欠款未满足设置比例时，将不会发放清欠奖金',
               },
             },
             {
@@ -82,7 +83,7 @@
               'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
               el: {
                 clearable: true,
-                style: 'width: 350px',
+                style: 'width: 380px',
               },
             },
             {
@@ -262,6 +263,9 @@
   }
   ::v-deep.elm-form > .el-form-item--small.el-form-item:not(:nth-last-child(1)) {
     margin-bottom: 18px;
+  }
+  ::v-deep .el-input-group .el-input__inner {
+    padding-right: 20px;
   }
 </style>
 

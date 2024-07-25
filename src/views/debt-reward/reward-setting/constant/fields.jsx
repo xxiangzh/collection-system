@@ -11,7 +11,7 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      style: 'width: 350px',
+      style: 'width: 380px',
       disabled: false,
     },
   },
@@ -24,7 +24,7 @@ export const FIELD_LIST = [
       clearable: true,
       maxlength: 20,
       'show-word-limit': true,
-      style: 'width: 350px',
+      style: 'width: 380px',
     },
   },
   {
@@ -38,7 +38,7 @@ export const FIELD_LIST = [
     'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
     el: {
       clearable: true,
-      style: 'width: 350px',
+      style: 'width: 380px',
     },
   },
   {
@@ -53,7 +53,7 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      style: 'width: 350px',
+      style: 'width: 380px',
     },
   },
   {
@@ -69,7 +69,7 @@ export const FIELD_LIST = [
       value: 'value',
     },
     el: {
-      style: 'width: 350px',
+      style: 'width: 380px',
     },
   },
   {
