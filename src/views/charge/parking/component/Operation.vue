@@ -15,6 +15,7 @@
           click: () => {
             $emit('action', 'monthCardPay');
           },
+          permission: 'MONTH_CARD_PAY',
         },
         {
           name: '添加收款记录',
