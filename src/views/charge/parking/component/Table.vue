@@ -1,5 +1,9 @@
 <template>
   <div class="detail-table" v-loading="isLoading">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      实收金额 <span>{{ statistData.amount }}</span> 退款金额 <span>{{ statistData.refundAmount }}</span>
+    </div>
     <elm-vxe-table
       border
       :columns="columns"
@@ -16,6 +20,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapState } from 'vuex';
   import columnsObj from '../constant/columns';
   import tableSelectMixins from '@/mixins/tableSelectMixins';
 
@@ -26,6 +31,9 @@
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
       },
+      ...mapState({
+        statistData: (state) => state.statistics.statistData,
+      }),
     },
     mounted() {
       columnsObj.sendThis(this);

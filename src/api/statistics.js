@@ -28,6 +28,7 @@ const urls = Object.assign(
       'contract-check': 'contract/check/statisByCheckStatus',
       'contract-multi': 'contract/multi/statisByStatus',
       'contract-rent': 'contract/rent/statisByStatus',
+      'charge-parking': 'chr/charge/pagePark/sumAmount',
     },
     base
   ),
