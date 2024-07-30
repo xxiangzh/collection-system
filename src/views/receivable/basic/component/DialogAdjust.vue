@@ -177,6 +177,7 @@
                           this.$refs[ref].clearValidate(validateProp('adjustAmount'));
                         });
                       }}
+                      disabled={!this.isAdjustAuthority && !row.canAdjustFlag}
                     >
                       <el-option label="按比例" value="0" />
                       <el-option label="按金额" value="1" />
@@ -316,13 +317,14 @@
                   ]}
                   style="margin-right: 0"
                 >
-                  <el-input v-model={row.description}></el-input>
+                  <el-input v-model={row.description} disabled={!this.isAdjustAuthority && !row.canAdjustFlag}></el-input>
                 </el-form-item>
               );
             },
           },
         ],
         tableLoading: false,
+        isAdjustAuthority: false,
       };
     },
     computed: {
@@ -331,6 +333,9 @@
       },
     },
     created() {
+      const store = this.$store.state.menu?.buttonData || [];
+      const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
+      this.isAdjustAuthority = commonBtnCode.includes('IS_ADJUST');
       this.$nextTick(async () => {
         this.dialogVisible = true;
         this.formData.data = { ...this.updateRow };
