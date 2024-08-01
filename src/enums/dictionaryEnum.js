@@ -373,4 +373,9 @@ export default {
     state: 'reductType',
     option: {},
   },
+  PRJST: {
+    commit: 'SET_PROJECT_STATE_TYPE',
+    state: 'projectStateType',
+    option: {},
+  },
 };
