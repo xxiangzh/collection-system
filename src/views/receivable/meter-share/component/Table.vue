@@ -12,16 +12,24 @@
               $emit('action', 'monthMeter');
             },
           },
+
           {
-            name: '下载模板',
+            name: '下载抄表读数模板',
             click: () => {
-              handleAction('exportTemplate');
+              handleAction('exportMeterReadingTemplate');
             },
-            permission: 'DOWNLOAD',
+            permission: 'DOWNLOAD_METER_READING',
             group: 'download',
             show: status === '4',
           },
-          { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
+          {
+            name: '导入抄表读数',
+            permission: 'IMPORT_METER_READING',
+            group: 'upload',
+            click: ({ file }) => handleAction('importMeterReading', file),
+            show: status === '4',
+          },
+          { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export', show: status === '4' },
         ]"
       >
       </elm-buttons>
