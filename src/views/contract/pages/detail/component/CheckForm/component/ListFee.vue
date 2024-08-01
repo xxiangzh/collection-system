@@ -33,7 +33,7 @@
     </el-form>
     <div style="text-align: center; margin: 15px 0 -15px 0" v-if="formData.data.contractStatus !== 'APPROVED'">
       <el-button type="primary" @click="feeSave" v-if="isShowSubmit">提交</el-button>
-      <el-button @click="reset">重置</el-button>
+      <el-button @click="reset">重置调整金额</el-button>
     </div>
   </div>
 </template>
