@@ -395,11 +395,15 @@
     .el-transfer-panel__footer {
       position: absolute;
       top: 40px;
+      &::after {
+        display: none;
+      }
     }
     .left-filter {
       margin: 15px 15px 0;
       border-bottom: 1px solid #eee;
       .el-form-item {
+        display: flex;
         margin-right: 0;
       }
       .el-select.el-select--small {
