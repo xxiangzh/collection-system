@@ -1,6 +1,6 @@
 <template>
   <div class="table receivable-basic">
-    <elm-vxe-table
+    <elm-table
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -61,7 +61,8 @@
             label: '计费对象',
             prop: 'chargeObjectName',
             sortable: 'custom',
-            render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</span>,
           },
           {
             label: '公区',
@@ -117,8 +118,9 @@
           },
           {
             label: '业主状态',
+            width: 140,
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{row.ownerStatusText}</span>,
+            render: (h, { row }) => <span style={{ 'white-space': 'pre-line' }}>{row.ownerStatusText}</span>,
           },
           {
             label: '应收总额',
