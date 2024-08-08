@@ -118,7 +118,7 @@
           {
             label: '业主状态',
             showOverflowTooltip: true,
-            render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
+            render: (h, { row }) => <span>{row.ownerStatusText}</span>,
           },
           {
             label: '应收总额',
