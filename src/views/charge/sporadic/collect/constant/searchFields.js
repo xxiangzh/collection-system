@@ -148,6 +148,21 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '缴费入口',
+    value: 'chargeChannelList',
+    type: 'select',
+    list: 'chargeChannelTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+    },
+  },
 ];
 export const FIELD_DIALOG_LIST = [
   {

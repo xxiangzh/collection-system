@@ -69,6 +69,7 @@
           },
           customerStatusList,
           buildingsList: [],
+          chargeChannelTypeList: [],
         },
         formData: {
           ref: null,
@@ -235,6 +236,21 @@
                 clearable: true,
               },
             },
+            {
+              label: '缴费入口',
+              value: 'chargeChannelList',
+              type: 'select',
+              list: 'chargeChannelTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                multiple: true,
+              },
+            },
           ],
         },
       };
@@ -275,15 +291,16 @@
         };
       },
       async init() {
-        const [paywayList, approveList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
           this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

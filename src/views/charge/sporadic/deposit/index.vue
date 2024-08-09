@@ -68,6 +68,7 @@
           paywayList: [], // 支付渠道
           approveList: [], // 审批状态
           customerStatusList,
+          chargeChannelTypeList: [],
         },
         formData: {
           ref: null,
@@ -137,11 +138,15 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.paywayList = await this.getSelectData({
-          apiName: 'paywayList',
-          alias: { label: 'name', value: 'code' },
-        });
-        this.listTypeInfo.approveList = await useDictionary('APPRST');
+        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
       },
       handleEvent(ev, val) {
         switch (ev) {

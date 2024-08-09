@@ -60,6 +60,7 @@
           approveList: [], // 审批状态
           buildingsList: [],
           customerStatusList,
+          chargeChannelTypeList: [],
         },
         formData: {
           ref: null,
@@ -136,15 +137,16 @@
         };
       },
       async init() {
-        const [paywayList, approveList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
           this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
       },
       handleEvent(ev, val) {
         switch (ev) {
