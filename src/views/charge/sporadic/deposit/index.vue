@@ -72,7 +72,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            chargeChannelList: [],
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },

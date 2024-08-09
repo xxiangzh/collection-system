@@ -78,6 +78,7 @@
             businessTypeList: [],
             buildingIdList: [],
             serialNo: '',
+            chargeChannelList: [],
           },
           fieldList: [
             {

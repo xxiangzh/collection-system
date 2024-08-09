@@ -67,6 +67,7 @@
           data: {
             buildingIdList: [],
             dataMigrationFlag: true, // 数据迁移标志
+            chargeChannelList: [],
           },
           rules: {},
           fieldList: FIELD_LIST,

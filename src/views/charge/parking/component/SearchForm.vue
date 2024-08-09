@@ -27,7 +27,7 @@
         },
         formData: {
           ref: null,
-          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [] },
+          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [], chargeChannelList: [] },
           fieldList: [
             // {
             //   label: '收费项',
