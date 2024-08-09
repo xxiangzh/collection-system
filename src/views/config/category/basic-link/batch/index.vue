@@ -456,6 +456,10 @@
                 type: 'warning',
               });
 
+            if (!this.isCancel && this.query.productList.find((item) => item.magnification === 0 || item.magnification === '0')) {
+              return this.$message.error('倍率不能为0');
+            }
+
             // if (!this.isCancel) {
             //   for (let j = 0; j < this.query.chargeObjects.length; j++) {
             //     for (let i = j + 1; i < this.query.chargeObjects.length; i++) {
