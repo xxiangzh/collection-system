@@ -11,7 +11,7 @@
             >{{ $route.meta.typeName === 'recheck' ? '复审' : '审核' }}不通过</el-button
           >
         </template>
-        <el-button v-else type="primary" @click="validateForm(submit)" v-preventReClick v-permission="'SAVE'">保存</el-button>
+        <el-button v-else-if="isShowSave" type="primary" @click="validateForm(submit)" v-preventReClick>保存</el-button>
       </template>
       <el-button v-if="isShowBack" @click="$router.go(-1)">{{
         $route.path.includes('/detail/detail') ? '返回' : '取消'
@@ -128,6 +128,13 @@
         const btnArr =
           this.$store.state.menu?.buttonData?.[params?.id ? path.replace(`${params.id}`, ':id') : path]?.button || [];
         return btnArr.includes('BACK');
+      },
+      isShowSave() {
+        if (!this.$route.path.includes('/detail/add')) {
+          return true;
+        }
+        const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+        return btnArr?.includes('SAVE');
       },
     },
     watch: {
