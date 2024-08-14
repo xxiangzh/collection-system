@@ -366,7 +366,7 @@
               break;
             default:
               params = formValue;
-              megStr = '提交成功';
+              megStr = '保存成功';
               break;
           }
 
