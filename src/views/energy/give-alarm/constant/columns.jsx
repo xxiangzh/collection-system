@@ -12,6 +12,16 @@ export const COLUMNS = [
     prop: 'meterType',
     minWidth: 90,
     showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <span>
+        {{
+          户表: '收费（户表）',
+          缴费表: '非收费（支付表）',
+          公区表: '非收费（公区）',
+          公摊表: '收费（分摊）',
+        }[row.meterType] || row.meterType}
+      </span>
+    ),
   },
   {
     label: '仪表位置',
