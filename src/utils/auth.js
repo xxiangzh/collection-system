@@ -47,9 +47,9 @@ export function setFineToken(token) {
 }
 
 export function getSystemId() {
-  return localStorage.getItem('system_id');
+  return sessionStorage.getItem('system_id') || defaultSettings.systemId;
 }
 
 export function setSystemId(id) {
-  localStorage.setItem('system_id', id || defaultSettings.systemId);
+  sessionStorage.setItem('system_id', id || defaultSettings.systemId);
 }

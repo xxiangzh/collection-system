@@ -10,6 +10,7 @@ import contract from './modules/contract';
 import report from './modules/report';
 import debtReward from './modules/debt-reward';
 import collection from './modules/collection';
+import energy from './modules/energy';
 import trade from './modules/trade';
 import payment from './modules/payment';
 
@@ -60,6 +61,7 @@ const defaultRoute = {
     ...trade,
     ...errorPage,
     ...debtReward,
+    ...energy,
     ...payment,
   ],
 };

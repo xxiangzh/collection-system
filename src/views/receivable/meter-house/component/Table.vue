@@ -25,6 +25,7 @@
           },
           { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export' },
           { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
+          { name: '引用', click: () => handleAction('readingRef'), permission: 'READING_REF', show: status === '4' },
         ]"
       >
       </elm-buttons>
@@ -41,7 +42,8 @@
       >
         <el-button v-permission="'IMPORT'">导入</el-button>
       </el-upload>
-      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button> -->
+      <el-button @click="() => handleAction('export')" v-permission="'EXPORT'">导出</el-button>
+      <el-button @click="() => handleAction('readingRef')" v-permission="'READING_REF'" v-if="status === '4'">引用</el-button> -->
     </div>
     <div class="table" v-loading="isLoading">
       <elm-vxe-table
