@@ -46,6 +46,14 @@
                 clearable: true,
               },
             },
+            {
+              label: '创建人',
+              value: 'createBy',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };

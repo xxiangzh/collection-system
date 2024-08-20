@@ -58,7 +58,7 @@
                   trigger: 'change',
                 }"
               >
-                <el-cascader
+                <ElCascaderWithSelectAll
                   v-model="row.categoryIds"
                   :props="{
                     multiple: true,
@@ -71,7 +71,7 @@
                   placeholder="请选择一个或者多个收费类别"
                   :options="listTypeInfo.categoryTypeList"
                   @change="categoryIdsChange()"
-                ></el-cascader>
+                ></ElCascaderWithSelectAll>
               </el-form-item>
               <el-form-item
                 v-if="formData.data.strategyLevel === 'PROJECT'"
@@ -83,7 +83,7 @@
                   trigger: 'change',
                 }"
               >
-                <el-cascader
+                <ElCascaderWithSelectAll
                   v-model="row.productIds"
                   :props="{
                     multiple: true,
@@ -96,7 +96,7 @@
                   placeholder="请选择一个或者多个收费类别"
                   :options="listTypeInfo.productSelectList"
                   @change="productIdsRowChange(row)"
-                ></el-cascader>
+                ></ElCascaderWithSelectAll>
               </el-form-item>
               <!-- <el-form-item
                 label="收费类别"
@@ -298,6 +298,7 @@
   import { collectionReduceTypes, OR } from '@/enums/commonEnum';
   import { useProjectList } from '@/hooks/event/useProject';
   import { strategyLevelList } from '../constant/enums';
+  import ElCascaderWithSelectAll from './ElCascaderWithSelectAll.vue';
 
   const reduceObj = {
     overdueRangeDTOS: [
@@ -315,6 +316,7 @@
     name: 'DialogForm',
     components: {
       AddMinus,
+      ElCascaderWithSelectAll,
     },
     props: {
       updateRow: {

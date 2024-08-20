@@ -27,6 +27,14 @@
                 placeholder: '请输入业主/房号/手机号',
               },
             },
+            {
+              label: '创建人',
+              value: 'createBy',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
