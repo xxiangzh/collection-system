@@ -251,6 +251,6 @@ export const collectionStrategyTypes = {
 };
 
 export const receiptDes = {
-  remark: '此处填写内容，将同步显示至电子收据最下方说明栏中；',
-  summary: '此处填写仅备注文字内容，不会显示至电子收据；',
+  remark: '填写内容同步至电子收据',
+  summary: '仅备注不在电子收据中显示',
 };
