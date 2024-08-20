@@ -52,7 +52,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
-  import { customerStatusList } from '@/enums/commonEnum';
+  import { customerStatusList, OR } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -133,6 +133,8 @@
             },
           },
           chargeChannelTypeList: [],
+          categoryList: [],
+          orList: OR,
         },
         formData: {
           ref: null,
@@ -140,6 +142,7 @@
             buildingIdList: [],
             dataMigrationFlag: false, // 数据迁移标志
             chargeChannelList: [],
+            categoryIdList: [],
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -267,16 +270,23 @@
         };
       },
       async init() {
-        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList, categoryList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
           useDictionary('CHRCHL'),
+          this.getSelectData({
+            apiName: 'categoryListSimple',
+            alias: { label: 'name', value: 'id' },
+            params: {
+              orderBuzCodeList: ['03'],
+            },
+          }),
           this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList, categoryList };
       },
       handleEvent(ev, val) {
         switch (ev) {

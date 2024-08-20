@@ -78,6 +78,7 @@ const exportUrls = Object.assign(
       'receivable-status': 'monitor/export',
       'receivable-adjust': 'receivable/adjust/export/records',
       'receivable-meter-share-reading': 'meter/share/reading/exportMeterReadingNoRec',
+      'charge-sporadic-collect': 'chr/charge/listOdd/export',
     },
     base
   ),

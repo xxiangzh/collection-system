@@ -454,6 +454,14 @@ const sApi = {
       data,
     });
   },
+  // 收费类别
+  categoryListSimple(data) {
+    return request({
+      url: `${base}/fee/category/listSimple`,
+      method: 'post',
+      data,
+    });
+  },
   // 催收行为
   collectionActionList(data) {
     return request({

@@ -163,6 +163,36 @@ export const FIELD_LIST = [
       multiple: true,
     },
   },
+  {
+    label: '收费类别',
+    value: 'categoryIdList',
+    type: 'select',
+    list: 'categoryList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
+    label: '是否临时收费',
+    value: 'isTemp',
+    type: 'select',
+    list: 'orList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
 ];
 export const FIELD_DIALOG_LIST = [
   {

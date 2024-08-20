@@ -238,6 +238,16 @@ export default {
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
+    {
+      label: '收费类别',
+      prop: 'categoryName',
+    },
+    {
+      label: '是否临时收费',
+      minWidth: 110,
+      prop: 'isTempText',
+      // render: (h, { row }) => <span>{OR[row.isTemp]?.label ?? '-'}</span>,
+    },
   ],
   sporadicColumns: [
     {
