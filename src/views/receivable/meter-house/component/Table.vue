@@ -48,7 +48,7 @@
     <div class="table" v-loading="isLoading">
       <elm-vxe-table
         border
-        @pageChange="getTableData"
+        @pageChange="getTableList"
         :columns="columns"
         :data="tableData"
         :total="total"
@@ -58,8 +58,7 @@
         ref="multipleTable"
         :max-height="tableHeight"
         :reserve-selection="true"
-        row-key="id"
-        @selection-change="handleSelectionChange"
+        :row-key="rowKey"
         key="meterReadingId"
       />
     </div>
@@ -69,13 +68,14 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common.js';
   import { COLUMNS, sendThis } from '../constant/columns';
   import PriceDetail from './PriceDetail.vue';
   import { getReadingLog } from '../service/interactors';
+  import tableSelectMixins from '@/mixins/tableSelectMixins';
 
   export default {
     name: 'PageTable',
+    mixins: [tableSelectMixins],
     props: {
       status: {
         type: String,
@@ -86,18 +86,8 @@
     },
     computed: {
       ...mapState({
-        total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData.map((i) => ({ ...i, table: [] })),
-        isLoading: (state) => state.common.isLoading,
+        tableData: (state) => state.table.tableData.map((i) => ({ ...i, CHECKED: false, table: [] })),
       }),
-      params: {
-        get() {
-          return this.$store.state.common.tableQuery;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
-        },
-      },
       tableHeight() {
         return this.$store.state.table.isExpand ? '532px' : '580px';
       },
@@ -109,12 +99,17 @@
         ids: [],
         isSelectAll: false,
         ladderPriceJson: [],
+        rowKey: 'meterReadingId',
       };
     },
     watch: {
       status(val) {
         this.clearSelection();
+        this.reset();
         this.columns[this.columns.length - 1].width = val === '4' ? 180 : 280;
+      },
+      selectArr(selection) {
+        this.handleSelectionChange(selection);
       },
     },
     created() {
@@ -129,7 +124,7 @@
         switch (evName) {
           case 'export':
             const params = {
-              isFullExport: this.ids.length ? false : true,
+              isFullExport: this.checkedAll,
               meterReadingIdList: this.ids,
             };
             this.$emit('behavior', evName, params);
@@ -162,6 +157,22 @@
       async getReadingDetail(row, type) {
         const data = await getReadingLog({ meterReadingId: row.meterReadingId, type });
         row.table = data;
+      },
+      getTableList() {
+        if (this.pageDiy.rowCheckboxDisabled) {
+          this.pageChange();
+        } else {
+          this.getTableData();
+          this.reset();
+        }
+      },
+      pageDiySelectAll() {
+        this.pageDiy.rowCheckboxDisabled = true;
+        this.pageDiy.allCheckboxDisabled = true;
+      },
+      pageDiyReset() {
+        this.pageDiy.rowCheckboxDisabled = false;
+        this.pageDiy.allCheckboxDisabled = false;
       },
     },
   };

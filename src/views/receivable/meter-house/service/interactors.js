@@ -1,5 +1,5 @@
 import { Message, MessageBox } from 'element-ui';
-import store from '@/store';
+import { getRouteStore } from '@/store';
 import { useProject } from '@/hooks/event/useProject';
 import Api from './api';
 
@@ -40,6 +40,7 @@ export async function setLock(meterReadingIdList) {
         'lock'
       );
       Message.success('锁定成功');
+      const store = getRouteStore();
       await store.dispatch(`table/getTableData`);
       // await store.dispatch(`statistics/getStatisticData`);
       resolve(data);
@@ -95,6 +96,7 @@ export async function setReceivable(meterReadingIdList) {
         },
         'receivable'
       );
+      const store = getRouteStore();
       await store.dispatch(`table/getTableData`);
       // await store.dispatch(`statistics/getStatisticData`);
       Message.success('应收生成成功');
@@ -141,6 +143,7 @@ export async function cancelLock(meterReadingIdList) {
         'unlock'
       );
       Message.success('取消锁定成功');
+      const store = getRouteStore();
       await store.dispatch(`table/getTableData`);
       // await store.dispatch(`statistics/getStatisticData`);
     })
@@ -265,6 +268,7 @@ export async function adjustMeter(params) {
 export async function readingRef(params) {
   const { data } = await Api.baseApi(params, 'readingRef');
   Message.success('引用成功');
+  const store = getRouteStore();
   await store.dispatch(`table/getTableData`);
   return data;
 }
