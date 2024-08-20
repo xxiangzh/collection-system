@@ -14,6 +14,7 @@
         v-loading="loading"
         @selection-change="handleSelectionChange"
         @select="handleSelect"
+        :showSummary="true"
       />
     </el-col>
     <el-col :span="14">
@@ -178,7 +179,7 @@
           // 根据左边的选中状态，处理右边的表格
           setTimeout(() => {
             // 由于【由早及晚】处理的集合
-            const morToNigArr = this.tableData.filter((_, index) => isChecked ? index >= currentIndex : index > currentIndex);
+            const morToNigArr = this.tableData.filter((_, index) => (isChecked ? index >= currentIndex : index > currentIndex));
             this.handleSelectionChange(morToNigArr);
           }, 0);
         }

@@ -42,7 +42,7 @@ const amountShowAs = (amount) => {
 export const columns = [
   {
     type: 'selection',
-    width: 50,
+    width: 60,
     reserveSelection: true,
   },
   {
