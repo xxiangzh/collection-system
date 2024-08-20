@@ -8,6 +8,7 @@
     @close="handleClick('cancel')"
   >
     <elm-form
+      :disabled="dialogRow.isDetail"
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
@@ -33,8 +34,8 @@
       </template>
     </elm-form>
     <span slot="footer">
-      <el-button type="primary" @click="handleClick('save')">确定</el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
+      <el-button v-if="!dialogRow.isDetail" type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button @click="handleClick('cancel')">{{ dialogRow.isDetail ? '关闭' : '取消' }}</el-button>
     </span>
   </el-dialog>
 </template>
@@ -55,7 +56,7 @@
     computed: {
       ...mapState('user', ['userData']),
       dialogTitle() {
-        return this.dialogRow.isEdit ? '修改配置' : '新建配置';
+        return this.dialogRow.isEdit ? '修改配置' : this.dialogRow.isDetail ? '配置详情' : '新建配置';
       },
     },
     data() {
@@ -103,7 +104,7 @@
         this.listTypeInfo.applyProjectsList = data;
       });
       console.log(this.dialogRow.projects);
-      if (this.dialogRow?.isEdit) {
+      if (this.dialogRow?.isEdit || this.dialogRow?.isDetail) {
         this.form = { ...this.dialogRow, applyProjects: this.dialogRow.projectIds.map((i) => i / 1) };
         this.$findItem(this.formData.fieldList, 'applyProjects').show = !!(this.form.score === 'PROJECT');
       }
