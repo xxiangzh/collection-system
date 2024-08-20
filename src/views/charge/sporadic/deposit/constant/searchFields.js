@@ -141,6 +141,7 @@ export const FIELD_LIST = [
     el: {
       clearable: true,
       multiple: true,
+      'collapse-tags': true,
     },
   },
 ];

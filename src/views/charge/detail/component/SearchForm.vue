@@ -250,6 +250,7 @@
               el: {
                 clearable: true,
                 multiple: true,
+                'collapse-tags': true,
               },
             },
           ],
