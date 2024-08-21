@@ -1,6 +1,6 @@
 import Vue from 'vue';
 // ele二次封装
-import ElmUi from '@poly/elm-ui';
+import ElmUi, { operationLog } from '@poly/elm-ui';
 
 // 数字加减乘除等：加 plus、减 minus、乘 times、除 div
 import Big from 'big.js';
@@ -35,6 +35,7 @@ import RouterkeepAlive from './plugins/keep-alive';
 import CommonDialog from './plugins/CommonDialog/main.vue';
 import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 
+Vue.prototype.$operationLog = operationLog;
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.component('router-keep-alive', RouterkeepAlive);

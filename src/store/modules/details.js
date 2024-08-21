@@ -6,6 +6,7 @@
  * @Description: 详情
  */
 
+import Vue from 'vue';
 import sApi from '@/api/details';
 import router from '@/router';
 
@@ -20,6 +21,7 @@ const actions = {
     return new Promise(async (resolve, reject) => {
       try {
         const { data } = await sApi.details(params, typeName);
+        Vue.prototype.$operationLog.setDetail(data);
         resolve(data);
       } catch (error) {
         console.log(`详情报错信息：`, error);

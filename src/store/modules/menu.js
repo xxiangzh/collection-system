@@ -20,17 +20,24 @@ function getFlatMenuData(tree) {
 
 function getMenuPath(tree) {
   // 无需做权限path
+  const menuObj = {};
   const paths = defaultSettings.globalRouteAuth;
-  function recurs(data) {
+  function recurs(data, firstLevel) {
     data.forEach((i) => {
       paths.push(i.path);
+      menuObj[i.path] = {
+        title: i.meta.title,
+        code: i.code,
+        resourceId: i.id,
+        firstLevelResourceId: firstLevel?.id,
+      };
       if (i.children) {
-        recurs(i.children);
+        recurs(i.children, i.parentId === 0 ? i : firstLevel);
       }
     });
   }
   recurs(tree || []);
-  return paths;
+  return { paths, menuObj };
 }
 
 function getshortTitles(tree) {
@@ -89,6 +96,7 @@ const state = {
   fullMenuData: [],
   flatMenuData: [],
   shortTitles: getshortTitles(router.options.routes[0].children),
+  menuInfo: {},
 };
 
 const getters = {};
@@ -115,9 +123,10 @@ const actions = {
         commit('SET_FLAT_MENU_DATA', getFlatMenuData(deepClone(data[0].children))); // 平铺的菜单权限
         const { title, logoUrl, children } = entities(data);
         const menuData = deleteChildrenNode(children, 'MENU'); // 菜单数据
-        const menuPath = getMenuPath(children); // 菜单权限
+        const { paths: menuPath, menuObj } = getMenuPath(children); // 菜单权限
         commit('SET_MENU_DATA', menuData);
         commit('SET_MENU_PATH_DATA', menuPath);
+        commit('SET_MENU_INFO', menuObj);
         // 系统详细信息
         commit('SET_SYSTEM_INFO', {
           title,
@@ -164,6 +173,9 @@ const mutations = {
   },
   SET_MENU_PATH_DATA(state, payload) {
     state.menuPath = payload;
+  },
+  SET_MENU_INFO(state, payload) {
+    state.menuInfo = payload;
   },
   SET_SYSTEM_INFO(state, payload) {
     document.title = payload.title;
