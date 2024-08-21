@@ -243,6 +243,10 @@ export default {
       prop: 'categoryName',
     },
     {
+      label: '收费项目',
+      prop: 'productName',
+    },
+    {
       label: '是否临时收费',
       minWidth: 110,
       prop: 'isTempText',

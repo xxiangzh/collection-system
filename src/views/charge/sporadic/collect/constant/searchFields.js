@@ -181,6 +181,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '收费项目',
+    value: 'productName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '是否临时收费',
     value: 'isTemp',
     type: 'select',
