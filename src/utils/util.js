@@ -532,16 +532,19 @@ export function formatPrice(money, d) {
 
 export function findFirstTarget(source, target) {
   const allPathList = [];
-  const getPath = (list) => {
+  const getPath = (list, level) => {
     list.forEach((item) => {
       if (item.children) {
-        getPath(item.children);
+        getPath(item.children, level + 1);
+        if (level === 3 && item.nodeType === 'MODUL') {
+          allPathList.push(item.path);
+        }
       } else {
         allPathList.push(item.path);
       }
     });
   };
-  getPath(source);
+  getPath(source, 1);
   const path = allPathList.find((item) => {
     return target.some((t) => item === t);
   });
