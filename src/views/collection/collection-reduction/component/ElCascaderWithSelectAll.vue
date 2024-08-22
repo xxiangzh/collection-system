@@ -98,7 +98,7 @@
 
 <style lang="scss">
   .cascader-popper-select-all {
-    .el-cascader-node:first-child {
+    .el-cascader-menu:first-of-type .el-cascader-node:first-child {
       padding: 0 10px;
       justify-content: flex-end;
       .el-cascader-node__label {
