@@ -181,7 +181,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费项目',
+    label: '收费项',
     value: 'productName',
     type: 'input',
     hidden: true,

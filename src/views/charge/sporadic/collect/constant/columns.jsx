@@ -243,7 +243,7 @@ export default {
       prop: 'categoryName',
     },
     {
-      label: '收费项目',
+      label: '收费项',
       prop: 'productName',
     },
     {
