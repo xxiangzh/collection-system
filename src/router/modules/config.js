@@ -185,14 +185,6 @@ export default [
             },
           },
           {
-            path: '/config/receivable/logo-layout',
-            component: () => import('@/layouts/BlankLayout.vue'),
-            redirect: '/config/receivable/logo',
-            meta: {
-              title: 'Logo管理',
-            },
-          },
-          {
             path: '/config/receivable/logo',
             redirect: () => {
               const childrenList = ['/config/receivable/logo/project', '/config/receivable/logo/tenant'];
@@ -277,14 +269,6 @@ export default [
               typeName: 'config-payment-methods',
               activeMenu: '/config/charge',
               isHiddenTitle: true,
-            },
-          },
-          {
-            path: '/config/charge/collection/layout',
-            component: () => import('@/layouts/BlankLayout.vue'),
-            redirect: '/config/charge/collection',
-            meta: {
-              title: '托收配置',
             },
           },
           {
