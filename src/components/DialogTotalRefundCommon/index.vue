@@ -56,7 +56,14 @@
           </div>
         </div>
         <el-form-item label="备注" class="mt-25" label-width="95px">
-          <el-input type="textarea" v-model="form.remark" rows="3" class="wid_100" :show-word-limit="false"></el-input>
+          <el-input
+            type="textarea"
+            v-model="form.remark"
+            rows="3"
+            class="wid_100"
+            :show-word-limit="false"
+            :placeholder="this.$receiptDes.summary"
+          ></el-input>
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">

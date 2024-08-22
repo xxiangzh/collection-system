@@ -35,6 +35,11 @@ import RouterkeepAlive from './plugins/keep-alive';
 import CommonDialog from './plugins/CommonDialog/main.vue';
 import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 
+import { receiptDes } from './enums/commonEnum.js';
+
+// eslint-disable-next-line no-multi-assign
+Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
+
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.component('router-keep-alive', RouterkeepAlive);

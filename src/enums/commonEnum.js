@@ -263,3 +263,8 @@ export const collectionStrategyTypes = {
     value: 'SPECIAL',
   },
 };
+
+export const receiptDes = {
+  remark: '填写内容同步至电子收据',
+  summary: '仅备注不在电子收据中显示',
+};
