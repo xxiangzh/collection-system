@@ -43,6 +43,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '门牌号',
+    minWidth: '80px',
+    prop: 'streetNo',
+    showOverflowTooltip: true,
+  },
+  {
     label: '分润对象',
     minWidth: '80px',
     prop: 'rewardTypeName',

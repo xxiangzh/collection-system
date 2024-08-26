@@ -76,6 +76,11 @@
             showOverflowTooltip: true,
           },
           {
+            label: '门牌号',
+            prop: 'streetNo',
+            showOverflowTooltip: true,
+          },
+          {
             label: '车场',
             prop: 'parkName',
             showOverflowTooltip: true,

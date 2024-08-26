@@ -26,6 +26,10 @@ export const COLUMNS = [
     sortable: 'custom',
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+  },
+  {
     label: '客户名称',
     render: (h, { row }) => <span>{row.customerName || '-'}</span>,
   },
