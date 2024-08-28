@@ -31,7 +31,7 @@
       </el-select>
     </el-form-item>
     <el-form-item label="客户状态">
-      <el-select v-model="form.customerStatus" placeholder="请选择客户状态" :style="{ width: '100%' }" clearable filterable>
+      <el-select v-model="form.customerStatus" placeholder="请选择客户状态" :style="{ width: '100%' }" filterable>
         <el-option
           :label="item.label"
           :value="item.value"
@@ -81,6 +81,7 @@
           chargeObjectType: '',
           productId: '',
           roomNo: '',
+          customerStatus: true,
         },
       };
     },
