@@ -44,6 +44,11 @@ export default {
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
     {
+      label: '门牌号',
+      prop: 'streetNo',
+      fixed: 'left',
+    },
+    {
       label: '客户名称',
       fixed: 'left',
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,

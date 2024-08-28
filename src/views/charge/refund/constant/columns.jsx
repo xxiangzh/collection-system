@@ -17,6 +17,10 @@ export default {
       prop: 'buildingName',
     },
     {
+      label: '门牌号',
+      prop: 'streetNo',
+    },
+    {
       label: '原单号',
       prop: 'chargeSerialNo',
     },

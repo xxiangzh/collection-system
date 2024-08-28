@@ -33,6 +33,11 @@ export const COLUMNS = [
     fixed: 'left',
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+    fixed: 'left',
+  },
+  {
     label: '客户名称',
     prop: 'customerName',
     fixed: 'left',

@@ -144,6 +144,15 @@ export const FIELD_LIST = [
       'collapse-tags': true,
     },
   },
+  {
+    label: '门牌号',
+    value: 'streetNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];
 export const FIELD_DIALOG_LIST = [
   {

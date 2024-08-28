@@ -12,6 +12,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+    showOverflowTooltip: true,
+  },
+  {
     label: '客户名称',
     prop: 'customerName',
     showOverflowTooltip: true,
