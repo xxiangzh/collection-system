@@ -25,6 +25,10 @@ export const COLUMNS = [
     prop: 'buildingName',
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+  },
+  {
     label: '客户名称',
     prop: 'customerName',
   },

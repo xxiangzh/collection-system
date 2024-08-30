@@ -31,6 +31,10 @@ export default {
       sortable: 'custom',
     },
     {
+      label: '门牌号',
+      prop: 'streetNo',
+    },
+    {
       label: '客户名称',
       prop: 'customerName',
       render: (h, { row }) => {

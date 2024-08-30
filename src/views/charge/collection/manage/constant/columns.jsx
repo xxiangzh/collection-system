@@ -47,6 +47,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+    showOverflowTooltip: true,
+  },
+  {
     label: '托收月份',
     prop: 'collectionMonth',
     minWidth: '150px',

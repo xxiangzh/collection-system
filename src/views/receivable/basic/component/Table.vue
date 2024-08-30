@@ -1,6 +1,6 @@
 <template>
   <div class="table receivable-basic">
-    <elm-table
+    <elm-vxe-table
       border
       @pageChange="getTableList"
       :columns="columns"
@@ -15,6 +15,7 @@
       :row-class-name="rowClassName"
       @row-click="rowClick"
       @sort-change="sortChange"
+      :scrollY="{ enabled: false }"
     />
   </div>
 </template>
@@ -76,6 +77,11 @@
             showOverflowTooltip: true,
           },
           {
+            label: '门牌号',
+            prop: 'streetNo',
+            showOverflowTooltip: true,
+          },
+          {
             label: '车场',
             prop: 'parkName',
             showOverflowTooltip: true,
@@ -115,11 +121,12 @@
           {
             label: '业主名称',
             prop: 'ownerName',
+            showOverflowTooltip: false,
           },
           {
             label: '业主状态',
             width: 140,
-            showOverflowTooltip: true,
+            showOverflowTooltip: false,
             render: (h, { row }) => <span style={{ 'white-space': 'pre-line' }}>{row.ownerStatusText}</span>,
           },
           {
