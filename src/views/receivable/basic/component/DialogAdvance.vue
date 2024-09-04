@@ -496,12 +496,13 @@
               if (valid) {
                 switch (this.currentDialogType) {
                   case 'transfer':
-                    const { accountId, remark } = this.formData.data;
+                    const { accountId, remark, receiptRemark } = this.formData.data;
                     this.handleSave(() =>
                       fetch(
                         {
                           accountId,
                           remark,
+                          receiptRemark,
                           transferToDetails: [this.formData.data],
                         },
                         'transfer'
