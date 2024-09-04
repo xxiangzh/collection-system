@@ -52,6 +52,19 @@ const PARKLOT_COLUMNS = [
   },
 ]
 
+const PUBLICAREA_COLUMNS = [
+  {
+    type: 'selection',
+    width: 50,
+    reserveSelection: true,
+  },
+  {
+    label: '公区名称',
+    prop: 'roomNo',
+    showOverflowTooltip: true,
+  },
+]
+
 const RECOIL_SPACE_COLUMNS = [
   ...SPACE_COLUMNS,
   {
@@ -90,6 +103,7 @@ export const COLUMNS = {
   parkLot: PARKLOT_COLUMNS,
   recoilSpace: RECOIL_SPACE_COLUMNS,
   recoilParkLot: RECOIL_PARKLOT_COLUMNS,
+  publicArea: PUBLICAREA_COLUMNS,
 }
 
 const COMMON_FIELD = [
@@ -135,6 +149,7 @@ export const FIELD_LIST = {
   building: COMMON_FIELD,
   space: [...COMMON_FIELD, ...SPACE_FIELD],
   parkLot: COMMON_FIELD,
+  publicArea: COMMON_FIELD,
 }
 
 export const CUSTOMER_TYPE_LIST = {
@@ -149,6 +164,14 @@ export const CUSTOMER_TYPE_LIST = {
   parkLot: {
     label: '车位',
     value: 'parkLot',
+  }
+}
+
+export const CUSTOMER_TYPE_LIST_WITH_PUBLICAREA = {
+  ...CUSTOMER_TYPE_LIST,
+  publicArea: {
+    label: '公区',
+    value: 'publicArea',
   }
 }
 

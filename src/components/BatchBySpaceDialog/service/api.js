@@ -10,6 +10,7 @@ const urls = {
   parkLot: `${core}/spc/parklot/page`,
   recoilSpace: `${base}/fee/product/relation/chargeobject/page`,
   recoilParkLot: `${base}/fee/product/relation/chargeobject/page`,
+  publicArea: `${base}/fee/product/relation/room/page`,
 };
 
 export default {
