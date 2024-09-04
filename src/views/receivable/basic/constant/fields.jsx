@@ -1,3 +1,5 @@
+import Vue from 'vue';
+
 export const RULES = {};
 
 export const FIELD_LIST = [
@@ -226,6 +228,27 @@ export const FIELD_LIST_REFUND = {
         clearable: true,
       },
     },
+    {
+      label: '备注',
+      value: 'remark',
+      type: 'input',
+      el: {
+        clearable: true,
+        type: 'textarea',
+        placeholder: Vue.$receiptDes.summary,
+        rows: 2,
+      },
+    },
+    {
+      label: '收据摘要',
+      value: 'receiptRemark',
+      type: 'input',
+      el: {
+        clearable: true,
+        placeholder: Vue.$receiptDes.remark,
+        type: 'textarea',
+      },
+    },
   ],
   withdrawFieldList: [
     {
@@ -284,7 +307,5 @@ export const FIELD_LIST_REFUND = {
       type: 'slot',
       required: true,
     },
-  ]
+  ],
 };
-
-
