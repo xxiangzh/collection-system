@@ -6,7 +6,7 @@
       lock-scroll
       class="normal-dialog dialogReceivableDetail"
       :visible.sync="dialogVisible"
-      width="1300px"
+      width="1400px"
       top="30px"
     >
       <div>
@@ -213,6 +213,12 @@
           },
         ],
         columnsDetail: [
+          {
+            label: '应收月份',
+            prop: 'receivableMonthStr',
+            showOverflowTooltip: true,
+            width: '90',
+          },
           {
             label: '业务时间',
             prop: 'businessTime',
