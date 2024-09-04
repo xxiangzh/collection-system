@@ -156,6 +156,14 @@
         deep: true,
       },
     },
+    activated() {
+      const timestamp = this.$route?.query?.timestamp;
+      const typeName = this.$route?.meta?.typeName;
+      if (typeName !== 'add' && timestamp && timestamp !== this.timestamp) {
+        this.getDetailForm();
+        this.timestamp = timestamp;
+      }
+    },
     async created() {
       this.$route.meta.typeName === 'add' ? this.getAddForm() : await this.getDetailForm();
       // 去掉验证
@@ -373,7 +381,9 @@
           CommonApi.baseApi(params, typeName)
             .then(({ data }) => {
               this.$message.success(megStr);
-              this.$router.replace(`${this.$route.meta.activeMenu}/detail/detail/${data ? data : formValue.contractId}`);
+              this.$router.replace(
+                `${this.$route.meta.activeMenu}/detail/detail/${data ? data : formValue.contractId}?timestamp=${Date.now()}`
+              );
             })
             .catch((err) => {
               console.log(err);
