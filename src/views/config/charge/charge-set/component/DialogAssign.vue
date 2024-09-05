@@ -340,7 +340,7 @@
             ..._obj[item.chargeBusinessType],
           };
         }
-        const { bailIsClear } = item;
+        const { bailIsClear, sharingRuleNo, tenantId } = item;
         _obj[item.chargeBusinessType][
           this.isCard(item) && sharingWay === 'BAIL' ? (bailIsClear ? 'bailIsClearChildren' : 'bailNotClearChildren') : 'children'
         ].push({
@@ -349,6 +349,9 @@
           parentId: chargeBusinessType,
           keyId: id,
           sharingRatio: this.Big(sharingRatio).times(100).toNumber(),
+          id,
+          sharingRuleNo,
+          tenantId,
         });
       });
       this.tableData = Object.values(_obj);
@@ -383,7 +386,7 @@
                 const { chargeBusinessType, isCategory } = item;
                 const ratioObj = {};
                 for (const i of item[children]) {
-                  const { categoryId, sharingNo, sharingRatio } = i;
+                  const { categoryId, sharingNo, sharingRatio, id, sharingRuleNo, tenantId } = i;
                   const curLabel = isCategory
                     ? `${PAYMENT_LIST[chargeBusinessType]?.label}-${this.productSelectList[categoryId]?.label}`
                     : PAYMENT_LIST[chargeBusinessType]?.label || '';
@@ -407,6 +410,9 @@
                     isCategory,
                     categoryId: categoryId || 0,
                     sharingRatio: this.Big(sharingRatio).div(100).toNumber(),
+                    id,
+                    sharingRuleNo,
+                    tenantId,
                   };
                   if (children === 'bailIsClearChildren' || children === 'bailNotClearChildren') {
                     const { bailAmount, bailAmountType, bailCycleType, bailIsAccum, bailSharingNo, effectTime, sharingWay } =
