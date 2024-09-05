@@ -25,7 +25,7 @@
         />
       </div>
       <div style="width: calc(100% - 450px); padding-left: 40px" v-if="currentRow">
-        <el-form v-if="isCard(currentRow)" :model="currentRow" label-width="130px" :disabled="disabled">
+        <el-form v-if="isCard(currentRow)" :model="currentRow" label-width="130px" :disabled="disabled || currentRow.disabled">
           <el-form-item label="分账方式" prop="sharingWay">
             <el-select
               v-model="currentRow.sharingWay"
@@ -243,6 +243,7 @@
                     });
                   }}
                   on-focus={() => this.setCurrentRow(row)}
+                  disabled={row.disabled}
                 >
                   {Object.values(PAYMENT_LIST)
                     .filter(
@@ -299,6 +300,7 @@
                         this.currentRow = null;
                       }
                     }}
+                    disabled={row.disabled}
                   >
                     删除
                   </el-button>
@@ -334,6 +336,7 @@
             bailIsAccum,
             bailSharingNo,
             effectTime,
+            disabled: true,
             ..._obj[item.chargeBusinessType],
           };
         }

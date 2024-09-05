@@ -70,7 +70,7 @@
                 <span>{row.sharingRatio}%</span>
               ),
           },
-          !this.disabled
+          !this.disabled && !this.parent.disabled
             ? {
                 label: '操作',
                 width: 80,

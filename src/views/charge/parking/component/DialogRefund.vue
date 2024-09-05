@@ -28,8 +28,9 @@
   import { mapState, mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData';
   import { FIELD_LIST_REFUND } from '../constant/fields.jsx';
-  import { formatTime } from '@/utils/util.js';
+  import { formatTime, deepClone } from '@/utils/util.js';
   import mixins from './mixins';
+  import Api from '../service/index';
 
   export default {
     mixins: [mixins],
@@ -54,7 +55,7 @@
           refundWayList: {},
         },
         formData: {
-          fieldList: FIELD_LIST_REFUND,
+          fieldList: deepClone(FIELD_LIST_REFUND),
           rules: {
             refundAmount: [
               {
@@ -75,6 +76,17 @@
       };
     },
     async created() {
+      Api.req(
+        {
+          // chargeBusinessType: this.dialogData.chargeBusinessType,
+          projectId: this.dialogData.projectId,
+        },
+        'projectIsSharing'
+      ).then(({ data }) => {
+        if (data) {
+          this.$findItem(this.formData.fieldList, 'refundAmount').el.disabled = true;
+        }
+      });
       this.form = {
         ...this.dialogData,
         ...this.form,
