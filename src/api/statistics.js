@@ -30,6 +30,7 @@ const urls = Object.assign(
       'contract-rent': 'contract/rent/statisByStatus',
       'charge-parking': 'chr/charge/pagePark/sumAmount',
       'charge-sporadic-collect': 'chr/charge/pageOdd/sumAmount',
+      'charge-serial-sharing-detail': 'serial/sharingSumAmount',
     },
     base
   ),

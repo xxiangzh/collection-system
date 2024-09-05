@@ -83,6 +83,7 @@
             return;
           }
           this.tableData = logsData?.records || logsData;
+          this.total = logsData.total ?? 0;
         } finally {
           this.isLoading = false;
         }

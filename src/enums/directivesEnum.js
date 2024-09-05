@@ -406,4 +406,8 @@ export default {
     // 调整
     directives: [{ name: 'permission', value: 'ADJUST' }],
   },
+  bail: {
+    // 保底金额详情
+    directives: [{ name: 'permission', value: 'BAIL' }],
+  },
 };

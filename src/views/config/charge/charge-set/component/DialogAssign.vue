@@ -5,20 +5,133 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="900px"
+    width="1150px"
   >
-    <div style="margin-bottom: 10px">
-      <el-button type="primary" icon="el-icon-plus" @click="addRow">添加分账</el-button>
+    <div style="display: flex">
+      <div style="width: 450px">
+        <div style="margin-bottom: 10px" v-if="!disabled">
+          <el-button type="primary" icon="el-icon-plus" @click="addRow">添加分账</el-button>
+        </div>
+        <elm-table
+          ref="table"
+          border
+          :columns="outerColumns"
+          :data="tableData"
+          :highlight-current-row="true"
+          row-key="keyId"
+          :tree-props="{ children: null, hasChildren: null }"
+          max-height="737px"
+          @current-change="currentChange"
+        />
+      </div>
+      <div style="width: calc(100% - 450px); padding-left: 40px" v-if="currentRow">
+        <el-form v-if="isCard(currentRow)" :model="currentRow" label-width="130px" :disabled="disabled">
+          <el-form-item label="分账方式" prop="sharingWay">
+            <el-select
+              v-model="currentRow.sharingWay"
+              placeholder="请选择分账方式"
+              @change="sharingWayChange"
+              style="width: 220px"
+            >
+              <el-option
+                v-for="item in listTypeInfo.sharingWayList"
+                :label="item.label"
+                :value="item.value"
+                :key="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <template v-if="currentRow.sharingWay === 'BAIL'">
+            <el-form-item label="保底金额类型" prop="bailAmountType">
+              <el-select v-model="currentRow.bailAmountType" placeholder="请选择保底金额类型" style="width: 220px">
+                <el-option
+                  v-for="item in listTypeInfo.bailAmountTypeList"
+                  :label="item.label"
+                  :value="item.value"
+                  :key="item.value"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="保底商户" prop="bailSharingNo">
+              <el-select v-model="currentRow.bailSharingNo" placeholder="请选择保底商户" style="width: 220px">
+                <el-option
+                  v-for="item in listTypeInfo.bailSharingNoList"
+                  :label="item.label"
+                  :value="item.value"
+                  :key="item.value"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="保底金额" prop="bailAmount">
+              <el-input
+                v-model="currentRow.bailAmount"
+                v-inputLimit="{ limit: 2, type: '+', min: 0 }"
+                placeholder="请输入保底金额"
+                style="width: 220px"
+              >
+                <template slot="append">元</template>
+              </el-input>
+            </el-form-item>
+            <el-form-item label="周期类型" prop="bailCycleType">
+              <el-select v-model="currentRow.bailCycleType" placeholder="请选择周期类型" style="width: 220px">
+                <el-option
+                  v-for="item in listTypeInfo.bailCycleTypeList"
+                  :label="item.label"
+                  :value="item.value"
+                  :key="item.value"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="保底金额是否累计" prop="bailIsAccum">
+              <el-radio-group v-model="currentRow.bailIsAccum" style="width: 220px">
+                <el-radio v-for="item in listTypeInfo.bailIsAccumList" :label="item.value" :key="item.value">{{
+                  item.label
+                }}</el-radio>
+              </el-radio-group>
+            </el-form-item>
+            <el-form-item label="生效时间" prop="effectTime">
+              <el-date-picker
+                v-model="currentRow.effectTime"
+                placeholder="请选择生效时间"
+                clearable
+                type="datetime"
+                default-time="00:00:00"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                :picker-options="{
+                  disabledDate: (time) => {
+                    return time.getTime() <= new Date().getTime() - 1000 * 60 * 60 * 24;
+                  },
+                }"
+                style="width: 220px"
+              >
+              </el-date-picker>
+            </el-form-item>
+            <el-divider></el-divider>
+            <div class="flex-between mt-10 mb-10" style="color: #333">
+              <div>分账规则1：<span style="font-weight: 600">往期保底金额未缴清</span></div>
+              <el-tooltip class="item" effect="light" placement="bottom">
+                <div slot="content" style="width: 330px; font-size: 14px; line-height: 22px">
+                  保底商户每月分账金额（不含退款）需达到保底金额，若未达到，则视为保底金额未缴清；按分账规则1进行分账；若已达到且历史月份均已缴清，则按分账规则2进行分账。
+                </div>
+                <div><i class="el-icon-question mr-5"></i>说明</div>
+              </el-tooltip>
+            </div>
+            <inner-table :parent="currentRow" children="bailIsClearChildren" :disabled="disabled"></inner-table>
+            <div class="mt-20 mb-10" style="color: #333">
+              <div>分账规则2：<span style="font-weight: 600">往期保底金额已缴清</span></div>
+            </div>
+            <inner-table :parent="currentRow" children="bailNotClearChildren" :disabled="disabled"></inner-table>
+          </template>
+        </el-form>
+        <inner-table
+          v-if="!isCard(currentRow) || currentRow.sharingWay === 'RATIO'"
+          :parent="currentRow"
+          :productSelectList="productSelectList"
+          :disabled="disabled"
+        ></inner-table>
+      </div>
     </div>
-    <elm-table
-      border
-      :columns="outerColumns"
-      :data="tableData"
-      :highlight-current-row="false"
-      row-key="keyId"
-      :tree-props="{ children: null, hasChildren: null }"
-      max-height="737px"
-    />
+
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -31,9 +144,19 @@
   import { OR, collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
   import Api from '../service/api';
   import { deepClone } from '@/utils/util';
+  import InnerTable from './InnerTable.vue';
 
-  const _INNER_OBJ = { categoryId: '', sharingNo: '', sharingRatio: '' };
-  const _OUTER_OBJ = { chargeBusinessType: '', isCategory: true };
+  const _BAIL_OBJ = {
+    bailAmountType: 'MSA',
+    bailSharingNo: 'FD0001',
+    bailCycleType: 'MONTH',
+    bailIsAccum: true,
+  };
+  const _OUTER_OBJ = {
+    chargeBusinessType: '',
+    isCategory: true,
+    sharingWay: 'RATIO',
+  };
   const PAYMENT_LIST = deepClone({
     ...collectionTypes,
     ...parkCollectionTypes,
@@ -43,185 +166,195 @@
   });
   export default {
     name: 'DialogForm',
+    components: {
+      InnerTable,
+    },
     props: {
       updateRow: {
         type: Object,
         default: () => ({}),
       },
+      disabled: Boolean,
     },
     data() {
       return {
         dialogVisible: true,
         tableData: [],
-        productSelectList: [],
+        productSelectList: {},
+        currentRow: null,
+        listTypeInfo: {
+          sharingWayList: [
+            {
+              label: '比例分账',
+              value: 'RATIO',
+            },
+            {
+              label: '保底分账',
+              value: 'BAIL',
+            },
+          ],
+          bailSharingNoList: [
+            {
+              label: 'FD0001',
+              value: 'FD0001',
+            },
+          ],
+          bailAmountTypeList: [
+            {
+              label: '月度分账净额',
+              value: 'MSA',
+            },
+          ],
+          bailCycleTypeList: [
+            {
+              label: '月',
+              value: 'MONTH',
+            },
+          ],
+          bailIsAccumList: [
+            {
+              label: '是',
+              value: true,
+            },
+            {
+              label: '否',
+              value: false,
+            },
+          ],
+        },
       };
     },
     computed: {
       outerColumns() {
         return [
           {
-            type: 'expand',
-            className: 'noRightLine',
-            render: (h, { row }) => (
-              <elm-table
-                style="padding: 1px 15px 15px 48px"
-                border
-                columns={this.innerColumns}
-                data={row.children}
-                highlight-current-row={false}
-                max-height="500px"
-              />
-            ),
-          },
-          {
             label: '业务类型',
             prop: 'chargeBusinessType',
             minWidth: 120,
-            render: (h, { row }) => (
-              <el-select
-                v-model={row.chargeBusinessType}
-                on-change={() => {
-                  row.isCategory = PAYMENT_LIST[row.chargeBusinessType]?.isCategory;
-                  row.children.forEach((i) => {
-                    if (!PAYMENT_LIST[row.chargeBusinessType]?.isCategory) i.categoryId = '';
-                  });
-                }}
-              >
-                {Object.values(PAYMENT_LIST)
-                  .filter(
-                    (item) =>
-                      !this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
-                      item.value === row.chargeBusinessType
-                  )
-                  .map((item) => (
-                    <el-option label={item.label} value={item.value} />
-                  ))}
-              </el-select>
-            ),
+            render: (h, { row }) =>
+              !this.disabled ? (
+                <el-select
+                  style="width:100%"
+                  v-model={row.chargeBusinessType}
+                  on-change={() => {
+                    row.isCategory = PAYMENT_LIST[row.chargeBusinessType]?.isCategory;
+                    row.children.forEach((i) => {
+                      if (!PAYMENT_LIST[row.chargeBusinessType]?.isCategory) i.categoryId = '';
+                    });
+                  }}
+                  on-focus={() => this.setCurrentRow(row)}
+                >
+                  {Object.values(PAYMENT_LIST)
+                    .filter(
+                      (item) =>
+                        !this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
+                        item.value === row.chargeBusinessType
+                    )
+                    .map((item) => (
+                      <el-option label={item.label} value={item.value} />
+                    ))}
+                </el-select>
+              ) : (
+                <span>{PAYMENT_LIST[row.chargeBusinessType]?.label}</span>
+              ),
           },
           {
             label: '是否精确到收费类别',
             prop: 'isCategory',
             minWidth: 120,
-            render: (h, { row }) => (
-              <el-select
-                v-model={row.isCategory}
-                disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}
-                on-change={() => {
-                  row.children.forEach((i) => {
-                    i.categoryId = '';
-                  });
-                }}
-              >
-                {Object.values(OR).map((item) => (
-                  <el-option label={item.label} value={item.value} />
-                ))}
-              </el-select>
-            ),
+            render: (h, { row }) =>
+              !this.disabled ? (
+                <el-select
+                  style="width:100%"
+                  v-model={row.isCategory}
+                  disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}
+                  on-change={() => {
+                    row.children.forEach((i) => {
+                      i.categoryId = '';
+                    });
+                  }}
+                  on-focus={() => this.setCurrentRow(row)}
+                >
+                  {Object.values(OR).map((item) => (
+                    <el-option label={item.label} value={item.value} />
+                  ))}
+                </el-select>
+              ) : (
+                <span>{OR[row.isCategory]?.label}</span>
+              ),
           },
-          {
-            label: '操作',
-            minWidth: 35,
-            render: (h, { $index }) => (
-              <el-button
-                type="text"
-                class="colorPrimary"
-                size="medium"
-                on-click={() => {
-                  this.tableData.splice($index, 1);
-                }}
-              >
-                删除
-              </el-button>
-            ),
-          },
-        ];
-      },
-      innerColumns() {
-        return [
-          {
-            label: '收费类别',
-            prop: 'categoryId',
-            minWidth: 120,
-            render: (h, { row }) => (
-              <el-select v-model={row.categoryId} disabled={!this.tableData.find((i) => i.keyId === row.parentId)?.isCategory}>
-                {Object.values(this.productSelectList).map((item) => (
-                  <el-option label={item.name} value={item.id} />
-                ))}
-              </el-select>
-            ),
-          },
-          {
-            label: '商户编号',
-            prop: 'sharingNo',
-            render: (h, { row }) => <el-input v-model={row.sharingNo} />,
-          },
-          {
-            label: '分账比例',
-            prop: 'sharingRatio',
-            render: (h, { row }) => (
-              <el-input v-model={row.sharingRatio} v-inputLimit={{ limit: 2, type: '+', min: 0, max: 100 }}>
-                <template slot="append">%</template>
-              </el-input>
-            ),
-          },
-          {
-            label: '操作',
-            width: 80,
-            render: (h, { $index, row }) => {
-              const curTableItem = this.tableData.find((i) => i.keyId === row.parentId);
-              return (
-                <div>
-                  {curTableItem?.children.length === 1 ? null : (
-                    <i
-                      class="el-icon-remove icon-class"
-                      on-click={() => {
-                        curTableItem?.children.splice($index, 1);
-                      }}
-                    />
-                  )}
-                  {curTableItem?.children.length < 10 && $index === curTableItem?.children.length - 1 ? (
-                    <i
-                      class="el-icon-circle-plus icon-class"
-                      on-click={() =>
-                        curTableItem?.children.push({
-                          ..._INNER_OBJ,
-                          keyId: `child${new Date().getTime()}`,
-                          parentId: row.parentId,
-                        })
+          !this.disabled
+            ? {
+                label: '操作',
+                minWidth: 35,
+                render: (h, { row, $index }) => (
+                  <el-button
+                    type="text"
+                    class="colorPrimary"
+                    size="medium"
+                    on-click={(e) => {
+                      e.stopPropagation();
+                      this.tableData.splice($index, 1);
+                      if (this.currentRow === row) {
+                        this.currentRow = null;
                       }
-                    />
-                  ) : null}
-                </div>
-              );
-            },
-          },
-        ];
+                    }}
+                  >
+                    删除
+                  </el-button>
+                ),
+              }
+            : null,
+        ].filter((item) => item);
       },
     },
     async created() {
       const { data: sharingList } = await Api.baseApi({ chargeConfigId: this.updateRow.id }, 'sharingList');
       const _obj = {};
       sharingList.forEach((item) => {
-        const { id, isCategory, chargeBusinessType, categoryId, sharingNo, sharingRatio } = item;
+        const { id, isCategory, chargeBusinessType, sharingWay, categoryId, sharingNo, sharingRatio } = item;
         const _children = _obj[item.chargeBusinessType]?.children || [];
+        const _bailIsClearChildren = _obj[item.chargeBusinessType]?.bailIsClearChildren || [];
+        const _bailNotClearChildren = _obj[item.chargeBusinessType]?.bailNotClearChildren || [];
         _obj[item.chargeBusinessType] = {
           isCategory,
           chargeBusinessType,
+          sharingWay,
           keyId: chargeBusinessType,
-          children: [
-            ..._children,
-            {
-              sharingNo,
-              categoryId: categoryId === '0' ? '' : categoryId,
-              parentId: chargeBusinessType,
-              keyId: id,
-              sharingRatio: this.Big(sharingRatio).times(100).toNumber(),
-            },
-          ],
+          children: [..._children],
+          bailIsClearChildren: [..._bailIsClearChildren],
+          bailNotClearChildren: [..._bailNotClearChildren],
         };
+        if (this.isCard(item) && sharingWay === 'BAIL') {
+          const { bailAmount, bailAmountType, bailCycleType, bailIsAccum, bailSharingNo, effectTime } = item;
+          _obj[item.chargeBusinessType] = {
+            bailAmount,
+            bailAmountType,
+            bailCycleType,
+            bailIsAccum,
+            bailSharingNo,
+            effectTime,
+            ..._obj[item.chargeBusinessType],
+          };
+        }
+        const { bailIsClear } = item;
+        _obj[item.chargeBusinessType][
+          this.isCard(item) && sharingWay === 'BAIL' ? (bailIsClear ? 'bailIsClearChildren' : 'bailNotClearChildren') : 'children'
+        ].push({
+          sharingNo,
+          categoryId: categoryId === '0' ? '' : categoryId,
+          parentId: chargeBusinessType,
+          keyId: id,
+          sharingRatio: this.Big(sharingRatio).times(100).toNumber(),
+        });
       });
       this.tableData = Object.values(_obj);
+      if (this.disabled) {
+        this.$nextTick(() => {
+          const row = this.tableData.find((item) => item.chargeBusinessType === this.updateRow.chargeBusinessType);
+          row && this.setCurrentRow(row);
+        });
+      }
       this.productSelectList = await this.getSelectData({
         apiName: 'feeCategoriesList',
         params: {
@@ -241,16 +374,12 @@
             try {
               const formTable = [];
               let errorText = '';
-              for (const item of this.tableData) {
-                const { chargeBusinessType, isCategory } = item;
-                if (!chargeBusinessType) {
-                  errorText = '业务类型不能为空';
-                }
-                if (errorText) break;
-
+              const checkChildren = (item, children = 'children') => {
+                if (!item[children]) return;
                 // 校验子项，处理数据
+                const { chargeBusinessType, isCategory } = item;
                 const ratioObj = {};
-                for (const i of item.children) {
+                for (const i of item[children]) {
                   const { categoryId, sharingNo, sharingRatio } = i;
                   const curLabel = isCategory
                     ? `${PAYMENT_LIST[chargeBusinessType]?.label}-${this.productSelectList[categoryId]?.label}`
@@ -269,16 +398,32 @@
                     label: `${curLabel}`,
                     num: this.Big(_curRatio).plus(sharingRatio).toNumber(),
                   };
-                  // 处理数据
-                  formTable.push({
+                  let formTableItem = {
                     sharingNo,
                     chargeBusinessType,
                     isCategory,
                     categoryId: categoryId || 0,
                     sharingRatio: this.Big(sharingRatio).div(100).toNumber(),
-                  });
+                  };
+                  if (children === 'bailIsClearChildren' || children === 'bailNotClearChildren') {
+                    const { bailAmount, bailAmountType, bailCycleType, bailIsAccum, bailSharingNo, effectTime, sharingWay } =
+                      item;
+                    formTableItem = {
+                      ...formTableItem,
+                      bailAmount: bailAmount * 1,
+                      bailAmountType,
+                      bailCycleType,
+                      bailIsAccum,
+                      bailSharingNo,
+                      effectTime,
+                      sharingWay,
+                      bailIsClear: children === 'bailIsClearChildren' ? true : false,
+                    };
+                  }
+                  // 处理数据
+                  formTable.push(formTableItem);
                 }
-                if (errorText) break;
+                if (errorText) return;
 
                 // 校验和为1
                 for (const rItem of Object.values(ratioObj)) {
@@ -287,6 +432,28 @@
                     errorText = `${label}的分账比例之和不为100`;
                   }
                   if (errorText) break;
+                }
+              };
+              for (const item of this.tableData) {
+                const { chargeBusinessType, sharingWay, bailAmount, effectTime } = item;
+                if (!chargeBusinessType) {
+                  errorText = '业务类型不能为空';
+                }
+                const label = PAYMENT_LIST[chargeBusinessType]?.label;
+                if (this.isCard(item) && sharingWay === 'BAIL') {
+                  if (!bailAmount) {
+                    errorText = `${label}的保底金额不能为空`;
+                  }
+                  if (!effectTime) {
+                    errorText = `${label}的生效时间不能为空`;
+                  }
+                }
+                if (errorText) break;
+                if (this.isCard(item) && sharingWay === 'BAIL') {
+                  checkChildren(item, 'bailIsClearChildren');
+                  checkChildren(item, 'bailNotClearChildren');
+                } else {
+                  checkChildren(item, 'children');
                 }
               }
 
@@ -320,14 +487,26 @@
         this.tableData.push({
           ..._OUTER_OBJ,
           keyId: new Date().getTime(),
-          children: [
-            {
-              ..._INNER_OBJ,
-              parentId: new Date().getTime(),
-              keyId: `child${new Date().getTime()}`,
-            },
-          ],
+          children: [],
+          bailIsClearChildren: [],
+          bailNotClearChildren: [],
         });
+      },
+      isCard(item) {
+        return ['CAR_CARD', 'PARK_LOT', 'PARKING', 'CHARGE_CAR'].includes(item?.chargeBusinessType);
+      },
+      setCurrentRow(row) {
+        this.$refs.table.setCurrentRow(row);
+      },
+      currentChange(currentRow) {
+        this.currentRow = currentRow;
+      },
+      sharingWayChange(val) {
+        if (val === 'BAIL') {
+          Object.keys(_BAIL_OBJ).forEach((key) => {
+            this.$set(this.currentRow, key, _BAIL_OBJ[key]);
+          });
+        }
       },
     },
   };
