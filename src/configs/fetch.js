@@ -1,8 +1,19 @@
+import Vue from 'vue';
 import axios from 'axios';
 import { Message, MessageBox } from 'element-ui';
 import { removeToken, getToken } from '@/utils/auth';
 import { removePending, addPending } from '@/utils/pending';
 import baseUrl, { unifiedURI } from './baseUrl';
+import router from '@/router';
+import store from '@/store';
+
+export function getCurMenu() {
+  return (
+    store.state.menu.menuInfo[router?.currentRoute?.path] ??
+    store.state.menu.menuInfo[router?.currentRoute?.meta?.activeMenu] ??
+    null
+  );
+}
 
 /**
  * 请求失败后的错误统一处理
@@ -90,6 +101,8 @@ server.interceptors.request.use(
       config.data = {
         data: config.data ?? {},
       };
+      // eslint-disable-next-line no-param-reassign
+      config = Vue.prototype.$operationLog.requestInterceptor(config, getCurMenu());
     }
 
     // 缓存请求Pending列表
