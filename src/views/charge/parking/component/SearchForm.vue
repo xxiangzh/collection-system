@@ -12,6 +12,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { parkCollectionTypes, customerStatusList } from '@/enums/commonEnum';
+  import { VALID_STATUS } from '../constant/index';
 
   export default {
     name: 'SearchForm',
@@ -24,10 +25,11 @@
           approveList: [],
           customerStatusList,
           chargeChannelTypeList: [],
+          validStatusList: VALID_STATUS,
         },
         formData: {
           ref: null,
-          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [], chargeChannelList: [] },
+          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [], chargeChannelList: [], isValid: true },
           fieldList: [
             // {
             //   label: '收费项',
@@ -151,6 +153,20 @@
                 clearable: true,
                 multiple: true,
                 'collapse-tags': true,
+              },
+            },
+            {
+              label: '作废状态',
+              value: 'isValid',
+              type: 'select',
+              list: 'validStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
               },
             },
           ],

@@ -143,6 +143,7 @@
             dataMigrationFlag: false, // 数据迁移标志
             chargeChannelList: [],
             categoryIdList: [],
+            validStatus: 'VALID',
           },
           rules: {},
           fieldList: FIELD_LIST,
