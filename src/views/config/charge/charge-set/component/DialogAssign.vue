@@ -116,11 +116,11 @@
                 <div><i class="el-icon-question mr-5"></i>说明</div>
               </el-tooltip>
             </div>
-            <inner-table :parent="currentRow" children="bailIsClearChildren" :disabled="disabled"></inner-table>
+            <inner-table :parent="currentRow" children="bailNotClearChildren" :disabled="disabled"></inner-table>
             <div class="mt-20 mb-10" style="color: #333">
               <div>分账规则2：<span style="font-weight: 600">往期保底金额已缴清</span></div>
             </div>
-            <inner-table :parent="currentRow" children="bailNotClearChildren" :disabled="disabled"></inner-table>
+            <inner-table :parent="currentRow" children="bailIsClearChildren" :disabled="disabled"></inner-table>
           </template>
         </el-form>
         <inner-table
@@ -311,7 +311,10 @@
       },
     },
     async created() {
-      const { data: sharingList } = await Api.baseApi({ chargeConfigId: this.updateRow.id }, 'sharingList');
+      const { data: sharingList } = await Api.baseApi(
+        { chargeConfigId: this.updateRow.id, chargeBusinessType: this.updateRow.chargeBusinessType },
+        'sharingList'
+      );
       const _obj = {};
       sharingList.forEach((item) => {
         const { id, isCategory, chargeBusinessType, sharingWay, categoryId, sharingNo, sharingRatio } = item;

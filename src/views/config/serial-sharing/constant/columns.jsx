@@ -20,7 +20,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '规则编号',
+    label: '分账规则编号',
     prop: 'sharingRuleNo',
     minWidth: '110px',
     showOverflowTooltip: true,

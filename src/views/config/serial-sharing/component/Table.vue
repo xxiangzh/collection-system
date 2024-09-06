@@ -55,11 +55,12 @@
                     查看分账详情
                   </el-button>
                 ),
-                bail: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'bail', row)}>
-                    保底金额详情
-                  </el-button>
-                ),
+                bail:
+                  row.sharingWay === 'BAIL' ? (
+                    <el-button type="text" size="medium" on-click={() => this.$emit('action', 'bail', row)}>
+                      保底金额详情
+                    </el-button>
+                  ) : null,
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
