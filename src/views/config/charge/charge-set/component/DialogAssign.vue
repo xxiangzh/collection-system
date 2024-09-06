@@ -145,6 +145,7 @@
   import Api from '../service/api';
   import { deepClone } from '@/utils/util';
   import InnerTable from './InnerTable.vue';
+  import CustomDiv from './CustomDiv.vue';
 
   const _BAIL_OBJ = {
     bailAmountType: 'MSA',
@@ -233,28 +234,30 @@
             minWidth: 120,
             render: (h, { row }) =>
               !this.disabled ? (
-                <el-select
-                  style="width:100%"
-                  v-model={row.chargeBusinessType}
-                  on-change={() => {
-                    row.isCategory = PAYMENT_LIST[row.chargeBusinessType]?.isCategory;
-                    row.children.forEach((i) => {
-                      if (!PAYMENT_LIST[row.chargeBusinessType]?.isCategory) i.categoryId = '';
-                    });
-                  }}
-                  on-focus={() => this.setCurrentRow(row)}
-                  disabled={row.disabled}
-                >
-                  {Object.values(PAYMENT_LIST)
-                    .filter(
-                      (item) =>
-                        !this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
-                        item.value === row.chargeBusinessType
-                    )
-                    .map((item) => (
-                      <el-option label={item.label} value={item.value} />
-                    ))}
-                </el-select>
+                <CustomDiv disabled={row.disabled}>
+                  <el-select
+                    style="width:100%"
+                    v-model={row.chargeBusinessType}
+                    on-change={() => {
+                      row.isCategory = PAYMENT_LIST[row.chargeBusinessType]?.isCategory;
+                      row.children.forEach((i) => {
+                        if (!PAYMENT_LIST[row.chargeBusinessType]?.isCategory) i.categoryId = '';
+                      });
+                    }}
+                    on-focus={() => this.setCurrentRow(row)}
+                    disabled={row.disabled}
+                  >
+                    {Object.values(PAYMENT_LIST)
+                      .filter(
+                        (item) =>
+                          !this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
+                          item.value === row.chargeBusinessType
+                      )
+                      .map((item) => (
+                        <el-option label={item.label} value={item.value} />
+                      ))}
+                  </el-select>
+                </CustomDiv>
               ) : (
                 <span>{PAYMENT_LIST[row.chargeBusinessType]?.label}</span>
               ),
@@ -265,21 +268,23 @@
             minWidth: 120,
             render: (h, { row }) =>
               !this.disabled ? (
-                <el-select
-                  style="width:100%"
-                  v-model={row.isCategory}
-                  disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}
-                  on-change={() => {
-                    row.children.forEach((i) => {
-                      i.categoryId = '';
-                    });
-                  }}
-                  on-focus={() => this.setCurrentRow(row)}
-                >
-                  {Object.values(OR).map((item) => (
-                    <el-option label={item.label} value={item.value} />
-                  ))}
-                </el-select>
+                <CustomDiv disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}>
+                  <el-select
+                    style="width:100%"
+                    v-model={row.isCategory}
+                    disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}
+                    on-change={() => {
+                      row.children.forEach((i) => {
+                        i.categoryId = '';
+                      });
+                    }}
+                    on-focus={() => this.setCurrentRow(row)}
+                  >
+                    {Object.values(OR).map((item) => (
+                      <el-option label={item.label} value={item.value} />
+                    ))}
+                  </el-select>
+                </CustomDiv>
               ) : (
                 <span>{OR[row.isCategory]?.label}</span>
               ),
