@@ -116,11 +116,21 @@
                 <div><i class="el-icon-question mr-5"></i>说明</div>
               </el-tooltip>
             </div>
-            <inner-table :parent="currentRow" children="bailNotClearChildren" :disabled="disabled"></inner-table>
+            <inner-table
+              :parent="currentRow"
+              children="bailNotClearChildren"
+              :productSelectList="productSelectList"
+              :disabled="disabled"
+            ></inner-table>
             <div class="mt-20 mb-10" style="color: #333">
               <div>分账规则2：<span style="font-weight: 600">往期保底金额已缴清</span></div>
             </div>
-            <inner-table :parent="currentRow" children="bailIsClearChildren" :disabled="disabled"></inner-table>
+            <inner-table
+              :parent="currentRow"
+              children="bailIsClearChildren"
+              :productSelectList="productSelectList"
+              :disabled="disabled"
+            ></inner-table>
           </template>
         </el-form>
         <inner-table
@@ -268,11 +278,11 @@
             minWidth: 120,
             render: (h, { row }) =>
               !this.disabled ? (
-                <CustomDiv disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}>
+                <CustomDiv disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory || row.disabled}>
                   <el-select
                     style="width:100%"
                     v-model={row.isCategory}
-                    disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory}
+                    disabled={!PAYMENT_LIST[row.chargeBusinessType]?.isCategory || row.disabled}
                     on-change={() => {
                       row.children.forEach((i) => {
                         i.categoryId = '';
@@ -509,8 +519,10 @@
           bailNotClearChildren: [],
         });
       },
+      // eslint-disable-next-line no-unused-vars
       isCard(item) {
-        return ['CAR_CARD', 'PARK_LOT', 'PARKING', 'CHARGE_CAR'].includes(item?.chargeBusinessType);
+        // return ['CAR_CARD', 'PARK_LOT', 'PARKING', 'CHARGE_CAR'].includes(item?.chargeBusinessType);
+        return true;
       },
       setCurrentRow(row) {
         this.$refs.table.setCurrentRow(row);
