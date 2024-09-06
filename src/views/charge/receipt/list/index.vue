@@ -5,7 +5,12 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
-    <dialog-preview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></dialog-preview>
+    <dialog-preview
+      v-if="previewData.show"
+      v-model="previewData.show"
+      :dialogData="previewData"
+      :showPrint="false"
+    ></dialog-preview>
     <dialog-product @action="handleEvent" :dialogData="dialogProductData" />
   </div>
 </template>
