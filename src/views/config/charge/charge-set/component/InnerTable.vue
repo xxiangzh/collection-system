@@ -21,17 +21,12 @@
       disabled: Boolean,
     },
     created() {
-      if (!this.parent[this.children]) {
-        this.$set(this.parent, this.children, []);
-      }
-      if (this.parent[this.children].length === 0) {
-        // eslint-disable-next-line vue/no-mutating-props
-        this.parent[this.children].push({
-          ..._INNER_OBJ,
-          parentId: this.parent.keyId,
-          keyId: `child${new Date().getTime()}`,
-        });
-      }
+      this.$nextTick(this.checkChildren);
+    },
+    watch: {
+      parent() {
+        this.$nextTick(this.checkChildren);
+      },
     },
     computed: {
       innerColumns() {
@@ -104,6 +99,21 @@
               }
             : null,
         ].filter((item) => item);
+      },
+    },
+    methods: {
+      checkChildren() {
+        if (!this.parent[this.children]) {
+          this.$set(this.parent, this.children, []);
+        }
+        if (this.parent[this.children].length === 0) {
+          // eslint-disable-next-line vue/no-mutating-props
+          this.parent[this.children].push({
+            ..._INNER_OBJ,
+            parentId: this.parent.keyId,
+            keyId: `child${new Date().getTime()}`,
+          });
+        }
       },
     },
   };

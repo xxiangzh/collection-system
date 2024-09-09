@@ -511,12 +511,16 @@
         }
       },
       addRow() {
-        this.tableData.push({
+        const row = {
           ..._OUTER_OBJ,
           keyId: new Date().getTime(),
           children: [],
           bailIsClearChildren: [],
           bailNotClearChildren: [],
+        };
+        this.tableData.push(row);
+        this.$nextTick(() => {
+          this.setCurrentRow(row);
         });
       },
       // eslint-disable-next-line no-unused-vars
