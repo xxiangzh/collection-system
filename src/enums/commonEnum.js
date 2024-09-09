@@ -268,3 +268,14 @@ export const receiptDes = {
   remark: '填写内容同步至电子收据',
   summary: '仅备注不在电子收据中显示',
 };
+
+export const validStatusList = {
+  false: {
+    label: '已作废',
+    value: false,
+  },
+  true: {
+    label: '未作废',
+    value: true,
+  },
+};

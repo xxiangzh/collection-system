@@ -52,7 +52,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
-  import { customerStatusList, OR } from '@/enums/commonEnum';
+  import { customerStatusList, OR, validStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -122,16 +122,7 @@
           approveList: [], // 审批状态
           buildingsList: [],
           customerStatusList,
-          validStatusList: {
-            VALID: {
-              label: '未作废',
-              value: 'VALID',
-            },
-            INVALID: {
-              label: '已作废',
-              value: 'INVALID',
-            },
-          },
+          validStatusList,
           chargeChannelTypeList: [],
           categoryList: [],
           orList: OR,
@@ -143,7 +134,7 @@
             dataMigrationFlag: false, // 数据迁移标志
             chargeChannelList: [],
             categoryIdList: [],
-            validStatus: 'VALID',
+            isValid: false,
           },
           rules: {},
           fieldList: FIELD_LIST,

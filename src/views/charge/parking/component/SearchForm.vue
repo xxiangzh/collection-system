@@ -11,8 +11,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { parkCollectionTypes, customerStatusList } from '@/enums/commonEnum';
-  import { VALID_STATUS } from '../constant/index';
+  import { parkCollectionTypes, customerStatusList, validStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -25,7 +24,7 @@
           approveList: [],
           customerStatusList,
           chargeChannelTypeList: [],
-          validStatusList: VALID_STATUS,
+          validStatusList,
         },
         formData: {
           ref: null,
