@@ -522,7 +522,7 @@
       // eslint-disable-next-line no-unused-vars
       isCard(item) {
         // return ['CAR_CARD', 'PARK_LOT', 'PARKING', 'CHARGE_CAR'].includes(item?.chargeBusinessType);
-        return true;
+        return !item.isCategory;
       },
       setCurrentRow(row) {
         this.$refs.table.setCurrentRow(row);
