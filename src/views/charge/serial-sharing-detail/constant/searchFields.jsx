@@ -38,7 +38,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '业务类型',
+    label: '收费类型',
     value: 'chargeBusinessType',
     type: 'select',
     list: 'chargeBusinessTypeList',

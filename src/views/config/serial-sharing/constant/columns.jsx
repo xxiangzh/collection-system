@@ -8,7 +8,7 @@ export const COLUMNS = [
     width: 50,
   },
   {
-    label: '业务类型',
+    label: '收费类型',
     prop: 'chargeBusinessTypeText',
     minWidth: '100px',
     showOverflowTooltip: true,

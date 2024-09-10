@@ -239,7 +239,7 @@
       outerColumns() {
         return [
           {
-            label: '业务类型',
+            label: '收费类型',
             prop: 'chargeBusinessType',
             minWidth: 120,
             render: (h, { row }) =>
@@ -464,7 +464,7 @@
               for (const item of this.tableData) {
                 const { chargeBusinessType, sharingWay, bailAmount, effectTime } = item;
                 if (!chargeBusinessType) {
-                  errorText = '业务类型不能为空';
+                  errorText = '收费类型不能为空';
                 }
                 const label = PAYMENT_LIST[chargeBusinessType]?.label;
                 if (this.isCard(item) && sharingWay === 'BAIL') {
