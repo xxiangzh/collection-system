@@ -29,6 +29,9 @@ const urls = {
   shareRulePriceDelete: 'cal/shareRulePriceDelete', // 分摊方案单价删除
   shareRulePriceList: 'cal/shareRulePriceList', // 分摊方案单价列表
   shareRulePriceSave: 'cal/shareRulePriceSave', // 分摊方案单价保存
+
+  shareRuleObjOperate: 'shareRule/shareRuleObjOperate',
+  shareRuleObjWeightSave: 'shareRule/shareRuleObjWeightSave',
 };
 
 export default {

@@ -6,7 +6,7 @@
     custom-class="reset-style"
     append-to-body
     top="5vh"
-    width="880px"
+    width="895px"
     :visible.sync="objectAddVisible"
     @close="handleClick('cancel')"
   >
@@ -34,8 +34,9 @@
           label: 'label',
           children: 'children',
         }"
-        :titles="['未分配', '已分配']"
+        :titles="addType === 'del' ? ['可删除', '已选择删除'] : ['未分配', '已分配']"
         :render-content="renderFunc"
+        :transformData="transformData"
       ></transfer-tree>
     </div>
     <span slot="footer" class="flex-center">
@@ -60,6 +61,7 @@
       updateRow: {
         type: Object,
       },
+      addType: String,
     },
     data() {
       return {
@@ -92,7 +94,12 @@
         renderFunc(h, option) {
           const styleSearch = { color: 'red' };
           const styleUnSearch = {};
-          return <span style={option.data.isSort ? styleSearch : styleUnSearch}>{option.data.label}</span>;
+          return (
+            <span style={option.data.isSort ? styleSearch : styleUnSearch}>
+              {option.data.label}
+              {option.data.newAddCount ? <span class="new-add-count">+{option.data.newAddCount}</span> : ''}
+            </span>
+          );
         },
       };
     },
@@ -136,6 +143,38 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      checkIsChecked(el) {
+        return this.addType === 'del' ? !el.isRelated : el.isRelated;
+      },
+      transformData(data, type) {
+        if (type !== 'target' || !this.addType) return;
+        const transformData = (list) => {
+          let newAddCount = 0;
+          let allDisabled = true;
+          list.forEach((el) => {
+            if (el?.children) {
+              const [nAC, aD] = transformData(el.children);
+              el.newAddCount = nAC;
+              newAddCount += nAC;
+              if (aD) {
+                el.disabled = true;
+              } else {
+                allDisabled = false;
+              }
+            } else {
+              if (this.checkIsChecked(el)) {
+                el.disabled = true;
+              }
+              if (!this.checkIsChecked(el)) {
+                allDisabled = false;
+                newAddCount++;
+              }
+            }
+          });
+          return [newAddCount, allDisabled];
+        };
+        transformData(data);
+      },
       async getTableList() {
         const params = {
           ...this.params,
@@ -163,7 +202,7 @@
         this.totalListNum = data?.length || 0;
         const relationFilter = (list) => {
           list.forEach((el) => {
-            if (el.isRelated) {
+            if (this.checkIsChecked(el)) {
               this.relationList.push(el.id);
             }
             if (el?.children) {
@@ -236,7 +275,7 @@
         const list = [];
         const roomFilter = (itemList) => {
           itemList.forEach((el) => {
-            if (el.objType && this.relationList.includes(el.id)) {
+            if (el.objType && this.relationList.includes(el.id) && !(this.addType && this.checkIsChecked(el))) {
               list.push({ chargeObjectId: el.id, chargeObjectType: el.objType });
             } else if (el.children) {
               roomFilter(el.children);
@@ -244,6 +283,12 @@
           });
         };
         roomFilter(this.unRelationList);
+        if (this.addType) {
+          if (!list.length) {
+            return this.$message.warning('没有需要提交更新的数据');
+          }
+          return this.$emit('addTypeSave', list);
+        }
         const params = {
           shareRuleId: this.updateRow.shareRuleId,
           list,
@@ -331,13 +376,29 @@
   }
   ::v-deep .transfer-tree {
     .el-transfer-panel {
-      width: 350px;
+      width: 356px;
     }
     .el-transfer-panel__body {
       height: 400px;
     }
     .el-transfer-panel__list {
       height: 400px;
+    }
+    .new-add-count {
+      background: rgba(245, 80, 33, 0.1);
+      font-size: 12px;
+      color: #f55021;
+      border-radius: 9px;
+      height: 16px;
+      line-height: 16px;
+      display: inline-block;
+      padding: 0 6px;
+      margin-left: 8px;
+    }
+  }
+  ::v-deep {
+    .form-item--btns {
+      margin-right: 0;
     }
   }
 </style>
