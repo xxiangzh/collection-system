@@ -83,7 +83,7 @@
               </el-select>
             </el-form-item>
             <el-form-item label="保底金额是否累计" prop="bailIsAccum">
-              <el-radio-group v-model="currentRow.bailIsAccum" style="width: 220px">
+              <el-radio-group v-model="currentRow.bailIsAccum" style="width: 220px" disabled>
                 <el-radio v-for="item in listTypeInfo.bailIsAccumList" :label="item.value" :key="item.value">{{
                   item.label
                 }}</el-radio>

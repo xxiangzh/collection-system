@@ -1,3 +1,5 @@
+import Big from 'big.js';
+
 export const COLUMNS = [
   {
     label: '分账流水号',
@@ -52,6 +54,16 @@ export const COLUMNS = [
     minWidth: '100px',
     prop: 'sharingRatio',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return (
+        <span>
+          {Big(row.sharingRatio || 0)
+            .times(100)
+            .toNumber()}
+          %
+        </span>
+      );
+    },
   },
   {
     label: '分账总额',
