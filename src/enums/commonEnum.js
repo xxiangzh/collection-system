@@ -268,3 +268,9 @@ export const receiptDes = {
   remark: '填写内容同步至电子收据',
   summary: '仅备注不在电子收据中显示',
 };
+
+export const chargeBusinessTypeList = {
+  NORMAL: { label: '常规收款', value: 'NORMAL' },
+  ODD: { label: '零星收款', value: 'ODD' },
+  PARK: { label: '车场收款', value: 'PARK' },
+};

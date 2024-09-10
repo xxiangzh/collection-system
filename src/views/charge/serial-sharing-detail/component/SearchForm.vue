@@ -11,12 +11,11 @@
 <script>
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/searchFields';
-  import { collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
+  import { chargeBusinessTypeList } from '@/enums/commonEnum';
   import { deepClone } from '@/utils/util';
 
   const PAYMENT_LIST = deepClone({
-    ...collectionTypes,
-    ...parkCollectionTypes,
+    ...chargeBusinessTypeList,
   });
   export default {
     name: 'SearchForm',

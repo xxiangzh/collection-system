@@ -10,12 +10,11 @@
 
 <script>
   import { FIELD_LIST } from '../constant/searchFields';
-  import { OR_BOOLEAN, collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
+  import { OR_BOOLEAN, chargeBusinessTypeList } from '@/enums/commonEnum';
   import { deepClone } from '@/utils/util';
 
   const PAYMENT_LIST = deepClone({
-    ...collectionTypes,
-    ...parkCollectionTypes,
+    ...chargeBusinessTypeList,
   });
   export default {
     name: 'SearchForm',

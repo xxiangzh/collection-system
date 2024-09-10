@@ -151,7 +151,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { OR, collectionTypes, parkCollectionTypes } from '@/enums/commonEnum';
+  import { OR, chargeBusinessTypeList } from '@/enums/commonEnum';
   import Api from '../service/api';
   import { deepClone } from '@/utils/util';
   import InnerTable from './InnerTable.vue';
@@ -169,8 +169,7 @@
     sharingWay: 'RATIO',
   };
   const PAYMENT_LIST = deepClone({
-    ...collectionTypes,
-    ...parkCollectionTypes,
+    ...chargeBusinessTypeList,
   });
   Object.values(PAYMENT_LIST).forEach((item) => {
     item.isCategory = ['NORMAL'].includes(item.value);
@@ -260,8 +259,10 @@
                     {Object.values(PAYMENT_LIST)
                       .filter(
                         (item) =>
-                          !this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
-                          item.value === row.chargeBusinessType
+                          (!this.tableData.map((i) => i.chargeBusinessType).includes(item.value) ||
+                            item.value === row.chargeBusinessType) &&
+                          (!this.updateRow?.chargeBusinessTypes ||
+                            this.updateRow?.chargeBusinessTypes?.split(',').includes(item.value))
                       )
                       .map((item) => (
                         <el-option label={item.label} value={item.value} />
