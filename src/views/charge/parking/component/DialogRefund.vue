@@ -91,6 +91,7 @@
         ...this.dialogData,
         ...this.form,
         ...{ operator: this.userData.userName, closeMonth: formatTime(this.dialogData.closeMonth, '{y}-{m}') },
+        refundAmount: this.Big(this.dialogData.amount).minus(this.dialogData.refundAmount).toNumber(),
       };
       for (const key in this.form) {
         if (this.form[key] === null || this.form[key] === '') {

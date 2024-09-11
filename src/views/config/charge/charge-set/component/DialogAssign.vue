@@ -165,7 +165,7 @@
   };
   const _OUTER_OBJ = {
     chargeBusinessType: '',
-    isCategory: true,
+    isCategory: false,
     sharingWay: 'RATIO',
   };
   const PAYMENT_LIST = deepClone({
@@ -381,9 +381,10 @@
         });
       }
       this.productSelectList = await this.getSelectData({
-        apiName: 'feeCategoriesList',
+        apiName: 'categoryListSimple',
+        alias: { label: 'name', value: 'id' },
         params: {
-          orderBuzCode: '01,02',
+          orderBuzCodeList: ['01', '02'],
         },
         keepRest: true,
       });
