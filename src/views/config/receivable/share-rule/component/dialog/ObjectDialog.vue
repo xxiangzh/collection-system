@@ -77,7 +77,7 @@
         | 总系数：<span class="dialog-header-num">{{ totalShareRatioBase || 0 }}</span>
       </div>
     </div>
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       :columns="columns"
