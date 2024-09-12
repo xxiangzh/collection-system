@@ -44,6 +44,11 @@ export default {
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
     {
+      label: '门牌号',
+      prop: 'streetNo',
+      fixed: 'left',
+    },
+    {
       label: '客户名称',
       fixed: 'left',
       render: (h, { row }) => <span>{row.customerName || '-'}</span>,
@@ -237,6 +242,20 @@ export default {
         const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
+    },
+    {
+      label: '收费类别',
+      prop: 'categoryName',
+    },
+    {
+      label: '收费项',
+      prop: 'productName',
+    },
+    {
+      label: '是否临时收费',
+      minWidth: 110,
+      prop: 'isTempText',
+      // render: (h, { row }) => <span>{OR[row.isTemp]?.label ?? '-'}</span>,
     },
   ],
   sporadicColumns: [

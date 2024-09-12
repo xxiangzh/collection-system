@@ -127,7 +127,7 @@ export const FIELD_LIST = [
   },
   {
     label: '作废状态',
-    value: 'validStatus',
+    value: 'isValid',
     type: 'select',
     list: 'validStatusList',
     hidden: true,
@@ -142,6 +142,70 @@ export const FIELD_LIST = [
   {
     label: '交易流水号',
     value: 'externalTradeNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '缴费入口',
+    value: 'chargeChannelList',
+    type: 'select',
+    list: 'chargeChannelTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
+    label: '收费类别',
+    value: 'categoryIdList',
+    type: 'select',
+    list: 'categoryList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productName',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '是否临时收费',
+    value: 'isTemp',
+    type: 'select',
+    list: 'orList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '门牌号',
+    value: 'streetNo',
     type: 'input',
     hidden: true,
     el: {

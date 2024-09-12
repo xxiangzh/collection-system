@@ -89,7 +89,8 @@
             this.exportTemplate(params);
             break;
           case 'export':
-            if (!data.meterReadingIdList || !data.meterReadingIdList.length) return this.$message.error('请选择导出对象');
+            if ((!data.meterReadingIdList || !data.meterReadingIdList.length) && !data.isFullExport)
+              return this.$message.error('请选择导出对象');
             this.exportFile({
               ...data,
               exportSearchCondition: params,

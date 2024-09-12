@@ -24,6 +24,8 @@ const urls = Object.assign(
       'defendant-detail': 'clear-defendant-detail/log', // 涉诉客户日志
       'debt-reward-reward-setting': 'clear/config/log', // 分润设置日志
       'monthclose-history-version': 'config/charge/monthclose/historyVersion',
+      'config-serial-sharing-bail': 'serial/sharingBailPage',
+      'config-serial-sharing-bail-detail': 'serial/sharingBailDetailPage',
     },
     base
   ),

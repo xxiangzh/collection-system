@@ -52,7 +52,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { FIELD_LIST } from './constant/searchFields';
   import { COLUMNS_DETAIL } from './constant/columns';
-  import { customerStatusList } from '@/enums/commonEnum';
+  import { customerStatusList, OR, validStatusList } from '@/enums/commonEnum';
 
   // 组件
   import pageTable from './component/Table.vue';
@@ -122,22 +122,19 @@
           approveList: [], // 审批状态
           buildingsList: [],
           customerStatusList,
-          validStatusList: {
-            VALID: {
-              label: '未作废',
-              value: 'VALID',
-            },
-            INVALID: {
-              label: '已作废',
-              value: 'INVALID',
-            },
-          },
+          validStatusList,
+          chargeChannelTypeList: [],
+          categoryList: [],
+          orList: OR,
         },
         formData: {
           ref: null,
           data: {
             buildingIdList: [],
             dataMigrationFlag: false, // 数据迁移标志
+            chargeChannelList: [],
+            categoryIdList: [],
+            isValid: true,
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -265,15 +262,23 @@
         };
       },
       async init() {
-        const [paywayList, approveList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList, categoryList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
+          this.getSelectData({
+            apiName: 'categoryListSimple',
+            alias: { label: 'name', value: 'id' },
+            params: {
+              orderBuzCodeList: ['03'],
+            },
+          }),
           this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList, categoryList };
       },
       handleEvent(ev, val) {
         switch (ev) {

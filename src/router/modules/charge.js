@@ -343,6 +343,14 @@ export default [
           },
         ],
       },
+      {
+        path: '/charge/serial-sharing-detail',
+        component: () => import('@/views/charge/serial-sharing-detail/index.vue'),
+        meta: {
+          title: '分账明细',
+          typeName: 'charge-serial-sharing-detail',
+        },
+      },
     ],
   },
 ];

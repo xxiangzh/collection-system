@@ -1,3 +1,5 @@
+import Vue from 'vue';
+
 export const FIELD_LIST_TOTAL_REFUND = [
   {
     label: '计费对象',
@@ -79,6 +81,8 @@ export const FIELD_LIST_TOTAL_REFUND = [
     type: 'input',
     el: {
       clearable: true,
+      placeholder: Vue.$receiptDes.remark,
+      type: 'textarea',
     },
   },
   {

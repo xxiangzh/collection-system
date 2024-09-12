@@ -26,6 +26,10 @@ export const COLUMNS = [
     sortable: 'custom',
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+  },
+  {
     label: '客户名称',
     render: (h, { row }) => <span>{row.customerName || '-'}</span>,
   },
@@ -114,7 +118,16 @@ export const COLUMNS = [
   },
   {
     label: '来源',
-    render: (h, { row }) => <span>{dataSourceTypeList[row.dataSource ?? 0]?.label || ''}</span>,
+    render: (h, { row }) => {
+      function getTime(date) {
+        return new Date(`${date}-01 00:00:00`).getTime();
+      }
+      const { createTime, receivableMonth } = row;
+      if (createTime == null && getTime(receivableMonth) <= getTime('2024-04')) {
+        return <span>属于“数据来源”功能上线前数据</span>;
+      }
+      return <span>{dataSourceTypeList[row.dataSource ?? 0]?.label || ''}</span>;
+    },
   },
   {
     label: '导入时间',

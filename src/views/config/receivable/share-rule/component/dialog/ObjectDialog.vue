@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="objectVisible"
-    width="50%"
+    width="950px"
     @close="handleClick('cancel')"
   >
     <div class="dialog-header">
@@ -28,7 +28,36 @@
     </div>
     <div class="operate-button flex-between">
       <div>
-        <el-button type="primary" @click="objectAddVisible = true">添加/编辑对象</el-button>
+        <el-button
+          type="primary"
+          @click="
+            addType = '';
+            objectAddVisible = true;
+          "
+          v-if="updateRow.shareRuleType !== 'WEIGHT'"
+        >
+          添加/编辑对象
+        </el-button>
+        <template v-else>
+          <el-button
+            type="primary"
+            @click="
+              addType = 'add';
+              objectAddVisible = true;
+            "
+          >
+            批量添加分摊对象
+          </el-button>
+          <el-button
+            type="primary"
+            @click="
+              addType = 'del';
+              objectAddVisible = true;
+            "
+          >
+            批量删除分摊对象
+          </el-button>
+        </template>
         <el-button type="primary" @click="setRadio" v-if="updateRow.shareRuleType === 'WEIGHT'">设置自动系数</el-button>
       </div>
       <div>
@@ -68,7 +97,25 @@
       v-model="objectAddVisible"
       :updateRow="updateRow"
       @refreshTable="refreshTable"
+      :addType="addType"
+      @addTypeSave="
+        addTypeList = $event;
+        dialogAddTypeVisible = true;
+      "
     ></object-add-dialog>
+    <dialog-add-type
+      v-if="dialogAddTypeVisible"
+      v-model="dialogAddTypeVisible"
+      :updateRow="updateRow"
+      @refreshTable="
+        () => {
+          objectAddVisible = false;
+          refreshTable();
+        }
+      "
+      :addType="addType"
+      :addTypeList="addTypeList"
+    ></dialog-add-type>
     <radio-set-dialog
       v-if="radioVisible"
       v-model="radioVisible"
@@ -85,6 +132,7 @@
   import { OBJECT_LIST } from '../../constant/searchFields';
   import columnsObj from '../../constant/dialogColumns';
   import ObjectAddDialog from './ObjectAddDialog.vue';
+  import DialogAddType from './DialogAddType.vue';
   import RadioSetDialog from './RadioSetDialog.vue';
   import { REVERSE_OR } from '../../constant/enums';
 
@@ -93,6 +141,7 @@
     components: {
       ObjectAddDialog,
       RadioSetDialog,
+      DialogAddType,
     },
     props: {
       updateRow: {
@@ -104,6 +153,7 @@
       return {
         objectVisible: true,
         objectAddVisible: false,
+        dialogAddTypeVisible: false,
         radioVisible: false,
         /* ---------------------- search 相关 ---------------------*/
         listTypeInfo: {
@@ -135,6 +185,9 @@
         isLoading: false,
         // params: QUERY_DATA,
         columns: [],
+
+        addType: '',
+        addTypeList: [],
       };
     },
     watch: {

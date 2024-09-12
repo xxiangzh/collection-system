@@ -124,7 +124,7 @@
             type="textarea"
             :value="form.remark"
             @input="(val) => $set(form, 'remark', val)"
-            placeholder="请输入备注"
+            :placeholder="this.$receiptDes.summary"
             maxlength="100"
             show-word-limit
           />
@@ -134,7 +134,7 @@
         <el-input
           :value="form.receiptRemark"
           @input="(val) => $set(form, 'receiptRemark', val)"
-          placeholder="请输入收据摘要"
+          :placeholder="this.$receiptDes.remark"
           clearable
         />
       </el-form-item>

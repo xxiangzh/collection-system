@@ -6,7 +6,7 @@
       lock-scroll
       class="normal-dialog dialogReceivableDetail"
       :visible.sync="dialogVisible"
-      width="1200px"
+      width="1400px"
       top="30px"
     >
       <div>
@@ -214,15 +214,21 @@
         ],
         columnsDetail: [
           {
+            label: '应收月份',
+            prop: 'receivableMonthStr',
+            showOverflowTooltip: true,
+            width: '90',
+          },
+          {
             label: '业务时间',
             prop: 'businessTime',
             showOverflowTooltip: true,
-            minWidth: '100',
+            minWidth: '110',
           },
           {
             label: '财务编号',
             prop: 'serialNo',
-            minWidth: '100',
+            minWidth: '140',
             showOverflowTooltip: true,
           },
           {
@@ -496,12 +502,13 @@
               if (valid) {
                 switch (this.currentDialogType) {
                   case 'transfer':
-                    const { accountId, remark } = this.formData.data;
+                    const { accountId, remark, receiptRemark } = this.formData.data;
                     this.handleSave(() =>
                       fetch(
                         {
                           accountId,
                           remark,
+                          receiptRemark,
                           transferToDetails: [this.formData.data],
                         },
                         'transfer'

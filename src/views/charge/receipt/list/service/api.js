@@ -7,6 +7,7 @@ const urls = {
   productNamesDetail: 'chr/receipt/getReceiptDetails',
   invalidReceipt: 'chr/receipt/invalid',
   createReceipt: 'chr/receipt/createbysn',
+  receiptPage: 'chr/receipt/page',
 };
 
 export default {

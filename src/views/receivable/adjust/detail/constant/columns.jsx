@@ -19,6 +19,10 @@ export const COLUMNS = [
     prop: 'chargeObjectName',
   },
   {
+    label: '门牌号',
+    prop: 'streetNo',
+  },
+  {
     label: '客户名称',
     prop: 'customerName',
   },

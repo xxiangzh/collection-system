@@ -37,6 +37,8 @@ export default ({ command, mode }) => {
         components: resolve('./src/components'),
         configs: resolve('./src/configs'),
       },
+      dedupe: ['vue'],
+      conditions: ['import', 'require'],
     },
 
     plugins: createVitePlugins(vitEnv, isBuild),

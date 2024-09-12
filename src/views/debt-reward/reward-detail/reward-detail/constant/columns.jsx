@@ -43,6 +43,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '门牌号',
+    minWidth: '80px',
+    prop: 'streetNo',
+    showOverflowTooltip: true,
+  },
+  {
     label: '分润对象',
     minWidth: '80px',
     prop: 'rewardTypeName',
@@ -115,7 +121,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '划拨时间',
+    label: '划拨/操作时间',
     minWidth: '130px',
     prop: 'transferTime',
     showOverflowTooltip: true,
@@ -143,12 +149,14 @@ export const COLUMNS = [
     minWidth: '130px',
     prop: 'paidTime',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.clearSceneType === 'CostDeduct' ? '' : row.paidTime}</span>,
   },
   {
     label: '收款时间',
     minWidth: '130px',
     prop: 'orderCreateTime',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.clearSceneType === 'CostDeduct' ? '' : row.orderCreateTime}</span>,
   },
   {
     label: '提现时间',

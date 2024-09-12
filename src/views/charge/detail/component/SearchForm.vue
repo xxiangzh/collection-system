@@ -43,7 +43,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { collectionTypes, customerStatusList } from '@/enums/commonEnum';
+  import { collectionTypes, customerStatusList, validStatusList } from '@/enums/commonEnum';
   import { useProject } from '@/hooks/event/useProject';
   import SelectWithAll from '@/components/SelectWithAll/index.vue';
 
@@ -57,18 +57,10 @@
           paywayList: [],
           approveList: [],
           collectList: collectionTypes,
-          validStatusList: {
-            VALID: {
-              label: '未作废',
-              value: 'VALID',
-            },
-            INVALID: {
-              label: '已作废',
-              value: 'INVALID',
-            },
-          },
+          validStatusList,
           customerStatusList,
           buildingsList: [],
+          chargeChannelTypeList: [],
         },
         formData: {
           ref: null,
@@ -77,6 +69,7 @@
             businessTypeList: [],
             buildingIdList: [],
             serialNo: '',
+            chargeChannelList: [],
           },
           fieldList: [
             {
@@ -168,7 +161,7 @@
             },
             {
               label: '作废状态',
-              value: 'validStatus',
+              value: 'isValid',
               type: 'select',
               list: 'validStatusList',
               hidden: true,
@@ -235,6 +228,31 @@
                 clearable: true,
               },
             },
+            {
+              label: '缴费入口',
+              value: 'chargeChannelList',
+              type: 'select',
+              list: 'chargeChannelTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
+            {
+              label: '门牌号',
+              value: 'streetNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
@@ -275,15 +293,16 @@
         };
       },
       async init() {
-        const [paywayList, approveList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
           this.getSelect(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

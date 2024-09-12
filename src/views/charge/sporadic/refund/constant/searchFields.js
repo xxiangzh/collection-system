@@ -88,4 +88,13 @@ export const FIELD_LIST = [
   //     value: 'value',
   //   },
   // },
+  {
+    label: '门牌号',
+    value: 'streetNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];

@@ -1,6 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
-import { customerStatusList } from '@/enums/commonEnum';
-import { VALID_STATUS } from './index';
+import { customerStatusList, validStatusList } from '@/enums/commonEnum';
 
 let vm = null;
 const sendThis = (_this) => {
@@ -120,7 +119,7 @@ export default {
     {
       label: '作废状态',
       render: (h, { row }) => {
-        return <span>{VALID_STATUS[row.isValid]?.label ?? '-'}</span>;
+        return <span>{validStatusList[row.isValid]?.label ?? '-'}</span>;
       },
     },
     {

@@ -51,7 +51,7 @@
       };
     },
     methods: {
-      ...mapActions('upload', ['upload', 'exportTemplate']),
+      ...mapActions('upload', ['upload', 'exportTemplate', 'exportFile']),
       ...mapActions('table', ['getTableData']),
       /**
        * @create 新增
@@ -97,8 +97,8 @@
         const params = this.$refs.search.getFormData();
         if (!params.projectId) return this.$message.error('请选择物业项目');
         if (!params.receivableMonth) return this.$message.error('请选择应收月份');
-        if (!params.meterType) return this.$message.error('请选择仪表分类');
-        if (!params.meterBusinessType) return this.$message.error('请选择业务分类');
+        // if (!params.meterType) return this.$message.error('请选择仪表分类');
+        // if (!params.meterBusinessType) return this.$message.error('请选择业务分类');
 
         switch (action) {
           case 'import':
@@ -107,6 +107,16 @@
             break;
           case 'exportTemplate':
             this.exportTemplate(params);
+            break;
+          case 'importMeterReading':
+            await this.upload({ ...params, file: data, typeName: 'receivable-meter-share-reading' });
+            await this.getTableData();
+            break;
+          case 'exportMeterReadingTemplate':
+            this.exportTemplate({ ...params, typeName: 'receivable-meter-share-reading' });
+            break;
+          case 'export':
+            this.exportFile({ ...params, typeName: 'receivable-meter-share-reading' });
             break;
           default:
             break;

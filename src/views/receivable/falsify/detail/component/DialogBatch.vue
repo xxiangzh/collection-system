@@ -11,6 +11,7 @@
     :leftColumns="{ building: 'buildingRadio' }"
     spaceMustParams
     :household="dialogData.type === 'household'"
+    withPublicArea
   >
     <template #form>
       <el-form-item label="费用类型" class="ml-20 flex-1">
@@ -132,6 +133,9 @@
     methods: {
       ...mapActions('upload', ['upload', 'exportFile']),
       async getRightTable(value) {
+        if (value?.publicAreaIdList?.length > 0) {
+          value.spaceIdList = value.publicAreaIdList;
+        }
         this.query = value ? { ...value } : null; // 保存查询条件
         if (value) {
           try {

@@ -88,6 +88,7 @@
       },
     },
     async created() {
+      this.$findItem(this.formData.fieldList, 'payChannel').el.disabled = !!this.updateRow?.isEdit;
       const [payingChannelList, fundManageList] = await Promise.all([
         this.getSelectData({
           apiName: 'orgList',

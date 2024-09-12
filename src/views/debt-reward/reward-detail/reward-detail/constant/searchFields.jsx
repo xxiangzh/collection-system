@@ -1,6 +1,6 @@
 export const FIELD_LIST = [
   {
-    label: '划拨时间',
+    label: '划拨/操作时间',
     value: 'transferTime',
     type: 'date',
     event: 'transferTime',

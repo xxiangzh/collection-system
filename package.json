@@ -37,7 +37,7 @@
     "html2canvas": "^1.3.4",
     "memoize": "^10.0.0",
     "mockjs": "^1.1.0",
-    "vue": "^2.6.12",
+    "vue": "git+http://120.79.150.108:8062/h5/vue.git#v1.0.0",
     "vue-router": "^3.5.2",
     "vue-virtual-scroll-list": "^2.3.4",
     "vuex": "^3.6.2"
@@ -45,7 +45,7 @@
   "devDependencies": {
     "@commitlint/cli": "^12.1.1",
     "@commitlint/config-conventional": "^12.1.1",
-    "@poly/elm-ui": "git+http://120.79.150.108:8062/h5/elm-secondary.git#feature-20240515-1.X",
+    "@poly/elm-ui": "git+http://120.79.150.108:8062/h5/elm-secondary.git#feature-20240515-2.X",
     "@vitejs/plugin-vue-jsx": "^1.1.6",
     "babel-eslint": "^10.1.0",
     "big.js": "^6.1.1",
@@ -75,7 +75,7 @@
     "vite-plugin-svg-icons": "^2.0.1",
     "vite-plugin-vue2": "^1.4.0",
     "vue-qr": "^2.5.0",
-    "vue-template-compiler": "^2.6.13",
+    "vue-template-compiler": "git+http://120.79.150.108:8062/h5/vue-template-compiler.git#v1.0.0",
     "vxe-table": "^3.6.1",
     "xe-utils": "^3.5.6"
   },

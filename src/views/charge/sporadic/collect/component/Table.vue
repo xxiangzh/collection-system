@@ -1,5 +1,10 @@
 <template>
   <div class="table" v-loading="isLoading">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      实收金额 <span>{{ statistData.amount }}</span> 退款金额 <span>{{ statistData.refundAmount }}</span> 未退金额
+      <span>{{ statistData.restAmount }}</span>
+    </div>
     <elm-vxe-table
       border
       @pageChange="getTableList"
@@ -26,6 +31,7 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        statistData: (state) => state.statistics.statistData,
       }),
       params: {
         get() {

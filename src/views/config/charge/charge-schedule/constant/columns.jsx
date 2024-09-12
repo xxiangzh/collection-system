@@ -34,9 +34,14 @@ export default {
     {
       title: '操作',
       fixed: 'right',
-      width: 170,
+      width: 200,
       render: (h, { row }) => {
         const BTN_ARR = {
+          detail: (
+            <el-button type="text" size="medium" on-click={() => vm.handleTable('detail', row)}>
+              查看
+            </el-button>
+          ),
           update: (
             <el-button
               disabled={row.isEnabled}

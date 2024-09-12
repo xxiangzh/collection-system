@@ -107,7 +107,7 @@
             showOverflowTooltip: true,
           },
           {
-            label: '应收金额',
+            label: '已收金额',
             prop: 'totalAmount',
             width: 100,
             showOverflowTooltip: true,

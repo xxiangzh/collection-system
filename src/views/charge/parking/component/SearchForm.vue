@@ -11,7 +11,7 @@
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
-  import { parkCollectionTypes, customerStatusList } from '@/enums/commonEnum';
+  import { parkCollectionTypes, customerStatusList, validStatusList } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -23,10 +23,12 @@
           businessTypeList: parkCollectionTypes,
           approveList: [],
           customerStatusList,
+          chargeChannelTypeList: [],
+          validStatusList,
         },
         formData: {
           ref: null,
-          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [] },
+          data: { chargeTimeStart: '', chargeTimeEnd: '', buildingIdList: [], chargeChannelList: [], isValid: true },
           fieldList: [
             // {
             //   label: '收费项',
@@ -136,6 +138,36 @@
                 clearable: true,
               },
             },
+            {
+              label: '缴费入口',
+              value: 'chargeChannelList',
+              type: 'select',
+              list: 'chargeChannelTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
+            {
+              label: '作废状态',
+              value: 'isValid',
+              type: 'select',
+              list: 'validStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
@@ -170,14 +202,15 @@
       },
       async init() {
         // this.getParkProduct();
-        const [paywayList, approveList] = await Promise.all([
+        const [paywayList, approveList, chargeChannelTypeList] = await Promise.all([
           this.getSelectData({
             apiName: 'paywayList',
             alias: { label: 'name', value: 'code' },
           }),
           useDictionary('APPRST'),
+          useDictionary('CHRCHL'),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

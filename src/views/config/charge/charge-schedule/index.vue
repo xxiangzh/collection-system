@@ -85,9 +85,16 @@
       },
       async handleTable(action, row) {
         switch (action) {
+          case 'detail':
+            this.showDialog = true;
+            this.dialogRow = { ...row };
+            this.dialogRow.isEdit = false;
+            this.dialogRow.isDetail = true;
+            break;
           case 'create':
             this.showDialog = true;
             this.dialogRow.isEdit = false;
+            this.dialogRow.isDetail = false;
             break;
           case 'seal':
             const { id, isEnabled } = { ...row };
@@ -100,6 +107,7 @@
             this.showDialog = true;
             this.dialogRow = { ...row };
             this.dialogRow.isEdit = true;
+            this.dialogRow.isDetail = false;
             break;
           case 'delete':
             await this.deleteData({ id: row.id, refresh: false });

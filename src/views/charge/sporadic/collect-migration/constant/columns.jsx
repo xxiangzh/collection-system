@@ -52,6 +52,12 @@ export default {
       render: (h, { row }) => <span>{row.buildingName || '-'}</span>,
     },
     {
+      label: '门牌号',
+      prop: 'streetNo',
+      fixed: 'left',
+      showOverflowTooltip: true,
+    },
+    {
       label: '客户名称',
       fixed: 'left',
       minWidth: 130,

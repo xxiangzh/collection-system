@@ -31,6 +31,14 @@ export default [
           typeName: 'idc',
         },
       },
+      {
+        path: '/report/aicd',
+        component: () => import('@/views/report/aicd/index.vue'),
+        meta: {
+          title: '催收报表',
+          typeName: 'aicd',
+        },
+      },
     ],
   },
 ];

@@ -48,12 +48,19 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
+                // 测试环境打开 ping++ 的分账
                 assign: (
                   <el-button
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'assign', row)}
-                    disabled={row.payChannel !== 'PAY_KUAIQIAN'}
+                    disabled={
+                      row.payChannel !== 'PAY_KUAIQIAN' &&
+                      !(
+                        row.payChannel === 'PAY_PING_PLUS_PLUS' &&
+                        ['test', 'localhost'].includes(import.meta.env.VITE_MODE_API_KEY)
+                      )
+                    }
                   >
                     分账
                   </el-button>

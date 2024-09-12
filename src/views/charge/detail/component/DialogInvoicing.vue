@@ -27,7 +27,7 @@
         </el-table-column>
         <el-table-column prop="productName" label="收费项" minWidth="100px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receivableMonth" label="应收月份" minWidth="110px" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="totalAmount" label="实收金额" minWidth="110px" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="totalAmount" label="已收金额" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="receiptAmount" label="已开金额" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="availableAmount" label="剩余可开金额" minWidth="110px" show-overflow-tooltip></el-table-column>
         <el-table-column prop="availableAmount" label="本次开具金额" minWidth="110px" show-overflow-tooltip></el-table-column>

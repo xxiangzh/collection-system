@@ -132,7 +132,7 @@
                   selectAll: checkedAll,
                   excludeSerialNos: exceptArr.map((i) => i.no),
                   selectPageParam: keywords,
-                  selectPageType: 1,
+                  selectPageType: 2,
                 };
               }
               if (this.dialogData.type === 'reExamine' || this.dialogData.type === 'reExamineBatch') {

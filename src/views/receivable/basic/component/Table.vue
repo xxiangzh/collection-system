@@ -15,6 +15,7 @@
       :row-class-name="rowClassName"
       @row-click="rowClick"
       @sort-change="sortChange"
+      :scrollY="{ enabled: false }"
     />
   </div>
 </template>
@@ -61,7 +62,8 @@
             label: '计费对象',
             prop: 'chargeObjectName',
             sortable: 'custom',
-            render: (h, { row }) => <div class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</div>,
+            showOverflowTooltip: true,
+            render: (h, { row }) => <span class={row.receivableMissing ? 'waring-color' : ''}>{row.chargeObjectName}</span>,
           },
           {
             label: '公区',
@@ -72,6 +74,11 @@
             label: '楼栋单元',
             prop: 'buildingName',
             sortable: 'custom',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '门牌号',
+            prop: 'streetNo',
             showOverflowTooltip: true,
           },
           {
@@ -114,11 +121,13 @@
           {
             label: '业主名称',
             prop: 'ownerName',
+            showOverflowTooltip: false,
           },
           {
             label: '业主状态',
-            showOverflowTooltip: true,
-            render: (h, { row }) => <span>{customerStatusList[row.ownerStatus]?.label || '-'}</span>,
+            width: 140,
+            showOverflowTooltip: false,
+            render: (h, { row }) => <span style={{ 'white-space': 'pre-line' }}>{row.ownerStatusText}</span>,
           },
           {
             label: '应收总额',

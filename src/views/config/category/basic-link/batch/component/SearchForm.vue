@@ -30,6 +30,16 @@
         <el-option :label="item.label" :value="item.value" v-for="item in listTypeInfo.productList" :key="item.value"></el-option>
       </el-select>
     </el-form-item>
+    <el-form-item label="客户状态">
+      <el-select v-model="form.customerStatus" placeholder="请选择客户状态" :style="{ width: '100%' }" filterable>
+        <el-option
+          :label="item.label"
+          :value="item.value"
+          v-for="item in listTypeInfo.customerStatusList"
+          :key="item.value"
+        ></el-option>
+      </el-select>
+    </el-form-item>
     <el-row :gutter="12">
       <el-col :span="19">
         <el-form-item label="关键字">
@@ -47,6 +57,7 @@
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
+  import { customerStatusList } from '@/enums/commonEnum';
 
   export default {
     props: {
@@ -63,12 +74,14 @@
           feeTypeList: [],
           roomTypeList: [],
           productList: [],
+          customerStatusList,
         },
         form: {
           buildingId: '',
           chargeObjectType: '',
           productId: '',
           roomNo: '',
+          customerStatus: true,
         },
       };
     },

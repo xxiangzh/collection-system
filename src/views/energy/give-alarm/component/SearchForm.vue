@@ -22,10 +22,10 @@
         listTypeInfo: {
           meterTypeList: [
             // 业务类型：1户表 2缴费 3公区 4分摊
-            { label: '户表', value: 1 },
-            { label: '缴费表', value: 2 },
-            { label: '公区表', value: 3 },
-            { label: '公摊表', value: 4 },
+            { label: '收费（户表）', value: 1 },
+            { label: '非收费（支付表）', value: 2 },
+            { label: '非收费（公区）', value: 3 },
+            { label: '收费（分摊）', value: 4 },
           ],
           buildingsList: [],
         },

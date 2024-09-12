@@ -37,6 +37,7 @@ const uploadUrls = Object.assign(
       'config-sporadic-valuation': 'cal/fee/odd/rule/import',
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/importProjectAssign',
       'config-basic-link': 'fee/product/relation/import',
+      'receivable-meter-share-reading': 'meter/share/reading/importShareMeter',
     },
     base
   ),
@@ -76,6 +77,10 @@ const exportUrls = Object.assign(
       'config-collection-org': 'config/collection/config/exportCollectionContractList',
       'receivable-status': 'monitor/export',
       'receivable-adjust': 'receivable/adjust/export/records',
+      'receivable-meter-share-reading': 'meter/share/reading/exportMeterReadingNoRec',
+      'charge-sporadic-collect': 'chr/charge/listOdd/export',
+      'config-serial-sharing': 'serial/sharingConfigExport',
+      'charge-serial-sharing-detail': 'serial/sharingExport',
     },
     base
   ),
@@ -116,6 +121,7 @@ const exportTemplateUrls = Object.assign(
       'config-sporadic-valuation': 'cal/fee/odd/rule/downloadTemplate',
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/downloadAssignTemplate',
       'config-basic-link': 'fee/product/relation/downloadTemplate',
+      'receivable-meter-share-reading': 'meter/share/reading/exportShareMeter',
     },
     base
   ),

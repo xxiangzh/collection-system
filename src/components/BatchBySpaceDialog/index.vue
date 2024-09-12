@@ -67,7 +67,44 @@
         <el-form ref="form" :model="form" label-width="70px" label-position="left">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
             <template v-if="household">
-              <el-form-item label="楼栋单元" label-width="80px" required class="mr-20">
+              <el-form-item v-if="withPublicArea" label="请选择客户群" label-width="110px" required class="mr-20">
+                <el-select v-model="formData.data.customerType" @change="householdCustomerTypeChange" style="width: 180px">
+                  <el-option
+                    v-for="item in [
+                      { label: '房间', value: 'space' },
+                      { label: '公区', value: 'publicArea' },
+                    ]"
+                    :label="item.label"
+                    :value="item.value"
+                    :key="item.value"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item v-if="formData.data.customerType === 'publicArea'" label="公区" required class="mr-20">
+                <el-select
+                  :value="query.spaceIdList && query.spaceIdList[0]"
+                  @input="
+                    (val) => {
+                      query.spaceIdList = val ? [val] : [];
+                    }
+                  "
+                  style="width: 220px"
+                >
+                  <el-option
+                    v-for="item in listTypeInfo.publicAreaList"
+                    :label="item.roomNo"
+                    :value="item.id"
+                    :key="item.id"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item
+                v-if="formData.data.customerType === 'space'"
+                label="楼栋单元"
+                label-width="80px"
+                required
+                class="mr-20"
+              >
                 <el-select v-model="formData.data.buildingId" @change="buildingIdChange" style="width: 220px">
                   <el-option
                     v-for="item in listTypeInfo.buildingsList"
@@ -77,7 +114,7 @@
                   ></el-option>
                 </el-select>
               </el-form-item>
-              <el-form-item label="房间号" required class="mr-20">
+              <el-form-item v-if="formData.data.customerType === 'space'" label="房间号" required class="mr-20">
                 <el-select
                   :value="query.spaceIdList && query.spaceIdList[0]"
                   @input="
@@ -138,7 +175,7 @@
   import { mapActions } from 'vuex';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
-  import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST } from './constant/fields';
+  import { COLUMNS, FIELD_LIST, CUSTOMER_TYPE_LIST, CUSTOMER_TYPE_LIST_WITH_PUBLICAREA } from './constant/fields';
   import Api from './service/api';
   import VxeTableTemplate from '@/components/VxeTableTemplate/index.vue';
 
@@ -195,6 +232,11 @@
         type: Boolean,
         default: false,
       },
+      // 是否有公区
+      withPublicArea: {
+        type: Boolean,
+        default: false,
+      },
     },
     components: {
       VxeTableTemplate,
@@ -222,8 +264,9 @@
         params: QUERY_DATA,
         listTypeInfo: {
           buildingsList: [],
-          customerTypeList: CUSTOMER_TYPE_LIST,
+          customerTypeList: this.withPublicArea ? CUSTOMER_TYPE_LIST_WITH_PUBLICAREA : CUSTOMER_TYPE_LIST,
           roomNoList: [],
+          publicAreaList: [],
         },
         formData: {
           ref: null,
@@ -375,7 +418,12 @@
             {
               ...this.params,
               ..._form,
-              chargeObjectType: this.formData.data.customerType === 'parkLot' ? 'EXCLUSIVELOT' : '',
+              chargeObjectType:
+                this.formData.data.customerType === 'parkLot'
+                  ? 'EXCLUSIVELOT'
+                  : this.formData.data.customerType === 'publicArea'
+                  ? 'PUBLICAREA'
+                  : '',
               projectId: useProject().projectId,
             },
             this.getLeftApi?.[this.formData.data.customerType] || this.formData.data.customerType
@@ -443,6 +491,26 @@
             rowKey: i.id,
             ...i,
           })) || [];
+      },
+      async householdCustomerTypeChange() {
+        if (this.formData.data.customerType === 'publicArea') {
+          this.query.spaceIdList = [];
+          const { data } = await Api.fetch(
+            {
+              buildingId: '',
+              isExcludeParkLot: true,
+              isCancel: false,
+              chargeObjectType: 'PUBLICAREA',
+              projectId: useProject().projectId,
+            },
+            'chargeObjList'
+          );
+          this.listTypeInfo.publicAreaList =
+            data.map((i) => ({
+              rowKey: i.id,
+              ...i,
+            })) || [];
+        }
       },
     },
     created() {

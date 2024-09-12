@@ -4,11 +4,11 @@ export const sendThis = (_this) => {
 };
 
 export const COLUMNS = [
-  {
-    type: 'selection',
-    width: 50,
-    reserveSelection: true,
-  },
+  // {
+  //   type: 'selection',
+  //   width: 50,
+  //   reserveSelection: true,
+  // },
   {
     label: '物业项目',
     prop: 'projectName',
@@ -30,6 +30,11 @@ export const COLUMNS = [
   {
     label: '房间号',
     prop: 'roomNo',
+    fixed: 'left',
+  },
+  {
+    label: '门牌号',
+    prop: 'streetNo',
     fixed: 'left',
   },
   {
