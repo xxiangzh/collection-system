@@ -43,7 +43,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { collectionTypes, customerStatusList } from '@/enums/commonEnum';
+  import { collectionTypes, customerStatusList, validStatusList } from '@/enums/commonEnum';
   import { useProject } from '@/hooks/event/useProject';
   import SelectWithAll from '@/components/SelectWithAll/index.vue';
 
@@ -57,16 +57,7 @@
           paywayList: [],
           approveList: [],
           collectList: collectionTypes,
-          validStatusList: {
-            VALID: {
-              label: '未作废',
-              value: 'VALID',
-            },
-            INVALID: {
-              label: '已作废',
-              value: 'INVALID',
-            },
-          },
+          validStatusList,
           customerStatusList,
           buildingsList: [],
           chargeChannelTypeList: [],
@@ -170,7 +161,7 @@
             },
             {
               label: '作废状态',
-              value: 'validStatus',
+              value: 'isValid',
               type: 'select',
               list: 'validStatusList',
               hidden: true,

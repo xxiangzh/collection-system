@@ -22,6 +22,7 @@ export const FIELD_LIST_BASIC_MESSAGE = [
     },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {

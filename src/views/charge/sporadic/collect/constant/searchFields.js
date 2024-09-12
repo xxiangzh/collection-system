@@ -127,7 +127,7 @@ export const FIELD_LIST = [
   },
   {
     label: '作废状态',
-    value: 'validStatus',
+    value: 'isValid',
     type: 'select',
     list: 'validStatusList',
     hidden: true,

@@ -132,6 +132,7 @@
         type: String,
         default: 'original',
       },
+      transformData: Function,
     },
 
     data() {
@@ -177,7 +178,9 @@
           return res;
         };
 
-        return filterData(data);
+        const result = filterData(data);
+        this.transformData?.(result, 'source');
+        return result;
       },
 
       targetData() {
@@ -208,7 +211,9 @@
           return res;
         };
 
-        return filterData(data);
+        const result = filterData(data);
+        this.transformData?.(result, 'target');
+        return result;
       },
 
       hasButtonTexts() {
