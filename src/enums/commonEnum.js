@@ -279,3 +279,9 @@ export const validStatusList = {
     value: true,
   },
 };
+
+export const chargeBusinessTypeList = {
+  NORMAL: { label: '常规收款', value: 'NORMAL' },
+  ODD: { label: '零星收款', value: 'ODD' },
+  PARK: { label: '车场收款', value: 'PARK' },
+};

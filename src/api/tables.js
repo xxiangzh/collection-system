@@ -74,6 +74,8 @@ const urls = Object.assign(
       'config-receivable-template-logo': 'config/logo/list',
       'energy-give-alarm': 'engy/reading/page',
       'config-receivable-template-logo-tenant': 'config/logo/relation/list',
+      'config-serial-sharing': 'serial/sharingConfigPage',
+      'charge-serial-sharing-detail': 'serial/sharingPage',
     },
     base
   ),

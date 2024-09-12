@@ -318,6 +318,7 @@ export const FIELD_LIST_REFUND = [
       precision: 2,
       controls: false,
       placeholder: '请输入退款金额',
+      disabled: false,
     },
   },
   {

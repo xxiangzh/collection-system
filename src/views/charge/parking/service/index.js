@@ -12,6 +12,7 @@ const urls = {
   getEstateDetail: `${base}/chr/charge/arrears/product`,
   totalRefundPark: `${base}/chr/charge/totalRefundPark`,
   getCheckInfo: `${base}/chr/charge/checkInfo`,
+  projectIsSharing: `${base}/serial/projectIsSharing`,
 };
 
 export default {

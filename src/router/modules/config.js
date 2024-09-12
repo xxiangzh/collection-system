@@ -345,6 +345,14 @@ export default [
           // },
         ],
       },
+      {
+        path: '/config/serial-sharing',
+        component: () => import('@/views/config/serial-sharing/index.vue'),
+        meta: {
+          title: '分账管理',
+          typeName: 'config-serial-sharing',
+        },
+      },
     ],
   },
 ];

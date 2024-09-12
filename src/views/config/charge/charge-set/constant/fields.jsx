@@ -25,6 +25,9 @@ export const FIELD_LIST = [
       label: 'label',
       value: 'value',
     },
+    el: {
+      disabled: false,
+    },
   },
   {
     label: '资金管理方式',
