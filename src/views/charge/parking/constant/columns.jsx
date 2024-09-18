@@ -149,7 +149,7 @@ export default {
             <el-button
               type="text"
               size="medium"
-              disabled={row.checkStatus !== 'APPROVED' || row.restAmount <= 0}
+              disabled={row.restAmount <= 0}
               on-click={() => vm.$emit('action', 'refund', row)}
             >
               退款

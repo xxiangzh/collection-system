@@ -223,6 +223,9 @@
             this.dialogMarkData.data = { ...value };
             break;
           case 'refund':
+            if (value.checkStatus !== 'APPROVED') {
+              return this.$message.warning('对应收款单据需先进行审核');
+            }
             this.dialogRefundData.show = true;
             this.dialogRefundData.data = { ...value };
             break;
