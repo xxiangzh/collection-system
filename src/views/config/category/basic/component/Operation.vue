@@ -13,6 +13,19 @@
           },
         },
         {
+          name: '导出当前项目',
+          permission: 'EXPORT',
+          group: 'export',
+          click: () =>
+            exportFile({ typeName: 'config-basic-product', configParams: { params: { projectId: useProject().projectId } } }),
+        },
+        {
+          name: '导出所有项目',
+          permission: 'EXPORT_ALL',
+          group: 'export',
+          click: () => exportFile({ typeName: 'config-basic-product' }),
+        },
+        {
           name: '下载收费类别模板',
           click: () => exportTemplate({ typeName: 'config-basic-category' }),
           permission: 'DOWNLOAD_CATEGORY',
@@ -72,9 +85,13 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'Operation',
+    data() {
+      return { useProject };
+    },
     methods: {
       ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
       // 处理按钮的事件
