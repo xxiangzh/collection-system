@@ -81,6 +81,7 @@ const exportUrls = Object.assign(
       'charge-sporadic-collect': 'chr/charge/listOdd/export',
       'config-serial-sharing': 'serial/sharingConfigExport',
       'charge-serial-sharing-detail': 'serial/sharingExport',
+      'config-basic-product': 'fee/product/export',
     },
     base
   ),
