@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="添加分摊对象"
+    :title="dialogTitle"
     lock-scroll
     class="normal-dialog"
     custom-class="reset-style"
@@ -102,6 +102,11 @@
           );
         },
       };
+    },
+    computed: {
+      dialogTitle() {
+        return this.addType === 'del' ? '删除分摊对象' : '添加分摊对象';
+      },
     },
     watch: {
       'updateRow.shareRuleType': {
