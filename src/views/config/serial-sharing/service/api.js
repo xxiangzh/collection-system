@@ -5,6 +5,8 @@ const { base, oms } = service;
 
 const urls = {
   adjustBail: 'sharing/adjustBail',
+  balance: 'kuaiqian/hat/account/balance',
+  merchantWithdraw: 'sharing/merchantWithdraw',
 };
 
 export default {

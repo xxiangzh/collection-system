@@ -23,6 +23,7 @@
       :update-row="uData"
       @refreshTable="refreshBailTable"
     />
+    <DialogMerchantWithdraw v-if="dialogMerchantWithdrawShow" v-model="dialogMerchantWithdrawShow" />
   </div>
 </template>
 
@@ -35,6 +36,7 @@
   import { COLUMNS_BAIL, COLUMNS_BAIL_DETAIL } from './constant/columns';
   import DialogAssign from '../charge/charge-set/component/DialogAssign.vue';
   import DialogAdjustBail from './component/DialogAdjustBail.vue';
+  import DialogMerchantWithdraw from './component/DialogMerchantWithdraw.vue';
 
   export default {
     name: 'chargeDetail',
@@ -45,6 +47,7 @@
       NoEditTable,
       DialogAssign,
       DialogAdjustBail,
+      DialogMerchantWithdraw,
     },
     data() {
       return {
@@ -60,6 +63,7 @@
         uData: null,
         selectedRows: [],
         dialogAdjustBailShow: false,
+        dialogMerchantWithdrawShow: false,
       };
     },
     methods: {
@@ -133,6 +137,9 @@
           case 'adjustBail':
             this.uData = { ...row };
             this.dialogAdjustBailShow = true;
+            break;
+          case 'merchantWithdraw':
+            this.dialogMerchantWithdrawShow = true;
             break;
           default:
             break;
