@@ -6,12 +6,24 @@
       <page-table @action="handleEvent" @select="selectedRows = $event" />
     </div>
     <DialogAssign v-if="DialogAssignShow" v-model="DialogAssignShow" :update-row="uData" disabled />
-    <no-edit-table v-if="dialogBailData.show" v-model="dialogBailData.show" :dialogData="dialogBailData"></no-edit-table>
+    <no-edit-table
+      ref="bailTable"
+      v-if="dialogBailData.show"
+      v-model="dialogBailData.show"
+      :dialogData="dialogBailData"
+    ></no-edit-table>
     <no-edit-table
       v-if="dialogBailDetailData.show"
       v-model="dialogBailDetailData.show"
       :dialogData="dialogBailDetailData"
     ></no-edit-table>
+    <DialogAdjustBail
+      v-if="dialogAdjustBailShow"
+      v-model="dialogAdjustBailShow"
+      :update-row="uData"
+      @refreshTable="refreshBailTable"
+    />
+    <DialogMerchantWithdraw v-if="dialogMerchantWithdrawShow" v-model="dialogMerchantWithdrawShow" />
   </div>
 </template>
 
@@ -23,6 +35,8 @@
   import pageTable from './component/Table.vue';
   import { COLUMNS_BAIL, COLUMNS_BAIL_DETAIL } from './constant/columns';
   import DialogAssign from '../charge/charge-set/component/DialogAssign.vue';
+  import DialogAdjustBail from './component/DialogAdjustBail.vue';
+  import DialogMerchantWithdraw from './component/DialogMerchantWithdraw.vue';
 
   export default {
     name: 'chargeDetail',
@@ -32,6 +46,8 @@
       pageTable,
       NoEditTable,
       DialogAssign,
+      DialogAdjustBail,
+      DialogMerchantWithdraw,
     },
     data() {
       return {
@@ -46,6 +62,8 @@
         },
         uData: null,
         selectedRows: [],
+        dialogAdjustBailShow: false,
+        dialogMerchantWithdrawShow: false,
       };
     },
     methods: {
@@ -69,13 +87,23 @@
                 ...COLUMNS_BAIL,
                 {
                   label: '操作',
-                  width: 80,
+                  width: 180,
                   fixed: 'right',
                   render: (h, { row: r }) => {
                     return (
-                      <el-button type="text" size="medium" on-click={() => this.handleEvent('bailDetail', r)}>
-                        查看流水
-                      </el-button>
+                      <div>
+                        <el-button type="text" size="medium" on-click={() => this.handleEvent('bailDetail', r)}>
+                          查看流水
+                        </el-button>
+                        <el-button
+                          type="text"
+                          size="medium"
+                          on-click={() => this.handleEvent('adjustBail', r)}
+                          disabled={new Date(r.sharingPeriod).getMonth() !== new Date().getMonth()}
+                        >
+                          调整未缴金额
+                        </el-button>
+                      </div>
                     );
                   },
                 },
@@ -89,7 +117,7 @@
               showPagination: true,
               typeName: 'config-serial-sharing-bail',
               type,
-              width: '90%',
+              width: '95%',
             };
             break;
           case 'bailDetail':
@@ -106,9 +134,19 @@
               width: '80%',
             };
             break;
+          case 'adjustBail':
+            this.uData = { ...row };
+            this.dialogAdjustBailShow = true;
+            break;
+          case 'merchantWithdraw':
+            this.dialogMerchantWithdrawShow = true;
+            break;
           default:
             break;
         }
+      },
+      refreshBailTable() {
+        this.$refs.bailTable.getTableList();
       },
     },
   };
