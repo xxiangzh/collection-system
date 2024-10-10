@@ -14,11 +14,11 @@
     <dialog-Invoicing v-if="dialogInvoicingData.show" v-model="dialogInvoicingData.show" :dialogData="dialogInvoicingData.data" />
     <DialogRefundPreview v-if="previewData.show" v-model="previewData.show" :dialogData="previewData"></DialogRefundPreview>
     <dialog-red v-if="dialogRedData.show" v-model="dialogRedData.show" :dialogData="dialogRedData" @action="handleEvent" />
-    <dialog-total-refund
+    <dialog-total-refund-common
       v-if="dialogTotalRefundData.show"
       v-model="dialogTotalRefundData.show"
       :dialogData="dialogTotalRefundData.data"
-    ></dialog-total-refund>
+    ></dialog-total-refund-common>
     <dialog-receipt-remark
       v-if="dialogReceiptRemarkData.show"
       v-model="dialogReceiptRemarkData.show"
@@ -51,7 +51,6 @@
   import DialogInvoicing from './component/DialogInvoicing.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
   import DialogRed from '../detail/component/DialogRed.vue';
-  import DialogTotalRefund from './component/DialogTotalRefund.vue';
   import { useProject } from '@/hooks/event/useProject';
   import DialogReceiptPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
 
@@ -70,7 +69,6 @@
       DialogInvoicing,
       DialogRefundPreview,
       DialogRed,
-      DialogTotalRefund,
       DialogReceiptPreview,
     },
     data() {
@@ -260,6 +258,7 @@
               show: true,
               data: {
                 ...useProject(),
+                apiType: 'park',
               },
             };
             break;
