@@ -2,6 +2,12 @@
   <div>
     <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="1200px">
       <div class="title-name">收费项：{{ this.dialogData.data.name }}</div>
+      <search-form
+        @update="
+          searchParams = $event;
+          getTableList();
+        "
+      ></search-form>
       <div class="operate-button">
         <el-button type="primary" :disabled="selectRows.length === 0" @click="handleClick('startTime')">开始时间设置</el-button>
         <el-button type="primary" :disabled="selectRows.length === 0" @click="handleClick('endTime')">结束时间设置</el-button>
@@ -54,9 +60,11 @@
 
 <script lang="jsx">
   import Api from '../service/api';
+  import SearchForm from './DialogLinkDataSearchForm.vue';
 
   export default {
     name: 'DialogForm',
+    components: { SearchForm },
     props: ['dialogData'],
     data() {
       return {
@@ -143,6 +151,7 @@
             },
           ],
         },
+        searchParams: {},
       };
     },
     created() {
@@ -154,7 +163,7 @@
       async getTableList() {
         try {
           this.isLoading = true;
-          const { data: tableData } = await Api.baseApi({ id: this.dialogData?.data?.id }, 'relInfo');
+          const { data: tableData } = await Api.baseApi({ id: this.dialogData?.data?.id, ...this.searchParams }, 'relInfo');
           this.tableData = tableData;
         } finally {
           this.isLoading = false;
