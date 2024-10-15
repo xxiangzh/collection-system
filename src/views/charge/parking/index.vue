@@ -53,6 +53,7 @@
   import DialogRed from '../detail/component/DialogRed.vue';
   import { useProject } from '@/hooks/event/useProject';
   import DialogReceiptPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'chargeDetail',
@@ -221,7 +222,10 @@
             this.dialogMarkData.data = { ...value };
             break;
           case 'refund':
-            if (value.checkStatus !== 'APPROVED') {
+            if (
+              value.checkStatus !== 'APPROVED' &&
+              formatTime(value.chargeTime, '{y}-{m}') !== formatTime(new Date(), '{y}-{m}')
+            ) {
               return this.$message.warning('对应收款单据需先进行审核');
             }
             this.dialogRefundData.show = true;
