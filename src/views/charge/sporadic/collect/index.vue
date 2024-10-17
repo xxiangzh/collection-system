@@ -126,6 +126,7 @@
           chargeChannelTypeList: [],
           categoryList: [],
           orList: OR,
+          productList: [],
         },
         formData: {
           ref: null,
@@ -135,6 +136,7 @@
             chargeChannelList: [],
             categoryIdList: [],
             isValid: true,
+            productIdList: [],
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -248,13 +250,18 @@
 
       // 获取下拉框数据
       async getSelect(projectId) {
-        const [buildingsList] = await Promise.all([
+        const [productList, buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productListSimple',
+            alias: { label: 'productName', value: 'productId' },
+            params: { projectId, orderBuzCodeList: ['03'] },
+          }),
           this.getSelectData({
             apiName: 'buildingsList',
             params: { projectId },
           }),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
+        this.listTypeInfo = { ...this.listTypeInfo, productList, buildingsList };
         // 重置参数
         this.formData.data = {
           ...this.formData.data,

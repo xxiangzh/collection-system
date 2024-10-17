@@ -109,6 +109,15 @@ const sApi = {
       },
     });
   },
+  productListSimple(data) {
+    return request({
+      url: `${base}/fee/product/listSimple`,
+      method: 'post',
+      data: {
+        ...data,
+      },
+    });
+  },
 
   // 合同收费项子类
   contractFeeList(data) {

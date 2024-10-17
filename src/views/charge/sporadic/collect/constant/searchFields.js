@@ -182,11 +182,18 @@ export const FIELD_LIST = [
   },
   {
     label: '收费项',
-    value: 'productName',
-    type: 'input',
+    value: 'productIdList',
+    type: 'select',
+    list: 'productList',
     hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
+      multiple: true,
+      'collapse-tags': true,
     },
   },
   {
