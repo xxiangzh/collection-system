@@ -168,6 +168,7 @@ export const FIELD_LIST = [
     label: '收费类别',
     value: 'categoryIdList',
     type: 'select',
+    event: 'categoryIdList',
     list: 'categoryList',
     hidden: true,
     defaultProps: {

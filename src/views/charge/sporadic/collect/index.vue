@@ -250,22 +250,32 @@
 
       // 获取下拉框数据
       async getSelect(projectId) {
-        const [productList, buildingsList] = await Promise.all([
-          this.getSelectData({
-            apiName: 'productListSimple',
-            alias: { label: 'productName', value: 'productId' },
-            params: { projectId, orderBuzCodeList: ['03'] },
-          }),
+        const [buildingsList] = await Promise.all([
           this.getSelectData({
             apiName: 'buildingsList',
             params: { projectId },
           }),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, productList, buildingsList };
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
         // 重置参数
         this.formData.data = {
           ...this.formData.data,
           buildingIdList: [],
+        };
+      },
+      async getSelect1(projectId) {
+        const [productList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productListSimple',
+            alias: { label: 'productName', value: 'productId' },
+            params: { projectId, categoryIdList: this.formData.data.categoryIdList, orderBuzCodeList: ['03'] },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, productList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productIdList: [],
         };
       },
       async init() {
@@ -284,6 +294,7 @@
             },
           }),
           this.getSelect(useProject().projectId),
+          this.getSelect1(useProject().projectId),
         ]);
         this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList, categoryList };
       },
@@ -303,6 +314,10 @@
             break;
           case 'projectId':
             this.getSelect(val);
+            this.getSelect1(val);
+            break;
+          case 'categoryIdList':
+            this.getSelect1(this.formData.data.projectId);
             break;
           default:
             break;
