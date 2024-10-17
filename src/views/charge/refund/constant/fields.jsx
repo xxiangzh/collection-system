@@ -138,6 +138,39 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '收费类别',
+    value: 'categoryIdList',
+    type: 'select',
+    event: 'categoryIdList',
+    list: 'categoryList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productIdList',
+    type: 'select',
+    list: 'productList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
 ];
 
 export const FIELD_LIST_REFUND = [

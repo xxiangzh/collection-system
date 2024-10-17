@@ -5,8 +5,10 @@
       :list-type-info="listTypeInfo"
       :data="formData.data"
       @handleEvent="handleEvent"
+      @init="init"
     />
     <div class="table-content">
+      <page-operation />
       <page-table @action="handleTable" />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
@@ -23,15 +25,18 @@
   import { COLUMNS_DETAIL } from './constant/columns';
   import { handleRefund } from './service/interactors';
   import { customerStatusList } from '@/enums/commonEnum';
+  import { useProject } from '@/hooks/event/useProject';
 
   // 组件
   import pageTable from './component/Table.vue';
+  import pageOperation from './component/Operation.vue';
   import DialogRefund from './component/DialogRefund.vue';
   import DialogRefundPreview from '@/components/DialogRefundPreview/index.vue';
 
   export default {
     components: {
       pageTable,
+      pageOperation,
       DialogRefund,
       DialogRefundPreview,
     },
@@ -51,18 +56,21 @@
         listTypeInfo: {
           approveList: [], // 审批状态
           customerStatusList,
+          categoryList: [],
+          productList: [],
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            categoryIdList: [],
+            productIdList: [],
+          },
           rules: {},
           fieldList: FIELD_LIST,
         },
       };
     },
-    created() {
-      this.init();
-    },
+    created() {},
     methods: {
       ...mapActions('selects', ['getSelectData']),
       ...mapActions('table', ['getTableData']),
@@ -128,7 +136,34 @@
 
       // 获取下拉框数据
       async init() {
-        this.listTypeInfo.approveList = await useDictionary('COFMST');
+        const [approveList, categoryList] = await Promise.all([
+          await useDictionary('COFMST'),
+          this.getSelectData({
+            apiName: 'categoryListSimple',
+            alias: { label: 'name', value: 'id' },
+            params: {
+              orderBuzCodeList: ['03'],
+            },
+          }),
+          this.getSelect1(useProject().projectId),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, approveList, categoryList };
+      },
+      // 获取下拉框数据
+      async getSelect1(projectId) {
+        const [productList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productListSimple',
+            alias: { label: 'productName', value: 'productId' },
+            params: { projectId, categoryIdList: this.formData.data.categoryIdList, orderBuzCodeList: ['03'] },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, productList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productIdList: [],
+        };
       },
       handleEvent(ev, val) {
         switch (ev) {
@@ -140,6 +175,12 @@
             }
             this.$set(this.formData.data, 'chargeTimeStart', val[0]);
             this.$set(this.formData.data, 'chargeTimeEnd', val[1]);
+            break;
+          case 'projectId':
+            this.getSelect1(val);
+            break;
+          case 'categoryIdList':
+            this.getSelect1(this.formData.data.projectId);
             break;
           default:
             break;

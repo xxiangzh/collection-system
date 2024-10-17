@@ -82,6 +82,8 @@ const exportUrls = Object.assign(
       'config-serial-sharing': 'serial/sharingConfigExport',
       'charge-serial-sharing-detail': 'serial/sharingExport',
       'config-basic-product': 'fee/product/export',
+      'charge-refund-management': 'chr/charge/exportRefund',
+      'charge-sporadic-refund': 'chr/charge/exportOddRefund',
     },
     base
   ),

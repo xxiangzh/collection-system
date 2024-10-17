@@ -98,6 +98,8 @@
           approveList: [], // 审核状态
           buildingsList: [],
           customerStatusList,
+          categoryList: [],
+          productList: [],
         },
         formData: {
           ref: null,
@@ -105,6 +107,8 @@
             refundWayList: [],
             businessTypeList: [],
             buildingIdList: [],
+            categoryIdList: [],
+            productIdList: [],
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -284,6 +288,21 @@
           buildingIdList: [],
         };
       },
+      async getSelect1(projectId) {
+        const [productList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productListSimple',
+            alias: { label: 'productName', value: 'productId' },
+            params: { projectId, categoryIdList: this.formData.data.categoryIdList, orderBuzCodeList: [] },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, productList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productIdList: [],
+        };
+      },
       handleEvent(ev, val) {
         switch (ev) {
           case 'collectionTime':
@@ -297,18 +316,30 @@
             break;
           case 'projectId':
             this.getSelect(val);
+            this.getSelect1(val);
+            break;
+          case 'categoryIdList':
+            this.getSelect1(this.formData.data.projectId);
             break;
           default:
             break;
         }
       },
       async init() {
-        const [refundWayList, approveList] = await Promise.all([
+        const [refundWayList, approveList, categoryList] = await Promise.all([
           useDictionary('RFDWY'),
           useDictionary('APPRST'),
+          this.getSelectData({
+            apiName: 'categoryListSimple',
+            alias: { label: 'name', value: 'id' },
+            params: {
+              orderBuzCodeList: [],
+            },
+          }),
           this.getSelect(useProject().projectId),
+          this.getSelect1(useProject().projectId),
         ]);
-        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList };
+        this.listTypeInfo = { ...this.listTypeInfo, refundWayList, approveList, categoryList };
         // 要求将审核中和审核不通过的状态排除（未提供新的字典项）
         this.listTypeInfo.approveList?.APPROVING && Reflect.deleteProperty(this.listTypeInfo.approveList, 'APPROVING');
         this.listTypeInfo.approveList?.REJECTED && Reflect.deleteProperty(this.listTypeInfo.approveList, 'REJECTED');

@@ -32,6 +32,8 @@ const urls = Object.assign(
       'charge-sporadic-collect': 'chr/charge/pageOdd/sumAmount',
       'charge-serial-sharing-detail': 'serial/sharingSumAmount',
       'charge-collection-manage': 'chr/charge/pageCollection/sumAmount',
+      'charge-refund-management': 'chr/charge/pageRefund/sumAmount',
+      'charge-sporadic-refund': 'chr/charge/pageOddRefund/sumAmount',
     },
     base
   ),
