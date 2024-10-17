@@ -1,9 +1,10 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <!-- <div class="sub-descript">
+    <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      托收管理 <span>{{ total }}</span> 条
-    </div> -->
+      <!-- 托收管理 <span>{{ total }}</span> 条 -->
+      托收金额 <span>{{ statistData.collectionAmount }}</span>
+    </div>
     <elm-vxe-table
       border
       @pageChange="getTableList"
@@ -30,6 +31,7 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        statistData: (state) => state.statistics.statistData,
       }),
       params: {
         get() {
