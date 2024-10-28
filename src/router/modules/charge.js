@@ -351,6 +351,14 @@ export default [
           typeName: 'charge-serial-sharing-detail',
         },
       },
+      {
+        path: '/charge/annual-payment-record',
+        component: () => import('@/views/charge/annual-payment-record/index.vue'),
+        meta: {
+          title: '活动缴费记录',
+          typeName: 'charge-annual-payment-record',
+        },
+      },
     ],
   },
 ];

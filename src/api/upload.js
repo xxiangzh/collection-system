@@ -82,6 +82,7 @@ const exportUrls = Object.assign(
       'config-serial-sharing': 'serial/sharingConfigExport',
       'charge-serial-sharing-detail': 'serial/sharingExport',
       'config-basic-product': 'fee/product/export',
+      'charge-annual-payment-record': 'actRecord/export',
     },
     base
   ),
