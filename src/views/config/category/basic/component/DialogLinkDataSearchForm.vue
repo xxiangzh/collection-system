@@ -63,6 +63,10 @@
         formData: {
           ref: null,
           data: {
+            buildingId: '',
+            chargeObjectName: '',
+            withEndTimeFlag: '',
+            endDate: [],
             endDateStart: '',
             endDateEnd: '',
           },
