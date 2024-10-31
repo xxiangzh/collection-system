@@ -90,4 +90,9 @@ export const COLUMNS = [
     prop: 'payTime',
     showOverflowTooltip: true,
   },
+  {
+    label: '客户端',
+    prop: 'chargeChannelText',
+    showOverflowTooltip: true,
+  },
 ];
