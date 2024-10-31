@@ -76,6 +76,7 @@ const urls = Object.assign(
       'config-receivable-template-logo-tenant': 'config/logo/relation/list',
       'config-serial-sharing': 'serial/sharingConfigPage',
       'charge-serial-sharing-detail': 'serial/sharingPage',
+      'charge-annual-payment-record': 'actRecord/page',
     },
     base
   ),

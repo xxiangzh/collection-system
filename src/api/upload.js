@@ -84,6 +84,7 @@ const exportUrls = Object.assign(
       'config-basic-product': 'fee/product/export',
       'charge-refund-management': 'chr/charge/exportRefund',
       'charge-sporadic-refund': 'chr/charge/exportOddRefund',
+      'charge-annual-payment-record': 'actRecord/export',
     },
     base
   ),
