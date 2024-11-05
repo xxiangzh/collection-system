@@ -151,12 +151,12 @@ export default {
       label: '备注',
       render: (h, { row }) => <span>{row.remark ?? '-'}</span>,
     },
-    // {
-    //   label: '是否年缴费',
-    //   minWidth: '100px',
-    //   showOverflowTooltip: true,
-    //   render: (h, { row }) => <span>{row.isAnnualPayment ? '是' : '否'}</span>,
-    // },
+    {
+      label: '是否年缴费',
+      minWidth: '100px',
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.isAnnualPayment ? '是' : '否'}</span>,
+    },
     {
       label: '收据摘要',
       render: (h, { row }) => <span>{row.receiptRemark ?? '-'}</span>,

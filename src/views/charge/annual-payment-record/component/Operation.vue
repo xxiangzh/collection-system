@@ -4,6 +4,14 @@
       :groupOptions="{}"
       :buttons="[
         {
+          name: '活动缴费',
+          type: 'primary',
+          permission: 'CREATE',
+          click: () => {
+            handleAction('new');
+          },
+        },
+        {
           name: '导出',
           permission: 'EXPORT',
           click: () => {
