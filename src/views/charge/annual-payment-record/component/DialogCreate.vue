@@ -268,7 +268,7 @@
       async getHouseList() {
         const { mobile, projectId } = this.formData.data;
         const { data } =
-          mobile && projectId
+          mobile && mobile.length === 11 && projectId
             ? await Api.baseApi(
                 {
                   mobile,
@@ -277,11 +277,34 @@
                 'houseList'
               )
             : { data: [] };
-        this.listTypeInfo.houseList = data.map((item) => ({
-          ...item,
-          label: item.chargeObjectName,
-          value: `${item.projectId}-${item.chargeObjectId}-${item.customerId}`,
-        }));
+        const houseList = await Promise.all(
+          data.map(async (item) => {
+            // eslint-disable-next-line no-shadow
+            const { chargeObjectId, chargeObjectType, customerId, customerType, actProductIds, projectId } = item;
+            if (item.actStateCode === 'ACT_ING') {
+              const { data: advanceData } = await Api.baseApi(
+                {
+                  chargeObjectId,
+                  chargeObjectType,
+                  customerId,
+                  customerType,
+                  projectId,
+                  productIdList: actProductIds,
+                },
+                'getAdvance'
+              );
+              if (this.Big(advanceData?.actDetails?.sumTotalAdvanceAmount ?? '0.00').lte(0)) {
+                item.actStateCode = 'CAN_NOT_ACT';
+              }
+            }
+            return {
+              ...item,
+              label: item.chargeObjectName,
+              value: `${item.projectId}-${item.chargeObjectId}-${item.customerId}`,
+            };
+          })
+        );
+        this.listTypeInfo.houseList = houseList;
       },
 
       async handleEvent(ev) {
