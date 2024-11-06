@@ -335,12 +335,16 @@
                   this.$message.warning('总计需大于0');
                   throw new Error();
                 }
-                await this.$confirm('将直接核销用户所有欠费并预缴2025年上述所有费用是否确认提交', '提示', {
-                  dangerouslyUseHTMLString: true,
-                  confirmButtonText: '提交',
-                  cancelButtonText: '返回',
-                  customClass: 'danger-msg small-btn',
-                });
+                await this.$confirm(
+                  '将直接核销用户所有欠费并预缴2025年上述所有费用<div style="text-align: center">是否确认提交</div>',
+                  '提示',
+                  {
+                    dangerouslyUseHTMLString: true,
+                    confirmButtonText: '提交',
+                    cancelButtonText: '返回',
+                    customClass: 'danger-msg small-btn',
+                  }
+                );
                 await this.createBill();
                 setTimeout(() => {
                   this.getTableData();
