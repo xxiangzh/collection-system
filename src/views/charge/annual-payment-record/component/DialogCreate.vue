@@ -125,14 +125,13 @@
               value: 'projectId',
               type: 'select',
               list: 'projectList',
+              event: 'projectId',
               required: true,
               defaultProps: {
                 label: 'label',
                 value: 'value',
               },
-              el: {
-                disabled: true,
-              },
+              el: {},
             },
             {
               label: '手机号',
@@ -309,6 +308,7 @@
 
       async handleEvent(ev) {
         switch (ev) {
+          case 'projectId':
           case 'mobile':
             this.getHouseList();
             break;
