@@ -68,7 +68,7 @@
             payWayList: [],
             businessTypeList: [],
             buildingIdList: [],
-            serialNo: '',
+            serialNo: this.$route.query.serialNo ?? '',
             chargeChannelList: [],
           },
           fieldList: [

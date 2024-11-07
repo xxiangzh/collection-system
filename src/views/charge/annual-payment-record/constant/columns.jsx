@@ -1,4 +1,5 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
+import router from '@/router';
 
 export const COLUMNS = [
   {
@@ -56,6 +57,24 @@ export const COLUMNS = [
     label: '支付单号',
     prop: 'serialNo',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return (
+        <span
+          style="cursor: pointer"
+          class="colorTheme"
+          on-click={() =>
+            router.push({
+              path: `/charge/detail`,
+              query: {
+                serialNo: row.serialNo,
+              },
+            })
+          }
+        >
+          {row.serialNo}
+        </span>
+      );
+    },
   },
   {
     label: '支付总金额',
@@ -78,6 +97,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '礼品经费',
+    prop: 'actAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '领取状态',
     prop: 'isEnabled',
     showOverflowTooltip: true,
@@ -93,6 +117,16 @@ export const COLUMNS = [
   {
     label: '客户端',
     prop: 'chargeChannelText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '操作人',
+    prop: 'updateBy',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '操作时间',
+    prop: 'updateTime',
     showOverflowTooltip: true,
   },
 ];

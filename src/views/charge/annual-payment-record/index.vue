@@ -5,6 +5,7 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" />
     </div>
+    <DialogCreate v-if="dialogCreateData.show" v-model="dialogCreateData.show" :dialogData="dialogCreateData" />
   </div>
 </template>
 
@@ -14,15 +15,22 @@
   import pageTable from './component/Table.vue';
   import pageOperation from './component/Operation.vue';
   import Api from './service/api';
+  import DialogCreate from './component/DialogCreate.vue';
 
   export default {
     components: {
       SearchForm,
       pageTable,
       pageOperation,
+      DialogCreate,
     },
     data() {
-      return {};
+      return {
+        dialogCreateData: {
+          show: false,
+          data: {},
+        },
+      };
     },
 
     methods: {
@@ -46,6 +54,14 @@
               this.$message.success('操作成功');
               this.getTableData();
             });
+            break;
+          case 'new':
+            this.dialogCreateData = {
+              show: true,
+              data: {},
+              title: '活动缴费',
+              width: '545px',
+            };
             break;
           default:
             console.log(value);

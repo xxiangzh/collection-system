@@ -99,6 +99,12 @@ export const COLUMNS = [
     label: '备注',
     prop: 'description',
   },
+  {
+    label: '是否年缴费',
+    minWidth: '100px',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.isAnnualPayment ? '是' : '否'}</span>,
+  },
 ];
 
 export const COLUMNS_LOG = [
