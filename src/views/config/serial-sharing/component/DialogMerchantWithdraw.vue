@@ -26,6 +26,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import Api from '../service/api';
 
   export default {
@@ -125,6 +126,7 @@
       this.handleEvent('subMerchantUId');
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       async getBalance() {
         this.loading = true;
         try {
@@ -152,9 +154,17 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { amount, subMerchantUId } = this.form;
-                await Api.omsApi({ amount, withdrawalPayee: subMerchantUId }, 'merchantWithdraw');
-                this.handleClick('cancel');
+                this.loading = true;
+                try {
+                  const { amount, subMerchantUId } = this.form;
+                  await Api.omsApi({ amount, withdrawalPayee: subMerchantUId }, 'merchantWithdraw');
+                  this.$message.success('操作成功');
+                  this.getTableData();
+                  this.handleClick('cancel');
+                } catch (error) {
+                  console.log(error);
+                }
+                this.loading = false;
               }
             });
             break;
