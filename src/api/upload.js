@@ -85,6 +85,7 @@ const exportUrls = Object.assign(
       'charge-refund-management': 'chr/charge/exportRefund',
       'charge-sporadic-refund': 'chr/charge/exportOddRefund',
       'charge-annual-payment-record': 'actRecord/export',
+      'energy-give-alarm': 'engy/reading/export',
     },
     base
   ),

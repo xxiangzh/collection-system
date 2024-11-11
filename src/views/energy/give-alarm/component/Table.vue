@@ -10,6 +10,7 @@
       :highlight-current-row="false"
       :max-height="tableHeight"
       @pageChange="getTableData"
+      @selection-change="handleSelectionChange"
     />
   </div>
 </template>
@@ -41,11 +42,52 @@
     },
     data() {
       return {
-        columns: [...COLUMNS],
+        columns: [
+          ...COLUMNS,
+          {
+            label: '操作',
+            width: 140,
+            fixed: 'right',
+            render: (h, { row }) => {
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    查看
+                  </el-button>
+                ),
+                update: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'update', row)}
+                    disabled={row.state !== 0}
+                  >
+                    修改
+                  </el-button>
+                ),
+                audit: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'audit', row)}
+                    disabled={row.state !== 0}
+                  >
+                    复核
+                  </el-button>
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+            },
+          },
+        ],
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      handleSelectionChange(rows) {
+        this.$emit('action', 'checked', rows);
+      },
     },
   };
 </script>

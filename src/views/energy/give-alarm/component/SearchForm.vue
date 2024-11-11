@@ -64,6 +64,14 @@
           case 'buildingId':
             this.formData.data.buildingId = val || null;
             break;
+          case 'createTime':
+            this.formData.data.createTimeStart = val ? val[0] : '';
+            this.formData.data.createTimeEnd = val ? val[1] : '';
+            break;
+          case 'updateTime':
+            this.formData.data.updateTimeStart = val ? val[0] : '';
+            this.formData.data.updateTimeEnd = val ? val[1] : '';
+            break;
           default:
             break;
         }
