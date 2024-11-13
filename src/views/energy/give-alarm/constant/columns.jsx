@@ -57,7 +57,7 @@ export const COLUMNS = [
   {
     label: '房间号',
     minWidth: 80,
-    render: (h, { row }) => <span>{row.chargeObjectName ?? '-'}</span>,
+    render: (h, { row }) => <span>{row.roomName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
   {

@@ -8,7 +8,11 @@
     width="80%"
   >
     <div style="font-size: 15px; color: #333333; margin-bottom: 20px">
-      该房间存在以下分表，需一并完成复核，复核通过将不支持修改，并会自动生成客户应收款项，是否复核通过？
+      {{
+        dialogData.canConfirmFlag
+          ? '该房间存在以下分表，需一并完成复核，复核通过将不支持修改，并会自动生成客户应收款项，是否复核通过？'
+          : '该房间存在以下分表未抄表，需一并完成后才能复核通过'
+      }}
     </div>
     <elm-table
       border
@@ -19,8 +23,15 @@
       :max-height="700"
     />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')" v-preventReClick :loading="submitLoading">复核通过</el-button>
-      <el-button @click="handleClick('cancel')">返回</el-button>
+      <el-button
+        v-if="dialogData.canConfirmFlag"
+        type="primary"
+        @click="handleClick('save')"
+        v-preventReClick
+        :loading="submitLoading"
+        >复核通过</el-button
+      >
+      <el-button @click="handleClick('cancel')">{{ dialogData.canConfirmFlag ? '返回' : '知道了' }}</el-button>
     </span>
   </el-dialog>
 </template>
