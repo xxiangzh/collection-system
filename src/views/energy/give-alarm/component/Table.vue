@@ -60,7 +60,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'update', row)}
-                    disabled={row.state !== 0}
+                    disabled={row.state !== 0 && row.state !== 3}
                   >
                     修改
                   </el-button>
@@ -70,7 +70,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'audit', row)}
-                    disabled={row.state !== 0}
+                    disabled={row.state !== 0 && row.state !== 3}
                   >
                     复核
                   </el-button>
