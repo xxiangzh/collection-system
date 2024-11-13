@@ -1,14 +1,16 @@
 export const FIELD_LIST = [
   {
     label: '仪表分类',
-    value: 'meterType',
+    value: 'subMeterType',
     type: 'select',
-    list: 'meterTypeList',
+    list: 'subMeterTypeList',
     defaultProps: {
       label: 'label',
       value: 'value',
     },
-    el: {},
+    el: {
+      clearable: true,
+    },
   },
   {
     label: '仪表位置',

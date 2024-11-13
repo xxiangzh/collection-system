@@ -27,6 +27,11 @@
             { label: '非收费（公区）', value: 3 },
             { label: '收费（分摊）', value: 4 },
           ],
+          subMeterTypeList: [
+            { label: '电表', value: 'ELECTRICITY' },
+            { label: '水表', value: 'WATER' },
+            { label: '燃气表', value: 'GAS' },
+          ],
           buildingsList: [],
         },
         formData: {
