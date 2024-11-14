@@ -143,8 +143,8 @@
     </div>
 
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('save')">提交</el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
+      <el-button v-if="!isDetail" type="primary" @click="handleClick('save')">提交</el-button>
+      <el-button @click="handleClick('cancel')">{{ isDetail ? '关闭' : '取消' }}</el-button>
     </span>
   </el-dialog>
 </template>
@@ -185,6 +185,7 @@
         default: () => ({}),
       },
       disabled: Boolean,
+      isDetail: Boolean,
     },
     data() {
       return {

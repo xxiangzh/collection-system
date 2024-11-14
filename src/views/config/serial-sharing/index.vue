@@ -5,7 +5,7 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" @select="selectedRows = $event" />
     </div>
-    <DialogAssign v-if="DialogAssignShow" v-model="DialogAssignShow" :update-row="uData" disabled />
+    <DialogAssign v-if="DialogAssignShow" v-model="DialogAssignShow" :update-row="uData" disabled isDetail />
     <no-edit-table
       ref="bailTable"
       v-if="dialogBailData.show"
