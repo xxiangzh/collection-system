@@ -138,6 +138,7 @@
               filterable: true,
               multiple: Boolean(this.projectMultiKey),
               clearable: Boolean(this.projectMultiKey),
+              'collapse-tags': true,
             },
           },
         ],

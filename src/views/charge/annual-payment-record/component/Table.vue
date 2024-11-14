@@ -1,5 +1,22 @@
 <template>
   <div class="table">
+    <div class="sub-descript">
+      <el-tooltip class="item" effect="light" placement="top">
+        <div slot="content" style="max-width: 270px; color: #666; line-height: 18px">
+          <div style="color: #333; font-weight: 600">说明：</div>
+          <div>1、已缴费项目数：当前筛选条件下已缴费项目数；</div>
+          <div>2、支付总金额/欠款支付总金额：当前筛选条件汇总的金额；</div>
+          <div>3、活动参与人数/缴清欠款人数：当前筛选条件下的缴费记录，按房间+客户ID去重后进行统计</div>
+        </div>
+        <svg-icon name="warning"></svg-icon>
+      </el-tooltip>
+      已缴费项目数: <span> {{ statistData.projectCount }}</span
+      >个， 支付总金额: <span> {{ statistData.totalAmount }}</span
+      >元，活动参与人数: <span> {{ statistData.chargeObjectCount }}</span
+      >人，欠费支付金额: <span> {{ statistData.billTotalAmount }}</span
+      >元，缴清欠款人数: <span> {{ statistData.billClearCount }}</span
+      >人
+    </div>
     <elm-vxe-table
       v-loading="isLoading"
       border
@@ -29,6 +46,7 @@
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
         tableData: (state) => state.table.tableData,
+        statistData: (state) => state.statistics.statistData,
       }),
       params: {
         get() {
