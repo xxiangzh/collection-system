@@ -168,6 +168,24 @@
                 clearable: true,
               },
             },
+            {
+              label: '活动编号',
+              value: 'activityNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '活动名称',
+              value: 'activityName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
           ],
         },
       };
