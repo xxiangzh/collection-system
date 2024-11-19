@@ -22,7 +22,17 @@
     data() {
       return {
         fData: {},
+        isDeactivated: false,
       };
+    },
+    deactivated() {
+      this.isDeactivated = true;
+    },
+    activated() {
+      if (this.isDeactivated) {
+        this.$store.dispatch(`table/getTableData`);
+        this.isDeactivated = false;
+      }
     },
   };
 </script>
