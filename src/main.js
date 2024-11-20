@@ -37,6 +37,9 @@ import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 
 import { receiptDes } from './enums/commonEnum.js';
 
+import ElmSelect from './plugins/ElmSelect.vue';
+import ElmOption from './plugins/ElmOption.vue';
+
 // eslint-disable-next-line no-multi-assign
 Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
 
@@ -44,6 +47,8 @@ Vue.prototype.$operationLog = operationLog;
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.component('router-keep-alive', RouterkeepAlive);
+Vue.component('ElSelect', ElmSelect);
+Vue.component('ElOption', ElmOption);
 Vue.use(preventReClick);
 Vue.use(inputLimit);
 Vue.prototype.GLOBAL = globalEnums; // 全局数据
