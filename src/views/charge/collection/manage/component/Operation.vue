@@ -3,6 +3,7 @@
     <elm-buttons
       :groupOptions="{}"
       :buttons="[
+        { name: '托收状态处理', type: 'primary', permission: 'CHANGE_STATUS', click: () => handleAction('changeStatus') },
         { name: '导出托收清单', permission: 'EXPORT', click: () => handleAction('export'), group: 'export' },
         { name: '导入线下回盘', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleAction('import', file) },
       ]"

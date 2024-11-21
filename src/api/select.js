@@ -26,7 +26,7 @@ const sApi = {
       url: `${core}/org/project/list`,
       method: 'post',
       data: {
-        cityCodes: data.cityCode,
+        cityCodes: data.cityList?.join(',') ?? data.cityCode,
         ...data,
       },
     });
@@ -38,7 +38,7 @@ const sApi = {
       url: `${core}/org/project/listByCurrentEmployee`,
       method: 'post',
       data: {
-        cityCodes: data.cityCode,
+        cityCodes: data.cityList?.join(',') ?? data.cityCode,
         ...data,
       },
     });

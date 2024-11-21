@@ -96,6 +96,7 @@
           data: {
             cityCode: '',
             projectId: '',
+            cityList: [],
           },
           rules: {},
           btnList: [
@@ -110,7 +111,7 @@
           {
             show: this.showCity,
             label: '所在城市',
-            value: 'cityCode',
+            value: 'cityList',
             type: 'select',
             event: 'cityList',
             list: 'cityList',
@@ -121,7 +122,10 @@
             el: {
               clearable: true,
               placeholder: '请选择',
-              style: { width: '120px' },
+              style: { width: '165px' },
+              multiple: true,
+              'collapse-tags': true,
+              tagMaxWidth: '82px',
             },
           },
           {
@@ -234,7 +238,11 @@
             const { projectId, projectList } = await this.useProjectList(this.formData.data);
             this.listTypeInfoList.projectList = projectList;
             if (this.projectMultiKey) {
-              this.formData.data[this.projectMultiKey] = this.initProjectId ? [] : [projectId];
+              if (ev === 'cityList') {
+                this.formData.data[this.projectMultiKey] = [];
+              } else {
+                this.formData.data[this.projectMultiKey] = this.initProjectId ? [] : [projectId];
+              }
             } else {
               this.formData.data.projectId = this.initProjectId ? '' : projectId;
             }
@@ -286,6 +294,7 @@
       useProjectList(data) {
         return useProjectList({
           cityCode: data.cityCode,
+          cityList: data.cityList,
         });
       },
     },

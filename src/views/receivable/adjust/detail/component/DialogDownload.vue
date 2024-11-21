@@ -27,7 +27,11 @@
           :props="productListProps"
           collapse-tags
           clearable
-        />
+        >
+          <template slot-scope="{ node, data }">
+            {{ (node && node.level) > 1 ? `${data.code ? `(${data.code}) ` : ''}${data.name}` : data.name }}
+          </template>
+        </el-cascader>
       </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
