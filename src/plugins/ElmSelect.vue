@@ -26,6 +26,7 @@
           type="info"
           @close="allSelectedClick(false)"
           disable-transitions
+          :style="{ maxWidth: tagMaxWidth }"
         >
           <span class="el-select__tags-text">{{ selected[0].currentLabel }}</span>
         </el-tag>
@@ -121,17 +122,17 @@
           v-show="options.length > 0 && !loading"
         >
           <li
-            v-if="multiple"
+            v-if="multiple && !(emptyText && (!allowCreate || loading || (allowCreate && options.length === 0)))"
             class="el-select-dropdown__item"
-            :class="{ selected: isMultipleAllSelected }"
-            @click="allSelectedClick(!isMultipleAllSelected, true)"
+            :class="{ selected: isMultipleAllVisibleSelected }"
+            @click="allSelectedClick(!isMultipleAllVisibleSelected, true)"
           >
             <label class="el-checkbox" style="margin-right: 10px">
-              <span class="el-checkbox__input" :class="{ 'is-checked': isMultipleAllSelected }">
+              <span class="el-checkbox__input" :class="{ 'is-checked': isMultipleAllVisibleSelected }">
                 <span class="el-checkbox__inner"></span>
               </span>
             </label>
-            <span>全部</span>
+            <span>全选</span>
           </li>
           <el-option :value="query" created v-if="showNewOption"> </el-option>
           <slot></slot>
@@ -152,9 +153,19 @@
 
   export default {
     extends: Select,
+    props: {
+      reserveKeyword: {
+        type: Boolean,
+        default: true,
+      },
+      tagMaxWidth: String,
+    },
     computed: {
       isMultipleAllSelected() {
         return this.options.every((option) => option.itemSelected || option.disabled || option.groupDisabled);
+      },
+      isMultipleAllVisibleSelected() {
+        return this.options.every((option) => option.itemSelected || option.disabled || option.groupDisabled || !option.visible);
       },
     },
     methods: {

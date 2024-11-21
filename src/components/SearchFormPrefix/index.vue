@@ -122,9 +122,10 @@
             el: {
               clearable: true,
               placeholder: '请选择',
-              style: { width: '150px' },
+              style: { width: '165px' },
               multiple: true,
               'collapse-tags': true,
+              tagMaxWidth: '82px',
             },
           },
           {
