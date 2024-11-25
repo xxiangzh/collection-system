@@ -9,6 +9,7 @@ const urls = {
   recheckConfirm: 'engy/reading/recheck/confirm',
   recheckPreBatch: 'engy/reading/recheck/preBatch',
   recheckConfirmBatch: 'engy/reading/recheck/confirmBatch',
+  checkMulti: 'engy/reading/checkMulti',
 };
 
 export default {

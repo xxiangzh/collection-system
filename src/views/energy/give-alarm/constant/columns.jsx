@@ -116,9 +116,11 @@ export const COLUMNS = [
   },
   {
     label: '状态',
-    width: 80,
+    minWidth: 120,
     showOverflowTooltip: true,
-    render: (h, { row }) => <ElmBadge status={{ 0: 'warning', 2: 'success', 3: 'error' }[row.state]} text={row.stateText} />,
+    render: (h, { row }) => (
+      <ElmBadge status={{ 0: 'warning', 1: 'primary', 2: 'success', '-1': 'error' }[row.state]} text={row.stateText} />
+    ),
   },
   {
     label: '抄表次数',

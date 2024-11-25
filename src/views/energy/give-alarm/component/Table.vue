@@ -1,5 +1,10 @@
 <template>
   <div class="table" v-loading="isLoading">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      已抄表 <span>{{ statistData.hadReadingCount }}</span> 个，未抄表 <span>{{ statistData.notReadingCount }}</span> 个，完成率
+      <span>{{ (statistData.percentageComplete || 0) * 100 }}%</span>
+    </div>
     <elm-table
       border
       :columns="columns"
@@ -27,6 +32,7 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        statistData: (state) => state.statistics.statistData,
       }),
       params: {
         get() {

@@ -189,6 +189,15 @@
                     readingOssUrl,
                     recMonth: receivableMonth,
                   };
+                  const { data } = await Api.baseApi(params, 'checkMulti');
+                  if (data === true) {
+                    await this.$confirm('该仪表关联多个收费项，同一仪表，同一个客户，相同应收月份的数据全部更新。', '提示', {
+                      dangerouslyUseHTMLString: true,
+                      confirmButtonText: '提交',
+                      cancelButtonText: '取消',
+                      customClass: 'danger-msg small-btn',
+                    });
+                  }
                   await this.handleUpdate({
                     params,
                   });

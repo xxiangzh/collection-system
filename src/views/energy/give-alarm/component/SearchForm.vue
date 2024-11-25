@@ -33,6 +33,13 @@
             { label: '燃气表', value: 'GAS' },
           ],
           buildingsList: [],
+          stateTypeList: [
+            { label: '未抄表', value: -1 },
+            { label: '待复核', value: 0 },
+            { label: '待生成应收', value: 1 },
+            { label: '已生成应收', value: 2 },
+            { label: '反冲待复核', value: 3 },
+          ],
         },
         formData: {
           ref: null,

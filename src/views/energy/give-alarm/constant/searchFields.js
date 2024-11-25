@@ -93,4 +93,18 @@ export const FIELD_LIST = [
       'default-time': ['00:00:00', '23:59:59'],
     },
   },
+  {
+    label: '状态',
+    value: 'state',
+    type: 'select',
+    list: 'stateTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
 ];
