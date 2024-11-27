@@ -27,6 +27,7 @@
       <template slot="form-readingOssUrl">
         <UploadFile
           :multiple="false"
+          :action="fileWithInfoUrl"
           :accept="'.jpg, .png'"
           :acceptList="['image/png', 'image/jpeg']"
           :acceptListMessage="'附件只允许.png和.jpg格式'"
@@ -37,6 +38,7 @@
             }
           "
           :disabled="disabled"
+          :beforeUpload="beforeUpload"
         >
           <el-image v-if="form.readingOssUrl" :src="form.readingOssUrl" class="avatar" />
           <div v-else class="avatar-uploader">
@@ -66,6 +68,8 @@
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/fields.jsx';
   import Api from '../service/api';
+  import { fileWithInfoUrl } from '@/api/upload';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'DialogForm',
@@ -117,6 +121,23 @@
           },
         ],
         logList: [],
+
+        fileWithInfoUrl,
+        beforeUpload(file) {
+          return new Promise((resolve) => {
+            const index = file.name?.lastIndexOf('.');
+            const newFile = new File(
+              [file],
+              index > -1
+                ? `${`田丁抄表-${formatTime(new Date(), '{y}-{m}-{d}')}-${Date.now()}`}${file.name.slice(index)}`
+                : file.name,
+              {
+                type: file.type,
+              }
+            );
+            resolve(newFile);
+          });
+        },
       };
     },
     computed: {
@@ -191,12 +212,16 @@
                   };
                   const { data } = await Api.baseApi(params, 'checkMulti');
                   if (data === true) {
-                    await this.$confirm('该仪表关联多个收费项，同一仪表，同一个客户，相同应收月份的数据全部更新。', '提示', {
-                      dangerouslyUseHTMLString: true,
-                      confirmButtonText: '提交',
-                      cancelButtonText: '取消',
-                      customClass: 'danger-msg small-btn',
-                    });
+                    await this.$confirm(
+                      '<div style="text-align: center;">该仪表已关联多条抄表记录，所有数据都将会被修改。<br />是否确认修改？</div>',
+                      '提示',
+                      {
+                        dangerouslyUseHTMLString: true,
+                        confirmButtonText: '确认',
+                        cancelButtonText: '取消',
+                        customClass: 'danger-msg small-btn',
+                      }
+                    );
                   }
                   await this.handleUpdate({
                     params,

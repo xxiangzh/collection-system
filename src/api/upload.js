@@ -139,6 +139,7 @@ const exportTemplateUrls = Object.assign(
 );
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
+export const fileWithInfoUrl = `${baseUrl}${service.file}/oss/file/uploadWithFileInfo`;
 export default {
   upload(data, type, configParams = {}) {
     return request({
