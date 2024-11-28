@@ -6,6 +6,7 @@ import { removePending, addPending } from '@/utils/pending';
 import baseUrl, { unifiedURI } from './baseUrl';
 import router from '@/router';
 import store from '@/store';
+import { useProject } from '@/hooks/event/useProject';
 
 export function getCurMenu() {
   return (
@@ -92,6 +93,7 @@ server.interceptors.request.use(
     config.headers = {
       ...config.headers,
       client: 'WEB',
+      projectId: config.headers?.projectId ?? useProject().projectId,
     };
 
     /**
