@@ -127,7 +127,7 @@ export const FIELD_LIST = [
   {
     label: '用量',
     value: 'usage',
-    type: 'input',
+    type: 'slot',
     el: {
       disabled: true,
     },

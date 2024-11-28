@@ -24,6 +24,16 @@
       inline
       :disabled="disabled"
     >
+      <template slot="form-usage">
+        <div style="width: 240px; position: relative">
+          <el-input :value="usage" disabled></el-input>
+          <div
+            v-if="usage > parseFloat(form.costWarnThreshold)"
+            style="position: absolute; font-size: 12px; color: #f55023; line-height: 12px; left: 0; top: 34px"
+            >本期用量超过预警值{{ form.costWarnThreshold }}</div
+          >
+        </div>
+      </template>
       <template slot="form-readingOssUrl">
         <UploadFile
           :multiple="false"
@@ -146,6 +156,13 @@
       },
       disabled() {
         return !this.form.isEdit;
+      },
+      usage() {
+        const { lastTimeReading, currentMonthReading, magnification } = this.form;
+        return this.Big(currentMonthReading || 0)
+          .minus(lastTimeReading || 0)
+          .times(magnification || 1)
+          .toNumber();
       },
     },
     watch: {
