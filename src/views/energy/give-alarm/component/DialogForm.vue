@@ -4,6 +4,7 @@
     @close="handleClick('cancel')"
     lock-scroll
     class="normal-dialog page"
+    :class="{ disabled }"
     :visible.sync="dialogVisible"
     width="800px"
   >
@@ -50,7 +51,12 @@
           :disabled="disabled"
           :beforeUpload="beforeUpload"
         >
-          <el-image v-if="form.readingOssUrl" :src="form.readingOssUrl" class="avatar" />
+          <el-image
+            v-if="form.readingOssUrl"
+            :src="form.readingOssUrl"
+            :preview-src-list="disabled ? [form.readingOssUrl] : []"
+            class="avatar"
+          />
           <div v-else class="avatar-uploader">
             <i class="el-icon-plus avatar-uploader-icon"></i>
             <span>上传照片</span>
@@ -266,6 +272,11 @@
 </script>
 
 <style lang="scss" scoped>
+  .normal-dialog.disabled::v-deep {
+    .el-dialog__body {
+      padding-top: 5px;
+    }
+  }
   ::v-deep .el-form-item.one-line {
     width: 100%;
     height: 1px;
