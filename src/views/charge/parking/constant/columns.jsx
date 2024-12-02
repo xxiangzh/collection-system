@@ -77,6 +77,18 @@ export default {
       render: (h, { row }) => <span>{row.parkName ?? '-'}</span>,
     },
     {
+      label: '活动编号',
+      render: (h, { row }) => <span>{row.activityNo ?? '-'}</span>,
+    },
+    {
+      label: '活动名称',
+      render: (h, { row }) => <span>{row.activityName ?? '-'}</span>,
+    },
+    {
+      label: '优惠金额',
+      render: (h, { row }) => <span>{row.activityAmount ?? '-'}</span>,
+    },
+    {
       label: '实收金额',
       render: (h, { row }) => (
         <span>{row.payChannel === 'DEDUCT_BALANCE' && `${row.amount}` !== '0' ? `-${row.amount ?? ''}` : row.amount ?? '-'}</span>
