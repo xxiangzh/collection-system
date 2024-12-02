@@ -93,9 +93,11 @@ server.interceptors.request.use(
     config.headers = {
       ...config.headers,
       client: 'WEB',
-      projectId: config.headers?.projectId ?? useProject().projectId,
     };
-
+    const projectId = config.headers?.projectId ?? useProject().projectId;
+    if (projectId && !['undefined', 'null'].includes(projectId)) {
+      config.headers.projectId = projectId;
+    }
     /**
      * config.__retryCount 是为了处理超时重新请求数据
      */
