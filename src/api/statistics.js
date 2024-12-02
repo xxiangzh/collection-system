@@ -35,6 +35,7 @@ const urls = Object.assign(
       'charge-refund-management': 'chr/charge/pageRefund/sumAmount',
       'charge-sporadic-refund': 'chr/charge/pageOddRefund/sumAmount',
       'charge-annual-payment-record': 'actRecord/statistics',
+      'energy-give-alarm': 'engy/reading/pageStatistics',
     },
     base
   ),

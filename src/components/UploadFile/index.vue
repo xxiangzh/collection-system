@@ -108,6 +108,7 @@
         type: Boolean,
         default: true,
       },
+      beforeUpload: Function,
     },
     computed: {
       headers() {
@@ -127,6 +128,9 @@
         if (!isLimit) {
           this.$message.error(`上传文件大小不能超过${this.maxSize < 1 ? `${this.maxSize * 1024}kb` : `${this.maxSize}MB`}`);
           return false;
+        }
+        if (this.beforeUpload) {
+          return this.beforeUpload(file);
         }
       },
       async handleSuccess(res, file, fileList) {

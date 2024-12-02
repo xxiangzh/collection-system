@@ -28,6 +28,8 @@
             return '#F55023';
           case 'warning':
             return '#ECB551';
+          case 'primary':
+            return '#2D73DA';
           default:
             return '#9DA1AA';
         }
