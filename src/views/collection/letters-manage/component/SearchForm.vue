@@ -57,6 +57,7 @@
               hidden: true,
               el: {
                 clearable: true,
+                placeholder: '请输入楼栋/房号/公区',
               },
             },
             {

@@ -5,22 +5,23 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    :width="form.meterList.length <= 1 ? '450px' : '1000px'"
+    :width="!isSubMeter ? '450px' : '1100px'"
   >
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
       :field-list="formData.fieldList"
       :rules="formData.rules"
-      label-width="130px"
+      :label-width="!isSubMeter ? '130px' : '110px'"
       @handleEvent="handleEvent"
+      v-loading="isLoading"
     >
       <template v-slot:form-meterList>
         <elm-table border :columns="meterListColumns" :data="form.meterList" max-height="336" />
       </template>
     </elm-form>
     <span slot="footer">
-      <el-button type="primary" @click="handleClick('save')">确定</el-button>
+      <el-button type="primary" @click="handleClick('save')" :disabled="isLoading">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -29,7 +30,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { deepClone } from '@/utils/util';
-  import { sendThis, isOverCost, adjustMeter, getSubMeterList } from '../service/interactors';
+  import { sendThis, isOverCost, adjustMeter, getSubMeterList, calProductAmount } from '../service/interactors';
   import { Precision } from '@/enums/commonEnum';
 
   export default {
@@ -55,6 +56,7 @@
     },
     data() {
       return {
+        isLoading: false,
         dialogVisible: true,
         form: {
           projectName: '',
@@ -217,6 +219,7 @@
               this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod' ? '上期' : '本期'
             }读数`,
             prop: 'priorPeriodReadingNew',
+            minWidth: 100,
             showOverflowTooltip: true,
             render: (h, { row, column }) => (
               <el-input-number
@@ -247,17 +250,37 @@
             prop: 'currentPeriodUsage',
             showOverflowTooltip: true,
           },
+          {
+            label: '金额',
+            prop: 'amount',
+            showOverflowTooltip: true,
+          },
+          {
+            label: '应收金额',
+            prop: 'receivableAmount',
+            showOverflowTooltip: true,
+          },
         ],
       };
     },
 
     async created() {
+      this.isLoading = true;
       this.form.objType = this.updateRow.publicArea ? '公区' : '房屋';
       this.form = { ...this.form, ...this.updateRow };
       sendThis(this);
 
       const meterList = await getSubMeterList(this.form);
-      this.form.meterList = meterList;
+      this.form.meterList = await Promise.all(
+        meterList.map(async (i) => {
+          const amount = await calProductAmount({ ...this.form, ...i });
+          return {
+            ...i,
+            amount,
+            receivableAmount: amount,
+          };
+        })
+      );
 
       // 根据是否有分表，展示对应内容
       this.formData.fieldList.forEach((item) => {
@@ -274,6 +297,7 @@
           item.show = this.updateRow.publicArea;
         }
       });
+      this.isLoading = false;
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -289,23 +313,22 @@
         }
       },
 
-      updateCurrentPeriodUsage(data) {
+      async updateCurrentPeriodUsage(data) {
         const { currentPeriodReading, priorPeriodReading, priorPeriodReadingNew, magnification } = data;
-        const currentPeriodUsage = this.Big(
+        const current =
           this.updateRow.type === 'adjustMeterCurrent' && priorPeriodReadingNew != null && priorPeriodReadingNew !== ''
             ? priorPeriodReadingNew
-            : currentPeriodReading
-        )
-          .minus(
-            (this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod') &&
-              priorPeriodReadingNew != null &&
-              priorPeriodReadingNew !== ''
-              ? priorPeriodReadingNew
-              : priorPeriodReading
-          )
-          .times(magnification)
-          .toNumber();
+            : currentPeriodReading;
+        const prior =
+          (this.updateRow.type === 'editReading' || this.updateRow.type === 'adjustMeterPeriod') &&
+          priorPeriodReadingNew != null &&
+          priorPeriodReadingNew !== ''
+            ? priorPeriodReadingNew
+            : priorPeriodReading;
+        const currentPeriodUsage = this.Big(current).minus(prior).times(magnification).toNumber();
         data.currentPeriodUsage = currentPeriodUsage > 0 ? currentPeriodUsage : 0;
+        data.amount = await calProductAmount({ ...this.form, ...data, currentPeriodReading: current, priorPeriodReading: prior });
+        data.receivableAmount = data.amount;
       },
 
       // 处理表单点击事件

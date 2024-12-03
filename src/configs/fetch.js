@@ -6,6 +6,7 @@ import { removePending, addPending } from '@/utils/pending';
 import baseUrl, { unifiedURI } from './baseUrl';
 import router from '@/router';
 import store from '@/store';
+import { useProject } from '@/hooks/event/useProject';
 
 export function getCurMenu() {
   return (
@@ -93,7 +94,10 @@ server.interceptors.request.use(
       ...config.headers,
       client: 'WEB',
     };
-
+    const projectId = config.headers?.projectId ?? useProject().projectId;
+    if (projectId && !['undefined', 'null'].includes(projectId)) {
+      config.headers.projectId = projectId;
+    }
     /**
      * config.__retryCount 是为了处理超时重新请求数据
      */

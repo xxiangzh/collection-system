@@ -15,7 +15,11 @@
         collapse-tags
         clearable
         placeholder="请选择收费项"
-      />
+      >
+        <template slot-scope="{ node, data }">
+          {{ (node && node.level) > 1 ? `${data.code ? `(${data.code}) ` : ''}${data.name}` : data.name }}
+        </template>
+      </el-cascader>
     </template>
   </search-form-prefix>
 </template>
@@ -56,7 +60,7 @@
               type: 'input',
               el: {
                 clearable: true,
-                placeholder: '请输入计费对象',
+                placeholder: '请输入楼栋/房号/公区',
               },
             },
             {

@@ -24,6 +24,15 @@
         :active-text-color="defaultSettings.menuActiveText"
       >
         <sidebar-item
+          v-if="indexRoute"
+          key="indexRoute"
+          :item="indexRoute"
+          :base-path="indexRoute.path"
+          :is-collapse="isCollapse"
+          :level="2"
+          class="index-menu"
+        />
+        <sidebar-item
           v-for="route in menuData"
           :key="route.path"
           :item="route"
@@ -64,6 +73,16 @@
       activeMenu() {
         const { meta, path } = this.$route;
         return meta.activeMenu ? meta.activeMenu : path;
+      },
+      indexRoute() {
+        const route = this.menuData.find((item) => item.code === 'index');
+        return (
+          route && {
+            ...route,
+            children: [],
+            meta: { ...route.meta, isHidden: false },
+          }
+        );
       },
     },
     data() {
@@ -261,5 +280,24 @@
 
   .el-scrollbar {
     height: calc(100% - 52px);
+  }
+
+  .index-menu {
+    .el-menu-item {
+      padding: 0 15px !important;
+      font-size: 15px !important;
+      color: #333 !important;
+      position: relative;
+      &::after {
+        content: '';
+        display: block;
+        width: calc(100% - 30px);
+        height: 1px;
+        background: #eeeeee;
+        position: absolute;
+        left: 15px;
+        bottom: 0;
+      }
+    }
   }
 </style>

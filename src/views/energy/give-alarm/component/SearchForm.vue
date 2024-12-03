@@ -27,7 +27,19 @@
             { label: '非收费（公区）', value: 3 },
             { label: '收费（分摊）', value: 4 },
           ],
+          subMeterTypeList: [
+            { label: '电表', value: 'ELECTRICITY' },
+            { label: '水表', value: 'WATER' },
+            { label: '燃气表', value: 'GAS' },
+          ],
           buildingsList: [],
+          stateTypeList: [
+            { label: '未抄表', value: -1 },
+            { label: '待复核', value: 0 },
+            { label: '待生成应收', value: 1 },
+            { label: '已生成应收', value: 2 },
+            { label: '反冲待复核', value: 3 },
+          ],
         },
         formData: {
           ref: null,
@@ -63,6 +75,14 @@
             break;
           case 'buildingId':
             this.formData.data.buildingId = val || null;
+            break;
+          case 'createTime':
+            this.formData.data.createTimeStart = val ? val[0] : '';
+            this.formData.data.createTimeEnd = val ? val[1] : '';
+            break;
+          case 'updateTime':
+            this.formData.data.updateTimeStart = val ? val[0] : '';
+            this.formData.data.updateTimeEnd = val ? val[1] : '';
             break;
           default:
             break;

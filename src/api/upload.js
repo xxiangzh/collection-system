@@ -81,6 +81,11 @@ const exportUrls = Object.assign(
       'charge-sporadic-collect': 'chr/charge/listOdd/export',
       'config-serial-sharing': 'serial/sharingConfigExport',
       'charge-serial-sharing-detail': 'serial/sharingExport',
+      'config-basic-product': 'fee/product/export',
+      'charge-refund-management': 'chr/charge/exportRefund',
+      'charge-sporadic-refund': 'chr/charge/exportOddRefund',
+      'charge-annual-payment-record': 'actRecord/export',
+      'energy-give-alarm': 'engy/reading/export',
     },
     base
   ),
@@ -134,6 +139,7 @@ const exportTemplateUrls = Object.assign(
 );
 
 export const fileUrl = `${baseUrl}${service.file}/oss/file/upload`;
+export const fileWithInfoUrl = `${baseUrl}${service.file}/oss/file/uploadWithFileInfo`;
 export default {
   upload(data, type, configParams = {}) {
     return request({

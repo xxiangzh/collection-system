@@ -126,6 +126,7 @@
           chargeChannelTypeList: [],
           categoryList: [],
           orList: OR,
+          productList: [],
         },
         formData: {
           ref: null,
@@ -135,6 +136,7 @@
             chargeChannelList: [],
             categoryIdList: [],
             isValid: true,
+            productIdList: [],
           },
           rules: {},
           fieldList: FIELD_LIST,
@@ -261,6 +263,21 @@
           buildingIdList: [],
         };
       },
+      async getSelect1(projectId) {
+        const [productList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'productListSimple',
+            alias: { label: 'productName', value: 'productId' },
+            params: { projectId, categoryIdList: this.formData.data.categoryIdList, orderBuzCodeList: ['03'] },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, productList };
+        // 重置参数
+        this.formData.data = {
+          ...this.formData.data,
+          productIdList: [],
+        };
+      },
       async init() {
         const [paywayList, approveList, chargeChannelTypeList, categoryList] = await Promise.all([
           this.getSelectData({
@@ -277,6 +294,7 @@
             },
           }),
           this.getSelect(useProject().projectId),
+          this.getSelect1(useProject().projectId),
         ]);
         this.listTypeInfo = { ...this.listTypeInfo, paywayList, approveList, chargeChannelTypeList, categoryList };
       },
@@ -296,6 +314,10 @@
             break;
           case 'projectId':
             this.getSelect(val);
+            this.getSelect1(val);
+            break;
+          case 'categoryIdList':
+            this.getSelect1(this.formData.data.projectId);
             break;
           default:
             break;

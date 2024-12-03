@@ -22,7 +22,7 @@
       label-width="auto"
       @handleEvent="handleEvent"
     />
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       :columns="columns"
@@ -121,7 +121,9 @@
                   min={0}
                   style="width: 100%"
                   on-blur={() => {
-                    this.getTableList();
+                    if (!this.Big(row.handRate || 0).eq(row.oldHandRate || 0)) {
+                      this.getTableList();
+                    }
                   }}
                 ></el-input-number>
               ) : (
@@ -180,7 +182,12 @@
         data.sort((a, b) => {
           return a.id == null && b.id ? -1 : 1;
         });
-        this.tableData = data;
+        this.tableData = data.map((item) => {
+          return {
+            ...item,
+            oldHandRate: item.handRate,
+          };
+        });
         this.isLoading = false;
       },
       handleEvent(ev) {

@@ -9,11 +9,15 @@
 </template>
 
 <script>
+  import { OR } from '@/enums/commonEnum';
+
   export default {
     name: 'SearchForm',
     data() {
       return {
-        listTypeInfo: {},
+        listTypeInfo: {
+          orList: OR,
+        },
         formData: {
           data: {},
           fieldList: [
@@ -39,6 +43,19 @@
               label: '创建人',
               value: 'createBy',
               type: 'input',
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '是否启用',
+              value: 'enableFlag',
+              type: 'select',
+              list: 'orList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
               el: {
                 clearable: true,
               },

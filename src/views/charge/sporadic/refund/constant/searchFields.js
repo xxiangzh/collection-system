@@ -5,7 +5,7 @@ export const FIELD_LIST = [
     type: 'input',
     el: {
       clearable: true,
-      placeholder: '请输入计费对象',
+      placeholder: '请输入楼栋/房号/公区',
     },
   },
   {
@@ -95,6 +95,39 @@ export const FIELD_LIST = [
     hidden: true,
     el: {
       clearable: true,
+    },
+  },
+  {
+    label: '收费类别',
+    value: 'categoryIdList',
+    type: 'select',
+    event: 'categoryIdList',
+    list: 'categoryList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productIdList',
+    type: 'select',
+    list: 'productList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
     },
   },
 ];

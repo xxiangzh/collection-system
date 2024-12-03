@@ -23,6 +23,7 @@
           collectionOrgList: [],
           customerStatusList,
           buildingsList: [],
+          payChannelList: [],
         },
         formData: {
           ref: null,
@@ -34,6 +35,7 @@
             collectionMonth: '',
             contractStatus: 'SIGNED',
             buildingIdList: [],
+            payChannelList: [],
           },
           fieldList: [
             {
@@ -58,7 +60,7 @@
               type: 'input',
               el: {
                 clearable: true,
-                placeholder: '请输入楼栋单元/房间号',
+                placeholder: '请输入楼栋/房号/公区',
               },
             },
             {
@@ -160,6 +162,22 @@
                 clearable: true,
               },
             },
+            {
+              label: '托收机构',
+              value: 'payChannelList',
+              type: 'select',
+              list: 'payChannelList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+                filterable: true,
+                multiple: true,
+                'collapse-tags': true,
+              },
+            },
           ],
         },
       };
@@ -168,8 +186,16 @@
       ...mapActions('selects', ['getSelectData']),
       async init() {
         const [collectionStatusList] = await Promise.all([useDictionary('CLLTST'), this.getSelect(useProject().projectId)]);
-        // this.listTypeInfo.collectionOrgList = await useDictionary('COLORG');
-        this.listTypeInfo = { ...this.listTypeInfo, collectionStatusList };
+        const collectionOrgList = await useDictionary('COLORG');
+        // 支付机构 = COL_ + 托收机构
+        const payChannelList = Object.keys(collectionOrgList).reduce((res, key) => {
+          res[`COL_${key}`] = {
+            ...collectionOrgList[key],
+            value: `COL_${key}`,
+          };
+          return res;
+        }, {});
+        this.listTypeInfo = { ...this.listTypeInfo, collectionStatusList, collectionOrgList, payChannelList };
       },
       // 获取下拉框数据
       async getSelect(projectId) {

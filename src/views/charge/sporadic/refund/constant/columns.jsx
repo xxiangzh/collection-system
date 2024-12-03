@@ -118,6 +118,14 @@ export default {
       render: (h, { row }) => <span>{row.remark || '-'}</span>,
     },
     {
+      label: '收费类别',
+      prop: 'categoryName',
+    },
+    {
+      label: '收费项',
+      prop: 'productName',
+    },
+    {
       label: '操作',
       minWidth: 200,
       fixed: 'right',

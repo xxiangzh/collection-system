@@ -133,6 +133,10 @@ export const COLUMNS = [
     label: '导入时间',
     render: (h, { row }) => <span>{row.createTime || ''}</span>,
   },
+  {
+    label: '操作人',
+    render: (h, { row }) => <span>{row.createBy || '-'}</span>,
+  },
   // {
   //   label: '应收来源',
   //   prop: 'sourceText',

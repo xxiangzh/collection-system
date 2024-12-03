@@ -26,7 +26,7 @@ const sApi = {
       url: `${core}/org/project/list`,
       method: 'post',
       data: {
-        cityCodes: data.cityCode,
+        cityCodes: data.cityList?.join(',') ?? data.cityCode,
         ...data,
       },
     });
@@ -38,7 +38,7 @@ const sApi = {
       url: `${core}/org/project/listByCurrentEmployee`,
       method: 'post',
       data: {
-        cityCodes: data.cityCode,
+        cityCodes: data.cityList?.join(',') ?? data.cityCode,
         ...data,
       },
     });
@@ -103,6 +103,15 @@ const sApi = {
   productList(data) {
     return request({
       url: `${base}/fee/product/list`,
+      method: 'post',
+      data: {
+        ...data,
+      },
+    });
+  },
+  productListSimple(data) {
+    return request({
+      url: `${base}/fee/product/listSimple`,
       method: 'post',
       data: {
         ...data,

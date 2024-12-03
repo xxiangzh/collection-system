@@ -31,6 +31,11 @@ const urls = Object.assign(
       'charge-parking': 'chr/charge/pagePark/sumAmount',
       'charge-sporadic-collect': 'chr/charge/pageOdd/sumAmount',
       'charge-serial-sharing-detail': 'serial/sharingSumAmount',
+      'charge-collection-manage': 'chr/charge/pageCollection/sumAmount',
+      'charge-refund-management': 'chr/charge/pageRefund/sumAmount',
+      'charge-sporadic-refund': 'chr/charge/pageOddRefund/sumAmount',
+      'charge-annual-payment-record': 'actRecord/statistics',
+      'energy-give-alarm': 'engy/reading/pageStatistics',
     },
     base
   ),

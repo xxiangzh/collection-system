@@ -255,6 +255,7 @@
             this.formData.data.buildingIdList = [];
             this.formData.data.roomNo = '';
             // this.formData.data.productId = '';
+            this.formData.data.streetNo = '';
             await this.getFeeList();
             useSearch(this.formData.data);
             break;

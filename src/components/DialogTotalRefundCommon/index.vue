@@ -86,9 +86,11 @@
   const apiTypeMap = {
     getTotalRefundAmount: {
       odd: 'getTotalRefundOddAmount',
+      park: 'getTotalRefundParkAmount',
     },
     totalRefund: {
       odd: 'totalRefundOdd',
+      park: 'totalRefundPark',
     },
   };
 
@@ -672,7 +674,13 @@
         _item.el.loading = true;
         this.listTypeInfo.spaceList = await this.getSelectData({
           apiName: 'spaceList',
-          params: { projectId: this.dialogData.projectId, isOnlyHouse: true, name },
+          params: {
+            projectId: this.dialogData.projectId,
+            isOnlyHouse: true,
+            name,
+            isIncludeDisabled: true,
+            isIncludeDisabledCustomer: true,
+          },
           isCancel: true,
           keepRest: true,
           alias: { label: 'fullName', value: ['sourceId', 'type'] },

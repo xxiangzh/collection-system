@@ -1,5 +1,10 @@
 <template>
   <div class="table" v-loading="isLoading">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      已抄表 <span>{{ statistData.hadReadingCount }}</span> 个，未抄表 <span>{{ statistData.notReadingCount }}</span> 个，完成率
+      <span>{{ (statistData.percentageComplete || 0) * 100 }}%</span>
+    </div>
     <elm-table
       border
       :columns="columns"
@@ -10,6 +15,7 @@
       :highlight-current-row="false"
       :max-height="tableHeight"
       @pageChange="getTableData"
+      @selection-change="handleSelectionChange"
     />
   </div>
 </template>
@@ -26,6 +32,7 @@
         total: (state) => state.table.total,
         tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
+        statistData: (state) => state.statistics.statistData,
       }),
       params: {
         get() {
@@ -41,11 +48,52 @@
     },
     data() {
       return {
-        columns: [...COLUMNS],
+        columns: [
+          ...COLUMNS,
+          {
+            label: '操作',
+            width: 140,
+            fixed: 'right',
+            render: (h, { row }) => {
+              const BTN_ARR = {
+                detail: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    查看
+                  </el-button>
+                ),
+                update: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'update', row)}
+                    disabled={row.state !== 0 && row.state !== 3}
+                  >
+                    修改
+                  </el-button>
+                ),
+                audit: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'audit', row)}
+                    disabled={row.state !== 0 && row.state !== 3}
+                  >
+                    复核
+                  </el-button>
+                ),
+              };
+              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+            },
+          },
+        ],
       };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
+      handleSelectionChange(rows) {
+        this.$emit('action', 'checked', rows);
+      },
     },
   };
 </script>
