@@ -96,6 +96,12 @@ export default {
       render: (h, { row }) => <span>{row.amount || '-'}</span>,
     },
     {
+      label: '收款时间',
+      minWidth: 160,
+      showOverflowTooltip: true,
+      render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
+    },
+    {
       label: '退款金额',
       minWidth: 130,
       showOverflowTooltip: true,
@@ -151,12 +157,6 @@ export default {
         }
         return <ElmBadge status={row.collectionStatusText} text={row.checkStatusText} />;
       },
-    },
-    {
-      label: '收款时间',
-      minWidth: 130,
-      showOverflowTooltip: true,
-      render: (h, { row }) => <span>{row.chargeTime || '-'}</span>,
     },
     // {
     //   label: '月结月份',

@@ -79,6 +79,11 @@ export default {
       ),
     },
     {
+      label: '收款时间',
+      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+      minWidth: 150,
+    },
+    {
       label: '缴费入口',
       render: (h, { row }) => <span>{row.chargeChannelText || '-'}</span>,
     },
@@ -134,10 +139,6 @@ export default {
         }
         return <span>-</span>;
       },
-    },
-    {
-      label: '收款时间',
-      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
     },
     {
       label: '作废状态',

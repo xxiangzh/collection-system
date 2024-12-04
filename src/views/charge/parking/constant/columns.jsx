@@ -95,6 +95,11 @@ export default {
       ),
     },
     {
+      label: '收款时间',
+      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
+      minWidth: 150,
+    },
+    {
       label: '退款金额',
       render: (h, { row }) => <span>{row.refundAmount ?? '-'}</span>,
     },
@@ -122,11 +127,6 @@ export default {
     {
       label: '交易流水号',
       render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
-    },
-    {
-      label: '收款时间',
-      render: (h, { row }) => <span>{row.chargeTime ?? '-'}</span>,
-      minWidth: 150,
     },
     {
       label: '作废状态',
