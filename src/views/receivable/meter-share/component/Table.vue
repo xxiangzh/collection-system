@@ -29,7 +29,7 @@
             click: ({ file }) => handleAction('importMeterReading', file),
             show: status === '4',
           },
-          { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export', show: status === '4' },
+          { name: '导出', click: () => handleAction('export'), permission: 'EXPORT', group: 'export' },
         ]"
       >
       </elm-buttons>
