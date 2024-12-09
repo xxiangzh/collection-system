@@ -1,5 +1,6 @@
 import Vue from 'vue';
 import VueRouter from 'vue-router';
+import { qiankunWindow } from 'vite-plugin-qiankun/dist/helper';
 
 // import rule from './modules/rule';
 import receivable from './modules/receivable';
@@ -41,7 +42,13 @@ VueRouter.prototype.replace = function replace(location) {
 
 const defaultRoute = {
   path: '/',
-  component: () => import('@/layouts/BasicLayout.vue'),
+  component: () => {
+    if (qiankunWindow.__POWERED_BY_QIANKUN__) {
+      return import('@/layouts/BlankLayout.vue');
+    } else {
+      return import('@/layouts/BasicLayout.vue');
+    }
+  },
   redirect: '/index',
   children: [
     {
