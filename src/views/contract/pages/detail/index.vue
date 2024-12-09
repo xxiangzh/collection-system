@@ -327,27 +327,25 @@
               })
             ),
           ];
+          const relationAppendDTO = {
+            projectId: this.formData.data.projectId,
+            renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
+            spaces: setArr.map((item) => {
+              const obj = cacheMap.get(item);
+              return {
+                ...obj,
+                feeList: [],
+                spaceId: obj.chargeObjectId,
+                spaceType: obj.chargeObjectType,
+                projectId: this.formData.data.projectId,
+              };
+            }),
+            isCustomer: true,
+            type: 'PERSONAL',
+            isContract: 1,
+          };
           // 关联租客与空间
-          const { data: renterId } = await CommonApi.coreApi(
-            {
-              projectId: this.formData.data.projectId,
-              renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
-              spaces: setArr.map((item) => {
-                const obj = cacheMap.get(item);
-                return {
-                  ...obj,
-                  feeList: [],
-                  spaceId: obj.chargeObjectId,
-                  spaceType: obj.chargeObjectType,
-                  projectId: this.formData.data.projectId,
-                };
-              }),
-              isCustomer: true,
-              type: 'PERSONAL',
-              isContract: 1,
-            },
-            'renterAppend'
-          );
+          // const { data: renterId } = await CommonApi.coreApi(relationAppendDTO, 'renterAppend');
 
           const formValue = {
             ...this.formData.data,
@@ -358,7 +356,8 @@
                 feeList: [],
               };
             }),
-            renterId,
+            renterId: typeof this.formData.data.renterId !== 'number' ? undefined : this.formData.data.renterId,
+            relationAppendDTO,
           };
 
           let params;
