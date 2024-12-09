@@ -1,9 +1,11 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base } = service;
+const { base, oms } = service;
 
-const urls = {};
+const urls = {
+  refreshSharingStatus: 'sharing/refreshSharingStatus',
+};
 
 export default {
   baseApi(data, type) {
@@ -11,6 +13,14 @@ export default {
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+    });
+  },
+  omsApi(data, type) {
+    return request({
+      url: `${oms}/${urls[type]}`,
+      method: 'post',
+      data,
+      dataType: 'formData',
     });
   },
 };

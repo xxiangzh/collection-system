@@ -81,4 +81,26 @@ export const FIELD_LIST = [
     },
     hidden: true,
   },
+  {
+    label: '交易流水号',
+    value: 'externalTradeNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '是否结算',
+    value: 'isSettle',
+    type: 'select',
+    list: 'orList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
 ];

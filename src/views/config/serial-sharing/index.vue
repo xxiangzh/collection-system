@@ -88,7 +88,12 @@
                   render: (h, { row: r }) => {
                     return (
                       <div>
-                        <el-button type="text" size="medium" on-click={() => this.handleEvent('bailDetail', r)}>
+                        <el-button
+                          type="text"
+                          size="medium"
+                          on-click={() => this.handleEvent('bailDetail', r)}
+                          v-permission={'BAIL_DETAIL'}
+                        >
                           查看流水
                         </el-button>
                         <el-button
@@ -96,6 +101,7 @@
                           size="medium"
                           on-click={() => this.handleEvent('adjustBail', r)}
                           disabled={new Date(r.sharingPeriod).getMonth() !== new Date().getMonth()}
+                          v-permission={'ADJUST_BAIL'}
                         >
                           调整未缴金额
                         </el-button>
