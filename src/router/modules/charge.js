@@ -346,7 +346,7 @@ export default [
 
       {
         path: '/charge/serial-sharing-detail-layout',
-        redirect: '/charge/serial-sharing-detail',
+        redirect: '/charge/serial-sharing-detail-parent',
         meta: {
           title: '分账明细',
         },
