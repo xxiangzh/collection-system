@@ -127,7 +127,7 @@
       const { data } = await Api.baseApi({}, 'personInfoList');
       this.listTypeInfo = {
         ...this.listTypeInfo,
-        subMerchantUIdList: data.map((item) => ({ ...item, label: item.name, value: item.no })),
+        subMerchantUIdList: data.map((item) => ({ ...item, label: `${item.no} ${item.name}`, value: item.no })),
       };
     },
     methods: {

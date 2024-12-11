@@ -31,6 +31,7 @@ const urls = Object.assign(
       'charge-parking': 'chr/charge/pagePark/sumAmount',
       'charge-sporadic-collect': 'chr/charge/pageOdd/sumAmount',
       'charge-serial-sharing-detail': 'serial/sharingSumAmount',
+      'charge-serial-sharing-detail-records': 'serial/sharingWithdrawSumAmount',
     },
     base
   ),

@@ -4,14 +4,6 @@
       :groupOptions="{}"
       :buttons="[
         {
-          name: '二级商户提现',
-          type: 'primary',
-          click: () => {
-            $emit('action', 'merchantWithdraw');
-          },
-          permission: 'MERCHANT_WITHDRAW',
-        },
-        {
           name: refreshLoading ? '状态更新中' : '更新结算状态',
           type: 'primary',
           click: () => {
