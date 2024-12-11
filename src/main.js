@@ -86,14 +86,6 @@ let app;
 function render(props) {
   const { container } = props;
 
-  if (qiankunWindow.__POWERED_BY_QIANKUN__) {
-    const appendChild = document.body.appendChild;
-    document.body.appendChild = (...rest) => {
-      rest[0]?.setAttribute?.('data-qiankun', props.name ?? 'SF11');
-      appendChild.apply(document.body, rest);
-    };
-  }
-
   app = new Vue({
     router,
     store,

@@ -517,7 +517,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep {
+  .normal-dialog::v-deep {
     .el-dialog__body {
       max-height: 650px;
       overflow: auto;
