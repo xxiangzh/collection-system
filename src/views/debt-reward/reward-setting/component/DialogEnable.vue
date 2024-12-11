@@ -107,7 +107,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog {
+  .normal-dialog::v-deep .el-dialog {
     width: fit-content;
   }
 </style>

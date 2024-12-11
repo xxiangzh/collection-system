@@ -294,13 +294,13 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding: 25px 40px !important;
   }
-  ::v-deep .el-dialog__footer {
+  .normal-dialog::v-deep .el-dialog__footer {
     margin: 0;
   }
-  ::v-deep .el-form-item {
+  .normal-dialog::v-deep .el-form-item {
     &:first-child {
       .el-form-item__label {
         width: auto !important;

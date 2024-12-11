@@ -177,7 +177,7 @@
   //     float: right;
   //   }
   // }
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     margin-left: -75px;
   }
 </style>

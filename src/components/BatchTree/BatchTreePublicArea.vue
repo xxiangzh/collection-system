@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="form-table">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -138,7 +138,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-form-item--small.el-form-item {
+  .form-table::v-deep .el-form-item--small.el-form-item {
     margin-bottom: 18px;
   }
 </style>

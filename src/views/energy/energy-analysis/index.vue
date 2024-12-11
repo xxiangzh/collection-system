@@ -163,7 +163,7 @@
     line-height: 54px;
     padding-left: 15px;
   }
-  ::v-deep {
+  div::v-deep {
     .el-tree {
       background: transparent;
       .el-tree-node__content {

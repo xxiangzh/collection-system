@@ -1,5 +1,5 @@
 <template>
-  <el-form :label-position="labelPosition" label-width="120px" :model="form" size="small">
+  <el-form :label-position="labelPosition" label-width="120px" :model="form" size="small" class="my-form">
     <el-form-item label="楼栋单元" v-if="pageType === 'building'">
       <el-input v-model="form.name" placeholder="请输入楼栋单元" clearable></el-input>
     </el-form-item>
@@ -97,10 +97,10 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-form-item--small.el-form-item {
+  .my-form::v-deep .el-form-item--small.el-form-item {
     margin-bottom: 10px;
   }
-  ::v-deep .el-form-item:nth-last-of-type(1) {
+  .my-form::v-deep .el-form-item:nth-last-of-type(1) {
     display: inline-block;
     width: calc(100% - 70px);
     margin-right: 10px;
