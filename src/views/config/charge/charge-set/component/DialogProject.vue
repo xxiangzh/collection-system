@@ -117,7 +117,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-transfer {
+  .normal-dialog::v-deep .el-transfer {
     display: flex;
     align-items: center;
     margin-top: 25px;

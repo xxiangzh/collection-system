@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="dialog-gen-rec">
     <el-dialog
       @close="handleClick('cancel')"
       title="生成不整月应收"
@@ -392,13 +392,13 @@
   };
 </script>
 <style scoped>
-  ::v-deep .el-dialog__footer {
+  .dialog-gen-rec::v-deep .el-dialog__footer {
     margin: 0;
   }
-  ::v-deep .el-form .el-form-item__content .el-input {
+  .dialog-gen-rec::v-deep .el-form .el-form-item__content .el-input {
     width: 240px;
   }
-  ::v-deep .el-checkbox__input.is-checked + .el-checkbox__label {
+  .dialog-gen-rec::v-deep .el-checkbox__input.is-checked + .el-checkbox__label {
     color: #606266;
   }
 </style>

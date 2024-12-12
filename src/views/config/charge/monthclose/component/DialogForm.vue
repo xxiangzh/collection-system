@@ -345,7 +345,7 @@
   }
 </style>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding: 0;
   }
   .el-form-item.monthClass {

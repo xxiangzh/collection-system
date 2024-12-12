@@ -199,7 +199,7 @@
     line-height: 22px;
     padding: 0 10px;
   }
-  ::v-deep .el-form-item--small.el-form-item {
+  .normal-dialog::v-deep .el-form-item--small.el-form-item {
     margin-bottom: 0;
   }
 </style>

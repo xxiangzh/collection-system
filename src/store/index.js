@@ -88,7 +88,5 @@ Vue.use(function (_Vue) {
 });
 
 export function getRouteStore() {
-  return useStoreList.length > 0
-    ? useStoreList[useStoreList.length - 1]
-    : storeMap.get(window.app?.__vue__.$route?.path) || store;
+  return useStoreList.length > 0 ? useStoreList[useStoreList.length - 1] : storeMap.get(window.sfApp?.$route?.path) || store;
 }

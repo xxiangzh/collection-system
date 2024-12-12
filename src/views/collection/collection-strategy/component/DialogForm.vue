@@ -243,10 +243,10 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-dialog {
+  .normal-dialog::v-deep .el-dialog {
     width: fit-content !important;
   }
-  ::v-deep .form-inline {
+  .normal-dialog::v-deep .form-inline {
     display: inline-block;
   }
 </style>

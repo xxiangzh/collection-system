@@ -125,17 +125,17 @@
     margin-top: 15px;
     font-weight: bold;
   }
-  ::v-deep .el-tree-node__label {
+  .page-container::v-deep .el-tree-node__label {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  ::v-deep .el-tree-node:focus > .el-tree-node__content {
+  .page-container::v-deep .el-tree-node:focus > .el-tree-node__content {
     background-color: #fff;
   }
-  ::v-deep .el-tree-node__content:hover {
+  .page-container::v-deep .el-tree-node__content:hover {
     background-color: #fff;
   }
-  ::v-deep .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  .page-container::v-deep .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
     background-color: #eef4fc;
   }
 </style>

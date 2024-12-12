@@ -1,5 +1,5 @@
 <template>
-  <el-form>
+  <el-form class="estate-detail">
     <el-row v-for="(item, index) in currentList" :key="index">
       <el-col :span="8">
         <el-form-item label-width="95px">
@@ -81,11 +81,11 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep.el-input-number,
-  ::v-deep.el-input.el-input--small {
+  .estate-detail ::v-deep.el-input-number,
+  .estate-detail ::v-deep.el-input.el-input--small {
     width: 220px;
   }
-  ::v-deep.el-checkbox .el-checkbox__label {
+  .estate-detail ::v-deep.el-checkbox .el-checkbox__label {
     max-width: 81px;
     padding-left: 5px;
     text-overflow: ellipsis; /* 将文本溢出显示... */

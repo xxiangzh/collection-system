@@ -249,7 +249,7 @@
   };
 </script>
 <style scoped>
-  ::v-deep .el-dialog__footer {
+  .normal-dialog::v-deep .el-dialog__footer {
     margin: 0;
   }
 </style>

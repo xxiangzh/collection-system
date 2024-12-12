@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="dialog-form">
     <el-dialog
       @close="handleClick('cancel')"
       title="提前生成应收"
@@ -279,7 +279,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__footer {
+  .dialog-form::v-deep .el-dialog__footer {
     margin: 0;
   }
   .dialogItemLabel {

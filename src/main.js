@@ -1,6 +1,7 @@
 import Vue from 'vue';
 // ele二次封装
 import ElmUi, { operationLog } from '@poly/elm-ui';
+import { renderWithQiankun, qiankunWindow } from 'vite-plugin-qiankun/dist/helper';
 
 // 数字加减乘除等：加 plus、减 minus、乘 times、除 div
 import Big from 'big.js';
@@ -81,8 +82,41 @@ Vue.prototype.$showDialog = function (contentComponent, props, options = {}) {
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
 
-new Vue({
-  router,
-  store,
-  render: (h) => h(App),
-}).$mount('#app');
+let app;
+function render(props) {
+  const { container } = props;
+
+  app = new Vue({
+    router,
+    store,
+    render: (h) => h(App),
+  }).$mount(container ? container.querySelector('#app') : '#app');
+
+  window.sfApp = app;
+}
+
+// some code
+renderWithQiankun({
+  mount(props) {
+    console.log('mount');
+    render(props);
+  },
+  bootstrap() {
+    console.log('bootstrap');
+  },
+  unmount(props) {
+    console.log('unmount', props, app);
+    app.$destroy();
+    app.$el.innerHTML = '';
+    app = null;
+    router.inited = false;
+  },
+  update(props) {
+    console.log('system app update', props);
+    // console.log(props)
+  },
+});
+
+if (!qiankunWindow.__POWERED_BY_QIANKUN__) {
+  render({});
+}

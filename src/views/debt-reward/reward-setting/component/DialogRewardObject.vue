@@ -167,10 +167,10 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog {
+  .normal-dialog::v-deep .el-dialog {
     width: fit-content;
   }
-  ::v-deep {
+  .normal-dialog::v-deep {
     .add-minus--item .el-form-item {
       margin-bottom: 18px;
     }

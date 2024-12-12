@@ -291,7 +291,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding-right: 60px;
   }
   ::v-deep .elm-form.sporadic-valuation {

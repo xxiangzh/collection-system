@@ -100,4 +100,7 @@
   .search-form .isHidden {
     display: none;
   }
+  .search-form.search-form-up .isHidden {
+    display: none;
+  }
 </style>

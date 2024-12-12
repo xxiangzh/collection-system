@@ -46,10 +46,10 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding: 25px 40px;
   }
-  ::v-deep .el-dialog__footer {
+  .normal-dialog::v-deep .el-dialog__footer {
     margin: 0;
   }
   .el-form-item--small.el-form-item {

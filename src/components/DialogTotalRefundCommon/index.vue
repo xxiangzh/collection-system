@@ -739,11 +739,11 @@
       background: #eeeeee;
     }
   }
-  ::v-deep.elm-form .el-form-item__content .el-textarea.wid_100 {
+  .normal-dialog ::v-deep.elm-form .el-form-item__content .el-textarea.wid_100 {
     width: 100%;
   }
 
-  ::v-deep .el-form-item.one-line {
+  .normal-dialog::v-deep .el-form-item.one-line {
     width: 100%;
     height: 1px;
     background: #eee;

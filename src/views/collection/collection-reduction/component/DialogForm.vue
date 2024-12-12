@@ -635,7 +635,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep {
+  .normal-dialog::v-deep {
     .el-cascader,
     .el-select {
       width: 370px;
