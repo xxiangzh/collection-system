@@ -83,8 +83,16 @@ ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSize
 directive.install(Vue);
 
 let app;
+let parentActions;
 function render(props) {
   const { container } = props;
+  parentActions = props.parentActions;
+  parentActions?.setGlobalState({
+    router,
+    routers: {
+      [props.name]: router,
+    },
+  });
 
   app = new Vue({
     router,
@@ -110,6 +118,9 @@ renderWithQiankun({
     app.$el.innerHTML = '';
     app = null;
     router.inited = false;
+    parentActions?.setGlobalState({
+      router: null,
+    });
   },
   update(props) {
     console.log('system app update', props);
