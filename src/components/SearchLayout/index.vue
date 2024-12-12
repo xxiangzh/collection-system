@@ -100,7 +100,10 @@
   .search-form .isHidden {
     display: none;
   }
-  .search-form.search-form-up .isHidden {
+  div.search-form-up .el-form {
+    display: inline;
+  }
+  div.search-form .isHidden {
     display: none;
   }
 </style>
