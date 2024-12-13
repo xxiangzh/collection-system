@@ -123,7 +123,7 @@
     }
   }
   .collection-operation {
-    background: #fff;
+    background: #fff !important;
     height: calc(100vh - 170px);
     position: relative;
     &-form {

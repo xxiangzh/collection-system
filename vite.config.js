@@ -44,7 +44,7 @@ export default ({ command, mode }) => {
 
     plugins: [
       qiankun('SF11', {
-        useDevMode: process.env.NODE_ENV === 'localhost',
+        useDevMode: true,
       }),
       ...createVitePlugins(vitEnv, isBuild),
     ],
