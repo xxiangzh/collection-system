@@ -108,6 +108,7 @@ renderWithQiankun({
   mount(props) {
     console.log('mount');
     render(props);
+    props.setTheme({ color: '#2D73DA', bgColor: 'rgba(45,115,218,0.1)' });
   },
   bootstrap() {
     console.log('bootstrap');
