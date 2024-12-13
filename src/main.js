@@ -130,4 +130,29 @@ renderWithQiankun({
 
 if (!qiankunWindow.__POWERED_BY_QIANKUN__) {
   render({});
+} else {
+  const open = window.open;
+  window.open = function (...rest) {
+    const domainPrefix = import.meta.env.VITE_PUBLIC_PATH; // 替换为你的域名前缀
+
+    try {
+      // 尝试创建一个新的 URL 对象
+      const fullUrl = new URL(rest[0]);
+
+      // 如果 URL 已经有完整的协议和主机名，则直接使用
+      if (fullUrl.protocol && fullUrl.hostname) {
+        open(...rest);
+        return;
+      }
+    } catch (e) {
+      // 如果 URL 不完整，则尝试将其与域名前缀组合
+    }
+
+    // 组合域名前缀和相对路径
+    if (domainPrefix) {
+      const url = rest[0];
+      rest[0] = `${domainPrefix}${domainPrefix.endsWith('/') ? '' : '/'}${url.replace(/^\//, '')}`;
+    }
+    open(...rest);
+  };
 }

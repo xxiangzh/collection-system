@@ -44,7 +44,7 @@ const defaultRoute = {
   path: '/',
   component: () => {
     if (qiankunWindow.__POWERED_BY_QIANKUN__) {
-      return import('@/layouts/BlankLayout.vue');
+      return import('@/layouts/BlankLayoutWithoutAlive.vue');
     } else {
       return import('@/layouts/BasicLayout.vue');
     }
