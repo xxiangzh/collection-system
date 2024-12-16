@@ -1,8 +1,14 @@
 export const COLUMNS = [
+  // {
+  //   label: '序号',
+  //   type: 'index',
+  //   width: '60px',
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '序号',
-    type: 'index',
-    width: '60px',
+    prop: 'id',
+    minWidth: '100px',
     showOverflowTooltip: true,
   },
   {
