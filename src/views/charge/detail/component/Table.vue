@@ -1,5 +1,9 @@
 <template>
   <div class="detail-table" v-loading="isLoading">
+    <div class="sub-descript">
+      <svg-icon name="warning"></svg-icon>
+      实收金额 <span>{{ statistData.amount }}</span>
+    </div>
     <elm-vxe-table
       border
       :columns="columns"
@@ -31,6 +35,7 @@
       ...mapState({
         isLoading: (state) => state.common.isLoading,
         keywords: (state) => state.common.keywords,
+        statistData: (state) => state.statistics.statistData,
       }),
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
