@@ -89,7 +89,7 @@
 
 <style lang="scss" scoped>
   .collection-org {
-    background: #fff;
+    background: #fff !important;
     padding: 15px;
     font-size: 14px;
     color: $--color-text-primary;
