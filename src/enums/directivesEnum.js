@@ -178,6 +178,10 @@ export default {
     // 解约
     directives: [{ name: 'permission', value: 'RESCIND' }],
   },
+  restore: {
+    // 恢复
+    directives: [{ name: 'permission', value: 'RESTORE' }],
+  },
   settle: {
     // 月结
     directives: [{ name: 'permission', value: 'SETTLE' }],

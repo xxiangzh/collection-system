@@ -63,41 +63,31 @@
             this.uData = { ...row };
             break;
           case 'cancel':
+          case 'restore':
             const tips =
-              '解绑后，该计费对象所关联的费用将不再通过银行自动托收扣费，请同时通知客户去银行办理托收签约解除协议；要继续吗？';
-            this.$confirm(tips, '解绑', {
-              confirmButtonText: '确定',
-              cancelButtonText: '取消',
-              customClass: 'danger-msg',
-              center: true,
-              roundButton: true,
-              beforeClose: async (act, instance, done) => {
-                try {
-                  if (act === 'confirm') {
-                    instance.confirmButtonLoading = true;
-                    const { projectId, chargeObjectId, chargeObjectType, customerId, customerType, customerMobile } = row;
-                    await Api.baseApi(
-                      {
-                        ...row,
-                        mobile: customerMobile,
-                        chargeObjects: [{ projectId, chargeObjectId, chargeObjectType, customerId, customerType }],
-                      },
-                      'cancel'
-                    );
-                    this.$message.success('解绑成功');
-                    this.getTableData();
-                    done();
-                    instance.confirmButtonLoading = false;
-                  } else {
-                    done();
-                    instance.confirmButtonLoading = false;
-                  }
-                } catch (error) {
-                  console.log(error);
-                  instance.confirmButtonLoading = false;
-                }
+              action === 'cancel'
+                ? '解绑后，该计费对象所关联的费用将不再通过银行自动托收扣费，请同时通知客户去银行办理托收签约解除协议；要继续吗？'
+                : '确定要恢复绑定吗？';
+            const title = action === 'cancel' ? '解绑' : '恢复绑定';
+            this.confirmAction(
+              async () => {
+                const { projectId, chargeObjectId, chargeObjectType, customerId, customerType, customerMobile } = row;
+                await Api.baseApi(
+                  {
+                    ...row,
+                    mobile: customerMobile,
+                    chargeObjects: [{ projectId, chargeObjectId, chargeObjectType, customerId, customerType }],
+                  },
+                  action
+                );
+                this.$message.success(`${title}成功`);
+                this.getTableData();
               },
-            });
+              {
+                tips,
+                title,
+              }
+            );
             break;
           case 'export':
             this.exportFile();
@@ -129,6 +119,31 @@
           default:
             break;
         }
+      },
+      confirmAction(callback, { tips, title }) {
+        this.$confirm(tips, title, {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          customClass: 'danger-msg',
+          center: true,
+          roundButton: true,
+          beforeClose: async (act, instance, done) => {
+            try {
+              if (act === 'confirm') {
+                instance.confirmButtonLoading = true;
+                await callback?.();
+                done();
+                instance.confirmButtonLoading = false;
+              } else {
+                done();
+                instance.confirmButtonLoading = false;
+              }
+            } catch (error) {
+              console.log(error);
+              instance.confirmButtonLoading = false;
+            }
+          },
+        });
       },
     },
   };
