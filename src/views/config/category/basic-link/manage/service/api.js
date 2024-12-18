@@ -28,6 +28,11 @@ const cancelList = ['isRelationProductList'];
 export default {
   cancel: () => {},
   baseApi(data, type) {
+    if (type === 'buildingTable' && !data.projectId) {
+      return {
+        data: [],
+      };
+    }
     cancelList.includes(type) && this.cancel && this.cancel();
     const cancelConfig = cancelObj(type, cancelList, this);
 
