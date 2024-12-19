@@ -80,7 +80,7 @@
     border-radius: 20px;
     font-size: 12px;
   }
-  ::v-deep .el-tabs__item {
+  .operate-button::v-deep .el-tabs__item {
     background: #f3f6fb;
     &.is-active {
       background: #fff;

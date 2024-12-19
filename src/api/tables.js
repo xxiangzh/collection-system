@@ -7,6 +7,7 @@
  */
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
+import { Message } from 'element-ui';
 import { prefixUrlsObj } from '@/utils/util';
 
 const { base, idc } = service;
@@ -93,10 +94,83 @@ const urls = Object.assign(
   )
 );
 
+const needProjectIdTypeList = [
+  'receivable-detail-basic',
+  'receivable-detail-multi',
+  'receivable-detail',
+  'falsify-detail',
+  'falsify-record',
+  'receivable-meter-house',
+  'receivable-meter-share',
+  'receivable-share-detail',
+  'receivable-check',
+  'receivable-adjust',
+  'adjust-record',
+  'receivable-payment-notice',
+  'charge-detail',
+  'charge-parking',
+  'charge-sporadic-collect',
+  'charge-sporadic-deposit',
+  'charge-sporadic-refund',
+  'charge-sporadic-collect-migration',
+  'charge-advance-flow',
+  'charge-advance-deductionFlow',
+  'charge-advance-rule',
+  'charge-refund-management',
+  'charge-collection-manage',
+  'charge-collection-sign',
+  'charge-receipt-list',
+  'charge-receipt-invoice',
+  'charge-receipt-seal',
+  'charge-data-check-result',
+  'charge-serial-sharing-detail',
+  'charge-serial-sharing-detail-records',
+  'contract-multi',
+  'contract-rent',
+  'config-basic-config',
+  'config-basic-link',
+  'config-sporadic-config-category',
+  'config-receivable-date',
+  'share-rule',
+  'config-penalty',
+  'config-news-push',
+  // 'config-payment-methods',
+  'config-charge-code',
+  // 'config-charge-monthclose',
+  'config-serial-sharing',
+  // 'collection-strategy',
+  // 'sms-blacklist',
+  'customer-collection',
+  'letters-manage',
+  // 'debt-reward-reward-setting',
+  'reward-detail',
+  'defendant-detail',
+  'energy-give-alarm',
+];
+const noMessageTypeList = [
+  'receivable-meter-house',
+  'receivable-meter-share',
+  'receivable-share-detail',
+  'contract-multi',
+  'contract-rent',
+];
+const typeRequested = {};
+
 export default {
   pageList(data, type) {
     if (type === 'config-basic-config') {
       data.orderBuzCode = '01,02';
+    }
+
+    if (needProjectIdTypeList.includes(type) && !data.projectId) {
+      if (typeRequested[type] && !noMessageTypeList.includes(type)) {
+        Message.warning('请选择物业项目');
+      }
+      typeRequested[type] = true;
+      throw new Error('请选择物业项目');
+    }
+    if (type === 'charge-data-check') {
+      throw new Error('无需请求');
     }
 
     return request({

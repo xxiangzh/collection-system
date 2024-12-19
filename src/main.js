@@ -1,6 +1,7 @@
 import Vue from 'vue';
 // ele二次封装
 import ElmUi, { operationLog } from '@poly/elm-ui';
+import { renderWithQiankun, qiankunWindow } from 'vite-plugin-qiankun/dist/helper';
 
 // 数字加减乘除等：加 plus、减 minus、乘 times、除 div
 import Big from 'big.js';
@@ -81,8 +82,78 @@ Vue.prototype.$showDialog = function (contentComponent, props, options = {}) {
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
 directive.install(Vue);
 
-new Vue({
-  router,
-  store,
-  render: (h) => h(App),
-}).$mount('#app');
+let app;
+let parentActions;
+function render(props) {
+  const { container } = props;
+  parentActions = props.parentActions;
+  parentActions?.setGlobalState({
+    router,
+    routers: {
+      [props.name]: router,
+    },
+  });
+
+  app = new Vue({
+    router,
+    store,
+    render: (h) => h(App),
+  }).$mount(container ? container.querySelector('#app') : '#app');
+
+  window.sfApp = app;
+}
+
+// some code
+renderWithQiankun({
+  mount(props) {
+    console.log('mount');
+    render(props);
+    props.setTheme({ color: '#2D73DA', bgColor: 'rgba(45,115,218,0.1)' });
+  },
+  bootstrap() {
+    console.log('bootstrap');
+  },
+  unmount(props) {
+    console.log('unmount', props, app);
+    app.$destroy();
+    app.$el.innerHTML = '';
+    app = null;
+    router.inited = false;
+    parentActions?.setGlobalState({
+      router: null,
+    });
+  },
+  update(props) {
+    console.log('system app update', props);
+    // console.log(props)
+  },
+});
+
+if (!qiankunWindow.__POWERED_BY_QIANKUN__) {
+  render({});
+} else {
+  const open = window.open;
+  window.open = function (...rest) {
+    const domainPrefix = import.meta.env.VITE_PUBLIC_PATH; // 替换为你的域名前缀
+
+    try {
+      // 尝试创建一个新的 URL 对象
+      const fullUrl = new URL(rest[0]);
+
+      // 如果 URL 已经有完整的协议和主机名，则直接使用
+      if (fullUrl.protocol && fullUrl.hostname) {
+        open(...rest);
+        return;
+      }
+    } catch (e) {
+      // 如果 URL 不完整，则尝试将其与域名前缀组合
+    }
+
+    // 组合域名前缀和相对路径
+    if (domainPrefix) {
+      const url = rest[0];
+      rest[0] = `${domainPrefix}${domainPrefix.endsWith('/') ? '' : '/'}${url.replace(/^\//, '')}`;
+    }
+    open(...rest);
+  };
+}

@@ -73,7 +73,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .table-content {
+  .normal-dialog::v-deep .table-content {
     border-top: none;
   }
 </style>

@@ -201,7 +201,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding: 25px 40px !important;
   }
   .percent-input {

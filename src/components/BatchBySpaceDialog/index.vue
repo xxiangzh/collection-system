@@ -540,7 +540,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .customerTypeGroup {
+  .normal-dialog::v-deep .customerTypeGroup {
     width: 200px;
     display: flex;
     justify-content: flex-end;
@@ -557,7 +557,7 @@
       font-weight: 600;
     }
   }
-  ::v-deep .elm-pagination {
+  .normal-dialog::v-deep .elm-pagination {
     padding-top: 0px !important;
     padding: 8px !important;
     border: 1px solid #eee;

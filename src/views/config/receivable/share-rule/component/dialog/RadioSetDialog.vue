@@ -133,7 +133,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-collapse-item {
+  .normal-dialog::v-deep .el-collapse-item {
     .el-collapse-item__header {
       flex-direction: row-reverse;
       font-size: 14px;

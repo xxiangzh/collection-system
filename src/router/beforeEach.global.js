@@ -62,7 +62,13 @@ router.beforeEach(async (to, from, next) => {
     await store.dispatch(`user/getUserInfo`);
     router.inited = true;
     loadingInstance.close();
-    if (!store.state.menu.menuPath.includes(toPath)) return next('/error-page/403');
+    if (!store.state.menu.menuPath.includes(toPath)) {
+      if (to.redirectedFrom) {
+        return next({ path: to.redirectedFrom, replace: true });
+      } else {
+        return next('/error-page/403');
+      }
+    }
     if (systemId) {
       next({ path: to.path, replace: true });
     } else {

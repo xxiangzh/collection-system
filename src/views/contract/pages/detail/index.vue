@@ -402,7 +402,7 @@
     height: calc(100% + 30px) !important;
     overflow: hidden auto;
   }
-  ::v-deep .el-collapse-item__content {
+  .contract-detail::v-deep .el-collapse-item__content {
     padding-bottom: 0;
   }
   .foot-operation-check {
@@ -412,7 +412,7 @@
     box-sizing: content-box;
     padding: 0;
   }
-  ::v-deep .el-dialog__body {
+  .contract-detail::v-deep .el-dialog__body {
     padding: 0;
   }
 </style>

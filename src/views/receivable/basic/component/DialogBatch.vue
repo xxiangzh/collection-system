@@ -277,7 +277,7 @@
   };
 </script>
 <style lang="scss" scoped>
-  ::v-deep .el-dialog__footer {
+  .normal-dialog::v-deep .el-dialog__footer {
     margin: 0;
   }
   ::v-deep .el-form.batchGenRec > .el-form-item,

@@ -90,7 +90,7 @@
   };
 </script>
 <style scoped>
-  ::v-deep .el-dialog__body {
+  .normal-dialog::v-deep .el-dialog__body {
     padding: 25px 30px 25px 10px;
   }
   .normal-dialog ::v-deep.el-dialog__body .el-form .dialog-form-save-cancel {

@@ -268,18 +268,18 @@
         font-weight: bold;
       }
     }
+
+    .el-scrollbar__bar.is-vertical {
+      right: 0px;
+    }
+
+    .el-scrollbar {
+      height: calc(100% - 52px);
+    }
   }
 
   .scrollbar-wrapper {
     overflow-x: hidden !important;
-  }
-
-  .el-scrollbar__bar.is-vertical {
-    right: 0px;
-  }
-
-  .el-scrollbar {
-    height: calc(100% - 52px);
   }
 
   .index-menu {

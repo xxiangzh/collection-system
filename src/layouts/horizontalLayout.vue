@@ -1,5 +1,6 @@
 <template>
   <div
+    class="horizontal-layout-container"
     style="flex: 1; display: flex; flex-direction: column"
     :style="{ padding: inHorizontal ? 0 : '15px', 'padding-bottom': 0 }"
   >

@@ -25,6 +25,11 @@ const urls = {
 
 export default {
   baseApi(data, type) {
+    if (type === 'buildingTable' && !data.projectId) {
+      return {
+        data: [],
+      };
+    }
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',

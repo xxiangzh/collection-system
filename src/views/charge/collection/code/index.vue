@@ -175,7 +175,7 @@
 
 <style lang="scss" scoped>
   .collection-code {
-    background: #fff;
+    background: #fff !important;
     padding: 20px;
     &-qr {
       display: flex;

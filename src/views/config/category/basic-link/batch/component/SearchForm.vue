@@ -1,5 +1,5 @@
 <template>
-  <el-form :label-position="labelPosition" label-width="120px" :model="form" size="small">
+  <el-form :label-position="labelPosition" label-width="120px" :model="form" size="small" class="my-form">
     <el-form-item label="楼栋单元">
       <el-select v-model="form.buildingId" placeholder="请选择楼栋单元" clearable filterable :style="{ width: '100%' }">
         <el-option
@@ -126,7 +126,7 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .el-form-item--small.el-form-item {
+  .my-form::v-deep .el-form-item--small.el-form-item {
     margin-bottom: 10px;
   }
 </style>
