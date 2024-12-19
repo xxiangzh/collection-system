@@ -50,6 +50,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '持卡人姓名',
+    prop: 'bankAccountName',
+    minWidth: 100,
+    showOverflowTooltip: true,
+  },
+  {
     label: '开户银行',
     prop: 'bankName',
     minWidth: 120,
