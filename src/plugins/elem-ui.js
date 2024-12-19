@@ -103,3 +103,20 @@ Vue.prototype.$confirm = MessageBox.confirm;
 Dialog.props.closeOnClickModal.default = false;
 Select.props.filterable.default = true;
 InputNumber.props.max.default = 99999999;
+
+const loadingBind = Vue.options.directives.loading.bind;
+Vue.options.directives.loading.bind = function (el, binding, vnode) {
+  if (!el.getAttribute('element-loading-text')) {
+    el.setAttribute('element-loading-text', '加载中，请稍后');
+  }
+  return loadingBind.call(this, el, binding, vnode);
+};
+
+const loadingService = Loading.service;
+// eslint-disable-next-line no-multi-assign
+Loading.service = Vue.prototype.$loading = function (options = {}) {
+  if (!options.text || options.text === '拼命加载中') {
+    options.text = '加载中，请稍后';
+  }
+  return loadingService.call(this, options);
+};
