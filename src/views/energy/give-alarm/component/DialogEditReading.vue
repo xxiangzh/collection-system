@@ -91,6 +91,9 @@
       console.log({ ...this.form });
     },
     methods: {
+      ...mapActions('updates', {
+        handleUpdate: 'updateData',
+      }),
       ...mapActions('table', ['getTableData']),
       calcUsage() {
         const { lastTimeReading, currentMonthReading } = this;
@@ -118,7 +121,7 @@
             this.formData.ref.validate(async (valid) => {
               if (valid) {
                 const { currentMonthReading, lastTimeReading } = this;
-                const { id, readingOssUrl, receivableMonth } = this.form;
+                const { id, readingOssUrl, receivableMonth, state } = this.form;
                 if (this.Big(currentMonthReading).lt(lastTimeReading)) {
                   return this.$message.warning(
                     this.form.type === 'updatePriorPeriodReading'
@@ -136,9 +139,15 @@
                     readingOssUrl,
                     recMonth: receivableMonth,
                   };
-                  await Api.baseApi(params, 'editReading');
-                  this.getTableData();
-                  this.$message.success('操作成功');
+                  if (state === 2) {
+                    await Api.baseApi(params, 'editReading');
+                    this.getTableData();
+                    this.$message.success('操作成功');
+                  } else {
+                    await this.handleUpdate({
+                      params,
+                    });
+                  }
                   this.handleClick('cancel');
                 } catch (error) {
                   this.submitLoading = false;
