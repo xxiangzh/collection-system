@@ -5,6 +5,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @reset="getFeeList()"
   >
   </search-form-prefix>
 </template>
@@ -40,12 +41,14 @@
             { label: '已生成应收', value: 2 },
             { label: '反冲待复核', value: 3 },
           ],
+          feeList: [],
         },
         formData: {
           ref: null,
           data: {
             meterType: 1,
             buildingId: null,
+            productId: null,
           },
           fieldList: FIELD_LIST,
         },
@@ -65,16 +68,32 @@
             apiName: 'buildingsList',
             params: { projectId },
           }),
+          this.getFeeList(),
         ]);
         this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
       },
-      handleEvent(ev, val) {
+      // 收费项
+      async getFeeList() {
+        this.listTypeInfo.feeList = await this.getSelectData({
+          apiName: 'relationRoomFeeList',
+          params: {
+            projectId: this.formData.data.projectId || useProject().projectId,
+            buildingIdList: this.formData.data.buildingId ? [this.formData.data.buildingId] : [],
+          },
+          alias: { label: 'name', value: 'id' },
+        });
+      },
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'projectId':
+            this.formData.data.buildingId = null;
+            this.formData.data.productId = null;
             this.getSelect(val);
             break;
           case 'buildingId':
             this.formData.data.buildingId = val || null;
+            this.formData.data.productId = null;
+            this.getFeeList();
             break;
           case 'createTime':
             this.formData.data.createTimeStart = val ? val[0] : '';

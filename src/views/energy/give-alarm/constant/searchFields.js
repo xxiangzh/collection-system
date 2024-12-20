@@ -107,4 +107,19 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '收费项',
+    value: 'productId',
+    type: 'select',
+    event: 'productId',
+    list: 'feeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+    },
+  },
 ];

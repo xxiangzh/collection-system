@@ -52,7 +52,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 140,
+            width: 200,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -79,6 +79,26 @@
                     disabled={row.state !== 0 && row.state !== 3}
                   >
                     复核
+                  </el-button>
+                ),
+                updatePriorPeriodReading: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'updatePriorPeriodReading', row)}
+                    disabled={![0, 2, 3].includes(row.state)}
+                  >
+                    修改上期读数
+                  </el-button>
+                ),
+                updateCurrentPeriodReading: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'updateCurrentPeriodReading', row)}
+                    disabled={![2].includes(row.state)}
+                  >
+                    修改本期读数
                   </el-button>
                 ),
               };
