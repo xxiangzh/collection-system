@@ -6,6 +6,7 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     @reset="getFeeList()"
+    @init="init"
   >
   </search-form-prefix>
 </template>
@@ -55,13 +56,15 @@
       };
     },
     async created() {
-      this.getSelect(useProject().projectId);
       // useDictionary('METTP').then((data) => {
       //   this.listTypeInfo.meterTypeList = data;
       // });
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
+      init() {
+        this.getSelect(useProject().projectId);
+      },
       async getSelect(projectId) {
         const [buildingsList] = await Promise.all([
           this.getSelectData({

@@ -24,6 +24,7 @@
   import { mapActions, mapState } from 'vuex';
   import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS } from '../constant/columns';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'PageTable',
@@ -55,6 +56,7 @@
             width: 200,
             fixed: 'right',
             render: (h, { row }) => {
+              const isCurMonth = row.receivableMonth === formatTime(new Date(), '{y}-{m}');
               const BTN_ARR = {
                 detail: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
@@ -86,7 +88,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'updatePriorPeriodReading', row)}
-                    disabled={![0, 2, 3].includes(row.state)}
+                    disabled={![0, 2, 3].includes(row.state) || !isCurMonth}
                   >
                     修改上期读数
                   </el-button>
@@ -96,7 +98,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'updateCurrentPeriodReading', row)}
-                    disabled={![2].includes(row.state)}
+                    disabled={![2].includes(row.state) || !isCurMonth}
                   >
                     修改本期读数
                   </el-button>
