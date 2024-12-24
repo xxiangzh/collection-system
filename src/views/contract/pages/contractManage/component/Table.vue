@@ -277,6 +277,9 @@
         this.$router.push({
           path: `${this.$route.path}/detail/${type}/${row.contractId}`,
         });
+        this.$nextTick(() => {
+          this.dialogData.dialogVisible = false;
+        });
       },
       // 打开弹窗，历史版本和日志
       async openDialog(type, r) {
