@@ -78,6 +78,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '是否结算',
+    minWidth: '80px',
+    prop: 'isSettleText',
+    showOverflowTooltip: true,
+  },
+  {
     label: '交易流水号',
     minWidth: '100px',
     prop: 'externalTradeNo',

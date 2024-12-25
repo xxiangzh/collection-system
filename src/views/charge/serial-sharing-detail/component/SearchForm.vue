@@ -11,7 +11,7 @@
 <script>
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/searchFields';
-  import { chargeBusinessTypeList } from '@/enums/commonEnum';
+  import { chargeBusinessTypeList, OR } from '@/enums/commonEnum';
   import { deepClone } from '@/utils/util';
 
   const PAYMENT_LIST = deepClone({
@@ -34,6 +34,7 @@
             },
           ],
           categoryList: [],
+          orList: OR,
         },
         formData: {
           ref: null,

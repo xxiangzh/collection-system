@@ -343,13 +343,52 @@ export default [
           },
         ],
       },
+
       {
-        path: '/charge/serial-sharing-detail',
-        component: () => import('@/views/charge/serial-sharing-detail/index.vue'),
+        path: '/charge/serial-sharing-detail-layout',
+        redirect: '/charge/serial-sharing-detail-parent',
         meta: {
           title: '分账明细',
-          typeName: 'charge-serial-sharing-detail',
         },
+      },
+      {
+        path: '/charge/serial-sharing-detail-parent',
+        redirect: (route) => {
+          const parentIndex = route.matched.length - 1;
+          const curPath = route.matched[parentIndex].path;
+          const curChildren = router
+            .getRoutes()
+            .filter((i) => i.parent?.path === curPath)
+            .map((i) => i.path);
+          return findFirstTarget(store.state.menu.menuData, curChildren);
+        },
+        component: () => import('@/layouts/horizontalLayout.vue'),
+        meta: {
+          isHidden: true,
+          activeMenu: '/charge/serial-sharing-detail-layout',
+        },
+        children: [
+          {
+            path: '/charge/serial-sharing-detail',
+            component: () => import('@/views/charge/serial-sharing-detail/index.vue'),
+            meta: {
+              title: '分账明细',
+              typeName: 'charge-serial-sharing-detail',
+              activeMenu: '/charge/serial-sharing-detail-layout',
+              isHiddenTitle: true,
+            },
+          },
+          {
+            path: '/charge/serial-sharing-detail-records',
+            component: () => import('@/views/charge/serial-sharing-detail/records/index.vue'),
+            meta: {
+              title: '提现记录',
+              typeName: 'charge-serial-sharing-detail-records',
+              activeMenu: '/charge/serial-sharing-detail-layout',
+              isHiddenTitle: true,
+            },
+          },
+        ],
       },
       {
         path: '/charge/annual-payment-record',

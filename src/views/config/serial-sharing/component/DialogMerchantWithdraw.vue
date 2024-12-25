@@ -26,7 +26,9 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import Api from '../service/api';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogForm',
@@ -42,13 +44,13 @@
         loading: false,
         listTypeInfo: {
           subMerchantUIdList: [
-            { label: 'ZAC001', value: 'ZAC001' },
+            // { label: 'ZAC001', value: 'ZAC001' },
             // { label: 'FD0001', value: 'FD0001' }, // 看出参用
           ],
         },
         form: {
           accountTypeList: ['DEF00001'], // 写死
-          subMerchantUId: 'ZAC001',
+          subMerchantUId: '',
           balance: 0,
         },
         formData: {
@@ -121,10 +123,15 @@
       },
     },
     watch: {},
-    created() {
-      this.handleEvent('subMerchantUId');
+    async created() {
+      const { data } = await Api.baseApi({}, 'personInfoList');
+      this.listTypeInfo = {
+        ...this.listTypeInfo,
+        subMerchantUIdList: data.map((item) => ({ ...item, label: `${item.no} ${item.name}`, value: item.no })),
+      };
     },
     methods: {
+      ...mapActions('table', ['getTableData']),
       async getBalance() {
         this.loading = true;
         try {
@@ -152,9 +159,22 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { amount, subMerchantUId } = this.form;
-                await Api.omsApi({ amount, withdrawalPayee: subMerchantUId }, 'merchantWithdraw');
-                this.handleClick('cancel');
+                this.loading = true;
+                try {
+                  const { amount, subMerchantUId } = this.form;
+                  const { name, pan } = this.listTypeInfo.subMerchantUIdList.find((item) => item.value === subMerchantUId) ?? {};
+                  const { projectId, projectName } = useProject();
+                  await Api.omsApi(
+                    { amount, withdrawalPayee: subMerchantUId, name, pan, projectId, projectName },
+                    'merchantWithdraw'
+                  );
+                  this.$message.success('操作成功');
+                  this.getTableData();
+                  this.handleClick('cancel');
+                } catch (error) {
+                  console.log(error);
+                }
+                this.loading = false;
               }
             });
             break;
