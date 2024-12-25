@@ -548,7 +548,7 @@ export function findFirstTarget(source, target) {
   const path = allPathList.find((item) => {
     return target.some((t) => item === t);
   });
-  return path || '/error-page/404';
+  return path || '/error-page/403';
 }
 
 /**
