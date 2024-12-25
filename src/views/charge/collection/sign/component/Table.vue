@@ -49,7 +49,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 135,
+            width: 200,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -79,6 +79,16 @@
                     disabled={row.contractStatus === 'CANCELED'}
                   >
                     解绑
+                  </el-button>
+                ),
+                restore: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'restore', row)}
+                    disabled={!(row.contractStatus === 'CANCELED')}
+                  >
+                    恢复绑定
                   </el-button>
                 ),
               };

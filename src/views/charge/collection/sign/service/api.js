@@ -7,6 +7,7 @@ const urls = {
   details: 'chr/collectioncontract/details',
   collectionConfigDetail: 'config/collection/config/listForProject',
   cancel: 'chr/collectioncontract/removeHouse',
+  restore: 'chr/collectioncontract/restoreSigned',
   getVerifyCode: 'chr/charge/verify/getVerifyCode',
   collectionProductList: 'fee/product/relation/product/list/collection',
   saveContract: 'chr/collectioncontract/saveContract',

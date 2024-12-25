@@ -92,6 +92,7 @@
         await this.getSpaceList();
         // await this.getSpaceList(this.form.chargeObjectName);
         await this.getCollectionProductList(this.form);
+        this.handleEvent('spaceId', this.form.spaceId, true);
       } else {
         this.formData.fieldList = [
           ...FIELD_LIST,
@@ -123,7 +124,7 @@
       }
 
       // 修改时，禁用表单一些栏目
-      const disabledArr = ['spaceId', 'customerName'];
+      const disabledArr = ['spaceId' /* , 'customerName' */];
       for (const item of this.formData.fieldList) {
         if (disabledArr.includes(item.value)) {
           item.el = {
@@ -142,8 +143,10 @@
       async handleEvent(evName, value, fromInit) {
         switch (evName) {
           case 'spaceId':
-            this.form.customerName = '';
-            this.form.certNo = '';
+            if (!fromInit) {
+              this.form.customerName = '';
+              this.form.certNo = '';
+            }
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
             const { projectId, sourceId, type, fullName } = this.listTypeInfo.spaceList[value];
             this.form.chargeObjectId = sourceId;
