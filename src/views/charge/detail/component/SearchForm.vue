@@ -70,6 +70,7 @@
             buildingIdList: [],
             serialNo: this.$route.query.serialNo ?? '',
             chargeChannelList: [],
+            isValid: true,
           },
           fieldList: [
             {
