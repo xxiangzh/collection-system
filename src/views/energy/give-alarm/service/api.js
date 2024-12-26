@@ -10,6 +10,7 @@ const urls = {
   recheckPreBatch: 'engy/reading/recheck/preBatch',
   recheckConfirmBatch: 'engy/reading/recheck/confirmBatch',
   checkMulti: 'engy/reading/checkMulti',
+  editReading: 'engy/reading/updateReadingForRec',
 };
 
 export default {

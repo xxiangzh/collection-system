@@ -7,6 +7,11 @@
     </div>
     <dialog-form v-if="dialogFormData.show" v-model="dialogFormData.show" :dialogData="dialogFormData.data" />
     <dialog-audit v-if="dialogAuditData.show" v-model="dialogAuditData.show" :dialogData="dialogAuditData.data" />
+    <dialog-edit-reading
+      v-if="dialogEditReadingData.show"
+      v-model="dialogEditReadingData.show"
+      :dialogData="dialogEditReadingData.data"
+    />
   </div>
 </template>
 
@@ -17,6 +22,7 @@
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogAudit from './component/DialogAudit.vue';
+  import DialogEditReading from './component/DialogEditReading.vue';
   import Api from './service/api';
 
   export default {
@@ -27,6 +33,7 @@
       pageTable,
       DialogForm,
       DialogAudit,
+      DialogEditReading,
     },
     data() {
       return {
@@ -36,6 +43,10 @@
           data: {},
         },
         dialogAuditData: {
+          show: false,
+          data: {},
+        },
+        dialogEditReadingData: {
           show: false,
           data: {},
         },
@@ -64,6 +75,16 @@
               data: {
                 isEdit: true,
                 ...row,
+              },
+            };
+            break;
+          case 'updatePriorPeriodReading':
+          case 'updateCurrentPeriodReading':
+            this.dialogEditReadingData = {
+              show: true,
+              data: {
+                ...row,
+                type,
               },
             };
             break;

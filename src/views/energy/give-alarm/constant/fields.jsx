@@ -112,6 +112,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      disabled: true,
     },
   },
   {
@@ -178,6 +179,78 @@ export const FIELD_LIST = [
     label: '更新时间',
     value: 'updateTime',
     type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+];
+
+export const FIELD_LIST_EDIT_READING = [
+  {
+    label: '物业项目',
+    value: 'projectName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '仪表号',
+    value: 'meterNo',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '仪表名称',
+    value: 'meterName',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '仪表位置',
+    value: 'location',
+    type: 'input',
+    el: {
+      disabled: true,
+    },
+  },
+  {
+    label: '上期读数',
+    value: 'lastTimeReading',
+    type: 'input',
+    event: 'lastTimeReading',
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
+    label: '本期读数',
+    value: 'currentMonthReading',
+    type: 'input',
+    event: 'currentMonthReading',
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
+    label: '修改后读数',
+    value: 'editReading',
+    type: 'input',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '用量',
+    value: 'usage',
+    type: 'slot',
     el: {
       disabled: true,
     },
