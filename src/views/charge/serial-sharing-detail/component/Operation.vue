@@ -4,6 +4,15 @@
       :groupOptions="{}"
       :buttons="[
         {
+          name: refreshLoading ? '状态更新中' : '更新结算状态',
+          type: 'primary',
+          click: () => {
+            handleRefreshSharingStatus();
+          },
+          permission: 'REFRESH_STATUS',
+          loading: refreshLoading,
+        },
+        {
           name: '导出',
           click: () => {
             exportFile();
@@ -19,11 +28,29 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import Api from '../service/api';
 
   export default {
     name: 'Operation',
+    data() {
+      return {
+        refreshLoading: false,
+      };
+    },
     methods: {
       ...mapActions('upload', ['upload', 'exportFile', 'exportTemplate']),
+      ...mapActions('table', ['getTableData']),
+      async handleRefreshSharingStatus() {
+        this.refreshLoading = true;
+        try {
+          await Api.omsApi({}, 'refreshSharingStatus');
+          this.$message.success('更新成功');
+          this.getTableData();
+        } catch (error) {
+          console.log(error);
+        }
+        this.refreshLoading = false;
+      },
     },
   };
 </script>
