@@ -35,6 +35,7 @@ export const FIELD_LIST = [
     hidden: true,
     el: {
       clearable: true,
+      disabled: true,
     },
   },
   {
