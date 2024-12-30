@@ -140,10 +140,10 @@ export default {
         const _index = this.selectArr.findIndex(i => i[this.rowKey] === row[this.rowKey])
         row.CHECKED ? this.selectArr.push(row) : this.selectArr.splice(_index, 1)
         // 如果选中的数目和总数相同
-        if(this.selectArr.length === this.total) {
-          this.checkedAll = true
-          this.arrReset()
-        }
+        // if(this.selectArr.length === this.total) {
+        //   this.checkedAll = true
+        //   this.arrReset()
+        // }
       }
     },
     // 勾选数组初始化
