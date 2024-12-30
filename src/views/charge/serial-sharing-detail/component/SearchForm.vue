@@ -39,6 +39,7 @@
         formData: {
           ref: null,
           data: {
+            sharingWay: 'BAIL',
             categoryIdList: [],
           },
           fieldList: FIELD_LIST,
