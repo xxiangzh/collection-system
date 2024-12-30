@@ -136,6 +136,7 @@
        * @log 日志
        */
       async handleEvent(type, value) {
+        const { checkStatus } = this.$store.state.common.keywords;
         const { checkedAll, exceptArr, selectArr } = this.$refs.table;
         switch (type) {
           case 'search':
@@ -164,6 +165,10 @@
               this.$message.warning('请选择需要操作的数据');
               return;
             }
+            if (checkedAll && checkStatus !== 'NOAPPROVE') {
+              this.$message.warning('请先选择审核状态为待审核');
+              return;
+            }
             this.dialogCheckData = {
               data: selectArr,
               otherData: {
@@ -188,6 +193,10 @@
           case 'reExamineBatch':
             if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            if (checkedAll && checkStatus !== 'APPROVED') {
+              this.$message.warning('请先选择审核状态为审核通过');
               return;
             }
             this.dialogCheckData = {
