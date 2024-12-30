@@ -183,7 +183,7 @@
        * @invoicing 开收据
        */
       async handleEvent(type, value) {
-        const { chargeTime } = this.$store.state.common.keywords;
+        const { chargeTime, checkStatus } = this.$store.state.common.keywords;
         const { checkedAll, exceptArr, selectArr } = this.$refs.table;
 
         switch (type) {
@@ -271,6 +271,10 @@
               this.$message.warning('请选择需要操作的数据');
               return;
             }
+            if (checkedAll && checkStatus !== 'NOAPPROVE') {
+              this.$message.warning('请先选择审核状态为待审核');
+              return;
+            }
             // 判读选中的数据是否都是待审核状态
             // if (this.dialogSelectData.some((item) => item.checkStatus !== 'NOAPPROVE')) {
             //   this.$message.warning('只可以审核未审核的数据');
@@ -313,6 +317,10 @@
             }
             if (!checkedAll && selectArr.length === 0) {
               this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            if (checkedAll && checkStatus !== 'APPROVED') {
+              this.$message.warning('请先选择审核状态为审核通过');
               return;
             }
             // 判读选中的数据是否都是已审核状态
