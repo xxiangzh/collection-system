@@ -14,6 +14,7 @@ import collection from './modules/collection';
 import energy from './modules/energy';
 import trade from './modules/trade';
 import payment from './modules/payment';
+import approve from './modules/approve';
 
 const defineProperty = Object.defineProperty;
 Object.defineProperty = function (...rest) {
@@ -70,6 +71,7 @@ const defaultRoute = {
     ...debtReward,
     ...energy,
     ...payment,
+    ...approve,
   ],
 };
 
