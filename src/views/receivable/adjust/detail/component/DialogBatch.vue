@@ -267,6 +267,7 @@
             {
               timeout: 5 * 60 * 1000,
               retry: 0,
+              approveCode: this.dialogData.type === 'household' ? 'BASE_ADJUST_BY_HOUSE' : 'BASE_ADJUST_BATCH',
             }
           );
           this.$message.success('提交成功');

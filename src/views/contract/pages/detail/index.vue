@@ -299,6 +299,7 @@
         });
       },
       async submit() {
+        const configParams = {};
         try {
           let typeName;
           switch (this.$route.meta.typeName) {
@@ -327,6 +328,9 @@
               })
             ),
           ];
+          if (typeName === 'contract-multi-save') {
+            configParams.approveCode = 'CONTRACT_ADD';
+          }
           const relationAppendDTO = {
             projectId: this.formData.data.projectId,
             renter: this.formData.listTypeInfoList.tenantList[this.formData.data.renterId],
@@ -377,7 +381,7 @@
               break;
           }
 
-          CommonApi.baseApi(params, typeName)
+          CommonApi.baseApi(params, typeName, configParams)
             .then(({ data }) => {
               this.$message.success(megStr);
               this.$router.replace(

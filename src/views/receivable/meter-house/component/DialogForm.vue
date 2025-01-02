@@ -7,6 +7,7 @@
     :visible.sync="dialogVisible"
     :width="!isSubMeter ? '450px' : '1000px'"
   >
+    <ApproveAlert code="HOUSE_METER_READING_UPDATE"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
@@ -489,7 +490,13 @@
                       isOverCost(
                         overCostNum,
                         costWarnThreshold,
-                        () => this.updateData({ params: { dataItemList: paramsList } }),
+                        () =>
+                          this.updateData({
+                            params: { dataItemList: paramsList },
+                            configParams: {
+                              approveCode: 'HOUSE_METER_READING_UPDATE',
+                            },
+                          }),
                         !this.isSubMeter
                       );
                       break;

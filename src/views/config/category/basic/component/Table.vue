@@ -1,5 +1,6 @@
 <template>
   <div class="table">
+    <ApproveAlert :codes="['ADD_PRODUCT', 'UPDATE_PRODUCT']"></ApproveAlert>
     <elm-vxe-table
       border
       @pageChange="getTableData"

@@ -7,6 +7,7 @@
     :visible.sync="dialogVisible"
     :width="!isSubMeter ? '450px' : '1100px'"
   >
+    <ApproveAlert :code="'HOUSE_METER_READING_UPDATEV2'"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"

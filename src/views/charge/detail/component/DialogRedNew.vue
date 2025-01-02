@@ -92,7 +92,10 @@
                     // payOrderCreatOrderMap,
                     remark: this.data.remark,
                   },
-                  this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm'
+                  this.dialogData.type === 'redHedgePage' ? 'redHedgeConfirm' : 'invalidConfirm',
+                  {
+                    approveCode: this.dialogData.type === 'redHedgePage' ? '' : 'INVALID_NORMAL_CHARGE',
+                  }
                 );
                 // this.getTableData();
                 this.$emit('action', 'search');

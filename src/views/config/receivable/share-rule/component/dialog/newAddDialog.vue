@@ -7,6 +7,7 @@
     width="444px"
     @close="handleClick('cancel')"
   >
+    <ApproveAlert :code="'SHARE_RULE_UPDATE'"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -128,11 +129,17 @@
                       ...this.formData.data,
                       shareRuleId: this.updateRow.shareRuleId,
                     },
+                    configParams: {
+                      approveCode: 'SHARE_RULE_UPDATE',
+                    },
                   });
                 } else {
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
+                    },
+                    configParams: {
+                      approveCode: 'SHARE_RULE_SAVE',
                     },
                   });
                 }
