@@ -39,11 +39,13 @@ import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 import { receiptDes } from './enums/commonEnum.js';
 
 import Message from '@/layouts/components/AppHeader/message.vue';
+import approveConfigs from '@/configs/approveConfigs';
 
 // eslint-disable-next-line no-multi-assign
 Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
 
 Vue.prototype.$operationLog = operationLog;
+operationLog.setConfigs(approveConfigs);
 Vue.use(ElmUi);
 Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.component('router-keep-alive', RouterkeepAlive);

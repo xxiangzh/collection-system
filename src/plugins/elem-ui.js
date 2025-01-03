@@ -97,6 +97,20 @@ Vue.use(Transfer);
 Vue.use(Autocomplete);
 Vue.use(Badge);
 
+let messageInstance = null;
+['error', 'success', 'info', 'warning'].forEach((type) => {
+  const fn = Message[type];
+  Message[type] = function (...rest) {
+    if (!messageInstance) {
+      messageInstance = fn.apply(this, rest);
+      setTimeout(() => {
+        messageInstance = null;
+      }, 3000);
+    }
+    return messageInstance;
+  };
+});
+
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;
 
