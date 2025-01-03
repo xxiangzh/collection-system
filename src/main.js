@@ -38,6 +38,8 @@ import CommonDialogFooter from './plugins/CommonDialog/footer.vue';
 
 import { receiptDes } from './enums/commonEnum.js';
 
+import Message from '@/layouts/components/AppHeader/message.vue';
+
 // eslint-disable-next-line no-multi-assign
 Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
 
@@ -79,8 +81,16 @@ directive.install(Vue);
 
 let app;
 let parentActions;
-function render(props) {
-  const { container } = props;
+async function render(props) {
+  const { container, renderMessage } = props;
+  if (renderMessage) {
+    await store.dispatch(`user/getUserInfo`);
+    return new Vue({
+      store,
+      render: (h) => h('div', { attrs: { id: 'app' } }, [h(Message)]),
+    }).$mount(container ? container.querySelector('#app') : '#app');
+  }
+
   parentActions = props.parentActions;
   parentActions?.setGlobalState({
     router,

@@ -3,10 +3,12 @@ import axios from 'axios';
 import { Message, MessageBox } from 'element-ui';
 import { removeToken, getToken } from '@/utils/auth';
 import { removePending, addPending } from '@/utils/pending';
-import baseUrl, { unifiedURI } from './baseUrl';
+import baseUrl, { unifiedURI, service, baseUrlPHPApi } from './baseUrl';
 import router from '@/router';
 import store from '@/store';
 import { useProject } from '@/hooks/event/useProject';
+
+const { phpApi } = service;
 
 export function getCurMenu() {
   return (
@@ -94,6 +96,9 @@ server.interceptors.request.use(
       ...config.headers,
       client: 'WEB',
     };
+    if (config.url?.includes(phpApi)) {
+      config.baseURL = baseUrlPHPApi();
+    }
     const projectId = config.headers?.projectId ?? useProject().projectId;
     if (projectId && !['undefined', 'null'].includes(projectId)) {
       config.headers.projectId = projectId;
