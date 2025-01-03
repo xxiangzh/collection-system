@@ -29,6 +29,8 @@
 </template>
 
 <script>
+  import router from '@/router';
+
   export default {
     props: ['getErrorList'],
     data() {
@@ -56,7 +58,7 @@
     methods: {
       routeLink(item) {
         this.$emit('input', false);
-        this.$router.push({
+        router.push({
           path: `/charge/data-check`,
           query: {
             t: new Date().getTime(),

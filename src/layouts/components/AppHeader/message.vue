@@ -76,7 +76,7 @@
         const {
           data: { count },
         } = await Api.getUnreadMessageCount(
-          { source: 5, phone: this.userData.mobile, tenant_id: this.userData.tenantId },
+          { source: 4, phone: this.userData.mobile, tenant_id: this.userData.tenantId },
           this.userData.mobile
         );
         this.unreadMessageCount = count;

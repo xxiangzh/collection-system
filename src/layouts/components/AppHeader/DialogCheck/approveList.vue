@@ -29,6 +29,7 @@
 <script>
   import { mapState } from 'vuex';
   import Api from '../service/api';
+  import router from '@/router';
 
   export default {
     data() {
@@ -61,7 +62,7 @@
             {
               start: pageNo,
               limit: pageSize,
-              source: 5,
+              source: 4,
               phone: this.userData.mobile,
               tenant_id: this.userData.tenantId,
             },
@@ -78,7 +79,7 @@
       },
       routeLink() {
         this.$emit('input', false);
-        this.$router.push({
+        router.push({
           path: `/approve/manage`,
           query: {},
         });

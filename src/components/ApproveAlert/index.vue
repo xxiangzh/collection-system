@@ -1,5 +1,5 @@
 <template>
-  <div>{{ code }}审核中{{ codes }}，去查看</div>
+  <div v-show="false">{{ code }}审核中{{ codes }}，去查看</div>
 </template>
 
 <script>
