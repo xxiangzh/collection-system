@@ -328,8 +328,8 @@
               })
             ),
           ];
-          if (typeName === 'contract-multi-save') {
-            configParams.approveCode = 'CONTRACT_ADD';
+          if (typeName === 'modify') {
+            configParams.approveCode = 'CONTRACT_MODIFY';
           }
           const relationAppendDTO = {
             projectId: this.formData.data.projectId,
