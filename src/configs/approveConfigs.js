@@ -38,6 +38,7 @@ const headersData = {
   SHARE_RULE_UPDATE: [{ fieldName: 'approveObjectId', textPath: 'data.shareRuleId' }],
   HOUSE_METER_READING_UPDATEV2: [{ fieldName: 'approveObjectId', textPath: 'data.dataItemList[].meterReadingId' }],
   HOUSE_METER_READING_UPDATE: [{ fieldName: 'approveObjectId', textPath: 'data.dataItemList[].meterReadingId' }],
+  CONTRACT_SUBMIT: [{ fieldName: 'approveObjectId', textPath: 'data.contract.contractId' }],
   CONTRACT_MODIFY: [{ fieldName: 'approveObjectId', textPath: 'data.contractId' }],
   UPDATE_PRODUCT: [{ fieldName: 'approveObjectId', textPath: 'data.id' }],
   ADD_PRODUCT_RELATION: [{ fieldName: 'approveObjectId', textPath: 'data.productList[].id' }],

@@ -4,14 +4,6 @@
       :groupOptions="{}"
       :buttons="[
         {
-          name: '批量审核',
-          type: 'primary',
-          click: () => {
-            $emit('action', 'merchantWithdraw');
-          },
-          permission: 'MERCHANT_WITHDRAW',
-        },
-        {
           name: '导出',
           click: () => {
             exportFile();

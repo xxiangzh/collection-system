@@ -3,7 +3,10 @@
     <div style="margin-bottom: 15px; color: #333">操作类型：{{ dialogData.data.operatorTypeText }}</div>
     <elm-table border :columns="columns" :data="tableData" maxHeight="560" />
     <span slot="footer" class="dialog-footer">
-      <el-button type="primary" @click="handleClick('check')">立即审核</el-button>
+      <el-button v-if="dialogData.data.approvalResultStatus === 0" type="primary" @click="handleClick('check')"
+        >立即审核</el-button
+      >
+      <el-button v-else type="primary" @click="handleClick('check')">查看审核意见</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
   </el-dialog>
@@ -66,8 +69,8 @@
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
-          case 'save':
-            this.$emit('input', false);
+          case 'check':
+            this.$emit('action', 'audit', this.dialogData.data);
             break;
           case 'cancel':
             this.$emit('input', false);

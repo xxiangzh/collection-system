@@ -5,7 +5,13 @@
       <page-operation @action="handleEvent" />
       <page-table @action="handleEvent" @select="selectedRows = $event" />
     </div>
-    <DialogDetail v-if="dialogDetailData.show" v-model="dialogDetailData.show" :dialogData="dialogDetailData" />
+    <DialogDetail
+      v-if="dialogDetailData.show"
+      v-model="dialogDetailData.show"
+      :dialogData="dialogDetailData"
+      @action="handleEvent"
+    />
+    <DialogCheck v-if="dialogCheckData.show" v-model="dialogCheckData.show" :dialogData="dialogCheckData" />
   </div>
 </template>
 
@@ -15,6 +21,7 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
+  import DialogCheck from './component/DialogCheck.vue';
 
   export default {
     name: 'chargeDetail',
@@ -23,11 +30,16 @@
       pageOperation,
       pageTable,
       DialogDetail,
+      DialogCheck,
     },
     data() {
       return {
         selectedRows: [],
         dialogDetailData: {
+          show: false,
+          data: {},
+        },
+        dialogCheckData: {
           show: false,
           data: {},
         },
@@ -47,6 +59,17 @@
               show: true,
               data: {
                 ...value,
+              },
+            };
+            break;
+          case 'audit':
+            this.dialogCheckData = {
+              show: true,
+              data: {
+                ...value,
+              },
+              success: () => {
+                this.dialogDetailData.show = false;
               },
             };
             break;

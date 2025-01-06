@@ -6,6 +6,7 @@ const { review } = service;
 const urls = {
   getConfigMapping: 'item/getConfigMapping',
   detail: 'item/detail',
+  approveItem: 'item/approveItem',
 };
 
 export default {

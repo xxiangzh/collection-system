@@ -50,7 +50,7 @@ export const COLUMNS = [
   {
     label: '审核状态',
     prop: 'approvalResultStatusText',
-    minWidth: '100px',
+    minWidth: '120px',
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <ElmBadge status={['warning', 'success', 'error'][row.approvalResultStatus]} text={row.approvalResultStatusText} />;
