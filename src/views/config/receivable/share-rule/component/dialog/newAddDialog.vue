@@ -6,6 +6,7 @@
     :visible.sync="dialogVisible"
     width="444px"
     @close="handleClick('cancel')"
+    operationIgnoreId
   >
     <ApproveAlert :code="'SHARE_RULE_UPDATE'"></ApproveAlert>
     <elm-form

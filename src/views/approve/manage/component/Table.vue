@@ -25,7 +25,7 @@
     computed: {
       ...mapState({
         total: (state) => state.table.total,
-        tableData: (state) => [{}] || state.table.tableData,
+        tableData: (state) => state.table.tableData,
         isLoading: (state) => state.common.isLoading,
       }),
       params: {
@@ -50,18 +50,18 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                handleUnusual: (
-                  <el-button type="text" size="medium" disabled={!1} on-click={() => this.$emit('action', 'handleUnusual', row)}>
+                audit: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={!(row.approvalResultStatus === 0)}
+                    on-click={() => this.$emit('action', 'audit', row)}
+                  >
                     审核
                   </el-button>
                 ),
                 detail: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    disabled={`${row.status}` === '0'}
-                    on-click={() => this.$emit('action', 'detail', row)}
-                  >
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     查看详情
                   </el-button>
                 ),

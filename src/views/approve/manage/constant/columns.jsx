@@ -1,29 +1,31 @@
+import ElmBadge from '@/components/Elm-badge/index.vue';
+
 export const COLUMNS = [
   {
     type: 'selection',
     width: 60,
   },
-  {
-    label: '序号',
-    type: 'index',
-    width: '60px',
-    showOverflowTooltip: true,
-  },
   // {
   //   label: '序号',
-  //   prop: 'id',
-  //   minWidth: '100px',
+  //   type: 'index',
+  //   width: '60px',
   //   showOverflowTooltip: true,
   // },
   {
+    label: '序号',
+    prop: 'id',
+    minWidth: '80px',
+    showOverflowTooltip: true,
+  },
+  {
     label: '系统',
-    prop: 'projectName',
+    prop: 'appName',
     minWidth: '100px',
     showOverflowTooltip: true,
   },
   {
     label: '业务模块',
-    prop: 'projectName',
+    prop: 'businessModuleText',
     minWidth: '100px',
     showOverflowTooltip: true,
   },
@@ -35,38 +37,47 @@ export const COLUMNS = [
   },
   {
     label: '操作类型',
-    prop: 'projectName',
+    prop: 'operatorTypeText',
+    minWidth: '100px',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '对象',
+    prop: 'operatorObjText',
     minWidth: '100px',
     showOverflowTooltip: true,
   },
   {
     label: '审核状态',
-    prop: 'amount',
+    prop: 'approvalResultStatusText',
     minWidth: '100px',
     showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <ElmBadge status={['warning', 'success', 'error'][row.approvalResultStatus]} text={row.approvalResultStatusText} />;
+    },
   },
   {
     label: '发起人',
-    prop: 'balance',
+    prop: 'initiateBy',
     minWidth: '100px',
     showOverflowTooltip: true,
   },
   {
     label: '发起时间',
-    minWidth: '140px',
-    prop: 'createTime',
+    minWidth: '160px',
+    prop: 'initiateTime',
     showOverflowTooltip: true,
   },
   {
     label: '审批人',
     minWidth: '100px',
-    prop: 'createBy',
+    prop: 'approvalBy',
     showOverflowTooltip: true,
   },
   {
     label: '审批时间',
-    minWidth: '140px',
-    prop: 'createTime',
+    minWidth: '160px',
+    prop: 'approvalTime',
     showOverflowTooltip: true,
   },
 ];

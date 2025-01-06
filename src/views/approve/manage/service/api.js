@@ -1,26 +1,19 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { base, oms } = service;
+const { review } = service;
 
 const urls = {
-  refreshSharingStatus: 'sharing/refreshSharingStatus',
+  getConfigMapping: 'item/getConfigMapping',
+  detail: 'item/detail',
 };
 
 export default {
-  baseApi(data, type) {
+  reviewApi(data, type) {
     return request({
-      url: `${base}/${urls[type]}`,
+      url: `${review}/${urls[type]}`,
       method: 'post',
       data,
-    });
-  },
-  omsApi(data, type) {
-    return request({
-      url: `${oms}/${urls[type]}`,
-      method: 'post',
-      data,
-      dataType: 'formData',
     });
   },
 };

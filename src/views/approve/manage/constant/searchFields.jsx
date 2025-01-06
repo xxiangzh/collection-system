@@ -1,9 +1,9 @@
 export const FIELD_LIST = [
   {
     label: '业务模块',
-    value: 'buildingIdList',
+    value: 'buzModule',
     type: 'select',
-    list: 'buildingsList',
+    list: 'buzModuleSet',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -15,9 +15,9 @@ export const FIELD_LIST = [
   },
   {
     label: '审核状态',
-    value: 'buildingIdList',
+    value: 'state',
     type: 'select',
-    list: 'buildingsList',
+    list: 'approvalResultStatusList',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -29,9 +29,9 @@ export const FIELD_LIST = [
   },
   {
     label: '操作类型',
-    value: 'buildingIdList',
+    value: 'operatorType',
     type: 'select',
-    list: 'buildingsList',
+    list: 'operatorTypeMap',
     defaultProps: {
       label: 'label',
       value: 'value',
@@ -43,18 +43,24 @@ export const FIELD_LIST = [
   },
   {
     label: '对象',
-    value: 'no',
-    type: 'input',
+    value: 'operatorObj',
+    type: 'select',
+    list: 'operatorObjMap',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
-  {
-    label: '编号',
-    value: 'no',
-    type: 'input',
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '编号',
+  //   value: 'no',
+  //   type: 'input',
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
 ];

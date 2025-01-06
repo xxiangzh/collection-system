@@ -1,0 +1,87 @@
+<template>
+  <el-dialog title="审核" class="normal-dialog" :visible.sync="dialogVisible" width="840px" @close="handleClick('cancel')">
+    <div style="margin-bottom: 15px; color: #333">操作类型：{{ dialogData.data.operatorTypeText }}</div>
+    <elm-table border :columns="columns" :data="tableData" maxHeight="560" />
+    <span slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="handleClick('check')">立即审核</el-button>
+      <el-button @click="handleClick('cancel')">取消</el-button>
+    </span>
+  </el-dialog>
+</template>
+
+<script lang="jsx">
+  import Api from '../service/api';
+
+  export default {
+    name: 'DialogForm',
+    props: {
+      dialogData: {
+        type: Object,
+        default: () => {},
+      },
+    },
+    data() {
+      return {
+        dialogVisible: true,
+        columns: [
+          {
+            label: '修改对象',
+            prop: 'obj',
+          },
+          {
+            label: '修改字段',
+            prop: 'fieldName',
+          },
+          {
+            label: '修改前',
+            prop: 'fieldBeforeValue',
+            formatter: (row) => {
+              return row.fieldBeforeValue || '-';
+            },
+          },
+          {
+            label: '修改后',
+            prop: 'fieldAfterValue',
+            formatter: (row) => {
+              return row.fieldAfterValue || '-';
+            },
+          },
+        ],
+        tableData: [],
+      };
+    },
+    async created() {
+      const { data } = await Api.reviewApi(
+        {
+          id: this.dialogData.data.id,
+        },
+        'detail'
+      );
+      this.tableData = data.detailListVOList.map((item) => ({
+        ...item,
+        obj: data.obj,
+      }));
+    },
+    methods: {
+      // 处理表单点击事件
+      async handleClick(evName) {
+        switch (evName) {
+          case 'save':
+            this.$emit('input', false);
+            break;
+          case 'cancel':
+            this.$emit('input', false);
+            break;
+          default:
+            break;
+        }
+      },
+    },
+  };
+</script>
+
+<style scoped>
+  .content {
+    text-align: center;
+  }
+</style>

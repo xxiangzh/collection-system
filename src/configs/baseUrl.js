@@ -37,6 +37,7 @@ export const service = {
   msg: 'bop-message',
   idc: '/bop-idc',
   phpApi: '/v13',
+  review: '/bop-review',
 };
 
 // 统一门户地址
