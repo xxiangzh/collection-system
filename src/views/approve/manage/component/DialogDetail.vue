@@ -3,11 +3,9 @@
     <div style="margin-bottom: 15px; color: #333">操作类型：{{ dialogData.data.operatorTypeText }}</div>
     <elm-table border :columns="columns" :data="tableData" maxHeight="560" />
     <span slot="footer" class="dialog-footer">
-      <el-button v-if="dialogData.data.approvalResultStatus === 0" type="primary" @click="handleClick('check')"
-        >立即审核</el-button
-      >
+      <el-button v-if="!disabled" type="primary" @click="handleClick('check')">立即审核</el-button>
       <el-button v-else type="primary" @click="handleClick('check')">查看审核意见</el-button>
-      <el-button @click="handleClick('cancel')">取消</el-button>
+      <el-button @click="handleClick('cancel')">{{ !disabled ? '取消' : '关闭' }}</el-button>
     </span>
   </el-dialog>
 </template>
@@ -52,6 +50,11 @@
         ],
         tableData: [],
       };
+    },
+    computed: {
+      disabled() {
+        return this.dialogData.data.approvalResultStatus !== 0;
+      },
     },
     async created() {
       const { data } = await Api.reviewApi(

@@ -23,6 +23,7 @@ export default [
         meta: {
           title: '多经合同管理',
           typeName: 'contract-multi',
+          objectTypeCode: 'CONTRACT',
         },
       },
       {

@@ -157,11 +157,15 @@ server.interceptors.response.use(
               window.location.replace(`${unifiedURI()}#/login`);
               break;
             case 800001:
-            case 800002:
               Message.warning({
                 message: res.message,
               });
               return Promise.resolve(res);
+            case 800002:
+              Message.error({
+                message: res.message,
+              });
+              return Promise.reject(res);
             default:
               if (response.config?.errorCallback) {
                 response.config?.errorCallback(res);

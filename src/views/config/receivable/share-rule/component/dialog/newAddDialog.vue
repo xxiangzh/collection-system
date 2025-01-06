@@ -18,9 +18,10 @@
       @handleEvent="handleEvent"
       @handleClick="handleClick"
       label-width="124px"
+      :disabled="disabled"
     >
     </elm-form>
-    <span slot="footer" class="dialog-footer">
+    <span slot="footer" class="dialog-footer" v-if="!disabled">
       <el-button type="primary" size="small" @click="handleClick('save')">确认</el-button>
       <el-button size="small" @click="dialogVisible = false">取 消</el-button>
     </span>
@@ -72,6 +73,9 @@
       //   }
       //   return FIELD_LIST;
       // },
+      disabled() {
+        return this.updateRow?.detail;
+      },
     },
     data() {
       return {

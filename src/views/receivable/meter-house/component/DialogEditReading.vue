@@ -16,12 +16,13 @@
       :label-width="!isSubMeter ? '130px' : '110px'"
       @handleEvent="handleEvent"
       v-loading="isLoading"
+      :disabled="disabled"
     >
       <template v-slot:form-meterList>
         <elm-table border :columns="meterListColumns" :data="form.meterList" max-height="336" />
       </template>
     </elm-form>
-    <span slot="footer">
+    <span slot="footer" v-if="!disabled">
       <el-button type="primary" @click="handleClick('save')" :disabled="isLoading">确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
@@ -53,6 +54,9 @@
       isSubMeter() {
         // 是否分表
         return this.form.meterList.length > 1;
+      },
+      disabled() {
+        return this.updateRow?.detail;
       },
     },
     data() {
