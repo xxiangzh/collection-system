@@ -121,7 +121,7 @@
     created() {
       const { approvalResultOpinion, approvalResultStatus, approvalResultFilePath, approvalResultFileName } =
         this.dialogData.data;
-      const urls = approvalResultFilePath?.split(',') ?? [];
+      const urls = approvalResultFilePath?.split(',').filter(Boolean) ?? [];
       const names = approvalResultFileName?.split(',') ?? [];
       this.form = {
         ...this.form,
@@ -154,6 +154,7 @@
             if (this.disableSubmit) return;
             this.disableSubmit = true;
             try {
+              await this.formData.ref.validate();
               const { approveComent, approveFilePath, approvalResultFileName, isApproveAggree } = this.form;
               await Api.reviewApi(
                 {
