@@ -2,13 +2,13 @@
   <div class="code_alert" v-if="code && isExistApproval">
     <i class="el-icon-warning"></i>
     <span>修改审核中，</span>
-    <span class="view">查看进度</span>
+    <span class="view" @click="routeLink">查看进度</span>
     <i class="el-icon-arrow-right"></i>
   </div>
   <div class="codes_alert" v-else-if="codes.length && checkData.count">
     <i class="el-icon-warning"></i>
     <span>{{ checkData.count }}个{{ checkData.name }}审核中，</span>
-    <span class="view">去查看</span>
+    <span class="view" @click="routeLink">去查看</span>
     <i class="el-icon-arrow-right"></i>
   </div>
 </template>
@@ -117,6 +117,17 @@
           parent = parent.$parent;
         }
         return parent;
+      },
+      routeLink() {
+        const parent = this.getParent();
+        if (parent) {
+          parent.$emit('input', false);
+        }
+        this.$closeDialog();
+        this.$router.push({
+          path: `/approve/manage`,
+          query: {},
+        });
       },
     },
   };

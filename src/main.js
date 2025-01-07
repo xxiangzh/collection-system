@@ -62,6 +62,7 @@ Vue.prototype.$findItem = function (data, key) {
   return data.find((item) => item.value === key);
 };
 Vue.component('CommonDialogFooter', CommonDialogFooter);
+let curDialog = null;
 Vue.prototype.$showDialog = function (contentComponent, props, options = {}) {
   const vm = new (Vue.extend(CommonDialog))({
     ...options,
@@ -75,7 +76,12 @@ Vue.prototype.$showDialog = function (contentComponent, props, options = {}) {
     },
   });
   vm.$mount();
+  curDialog = vm;
   return vm;
+};
+Vue.prototype.$closeDialog = function () {
+  curDialog?.handleClose();
+  curDialog = null;
 };
 
 ElmUi.ElmPagination.options.props.pageSizes.default = () => globalEnums.pageSizes;
