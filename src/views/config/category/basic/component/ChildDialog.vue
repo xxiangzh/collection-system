@@ -295,7 +295,6 @@
             await saveChild({
               ...this.form,
               penaltyRatio: this.Big(this.form.penaltyRatio).div(100).toNumber(),
-              projectName: undefined,
             });
             this.$emit('input', false);
             break;
