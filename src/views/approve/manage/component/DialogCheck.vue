@@ -50,7 +50,7 @@
         </UploadFile>
         <div style="font-size: 12px; color: #999; line-height: 20px; margin-top: 10px">
           <div>图片支持：JPG，PNG，JPEG；</div>
-          <div>文件支持：XLS， XLSX，CVL，DOC，DOCX，PDF</div>
+          <div>文件支持：XLS， XLSX，CSV，DOC，DOCX，PDF</div>
         </div>
       </template>
     </elm-form>

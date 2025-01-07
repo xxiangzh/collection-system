@@ -556,6 +556,9 @@
               approveCode: row.editMagnificationStatus ? 'UPDATE_PRODUCT_RELATION' : 'ADD_PRODUCT_RELATION',
             }
           );
+          setTimeout(() => {
+            this.$store.dispatch(`statistics/getStatisticData`);
+          }, 1000);
           // 编辑
           if (row.editMagnificationStatus) {
             await this.refreshRow(row);
