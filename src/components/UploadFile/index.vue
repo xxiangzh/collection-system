@@ -21,19 +21,38 @@
       :on-exceed="handleExceed"
       :file-list="fileList"
       :show-file-list="showFileList"
+      :on-preview="handlePreview"
     >
       <slot />
       <div v-if="showBtnTip" class="el-upload__tip" slot="tip">注：{{ acceptListMessage }}</div>
     </el-upload>
+    <ElImageViewer
+      ref="imgViewer"
+      v-if="imgViewerVisible"
+      :on-close="() => (imgViewerVisible = false)"
+      :url-list="imgList"
+      :zIndex="9999"
+      :initialIndex="0"
+    />
   </div>
 </template>
 
 <script>
+  import ElImageViewer from 'element-ui/packages/image/src/image-viewer.vue';
   import { getToken } from '@/utils/auth';
   import { fileUrl } from '@/api/upload';
 
+  function isImage(filename) {
+    const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'];
+    const extension = filename?.split('.').pop().toLowerCase();
+    return imageExtensions.includes(extension);
+  }
+
   export default {
     name: 'UploadFile',
+    components: {
+      ElImageViewer,
+    },
     props: {
       refName: {
         type: String,
@@ -109,6 +128,13 @@
         default: true,
       },
       beforeUpload: Function,
+      isPreview: Boolean,
+    },
+    data() {
+      return {
+        imgViewerVisible: false,
+        imgList: [],
+      };
     },
     computed: {
       headers() {
@@ -161,6 +187,19 @@
         });
         this.$emit('getFileList', fList);
         // this.$set(this.formData.data, 'attachmentUrlsFileList', fList);
+      },
+      handlePreview(file) {
+        if (!this.isPreview) return;
+        if (this.isPreview && isImage(file.url)) {
+          this.imgList = [file.url];
+          this.imgViewerVisible = true;
+        } else {
+          const a = document.createElement('a');
+          a.href = file.url;
+          a.download = file.name;
+          a.target = '_blank';
+          a.click();
+        }
       },
     },
   };

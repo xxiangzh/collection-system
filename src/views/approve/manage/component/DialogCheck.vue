@@ -21,9 +21,19 @@
       <template slot="form-approveFilePath">
         <UploadFile
           :limit="5"
-          :accept="'.jpg, .png, .doc, .docx, .pdf, .pptx, .ppt, .txt'"
-          :acceptList="undefined"
-          :acceptListMessage="'图片只支持：JPG，PNG，JPEG；文件只支持：XLS， XLSX，CVL，DOC，DOCX，PDF'"
+          :accept="'.jpg, .png, .jpeg, .doc, .docx, .pdf, .xls, .xlsx, .csv'"
+          :acceptList="[
+            'image/jpeg',
+            'image/png',
+            'application/vnd.ms-word',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-excel',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/pdf',
+            'text/csv',
+            'application/csv',
+          ]"
+          :acceptListMessage="'图片只支持：JPG，PNG，JPEG；文件只支持：XLS， XLSX，CSV，DOC，DOCX，PDF'"
           :maxSize="(1024 * 5) / 1024"
           :fileList="form.fileList"
           @getFileList="
@@ -33,6 +43,8 @@
               $set(form, 'approvalResultFileName', val ? val.map((item) => item.name).join(',') : '');
             }
           "
+          :isPreview="disabled"
+          :action="fileWithInfoUrl"
         >
           <el-button size="small">上传附件</el-button>
         </UploadFile>
@@ -52,6 +64,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import Api from '../service/api';
+  import { fileWithInfoUrl } from '@/api/upload';
 
   export default {
     name: 'DialogForm',
@@ -111,6 +124,7 @@
           ],
         },
         disableSubmit: false,
+        fileWithInfoUrl,
       };
     },
     computed: {
