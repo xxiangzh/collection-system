@@ -177,13 +177,31 @@
           this.$refs.batchDialog.submitLoading = true;
           await Api.baseApi(
             arr.map((item) => {
-              const { penalCode, penalId, projectId, adjustAmount, adjustReason } = item;
+              const {
+                penalCode,
+                penalId,
+                projectId,
+                adjustAmount,
+                adjustReason,
+                productId,
+                chargeObjectId,
+                chargeObjectType,
+                receivableMonth,
+                customerId,
+                customerType,
+              } = item;
               return {
                 penalCode,
                 penalId,
                 projectId,
                 deductionAmount: adjustAmount,
                 adjustReason,
+                productId,
+                chargeObjectId,
+                chargeObjectType,
+                receivableMonth,
+                customerId,
+                customerType,
               };
             }),
             'batchReduction'

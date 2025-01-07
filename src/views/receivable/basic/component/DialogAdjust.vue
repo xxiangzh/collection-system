@@ -486,6 +486,12 @@
                     penalCode: item.penalCode,
                     penalId: item.penalId,
                     projectId,
+                    productId: item.productId,
+                    chargeObjectId,
+                    chargeObjectType,
+                    receivableMonth: item.receivableMonth,
+                    customerId,
+                    customerType,
                   })),
                   'batchReduction'
                 );
