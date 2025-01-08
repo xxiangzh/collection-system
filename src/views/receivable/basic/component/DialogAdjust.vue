@@ -7,6 +7,15 @@
     :visible.sync="dialogVisible"
     width="1210px"
   >
+    <template slot="title">
+      <span class="el-dialog__title">{{ dialogTitle }}</span>
+      <el-tooltip class="item" effect="light" placement="top">
+        <div slot="content" style="max-width: 412px; color: #333; line-height: 20px; font-size: 13px">
+          若收费项无欠费，则所有历史月份（非当前月）数据均不展示。
+        </div>
+        <i class="el-icon-question ml-10" style="color: #999999; font-size: 18px"></i>
+      </el-tooltip>
+    </template>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
