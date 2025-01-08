@@ -32,6 +32,10 @@
         type: String,
         default: '',
       },
+      isPrintArrearage: {
+        type: Boolean,
+        default: false,
+      },
     },
     data() {
       return {
@@ -67,6 +71,7 @@
               projectId: this.updateRow.projectId,
               chargeObjectType: 'EXCLUSIVELOT',
               buildingId: it.id,
+              isPrintArrearage: this.isPrintArrearage,
             },
             'chargeobjectlist'
           );
@@ -92,6 +97,7 @@
             {
               ...it,
               buildingId: it.id,
+              isPrintArrearage: this.isPrintArrearage,
             },
             this.leafApi || 'chargeObjList'
           );
@@ -112,11 +118,11 @@
           };
         }),
       ]);
-      this.treeData = [{ name: '全部', treeId: '全部', children: finalBuildList.filter((i) => i.children.length > 0) }];
+      this.treeData = [{ name: '全选', treeId: '全选', children: finalBuildList.filter((i) => i.children.length > 0) }];
       this.$nextTick(() => {
         this.treeLoading = false;
         this.treeShow = finalBuildList.length !== 0;
-        this.$refs.chargeObjTree.store.nodesMap['全部'].expanded = true;
+        this.$refs.chargeObjTree.store.nodesMap['全选'].expanded = true;
       });
     },
     methods: {
