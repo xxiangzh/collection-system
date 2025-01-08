@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="455px"
+    width="600px"
   >
     <el-tabs v-model="activeTab" class="tabs-line mb-15">
       <el-tab-pane label="审核消息" name="approve"></el-tab-pane>

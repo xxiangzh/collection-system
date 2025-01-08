@@ -7,11 +7,10 @@
         <span class="itemTime">{{ item.created_at }}</span>
       </div>
       <div class="itemLine">
-        <span class="itemContent">{{ item.content }}</span>
-        <span>
-          <el-button type="text" class="buttonLink" @click="routeLink()">立即查看 ></el-button>
-        </span>
+        <span class="itemContent ellipsis-multiline">{{ item.content }}</span>
+        <span> </span>
       </div>
+      <el-button type="text" class="buttonLink" @click="routeLink()">立即查看 ></el-button>
       <el-divider v-if="index !== list.length - 1" />
     </div>
     <el-pagination
@@ -22,6 +21,7 @@
       :page-sizes="[10]"
       layout="total, prev, pager, next"
       :total="total"
+      style="margin-top: 10px"
     />
   </div>
 </template>
@@ -104,9 +104,16 @@
     .itemTime {
       color: #999999;
     }
-    .buttonLink {
-      padding: 0;
-      border: 0;
-    }
+  }
+  .buttonLink {
+    padding: 0;
+    border: 0;
+  }
+  .ellipsis-multiline {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 </style>

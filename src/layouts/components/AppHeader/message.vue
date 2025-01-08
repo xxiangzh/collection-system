@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-badge v-if="isSFSystem" :value="totalCount" :max="99" :hidden="totalCount === 0" class="item" style="margin-right: 15px">
+    <el-badge v-if="isSFSystem" :value="totalCount" :max="99" :hidden="totalCount === 0" class="item" style="margin-right: 10px">
       <i class="el-icon-bell" style="font-size: 18px; margin-left: 15px; cursor: pointer" @click="showMessageDialog = true" />
     </el-badge>
     <DialogCheck
