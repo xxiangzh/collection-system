@@ -104,6 +104,10 @@ export default {
       render: (h, { row }) => <span>{row.refundAmount ?? '-'}</span>,
     },
     {
+      label: '收费标准',
+      render: (h, { row }) => <span>{row.chargeRule || '-'}</span>,
+    },
+    {
       label: '业务类型',
       render: (h, { row }) => <span>{row.businessTypeText || '-'}</span>,
     },
