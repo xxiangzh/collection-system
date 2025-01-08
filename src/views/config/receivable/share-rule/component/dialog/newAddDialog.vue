@@ -133,15 +133,18 @@
                     params: {
                       ...this.formData.data,
                       shareRuleId: this.updateRow.shareRuleId,
+                      projectName: undefined,
                     },
                     configParams: {
                       approveCode: 'SHARE_RULE_UPDATE',
                     },
                   });
                 } else {
+                  this.$operationLog.setEditStatus(0);
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
+                      projectName: undefined,
                     },
                     configParams: {
                       approveCode: 'SHARE_RULE_SAVE',
