@@ -25,8 +25,10 @@
           :acceptList="[
             'image/jpeg',
             'image/png',
+            'application/msword',
             'application/vnd.ms-word',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/msexcel',
             'application/vnd.ms-excel',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'application/pdf',

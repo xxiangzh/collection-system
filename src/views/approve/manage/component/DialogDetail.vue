@@ -63,10 +63,19 @@
         },
         'detail'
       );
-      this.tableData = data.detailListVOList.map((item) => ({
-        ...item,
-        obj: data.obj,
-      }));
+      const tableData = [];
+      data.detailListVOList.forEach((item) => {
+        if (
+          !tableData.find(({ fieldName }) => fieldName === item.fieldName) &&
+          !(['ADD_PRODUCT', 'UPDATE_PRODUCT'].includes(this.dialogData.data.operatorType) && item.fieldName === '收费类别')
+        ) {
+          tableData.push({
+            ...item,
+            obj: data.obj,
+          });
+        }
+      });
+      this.tableData = tableData;
     },
     methods: {
       // 处理表单点击事件

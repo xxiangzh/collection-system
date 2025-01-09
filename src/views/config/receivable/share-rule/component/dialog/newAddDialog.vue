@@ -133,7 +133,6 @@
                     params: {
                       ...this.formData.data,
                       shareRuleId: this.updateRow.shareRuleId,
-                      projectName: undefined,
                     },
                     configParams: {
                       approveCode: 'SHARE_RULE_UPDATE',
@@ -144,7 +143,6 @@
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
-                      projectName: undefined,
                     },
                     configParams: {
                       approveCode: 'SHARE_RULE_SAVE',
