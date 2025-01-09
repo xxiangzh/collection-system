@@ -44,13 +44,24 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '收费项',
-    value: 'productName',
-    type: 'input',
+    label: '计费月份',
+    value: 'feeMonth',
+    type: 'date',
+    event: 'feeMonth',
     el: {
+      type: 'month',
+      'value-format': 'yyyy-MM',
       disabled: true,
     },
   },
+  // {
+  //   label: '收费项',
+  //   value: 'productName',
+  //   type: 'input',
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     type: 'slot',
     value: 'line1',

@@ -1,5 +1,19 @@
 export const FIELD_LIST = [
   {
+    label: '业务类型',
+    value: 'meterType',
+    type: 'select',
+    list: 'meterTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: false,
+    },
+  },
+  {
     label: '仪表分类',
     value: 'subMeterType',
     type: 'select',
@@ -20,15 +34,15 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '客户名称',
-    value: 'customerName',
-    type: 'input',
-    hidden: true,
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '客户名称',
+  //   value: 'customerName',
+  //   type: 'input',
+  //   hidden: true,
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '房间号',
     value: 'chargeObjectName',
@@ -107,19 +121,19 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '收费项',
-    value: 'productId',
-    type: 'select',
-    event: 'productId',
-    list: 'feeList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      filterable: true,
-    },
-  },
+  // {
+  //   label: '收费项',
+  //   value: 'productId',
+  //   type: 'select',
+  //   event: 'productId',
+  //   list: 'feeList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     filterable: true,
+  //   },
+  // },
 ];
