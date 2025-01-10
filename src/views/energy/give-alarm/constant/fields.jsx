@@ -17,7 +17,7 @@ export const FIELD_LIST = [
   },
   {
     label: '房间号',
-    value: 'chargeObjectName',
+    value: 'roomName',
     type: 'input',
     el: {
       disabled: true,
