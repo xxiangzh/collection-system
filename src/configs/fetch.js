@@ -112,6 +112,25 @@ server.interceptors.request.use(
       };
       // eslint-disable-next-line no-param-reassign
       config = Vue.prototype.$operationLog.requestInterceptor(config, getCurMenu());
+      try {
+        const ladderPriceNumTolabel = (ladderPrice) => {
+          const arr = typeof ladderPrice === 'string' ? JSON.parse(ladderPrice) : ladderPrice;
+          return arr
+            .map(({ start, price }, index) => {
+              const end = arr[index + 1]?.start ?? '+∞';
+              return `(${start}, ${end}), ${price}元`;
+            })
+            .join(';');
+        };
+        if (config.data.data.ladderPriceNum) {
+          config.data.data.ladderPriceNum = ladderPriceNumTolabel(config.data.data.ladderPrice);
+        }
+        if (config.data.beforeData?.ladderPriceNum) {
+          config.data.beforeData.ladderPriceNum = ladderPriceNumTolabel(config.data.beforeData.ladderPrice);
+        }
+      } catch (error) {
+        console.log(error);
+      }
     }
 
     // 缓存请求Pending列表
