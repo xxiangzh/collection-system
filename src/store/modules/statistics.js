@@ -24,27 +24,28 @@ const actions = {
       payload?.objectTypeCode || rootState.useRoute?.meta?.objectTypeCode || router.currentRoute.meta?.objectTypeCode;
     const { keywords } = rootState.common;
     try {
-      const [res, res1] = await Promise.all([
-        sApi.statistic({ ...keywords, ...params }, typeName),
-        sApi.checkStatistics({ ...keywords, ...params, objectTypeCode }),
-      ]);
+      const res = await sApi.statistic({ ...keywords, ...params }, typeName);
       if (res) {
         const { data } = res;
         commit('SET_STATIST_DATA', data);
       }
-      if (res1) {
-        const { data } = res1;
-        commit('SET_CHECK_DATA', {
-          count: data,
-          name: {
-            CONTRACT: '合同',
-            METER_READING: '修改户表抄表读数',
-            PRODUCT: '收费项',
-            PRODUCT_RELATION: '收费项关联信息',
-            SHARE_RULE: '分摊方案',
-          }[objectTypeCode],
+      setTimeout(() => {
+        sApi.checkStatistics({ ...keywords, ...params, objectTypeCode }).then((res1) => {
+          if (res1) {
+            const { data } = res1;
+            commit('SET_CHECK_DATA', {
+              count: data,
+              name: {
+                CONTRACT: '合同',
+                METER_READING: '修改户表抄表读数',
+                PRODUCT: '收费项',
+                PRODUCT_RELATION: '收费项关联信息',
+                SHARE_RULE: '分摊方案',
+              }[objectTypeCode],
+            });
+          }
         });
-      }
+      }, 1000);
     } catch (error) {
       console.log('统计信息报错信息：', error);
     }

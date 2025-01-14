@@ -45,7 +45,7 @@
         });
 
         this.getCount();
-        setInterval(this.getCount, 10 * 1000);
+        setInterval(this.getCount, 20 * 1000);
       }
     },
     methods: {
