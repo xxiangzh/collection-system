@@ -6,7 +6,9 @@
     :visible.sync="dialogVisible"
     width="444px"
     @close="handleClick('cancel')"
+    operationIgnoreId
   >
+    <ApproveAlert :code="'SHARE_RULE_UPDATE'"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -16,9 +18,10 @@
       @handleEvent="handleEvent"
       @handleClick="handleClick"
       label-width="124px"
+      :disabled="disabled"
     >
     </elm-form>
-    <span slot="footer" class="dialog-footer">
+    <span slot="footer" class="dialog-footer" v-if="!disabled">
       <el-button type="primary" size="small" @click="handleClick('save')">确认</el-button>
       <el-button size="small" @click="dialogVisible = false">取 消</el-button>
     </span>
@@ -70,6 +73,9 @@
       //   }
       //   return FIELD_LIST;
       // },
+      disabled() {
+        return this.updateRow?.detail;
+      },
     },
     data() {
       return {
@@ -128,11 +134,18 @@
                       ...this.formData.data,
                       shareRuleId: this.updateRow.shareRuleId,
                     },
+                    configParams: {
+                      approveCode: 'SHARE_RULE_UPDATE',
+                    },
                   });
                 } else {
+                  this.$operationLog.setEditStatus(0);
                   await this.handleSave({
                     params: {
                       ...this.formData.data,
+                    },
+                    configParams: {
+                      approveCode: 'SHARE_RULE_SAVE',
                     },
                   });
                 }

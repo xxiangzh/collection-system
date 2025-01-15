@@ -46,6 +46,7 @@
       <el-button @click="() => handleAction('readingRef')" v-permission="'READING_REF'" v-if="status === '4'">引用</el-button> -->
     </div>
     <div class="table" v-loading="isLoading">
+      <ApproveAlert :codes="status === '4' ? ['HOUSE_METER_READING_UPDATE'] : ['HOUSE_METER_READING_UPDATEV2']"></ApproveAlert>
       <elm-vxe-table
         border
         @pageChange="getTableList"

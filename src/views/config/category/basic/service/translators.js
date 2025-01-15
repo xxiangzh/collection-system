@@ -12,6 +12,14 @@ export function formTranslators(form) {
     ...form,
     ladderPrice: JSON.stringify(form.ladderPrice),
   };
+  delete newForm.projectName;
+  if (!newForm.isLadderPrice) {
+    delete newForm.ladderPrice;
+    delete newForm.ladderPriceNum;
+  } else {
+    delete newForm.price;
+  }
+  newForm.taxRate = newForm.taxRate || 0;
   return newForm;
 }
 

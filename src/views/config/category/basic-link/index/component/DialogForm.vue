@@ -19,6 +19,7 @@
         label-position="top"
         @handleClick="handleClick"
       />
+      <ApproveAlert :codes="['UPDATE_PRODUCT_RELATION', 'ADD_PRODUCT_RELATION']"></ApproveAlert>
       <elm-table
         border
         :columns="columns"
@@ -545,11 +546,17 @@
         // 新增（批量） : 编辑（单条）
         const pList = row.editStatus ? this.tableData.filter((i) => i.editStatus) : [row];
         try {
-          await relationAppend({
-            chargeObjects: [this.form],
-            productList: pList,
-            relationType: row.relationType,
-          });
+          await relationAppend(
+            {
+              chargeObjects: [this.form],
+              productList: pList,
+              relationType: row.relationType,
+            },
+            {
+              approveCode: row.editMagnificationStatus ? 'UPDATE_PRODUCT_RELATION' : 'ADD_PRODUCT_RELATION',
+            }
+          );
+          this.$store.dispatch(`statistics/getStatisticData`);
           // 编辑
           if (row.editMagnificationStatus) {
             await this.refreshRow(row);

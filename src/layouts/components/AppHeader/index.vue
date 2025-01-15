@@ -3,25 +3,10 @@
     <div></div>
     <div class="user-avatar-container">
       <div v-if="userData.tenantName" class="user-tenantname">{{ userData.tenantName }}</div>
-      <el-badge
-        v-if="isSFSystem"
-        :value="messageCount"
-        :max="99"
-        :hidden="messageCount === 0"
-        class="item"
-        style="margin-right: 15px"
-      >
-        <i class="el-icon-bell" style="font-size: 18px; margin-left: 15px; cursor: pointer" @click="showMessageDialog = true" />
-      </el-badge>
+      <message></message>
       <div class="user-avatar"><img :src="userData.imageUrl ? userData.imageUrl : avatarUrl" /></div>
       <Avatar v-if="userData.userName" :userName="userData.userName" :operate="operate" @click="onClick"> </Avatar>
     </div>
-    <DialogCheck
-      v-if="showMessageDialog"
-      v-model="showMessageDialog"
-      :getErrorList="getErrorList"
-      @count="(v) => (messageCount = v)"
-    />
   </el-header>
 </template>
 
@@ -32,29 +17,22 @@
   import { SET_USER_DATA } from '@/store/mutation-types/user.js';
   import heardPng from '@/assets/head.png';
   import Avatar from './Avatar.vue';
-  import DialogCheck from './DialogCheck.vue';
-  import Api from './service/api';
-  import { getSystemId } from '@/utils/auth';
+  import Message from './message.vue';
 
   export default {
     components: {
       [Header.name]: Header,
       Avatar,
-      DialogCheck,
+      Message,
     },
     data() {
       return {
         avatarUrl: heardPng, // 头像
         operate: ['退出登录', '返回上级'], // 头像下拉菜单
-        messageCount: 0,
-        showMessageDialog: false,
       };
     },
     computed: {
       ...mapState('user', ['userData']),
-      isSFSystem() {
-        return getSystemId() === '8';
-      },
     },
     methods: {
       ...mapMutations('user', [SET_USER_DATA]),
@@ -67,34 +45,6 @@
           window.location.replace(`${unifiedURI()}#/unifiedPortal`);
         }
       },
-      async getErrorList() {
-        try {
-          const { data } = await Api.baseApi({}, 'dataCheck');
-          const tableData = [];
-          data.forEach((item) => {
-            Object.values(item.result).forEach((i) => {
-              if (i.errorDetails) {
-                i.errorDetails.forEach((v) => {
-                  v.receivableMonth = item.receivableMonth;
-                });
-                tableData.push(...i.errorDetails);
-              }
-            });
-          });
-          return {
-            data,
-            tableData,
-          };
-        } catch (error) {
-          console.log(error);
-        }
-      },
-    },
-    mounted() {
-      this.isSFSystem &&
-        this.getErrorList().then((value) => {
-          this.messageCount = value.tableData.length;
-        });
     },
   };
 </script>
@@ -123,8 +73,5 @@
         border-radius: 50%;
       }
     }
-  }
-  ::v-deep.el-badge.item .el-badge__content {
-    line-height: 15px;
   }
 </style>

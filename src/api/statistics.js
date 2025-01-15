@@ -10,7 +10,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc } = service;
+const { base, idc, review } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -56,6 +56,14 @@ export default {
     if (!urls[type]) return false;
     return request({
       url: `${urls[type]}`,
+      method: 'post',
+      data,
+    });
+  },
+  checkStatistics(data) {
+    if (!data.objectTypeCode) return false;
+    return request({
+      url: `${review}/item/chargeBuzStatistics`,
       method: 'post',
       data,
     });

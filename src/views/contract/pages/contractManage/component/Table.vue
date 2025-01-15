@@ -5,6 +5,10 @@
         <svg-icon name="warning"></svg-icon>
         {{ curContract }} <span>{{ total }}</span> 条
       </div> -->
+      <ApproveAlert
+        v-if="$route.meta.typeName === 'contract-multi'"
+        :codes="['CONTRACT_SUBMIT', 'CONTRACT_MODIFY']"
+      ></ApproveAlert>
       <elm-vxe-table
         border
         @pageChange="getTableData"

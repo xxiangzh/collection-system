@@ -36,13 +36,15 @@ export async function getChildTable({ categoryId, categoryName, projectId, order
  */
 export async function saveChild(form) {
   if (form.isEdit) {
-    const { data } = await Api.baseApi({ ...formTranslators({ ...form, id: form.productId }) }, 'editChild');
+    const { data } = await Api.baseApi({ ...formTranslators({ ...form, id: form.productId }) }, 'editChild', {
+      approveCode: 'UPDATE_PRODUCT',
+    });
     if (form.fromPage === 'check') {
       await Api.baseApi({ recErrorId: form.recErrorId, productId: form.productId }, 'errorUpdateStatus');
     }
     Message.success(data?.msg || '修改成功');
   } else {
-    await Api.baseApi({ ...formTranslators(form), isFromNormal: true }, 'addChild');
+    await Api.baseApi({ ...formTranslators(form), isFromNormal: true }, 'addChild', { approveCode: 'ADD_PRODUCT' });
     Message.success('新增成功');
   }
   await getChildTable(form, form.resolve);

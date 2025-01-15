@@ -49,6 +49,7 @@ export default [
               typeName: 'config-basic-config',
               activeMenu: '/config/category',
               isHiddenTitle: true,
+              objectTypeCode: 'PRODUCT',
             },
           },
           {
@@ -60,6 +61,7 @@ export default [
               typeName: 'config-basic-link',
               activeMenu: '/config/category',
               isHiddenTitle: true,
+              objectTypeCode: 'PRODUCT_RELATION',
             },
           },
           {
@@ -152,6 +154,7 @@ export default [
               typeName: 'share-rule',
               activeMenu: '/config/receivable',
               isHiddenTitle: true,
+              objectTypeCode: 'SHARE_RULE',
             },
           },
           {

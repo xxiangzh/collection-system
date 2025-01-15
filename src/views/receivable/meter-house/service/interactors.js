@@ -260,7 +260,9 @@ export async function getRecFun(params) {
 
 // 读数调整
 export async function adjustMeter(params) {
-  const { data } = await Api.baseApi(params, 'adjustMeter');
+  const { data } = await Api.baseApi(params, 'adjustMeter', {
+    approveCode: 'HOUSE_METER_READING_UPDATEV2',
+  });
   return data;
 }
 

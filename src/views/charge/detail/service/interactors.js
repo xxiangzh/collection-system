@@ -2,8 +2,8 @@
 import { Message } from 'element-ui';
 import Api from './api';
 
-export async function handleSave(params, type) {
-  await Api.baseApi(params, type);
+export async function handleSave(params, type, configParams) {
+  await Api.baseApi(params, type, configParams);
   Message.success('操作成功');
 }
 

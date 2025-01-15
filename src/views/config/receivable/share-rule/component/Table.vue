@@ -4,6 +4,7 @@
       <svg-icon name="warning"></svg-icon>
       分摊方案 <span>{{ total }}</span> 条
     </div> -->
+    <ApproveAlert :codes="['SHARE_RULE_UPDATE', 'SHARE_RULE_SAVE']"></ApproveAlert>
     <elm-vxe-table
       border
       @pageChange="getTableList"

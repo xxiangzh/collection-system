@@ -8,6 +8,7 @@
     @close="handleClick('cancel')"
     top="40px"
   >
+    <ApproveAlert :code="'UPDATE_PRODUCT'"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
