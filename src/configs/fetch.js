@@ -188,7 +188,7 @@ server.interceptors.response.use(
             default:
               if (response.config?.errorCallback) {
                 response.config?.errorCallback(res);
-              } else {
+              } else if (!response.config?.noShowErrorMes) {
                 Message.error({
                   message: res.message,
                 });
@@ -200,10 +200,12 @@ server.interceptors.response.use(
       default:
         const { status } = response;
         const errorText = response.statusText || codeMessage[status];
-        Message.error({
-          message: errorText,
-          // message: `${response.statusText}`,
-        });
+        if (!response.config?.noShowErrorMes) {
+          Message.error({
+            message: errorText,
+            // message: `${response.statusText}`,
+          });
+        }
         return Promise.reject();
     }
   },

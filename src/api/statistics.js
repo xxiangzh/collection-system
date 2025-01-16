@@ -66,6 +66,7 @@ export default {
       url: `${review}/item/chargeBuzStatistics`,
       method: 'post',
       data,
+      noShowErrorMes: true,
     });
   },
 };

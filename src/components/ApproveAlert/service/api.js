@@ -13,6 +13,7 @@ export default {
       url: `${review}/${urls[type]}`,
       method: 'post',
       data,
+      noShowErrorMes: true,
     });
   },
 };
