@@ -98,12 +98,16 @@
                 data,
               };
             } else {
-              await this.$confirm(`复核通过将不支持修改，并会自动生成客户应收账，是否复核通过？`, '复核', {
-                dangerouslyUseHTMLString: true,
-                confirmButtonText: '复核通过',
-                cancelButtonText: '返回',
-                customClass: 'danger-msg small-btn',
-              });
+              await this.$confirm(
+                `复核通过将不支持修改，${row.meterBuzType === 1 ? '并会自动生成客户应收账，' : ''}是否复核通过？`,
+                '复核',
+                {
+                  dangerouslyUseHTMLString: true,
+                  confirmButtonText: '复核通过',
+                  cancelButtonText: '返回',
+                  customClass: 'danger-msg small-btn',
+                }
+              );
               await Api.baseApi(data.validDtoList, 'recheckConfirm');
               this.getTableData();
               this.$message.success('操作成功');
@@ -127,9 +131,9 @@
                   !allFlag
                     ? `<div style="background: #F3F6FB;padding: 6px 17px;position: absolute;top: -25px;left: -40px;width: calc(100% + 80px);font-size: 13px;color: #666666;line-height: 18px;display: flex;align-items: center;column-gap: 10px;"><i class="el-icon-warning" style="font-size: 16px;color: #2D73DA;"></i>说明：该房间存在分表且未完成抄表的数据已自动忽略</div>`
                     : ''
-                }<div style="padding-top: ${
-                  !allFlag ? '30px' : '0'
-                };">复核通过将不支持修改，并会自动生成客户应收账，是否复核通过？</div>`,
+                }<div style="padding-top: ${!allFlag ? '30px' : '0'};">复核通过将不支持修改，${
+                  this.selectedRows[0]?.meterBuzType === 1 ? '并会自动生成客户应收账，' : ''
+                }是否复核通过？</div>`,
                 '复核',
                 {
                   dangerouslyUseHTMLString: true,

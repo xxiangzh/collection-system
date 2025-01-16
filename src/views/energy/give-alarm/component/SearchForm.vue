@@ -41,6 +41,7 @@
             { label: '待生成应收', value: 1 },
             { label: '已生成应收', value: 2 },
             { label: '反冲待复核', value: 3 },
+            { label: '已完成', value: 4 },
           ],
           feeList: [],
         },

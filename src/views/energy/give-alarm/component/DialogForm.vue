@@ -209,6 +209,10 @@
               .toNumber();
             this.form.usage = this.form.usage > 0 ? this.form.usage : 0;
             break;
+          case 'receivableMonth':
+            const date = new Date(this.form.receivableMonth);
+            this.form.feeMonth = formatTime(new Date(date.setMonth(date.getMonth() - 1)), '{y}-{m}');
+            break;
           default:
             break;
         }
