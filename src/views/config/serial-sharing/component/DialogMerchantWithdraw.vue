@@ -124,7 +124,8 @@
     },
     watch: {},
     async created() {
-      const { data } = await Api.baseApi({}, 'personInfoList');
+      const { projectId } = useProject();
+      const { data } = await Api.baseApi({ projectId }, 'personInfoList');
       this.listTypeInfo = {
         ...this.listTypeInfo,
         subMerchantUIdList: data.map((item) => ({ ...item, label: `${item.no} ${item.name}`, value: item.no })),

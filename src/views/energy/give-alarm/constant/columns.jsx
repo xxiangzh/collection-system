@@ -15,6 +15,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '业务类型',
+    minWidth: 120,
+    prop: 'meterBuzTypeText',
+    showOverflowTooltip: true,
+  },
+  {
     label: '仪表号',
     minWidth: 80,
     prop: 'meterNo',
@@ -57,12 +63,12 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
     showOverflowTooltip: true,
   },
-  {
-    label: '收费项',
-    prop: 'productName',
-    minWidth: 120,
-    showOverflowTooltip: true,
-  },
+  // {
+  //   label: '收费项',
+  //   prop: 'productName',
+  //   minWidth: 120,
+  //   showOverflowTooltip: true,
+  // },
   {
     label: '仪表倍率',
     minWidth: 80,
@@ -113,6 +119,12 @@ export const COLUMNS = [
     width: 80,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.receivableMonth || '-'}</span>,
+  },
+  {
+    label: '计费月份',
+    width: 80,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
   },
   {
     label: '状态',

@@ -12,7 +12,7 @@
   import { mapActions } from 'vuex';
   import SearchFormPrefix from '@/components/SearchFormPrefix/index.vue';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
-  import { customerStatusList, OR } from '@/enums/commonEnum';
+  import { customerStatusList, OR, customerTypeList } from '@/enums/commonEnum';
   import { relationTypes } from '../constant/enums';
 
   export default {
@@ -27,6 +27,7 @@
           customerStatusList,
           orList: OR,
           relationTypes,
+          customerTypeList,
         },
         formData: {
           ref: null,
@@ -68,20 +69,34 @@
                 clearable: true,
               },
             },
-            // {
-            //   label: '客户状态',
-            //   value: 'customerStatus',
-            //   type: 'select',
-            //   list: 'customerStatusList',
-            //   hidden: true,
-            //   defaultProps: {
-            //     label: 'label',
-            //     value: 'value',
-            //   },
-            //   el: {
-            //     clearable: true,
-            //   },
-            // },
+            {
+              label: '客户状态',
+              value: 'customerStatus',
+              type: 'select',
+              list: 'customerStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
+              label: '客户类型',
+              value: 'customerType',
+              type: 'select',
+              list: 'customerTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
             {
               label: '是否计费客户',
               value: 'isCustomer',

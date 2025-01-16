@@ -182,6 +182,17 @@ export const customerStatusList = {
   },
 };
 
+export const customerTypeList = {
+  RENTER: {
+    label: '租客',
+    value: 'RENTER',
+  },
+  OWNER: {
+    label: '业主',
+    value: 'OWNER',
+  },
+};
+
 // 精度枚举
 export const Precision = {
   Reading: 4, // 抄表读数

@@ -344,7 +344,22 @@
                       'adjustBatch'
                     );
                   } else {
-                    await Api.baseApi({ projectId, deductionAmount, adjustReason, penalId, penalCode }, 'reduction');
+                    await Api.baseApi(
+                      {
+                        projectId,
+                        deductionAmount,
+                        adjustReason,
+                        penalId,
+                        penalCode,
+                        productId,
+                        chargeObjectId,
+                        chargeObjectType,
+                        receivableMonth,
+                        customerId,
+                        customerType,
+                      },
+                      'reduction'
+                    );
                   }
                   this.$emit('adjustAfter');
                   this.handleClick('cancel');

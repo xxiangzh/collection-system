@@ -80,6 +80,12 @@
                     penalId: this.updateRow?.penalId,
                     penalCode: this.updateRow?.penalCode,
                     projectId: this.updateRow?.projectId,
+                    productId: this.updateRow?.productId,
+                    chargeObjectId: this.updateRow?.chargeObjectId,
+                    chargeObjectType: this.updateRow?.chargeObjectType,
+                    receivableMonth: this.updateRow?.receivableMonth,
+                    customerId: this.updateRow?.customerId,
+                    customerType: this.updateRow?.customerType,
                   },
                 });
                 this.$emit('input', false);
