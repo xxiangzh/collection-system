@@ -36,6 +36,8 @@ export const service = {
   ownerApp: '/bop-iot-owner-app',
   msg: 'bop-message',
   idc: '/bop-idc',
+  phpApi: '/v13',
+  review: '/bop-review',
 };
 
 // 统一门户地址
@@ -87,6 +89,22 @@ export const tmsUrl = () => {
       return 'https://tms-test.itianding.com';
     default:
       return 'https://tms-test.itianding.com';
+  }
+};
+
+// php的app接口域名
+export const baseUrlPHPApi = () => {
+  switch (import.meta.env.VITE_MODE_API_KEY) {
+    case 'production':
+      return 'https://api.zanjiahao.com';
+    case 'stage':
+      return 'https://api.test.zanjiahao.com';
+    case 'uat':
+      return 'https://api.test.zanjiahao.com';
+    case 'test':
+      return 'https://api.test.zanjiahao.com';
+    default:
+      return 'https://api.test.zanjiahao.com';
   }
 };
 

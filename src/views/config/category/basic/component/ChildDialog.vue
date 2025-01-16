@@ -8,6 +8,7 @@
     @close="handleClick('cancel')"
     top="40px"
   >
+    <ApproveAlert :code="'UPDATE_PRODUCT'"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
@@ -296,6 +297,7 @@
               penaltyRatio: this.Big(this.form.penaltyRatio).div(100).toNumber(),
             });
             this.$emit('input', false);
+            this.$store.dispatch(`statistics/getStatisticData`);
             break;
           case 'cancel':
             this.formData.ref.resetFields();

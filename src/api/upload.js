@@ -9,7 +9,7 @@ import request from 'configs/fetch';
 import baseUrl, { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc } = service;
+const { base, idc, review } = service;
 
 const uploadUrls = Object.assign(
   prefixUrlsObj(
@@ -100,6 +100,12 @@ const exportUrls = Object.assign(
       'customer-collection': 'urge/sms/export/excel',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'approve-manage': 'item/export',
+    },
+    review
   )
 );
 

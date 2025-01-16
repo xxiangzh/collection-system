@@ -82,6 +82,7 @@
           path: '/config/category/basic',
           meta: {
             typeName: 'config-basic-config',
+            objectTypeCode: 'PRODUCT',
           },
         },
         categoryBatchLinkRoute: {

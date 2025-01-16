@@ -154,6 +154,7 @@ export default [
               // keepAlive: true,
               activeMenu: '/receivable/meter-layout',
               isHiddenTitle: true,
+              objectTypeCode: 'METER_READING',
             },
           },
           // {

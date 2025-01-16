@@ -460,7 +460,8 @@
                     isFromContract: false,
                     orderLineId: item.orderLineId,
                   })),
-                  'adjustBatch'
+                  'adjustBatch',
+                  { approveCode: 'BASE_ADJUST' }
                 );
               } else {
                 const getDeductionAmount = (item) => {

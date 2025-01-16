@@ -10,7 +10,7 @@ import { service } from 'configs/baseUrl';
 import { Message } from 'element-ui';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc } = service;
+const { base, idc, review } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -92,6 +92,12 @@ const urls = Object.assign(
       'sms-blacklist': 'urge/smsexclude/get',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'approve-manage': '/item/page',
+    },
+    review
   )
 );
 

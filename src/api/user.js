@@ -11,11 +11,14 @@ import { service } from 'configs/baseUrl';
 const { portal } = service;
 
 export default {
-  userInfo(params) {
+  userInfo(params = {}) {
     return request({
       url: `${portal}/personal/profile/get`,
       method: 'post',
-      params,
+      params: {
+        ...params,
+        timestamp: Date.now(),
+      },
     });
   },
   menuData(data) {

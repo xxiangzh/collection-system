@@ -93,7 +93,7 @@ export async function getMeterList(params) {
  * @projectId 项目id
  * @productId 子类型id
  */
-export async function relationAppend(params) {
+export async function relationAppend(params, configParams) {
   const { data } = await Api.baseApi(
     {
       ...params,
@@ -101,7 +101,8 @@ export async function relationAppend(params) {
       type: 'single',
       isFromBatch: false, // 批量和单条关联区分标志
     },
-    'relationAppend'
+    'relationAppend',
+    configParams
   );
   Message.success('关联成功');
   return data;

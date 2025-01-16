@@ -35,11 +35,12 @@ export default {
       responseType: 'blob',
     });
   },
-  baseApi(data, type) {
+  baseApi(data, type, configParams = {}) {
     return request({
       url: `${base}/${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
     });
   },
   coreApi(data, type) {

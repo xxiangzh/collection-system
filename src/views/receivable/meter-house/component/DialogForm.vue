@@ -7,6 +7,7 @@
     :visible.sync="dialogVisible"
     :width="!isSubMeter ? '450px' : '1000px'"
   >
+    <ApproveAlert code="HOUSE_METER_READING_UPDATE"></ApproveAlert>
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="form"
@@ -19,6 +20,7 @@
       @handleEvent="handleEvent"
       v-loading="isLoading"
       :validate-on-rule-change="false"
+      :disabled="disabled"
     >
       <template v-slot:form-meterList>
         <elm-table
@@ -31,7 +33,7 @@
         />
       </template>
     </elm-form>
-    <span slot="footer">
+    <span slot="footer" v-if="!disabled">
       <el-button type="primary" @click="handleClick('save')" :disabled="isLoading" v-preventReClick>确定</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
@@ -176,6 +178,9 @@
       isSubMeter() {
         // 是否分表
         return this.form.meterList.length > 0;
+      },
+      disabled() {
+        return this.updateRow?.detail;
       },
     },
     async created() {
@@ -489,7 +494,13 @@
                       isOverCost(
                         overCostNum,
                         costWarnThreshold,
-                        () => this.updateData({ params: { dataItemList: paramsList } }),
+                        () =>
+                          this.updateData({
+                            params: { dataItemList: paramsList },
+                            configParams: {
+                              approveCode: 'HOUSE_METER_READING_UPDATE',
+                            },
+                          }),
                         !this.isSubMeter
                       );
                       break;
