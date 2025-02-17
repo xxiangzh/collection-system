@@ -55,6 +55,7 @@
               },
               el: {
                 filterable: true,
+                clearable: true,
               },
             },
             {
@@ -78,6 +79,16 @@
               },
               el: {
                 filterable: true,
+                clearable: true,
+              },
+            },
+            {
+              label: '分摊方案名称',
+              value: 'shareRuleName',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
               },
             },
           ],
