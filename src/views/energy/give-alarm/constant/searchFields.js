@@ -27,6 +27,14 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '仪表号',
+    value: 'meterNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '仪表位置',
     value: 'location',
     type: 'input',
