@@ -8,6 +8,15 @@
     :width="dialogWidth"
     top="30px"
   >
+    <template slot="title">
+      <span class="el-dialog__title">{{ dialogData.title }}</span>
+      <el-tooltip v-if="dialogData.tooltip" class="item" effect="light" placement="top">
+        <div slot="content" style="max-width: 412px; color: #333; line-height: 20px; font-size: 13px">
+          {{ dialogData.tooltip }}
+        </div>
+        <i class="el-icon-question ml-10" style="color: #999999; font-size: 18px"></i>
+      </el-tooltip>
+    </template>
     <div style="display: flex">
       <div style="margin-right: 20px; width: 310px" v-if="!household">
         <elm-form
