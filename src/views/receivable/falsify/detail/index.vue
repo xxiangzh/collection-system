@@ -82,12 +82,27 @@
           feeList: [], // 收费项
           customerStatusList,
           buildingsList: [],
+          penalAmountIdentTypeList: [
+            {
+              value: 0,
+              label: '只显示为0的数据',
+            },
+            {
+              value: 1,
+              label: '只显示不为0的数据',
+            },
+            {
+              value: 2,
+              label: '显示所有数据',
+            },
+          ],
         },
         formData: {
           ref: null,
           data: {
             receivableMonthStartAndEnd: null,
             buildingIdList: [],
+            penalAmountIdent: 1,
           },
           rules: {},
           btnList: [
