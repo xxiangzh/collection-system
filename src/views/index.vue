@@ -12,7 +12,7 @@
 
 <script>
   import { mapState } from 'vuex';
-  import jsonp from 'fetch-jsonp';
+  // import jsonp from 'fetch-jsonp';
   import bgImg from '@/assets/index.png';
   import { DOMAIN_NAME } from './report/basic/constant/list.jsx';
   import Api from './report/basic/service/api';
@@ -56,15 +56,19 @@
             // employeeNo: '21091702',
             // systemUserPwd: '7t1eubir',
           };
-          const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
-          const res = await jsonp(url, {
-            timeout: 3000,
-          });
-          const { status, errorMsg, accessToken } = await res.json();
-          if (status === 'fail') {
-            return this.$message.error(errorMsg);
+          // const url = `${DOMAIN_NAME}/webroot/decision/login/cross/domain?fine_username=${this.employeeData.employeeNo}&fine_password=${this.employeeData.systemUserPwd}&validity=-1`;
+          // const res = await jsonp(url, {
+          //   timeout: 3000,
+          // });
+          // const { status, errorMsg, accessToken } = await res.json();
+          // if (status === 'fail') {
+          //   return this.$message.error(errorMsg);
+          // }
+          // setFineToken(accessToken);
+
+          if (data.token) {
+            setFineToken(data.token);
           }
-          setFineToken(accessToken);
         } catch {
           this.$message.error('超时或服务器其他错误');
         }
