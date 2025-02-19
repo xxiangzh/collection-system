@@ -53,8 +53,19 @@ export const COLUMNS = [
     minWidth: '120px',
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return <ElmBadge status={['warning', 'success', 'error'][row.approvalResultStatus]} text={row.approvalResultStatusText} />;
+      return (
+        <ElmBadge
+          status={['warning', 'success', 'error', 'warning'][row.approvalResultStatus]}
+          text={row.approvalResultStatusText}
+        />
+      );
     },
+  },
+  {
+    label: '审核状态说明',
+    prop: 'approvalResultMessage',
+    minWidth: '110px',
+    showOverflowTooltip: true,
   },
   {
     label: '发起人',

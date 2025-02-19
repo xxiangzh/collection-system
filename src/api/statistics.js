@@ -61,7 +61,7 @@ export default {
     });
   },
   checkStatistics(data) {
-    if (!data.objectTypeCode) return false;
+    if (!data.objectTypeCode) return Promise.resolve();
     return request({
       url: `${review}/item/chargeBuzStatistics`,
       method: 'post',
