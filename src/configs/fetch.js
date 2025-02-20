@@ -98,6 +98,8 @@ server.interceptors.request.use(
     };
     if (config.url?.includes(phpApi)) {
       config.baseURL = baseUrlPHPApi();
+    } else {
+      config.headers.vtag = import.meta.env.VITE_VTAG || 'a';
     }
     const projectId = config.headers?.projectId ?? useProject().projectId;
     if (projectId && !['undefined', 'null'].includes(projectId)) {
