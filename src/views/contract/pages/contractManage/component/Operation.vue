@@ -8,7 +8,8 @@
         :name="contractStatus"
       >
         <div slot="label">
-          {{ contractStatusText }}<span class="tabTotalCount" v-if="contractStatus === 'RENEWING'">{{ total }}</span>
+          {{ contractStatusText
+          }}<span class="tabTotalCount" v-if="contractStatus === 'RENEWING' || contractStatus === 'NOSUBMIT'">{{ total }}</span>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -72,7 +73,11 @@
     },
     computed: {
       ...mapState({
-        statistData: (state) => state.statistics.statistData,
+        statistData: (state) =>
+          state.statistics.statistData.sort((a, b) => {
+            const arr = ['RENEWING', 'NOSUBMIT', 'NEW', 'RENEW', 'MODIFIED', 'TERMINATED', 'EXPIRED', 'ALL'];
+            return arr.indexOf(a.contractStatus) > arr.indexOf(b.contractStatus) ? 1 : -1;
+          }),
       }),
       keywords: {
         get() {
