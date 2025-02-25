@@ -387,8 +387,8 @@
               try {
                 const tagsVm = document.querySelector('.tags')?.__vue__;
                 if (tagsVm) {
-                  const { path, hash } = this.$route;
-                  tagsVm.tagsList = tagsVm.tagsList.filter((item) => (hash ? item.hash !== hash : item.path !== path));
+                  const { path } = this.$route;
+                  tagsVm.tagsList = tagsVm.tagsList.filter((item) => !item.hash?.includes(`#${path}`) && item.path !== path);
                 }
               } catch (error) {
                 console.log(error);
