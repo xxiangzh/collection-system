@@ -31,6 +31,7 @@
     activated() {
       if (this.isDeactivated) {
         this.$store.dispatch(`table/getTableData`);
+        this.$store.dispatch(`statistics/getStatisticData`);
         this.isDeactivated = false;
       }
     },

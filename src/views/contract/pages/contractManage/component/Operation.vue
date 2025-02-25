@@ -74,10 +74,10 @@
     computed: {
       ...mapState({
         statistData: (state) =>
-          state.statistics.statistData.sort((a, b) => {
+          state.statistics.statistData?.sort?.((a, b) => {
             const arr = ['RENEWING', 'NOSUBMIT', 'NEW', 'RENEW', 'MODIFIED', 'TERMINATED', 'EXPIRED', 'ALL'];
             return arr.indexOf(a.contractStatus) > arr.indexOf(b.contractStatus) ? 1 : -1;
-          }),
+          }) ?? [],
       }),
       keywords: {
         get() {

@@ -384,6 +384,15 @@
           CommonApi.baseApi(params, typeName, configParams)
             .then(({ data }) => {
               this.$message.success(megStr);
+              try {
+                const tagsVm = document.querySelector('.tags')?.__vue__;
+                if (tagsVm) {
+                  const { path, hash } = this.$route;
+                  tagsVm.tagsList = tagsVm.tagsList.filter((item) => (hash ? item.hash !== hash : item.path !== path));
+                }
+              } catch (error) {
+                console.log(error);
+              }
               this.$router.replace(
                 `${this.$route.meta.activeMenu}/detail/detail/${data ? data : formValue.contractId}?timestamp=${Date.now()}`
               );
