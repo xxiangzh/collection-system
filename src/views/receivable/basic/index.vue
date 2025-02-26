@@ -167,6 +167,7 @@
               },
               show: true,
               title: '批量反冲',
+              tooltip: '系统仅支持对当月未收款的应收数据进行反冲',
             };
             break;
           case 'batchGenRec': // 批量生成应收

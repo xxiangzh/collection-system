@@ -62,6 +62,11 @@ export const COLUMNS = [
     prop: 'receivableMonth',
   },
   {
+    label: '分摊方案名称',
+    prop: 'shareRuleName',
+    minWidth: 110,
+  },
+  {
     label: '抄表来源',
     prop: 'readingSourceText',
   },

@@ -542,7 +542,7 @@
       // 每行保存
       async saveRow(row) {
         if (!row.productId) return this.$message.error('请选择收费项');
-        if (row.magnification === 0 || row.magnification === '0') return this.$message.error('倍率不能为0');
+        if (row.isEnergy && (row.magnification === 0 || row.magnification === '0')) return this.$message.error('倍率不能为0');
         // 新增（批量） : 编辑（单条）
         const pList = row.editStatus ? this.tableData.filter((i) => i.editStatus) : [row];
         try {

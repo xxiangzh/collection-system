@@ -108,4 +108,18 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '实际应缴金额',
+    value: 'penalAmountIdent',
+    type: 'select',
+    list: 'penalAmountIdentTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: false,
+    },
+  },
 ];

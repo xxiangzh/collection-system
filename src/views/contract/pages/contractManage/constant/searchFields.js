@@ -15,17 +15,17 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
-  {
-    label: '合同状态',
-    value: 'contractStatus',
-    type: 'select',
-    list: 'contractStatusList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-  },
+  // {
+  //   label: '合同状态',
+  //   value: 'contractStatus',
+  //   type: 'select',
+  //   list: 'contractStatusList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  // },
   {
     label: '签订日期',
     value: 'agreeDate',

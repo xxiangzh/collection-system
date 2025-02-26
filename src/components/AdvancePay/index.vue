@@ -9,6 +9,15 @@
     top="40px"
     height="300px"
   >
+    <template slot="title">
+      <span class="el-dialog__title">收预收款</span>
+      <el-tooltip class="item" effect="light" placement="top">
+        <div slot="content" style="max-width: 412px; color: #333; line-height: 20px; font-size: 13px">
+          若收费项无欠费并且无预收，且关联信息已失效，则该收费项信息不展示，无法收预收款。
+        </div>
+        <i class="el-icon-question ml-10" style="color: #999999; font-size: 18px"></i>
+      </el-tooltip>
+    </template>
     <div class="mb-15 project">{{ form.projectName }}-{{ form.chargeObjectName || form.contractName }}</div>
     <el-form :model="ruleForm" label-width="85px" v-loading="isLoading">
       <el-collapse v-model="collapseActive" class="collapse" v-if="listData && listData.length">
