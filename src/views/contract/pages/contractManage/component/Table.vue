@@ -167,7 +167,9 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    disabled={
+                      !(row.checkStatus === 'NOAPPROVE' && (row.contractStatus === 'NEW' || row.contractStatus === 'NOSUBMIT'))
+                    }
                     on-click={() => this.downloadFee(row)}
                   >
                     下载费用清单模板
@@ -180,7 +182,12 @@
                     http-request={({ file }) => this.handleUpload(file, row)}
                     show-file-list={false}
                   >
-                    <el-button type="text" disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}>
+                    <el-button
+                      type="text"
+                      disabled={
+                        !(row.checkStatus === 'NOAPPROVE' && (row.contractStatus === 'NEW' || row.contractStatus === 'NOSUBMIT'))
+                      }
+                    >
                       初始化费用清单
                     </el-button>
                   </el-upload>
@@ -189,7 +196,9 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    disabled={
+                      !(row.checkStatus === 'NOAPPROVE' && (row.contractStatus === 'NEW' || row.contractStatus === 'NOSUBMIT'))
+                    }
                     on-click={() => this.detailRoute('update', row)}
                   >
                     修改
@@ -255,7 +264,9 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.checkStatus === 'NOAPPROVE' && row.contractStatus === 'NEW')}
+                    disabled={
+                      !(row.checkStatus === 'NOAPPROVE' && (row.contractStatus === 'NEW' || row.contractStatus === 'NOSUBMIT'))
+                    }
                     on-click={() => this.del(row)}
                   >
                     删除
