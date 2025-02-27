@@ -54,7 +54,7 @@
                   <el-button
                     type="text"
                     size="medium"
-                    disabled={!(row.approvalResultStatus === 0)}
+                    disabled={!(row.approvalResultStatus === 0 || row.approvalResultStatus === 3)}
                     on-click={() => this.$emit('action', 'audit', row)}
                   >
                     审核

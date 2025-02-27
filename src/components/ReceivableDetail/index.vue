@@ -10,6 +10,17 @@
       width="95%"
       top="30px"
     >
+      <template slot="title">
+        <span class="el-dialog__title">未收合计</span>
+        <el-tooltip class="item" effect="light" placement="top">
+          <div slot="content" style="max-width: 412px; color: #333; line-height: 20px; font-size: 13px">
+            1、若收费项无欠费，且收费项“无欠费收费项是否展示”配置为“否”，则收费项账单明细不展示。<br />
+            2、若收费项无欠费，且收费项关联信息状态为“已失效”，则收费项账单明细不展示；<br />
+            3、若某月份所有收费项明细均不展示，则该月应收信息不展示。
+          </div>
+          <i class="el-icon-question ml-10" style="color: #999999; font-size: 18px"></i>
+        </el-tooltip>
+      </template>
       <div v-loading="loading">
         <div class="project mb-15 flex-between">
           <div>{{ dialogData.data.projectName }}-{{ dialogData.data.chargeObjectName || dialogData.data.contractName }}</div>

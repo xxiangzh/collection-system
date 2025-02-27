@@ -202,6 +202,11 @@
     methods: {
       getSummaries,
       async feeSave() {
+        const loading = this.$loading({
+          lock: true,
+          text: '正在提交中...',
+          background: 'rgba(0, 0, 0, 0.5)',
+        });
         try {
           await Api.baseApi(
             {
@@ -218,10 +223,20 @@
             { approveCode: 'CONTRACT_SUBMIT' }
           );
           this.$message.success('提交成功');
+          try {
+            const tagsVm = document.querySelector('.tags')?.__vue__;
+            if (tagsVm) {
+              const { path } = this.$route;
+              tagsVm.tagsList = tagsVm.tagsList.filter((item) => !item.hash?.includes(`#${path}`) && item.path !== path);
+            }
+          } catch (error) {
+            console.log(error);
+          }
           this.$router.go(-1);
         } catch (error) {
           console.log(error);
         }
+        loading.close();
       },
       reset() {
         this.$set(this.formData.data, 'previews', deepClone(this.cloneData));

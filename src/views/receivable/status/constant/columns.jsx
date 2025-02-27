@@ -17,17 +17,19 @@ export default {
     {
       label: '应收月份',
       fixed: 'left',
-      render: (h, { row }) => <span>{ formatTime(row.receivableMonth, '{y}-{m}')}</span>,
+      render: (h, { row }) => <span>{formatTime(row.receivableMonth, '{y}-{m}')}</span>,
     },
     {
       label: '生成结果',
       minWidth: '190px',
       showOverflowTooltip: true,
-      render: (h, { row }) => <ElmBadge status={row.status ? 'success' : 'error'} text={row.status ? '生成成功' : '未生成'} />,
+      render: (h, { row }) => (
+        <ElmBadge status={row.status === -1 ? 'error' : row.status ? 'success' : 'warning'} text={row.statusText} />
+      ),
     },
     {
       label: '生成方式',
-      render: (h, { row }) => <span>{row.type === 1 ? '自动生成' : row.type === 2 ? '手动生成' : '未生成' }</span>,
+      render: (h, { row }) => <span>{row.typeText}</span>,
     },
     {
       label: '生成时间',

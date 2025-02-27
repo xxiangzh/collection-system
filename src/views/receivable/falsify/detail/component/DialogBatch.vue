@@ -12,10 +12,14 @@
     spaceMustParams
     :household="dialogData.type === 'household'"
     withPublicArea
+    dialogWidth="1333px"
   >
     <template #form>
-      <el-form-item label="费用类型" class="ml-20 flex-1">
+      <el-form-item label="费用类型" class="ml-20">
         <el-input :value="dialogData.data.feeTypeLabel" disabled style="width: 220px" />
+      </el-form-item>
+      <el-form-item label="实际应缴金额" class="ml-20" style="flex-grow: 1" label-width="auto">
+        <el-input value="只显示不为0的数据" disabled style="width: 220px" />
       </el-form-item>
       <el-divider class="form-divider" />
       <el-form-item label="调整比例">
@@ -136,11 +140,11 @@
         if (value?.publicAreaIdList?.length > 0) {
           value.spaceIdList = value.publicAreaIdList;
         }
-        this.query = value ? { ...value } : null; // 保存查询条件
+        this.query = value ? { ...value, penalAmountIdent: 1 } : null; // 保存查询条件
         if (value) {
           try {
             this.rightTable.loading = true;
-            const { data } = await Api.baseApi({ ...value, projectId: this.dialogData.data.projectId }, 'penalList', {
+            const { data } = await Api.baseApi({ ...this.query, projectId: this.dialogData.data.projectId }, 'penalList', {
               timeout: 10 * 60 * 1000,
             });
             this.rightTable.tableData = data.map((i) => {

@@ -131,7 +131,7 @@
     },
     computed: {
       disabled() {
-        return this.dialogData.data.approvalResultStatus !== 0;
+        return this.dialogData.data.approvalResultStatus !== 0 && this.dialogData.data.approvalResultStatus !== 3;
       },
     },
     created() {
