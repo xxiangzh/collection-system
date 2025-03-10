@@ -82,7 +82,9 @@
               return;
             }
             const { data } = await api.baseApi({ ids }, 'printLetters', { timeout: 0 });
-            window.open(data.url, '_blank');
+            data?.forEach((url) => {
+              window.open(url, '_blank');
+            });
             break;
           case 'exportAddress':
             const params = this.$refs.search.getFormData();
