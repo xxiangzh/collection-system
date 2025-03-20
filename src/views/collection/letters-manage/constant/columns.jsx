@@ -64,14 +64,15 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '欠费月数',
+    label: '基本费欠费月数',
     prop: 'debtMonthTotal',
     showOverflowTooltip: true,
+    minWidth: 120,
   },
   {
-    label: '最早欠费月份',
+    label: '基本费最早欠费月份',
     prop: 'debtEarliestMonth',
-    minWidth: 120,
+    minWidth: 150,
     showOverflowTooltip: true,
   },
   {
