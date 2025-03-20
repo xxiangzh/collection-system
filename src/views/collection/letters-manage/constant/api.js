@@ -14,6 +14,8 @@ const urls = {
   fileSaveRecord: `${idc}/urge/file/saveRecord`,
   fileListByProject: `${idc}/urge/file/listByProject`,
   getUrl: `${idc}/urge/collectionLetter/getUrl`,
+  uploadEvidenceList: `${idc}/urge/collectionLetter/pageForUploadEvidence`,
+  uploadEvidenceStatis: `${idc}/urge/collectionLetter/pageForUploadEvidenceStatis`,
 };
 
 export default {

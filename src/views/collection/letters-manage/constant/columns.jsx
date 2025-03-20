@@ -150,25 +150,67 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '附件',
-    minWidth: 100,
+    label: '函件照片',
+    minWidth: 90,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      return row.commentFileS && row.commentFileS.length > 0 && <el-dropdown trigger="click">
-        <span class="el-dropdown-link">
-          <el-button type="text">更多附件</el-button>
-          <i class="el-icon-arrow-down el-icon--right" />
-        </span>
-        <el-dropdown-menu slot="dropdown">
-          {row.commentFileS.map(item => 
-            <el-dropdown-item style="color: #2D73DA">
-              <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>{item.attachFileName}</a>
-            </el-dropdown-item>
+      const files =  row.commentFileS?.filter(item => item.attachType === 'LETTER_EVIDENCE')
+      return files.length > 0 && 
+        <div style="color: #2D73DA">
+          {files.map(item => 
+            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
           )}
-        </el-dropdown-menu>
-      </el-dropdown>;
+        </div>
     },
   },
+  {
+    label: '面单照片',
+    minWidth: 90,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      const files =  row.commentFileS?.filter(item => item.attachType === 'WAYBILL_EVIDENCE')
+      return files.length > 0 && 
+        <div style="color: #2D73DA">
+          {files.map(item => 
+            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
+          )}
+        </div>
+    },
+  },
+  {
+    label: '运单截图',
+    minWidth: 90,
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      const files =  row.commentFileS?.filter(item => item.attachType === 'TRACE_EVIDENCE')
+      return files.length > 0 && 
+        <div style="color: #2D73DA">
+          {files.map(item => 
+            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
+          )}
+        </div>
+    },
+  },
+  // {
+  //   label: '附件',
+  //   minWidth: 100,
+  //   showOverflowTooltip: true,
+  //   render: (h, { row }) => {
+  //     return row.commentFileS && row.commentFileS.length > 0 && <el-dropdown trigger="click">
+  //       <span class="el-dropdown-link">
+  //         <el-button type="text">更多附件</el-button>
+  //         <i class="el-icon-arrow-down el-icon--right" />
+  //       </span>
+  //       <el-dropdown-menu slot="dropdown">
+  //         {row.commentFileS.map(item => 
+  //           <el-dropdown-item style="color: #2D73DA">
+  //             <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>{item.attachFileName}</a>
+  //           </el-dropdown-item>
+  //         )}
+  //       </el-dropdown-menu>
+  //     </el-dropdown>;
+  //   },
+  // },
   {
     label: '确认结果',
     minWidth: 120,

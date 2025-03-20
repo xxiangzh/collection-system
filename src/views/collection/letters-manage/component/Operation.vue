@@ -13,18 +13,19 @@
           },
           permission: 'BATCH_PRINT_LETTER',
           group: 'batchPrint',
+          disabled: selectColumns.length === 0,
         },
-        { name: '批量上传', click: () => handleAction('batchUpload'), permission: 'BATCH_UPLOAD', position: 'right' },
+        { name: '批量上传附件证据', click: () => handleAction('batchUpload'), permission: 'BATCH_UPLOAD' },
         { name: '导出', click: () => exportFile(), permission: 'EXPORT', group: 'export' },
-        { name: '收寄件地址', click: () => handleAction('exportAddress'), permission: 'EXPORT_ADDRESS' },
-        { name: 'EMS下单', click: () => handleAction('createOrder'), permission: 'CREATE_ORDER' },
-        { name: '查询面单', click: () => handleAction('queryWaybill'), permission: 'QUERY_WAYBILL' },
-        {
-          name: '批量打印面单',
-          click: () => handleAction('printWaybill'),
-          permission: 'BATCH_PRINT_WAYBILL',
-          group: 'batchPrint',
-        },
+        { name: '导出收寄件人信息', click: () => handleAction('exportAddress'), permission: 'EXPORT_ADDRESS' },
+        // { name: 'EMS下单', click: () => handleAction('createOrder'), permission: 'CREATE_ORDER' },
+        // { name: '查询面单', click: () => handleAction('queryWaybill'), permission: 'QUERY_WAYBILL' },
+        // {
+        //   name: '批量打印面单',
+        //   click: () => handleAction('printWaybill'),
+        //   permission: 'BATCH_PRINT_WAYBILL',
+        //   group: 'batchPrint',
+        // },
       ]"
     >
     </elm-buttons>
@@ -48,6 +49,12 @@
   import { mapActions } from 'vuex';
 
   export default {
+    props: {
+      selectColumns: {
+        type: Array,
+        default: () => [],
+      },
+    },
     methods: {
       ...mapActions('upload', ['exportFile']),
       // 处理按钮的事件

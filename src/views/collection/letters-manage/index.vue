@@ -2,11 +2,17 @@
   <div>
     <search-form ref="search" />
     <div class="table-content">
-      <page-operation @action="handleTable" />
+      <page-operation @action="handleTable" :selectColumns="selectColumns" />
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
     <dialog-file v-if="dialogUpload" v-model="dialogUpload" :update-row="uData" @input="refreshTable"></dialog-file>
+    <dialog-batch-file
+      v-if="dialogBatchUpload"
+      v-model="dialogBatchUpload"
+      :update-row="uData"
+      @input="refreshTable"
+    ></dialog-batch-file>
     <no-edit-table
       v-if="dialogWaybillStatusData.show"
       v-model="dialogWaybillStatusData.show"
@@ -22,6 +28,7 @@
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogFile from './component/DialogFile.vue';
+  import DialogBatchFile from './component/DialogBatchFile.vue';
   import NoEditTable from '@/components/NoEditTable/index.vue';
   import api from './constant/api';
   import { COLUMNS_WAYBILL_STATUS } from './constant/columns.jsx';
@@ -34,11 +41,13 @@
       DialogForm,
       DialogFile,
       NoEditTable,
+      DialogBatchFile,
     },
     data() {
       return {
         dialogShow: false,
         dialogUpload: false,
+        dialogBatchUpload: false,
         dialogWaybillStatusData: {
           show: false,
           data: {},
@@ -70,8 +79,8 @@
             this.dialogUpload = true;
             break;
           case 'batchUpload':
-            this.uData = { id: 0, source: 'batchUpload' };
-            this.dialogUpload = true;
+            this.uData = {};
+            this.dialogBatchUpload = true;
             break;
           case 'select':
             this.selectColumns = row;
@@ -144,6 +153,7 @@
       },
       refreshTable({ value, refresh }) {
         this.dialogUpload = value;
+        this.dialogBatchUpload = value;
         if (refresh) {
           this.getTableData();
         }

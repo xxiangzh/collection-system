@@ -54,7 +54,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 230,
+            width: 200,
             prop: 'name',
             fixed: 'right',
             render: (h, { row }) => {
@@ -69,16 +69,16 @@
                     运单号
                   </el-button>
                 ),
-                upload: (
-                  <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
-                    上传附件
-                  </el-button>
-                ),
-                trackWaybill: (
-                  <el-button type="text" on-click={() => this.$emit('action', 'trackWaybill', row)}>
-                    查询运单状态
-                  </el-button>
-                ),
+                // upload: (
+                //   <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
+                //     上传附件
+                //   </el-button>
+                // ),
+                // trackWaybill: (
+                //   <el-button type="text" on-click={() => this.$emit('action', 'trackWaybill', row)}>
+                //     查询运单状态
+                //   </el-button>
+                // ),
                 generate: (
                   <el-button type="text" on-click={() => this.$emit('action', 'generate', row)}>
                     生成律师函

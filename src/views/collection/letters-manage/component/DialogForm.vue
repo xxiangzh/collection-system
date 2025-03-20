@@ -89,9 +89,9 @@
               required: true,
               type: 'slot',
             },
-            receiverAddress: {
+            receiverDetailAddress: {
               label: '详细地址',
-              value: 'receiverAddress',
+              value: 'receiverDetailAddress',
               type: 'input',
               required: true,
             },
@@ -140,12 +140,12 @@
               if (valid) {
                 this.disableSubmit = true;
                 try {
-                  const { id, emsRecordId, receiverAddress, waybillNo, comment, region } = this.formData.data;
+                  const { id, emsRecordId, receiverDetailAddress, waybillNo, comment, region } = this.formData.data;
                   await this.updateData({
                     params: {
                       id,
                       emsRecordId,
-                      receiverAddress,
+                      receiverDetailAddress,
                       waybillNo,
                       comment,
                       province: region?.[0],
