@@ -4,7 +4,8 @@ export const COLUMNS = [
   {
     type: 'selection',
     width: '48px',
-    fixed: 'left'
+    fixed: 'left',
+    reserveSelection: true,
   },
   {
     label: '物业项目',

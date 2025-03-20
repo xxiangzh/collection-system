@@ -1,7 +1,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { idc } = service;
+const { idc, config } = service;
 
 const urls = {
   upload: `${idc}/urge/collectionLetter/upload/attach`,
@@ -16,6 +16,8 @@ const urls = {
   getUrl: `${idc}/urge/collectionLetter/getUrl`,
   uploadEvidenceList: `${idc}/urge/collectionLetter/pageForUploadEvidence`,
   uploadEvidenceStatis: `${idc}/urge/collectionLetter/pageForUploadEvidenceStatis`,
+  tenement: `${config}/config/adminArea/treeAll`,
+  uploadAndCheckAttach: '/urge/collectionLetter/uploadAndCheckAttach',
 };
 
 export default {
@@ -24,6 +26,16 @@ export default {
       url: `${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
+    });
+  },
+  upload(data, type, configParams = {}) {
+    return request({
+      url: `${urls[type]}`,
+      method: 'post',
+      data,
+      dataType: 'formData',
+      responseType: 'json',
       ...configParams,
     });
   },

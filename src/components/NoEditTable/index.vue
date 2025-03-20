@@ -25,6 +25,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :max-height="dialogData.maxHeight"
     />
   </el-dialog>
 </template>
@@ -74,6 +75,14 @@
       async getTableList() {
         try {
           this.isLoading = true;
+          if (this.dialogData.useData) {
+            this.tableData = this.dialogData.useData.slice(
+              (this.params.pageNo - 1) * this.params.pageSize,
+              this.params.pageNo * this.params.pageSize
+            );
+            this.total = this.dialogData.useData.length;
+            return;
+          }
           const logsData = await this.getlogsData({
             params: { ...this.params, ...this.combineData.params },
             typeName: this.combineData.typeName,

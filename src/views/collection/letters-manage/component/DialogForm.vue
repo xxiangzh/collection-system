@@ -17,7 +17,20 @@
       label-width="80px"
     >
       <template v-slot:form-region>
-        <elm-cascader v-model="formData.data.region" />
+        <el-cascader
+          ref="cascader"
+          v-model="formData.data.region"
+          :options="listTypeInfo.areaData"
+          :props="{
+            label: 'name',
+            value: 'code',
+            checkStrictly: true,
+            children: 'subAdminAreas',
+          }"
+          clearable
+          filterable
+          popper-class="popper-class"
+        ></el-cascader>
       </template>
     </elm-form>
     <template v-slot:footer>
@@ -29,13 +42,10 @@
 
 <script>
   import { mapActions } from 'vuex';
-  import ElmCascader from '@/components/Elm-cascader/index.vue';
+  import api from '../constant/api';
 
   export default {
     name: 'DialogForm',
-    components: {
-      ElmCascader,
-    },
     props: {
       updateRow: {
         type: Object,
@@ -49,6 +59,7 @@
         disableSubmit: false,
         listTypeInfo: {
           list: [],
+          areaData: [],
         },
         formData: {
           ref: null,
@@ -115,7 +126,7 @@
         },
       };
     },
-    created() {
+    async created() {
       const keys = Object.keys(this.formData.fieldList);
       if (this.updateRow.source === 'edit') {
         keys.forEach((key) => {
@@ -127,9 +138,12 @@
         });
       }
       const { province, city, area, remark } = this.updateRow;
-      this.formData.data = { ...this.updateRow, comment: remark, region: [province, city, area] };
+      this.formData.data = { ...this.updateRow, comment: remark, region: [province, city, area].filter((item) => item !== '') };
+      const { data } = await api.baseApi({}, 'tenement');
+      this.listTypeInfo.areaData = data;
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       ...mapActions('updates', ['updateData']),
 
       // 处理表单点击事件
@@ -152,6 +166,7 @@
                       city: region?.[1],
                       area: region?.[2],
                       type: this.updateRow.source,
+                      receiverProvinceCityArea: this.$refs.cascader?.getCheckedNodes()[0]?.pathLabels.join('') || '',
                     },
                   });
                   this.$emit('input', false);
@@ -172,3 +187,9 @@
     },
   };
 </script>
+<style>
+  .popper-class .el-cascader-panel {
+    max-height: 50vh !important;
+    overflow: auto;
+  }
+</style>

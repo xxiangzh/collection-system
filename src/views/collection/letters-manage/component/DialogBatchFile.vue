@@ -5,44 +5,70 @@
     class="normal-dialog"
     :visible.sync="dialogVisible"
     width="1150px"
-    @close="handleClick('cancel')"
+    @close="$emit('input', false)"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+    :before-close="beforeClose"
   >
     <elm-form
-      v-loading="disableSubmit"
-      element-loading-text="保存中..."
-      element-loading-background="rgba(255, 255, 255, 0.6)"
       :ref-obj.sync="formData.ref"
       :data="formData.data"
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
+      inline
       @handleEvent="handleEvent"
       label-width="80px"
     >
     </elm-form>
     <div v-show="formData.data.ruleId">
       <div class="upload-container">
-        <el-tabs v-model="formData.data.type" type="card">
+        <el-tabs v-model="formData.data.type" type="card" :before-leave="beforeLeave" @tab-click="getTableData">
           <el-tab-pane v-for="(item, index) in listTypeInfo.typeList" :name="item.value" :key="item.value">
             <template #label>
               <div class="tab">
-                <div class="tab-label"
-                  ><span>{{ index + 1 }}</span
-                  >上传{{ item.label }}</div
-                >
+                <div class="tab-label" :tab-index="index + 1">上传{{ item.label }}</div>
                 <div class="tab-desc">{{ item.desc }}</div>
               </div>
             </template>
           </el-tab-pane>
         </el-tabs>
-        <UploadFile
-          accept=".png, .jpeg, .jpg"
-          :acceptList="['image/jpeg', 'image/jpg', 'image/png']"
-          acceptListMessage="仅支持上传jpg/jpeg/png类型的文件,最多上传500个,单个文件大小10M以内"
-          :showBtnTip="true"
-        >
-          <el-button size="small" type="primary">批量上传</el-button>
-        </UploadFile>
+        <el-form label-width="80px">
+          <el-form-item label="证据上传" required>
+            <UploadFile
+              ref="uploadFile"
+              accept=".png, .jpeg, .jpg"
+              :acceptList="['image/jpeg', 'image/jpg', 'image/png']"
+              acceptListMessage="仅支持上传jpg/jpeg/png类型的文件,最多上传500个,单个文件大小10M以内"
+              :showBtnTip="true"
+              :autoUpload="false"
+              :showFileList="false"
+              :maxSize="10"
+              multiple
+              :limit="500"
+              @getFileList="getFileList"
+              :disabled="isUploading"
+            >
+              <el-button size="small" type="primary" :disabled="isUploading">批量上传</el-button>
+            </UploadFile>
+            <div v-if="uploadInfo.total">
+              <el-progress
+                :percentage="uploadInfo.percentage"
+                color="#26BDB7"
+                :status="uploadInfo.percentage === 100 ? 'success' : undefined"
+                style="width: 300px; margin: 5px 0"
+              ></el-progress>
+              <div>
+                上传中，已完成 <span style="color: #26bdb7">{{ uploadInfo.compelete }}</span
+                >/<span>{{ uploadInfo.total }}</span
+                >，识别成功<span style="color: #26bdb7">{{ uploadInfo.success }}</span
+                >个文件，识别失败<span style="color: #f55021">{{ uploadInfo.fail }}</span
+                >个文件
+                <el-button v-if="uploadInfo.fail" type="primary" plain size="mini" @click="showLog">查看失败原因</el-button>
+              </div>
+            </div>
+          </el-form-item>
+        </el-form>
       </div>
       <div class="table-header">
         <p class="statis">
@@ -53,7 +79,13 @@
             >张</span
           >
         </p>
-        <el-select v-model="formData.data.uploadFlag" :placeholder="`${typeText}上传状态`" @change="getTableData">
+        <el-select
+          v-model="formData.data.uploadFlag"
+          clearable
+          :placeholder="`${typeText}上传状态`"
+          @change="getTableData"
+          style="width: 160px"
+        >
           <el-option v-for="item in listTypeInfo.uploadStatusList" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </div>
@@ -70,6 +102,7 @@
         @pageChange="getTableData"
       />
     </div>
+    <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
   </el-dialog>
 </template>
 
@@ -80,6 +113,7 @@
   import ElmBadge from '@/components/Elm-badge/index.vue';
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
+  import { debounce } from '@/utils/util.js';
 
   export default {
     name: 'DialogBatchFile',
@@ -93,34 +127,55 @@
       },
     },
     computed: {
-      // 是否物业费抵扣
       typeText() {
         return this.listTypeInfo.typeList.find((item) => item.value === this.formData.data.type).label;
       },
+      uploadInfo() {
+        const fileList = this.files[this.formData.data.type];
+        let success = 0;
+        let fail = 0;
+        let total = 0;
+        fileList.forEach((file) => {
+          if (file.status === 'success') {
+            success += 1;
+          }
+          if (file.status === 'fail') {
+            fail += 1;
+          }
+          total += 1;
+        });
+        const compelete = success + fail;
+        return {
+          success,
+          fail,
+          compelete,
+          total,
+          percentage: total > 0 ? Math.floor((compelete / total) * 100) : 0,
+        };
+      },
     },
     data() {
+      const typeList = [
+        {
+          label: '函件照片',
+          value: 'LETTER_EVIDENCE',
+          desc: '请上传盖章后的函件照片',
+        },
+        {
+          label: '面单照片',
+          value: 'WAYBILL_EVIDENCE',
+          desc: '请上传完成函件照片后再操作',
+        },
+        {
+          label: '运单截图',
+          value: 'TRACE_EVIDENCE',
+          desc: '请上传完成面单照片后再操作',
+        },
+      ];
       return {
         dialogVisible: true,
-        // 禁止重复提交
-        disableSubmit: false,
         listTypeInfo: {
-          typeList: [
-            {
-              label: '函件照片',
-              value: 'LETTER_EVIDENCE',
-              desc: '请上传盖章后的函件照片',
-            },
-            {
-              label: '面单照片',
-              value: 'WAYBILL_EVIDENCE',
-              desc: '请上传完成函件照片后再操作',
-            },
-            {
-              label: '运单截图',
-              value: 'TRACE_EVIDENCE',
-              desc: '请上传完成面单照片后再操作',
-            },
-          ],
+          typeList,
           collectionRuleList: [],
           uploadStatusList: [
             {
@@ -133,10 +188,15 @@
             },
           ],
         },
+        files: typeList.reduce((res, item) => {
+          res[item.value] = [];
+          return res;
+        }, {}),
+        isUploading: false,
         formData: {
           ref: null,
           data: {
-            type: 'LETTER_EVIDENCE',
+            type: typeList[0].value,
           },
           rules: {},
           fieldList: {
@@ -239,6 +299,7 @@
           },
         ],
         statisData: {},
+        dialogLogData: {},
       };
     },
     async created() {
@@ -277,6 +338,100 @@
           this.isLoading = false;
         }
       },
+      async beforeClose(done) {
+        await this.$confirm(`关闭页面后，已上传未识别成功的文件会自动清除`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          customClass: 'danger-msg',
+          center: true,
+        });
+        done();
+      },
+      beforeLeave() {
+        if (!1) {
+          return false;
+        }
+      },
+      getFileList: debounce(function (fileList) {
+        this.$refs.uploadFile?.$refs.uploadFile?.clearFiles();
+        this.files[this.formData.data.type].push(...fileList);
+        this.uploadFile();
+      }, 500),
+      async uploadFile() {
+        this.isUploading = true;
+        const array = [];
+        const fileList = this.files[this.formData.data.type].filter((file) => file.status === 'ready');
+        fileList.forEach((file) => {
+          const { raw } = file;
+          if (!['image/jpeg', 'image/jpg', 'image/png'].includes(raw.type)) {
+            file.status = 'fail';
+            file.errMsg = '文件格式不为jpg/jpeg/png';
+            return;
+          }
+          const isLimit = raw.size / 1024 / 1024 <= 10;
+          if (!isLimit) {
+            file.status = 'fail';
+            file.errMsg = '文件大于10M';
+            return;
+          }
+          array.push(file);
+        });
+        // 十个十个传
+        const l = 10;
+        for (let i = 0; i < array.length / l; i++) {
+          const files = array.slice(i * l, i * l + l);
+          const formData = new FormData();
+          files.forEach((file) => {
+            formData.append('files', file.raw);
+          });
+          const params = { ...this.formData.data, ...this.params };
+          Object.keys(params).forEach((key) => {
+            formData.append(key, params[key]);
+          });
+          // eslint-disable-next-line no-await-in-loop
+          await api.upload(formData, 'uploadAndCheckAttach').catch((error) => {
+            console.log(error);
+            files.forEach((file) => {
+              file.status = 'fail';
+              file.errMsg = error?.message || '请求失败';
+            });
+          });
+          // await new Promise((resolve) => {
+          //   setTimeout(() => {
+          //     files.forEach((file) => {
+          //       file.status = Math.random() > 0.5 ? 'success' : 'fail';
+          //     });
+          //     resolve();
+          //   }, 2000);
+          // });
+        }
+        this.getTableData();
+        this.isUploading = false;
+      },
+      showLog() {
+        this.dialogLogData = {
+          show: true,
+          params: {},
+          showPagination: true,
+          title: '上传失败原因',
+          columns: [
+            {
+              label: '文件名称',
+              prop: 'name',
+              showOverflowTooltip: true,
+            },
+            {
+              label: '失败原因',
+              prop: 'errMsg',
+              showOverflowTooltip: true,
+            },
+          ],
+          useData: this.files[this.formData.data.type]
+            .filter((file) => file.status === 'fail')
+            .map(({ name, errMsg }) => ({ name, errMsg })),
+          maxHeight: 600,
+        };
+      },
     },
   };
 </script>
@@ -285,12 +440,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 20px 0;
+    margin: 15px 0;
     .statis {
       .label {
         font-size: 16px;
         font-weight: bold;
         margin-right: 18px;
+        color: #333333;
       }
       .content {
         font-size: 13px;
@@ -298,6 +454,61 @@
         &.num {
           color: #2d73da;
         }
+      }
+    }
+  }
+  ::v-deep {
+    .el-tabs {
+      .el-tabs__item {
+        height: auto;
+        line-height: normal;
+        padding: 10px 0 12px 35px !important;
+        margin-right: 10px;
+        border-radius: 4px 4px 0px 0px;
+        width: 320px;
+        &:not(.is-active) {
+          border-top: 1px solid #fff;
+          border-left: 1px solid #fff;
+          border-right: 1px solid #fff;
+          border-bottom-color: #ddd;
+          background: #f8f8f8;
+        }
+        &.is-active {
+          border-top: 1px solid #ddd;
+          border-left: 1px solid #ddd;
+          border-right: 1px solid #ddd;
+        }
+
+        .tab-label {
+          font-weight: 600;
+          font-size: 16px;
+          color: #333333;
+          position: relative;
+          &::before {
+            content: attr(tab-index);
+            display: block;
+            width: 16px;
+            height: 16px;
+            background: #2d73da;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            color: #fff;
+            font-size: 12px;
+            position: absolute;
+            right: 100%;
+            margin: 2px 3px 0 0;
+            font-weight: 400;
+          }
+        }
+        .tab-desc {
+          font-size: 12px;
+          color: #9da1aa;
+          margin-top: 8px;
+        }
+      }
+      .el-tabs__nav {
+        border: none;
       }
     }
   }

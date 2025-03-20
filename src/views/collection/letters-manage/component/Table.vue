@@ -19,6 +19,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="true"
+      row-key="id"
       @pageChange="getTableData"
       @selection-change="handleSelectRow"
     />
