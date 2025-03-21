@@ -511,7 +511,7 @@
     }
   }
   ::v-deep {
-    .el-tabs {
+    .upload-container .el-tabs {
       .el-tabs__item {
         height: auto;
         line-height: normal;

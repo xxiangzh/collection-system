@@ -93,6 +93,11 @@
         ],
       };
     },
+    watch: {
+      tableData() {
+        this.$emit('action', 'select', []);
+      },
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       handleSelectRow(selection) {
