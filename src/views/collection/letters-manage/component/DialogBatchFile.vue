@@ -21,6 +21,7 @@
       label-width="80px"
     >
     </elm-form>
+    <div v-if="!formData.data.ruleId" style="height: 314px"></div>
     <div v-show="formData.data.ruleId">
       <div class="upload-container">
         <el-tabs v-model="formData.data.type" type="card" :before-leave="beforeLeave">
@@ -49,7 +50,9 @@
               @getFileList="getFileList"
               :disabled="isUploading"
             >
-              <el-button size="small" type="primary" :disabled="isUploading">批量上传</el-button>
+              <el-button :loading="isUploading" size="small" type="primary" :disabled="isUploading">{{
+                isUploading ? '上传中' : '批量上传'
+              }}</el-button>
             </UploadFile>
             <div v-if="uploadInfo.total">
               <el-progress
@@ -318,6 +321,7 @@
           case 'ruleId':
             if (val) {
               this.getTableData();
+              this.files = this.$options.data().files;
             }
             break;
           default:
@@ -420,6 +424,7 @@
           } = await api
             .upload(formData, 'uploadAndCheckAttach', {
               timeout: 5 * 60 * 1000,
+              noShowErrorMes: true,
             })
             .catch((error) => {
               console.log(error);
