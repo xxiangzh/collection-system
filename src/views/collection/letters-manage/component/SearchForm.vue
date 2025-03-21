@@ -4,6 +4,7 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    @reset="handleEvent('reset')"
   >
     <template v-slot:form-imgFlag>
       <el-select
@@ -229,8 +230,16 @@
           case 'imgSelect':
             const keys = ['letterImgFlag', 'waybillImgFlag', 'traceImgFlag'];
             keys.forEach((key) => {
-              this.$set(this.formData.data, key, this.imgSelects.includes(key));
+              this.$set(
+                this.formData.data,
+                key,
+                this.imgSelects.includes('none') ? false : this.imgSelects.includes(key) ? true : undefined
+              );
             });
+            break;
+          case 'reset':
+            this.imgSelects = [];
+            this.handleEvent('imgSelect');
             break;
           default:
             break;

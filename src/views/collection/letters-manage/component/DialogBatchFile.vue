@@ -74,8 +74,8 @@
         <p class="statis">
           <span class="label">证据列表</span>
           <span class="content"
-            >未上传{{ typeText }}:<span class="num">{{ statisData.falseFlag }}</span
-            >张，已上传{{ typeText }}:<span class="num">{{ statisData.trueFlag }}</span
+            >未上传{{ typeText }}:<span class="num">{{ statisData.falseFlag || 0 }}</span
+            >张，已上传{{ typeText }}:<span class="num">{{ statisData.trueFlag || 0 }}</span
             >张</span
           >
         </p>
@@ -107,6 +107,7 @@
 </template>
 
 <script lang="jsx">
+  import Compressor from 'compressorjs';
   import { mapActions } from 'vuex';
   import UploadFile from '@/components/UploadFile/index.vue';
   import api from '../constant/api';
@@ -384,9 +385,31 @@
           if (!this.dialogVisible) return;
           const files = array.slice(i * l, i * l + l);
           const formData = new FormData();
-          files.forEach((file) => {
-            formData.append('files', file.raw);
-          });
+
+          // eslint-disable-next-line no-await-in-loop
+          await Promise.all(
+            files.map(
+              (file) =>
+                new Promise((resolve) => {
+                  const now = Date.now();
+                  // eslint-disable-next-line no-new
+                  new Compressor(file.raw, {
+                    quality: 0.6,
+                    success(result) {
+                      console.log(`压缩成功，耗时 ${Date.now() - now}ms`, file.raw, '->', result);
+                      file.raw = result;
+                      formData.append('files', result, result.name);
+                      resolve();
+                    },
+                    error(err) {
+                      console.log('压缩失败', err.message);
+                      formData.append('files', file.raw);
+                      resolve();
+                    },
+                  });
+                })
+            )
+          );
           const params = { ...this.formData.data, ...this.params };
           Object.keys(params).forEach((key) => {
             formData.append(key, params[key]);
@@ -394,12 +417,16 @@
           const {
             data: { failResultMsgList = [] },
             // eslint-disable-next-line no-await-in-loop
-          } = await api.upload(formData, 'uploadAndCheckAttach').catch((error) => {
-            console.log(error);
-            return {
-              data: { failResultMsgList: files.map(({ name }) => ({ fileName: name, msg: error?.message || '请求失败' })) },
-            };
-          });
+          } = await api
+            .upload(formData, 'uploadAndCheckAttach', {
+              timeout: 5 * 60 * 1000,
+            })
+            .catch((error) => {
+              console.log(error);
+              return {
+                data: { failResultMsgList: files.map(({ name }) => ({ fileName: name, msg: error?.message || '请求失败' })) },
+              };
+            });
           files.forEach((file) => {
             const failResult = failResultMsgList.find((item) => item.fileName === file.name);
             if (failResult) {
@@ -477,7 +504,7 @@
       .content {
         font-size: 13px;
         color: #666666;
-        &.num {
+        .num {
           color: #2d73da;
         }
       }
@@ -534,7 +561,7 @@
         }
       }
       .el-tabs__nav {
-        border: none;
+        border: none !important;
       }
     }
   }

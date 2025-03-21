@@ -1,4 +1,14 @@
+import Vue from 'vue';
+import ElImageViewer from 'element-ui/packages/image/src/image-viewer.vue';
 import ElmBadge from '@/components/Elm-badge/index.vue';
+
+function preview(e, list) {
+  e.preventDefault();
+  const vm = new (Vue.extend(ElImageViewer))({
+    propsData: { zIndex: 9999, urlList: list, onClose: () => vm.$destroy() },
+  });
+  vm.$mount();
+}
 
 export const COLUMNS = [
   {
@@ -12,21 +22,21 @@ export const COLUMNS = [
     prop: 'projectName',
     width: 140,
     showOverflowTooltip: true,
-    fixed: 'left'
+    fixed: 'left',
   },
   {
     label: '计费对象',
     prop: 'chargeObjectName',
     minWidth: 120,
     showOverflowTooltip: true,
-    fixed: 'left'
+    fixed: 'left',
   },
   {
     label: '客户名称',
     prop: 'customerName',
     minWidth: 120,
     showOverflowTooltip: true,
-    fixed: 'left'
+    fixed: 'left',
   },
   {
     label: '客户手机号',
@@ -104,7 +114,7 @@ export const COLUMNS = [
   },
   {
     label: '运单状态',
-    prop: 'waybillStatus'
+    prop: 'waybillStatus',
   },
   {
     label: '完成时间',
@@ -155,13 +165,23 @@ export const COLUMNS = [
     minWidth: 90,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      const files =  row.commentFileS?.filter(item => item.attachType === 'LETTER_EVIDENCE')
-      return files.length > 0 && 
-        <div style="color: #2D73DA">
-          {files.map(item => 
-            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
-          )}
-        </div>
+      const files = row.commentFileS?.filter((item) => item.attachType === 'LETTER_EVIDENCE');
+      return (
+        files.length > 0 && (
+          <div style="color: #2D73DA">
+            {files.map((item) => (
+              <a
+                href={item.attachFileUrl}
+                target="_blank"
+                style={{ display: 'block' }}
+                onClick={(e) => preview(e, [item.attachFileUrl])}
+              >
+                查看附件
+              </a>
+            ))}
+          </div>
+        )
+      );
     },
   },
   {
@@ -169,13 +189,23 @@ export const COLUMNS = [
     minWidth: 90,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      const files =  row.commentFileS?.filter(item => item.attachType === 'WAYBILL_EVIDENCE')
-      return files.length > 0 && 
-        <div style="color: #2D73DA">
-          {files.map(item => 
-            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
-          )}
-        </div>
+      const files = row.commentFileS?.filter((item) => item.attachType === 'WAYBILL_EVIDENCE');
+      return (
+        files.length > 0 && (
+          <div style="color: #2D73DA">
+            {files.map((item) => (
+              <a
+                href={item.attachFileUrl}
+                target="_blank"
+                style={{ display: 'block' }}
+                onClick={(e) => preview(e, [item.attachFileUrl])}
+              >
+                查看附件
+              </a>
+            ))}
+          </div>
+        )
+      );
     },
   },
   {
@@ -183,13 +213,23 @@ export const COLUMNS = [
     minWidth: 90,
     showOverflowTooltip: true,
     render: (h, { row }) => {
-      const files =  row.commentFileS?.filter(item => item.attachType === 'TRACE_EVIDENCE')
-      return files.length > 0 && 
-        <div style="color: #2D73DA">
-          {files.map(item => 
-            <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>查看附件</a>
-          )}
-        </div>
+      const files = row.commentFileS?.filter((item) => item.attachType === 'TRACE_EVIDENCE');
+      return (
+        files.length > 0 && (
+          <div style="color: #2D73DA">
+            {files.map((item) => (
+              <a
+                href={item.attachFileUrl}
+                target="_blank"
+                style={{ display: 'block' }}
+                onClick={(e) => preview(e, [item.attachFileUrl])}
+              >
+                查看附件
+              </a>
+            ))}
+          </div>
+        )
+      );
     },
   },
   // {
@@ -203,7 +243,7 @@ export const COLUMNS = [
   //         <i class="el-icon-arrow-down el-icon--right" />
   //       </span>
   //       <el-dropdown-menu slot="dropdown">
-  //         {row.commentFileS.map(item => 
+  //         {row.commentFileS.map(item =>
   //           <el-dropdown-item style="color: #2D73DA">
   //             <a href={item.attachFileUrl} target="_blank" style={{display: 'block'}}>{item.attachFileName}</a>
   //           </el-dropdown-item>
@@ -247,4 +287,4 @@ export const COLUMNS_WAYBILL_STATUS = [
     minWidth: 150,
     showOverflowTooltip: true,
   },
-]
+];
