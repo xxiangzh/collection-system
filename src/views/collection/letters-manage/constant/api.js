@@ -17,7 +17,7 @@ const urls = {
   uploadEvidenceList: `${idc}/urge/collectionLetter/pageForUploadEvidence`,
   uploadEvidenceStatis: `${idc}/urge/collectionLetter/pageForUploadEvidenceStatis`,
   tenement: `${config}/config/adminArea/treeAll`,
-  uploadAndCheckAttach: '/urge/collectionLetter/uploadAndCheckAttach',
+  uploadAndCheckAttach: `${idc}/urge/collectionLetter/uploadAndCheckAttach`,
 };
 
 export default {

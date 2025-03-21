@@ -23,7 +23,7 @@
     </elm-form>
     <div v-show="formData.data.ruleId">
       <div class="upload-container">
-        <el-tabs v-model="formData.data.type" type="card" :before-leave="beforeLeave" @tab-click="getTableData">
+        <el-tabs v-model="formData.data.type" type="card" :before-leave="beforeLeave">
           <el-tab-pane v-for="(item, index) in listTypeInfo.typeList" :name="item.value" :key="item.value">
             <template #label>
               <div class="tab">
@@ -348,9 +348,11 @@
         done();
       },
       beforeLeave() {
-        if (!1) {
+        if (this.isUploading) {
+          this.$message.warning('请上传完后再操作');
           return false;
         }
+        this.$nextTick(this.getTableData);
       },
       getFileList: debounce(function (fileList) {
         this.$refs.uploadFile?.$refs.uploadFile?.clearFiles();
@@ -379,6 +381,7 @@
         // 十个十个传
         const l = 10;
         for (let i = 0; i < array.length / l; i++) {
+          if (!this.dialogVisible) return;
           const files = array.slice(i * l, i * l + l);
           const formData = new FormData();
           files.forEach((file) => {
@@ -388,24 +391,28 @@
           Object.keys(params).forEach((key) => {
             formData.append(key, params[key]);
           });
-          // eslint-disable-next-line no-await-in-loop
-          await api.upload(formData, 'uploadAndCheckAttach').catch((error) => {
+          const {
+            data: { failResultMsgList = [] },
+            // eslint-disable-next-line no-await-in-loop
+          } = await api.upload(formData, 'uploadAndCheckAttach').catch((error) => {
             console.log(error);
-            files.forEach((file) => {
-              file.status = 'fail';
-              file.errMsg = error?.message || '请求失败';
-            });
+            return {
+              data: { failResultMsgList: files.map(({ name }) => ({ fileName: name, msg: error?.message || '请求失败' })) },
+            };
           });
-          // await new Promise((resolve) => {
-          //   setTimeout(() => {
-          //     files.forEach((file) => {
-          //       file.status = Math.random() > 0.5 ? 'success' : 'fail';
-          //     });
-          //     resolve();
-          //   }, 2000);
-          // });
+          files.forEach((file) => {
+            const failResult = failResultMsgList.find((item) => item.fileName === file.name);
+            if (failResult) {
+              file.status = 'fail';
+              file.errMsg = failResult.msg;
+            } else {
+              file.status = 'success';
+            }
+          });
         }
-        this.getTableData();
+        if (array.find((file) => file.status === 'success')) {
+          this.getTableData();
+        }
         this.isUploading = false;
       },
       showLog() {
@@ -419,6 +426,27 @@
               label: '文件名称',
               prop: 'name',
               showOverflowTooltip: true,
+              render: (h, { row }) => {
+                return (
+                  <el-button
+                    type="text"
+                    onClick={() => {
+                      if (['image/jpeg', 'image/jpg', 'image/png'].includes(row.raw.type)) {
+                        const { uploadFile } = this.$refs;
+                        if (uploadFile) {
+                          uploadFile.imgList = [URL.createObjectURL(row.raw)];
+                          uploadFile.imgViewerVisible = true;
+                        }
+                      } else if (row.name?.endsWith('.pdf')) {
+                        window.open(URL.createObjectURL(row.raw), '_blank');
+                      }
+                    }}
+                    style="display: contents;"
+                  >
+                    {row.name}
+                  </el-button>
+                );
+              },
             },
             {
               label: '失败原因',
@@ -426,9 +454,7 @@
               showOverflowTooltip: true,
             },
           ],
-          useData: this.files[this.formData.data.type]
-            .filter((file) => file.status === 'fail')
-            .map(({ name, errMsg }) => ({ name, errMsg })),
+          useData: this.files[this.formData.data.type].filter((file) => file.status === 'fail'),
           maxHeight: 600,
         };
       },
