@@ -93,6 +93,7 @@
         </el-select>
       </div>
       <elm-vxe-table
+        ref="vxeTable"
         v-loading="isLoading"
         border
         max-height="600"
@@ -103,6 +104,7 @@
         :queryParams="GLOBAL.queryField"
         :highlight-current-row="true"
         @pageChange="getTableData"
+        @resizable-change="resizableChange"
       />
     </div>
     <no-edit-table v-if="dialogLogData.show" v-model="dialogLogData.show" :dialogData="dialogLogData"></no-edit-table>
@@ -489,6 +491,9 @@
           useData: this.files[this.formData.data.type].filter((file) => file.status === 'fail'),
           maxHeight: 600,
         };
+      },
+      resizableChange() {
+        this.$nextTick(this.$refs.vxeTable.$refs.elmTable.refreshScroll);
       },
     },
   };
