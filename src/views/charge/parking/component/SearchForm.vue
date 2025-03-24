@@ -12,6 +12,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { useProject } from '@/hooks/event/useProject';
   import { parkCollectionTypes, customerStatusList, validStatusList } from '@/enums/commonEnum';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'SearchForm',
@@ -199,8 +200,8 @@
         console.log(val);
         switch (ev) {
           case 'chargeTime':
-            this.formData.data.chargeTimeStart = val ? val[0] : '';
-            this.formData.data.chargeTimeEnd = val ? val[1] : '';
+            this.formData.data.chargeTimeStart = val ? `${formatTime(val[0], '{y}-{m}-{d}')} 00:00:00` : '';
+            this.formData.data.chargeTimeEnd = val ? `${formatTime(val[0], '{y}-{m}-{d}')} 23:59:59` : '';
             break;
           case 'projectId':
             // this.getParkProduct();
