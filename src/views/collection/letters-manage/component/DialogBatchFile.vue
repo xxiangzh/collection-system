@@ -385,8 +385,8 @@
           }
           array.push(file);
         });
-        // 五个五个传
-        const l = 5;
+        // 两个两个传
+        const l = 2;
         for (let i = 0; i < array.length / l; i++) {
           if (!this.dialogVisible) return;
           const files = array.slice(i * l, i * l + l);
