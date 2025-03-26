@@ -120,6 +120,7 @@
   import { QUERY_DATA } from '@/store/Enums';
   import { useProject } from '@/hooks/event/useProject';
   import { debounce } from '@/utils/util.js';
+  import { ossUploadFile } from '@/utils/upload';
 
   export default {
     name: 'DialogBatchFile',
@@ -306,6 +307,7 @@
         ],
         statisData: {},
         dialogLogData: {},
+        batchFiles: [],
       };
     },
     async created() {
@@ -352,6 +354,7 @@
           customClass: 'danger-msg',
           center: true,
         });
+        this.uniqueKey && (await api.get({ uniqueKey: this.uniqueKey }, 'releaseUploadQualification'));
         done();
       },
       beforeLeave() {
@@ -363,11 +366,19 @@
       },
       getFileList: debounce(function (fileList) {
         this.$refs.uploadFile?.$refs.uploadFile?.clearFiles();
-        this.files[this.formData.data.type].push(...fileList);
+        this.batchFiles.push(...fileList);
         this.uploadFile();
       }, 500),
       async uploadFile() {
         this.isUploading = true;
+        this.uniqueKey = Date.now();
+        const { data: flag } = await api.get({ uniqueKey: this.uniqueKey }, 'tryGetUploadQualification');
+        if (flag) {
+          this.files[this.formData.data.type].push(...this.batchFiles);
+        } else {
+          this.$message.error('当前正在批量上传的用户过多，请10分钟后再试');
+        }
+        this.batchFiles = [];
         const array = [];
         const fileList = this.files[this.formData.data.type].filter((file) => file.status === 'ready');
         fileList.forEach((file) => {
@@ -390,41 +401,47 @@
         for (let i = 0; i < array.length / l; i++) {
           if (!this.dialogVisible) return;
           const files = array.slice(i * l, i * l + l);
-          const formData = new FormData();
 
           // eslint-disable-next-line no-await-in-loop
           await Promise.all(
-            files.map(
-              (file) =>
-                new Promise((resolve) => {
-                  const now = Date.now();
-                  // eslint-disable-next-line no-new
-                  new Compressor(file.raw, {
-                    quality: 0.2,
-                    success(result) {
-                      console.log(`压缩成功，耗时 ${Date.now() - now}ms`, file.raw, '->', result);
-                      file.raw = result;
-                      formData.append('files', result, result.name);
-                      resolve();
-                    },
-                    error(err) {
-                      console.log('压缩失败', err.message);
-                      formData.append('files', file.raw);
-                      resolve();
-                    },
-                  });
-                })
-            )
+            files.map(async (file) => {
+              await new Promise((resolve) => {
+                const now = Date.now();
+                // eslint-disable-next-line no-new
+                new Compressor(file.raw, {
+                  quality: 0.2,
+                  success(result) {
+                    console.log(`压缩成功，耗时 ${Date.now() - now}ms`, file.raw, '->', result);
+                    file.raw = result;
+                    resolve();
+                  },
+                  error(err) {
+                    console.log('压缩失败', err.message);
+                    resolve();
+                  },
+                });
+              });
+              try {
+                file.url = await ossUploadFile(files[0].raw);
+              } catch (error) {
+                console.log(error);
+                file.status = 'fail';
+                file.errMsg = error?.message || error || '文件上传失败';
+              }
+            })
           );
-          const params = { ...this.formData.data, ...this.params };
-          Object.keys(params).forEach((key) => {
-            formData.append(key, params[key]);
-          });
+          const params = {
+            ...this.formData.data,
+            ...this.params,
+            uniqueKey: this.uniqueKey,
+            files: files.filter((file) => file.url).map((file) => ({ url: file.url, fileName: file.name })),
+          };
+          if (!params.files.length) break;
           const {
             data: { failResultMsgList = [] },
             // eslint-disable-next-line no-await-in-loop
           } = await api
-            .upload(formData, 'uploadAndCheckAttach', {
+            .baseApi(params, 'uploadAndCheckAttach', {
               timeout: 5 * 60 * 1000,
               noShowErrorMes: true,
             })
@@ -444,6 +461,8 @@
             }
           });
         }
+        await api.get({ uniqueKey: this.uniqueKey }, 'releaseUploadQualification');
+        this.uniqueKey = null;
         if (array.find((file) => file.status === 'success')) {
           this.getTableData();
         }
@@ -468,11 +487,11 @@
                       if (['image/jpeg', 'image/jpg', 'image/png'].includes(row.raw.type)) {
                         const { uploadFile } = this.$refs;
                         if (uploadFile) {
-                          uploadFile.imgList = [URL.createObjectURL(row.raw)];
+                          uploadFile.imgList = [row.url || URL.createObjectURL(row.raw)];
                           uploadFile.imgViewerVisible = true;
                         }
                       } else if (row.name?.endsWith('.pdf')) {
-                        window.open(URL.createObjectURL(row.raw), '_blank');
+                        window.open(row.url || URL.createObjectURL(row.raw), '_blank');
                       }
                     }}
                     style="display: contents;"

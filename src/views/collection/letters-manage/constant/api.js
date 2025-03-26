@@ -18,6 +18,8 @@ const urls = {
   uploadEvidenceStatis: `${idc}/urge/collectionLetter/pageForUploadEvidenceStatis`,
   tenement: `${config}/config/adminArea/treeAll`,
   uploadAndCheckAttach: `${idc}/urge/collectionLetter/uploadAndCheckAttach`,
+  tryGetUploadQualification: `${idc}/urge/collectionLetter/tryGetUploadQualification`,
+  releaseUploadQualification: `${idc}/urge/collectionLetter/releaseUploadQualification`,
 };
 
 export default {
@@ -26,6 +28,14 @@ export default {
       url: `${urls[type]}`,
       method: 'post',
       data,
+      ...configParams,
+    });
+  },
+  get(params, type, configParams = {}) {
+    return request({
+      url: `${urls[type]}`,
+      method: 'get',
+      params,
       ...configParams,
     });
   },
