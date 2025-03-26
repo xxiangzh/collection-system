@@ -422,7 +422,7 @@
                 });
               });
               try {
-                file.url = await ossUploadFile(files[0].raw);
+                file.url = await ossUploadFile(files[0].raw, { bucketName: 'bz-idc-all' });
               } catch (error) {
                 console.log(error);
                 file.status = 'fail';
