@@ -23,7 +23,7 @@ async function upload(file, presignedUrl) {
   console.log('File uploaded successfully');
 }
 
-export const ossUploadFile = async (file) => {
+export const ossUploadFile = async (file, params = {}) => {
   const { data: presignedUrl } = await request({
     url: `${service.file}//oss/generate/presignedUrl`,
     method: 'post',
@@ -32,6 +32,7 @@ export const ossUploadFile = async (file) => {
       dir: 'default/',
       timestamp: Date.now(),
       fileName: file.name,
+      ...params,
     },
   });
   await upload(file, presignedUrl);
