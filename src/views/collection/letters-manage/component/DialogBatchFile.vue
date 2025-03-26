@@ -400,7 +400,7 @@
                   const now = Date.now();
                   // eslint-disable-next-line no-new
                   new Compressor(file.raw, {
-                    quality: 0.6,
+                    quality: 0.2,
                     success(result) {
                       console.log(`压缩成功，耗时 ${Date.now() - now}ms`, file.raw, '->', result);
                       file.raw = result;
