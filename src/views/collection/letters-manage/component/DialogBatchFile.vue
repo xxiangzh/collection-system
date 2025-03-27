@@ -422,7 +422,7 @@
                 });
               });
               try {
-                file.url = await ossUploadFile(files[0].raw, { bucketName: 'bz-idc-all' });
+                file.ossUrl = await ossUploadFile(file.raw, { bucketName: 'bz-idc-all' });
               } catch (error) {
                 console.log(error);
                 file.status = 'fail';
@@ -434,7 +434,7 @@
             ...this.formData.data,
             ...this.params,
             uniqueKey: this.uniqueKey,
-            files: files.filter((file) => file.url).map((file) => ({ url: file.url, fileName: file.name })),
+            files: files.filter((file) => file.ossUrl).map((file) => ({ url: file.ossUrl, fileName: file.name })),
           };
           if (!params.files.length) break;
           const {
