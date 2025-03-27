@@ -201,7 +201,7 @@
         switch (ev) {
           case 'chargeTime':
             this.formData.data.chargeTimeStart = val ? `${formatTime(val[0], '{y}-{m}-{d}')} 00:00:00` : '';
-            this.formData.data.chargeTimeEnd = val ? `${formatTime(val[0], '{y}-{m}-{d}')} 23:59:59` : '';
+            this.formData.data.chargeTimeEnd = val ? `${formatTime(val[1], '{y}-{m}-{d}')} 23:59:59` : '';
             break;
           case 'projectId':
             // this.getParkProduct();
