@@ -20,6 +20,7 @@ const urls = {
   uploadAndCheckAttach: `${idc}/urge/collectionLetter/uploadAndCheckAttach`,
   tryGetUploadQualification: `${idc}/urge/collectionLetter/tryGetUploadQualification`,
   releaseUploadQualification: `${idc}/urge/collectionLetter/releaseUploadQualification`,
+  collectionRuleDetails: `${idc}/urge/collectionRule/details`,
 };
 
 export default {

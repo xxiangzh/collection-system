@@ -18,7 +18,8 @@
       :list-type-info="listTypeInfo"
       inline
       @handleEvent="handleEvent"
-      label-width="80px"
+      label-width="100px"
+      :disabled="isUploading"
     >
     </elm-form>
     <div v-if="!formData.data.ruleId" style="height: 314px"></div>
@@ -50,7 +51,7 @@
               @getFileList="getFileList"
               :disabled="isUploading"
             >
-              <el-button :loading="isUploading" size="small" type="primary" :disabled="isUploading">{{
+              <el-button :loading="isUploading" size="small" type="primary" :disabled="isUploading || !tableData.length">{{
                 isUploading ? '上传中' : '批量上传'
               }}</el-button>
 
@@ -226,6 +227,7 @@
         listTypeInfo: {
           typeList,
           collectionRuleList: [],
+          collectionActionList: [],
           uploadStatusList: [
             {
               label: '未上传',
@@ -246,6 +248,7 @@
           ref: null,
           data: {
             type: typeList[0].value,
+            actionId: null,
           },
           rules: {},
           fieldList: {
@@ -271,6 +274,34 @@
               },
               el: {
                 clearable: true,
+              },
+            },
+            actionId: {
+              label: '催收行为',
+              value: 'actionId',
+              type: 'select',
+              list: 'collectionActionList',
+              event: 'actionId',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            timeList: {
+              label: '函件生成时间',
+              value: 'timeList',
+              type: 'date',
+              event: 'timeList',
+              el: {
+                clearable: true,
+                type: 'daterange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
+                'start-placeholder': '起始时间',
+                'end-placeholder': '截止时间',
               },
             },
           },
@@ -363,13 +394,31 @@
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
-      handleEvent(ev, val) {
+      async handleEvent(ev, val) {
         switch (ev) {
           case 'ruleId':
+            this.formData.data.actionId = null;
             if (val) {
               this.getTableData();
+              const { data } = await api.baseApi({ id: val }, 'collectionRuleDetails');
+              console.log(data);
+              this.listTypeInfo.collectionActionList = data.acts.map((item) => ({
+                label: item.collectionActionName,
+                value: item.collectionActionId,
+              }));
               this.files = this.$options.data().files;
             }
+            break;
+          case 'actionId':
+            this.getTableData();
+            this.files = this.$options.data().files;
+            break;
+          case 'timeList':
+            const [startTime, endTime] = val || [];
+            this.$set(this.formData.data, 'startTime', startTime);
+            this.$set(this.formData.data, 'endTime', endTime);
+            this.getTableData();
+            this.files = this.$options.data().files;
             break;
           default:
             break;
