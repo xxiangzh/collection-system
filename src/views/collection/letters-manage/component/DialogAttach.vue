@@ -117,7 +117,7 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import Example from './example.vue';
+  import Example from './Example.vue';
   import api from '../constant/api';
 
   export default {

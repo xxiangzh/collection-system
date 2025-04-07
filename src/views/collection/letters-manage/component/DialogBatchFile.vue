@@ -124,7 +124,7 @@
   import { useProject } from '@/hooks/event/useProject';
   import { debounce } from '@/utils/util.js';
   import { ossUploadFile } from '@/utils/upload';
-  import Example from './example.vue';
+  import Example from './Example.vue';
 
   export default {
     name: 'DialogBatchFile',
