@@ -70,11 +70,11 @@
                     运单号
                   </el-button>
                 ),
-                // upload: (
-                //   <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
-                //     上传附件
-                //   </el-button>
-                // ),
+                upload: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'upload', row)}>
+                    上传证据
+                  </el-button>
+                ),
                 // trackWaybill: (
                 //   <el-button type="text" on-click={() => this.$emit('action', 'trackWaybill', row)}>
                 //     查询运单状态
@@ -87,7 +87,7 @@
                 ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
+              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, 2);
             },
           },
         ],
