@@ -30,7 +30,10 @@
         :max-height="500"
         ref="table"
       />
-      <div class="table-row-add" @click="addRow" v-if="!disabled && updateRow.relationType !== 'CTR'"
+      <div
+        class="table-row-add"
+        @click="addRow"
+        v-if="!disabled && updateRow.relationType !== 'CTR' && updateRow.isCustomer !== false"
         ><i class="el-icon-plus"></i>添加收费项</div
       >
     </div>
@@ -299,7 +302,8 @@
             prop: 'effectStartDate',
             width: 180,
             render: (h, { row }) => {
-              return this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus ? (
+              return (this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus) &&
+                this.updateRow.isCustomer !== false ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -323,7 +327,7 @@
             prop: 'effectEndDate',
             width: 180,
             render: (h, { row }) => {
-              return row.editStatus || row.editMagnificationStatus ? (
+              return (row.editStatus || row.editMagnificationStatus) && this.updateRow.isCustomer !== false ? (
                 <el-date-picker
                   v-model={row.effectEndDate}
                   type="date"

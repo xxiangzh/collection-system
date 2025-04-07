@@ -67,7 +67,7 @@
                   </el-button>
                 ),
                 link: (
-                  <el-button type="text" disabled={isDisabled} size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
                     关联
                   </el-button>
                 ),
