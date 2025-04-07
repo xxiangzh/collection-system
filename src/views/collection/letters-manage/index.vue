@@ -6,7 +6,7 @@
       <page-table @action="handleTable" />
     </div>
     <dialog-form v-if="dialogShow" v-model="dialogShow" :update-row="uData"></dialog-form>
-    <dialog-attach v-if="dialogUpload" v-model="dialogUpload" :update-row="uData" @input="refreshTable"></dialog-attach>
+    <dialog-file v-if="dialogUpload" v-model="dialogUpload" :update-row="uData" @input="refreshTable"></dialog-file>
     <dialog-batch-file
       v-if="dialogBatchUpload"
       v-model="dialogBatchUpload"
@@ -27,7 +27,7 @@
   import pageOperation from './component/Operation.vue';
   import SearchForm from './component/SearchForm.vue';
   import DialogForm from './component/DialogForm.vue';
-  import DialogAttach from './component/DialogAttach.vue';
+  import DialogFile from './component/DialogFile.vue';
   import DialogBatchFile from './component/DialogBatchFile.vue';
   import NoEditTable from '@/components/NoEditTable/index.vue';
   import api from './constant/api';
@@ -39,7 +39,7 @@
       SearchForm,
       pageOperation,
       DialogForm,
-      DialogAttach,
+      DialogFile,
       NoEditTable,
       DialogBatchFile,
     },
@@ -75,7 +75,7 @@
             this.dialogShow = true;
             break;
           case 'upload':
-            this.uData = { ...row };
+            this.uData = { id: row.id, source: 'upload' };
             this.dialogUpload = true;
             break;
           case 'batchUpload':

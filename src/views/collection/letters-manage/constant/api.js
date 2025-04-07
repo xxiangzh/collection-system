@@ -21,7 +21,6 @@ const urls = {
   tryGetUploadQualification: `${idc}/urge/collectionLetter/tryGetUploadQualification`,
   releaseUploadQualification: `${idc}/urge/collectionLetter/releaseUploadQualification`,
   collectionRuleDetails: `${idc}/urge/collectionRule/details`,
-  uploadAttachDirect: `${idc}/urge/collectionLetter/uploadAttachDirect`,
 };
 
 export default {
