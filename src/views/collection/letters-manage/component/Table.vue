@@ -60,11 +60,6 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                update: (
-                  <el-button type="text" on-click={() => this.$emit('action', 'edit', row)}>
-                    修改
-                  </el-button>
-                ),
                 waybillNo: (
                   <el-button type="text" on-click={() => this.$emit('action', 'waybillNo', row)}>
                     运单号
@@ -75,6 +70,11 @@
                     上传证据
                   </el-button>
                 ),
+                update: (
+                  <el-button type="text" on-click={() => this.$emit('action', 'edit', row)}>
+                    修改收件人地址
+                  </el-button>
+                ),
                 // trackWaybill: (
                 //   <el-button type="text" on-click={() => this.$emit('action', 'trackWaybill', row)}>
                 //     查询运单状态
@@ -82,7 +82,7 @@
                 // ),
                 generate: (
                   <el-button type="text" on-click={() => this.$emit('action', 'generate', row)}>
-                    生成律师函
+                    重新生成函件
                   </el-button>
                 ),
               };

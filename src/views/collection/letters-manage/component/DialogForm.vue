@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="修改"
+    title="修改收件人地址"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"

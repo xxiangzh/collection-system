@@ -143,9 +143,23 @@
             };
             break;
           case 'generate':
-            await api.baseApi({ id: row.id }, 'generate');
-            this.$message.success('操作成功');
-            this.getTableData();
+            this.$confirm(
+              '提交确认后，系统会按当前时间重新生成函件，客户信息、欠费金额、欠费时间等数据也会更新，并且会新生成一条对应的催收工单。<br/>原函件数据&原催收工单会被删除，且原函件数据中运单号、附件证据也会被删除！<br/>确认重新生成函件吗？',
+              '重新生成函件',
+              {
+                confirmButtonText: '确认',
+                cancelButtonText: '取消',
+                customClass: 'danger-msg generate',
+                center: true,
+                dangerouslyUseHTMLString: true,
+              }
+            )
+              .then(async () => {
+                await api.baseApi({ id: row.id }, 'regenerate');
+                this.$message.success('操作成功');
+                this.getTableData();
+              })
+              .catch(() => {});
             break;
           default:
             break;
@@ -161,3 +175,11 @@
     },
   };
 </script>
+<style lang="scss">
+  .danger-msg.generate {
+    max-width: 646px;
+    .el-message-box__message p {
+      line-height: 32px;
+    }
+  }
+</style>

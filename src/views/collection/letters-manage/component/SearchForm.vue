@@ -50,6 +50,7 @@
           ],
           typeList: [],
           collectionRuleList: [],
+          collectionActionLetterTypeList: [],
           iocConfirmErrorList,
           imgStatusList: [
             { label: '未上传', value: 'none' },
@@ -68,6 +69,7 @@
             sendStatus: '',
             letterType: '',
             ruleIds: [],
+            collectionActionId: '',
           },
           rules: {},
           btnList: [
@@ -163,6 +165,20 @@
               },
             },
             {
+              label: '催收行为',
+              value: 'actionId',
+              type: 'select',
+              list: 'collectionActionLetterTypeList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
               label: '确认结果',
               value: 'iocConfirmErrorFlag',
               type: 'select',
@@ -202,11 +218,20 @@
       };
     },
     async created() {
-      this.listTypeInfo.typeList = await useDictionary('LETTP');
-      this.listTypeInfo.collectionRuleList = await this.getSelectData({
-        apiName: 'collectionRuleList',
-        alias: { label: 'name', value: 'id' },
-      });
+      const [typeList, collectionRuleList, collectionActionLetterTypeList] = await Promise.all([
+        useDictionary('LETTP'),
+        this.getSelectData({
+          apiName: 'collectionRuleList',
+          alias: { label: 'name', value: 'id' },
+        }),
+        this.getSelectData({
+          apiName: 'collectionActionLetterTypeList',
+          alias: { label: 'name', value: 'id' },
+        }),
+      ]);
+      this.listTypeInfo.typeList = typeList;
+      this.listTypeInfo.collectionRuleList = collectionRuleList;
+      this.listTypeInfo.collectionActionLetterTypeList = collectionActionLetterTypeList;
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
