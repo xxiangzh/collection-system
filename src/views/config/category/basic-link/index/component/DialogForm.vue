@@ -304,8 +304,7 @@
             prop: 'effectStartDate',
             width: 180,
             render: (h, { row }) => {
-              return (this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus) &&
-                this.updateRow.isCustomer !== false ? (
+              return this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -329,7 +328,7 @@
             prop: 'effectEndDate',
             width: 180,
             render: (h, { row }) => {
-              return (row.editStatus || row.editMagnificationStatus) && this.updateRow.isCustomer !== false ? (
+              return row.editStatus || row.editMagnificationStatus ? (
                 <el-date-picker
                   v-model={row.effectEndDate}
                   type="date"
