@@ -30,7 +30,10 @@
         :max-height="500"
         ref="table"
       />
-      <div class="table-row-add" @click="addRow" v-if="!disabled && updateRow.relationType !== 'CTR'"
+      <div
+        class="table-row-add"
+        @click="addRow"
+        v-if="!disabled && updateRow.relationType !== 'CTR' && updateRow.isCustomer !== false"
         ><i class="el-icon-plus"></i>添加收费项</div
       >
     </div>
@@ -186,9 +189,11 @@
             prop: 'subMeterIdList',
             width: 170,
             render: (h, { row }) => {
+              const value = row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? [];
+              const subMeterAllList = row.subMeterAllList?.filter((i) => i.normalFlag !== false || value.includes(i.id));
               return row.editStatus || row.editMagnificationStatus ? (
                 <el-select
-                  value={row.subMeterIdList ?? row.subMeterList?.map((_) => _.id) ?? []}
+                  value={value}
                   onChange={(val) => {
                     this.$set(row, 'subMeterIdList', val);
                     /* 关联仪表时无论什么时候选表一个表时都按表的倍率默认写入倍率的框 */
@@ -206,7 +211,7 @@
                   filterable
                   multiple
                 >
-                  {row.subMeterAllList?.map((item) => {
+                  {subMeterAllList?.map((item) => {
                     return <el-option key={item.id} label={item.name} value={item.id}></el-option>;
                   })}
                 </el-select>

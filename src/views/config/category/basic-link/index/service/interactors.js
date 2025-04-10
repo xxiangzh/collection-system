@@ -80,6 +80,8 @@ export async function getMeterList(params) {
       productId: params.productId,
       projectId: useProject().projectId,
       meterType: params.meterType,
+      customerId: params.customerId,
+      customerType: params.customerType,
     },
     'getMeterList'
   );
