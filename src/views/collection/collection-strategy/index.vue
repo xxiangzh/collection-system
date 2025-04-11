@@ -14,6 +14,7 @@
       :update-row="uData"
       @input="distributeChange"
     ></cancel-distribute>
+    <dialog-record v-if="dialogRecordShow" v-model="dialogRecordShow" :update-row="uData"></dialog-record>
   </div>
 </template>
 
@@ -25,6 +26,7 @@
   import DialogForm from './component/DialogForm.vue';
   import DialogTable from './component/DialogTable.vue';
   import Distribute from './component/Distribute.vue';
+  import DialogRecord from './component/DialogRecord.vue';
   import CancelDistribute from './component/CancelDistribute.vue';
 
   export default {
@@ -36,6 +38,7 @@
       DialogTable,
       Distribute,
       CancelDistribute,
+      DialogRecord,
     },
     data() {
       return {
@@ -43,6 +46,7 @@
         dialogTableShow: false,
         distributeShow: false,
         cancelDistributeShow: false,
+        dialogRecordShow: false,
         uData: null,
       };
     },
@@ -96,6 +100,10 @@
             break;
           case 'del':
             this.deleteData({ id: row.id });
+            break;
+          case 'record':
+            this.uData = { ...row };
+            this.dialogRecordShow = true;
             break;
           default:
             break;

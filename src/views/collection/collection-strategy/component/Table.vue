@@ -94,6 +94,9 @@
                       <i class="el-icon-arrow-down el-icon--right" />
                     </span>
                     <el-dropdown-menu slot="dropdown">
+                      <el-dropdown-item command="record" style="color: #2D73DA" {...this.directives.record}>
+                        策略调度记录
+                      </el-dropdown-item>
                       <el-dropdown-item command="switchLogs" style="color: #2D73DA" {...this.directives.enableDetail}>
                         使用详情
                       </el-dropdown-item>

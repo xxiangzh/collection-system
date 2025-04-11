@@ -414,4 +414,8 @@ export default {
     // 保底金额详情
     directives: [{ name: 'permission', value: 'BAIL' }],
   },
+  record: {
+    // 策略调度记录
+    directives: [{ name: 'permission', value: 'RECORD' }],
+  },
 };
