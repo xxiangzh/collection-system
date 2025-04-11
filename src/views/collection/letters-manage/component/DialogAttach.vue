@@ -85,8 +85,17 @@
                 dir: 'default/',
               }"
               @getFileList="getFileList(item, $event)"
+              :beforeUpload="() => beforeUpload(item)"
+              @error="uploadError(item)"
             >
-              <div class="upload-container">
+              <div
+                :class="['upload-container', { 'is-uploading': item.isUploading }]"
+                v-loading="item.isUploading"
+                element-loading-text="上传中"
+                element-loading-spinner="el-icon-loading"
+                element-loading-background="rgba(0, 0, 0, 0.8)"
+                @click="(e) => item.isUploading && e.stopPropagation()"
+              >
                 <div v-if="!item.url" class="upload-placeholder">
                   <i class="el-icon-plus"></i>
                   <div class="upload-text">上传图片</div>
@@ -171,6 +180,7 @@
           url: attachFileUrl,
           oldUrl: attachFileUrl,
           fileName: attachFileName,
+          isUploading: false,
         };
       });
     },
@@ -208,6 +218,7 @@
         }
       },
       getFileList(item, fileList) {
+        item.isUploading = false;
         const { url, name } = fileList[fileList.length - 1] ?? {};
         if (url) {
           item.url = url;
@@ -226,6 +237,12 @@
         if (uploadFile) {
           uploadFile.$refs.uploadFile?.$refs['upload-inner']?.handleClick();
         }
+      },
+      beforeUpload(item) {
+        item.isUploading = true;
+      },
+      uploadError(item) {
+        item.isUploading = false;
       },
     },
   };
@@ -363,6 +380,12 @@
         img {
           width: 100%;
           height: 100%;
+        }
+        &.is-uploading {
+          cursor: default;
+          * {
+            display: none !important;
+          }
         }
         .upload-holder {
           display: none;

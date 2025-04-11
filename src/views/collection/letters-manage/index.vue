@@ -155,9 +155,18 @@
               }
             )
               .then(async () => {
-                await api.baseApi({ id: row.id }, 'regenerate');
-                this.$message.success('操作成功');
-                this.getTableData();
+                const loading = this.$loading({
+                  lock: true,
+                  text: '正在重新生成函件...',
+                  background: 'rgba(0, 0, 0, 0.5)',
+                });
+                try {
+                  await api.baseApi({ id: row.id }, 'regenerate');
+                  this.$message.success('操作成功');
+                  this.getTableData();
+                } finally {
+                  loading.close();
+                }
               })
               .catch(() => {});
             break;
