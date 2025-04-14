@@ -97,16 +97,16 @@
               { label: '调度总户数', prop: 'scheduleObjectCount' },
               {
                 label: '工单生成成功户数',
-                prop: 'scheduleWordOrderSuccessCount',
-                render: (h, { row }) => <span>{row.scheduleWordOrderSuccessCount ?? '-'}</span>,
+                prop: 'scheduleWorkOrderSuccessCount',
+                render: (h, { row }) => <span>{row.scheduleWorkOrderSuccessCount ?? '-'}</span>,
               },
               {
                 label: '工单生成失败户数',
-                prop: 'scheduleWordOrderFailCount',
+                prop: 'scheduleWorkOrderFailCount',
                 render: (h, { row }) => {
                   return (
-                    <span style={{ color: row.scheduleWordOrderFailCount > 0 ? 'red' : '' }}>
-                      {row.scheduleWordOrderFailCount ?? '-'}
+                    <span style={{ color: row.scheduleWorkOrderFailCount > 0 ? 'red' : '' }}>
+                      {row.scheduleWorkOrderFailCount ?? '-'}
                     </span>
                   );
                 },
@@ -177,16 +177,16 @@
               },
               {
                 label: '工单生成成功户数',
-                prop: 'scheduleWordOrderSuccessCount',
-                render: (h, { row }) => <span>{row.scheduleWordOrderSuccessCount ?? '-'}</span>,
+                prop: 'scheduleWorkOrderSuccessCount',
+                render: (h, { row }) => <span>{row.scheduleWorkOrderSuccessCount ?? '-'}</span>,
               },
               {
                 label: '工单生成失败户数',
-                prop: 'scheduleWordOrderFailCount',
+                prop: 'scheduleWorkOrderFailCount',
                 render: (h, { row }) => {
                   return (
-                    <span style={{ color: row.scheduleWordOrderFailCount > 0 ? 'red' : '' }}>
-                      {row.scheduleWordOrderFailCount ?? '-'}
+                    <span style={{ color: row.scheduleWorkOrderFailCount > 0 ? 'red' : '' }}>
+                      {row.scheduleWorkOrderFailCount ?? '-'}
                     </span>
                   );
                 },
