@@ -105,6 +105,14 @@ export default {
       // 搜索重置勾选状态
       this.reset()
     },
+    tableData() {
+      this.$nextTick(() => {
+        this.selectByStatus()
+      })
+    },
+    total() {
+      this.reset()
+    }
   },
   methods: {
     /* 页面定制项默认，在页面上重写 */
