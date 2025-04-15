@@ -166,6 +166,7 @@
               certNo,
               id: customerId,
               type: customerType,
+              mobile: customerMobile,
             } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
             this.form.certNo = certNo;
             this.form.customerId = customerId;
@@ -175,6 +176,7 @@
                 ...this.form.chargeObjects[0],
                 customerId,
                 customerType,
+                customerMobile,
               },
             ];
             await this.getCollectionProductList(this.form.chargeObjects[0]);
