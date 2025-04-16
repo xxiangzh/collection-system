@@ -13,6 +13,8 @@ const urls = {
   modifyLogs: 'urge/collectionRule/log/modify',
   switchLogs: 'urge/collectionRule/log/enable',
   assignLogs: 'urge/collectionRule/log/assign',
+  ruleSchedule: 'urge/ruleSchedule/page',
+  projectDetailPage: 'urge/ruleSchedule/projectDetailPage',
 };
 
 export default {

@@ -22,6 +22,7 @@ const urls = {
   releaseUploadQualification: `${idc}/urge/collectionLetter/releaseUploadQualification`,
   collectionRuleDetails: `${idc}/urge/collectionRule/details`,
   uploadAttachDirect: `${idc}/urge/collectionLetter/uploadAttachDirect`,
+  regenerate: `${idc}/urge/collectionLetter/regenerate`,
 };
 
 export default {

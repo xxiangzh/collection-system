@@ -479,6 +479,14 @@ const sApi = {
       data,
     });
   },
+  // 查询催收行为列表（函件类型）
+  collectionActionLetterTypeList(data) {
+    return request({
+      url: `${idc}/urge/collectionAction/letterTypeList`,
+      method: 'post',
+      data,
+    });
+  },
   // 短信模板管理
   templateList(data) {
     return request({
