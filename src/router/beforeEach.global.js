@@ -8,7 +8,7 @@ import defaultSettings from '@/configs/defaultSettings.js';
 import { getVersion } from '@/api/version.js';
 
 const isLocalhost = import.meta.env.VITE_MODE_API_KEY === 'localhost';
-const isLocalMenu = true;
+const isLocalMenu = import.meta.env.VITE_USE_LOCAL_MENU === 'true';
 
 router.beforeEach(async (to, from, next) => {
   /* 重置参数 */
@@ -32,9 +32,9 @@ router.beforeEach(async (to, from, next) => {
       document.title = `${defaultSettings.title}`;
       const { inited } = router;
       if (inited) return next();
-      // await store.dispatch(`menu/getAuth`);
-      await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
-      // await store.dispatch(`user/getUserInfo`);
+      await store.dispatch(`menu/getAuth`);
+      // await store.dispatch(`menu/getBtnAuth`); // 用于本地环境获取按钮权限
+      await store.dispatch(`user/getUserInfo`);
       router.inited = true;
       if (isLocalMenu) return next();
     }

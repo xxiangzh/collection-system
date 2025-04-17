@@ -40,7 +40,7 @@
       </div>
     </div>
 
-    <elm-table
+    <elm-vxe-table
       v-loading="isLoading"
       border
       @pageChange="getTableList"
@@ -129,8 +129,8 @@
               },
             ]
           : [
-              { label: '行为组', prop: 'collectionActRelName' },
-              { label: '催收行为', prop: 'collectionActionName' },
+              { label: '行为组', prop: 'collectionActRelName', showOverflowTooltip: false },
+              { label: '催收行为', prop: 'collectionActionName', showOverflowTooltip: false },
               {
                 label: '调度状态',
                 prop: 'state',
@@ -143,16 +143,41 @@
                   );
                 },
               },
-              { label: '调度开始时间', prop: 'scheduleStartTime', width: 110 },
+              {
+                label: '调度开始时间',
+                prop: 'scheduleStartTime',
+                width: 110,
+                showOverflowTooltip: false,
+                render: (h, { row }) =>
+                  row.scheduleStartTime ? (
+                    <span>
+                      {row.scheduleStartTime.split(' ')[0]}
+                      <br />
+                      {row.scheduleStartTime.split(' ')[1]}
+                    </span>
+                  ) : (
+                    <span>-</span>
+                  ),
+              },
               {
                 label: '调度完成时间',
                 prop: 'scheduleEndTime',
                 width: 110,
-                render: (h, { row }) => <span>{row.scheduleEndTime ?? '-'}</span>,
+                showOverflowTooltip: false,
+                render: (h, { row }) =>
+                  row.scheduleEndTime ? (
+                    <span>
+                      {row.scheduleEndTime.split(' ')[0]} <br />
+                      {row.scheduleEndTime.split(' ')[1]}
+                    </span>
+                  ) : (
+                    <span>-</span>
+                  ),
               },
               {
                 label: '调度项目数',
                 prop: 'scheduleProjectCount',
+                showOverflowTooltip: false,
                 render: (h, { row }) => {
                   return (
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -174,15 +199,18 @@
               {
                 label: '调度总户数',
                 prop: 'scheduleObjectCount',
+                showOverflowTooltip: false,
               },
               {
                 label: '工单生成成功户数',
                 prop: 'scheduleWorkOrderSuccessCount',
+                showOverflowTooltip: false,
                 render: (h, { row }) => <span>{row.scheduleWorkOrderSuccessCount ?? '-'}</span>,
               },
               {
                 label: '工单生成失败户数',
                 prop: 'scheduleWorkOrderFailCount',
+                showOverflowTooltip: false,
                 render: (h, { row }) => {
                   return (
                     <span style={{ color: row.scheduleWorkOrderFailCount > 0 ? 'red' : '' }}>
@@ -194,11 +222,13 @@
               {
                 label: '函件生成成功户数',
                 prop: 'scheduleLetterSuccessCount',
+                showOverflowTooltip: false,
                 render: (h, { row }) => <span>{row.scheduleLetterSuccessCount ?? '-'}</span>,
               },
               {
                 label: '函件生成失败户数',
                 prop: 'scheduleLetterFailCount',
+                showOverflowTooltip: false,
                 render: (h, { row }) => {
                   return (
                     <span style={{ color: row.scheduleLetterFailCount > 0 ? 'red' : '' }}>
