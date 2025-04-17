@@ -98,18 +98,9 @@
                 'default-time': ['00:00:00', '23:59:59'],
               },
             },
-            // {
-            //   label: '关键字',
-            //   value: 'keyword',
-            //   type: 'input',
-            //   hidden: true,
-            //   el: {
-            //     clearable: true,
-            //   },
-            // },
             {
-              label: '车牌号',
-              value: 'chargeObjectName', // chargeObjectName 计费对象名称（实际=车牌号）
+              label: '关键字',
+              value: 'keyword',
               type: 'input',
               hidden: true,
               el: {
