@@ -11,6 +11,7 @@ const urls = {
   recheckConfirmBatch: 'engy/reading/recheck/confirmBatch',
   checkMulti: 'engy/reading/checkMulti',
   editReading: 'engy/reading/updateReadingForRec',
+  buzTypeStateStatistics: 'engy/reading/buzTypeStateStatistics',
 };
 
 export default {
