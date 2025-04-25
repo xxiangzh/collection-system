@@ -92,7 +92,7 @@
       },
       stateStatisticsParamsString() {
         const { projectId, receivableMonth } = this.keywords;
-        return projectId && receivableMonth ? JSON.stringify({ projectId, receivableMonth }) : '';
+        return projectId ? JSON.stringify({ projectId, receivableMonth }) : '';
       },
     },
     watch: {
@@ -125,6 +125,7 @@
         this.$set(this.keywords, 'meterType', meterType);
       },
       handleMeterType(value) {
+        if (value === this.meterType) return;
         this.meterType = value;
         this.keywordsFun();
         this.$nextTick(() => {
@@ -178,8 +179,10 @@
       border-radius: 4px;
       border: 1px solid #eeeeee;
       padding: 10px;
+      cursor: pointer;
       &.active {
         border-color: #2d73da;
+        background: #fafcff;
         .statistics-label {
           color: #2d73da;
         }
