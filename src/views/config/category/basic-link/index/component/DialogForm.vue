@@ -375,7 +375,9 @@
                             this.$set(
                               row,
                               'subMeterAllList',
-                              await getMeterList({ ...this.form, productId: row.productId, meterType: row.meterType })
+                              row.isEnergy
+                                ? await getMeterList({ ...this.form, productId: row.productId, meterType: row.meterType })
+                                : []
                             );
                             this.$set(
                               row,
@@ -532,7 +534,9 @@
         this.$set(this.tableData, this.tableData.length - 1, {
           ...row,
           ...detail,
-          subMeterAllList: await getMeterList({ ...this.form, productId: row.productId, meterType: detail.meterType }),
+          subMeterAllList: row.isEnergy
+            ? await getMeterList({ ...this.form, productId: row.productId, meterType: detail.meterType })
+            : [],
         });
       },
       // 添加一行
