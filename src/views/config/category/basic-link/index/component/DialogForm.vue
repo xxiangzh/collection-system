@@ -534,7 +534,7 @@
         this.$set(this.tableData, this.tableData.length - 1, {
           ...row,
           ...detail,
-          subMeterAllList: row.isEnergy
+          subMeterAllList: detail.isEnergy
             ? await getMeterList({ ...this.form, productId: row.productId, meterType: detail.meterType })
             : [],
         });
