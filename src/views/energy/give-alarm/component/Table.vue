@@ -111,6 +111,13 @@
         ],
       };
     },
+    watch: {
+      tableData: {
+        handler() {
+          this.handleSelectionChange([]);
+        },
+      },
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       handleSelectionChange(rows) {
