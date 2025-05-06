@@ -118,6 +118,7 @@
       tabClick() {
         this.keywordsFun();
         this.$nextTick(() => {
+          this.$store.dispatch(`common/defaultQuery`, { pageNo: 1 });
           this.getTableData();
         });
       },

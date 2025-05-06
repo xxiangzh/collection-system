@@ -34,7 +34,6 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
   import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
   import Api from '../service/api';
   import ic1 from '../../images/ic_1.png';
@@ -117,7 +116,6 @@
       });
     },
     methods: {
-      ...mapActions('table', ['getTableData']),
       keywordsFun() {
         const { meterType } = this;
         // eslint-disable-next-line vue/no-mutating-props
@@ -129,8 +127,8 @@
         this.meterType = value;
         this.keywordsFun();
         this.$nextTick(() => {
-          this.getTableData();
-          this.$store.dispatch(`statistics/getStatisticData`);
+          this.$store.dispatch(`common/defaultQuery`, { pageNo: 1 });
+          this.$emit('refreshTable');
         });
       },
       async getStateStatistics() {

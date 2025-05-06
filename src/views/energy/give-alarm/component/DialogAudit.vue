@@ -63,7 +63,6 @@
       },
     },
     methods: {
-      ...mapActions('table', ['getTableData']),
       // 处理表单点击事件
       async handleClick(evName) {
         switch (evName) {
@@ -72,7 +71,7 @@
               this.submitLoading = true;
 
               await Api.baseApi(this.dialogData.validDtoList, 'recheckConfirm');
-              this.getTableData();
+              this.$emit('refreshTable');
               this.$message.success('操作成功');
               this.handleClick('cancel');
             } catch (error) {

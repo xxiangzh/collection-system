@@ -6,19 +6,30 @@
       @handleEvent="(ev, val) => $refs.searchForm.handleEvent(ev, val)"
     />
     <div class="table-content">
-      <meter-type-list :data="searchData" />
+      <meter-type-list ref="meterTypeList" :data="searchData" @refreshTable="refreshTable" />
       <div class="right-content">
         <search-form :data="searchData" ref="searchForm" />
         <page-operation :data="searchData" @action="handleEvent" />
         <page-table @action="handleEvent" />
       </div>
     </div>
-    <dialog-form v-if="dialogFormData.show" v-model="dialogFormData.show" :dialogData="dialogFormData.data" />
-    <dialog-audit v-if="dialogAuditData.show" v-model="dialogAuditData.show" :dialogData="dialogAuditData.data" />
+    <dialog-form
+      v-if="dialogFormData.show"
+      v-model="dialogFormData.show"
+      :dialogData="dialogFormData.data"
+      @refreshTable="refreshTable"
+    />
+    <dialog-audit
+      v-if="dialogAuditData.show"
+      v-model="dialogAuditData.show"
+      :dialogData="dialogAuditData.data"
+      @refreshTable="refreshTable"
+    />
     <dialog-edit-reading
       v-if="dialogEditReadingData.show"
       v-model="dialogEditReadingData.show"
       :dialogData="dialogEditReadingData.data"
+      @refreshTable="refreshTable"
     />
   </div>
 </template>
@@ -132,7 +143,7 @@
                 }
               );
               await Api.baseApi(data.validDtoList, 'recheckConfirm');
-              this.getTableData();
+              this.refreshTable();
               this.$message.success('操作成功');
             }
             break;
@@ -166,7 +177,7 @@
                 }
               );
               await Api.baseApi(engyReadingRecheckPreVOList, 'recheckConfirmBatch');
-              this.getTableData();
+              this.refreshTable();
               this.$message.success('操作成功');
             } catch (error) {
               console.log(error);
@@ -176,6 +187,11 @@
           default:
             break;
         }
+      },
+      refreshTable() {
+        this.getTableData();
+        this.$store.dispatch(`statistics/getStatisticData`);
+        this.$refs.meterTypeList.getStateStatistics();
       },
     },
   };
