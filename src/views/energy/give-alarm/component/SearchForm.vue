@@ -5,8 +5,12 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
-    @reset="getFeeList()"
-    @init="init"
+    @reset="reset"
+    resetSearchFields
+    :initSearch="false"
+    :initProjectList="false"
+    :noInitParams="noInitParamsFinal"
+    @handleResult="handleResult"
   >
   </search-form-prefix>
 </template>
@@ -19,6 +23,12 @@
 
   export default {
     name: 'SearchForm',
+    props: {
+      data: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
     data() {
       return {
         listTypeInfo: {
@@ -47,14 +57,20 @@
         },
         formData: {
           ref: null,
-          data: {
-            meterType: 1,
-            buildingId: null,
-            productId: null,
-          },
+          data: this.data,
           fieldList: FIELD_LIST,
         },
+        noInitParams: {},
       };
+    },
+    computed: {
+      noInitParamsFinal() {
+        return {
+          ...this.noInitParams,
+          meterType: this.data.meterType,
+          state: this.data.state,
+        };
+      },
     },
     async created() {
       // useDictionary('METTP').then((data) => {
@@ -64,7 +80,15 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       init() {
+        this.handleResult();
         this.getSelect(useProject().projectId);
+      },
+      reset() {
+        this.getFeeList();
+      },
+      handleResult() {
+        this.noInitParams = { projectId: this.data.projectId };
+        useProject('set', this.data.projectId);
       },
       async getSelect(projectId) {
         const [buildingsList] = await Promise.all([

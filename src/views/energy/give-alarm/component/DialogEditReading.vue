@@ -94,7 +94,6 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      ...mapActions('table', ['getTableData']),
       calcUsage() {
         const { lastTimeReading, currentMonthReading } = this;
         const { magnification } = this.form;
@@ -141,7 +140,7 @@
                   };
                   if (state === 2) {
                     await Api.baseApi(params, 'editReading');
-                    this.getTableData();
+                    this.$emit('refreshTable');
                     this.$message.success('操作成功');
                   } else {
                     await this.handleUpdate({

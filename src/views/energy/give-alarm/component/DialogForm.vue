@@ -193,7 +193,6 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
-      ...mapActions('table', ['getTableData']),
       async getLogList() {
         const { data } = await Api.baseApi({ id: this.form.id }, 'logList');
         this.logList = data;
@@ -253,8 +252,6 @@
                   await this.handleUpdate({
                     params,
                   });
-                  // this.getTableData();
-                  // this.$message.success('操作成功');
                   this.handleClick('cancel');
                 } catch (error) {
                   this.submitLoading = false;

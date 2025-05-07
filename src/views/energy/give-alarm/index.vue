@@ -1,16 +1,35 @@
 <template>
   <div>
-    <search-form />
+    <top-search-form
+      :data="searchData"
+      @init="$refs.searchForm.init()"
+      @handleEvent="(ev, val) => $refs.searchForm.handleEvent(ev, val)"
+    />
     <div class="table-content">
-      <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" />
+      <meter-type-list ref="meterTypeList" :data="searchData" @refreshTable="refreshTable" />
+      <div class="right-content">
+        <search-form :data="searchData" ref="searchForm" />
+        <page-operation :data="searchData" @action="handleEvent" />
+        <page-table @action="handleEvent" />
+      </div>
     </div>
-    <dialog-form v-if="dialogFormData.show" v-model="dialogFormData.show" :dialogData="dialogFormData.data" />
-    <dialog-audit v-if="dialogAuditData.show" v-model="dialogAuditData.show" :dialogData="dialogAuditData.data" />
+    <dialog-form
+      v-if="dialogFormData.show"
+      v-model="dialogFormData.show"
+      :dialogData="dialogFormData.data"
+      @refreshTable="refreshTable"
+    />
+    <dialog-audit
+      v-if="dialogAuditData.show"
+      v-model="dialogAuditData.show"
+      :dialogData="dialogAuditData.data"
+      @refreshTable="refreshTable"
+    />
     <dialog-edit-reading
       v-if="dialogEditReadingData.show"
       v-model="dialogEditReadingData.show"
       :dialogData="dialogEditReadingData.data"
+      @refreshTable="refreshTable"
     />
   </div>
 </template>
@@ -18,24 +37,32 @@
 <script>
   import { mapActions } from 'vuex';
   import SearchForm from './component/SearchForm.vue';
+  import TopSearchForm from './component/TopSearchForm.vue';
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogAudit from './component/DialogAudit.vue';
   import DialogEditReading from './component/DialogEditReading.vue';
+  import MeterTypeList from './component/MeterTypeList.vue';
   import Api from './service/api';
+  import { formatTime } from '@/utils/util.js';
 
   export default {
     name: 'chargeDetail',
     components: {
       SearchForm,
+      TopSearchForm,
       pageOperation,
       pageTable,
       DialogForm,
       DialogAudit,
       DialogEditReading,
+      MeterTypeList,
     },
     data() {
+      const date = new Date();
+      date.setDate(1);
+      date.setMonth(date.getMonth() + 1);
       return {
         selectedRows: [],
         dialogFormData: {
@@ -49,6 +76,13 @@
         dialogEditReadingData: {
           show: false,
           data: {},
+        },
+        searchData: {
+          meterType: 1,
+          state: null,
+          buildingId: null,
+          productId: null,
+          receivableMonth: formatTime(date, '{y}-{m}'),
         },
       };
     },
@@ -109,7 +143,7 @@
                 }
               );
               await Api.baseApi(data.validDtoList, 'recheckConfirm');
-              this.getTableData();
+              this.refreshTable();
               this.$message.success('操作成功');
             }
             break;
@@ -143,7 +177,7 @@
                 }
               );
               await Api.baseApi(engyReadingRecheckPreVOList, 'recheckConfirmBatch');
-              this.getTableData();
+              this.refreshTable();
               this.$message.success('操作成功');
             } catch (error) {
               console.log(error);
@@ -154,6 +188,25 @@
             break;
         }
       },
+      refreshTable() {
+        this.getTableData();
+        this.$store.dispatch(`statistics/getStatisticData`);
+        this.$refs.meterTypeList.getStateStatistics();
+      },
     },
   };
 </script>
+<style lang="scss" scoped>
+  .table-content {
+    padding: 0;
+    display: flex;
+    .right-content {
+      flex: 1;
+      overflow: hidden;
+      padding: 0 15px;
+    }
+    .search-form {
+      padding-left: 0;
+    }
+  }
+</style>

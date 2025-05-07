@@ -1,18 +1,18 @@
 export const FIELD_LIST = [
-  {
-    label: '业务类型',
-    value: 'meterType',
-    type: 'select',
-    list: 'meterTypeList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: false,
-    },
-  },
+  // {
+  //   label: '业务类型',
+  //   value: 'meterType',
+  //   type: 'select',
+  //   list: 'meterTypeList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: false,
+  //   },
+  // },
   {
     label: '仪表分类',
     value: 'subMeterType',
@@ -79,17 +79,6 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '应收月份',
-    value: 'receivableMonth',
-    type: 'date',
-    hidden: true,
-    el: {
-      clearable: true,
-      type: 'month',
-      'value-format': 'yyyy-MM',
-    },
-  },
-  {
     label: '抄表时间',
     value: 'createTime',
     type: 'date',
@@ -115,20 +104,20 @@ export const FIELD_LIST = [
       'default-time': ['00:00:00', '23:59:59'],
     },
   },
-  {
-    label: '状态',
-    value: 'state',
-    type: 'select',
-    list: 'stateTypeList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '状态',
+  //   value: 'state',
+  //   type: 'select',
+  //   list: 'stateTypeList',
+  //   hidden: true,
+  //   defaultProps: {
+  //     label: 'label',
+  //     value: 'value',
+  //   },
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   // {
   //   label: '收费项',
   //   value: 'productId',
@@ -144,4 +133,18 @@ export const FIELD_LIST = [
   //     filterable: true,
   //   },
   // },
+];
+
+export const TOP_FIELD_LIST = [
+  {
+    label: '应收月份',
+    value: 'receivableMonth',
+    type: 'date',
+    hidden: true,
+    el: {
+      clearable: true,
+      type: 'month',
+      'value-format': 'yyyy-MM',
+    },
+  },
 ];
