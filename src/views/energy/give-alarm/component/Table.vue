@@ -1,11 +1,11 @@
 <template>
   <div class="table" v-loading="isLoading">
-    <div class="sub-descript">
+    <!-- <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
       已抄表 <span>{{ statistData.hadReadingCount }}</span> 个，未抄表 <span>{{ statistData.notReadingCount }}</span> 个，完成率
       <span>{{ (statistData.percentageComplete || 0) * 100 }}%</span>
-    </div>
-    <elm-table
+    </div> -->
+    <elm-vxe-table
       border
       :columns="columns"
       :data="tableData"
@@ -110,6 +110,13 @@
           },
         ],
       };
+    },
+    watch: {
+      tableData: {
+        handler() {
+          this.handleSelectionChange([]);
+        },
+      },
     },
     methods: {
       ...mapActions('table', ['getTableData']),

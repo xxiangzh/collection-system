@@ -37,10 +37,10 @@
       this.$emit('getFormFields', this.data);
 
       this.$nextTick(() => {
-        this.formContentWidth = this.$refs.searchForm.offsetWidth - this.$refs.searchFormButton.offsetWidth - 30; // 30 为searchForm padding
+        this.formContentWidth = this.$refs.searchForm.offsetWidth - this.$refs.searchFormButton.offsetWidth - 30 - 8; // 30 为searchForm padding 8 为 滚动条
         console.log(this.$refs.searchForm.offsetWidth, this.$refs.searchFormButton.offsetWidth);
         // 获取search-form元素
-        const searchFormElement = document.querySelector('.search-form');
+        const searchFormElement = this.$refs.searchForm;
 
         // 使用querySelectorAll获取其下所有el-form-item类的子元素
         this.elFormItemElement = searchFormElement.querySelectorAll('.el-form-item');
@@ -72,13 +72,13 @@
           // 现在控制台打印或处理这些元素
           let formContentWidth = this.formContentWidth;
           this.elFormItemElement.forEach((item) => {
-            const itemWidth = item?.offsetWidth || 0 + 15;
-            // eslint-disable-next-line operator-assignment
-            formContentWidth = formContentWidth - itemWidth; // 15 为每个元素的margin-right值
+            const itemWidth = (item?.offsetWidth || 0) + 15;
             if (formContentWidth < itemWidth) {
               isShowExpandButton = true;
               item.classList.add('isHidden');
             }
+            // eslint-disable-next-line operator-assignment
+            formContentWidth = formContentWidth - itemWidth; // 15 为每个元素的margin-right值
           });
           this.isShowExpandButton = isShowExpandButton;
         });

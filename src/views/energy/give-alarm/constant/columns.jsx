@@ -15,9 +15,9 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '业务类型',
+    label: '仪表名称',
     minWidth: 120,
-    prop: 'meterBuzTypeText',
+    prop: 'meterName',
     showOverflowTooltip: true,
   },
   {
@@ -27,59 +27,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '上级仪表号',
-    minWidth: 100,
-    render: (h, { row }) => <span>{row.parentMeterNo || '-'}</span>,
+    label: '状态',
+    minWidth: 120,
     showOverflowTooltip: true,
-  },
-  {
-    label: '仪表分类',
-    prop: 'meterType',
-    minWidth: 90,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.subMeterTypeText}</span>,
-  },
-  {
-    label: '仪表位置',
-    prop: 'location',
-    minWidth: 110,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '楼栋单元',
-    minWidth: 130,
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.buildingFloorName || '-'}</span>,
-  },
-  {
-    label: '房间号',
-    minWidth: 80,
-    render: (h, { row }) => <span>{row.roomName ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '客户名称',
-    minWidth: 80,
-    render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
-    showOverflowTooltip: true,
-  },
-  // {
-  //   label: '收费项',
-  //   prop: 'productName',
-  //   minWidth: 120,
-  //   showOverflowTooltip: true,
-  // },
-  {
-    label: '仪表倍率',
-    minWidth: 80,
-    prop: 'magnification',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '是否分表',
-    minWidth: 80,
-    render: (h, { row }) => <span>{row.subMeterFlagText}</span>,
-    showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <ElmBadge status={{ 0: 'warning', 1: 'primary', 2: 'success', '-1': 'error' }[row.state]} text={row.stateText} />
+    ),
   },
   {
     label: '上期读数',
@@ -127,17 +80,64 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.feeMonth || '-'}</span>,
   },
   {
-    label: '状态',
-    minWidth: 120,
+    label: '仪表倍率',
+    minWidth: 80,
+    prop: 'magnification',
     showOverflowTooltip: true,
-    render: (h, { row }) => (
-      <ElmBadge status={{ 0: 'warning', 1: 'primary', 2: 'success', '-1': 'error' }[row.state]} text={row.stateText} />
-    ),
+  },
+  // {
+  //   label: '收费项',
+  //   prop: 'productName',
+  //   minWidth: 120,
+  //   showOverflowTooltip: true,
+  // },
+  {
+    label: '业务类型',
+    minWidth: 120,
+    prop: 'meterBuzTypeText',
+    showOverflowTooltip: true,
   },
   {
-    label: '抄表次数',
+    label: '仪表分类',
+    prop: 'meterType',
+    minWidth: 90,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.subMeterTypeText}</span>,
+  },
+  {
+    label: '是否分表',
     minWidth: 80,
-    prop: 'readCount',
+    render: (h, { row }) => <span>{row.subMeterFlagText}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '仪表位置',
+    prop: 'location',
+    minWidth: 110,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '楼栋单元',
+    minWidth: 130,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.buildingFloorName || '-'}</span>,
+  },
+  {
+    label: '房间号',
+    minWidth: 80,
+    render: (h, { row }) => <span>{row.roomName ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '客户名称',
+    minWidth: 80,
+    render: (h, { row }) => <span>{row.customerName ?? '-'}</span>,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '上级仪表号',
+    minWidth: 100,
+    render: (h, { row }) => <span>{row.parentMeterNo || '-'}</span>,
     showOverflowTooltip: true,
   },
   {
@@ -150,6 +150,12 @@ export const COLUMNS = [
     label: '更新时间',
     minWidth: 160,
     prop: 'updateTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '抄表次数',
+    minWidth: 80,
+    prop: 'readCount',
     showOverflowTooltip: true,
   },
   {
