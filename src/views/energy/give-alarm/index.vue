@@ -62,7 +62,7 @@
     data() {
       const date = new Date();
       date.setDate(1);
-      date.setMonth(date.getMonth() + 1);
+      // date.setMonth(date.getMonth() + 1);
       return {
         selectedRows: [],
         dialogFormData: {
@@ -82,7 +82,8 @@
           state: null,
           buildingId: null,
           productId: null,
-          receivableMonth: formatTime(date, '{y}-{m}'),
+          // receivableMonth: formatTime(date, '{y}-{m}'),
+          feeMonth: formatTime(date, '{y}-{m}'),
         },
       };
     },
