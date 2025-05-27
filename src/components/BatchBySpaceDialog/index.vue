@@ -366,6 +366,7 @@
         this.query[`${this.formData.data.customerType}IdList`] = rows.map((i) => i.id);
       },
       handleEvent(ev, val) {
+        this.$emit('handleEvent', ev, val);
         switch (ev) {
           case 'customerType':
             this.leftDataInit();
