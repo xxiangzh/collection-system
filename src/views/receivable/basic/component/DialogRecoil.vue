@@ -7,6 +7,7 @@
     :dialogWidth="'1400px'"
     @getRightTable="getRightTable"
     @onSubmit="onBatchSubmit"
+    @handleEvent="handleEvent"
     :sumUpFields="['amount']"
     :getLeftApi="{
       space: 'recoilSpace',
@@ -17,12 +18,76 @@
       parkLot: 'recoilParkLot',
     }"
     ref="dialog"
+    withPublicArea
   />
 </template>
 
 <script lang="jsx">
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
+
+  const getRightTableColumns = (customerType) => {
+    return [
+      {
+        title: '明细编码',
+        field: 'no',
+      },
+      ...(customerType === 'publicArea'
+        ? [
+            {
+              title: '公区名称',
+              field: 'room',
+            },
+          ]
+        : [
+            {
+              title: customerType === 'parkLot' ? '车场' : '楼栋单元',
+              width: 95,
+              field: 'buildUnit',
+            },
+            {
+              title: customerType === 'parkLot' ? '车位号' : '房间号',
+              field: 'room',
+            },
+          ]),
+      {
+        title: '客户名称',
+        field: 'customerName',
+      },
+      {
+        title: '收费项',
+        width: 95,
+        field: 'productName',
+      },
+      {
+        title: '应收月份',
+        field: 'receivableMonth',
+      },
+      {
+        title: '计费月份',
+        field: 'feeMonth',
+      },
+      {
+        title: '计费周期',
+        field: 'generatePeriod',
+      },
+      {
+        title: '缴费周期',
+        width: 180,
+        render: (h, { row }) => (
+          <div>{!row.feeStartDate || !row.feeEndDate ? '' : `${row.feeStartDate} - ${row.feeEndDate}`}</div>
+        ),
+      },
+      {
+        title: '金额',
+        field: 'amount',
+      },
+      {
+        title: '反冲校验',
+        field: 'reason',
+      },
+    ];
+  };
 
   export default {
     name: 'DialogRecoil',
@@ -36,57 +101,7 @@
         rightTable: {
           tableData: [],
           loading: false,
-          tableColumns: [
-            {
-              title: '明细编码',
-              field: 'no',
-            },
-            {
-              title: '楼栋单元',
-              width: 95,
-              field: 'buildUnit',
-            },
-            {
-              title: '房间号',
-              field: 'room',
-            },
-            {
-              title: '客户名称',
-              field: 'customerName',
-            },
-            {
-              title: '收费项',
-              width: 95,
-              field: 'productName',
-            },
-            {
-              title: '应收月份',
-              field: 'receivableMonth',
-            },
-            {
-              title: '计费月份',
-              field: 'feeMonth',
-            },
-            {
-              title: '计费周期',
-              field: 'generatePeriod',
-            },
-            {
-              title: '缴费周期',
-              width: 180,
-              render: (h, { row }) => (
-                <div>{!row.feeStartDate || !row.feeEndDate ? '' : `${row.feeStartDate} - ${row.feeEndDate}`}</div>
-              ),
-            },
-            {
-              title: '金额',
-              field: 'amount',
-            },
-            {
-              title: '反冲校验',
-              field: 'reason',
-            },
-          ],
+          tableColumns: getRightTableColumns(),
         },
         tableMap: new Map(),
       };
@@ -94,11 +109,14 @@
     methods: {
       async getRightTable(value, selectionRows, customerType) {
         if (value) {
+          if (value?.publicAreaIdList?.length > 0) {
+            value.spaceIdList = value.publicAreaIdList;
+          }
           try {
             this.rightTable.loading = true;
             this.tableMap = new Map();
             const _form =
-              customerType !== 'building'
+              customerType !== 'building' && customerType !== 'publicArea'
                 ? {
                     productIdList: value.productIdList,
                     chargeObjectInfoList: selectionRows.map((i) => ({
@@ -109,7 +127,10 @@
                     })),
                   }
                 : value;
-            const { data } = await Api.baseApi({ ..._form, projectId: this.dialogData.data.projectId }, 'getRecoil');
+            const { data } = await Api.baseApi(
+              { ..._form, projectId: this.dialogData.data.projectId },
+              customerType === 'publicArea' ? 'getPublicAreaRecoil' : 'getRecoil'
+            );
             this.rightTable.tableData = data.map((i) => {
               const newItem = {
                 ...i,
@@ -170,6 +191,15 @@
           this.$store.dispatch(`table/getTableData`);
         } catch (error) {
           this.$refs.dialog.submitLoading = false;
+        }
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'customerType':
+            this.rightTable.tableColumns = getRightTableColumns(val);
+            break;
+          default:
+            break;
         }
       },
     },
