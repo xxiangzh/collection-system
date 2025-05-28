@@ -90,8 +90,8 @@
         },
       },
       stateStatisticsParamsString() {
-        const { projectId, receivableMonth } = this.keywords;
-        return projectId ? JSON.stringify({ projectId, receivableMonth }) : '';
+        const { projectId, feeMonth } = this.keywords;
+        return projectId ? JSON.stringify({ projectId, feeMonth }) : '';
       },
     },
     watch: {

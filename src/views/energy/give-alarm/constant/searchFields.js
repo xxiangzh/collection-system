@@ -137,8 +137,8 @@ export const FIELD_LIST = [
 
 export const TOP_FIELD_LIST = [
   {
-    label: '应收月份',
-    value: 'receivableMonth',
+    label: '计费月份',
+    value: 'feeMonth',
     type: 'date',
     hidden: true,
     el: {
