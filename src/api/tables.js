@@ -10,7 +10,7 @@ import { service } from 'configs/baseUrl';
 import { Message } from 'element-ui';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc, review } = service;
+const { base, idc, review, finance } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -98,6 +98,12 @@ const urls = Object.assign(
       'approve-manage': '/item/page',
     },
     review
+  ),
+  prefixUrlsObj(
+    {
+      'checking-config-funds': 'fund-verify-config/page',
+    },
+    finance
   )
 );
 

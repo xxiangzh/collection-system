@@ -40,6 +40,7 @@ export const service = {
   idc: '/bop-idc',
   phpApi: '/v13',
   review: '/bop-review',
+  finance: '/bop-finance',
 };
 
 // 统一门户地址
