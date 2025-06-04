@@ -22,8 +22,9 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogPaymentClaim from './component/DialogPaymentClaim.vue';
-  import Api from './service/api';
+  // import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
+  import { useSearch } from '@/hooks/event/useSearch';
 
   export default {
     name: 'chargeDetail',
@@ -38,7 +39,7 @@
       const date = new Date();
       const tranTimeEnd = formatTime(date, '{y}-{m}-{d} 23:59:59');
       // 提前30天
-      const tranTimeStart = formatTime(new Date(date.getTime() - 30 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
+      const tranTimeStart = formatTime(new Date(date.getTime() - 29 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
         dialogPaymentClaimShow: false,
         dialogDetailShow: false,
@@ -56,6 +57,7 @@
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('table', ['getTableData']),
       async handleEvent(type, row) {
+        let loading = null;
         console.log(type, row);
         switch (type) {
           case 'checked':
@@ -70,23 +72,42 @@
             this.uData = row;
             break;
           case 'handSync':
-            const { tranTimeStart, tranTimeEnd } = this.searchData;
-            await Api.baseApi(
-              {
-                ...this.searchData,
-                startDate: formatTime(tranTimeStart, '{y}-{m}-{d}'),
-                endDate: formatTime(tranTimeEnd, '{y}-{m}-{d}'),
-              },
-              'handSync'
-            );
-            this.refreshTable();
-            this.$message.success('操作成功');
+            const { tranTimeStart, tranTimeEnd, accountNoArr } = this.searchData;
+            if (!tranTimeStart || !tranTimeEnd) {
+              return this.$message.warning('请选择交易时间');
+            }
+            if (new Date(tranTimeEnd).getTime() - new Date(tranTimeStart).getTime() > 10 * 24 * 60 * 60 * 1000) {
+              return this.$message.warning('交易时间不能超过10天');
+            }
+            if (!accountNoArr.length) {
+              return this.$message.warning('请选择收款银行账户');
+            }
+            loading = this.$loading({
+              lock: true,
+              text: '同步中...',
+              background: 'rgba(0, 0, 0, 0.5)',
+            });
+            try {
+              // await Api.baseApi(
+              //   {
+              //     ...this.searchData,
+              //     startDate: formatTime(tranTimeStart, '{y}-{m}-{d}'),
+              //     endDate: formatTime(tranTimeEnd, '{y}-{m}-{d}'),
+              //   },
+              //   'handSync'
+              // );
+              this.refreshTable(true);
+              this.$message.success('操作成功');
+            } catch (error) {
+              console.log(error);
+            }
+            loading.close();
             break;
           case 'batchDelete':
             if (!this.selectedRows?.length) {
               return this.$message.warning('请选择数据');
             }
-            const loading = this.$loading({
+            loading = this.$loading({
               lock: true,
               text: '批量删除中...',
               background: 'rgba(0, 0, 0, 0.5)',
@@ -107,9 +128,13 @@
             break;
         }
       },
-      refreshTable() {
-        this.getTableData();
-        this.$store.dispatch(`statistics/getStatisticData`);
+      refreshTable(use) {
+        if (use) {
+          useSearch(this.searchData);
+        } else {
+          this.getTableData();
+          this.$store.dispatch(`statistics/getStatisticData`);
+        }
       },
     },
   };

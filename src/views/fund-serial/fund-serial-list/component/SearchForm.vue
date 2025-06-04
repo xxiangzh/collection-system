@@ -6,7 +6,16 @@
     :data="formData.data"
     @handleEvent="handleEvent"
     :initSearch="false"
+    :noInitParams="noInitParams"
+    @handleResult="handleResult"
   >
+    <template v-slot:form-tranAmount>
+      <div class="input-range">
+        <el-input v-model="formData.data.tranAmountStart" v-inputLimit="{ limit: 2, type: '+', min: 0 }" @blur="blur('min')" />
+        <span>-</span>
+        <el-input v-model="formData.data.tranAmountEnd" v-inputLimit="{ limit: 2, type: '+', min: 0 }" @blur="blur('max')" />
+      </div>
+    </template>
   </search-form-prefix>
 </template>
 
@@ -14,6 +23,7 @@
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/searchFields';
   import { useSearch } from '@/hooks/event/useSearch';
+  import Api from '../service/api';
 
   export default {
     name: 'SearchForm',
@@ -42,6 +52,7 @@
           data: this.data,
           fieldList: FIELD_LIST,
         },
+        noInitParams: {},
       };
     },
     watch: {
@@ -50,9 +61,11 @@
           if (val) {
             await this.getAccountNoList();
             this.formData.data.accountNoArr = [];
-            if (!oldVal) {
+            if (!oldVal && !this.isInit) {
+              this.isInit = true;
               this.$nextTick(() => {
                 useSearch(this.formData.data);
+                this.handleResult();
               });
             }
           }
@@ -70,10 +83,31 @@
       ...mapActions('selects', ['getSelectData']),
       async getAccountNoList() {
         console.log('getAccountNoList');
-        this.listTypeInfo.accountNoList = [
-          { label: '8110301013100420223', value: '8110301013100420223' },
-          { label: '745857940861', value: '745857940861' },
-        ];
+        const { data } = await Api.baseApi(
+          {
+            projectIds: [this.formData.data.projectId],
+          },
+          'bankInfoList'
+        );
+        this.listTypeInfo.accountNoList = data.map((i) => ({
+          label: i.name,
+          value: i.bankNo,
+        }));
+        if (import.meta.env.VITE_MODE_API_KEY === 'localhost') {
+          this.listTypeInfo.accountNoList =
+            {
+              5000343: [
+                { label: '8110301013100420223', value: '8110301013100420223' },
+                { label: '745857940861', value: '745857940861' },
+              ],
+              5000363: [{ label: '745857940861', value: '745857940861' }],
+            }[this.formData.data.projectId] || [];
+        }
+      },
+      handleResult() {
+        this.noInitParams = {
+          accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
+        };
       },
       async handleEvent(ev, val) {
         switch (ev) {
@@ -93,7 +127,43 @@
             break;
         }
       },
+      blur(type) {
+        const { tranAmountStart, tranAmountEnd } = this.formData.data;
+        switch (type) {
+          case 'min':
+            const max = tranAmountEnd != null ? tranAmountEnd : 99999999999;
+            if (this.Big(tranAmountStart || 0).gt(max)) {
+              this.formData.data.tranAmountStart = max;
+            }
+            break;
+          case 'max':
+            const min = tranAmountStart != null ? tranAmountStart : 0;
+            if (this.Big(tranAmountEnd || 0).lt(min)) {
+              this.formData.data.tranAmountEnd = min;
+            }
+            break;
+          default:
+            break;
+        }
+      },
     },
   };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .input-range {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    &::v-deep {
+      .el-input {
+        display: flex;
+      }
+      input {
+        border: none;
+      }
+    }
+  }
+</style>

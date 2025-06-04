@@ -1,3 +1,30 @@
+function disabledDate() {
+  return false;
+}
+
+const el = {
+  clearable: true,
+  type: 'daterange',
+  valueFormat: 'yyyy-MM-dd HH:mm:ss',
+  'default-time': ['00:00:00', '23:59:59'],
+  'picker-options': {
+    onPick({ maxDate, minDate }) {
+      const ts = 60 * 60 * 24 * 30 * 1000;
+      el['picker-options'] = {
+        ...el['picker-options'],
+        disabledDate:
+          (maxDate && !minDate) || (minDate && !maxDate)
+            ? function (time) {
+                const date = maxDate || minDate;
+                return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
+              }
+            : disabledDate,
+      };
+    },
+    disabledDate,
+  },
+};
+
 export const FIELD_LIST = [
   {
     label: '交易时间',
@@ -5,12 +32,7 @@ export const FIELD_LIST = [
     type: 'date',
     hidden: true,
     event: 'tranTime',
-    el: {
-      clearable: true,
-      type: 'daterange',
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
-      'default-time': ['00:00:00', '23:59:59'],
-    },
+    el,
   },
   {
     label: '收款银行账户',
@@ -39,20 +61,14 @@ export const FIELD_LIST = [
   {
     label: '交易金额',
     value: 'tranAmount',
-    type: 'date',
-    hidden: true,
-    event: 'tranAmount',
-    el: {
-      clearable: true,
-      type: 'daterange',
-      valueFormat: 'yyyy-MM-dd HH:mm:ss',
-      'default-time': ['00:00:00', '23:59:59'],
-    },
+    type: 'slot',
+    slotName: 'form-tranAmount',
   },
   {
     label: '银行流水号',
     value: 'bankTranNo',
     type: 'input',
+    hidden: true,
     el: {
       clearable: true,
     },
@@ -101,6 +117,7 @@ export const FIELD_LIST = [
     value: 'claimProjectId',
     type: 'select',
     list: 'projectList',
+    hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',

@@ -16,6 +16,8 @@
       :max-height="tableHeight"
       @pageChange="getTableData"
       @selection-change="handleSelectionChange"
+      show-summary
+      :summary-method="getSummaries"
     />
   </div>
 </template>
@@ -115,6 +117,24 @@
       ...mapActions('table', ['getTableData']),
       handleSelectionChange(rows) {
         this.$emit('action', 'checked', rows);
+      },
+      getSummaries(param) {
+        const { columns, data } = param;
+        const sums = [];
+        columns.forEach((column, index) => {
+          if (index === 1) {
+            sums[index] = '分页总计';
+            return;
+          }
+          if (['tranAmount', 'claimAmount', 'notClaimAmount'].includes(column.property)) {
+            const values = data.map((item) => Number(item[column.property]));
+            sums[index] = values.reduce((prev, curr) => {
+              return prev + curr;
+            }, 0);
+          }
+        });
+
+        return sums;
       },
     },
   };

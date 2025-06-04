@@ -6,7 +6,7 @@ export const COLUMNS = [
     type: 'selection',
     width: '40px',
     // reserveSelection: true,
-    // selectable: (row) => row.state === 0 || row.state === 3,
+    selectable: (row) => row.claimState === 'NOT',
   },
   {
     label: '银行交易流水号',
