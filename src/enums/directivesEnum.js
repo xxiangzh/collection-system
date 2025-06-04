@@ -418,4 +418,8 @@ export default {
     // 策略调度记录
     directives: [{ name: 'permission', value: 'RECORD' }],
   },
+  paymentClaim: {
+    // 缴费认领
+    directives: [{ name: 'permission', value: 'PAYMENT_CLAIM' }],
+  },
 };

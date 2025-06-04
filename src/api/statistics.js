@@ -10,7 +10,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc, review } = service;
+const { base, idc, review, finance } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -48,6 +48,12 @@ const urls = Object.assign(
       'letters-manage': 'urge/collectionLetter/statis',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'fund-serial-list': 'fund/serial/statsSum',
+    },
+    finance
   )
 );
 
