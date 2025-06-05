@@ -52,9 +52,12 @@
     async created() {
       const { projectList } = await useProjectList();
       this.allProjects = projectList;
-      this.allAssignProjects = Object.values(this.allProjects);
+      this.allAssignProjects = Object.values(projectList);
       const { data } = await Api.baseApi({ id: this.updateRow.id }, 'assignProjectList');
-      this.assignedProjects = data.map((el) => Number(el.projectId));
+      this.assignedProjects = data.map((el) => {
+        this.allProjects[el.projectId] = { label: el.projectName };
+        return Number(el.projectId);
+      });
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -69,7 +72,7 @@
                 {
                   assignProjects: this.assignedProjects.map((item) => {
                     return {
-                      projectId: this.allProjects[item].value,
+                      projectId: item,
                       projectName: this.allProjects[item].label,
                     };
                   }),
