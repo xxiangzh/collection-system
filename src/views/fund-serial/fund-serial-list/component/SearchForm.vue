@@ -53,6 +53,7 @@
           fieldList: FIELD_LIST,
         },
         noInitParams: {},
+        accountNoMap: {},
       };
     },
     watch: {
@@ -89,20 +90,25 @@
           },
           'bankInfoList'
         );
-        this.listTypeInfo.accountNoList = data.map((i) => ({
-          label: i.name,
-          value: i.bankNo,
-        }));
-        if (import.meta.env.VITE_MODE_API_KEY === 'localhost') {
-          this.listTypeInfo.accountNoList =
-            {
-              5000343: [
-                { label: '8110301013100420223', value: '8110301013100420223' },
-                { label: '745857940861', value: '745857940861' },
-              ],
-              5000363: [{ label: '745857940861', value: '745857940861' }],
-            }[this.formData.data.projectId] || [];
-        }
+        const accountNoList = [];
+        data.forEach((i) => {
+          this.accountNoMap[i.bankNo] = i;
+          accountNoList.push({
+            label: i.name,
+            value: i.bankNo,
+          });
+        });
+        this.listTypeInfo.accountNoList = accountNoList;
+        // if (import.meta.env.VITE_MODE_API_KEY === 'localhost') {
+        //   this.listTypeInfo.accountNoList =
+        //     {
+        //       5000343: [
+        //         { label: '8110301013100420223', value: '8110301013100420223' },
+        //         { label: '745857940861', value: '745857940861' },
+        //       ],
+        //       5000363: [{ label: '745857940861', value: '745857940861' }],
+        //     }[this.formData.data.projectId] || [];
+        // }
       },
       handleResult() {
         this.noInitParams = {

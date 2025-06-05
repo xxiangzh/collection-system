@@ -6,17 +6,35 @@
       lock-scroll
       class="normal-dialog"
       :visible.sync="dialogShow"
-      width="90%"
+      width="95%"
       top="40px"
       v-loading="loading"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
     >
-      <elm-table
+      <elm-form
+        :ref-obj.sync="searchFormData.ref"
+        :data="searchFormData.data"
+        :rules="searchFormData.rules"
+        :field-list="searchFormData.fieldList"
+        :btnList="searchFormData.btnList"
+        :list-type-info="listTypeInfo"
+        @handleEvent="handleEvent"
+        @handleClick="handleClick"
+        label-width="80px"
+        inline
+      >
+      </elm-form>
+      <elm-vxe-table
         border
         :columns="columns"
-        :data="form.tableData"
+        :data="tableData"
         :highlight-current-row="false"
         :showPagination="false"
         :max-height="500"
+        show-summary
+        :summary-method="getSummaries"
+        @selection-change="handleSelectionChange"
         class="mb-15"
       />
       <elm-form
@@ -30,7 +48,7 @@
         @handleEvent="handleEvent"
       />
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="handleClick('save')" v-preventReClick>提交</el-button>
+        <el-button type="primary" @click="handleClick('save')" :disabled="loading">提交</el-button>
         <el-button @click="handleClick('cancel')">取消</el-button>
       </span>
     </el-dialog>
@@ -39,9 +57,11 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { SEARCH_FIELD_LIST_PAYMENT_CLAIM } from '../constant/searchFields';
   import { FIELD_LIST_PAYMENT_CLAIM } from '../constant/fields';
   import { COLUMNS_PAYMENT_CLAIM } from '../constant/columns';
-  // import api from '../service/api';
+  import api from '../service/api';
+  import { formatTime, debounce } from '@/utils/util.js';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -54,9 +74,18 @@
     data() {
       return {
         columns: COLUMNS_PAYMENT_CLAIM,
-
-        form: {
-          tableData: [],
+        tableData: [],
+        selectedRows: [],
+        form: {},
+        searchFormData: {
+          data: {},
+          ref: null,
+          rules: {},
+          fieldList: SEARCH_FIELD_LIST_PAYMENT_CLAIM,
+          btnList: [
+            { label: '查询', type: 'primary', event: 'search' },
+            { label: '重置', type: 'default', event: 'reset' },
+          ],
         },
         formData: {
           ref: null,
@@ -66,9 +95,24 @@
         loading: false,
         dialogShow: true,
         listTypeInfo: {},
+        calcLoading: false,
       };
     },
     created() {
+      const { userName } = this.$store.state.user.userData;
+      const { id, bankTranNo, smy, oppAccountName, oppAccountNo } = this.updateRow;
+      this.form = {
+        bankTranNo,
+        claimAmount: 0,
+        claimBy: userName,
+        digest: smy,
+        fundId: id,
+        handlingFee: 0,
+        oppAccountName,
+        oppAccountNo,
+        reclaimAmount: 0,
+        remark: '',
+      };
       this.init();
     },
     computed: {},
@@ -76,23 +120,150 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        // api.baseApi({ projectId: this.updateRow.projectId }, '').then(({ data }) => {
-        //   this.form.tableData = data;
-        // });
+        const { accountNo, tranTime, accountNoMap } = this.updateRow;
+        const id = accountNoMap?.[accountNo]?.id;
+        const [paywayList, { data: projectList = [] }] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+          id && api.baseApi(id, 'projectAssign'),
+        ]);
+        let payTime;
+        if (tranTime) {
+          let date = new Date(tranTime);
+          date = new Date(date.setDate(date.getDate() - 1));
+          payTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
+        }
+        this.searchFormData.data = { payTime };
+        this.handleEvent('payTime', payTime);
+        this.listTypeInfo = {
+          ...this.listTypeInfo,
+          paywayList,
+          projectList: projectList.map((i) => ({ label: i.name, value: i.id })),
+        };
+        await this.getTableData();
       },
-      // eslint-disable-next-line no-unused-vars
-      async handleEvent(evName, value) {
+      async getTableData() {
+        const { projectIdList } = this.searchFormData.data;
+        const { data } = await api.baseApi(
+          {
+            ...this.searchFormData.data,
+            projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
+          },
+          'getPaySerialList'
+        );
+        this.tableData = data?.records ?? [];
+        this.selectedRows = [];
+        this.calcAmount();
+      },
+      debounceCalcAmount: debounce(async function () {
+        this.calcLoading = true;
+        try {
+          const { handlingFee } = this.form;
+          let feeMap = {};
+          if (this.selectedRows.length > 0) {
+            const { data } = await api.baseApi(
+              {
+                totalAmount: handlingFee || 0,
+                serviceFeeCalDTOList: this.selectedRows.map((i) => ({
+                  amount: i.amount,
+                  id: i.id,
+                  serialNo: i.serialNo,
+                })),
+              },
+              'getFeeList'
+            );
+            feeMap = data?.reduce((prev, curr) => {
+              prev[curr.id] = curr;
+              return prev;
+            }, {});
+          }
+          let reclaimAmount = this.Big(0);
+          let claimAmount = this.Big(0);
+          this.tableData.forEach((i) => {
+            i.fee = 0;
+            i.claimFee = null;
+            reclaimAmount = reclaimAmount.plus(i.amount);
+          });
+          this.selectedRows.forEach((i) => {
+            i.fee = feeMap[i.id]?.fee;
+            i.claimFee = feeMap[i.id]?.claimFee;
+            claimAmount = claimAmount.plus(i.amount);
+          });
+          reclaimAmount = reclaimAmount.minus(handlingFee || 0);
+          claimAmount = claimAmount.minus(handlingFee || 0);
+          this.form.reclaimAmount = reclaimAmount.toNumber();
+          this.form.claimAmount = claimAmount.toNumber();
+        } catch (error) {
+          console.log(error);
+        } finally {
+          this.calcLoading = false;
+        }
+      }, 1000),
+      calcAmount() {
+        this.calcLoading = true;
+        this.debounceCalcAmount();
+      },
+      handleSelectionChange(rows) {
+        this.selectedRows = rows;
+        this.calcAmount();
+      },
+      getSummaries(param) {
+        const { columns, data } = param;
+        const sums = [];
+        columns.forEach((column, index) => {
+          if (index === 1) {
+            sums[index] = '总计';
+            return;
+          }
+          if (['amount', 'fee', 'claimFee'].includes(column.property)) {
+            const values = data.map((item) => Number(item[column.property]));
+            sums[index] = values.reduce((prev, curr) => {
+              return prev + curr;
+            }, 0);
+          }
+        });
+
+        return sums;
+      },
+      async handleEvent(evName, val) {
         switch (evName) {
+          case 'payTime':
+            this.searchFormData.data.payTimeStart = val ? val[0] : '';
+            this.searchFormData.data.payTimeEnd = val ? val[1] : '';
+            break;
+          case 'handlingFee':
+            this.calcAmount();
+            break;
           default:
             break;
         }
       },
       async handleClick(evName) {
         switch (evName) {
+          case 'search':
+            await this.getTableData();
+            break;
+          case 'reset':
+            this.init();
+            break;
           case 'cancel':
             this.$emit('input', false);
             break;
           case 'save':
+            if (this.calcLoading) {
+              this.$message.warning('正在计算手续费，请稍后再试');
+              return;
+            }
+            if (!this.selectedRows.length) {
+              this.$message.warning('请选择数据');
+              return;
+            }
+            if (this.form.claimAmount < 0) {
+              this.$message.warning('本次认领金额不能小于0');
+              return;
+            }
             await Promise.all([this.formData.ref.validate()]);
             this.$confirm('确认认领？', '确认', {
               dangerouslyUseHTMLString: true,
@@ -103,8 +274,12 @@
               .then(async () => {
                 this.loading = true;
                 try {
-                  // const params = {};
-                  // await api.baseApi(params, '');
+                  const params = {
+                    ...this.form,
+                    handlingFee: this.form.handlingFee || 0,
+                    claimDetailDTOList: this.selectedRows,
+                  };
+                  await api.baseApi(params, 'submit');
                   this.$message.success('操作成功');
                   this.loading = false;
                   this.$emit('input', false);

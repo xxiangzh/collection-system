@@ -6,6 +6,12 @@ const { finance, config } = service;
 const urls = {
   handSync: `${finance}/fund/serial/init/handSync`,
   bankInfoList: `${config}/tools/bankInfo/list`,
+  getPaySerialList: `${finance}/claim/getPaySerialList`,
+  projectAssign: `${config}/tools/bankInfo/projectAssign`,
+  getFeeList: `${finance}/claim/getFeeList`,
+  submit: `${finance}/claim/submit`,
+  getClaimDetailList: `${finance}/claim/getClaimDetailList`,
+  cancelClaim: `${finance}/claim/cancel`,
 };
 
 export default {

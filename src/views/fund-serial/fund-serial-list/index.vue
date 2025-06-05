@@ -59,17 +59,18 @@
       async handleEvent(type, row) {
         let loading = null;
         console.log(type, row);
+        const { accountNoMap } = this.$refs.searchForm;
         switch (type) {
           case 'checked':
             this.selectedRows = row;
             break;
           case 'paymentClaim':
             this.dialogPaymentClaimShow = true;
-            this.uData = row;
+            this.uData = { ...row, accountNoMap };
             break;
           case 'detail':
             this.dialogDetailShow = true;
-            this.uData = row;
+            this.uData = { ...row, accountNoMap };
             break;
           case 'handSync':
             const { tranTimeStart, tranTimeEnd, accountNoArr } = this.searchData;

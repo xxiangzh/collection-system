@@ -1,29 +1,33 @@
-function disabledDate() {
-  return false;
-}
+function generateTimeEl() {
+  function disabledDate() {
+    return false;
+  }
 
-const el = {
-  clearable: true,
-  type: 'daterange',
-  valueFormat: 'yyyy-MM-dd HH:mm:ss',
-  'default-time': ['00:00:00', '23:59:59'],
-  'picker-options': {
-    onPick({ maxDate, minDate }) {
-      const ts = 60 * 60 * 24 * 30 * 1000;
-      el['picker-options'] = {
-        ...el['picker-options'],
-        disabledDate:
-          (maxDate && !minDate) || (minDate && !maxDate)
-            ? function (time) {
-                const date = maxDate || minDate;
-                return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
-              }
-            : disabledDate,
-      };
+  const el = {
+    clearable: true,
+    type: 'daterange',
+    valueFormat: 'yyyy-MM-dd HH:mm:ss',
+    'default-time': ['00:00:00', '23:59:59'],
+    'picker-options': {
+      onPick({ maxDate, minDate }) {
+        const ts = 60 * 60 * 24 * 30 * 1000;
+        el['picker-options'] = {
+          ...el['picker-options'],
+          disabledDate:
+            (maxDate && !minDate) || (minDate && !maxDate)
+              ? function (time) {
+                  const date = maxDate || minDate;
+                  return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
+                }
+              : disabledDate,
+        };
+      },
+      disabledDate,
     },
-    disabledDate,
-  },
-};
+  };
+
+  return el;
+}
 
 export const FIELD_LIST = [
   {
@@ -32,7 +36,7 @@ export const FIELD_LIST = [
     type: 'date',
     hidden: true,
     event: 'tranTime',
-    el,
+    el: generateTimeEl(),
   },
   {
     label: '收款银行账户',
@@ -127,5 +131,115 @@ export const FIELD_LIST = [
       clearable: true,
       placeholder: '请选择物业项目',
     },
+  },
+];
+
+export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
+  {
+    label: '物业项目',
+    value: 'projectIdList',
+    type: 'select',
+    list: 'projectList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+      placeholder: '请选择物业项目',
+    },
+  },
+  {
+    label: '收款时间',
+    value: 'payTime',
+    type: 'date',
+    hidden: true,
+    event: 'payTime',
+    el: generateTimeEl(),
+  },
+  {
+    label: '付款方式',
+    value: 'payWay',
+    type: 'select',
+    list: 'paywayList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '客户名称',
+    value: 'userName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
+export const SEARCH_FIELD_LIST_DETAIL = [
+  {
+    label: '物业项目',
+    value: 'projectIdList',
+    type: 'select',
+    list: 'projectList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+      clearable: true,
+      multiple: true,
+      'collapse-tags': true,
+      placeholder: '请选择物业项目',
+    },
+  },
+  {
+    label: '客户名称',
+    value: 'userName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '车牌号',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '计费对象',
+    value: 'chargeObjectName',
+    type: 'input',
+    el: {
+      clearable: true,
+      placeholder: '请输入楼栋/房号/公区',
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
   },
 ];

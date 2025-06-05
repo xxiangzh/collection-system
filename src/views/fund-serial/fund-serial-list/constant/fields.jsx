@@ -1,7 +1,7 @@
 export const FIELD_LIST_PAYMENT_CLAIM = [
   {
     label: '可认领金额',
-    value: 'projectName',
+    value: 'reclaimAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -9,7 +9,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '本次认领金额',
-    value: 'buildingFloorName',
+    value: 'claimAmount',
     type: 'input',
     el: {
       disabled: true,
@@ -17,7 +17,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '认领人',
-    value: 'buildingFloorName',
+    value: 'claimBy',
     type: 'input',
     el: {
       disabled: true,
@@ -25,15 +25,17 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '手续费',
-    value: 'roomName',
+    value: 'handlingFee',
     type: 'input',
+    event: 'handlingFee',
     el: {
       clearable: true,
+      'v-inputLimit': { limit: 2, type: '+', min: 0 },
     },
   },
   {
     label: '付款方账号',
-    value: 'customerName',
+    value: 'oppAccountNo',
     type: 'input',
     el: {
       disabled: true,
@@ -41,7 +43,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '付款方户名',
-    value: 'customerName',
+    value: 'oppAccountName',
     type: 'input',
     el: {
       disabled: true,
@@ -49,7 +51,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '摘要',
-    value: 'customerName',
+    value: 'digest',
     type: 'input',
     el: {
       disabled: true,
@@ -62,7 +64,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
   },
   {
     label: '备注',
-    value: 'updateTime',
+    value: 'remark',
     type: 'input',
     className: 'wid_100',
     el: {
