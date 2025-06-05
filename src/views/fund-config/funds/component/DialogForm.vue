@@ -17,7 +17,7 @@
         label-width="150px"
       >
         <template v-slot:form-jobTime>
-          <el-time-picker v-model="formData.data.jobTime" format="HH:mm" value-format="HH:mm" placeholder="请选择时间">
+          <el-time-picker v-model="formData.data.jobTime" format="HH:mm" value-format="HH:mm" placeholder="请选择时间" disabled>
           </el-time-picker>
         </template>
         <template v-slot:form-table>
@@ -62,7 +62,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            jobTime: '8:00',
+          },
           rules: {},
           fieldList: [
             {

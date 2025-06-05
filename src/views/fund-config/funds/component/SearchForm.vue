@@ -31,7 +31,9 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            interfaceManufacturerCodes: [],
+          },
           rules: {},
           fieldList: [
             {

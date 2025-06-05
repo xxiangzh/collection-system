@@ -51,7 +51,7 @@ const urls = Object.assign(
   ),
   prefixUrlsObj(
     {
-      'checking-config-funds': 'fund-verify-config/save',
+      'fund-config-funds': 'fund-verify-config/save',
     },
     finance
   )

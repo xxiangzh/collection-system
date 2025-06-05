@@ -86,7 +86,6 @@
             }
             break;
           case 'cancel':
-            this.transferSelectData = [];
             this.$emit('input', false);
             break;
           default:
