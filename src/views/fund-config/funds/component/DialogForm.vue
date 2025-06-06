@@ -15,6 +15,7 @@
         :list-type-info="listTypeInfo"
         :rules="formData.rules"
         label-width="150px"
+        @handleEvent="handleEvent"
       >
         <template v-slot:form-jobTime>
           <el-time-picker v-model="formData.data.jobTime" format="HH:mm" value-format="HH:mm" placeholder="请选择时间" disabled>
@@ -63,16 +64,18 @@
         formData: {
           ref: null,
           data: {
+            interfaceManufacturerCode: '',
             jobTime: '8:00',
           },
           rules: {},
-          fieldList: [
-            {
+          fieldList: {
+            interfaceManufacturerCode: {
               label: '接口厂商',
               value: 'interfaceManufacturerCode',
               type: 'select',
               list: 'manufacturerList',
               required: true,
+              event: 'selectManufacturer',
               defaultProps: {
                 label: 'label',
                 value: 'value',
@@ -81,13 +84,14 @@
                 clearable: true,
               },
             },
-            {
+            jobTime: {
               label: '对账每天执行时间',
               value: 'jobTime',
               type: 'slot',
               required: true,
+              show: false,
             },
-            {
+            interfaceName: {
               label: '接口名称',
               value: 'interfaceName',
               type: 'input',
@@ -96,12 +100,12 @@
                 clearable: true,
               },
             },
-            {
+            table: {
               label: '提现付款账户设置:',
               value: 'table',
               type: 'slot',
             },
-          ],
+          },
         },
         tableForm: {
           data: [],
@@ -241,6 +245,16 @@
           const { id, interfaceManufacturerCode, interfaceManufacturer, jobTime, interfaceName, accountList } = this.updateRow;
           this.formData.data = { id, interfaceManufacturerCode, interfaceManufacturer, jobTime, interfaceName };
           this.tableForm.data = accountList ?? [];
+          this.handleEvent('selectManufacturer', this.formData.data.interfaceManufacturerCode);
+        }
+      },
+      handleEvent(ev, val) {
+        switch (ev) {
+          case 'selectManufacturer':
+            this.formData.fieldList.jobTime.show = val !== 'HAND';
+            break;
+          default:
+            break;
         }
       },
       handleAdd() {

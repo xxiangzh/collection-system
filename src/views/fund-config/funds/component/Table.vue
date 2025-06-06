@@ -102,7 +102,12 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 update: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    disabled={row.state === 1}
+                    on-click={() => this.$emit('action', 'edit', row)}
+                  >
                     修改
                   </el-button>
                 ),
