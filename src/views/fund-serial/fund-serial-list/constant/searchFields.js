@@ -52,6 +52,7 @@ export const FIELD_LIST = [
       multiple: true,
       filterable: true,
       'collapse-tags': true,
+      'popper-class': 'account-no-select-popper',
     },
   },
   {

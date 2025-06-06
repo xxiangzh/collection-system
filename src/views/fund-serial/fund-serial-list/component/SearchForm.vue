@@ -94,7 +94,7 @@
         data.forEach((i) => {
           this.accountNoMap[i.bankNo] = i;
           accountNoList.push({
-            label: i.name,
+            label: `${i.name} ${i.bankNo}`,
             value: i.bankNo,
           });
         });
@@ -172,5 +172,10 @@
         border: none;
       }
     }
+  }
+</style>
+<style lang="scss">
+  .account-no-select-popper {
+    max-width: 500px !important;
   }
 </style>
