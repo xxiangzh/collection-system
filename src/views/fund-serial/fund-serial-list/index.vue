@@ -22,7 +22,7 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogPaymentClaim from './component/DialogPaymentClaim.vue';
-  // import Api from './service/api';
+  import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { useSearch } from '@/hooks/event/useSearch';
 
@@ -89,14 +89,14 @@
               background: 'rgba(0, 0, 0, 0.5)',
             });
             try {
-              // await Api.baseApi(
-              //   {
-              //     ...this.searchData,
-              //     startDate: formatTime(tranTimeStart, '{y}-{m}-{d}'),
-              //     endDate: formatTime(tranTimeEnd, '{y}-{m}-{d}'),
-              //   },
-              //   'handSync'
-              // );
+              await Api.baseApi(
+                {
+                  ...this.searchData,
+                  startDate: formatTime(tranTimeStart, '{y}-{m}-{d}'),
+                  endDate: formatTime(tranTimeEnd, '{y}-{m}-{d}'),
+                },
+                'handSync'
+              );
               this.refreshTable(true);
               this.$message.success('操作成功');
             } catch (error) {
