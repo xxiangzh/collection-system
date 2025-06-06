@@ -422,4 +422,8 @@ export default {
     // 缴费认领
     directives: [{ name: 'permission', value: 'PAYMENT_CLAIM' }],
   },
+  cancelClaim: {
+    // 取消认领
+    directives: [{ name: 'permission', value: 'CANCEL_CLAIM' }],
+  },
 };
