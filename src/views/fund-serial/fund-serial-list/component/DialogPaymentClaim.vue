@@ -136,6 +136,7 @@
           ...this.listTypeInfo,
           projectList: projectList.map((i) => ({ label: i.name, value: i.id })),
         };
+        this.getBuildingsList();
         await this.getTableData();
       },
       async getSelect() {
@@ -150,8 +151,38 @@
           paywayList,
         };
       },
+      async getBuildingsList() {
+        const { projectIdList, buildingIdList } = this.searchFormData.data;
+        if (buildingIdList?.length) {
+          buildingIdList.splice(0, buildingIdList.length);
+        }
+        const { el } = this.$findItem(this.searchFormData.fieldList, 'buildingIdList');
+        if (projectIdList?.length === 1) {
+          const [buildingsList] = await Promise.all([
+            this.getSelectData({
+              apiName: 'buildingsList',
+              params: { projectId: projectIdList[0] },
+            }),
+          ]);
+          this.listTypeInfo = {
+            ...this.listTypeInfo,
+            buildingsList,
+          };
+          el.disabled = false;
+        } else {
+          this.listTypeInfo = {
+            ...this.listTypeInfo,
+            buildingsList: [],
+          };
+          el.disabled = true;
+        }
+      },
       async getTableData() {
-        const { projectIdList } = this.searchFormData.data;
+        const { projectIdList, payTimeStart, payTimeEnd } = this.searchFormData.data;
+        if (!payTimeStart || !payTimeEnd) {
+          this.$message.warning('收款时间不能为空');
+          return;
+        }
         const { data } = await api.baseApi(
           {
             ...this.searchFormData.data,
@@ -236,6 +267,9 @@
           case 'payTime':
             this.searchFormData.data.payTimeStart = val ? val[0] : '';
             this.searchFormData.data.payTimeEnd = val ? val[1] : '';
+            break;
+          case 'projectIdList':
+            this.getBuildingsList();
             break;
           case 'handlingFee':
             this.calcAmount();

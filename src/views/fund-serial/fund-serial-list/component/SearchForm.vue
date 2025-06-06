@@ -64,8 +64,8 @@
             this.formData.data.accountNoArr = [];
             if (!oldVal && !this.isInit) {
               this.isInit = true;
-              this.$nextTick(() => {
-                useSearch(this.formData.data);
+              this.$nextTick(async () => {
+                await useSearch(this.formData.data);
                 this.handleResult();
               });
             }

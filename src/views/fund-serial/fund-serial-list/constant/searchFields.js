@@ -140,6 +140,7 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
     label: '物业项目',
     value: 'projectIdList',
     type: 'select',
+    event: 'projectIdList',
     list: 'projectList',
     defaultProps: {
       label: 'label',
@@ -172,6 +173,23 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
     },
     el: {
       clearable: true,
+    },
+  },
+  {
+    label: '楼栋单元',
+    value: 'buildingIdList',
+    type: 'select',
+    list: 'buildingsList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+      multiple: true,
+      'collapse-tags': true,
+      disabled: true,
     },
   },
   {
@@ -222,21 +240,21 @@ export const SEARCH_FIELD_LIST_DETAIL = [
       clearable: true,
     },
   },
-  {
-    label: '车牌号',
-    value: 'chargeObjectName',
-    type: 'input',
-    el: {
-      clearable: true,
-    },
-  },
+  // {
+  //   label: '车牌号',
+  //   value: 'chargeObjectName',
+  //   type: 'input',
+  //   el: {
+  //     clearable: true,
+  //   },
+  // },
   {
     label: '计费对象',
     value: 'chargeObjectName',
     type: 'input',
     el: {
       clearable: true,
-      placeholder: '请输入楼栋/房号/公区',
+      placeholder: '请输入楼栋/房号/公区/车牌号',
     },
   },
   {

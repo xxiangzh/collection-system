@@ -129,11 +129,11 @@
             break;
         }
       },
-      refreshTable(use) {
+      async refreshTable(use) {
         if (use) {
-          useSearch(this.searchData);
+          await useSearch(this.searchData);
         } else {
-          this.getTableData();
+          await this.getTableData();
           this.$store.dispatch(`statistics/getStatisticData`);
         }
         this.getStatsCount();
