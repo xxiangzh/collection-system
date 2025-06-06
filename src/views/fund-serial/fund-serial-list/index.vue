@@ -1,8 +1,8 @@
 <template>
   <div>
-    <search-form :data="searchData" ref="searchForm" />
+    <search-form :data="searchData" ref="searchForm" @handleResult="getStatsCount" />
     <div class="table-content">
-      <page-operation :data="searchData" @action="handleEvent" @refreshTable="refreshTable" />
+      <page-operation :data="searchData" @action="handleEvent" @refreshTable="refreshTable" ref="pageOperation" />
       <page-table @action="handleEvent" />
     </div>
     <dialog-payment-claim
@@ -136,8 +136,16 @@
           this.getTableData();
           this.$store.dispatch(`statistics/getStatisticData`);
         }
+        this.getStatsCount();
+      },
+      getStatsCount() {
+        this.$refs.pageOperation.getStatsCount();
       },
     },
   };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss">
+  body > .vxe-table--tooltip-wrapper {
+    z-index: 9999 !important;
+  }
+</style>

@@ -52,8 +52,9 @@
 </template>
 
 <script>
-  import { mapActions, mapState } from 'vuex';
+  import { mapActions } from 'vuex';
   import { SET_SEARCH_KEYS } from '@/store/mutation-types/common';
+  import api from '../service/api';
 
   export default {
     name: 'Operation',
@@ -67,12 +68,10 @@
     data() {
       return {
         curTab: '全部流水',
+        statistData: {},
       };
     },
     computed: {
-      ...mapState({
-        statistData: (state) => state.statistics.statistData,
-      }),
       tabList() {
         return [
           { label: '全部流水', value: null, key: 'totalCount' },
@@ -137,6 +136,10 @@
           this.$store.dispatch(`common/defaultQuery`, { pageNo: 1 });
           this.$emit('refreshTable');
         });
+      },
+      async getStatsCount() {
+        const { data } = await api.baseApi({ ...this.keywords, claimState: undefined }, 'statsCount');
+        this.statistData = data;
       },
     },
     created() {

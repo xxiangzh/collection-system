@@ -153,7 +153,7 @@
           },
           'getPaySerialList'
         );
-        this.tableData = data?.records ?? [];
+        this.tableData = data ?? [];
         this.selectedRows = [];
         this.calcAmount();
       },
@@ -260,12 +260,12 @@
               this.$message.warning('请选择数据');
               return;
             }
-            if (this.form.claimAmount < 0) {
-              this.$message.warning('本次认领金额不能小于0');
+            if (this.Big(this.form.claimAmount || 0).lte(0)) {
+              this.$message.warning('本次认领金额必须大于0');
               return;
             }
             await Promise.all([this.formData.ref.validate()]);
-            this.$confirm('确认认领？', '确认', {
+            this.$confirm('您确定要认领吗', '确认', {
               dangerouslyUseHTMLString: true,
               confirmButtonText: '确定',
               cancelButtonText: '返回',

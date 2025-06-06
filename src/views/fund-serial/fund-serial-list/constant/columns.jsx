@@ -248,6 +248,7 @@ export const COLUMNS_DETAIL = [
     minWidth: 80,
     prop: 'type',
     showOverflowTooltip: true,
+    render: (h, { row }) => <span>{{ 1: '缴费', 2: '欠费', 3: '预收' }[row.type]}</span>,
   },
   {
     label: '实收金额',
@@ -285,16 +286,10 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
     render: (h, { row }) => (
       <ElmBadge
-        status={{ NOT: 'warning', PART: 'primary', ALL: 'success' }[row.serialClaimState]}
-        text={row.serialClaimStateText}
+        status={{ 0: 'success' }[row.serialClaimState] || 'warning'}
+        text={{ 0: '已认领' }[row.serialClaimState] || '取消认领'}
       />
     ),
-  },
-  {
-    label: '备注',
-    minWidth: 80,
-    prop: 'remark',
-    showOverflowTooltip: true,
   },
   {
     label: '取消认领时间',

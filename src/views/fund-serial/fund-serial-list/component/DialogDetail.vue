@@ -72,7 +72,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.cancelClaim(row)}
-                    disabled={row.serialClaimState === 'NOT'}
+                    disabled={row.serialClaimState !== 0}
                   >
                     取消认领
                   </el-button>
@@ -183,7 +183,7 @@
           .then(async () => {
             this.loading = true;
             try {
-              await api.baseApi({ ...row }, 'cancelClaim');
+              await api.baseApi({ ...row, fundId: this.updateRow.id }, 'cancelClaim');
               this.$message.success('操作成功');
               this.getTableData();
             } catch (error) {

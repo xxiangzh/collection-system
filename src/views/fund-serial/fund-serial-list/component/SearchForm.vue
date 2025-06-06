@@ -114,6 +114,7 @@
         this.noInitParams = {
           accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
         };
+        this.$emit('handleResult');
       },
       async handleEvent(ev, val) {
         switch (ev) {
