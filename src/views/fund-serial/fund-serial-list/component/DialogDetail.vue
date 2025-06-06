@@ -145,9 +145,11 @@
           }
           if (['amount', 'fee', 'claimFee'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
-            sums[index] = values.reduce((prev, curr) => {
-              return prev + curr;
-            }, 0);
+            sums[index] = values
+              .reduce((prev, curr) => {
+                return prev.plus(curr || 0);
+              }, this.Big(0))
+              .toNumber();
           }
         });
 

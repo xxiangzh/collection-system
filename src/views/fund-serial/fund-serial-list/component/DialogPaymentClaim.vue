@@ -110,10 +110,11 @@
         handlingFee: 0,
         oppAccountName,
         oppAccountNo,
-        reclaimAmount: 0,
+        reclaimAmount: this.updateRow.tranAmount,
         remark: '',
       };
       this.init();
+      this.getSelect();
     },
     computed: {},
     watch: {},
@@ -122,13 +123,7 @@
       async init() {
         const { accountNo, tranTime, accountNoMap } = this.updateRow;
         const id = accountNoMap?.[accountNo]?.id;
-        const [paywayList, { data: projectList = [] }] = await Promise.all([
-          this.getSelectData({
-            apiName: 'paywayList',
-            alias: { label: 'name', value: 'code' },
-          }),
-          id && api.baseApi(id, 'projectAssign'),
-        ]);
+        const [{ data: projectList = [] }] = await Promise.all([id && api.baseApi(id, 'projectAssign')]);
         let payTime;
         if (tranTime) {
           let date = new Date(tranTime);
@@ -139,10 +134,21 @@
         this.handleEvent('payTime', payTime);
         this.listTypeInfo = {
           ...this.listTypeInfo,
-          paywayList,
           projectList: projectList.map((i) => ({ label: i.name, value: i.id })),
         };
         await this.getTableData();
+      },
+      async getSelect() {
+        const [paywayList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'paywayList',
+            alias: { label: 'name', value: 'code' },
+          }),
+        ]);
+        this.listTypeInfo = {
+          ...this.listTypeInfo,
+          paywayList,
+        };
       },
       async getTableData() {
         const { projectIdList } = this.searchFormData.data;
@@ -179,21 +185,17 @@
               return prev;
             }, {});
           }
-          let reclaimAmount = this.Big(0);
           let claimAmount = this.Big(0);
           this.tableData.forEach((i) => {
             i.fee = 0;
             i.claimFee = null;
-            reclaimAmount = reclaimAmount.plus(i.amount);
           });
           this.selectedRows.forEach((i) => {
             i.fee = feeMap[i.id]?.fee;
             i.claimFee = feeMap[i.id]?.claimFee;
             claimAmount = claimAmount.plus(i.amount);
           });
-          reclaimAmount = reclaimAmount.minus(handlingFee || 0);
           claimAmount = claimAmount.minus(handlingFee || 0);
-          this.form.reclaimAmount = reclaimAmount.toNumber();
           this.form.claimAmount = claimAmount.toNumber();
         } catch (error) {
           console.log(error);
@@ -219,9 +221,11 @@
           }
           if (['amount', 'fee', 'claimFee'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
-            sums[index] = values.reduce((prev, curr) => {
-              return prev + curr;
-            }, 0);
+            sums[index] = values
+              .reduce((prev, curr) => {
+                return prev.plus(curr || 0);
+              }, this.Big(0))
+              .toNumber();
           }
         });
 
