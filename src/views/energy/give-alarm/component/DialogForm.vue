@@ -165,6 +165,7 @@
       },
       usage() {
         const { lastTimeReading, currentMonthReading, magnification } = this.form;
+        if ([lastTimeReading, currentMonthReading, magnification].includes('-')) return 0;
         return this.Big(currentMonthReading || 0)
           .minus(lastTimeReading || 0)
           .times(magnification || 1)
@@ -250,7 +251,7 @@
                     );
                   }
                   await this.handleUpdate({
-                    params,
+                    params: { ...params, saveFlag: true },
                   });
                   this.handleClick('cancel');
                 } catch (error) {

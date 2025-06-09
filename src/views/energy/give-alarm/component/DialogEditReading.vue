@@ -144,7 +144,7 @@
                     this.$message.success('操作成功');
                   } else {
                     await this.handleUpdate({
-                      params,
+                      params: { ...params, saveFlag: false },
                     });
                   }
                   this.handleClick('cancel');

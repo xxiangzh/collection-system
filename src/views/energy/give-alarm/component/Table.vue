@@ -88,7 +88,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'updatePriorPeriodReading', row)}
-                    disabled={![0, 2, 3].includes(row.state) || !isCurMonth}
+                    disabled={!(([2].includes(row.state) && isCurMonth) || [0, 3].includes(row.state))}
                   >
                     修改上期读数
                   </el-button>
@@ -98,7 +98,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'updateCurrentPeriodReading', row)}
-                    disabled={![2].includes(row.state) || !isCurMonth}
+                    disabled={!(([2].includes(row.state) && isCurMonth) || [0, 3].includes(row.state))}
                   >
                     修改本期读数
                   </el-button>
