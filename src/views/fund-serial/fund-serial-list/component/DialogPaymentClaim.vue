@@ -178,7 +178,7 @@
         }
       },
       async getTableData() {
-        const { projectIdList, payTimeStart, payTimeEnd } = this.searchFormData.data;
+        const { projectIdList, payTimeStart, payTimeEnd, payWay } = this.searchFormData.data;
         if (!payTimeStart || !payTimeEnd) {
           this.$message.warning('收款时间不能为空');
           return;
@@ -187,6 +187,7 @@
           {
             ...this.searchFormData.data,
             projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
+            payWay: payWay || undefined,
           },
           'getPaySerialList'
         );
@@ -315,7 +316,7 @@
                   const params = {
                     ...this.form,
                     handlingFee: this.form.handlingFee || 0,
-                    claimDetailDTOList: this.selectedRows,
+                    claimDetailDTOList: this.selectedRows.map(({ id, fee, claimFee }) => ({ id, fee, claimFee })),
                   };
                   await api.baseApi(params, 'submit');
                   this.$message.success('操作成功');
