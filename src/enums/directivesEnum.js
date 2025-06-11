@@ -112,6 +112,10 @@ export default {
     // 关联
     directives: [{ name: 'permission', value: 'LINK' }],
   },
+  linkMeter: {
+    // 关联仪表
+    directives: [{ name: 'permission', value: 'LINK_METER' }],
+  },
   end: {
     // 终止
     directives: [{ name: 'permission', value: 'END' }],

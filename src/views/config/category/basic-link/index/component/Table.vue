@@ -50,43 +50,51 @@
       },
     },
     data() {
+      const optColumn = {
+        label: '操作',
+        width: 200,
+        prop: 'name',
+        fixed: 'right',
+        render: (h, { row }) => {
+          const isDisabled = row.isCustomer === false;
+          const BTN_ARR = {
+            detail: (
+              <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                查看
+              </el-button>
+            ),
+            link: (
+              <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', { ...row })}>
+                关联
+              </el-button>
+            ),
+            editStartTime: (
+              <el-button
+                type="text"
+                disabled={isDisabled}
+                size="medium"
+                on-click={() => this.$emit('action', 'editStartTime', row)}
+              >
+                修改开始时间
+              </el-button>
+            ),
+            linkMeter: (
+              <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', { ...row, isLinkMeter: true })}>
+                关联仪表
+              </el-button>
+            ),
+          };
+          const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
+          optColumn.width = SHOW_BTN_ARR.reduce(
+            (acc, cur) => acc.plus({ detail: 30, link: 30, editStartTime: 90, linkMeter: 60 }[cur] || 0),
+            this.Big((SHOW_BTN_ARR.length + 1) * 10)
+          ).toNumber();
+          console.log(optColumn.width, 'optColumn.width', SHOW_BTN_ARR);
+          return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, 3);
+        },
+      };
       return {
-        columns: [
-          ...COLUMNS,
-          {
-            label: '操作',
-            width: 200,
-            prop: 'name',
-            fixed: 'right',
-            render: (h, { row }) => {
-              const isDisabled = row.isCustomer === false;
-              const BTN_ARR = {
-                detail: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
-                    查看
-                  </el-button>
-                ),
-                link: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'edit', row)}>
-                    关联
-                  </el-button>
-                ),
-                editStartTime: (
-                  <el-button
-                    type="text"
-                    disabled={isDisabled}
-                    size="medium"
-                    on-click={() => this.$emit('action', 'editStartTime', row)}
-                  >
-                    修改开始时间
-                  </el-button>
-                ),
-              };
-              const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
-              return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
-            },
-          },
-        ],
+        columns: [...COLUMNS, optColumn],
       };
     },
     methods: {

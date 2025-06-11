@@ -33,7 +33,7 @@
       <div
         class="table-row-add"
         @click="addRow"
-        v-if="!disabled && updateRow.relationType !== 'CTR' && updateRow.isCustomer !== false"
+        v-if="!disabled && updateRow.relationType !== 'CTR' && updateRow.isCustomer !== false && !isLinkMeter"
         ><i class="el-icon-plus"></i>添加收费项</div
       >
     </div>
@@ -227,7 +227,7 @@
             showOverflowTooltip: true,
             render: (h, { row }) => {
               // 按面积计费feeRuleId=1
-              return (row.editStatus || row.editMagnificationStatus) && parseInt(row.feeRuleId, 10) === 1 ? (
+              return (row.editStatus || row.editMagnificationStatus) && parseInt(row.feeRuleId, 10) === 1 && !this.isLinkMeter ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -278,7 +278,8 @@
               const hasSubMeter = subMeterLength > 0;
               return ((row.editStatus && row.isEnergy) || (row.editMagnificationStatus && row.isEnergy)) &&
                 !row.subMeterNo &&
-                !hasMultiSubMeter ? (
+                !hasMultiSubMeter &&
+                !this.isLinkMeter ? (
                 <el-input-number
                   size="mini"
                   controls={false}
@@ -304,7 +305,8 @@
             prop: 'effectStartDate',
             width: 180,
             render: (h, { row }) => {
-              return this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus ? (
+              return (this.updateRow.action === 'editStartTime' || row.editStatus || row.editMagnificationStatus) &&
+                !this.isLinkMeter ? (
                 <el-date-picker
                   v-model={row.effectStartDate}
                   type="date"
@@ -328,7 +330,7 @@
             prop: 'effectEndDate',
             width: 180,
             render: (h, { row }) => {
-              return row.editStatus || row.editMagnificationStatus ? (
+              return (row.editStatus || row.editMagnificationStatus) && !this.isLinkMeter ? (
                 <el-date-picker
                   v-model={row.effectEndDate}
                   type="date"
@@ -389,7 +391,9 @@
                         >
                           修改
                         </el-button>
-                        <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} {...this.directives.delete} />
+                        {!this.isLinkMeter && (
+                          <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} {...this.directives.delete} />
+                        )}
                       </div>
                     ))}
                 </div>
@@ -444,6 +448,9 @@
       isEditFeeArea() {
         const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
         return btnArr?.includes('EDIT_FEE_AREA');
+      },
+      isLinkMeter() {
+        return !!this.updateRow.isLinkMeter;
       },
     },
     async created() {
