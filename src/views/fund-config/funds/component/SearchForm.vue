@@ -11,6 +11,7 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { OR_NUM } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -18,16 +19,7 @@
       return {
         listTypeInfo: {
           manufacturerList: [],
-          enableList: {
-            1: {
-              label: '启用',
-              value: 1,
-            },
-            0: {
-              label: '禁用',
-              value: 0,
-            },
-          },
+          enableList: OR_NUM,
         },
         formData: {
           ref: null,

@@ -15,6 +15,14 @@ export default [
           typeName: 'fund-config-funds',
         },
       },
+      {
+        path: '/fund-config/trades',
+        component: () => import('@/views/fund-config/trades/index.vue'),
+        meta: {
+          title: '交易对账配置',
+          typeName: 'fund-config-trades',
+        },
+      },
     ],
   },
 ];

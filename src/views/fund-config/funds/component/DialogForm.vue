@@ -7,28 +7,26 @@
     width="820px"
     @close="handleClick('cancel')"
   >
-    <div class="sporadic-create">
-      <elm-form
-        :ref-obj.sync="formData.ref"
-        :data="formData.data"
-        :field-list="formData.fieldList"
-        :list-type-info="listTypeInfo"
-        :rules="formData.rules"
-        label-width="150px"
-        @handleEvent="handleEvent"
-      >
-        <template v-slot:form-jobTime>
-          <el-time-picker v-model="formData.data.jobTime" format="HH:mm" value-format="HH:mm" placeholder="请选择时间" disabled>
-          </el-time-picker>
-        </template>
-        <template v-slot:form-table>
-          <el-button class="pay-set" type="primary" @click="handleAdd">添加</el-button>
-          <el-form ref="tableForm" :model="tableForm" v-show="tableForm.data.length">
-            <elm-table border :columns="tableForm.columns" :data="tableForm.data" max-height="340px" />
-          </el-form>
-        </template>
-      </elm-form>
-    </div>
+    <elm-form
+      :ref-obj.sync="formData.ref"
+      :data="formData.data"
+      :field-list="formData.fieldList"
+      :list-type-info="listTypeInfo"
+      :rules="formData.rules"
+      label-width="150px"
+      @handleEvent="handleEvent"
+    >
+      <template v-slot:form-jobTime>
+        <el-time-picker v-model="formData.data.jobTime" format="HH:mm" value-format="HH:mm" placeholder="请选择时间" disabled>
+        </el-time-picker>
+      </template>
+      <template v-slot:form-table>
+        <el-button class="pay-set" type="primary" @click="handleAdd">添加</el-button>
+        <el-form ref="tableForm" :model="tableForm" v-show="tableForm.data.length">
+          <elm-table border :columns="tableForm.columns" :data="tableForm.data" max-height="340px" />
+        </el-form>
+      </template>
+    </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" v-preventReClick @click="handleClick('save')">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
@@ -98,6 +96,7 @@
               required: true,
               el: {
                 clearable: true,
+                maxlength: 200,
               },
             },
             table: {

@@ -103,6 +103,7 @@ const urls = Object.assign(
     {
       'fund-config-funds': 'fund-verify-config/page',
       'fund-serial-list': 'fund/serial/page',
+      'fund-config-trades': 'trade-recon-config/page',
     },
     finance
   )

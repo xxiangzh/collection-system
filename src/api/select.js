@@ -527,10 +527,18 @@ const sApi = {
       data,
     });
   },
-  // 接口厂商
+  // 资金对账接口厂商
   manufacturerList(data) {
     return request({
       url: `${finance}/fund-verify-config/manufacturer/list`,
+      method: 'get',
+      data,
+    });
+  },
+  // 交易对账渠道
+  reconChannelsList(data) {
+    return request({
+      url: `${finance}/trade-recon-config/channels`,
       method: 'get',
       data,
     });
