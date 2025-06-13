@@ -91,9 +91,9 @@
             try {
               await Api.baseApi(
                 {
-                  ...this.searchData,
-                  startDate: formatTime(tranTimeStart, '{y}-{m}-{d}'),
-                  endDate: formatTime(tranTimeEnd, '{y}-{m}-{d}'),
+                  accountNoList: this.searchData.accountNoList,
+                  startDate: formatTime(tranTimeStart, '{y}{m}{d}'),
+                  endDate: formatTime(tranTimeEnd, '{y}{m}{d}'),
                 },
                 'handSync'
               );
