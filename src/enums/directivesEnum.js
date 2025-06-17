@@ -426,4 +426,12 @@ export default {
     // 取消认领
     directives: [{ name: 'permission', value: 'CANCEL_CLAIM' }],
   },
+  retry: {
+    // 重试
+    directives: [{ name: 'permission', value: 'RETRY' }],
+  },
+  retryRecon: {
+    // 重试对账
+    directives: [{ name: 'permission', value: 'RETRY_RECON' }],
+  },
 };
