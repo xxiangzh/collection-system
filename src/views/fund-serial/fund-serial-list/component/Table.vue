@@ -93,7 +93,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'detail', row)}
-                    disabled={!(row.claimState === 'PART' || row.claimState === 'ALL')}
+                    // disabled={!(row.claimState === 'PART' || row.claimState === 'ALL')}
                   >
                     认领明细
                   </el-button>

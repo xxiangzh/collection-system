@@ -48,6 +48,7 @@
   import { SEARCH_FIELD_LIST_DETAIL } from '../constant/searchFields';
   import { COLUMNS_DETAIL } from '../constant/columns';
   import api from '../service/api';
+  import { getProjectAssign } from '../service/interactors';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -111,13 +112,10 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        const { accountNo, accountNoMap } = this.updateRow;
-        const id = accountNoMap?.[accountNo]?.id;
-        const [{ data: projectList = [] }] = await Promise.all([id && api.baseApi(id, 'projectAssign')]);
-
+        const projectList = await getProjectAssign(this.updateRow);
         this.listTypeInfo = {
           ...this.listTypeInfo,
-          projectList: projectList.map((i) => ({ label: i.name, value: i.id })),
+          projectList,
         };
         await this.getTableData();
       },

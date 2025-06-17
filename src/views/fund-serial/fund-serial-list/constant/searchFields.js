@@ -1,4 +1,4 @@
-function generateTimeEl() {
+export function generateTimeEl() {
   function disabledDate() {
     return false;
   }
@@ -10,19 +10,22 @@ function generateTimeEl() {
     'default-time': ['00:00:00', '23:59:59'],
     'picker-options': {
       onPick({ maxDate, minDate }) {
-        const ts = 60 * 60 * 24 * 30 * 1000;
-        el['picker-options'] = {
-          ...el['picker-options'],
-          disabledDate:
-            (maxDate && !minDate) || (minDate && !maxDate)
-              ? function (time) {
-                  const date = maxDate || minDate;
-                  return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
-                }
-              : disabledDate,
-        };
+        el.setDisabledDate({ maxDate, minDate });
       },
       disabledDate,
+    },
+    setDisabledDate({ maxDate, minDate } = {}) {
+      const ts = 60 * 60 * 24 * 30 * 1000;
+      el['picker-options'] = {
+        ...el['picker-options'],
+        disabledDate:
+          (maxDate && !minDate) || (minDate && !maxDate)
+            ? function (time) {
+                const date = maxDate || minDate;
+                return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
+              }
+            : disabledDate,
+      };
     },
   };
 
@@ -33,10 +36,8 @@ export const FIELD_LIST = [
   {
     label: '交易时间',
     value: 'tranTime',
-    type: 'date',
-    hidden: true,
-    event: 'tranTime',
-    el: generateTimeEl(),
+    type: 'slot',
+    slotName: 'form-tranTime',
   },
   {
     label: '收款银行账户',
@@ -157,16 +158,26 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
   {
     label: '收款时间',
     value: 'payTime',
-    type: 'date',
-    hidden: true,
-    event: 'payTime',
-    el: generateTimeEl(),
+    type: 'slot',
   },
   {
     label: '付款方式',
     value: 'payWay',
     type: 'select',
     list: 'paywayList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '支付机构',
+    value: 'payChannel',
+    type: 'select',
+    list: 'payChannelList',
     defaultProps: {
       label: 'label',
       value: 'value',

@@ -24,6 +24,14 @@
         label-width="80px"
         inline
       >
+        <template v-slot:form-payTime>
+          <el-date-picker
+            v-model="searchFormData.data.payTime"
+            v-bind="payTimeEl"
+            @change="handleEvent('payTime', searchFormData.data.payTime)"
+            @blur="payTimeEl.setDisabledDate()"
+          />
+        </template>
       </elm-form>
       <elm-vxe-table
         border
@@ -57,11 +65,13 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { SEARCH_FIELD_LIST_PAYMENT_CLAIM } from '../constant/searchFields';
+  import { SEARCH_FIELD_LIST_PAYMENT_CLAIM, generateTimeEl } from '../constant/searchFields';
   import { FIELD_LIST_PAYMENT_CLAIM } from '../constant/fields';
   import { COLUMNS_PAYMENT_CLAIM } from '../constant/columns';
   import api from '../service/api';
   import { formatTime, debounce } from '@/utils/util.js';
+  import { payChannelList } from '@/enums/commonEnum';
+  import { getProjectAssign } from '../service/interactors';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -94,8 +104,9 @@
         },
         loading: false,
         dialogShow: true,
-        listTypeInfo: {},
+        listTypeInfo: { payChannelList },
         calcLoading: false,
+        payTimeEl: generateTimeEl(),
       };
     },
     created() {
@@ -121,9 +132,8 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        const { accountNo, tranTime, accountNoMap } = this.updateRow;
-        const id = accountNoMap?.[accountNo]?.id;
-        const [{ data: projectList = [] }] = await Promise.all([id && api.baseApi(id, 'projectAssign')]);
+        const { tranTime } = this.updateRow;
+        const projectList = await getProjectAssign(this.updateRow);
         let payTime;
         if (tranTime) {
           let date = new Date(tranTime);
@@ -134,7 +144,7 @@
         this.handleEvent('payTime', payTime);
         this.listTypeInfo = {
           ...this.listTypeInfo,
-          projectList: projectList.map((i) => ({ label: i.name, value: i.id })),
+          projectList,
         };
         this.getBuildingsList();
         await this.getTableData();

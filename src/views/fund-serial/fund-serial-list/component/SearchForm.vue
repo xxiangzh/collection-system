@@ -17,12 +17,20 @@
         <el-input v-model="formData.data.tranAmountEnd" v-inputLimit="{ limit: 2, type: '+', min: 0 }" @blur="blur('max')" />
       </div>
     </template>
+    <template v-slot:form-tranTime>
+      <el-date-picker
+        v-model="formData.data.tranTime"
+        v-bind="tranTimeEl"
+        @change="handleEvent('tranTime', formData.data.tranTime)"
+        @blur="tranTimeEl.setDisabledDate()"
+      />
+    </template>
   </search-form-prefix>
 </template>
 
 <script>
   import { mapActions } from 'vuex';
-  import { FIELD_LIST } from '../constant/searchFields';
+  import { FIELD_LIST, generateTimeEl } from '../constant/searchFields';
   import { useSearch } from '@/hooks/event/useSearch';
   import Api from '../service/api';
 
@@ -55,6 +63,7 @@
         },
         noInitParams: {},
         accountNoMap: {},
+        tranTimeEl: generateTimeEl(),
       };
     },
     watch: {
