@@ -341,6 +341,7 @@
           nonCodeFlag: true,
           // businessCode: businessCodeList[this.dialogData.type],
           showSettled: true,
+          masterOwnerId: undefined, // 1001374 不要传 masterOwnerId
         };
         const { data } = await Api.baseApi(obj, this.dialogData.type);
         this.dData = { ...this.dialogData.data, ...data };

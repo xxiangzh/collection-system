@@ -369,6 +369,7 @@
             receivableMonthList,
             nonCodeFlag: true,
             showSettled: true,
+            masterOwnerId: undefined, // 1001374 不要传 masterOwnerId
           };
           const { data } = await Api.baseApi(obj, 'billforadjust');
           this.tableData = (data.bills ?? []).map((item) => ({
