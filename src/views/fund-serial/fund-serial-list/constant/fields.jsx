@@ -31,6 +31,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
     el: {
       clearable: true,
       'v-inputLimit': { limit: 2, type: '+', min: 0 },
+      disabled: true,
     },
   },
   {

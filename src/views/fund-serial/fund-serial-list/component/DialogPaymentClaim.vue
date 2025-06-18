@@ -69,7 +69,7 @@
   import { FIELD_LIST_PAYMENT_CLAIM } from '../constant/fields';
   import { COLUMNS_PAYMENT_CLAIM } from '../constant/columns';
   import api from '../service/api';
-  import { formatTime, debounce } from '@/utils/util.js';
+  import { formatTime } from '@/utils/util.js';
   import { payChannelList } from '@/enums/commonEnum';
   import { getProjectAssign } from '../service/interactors';
 
@@ -124,6 +124,8 @@
         reclaimAmount: this.updateRow.notClaimAmount,
         remark: '',
       };
+      const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
+      this.$findItem(this.formData.fieldList, 'handlingFee').el.disabled = !btnArr?.includes('PAYMENT_CLAIM_EDIT_FEE');
       this.init();
       this.getSelect();
     },
@@ -188,7 +190,7 @@
         }
       },
       async getTableData() {
-        const { projectIdList, payTimeStart, payTimeEnd, payWay, payChannel } = this.searchFormData.data;
+        const { projectIdList, payTimeStart, payTimeEnd } = this.searchFormData.data;
         if (!payTimeStart || !payTimeEnd) {
           this.$message.warning('收款时间不能为空');
           return;
@@ -197,8 +199,6 @@
           {
             ...this.searchFormData.data,
             projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
-            payWay: payWay || undefined,
-            payChannel: payChannel || undefined,
           },
           'getPaySerialList'
         );
