@@ -79,7 +79,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'retry', row)}
-                    disabled={!(row.reconType === 'active' && row.batchState === 'RETRY')}
+                    disabled={!(row.reconType === 'active' && (row.batchState === 'RETRY' || row.batchState === 'FAIL'))}
                   >
                     重试
                   </el-button>
