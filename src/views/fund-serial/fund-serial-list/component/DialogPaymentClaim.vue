@@ -121,7 +121,7 @@
         handlingFee: 0,
         oppAccountName,
         oppAccountNo,
-        reclaimAmount: this.updateRow.tranAmount,
+        reclaimAmount: this.updateRow.notClaimAmount,
         remark: '',
       };
       this.init();
@@ -188,7 +188,7 @@
         }
       },
       async getTableData() {
-        const { projectIdList, payTimeStart, payTimeEnd, payWay } = this.searchFormData.data;
+        const { projectIdList, payTimeStart, payTimeEnd, payWay, payChannel } = this.searchFormData.data;
         if (!payTimeStart || !payTimeEnd) {
           this.$message.warning('收款时间不能为空');
           return;
@@ -198,60 +198,48 @@
             ...this.searchFormData.data,
             projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
             payWay: payWay || undefined,
+            payChannel: payChannel || undefined,
           },
           'getPaySerialList'
         );
-        this.tableData = data ?? [];
-        this.selectedRows = [];
-        this.calcAmount();
+        this.tableData = (data ?? []).map((item) => {
+          const { amount, fee, claimFee } = item;
+          return {
+            ...item,
+            claimFee: claimFee
+              ? claimFee
+              : this.Big(amount || 0)
+                  .minus(fee || 0)
+                  .toNumber(),
+          };
+        });
+        this.handleSelectionChange([]);
       },
-      debounceCalcAmount: debounce(async function () {
+      calcAmount(changeType) {
         this.calcLoading = true;
         try {
-          const { handlingFee } = this.form;
-          let feeMap = {};
-          if (this.selectedRows.length > 0) {
-            const { data } = await api.baseApi(
-              {
-                totalAmount: handlingFee || 0,
-                serviceFeeCalDTOList: this.selectedRows.map((i) => ({
-                  amount: i.amount,
-                  id: i.id,
-                  serialNo: i.serialNo,
-                })),
-              },
-              'getFeeList'
-            );
-            feeMap = data?.reduce((prev, curr) => {
-              prev[curr.id] = curr;
-              return prev;
-            }, {});
-          }
           let claimAmount = this.Big(0);
-          this.tableData.forEach((i) => {
-            i.fee = 0;
-            i.claimFee = null;
-          });
+          let fee = this.Big(0);
           this.selectedRows.forEach((i) => {
-            i.fee = feeMap[i.id]?.fee;
-            i.claimFee = feeMap[i.id]?.claimFee;
             claimAmount = claimAmount.plus(i.amount);
+            fee = fee.plus(i.fee);
           });
-          claimAmount = claimAmount.minus(handlingFee || 0);
-          this.form.claimAmount = claimAmount.toNumber();
+          if (changeType === 'fee') {
+            fee = this.Big(this.form.handlingFee || 0);
+          }
+          if (changeType === 'rows') {
+            this.form.handlingFee = fee.toNumber();
+          }
+          this.form.claimAmount = claimAmount.minus(fee).toNumber();
         } catch (error) {
           console.log(error);
         } finally {
           this.calcLoading = false;
         }
-      }, 1000),
-      calcAmount() {
-        this.calcLoading = true;
-        this.debounceCalcAmount();
       },
       handleSelectionChange(rows) {
         this.selectedRows = rows;
-        this.calcAmount();
+        this.calcAmount('rows');
       },
       getSummaries(param) {
         const { columns, data } = param;
@@ -283,7 +271,7 @@
             this.getBuildingsList();
             break;
           case 'handlingFee':
-            this.calcAmount();
+            this.calcAmount('fee');
             break;
           default:
             break;
@@ -301,10 +289,6 @@
             this.$emit('input', false);
             break;
           case 'save':
-            if (this.calcLoading) {
-              this.$message.warning('正在计算手续费，请稍后再试');
-              return;
-            }
             if (!this.selectedRows.length) {
               this.$message.warning('请选择数据');
               return;
@@ -326,7 +310,7 @@
                   const params = {
                     ...this.form,
                     handlingFee: this.form.handlingFee || 0,
-                    claimDetailDTOList: this.selectedRows.map(({ id, fee, claimFee }) => ({ id, fee, claimFee })),
+                    claimDetailDTOList: this.selectedRows.map(({ id }) => ({ id })),
                   };
                   await api.baseApi(params, 'submit');
                   this.$message.success('操作成功');
