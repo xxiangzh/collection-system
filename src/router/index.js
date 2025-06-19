@@ -15,6 +15,9 @@ import energy from './modules/energy';
 import trade from './modules/trade';
 import payment from './modules/payment';
 import approve from './modules/approve';
+import fundConfig from './modules/fund-config';
+import fundSerial from './modules/fund-serial';
+import fundTrade from './modules/fund-trade';
 
 const defineProperty = Object.defineProperty;
 Object.defineProperty = function (...rest) {
@@ -72,6 +75,9 @@ const defaultRoute = {
     ...energy,
     ...payment,
     ...approve,
+    ...fundConfig,
+    ...fundSerial,
+    ...fundTrade,
   ],
 };
 

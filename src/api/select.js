@@ -9,7 +9,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import memoize from 'memoize';
 
-const { base, config, core, idc } = service;
+const { base, config, core, idc, finance } = service;
 
 const sApi = {
   // 数据字典api
@@ -524,6 +524,22 @@ const sApi = {
     return request({
       url: `${core}/org/company/tree`,
       method: 'post',
+      data,
+    });
+  },
+  // 资金对账接口厂商
+  manufacturerList(data) {
+    return request({
+      url: `${finance}/fund-verify-config/manufacturer/list`,
+      method: 'get',
+      data,
+    });
+  },
+  // 交易对账渠道
+  reconChannelsList(data) {
+    return request({
+      url: `${finance}/trade-recon-config/channels`,
+      method: 'get',
       data,
     });
   },

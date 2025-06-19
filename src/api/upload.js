@@ -9,7 +9,7 @@ import request from 'configs/fetch';
 import baseUrl, { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc, review } = service;
+const { base, idc, review, finance } = service;
 
 const uploadUrls = Object.assign(
   prefixUrlsObj(
@@ -46,6 +46,12 @@ const uploadUrls = Object.assign(
       'sms-blacklist': 'urge/smsexclude/import',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'fund-serial-list': 'fund/serial/init/importTemplate',
+    },
+    finance
   )
 );
 
@@ -106,6 +112,13 @@ const exportUrls = Object.assign(
       'approve-manage': 'item/export',
     },
     review
+  ),
+  prefixUrlsObj(
+    {
+      'fund-serial-list': 'fund/serial/export',
+      'fund-trade-batch': 'recon/batch/init/batchExport',
+    },
+    finance
   )
 );
 
@@ -142,6 +155,12 @@ const exportTemplateUrls = Object.assign(
       'sms-blacklist': '/urge/smsexclude/template',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'fund-serial-list': 'fund/serial/init/exportTemplate',
+    },
+    finance
   )
 );
 

@@ -296,3 +296,16 @@ export const chargeBusinessTypeList = {
   ODD: { label: '零星收款', value: 'ODD' },
   PARK: { label: '车场收款', value: 'PARK' },
 };
+
+export const payChannelList = {
+  PAY_PING_PLUS_PLUS: { label: 'PING++', value: 'PAY_PING_PLUS_PLUS' },
+  PAY_COMM_UNION: { label: '通联支付', value: 'PAY_COMM_UNION' },
+  CCB_PAY: { label: '建行支付', value: 'CCB_PAY' },
+  COL_COMMON_UNION: { label: '深圳通联', value: 'COL_COMMON_UNION' },
+  COL_GUANGZHOU_UNION: { label: '广州银联', value: 'COL_GUANGZHOU_UNION' },
+  COL_FINANCE_UNION: { label: '金融联', value: 'COL_FINANCE_UNION' },
+  COL_OFFLINE_BANK: { label: '线下银行', value: 'COL_OFFLINE_BANK' },
+  PAY_OTHER: { label: '其他', value: 'PAY_OTHER' },
+  PAY_SUIXINGFU: { label: '随行付', value: 'PAY_SUIXINGFU' },
+  PAY_KUAIQIAN: { label: '快钱支付', value: 'PAY_KUAIQIAN' },
+};

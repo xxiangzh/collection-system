@@ -422,4 +422,20 @@ export default {
     // 策略调度记录
     directives: [{ name: 'permission', value: 'RECORD' }],
   },
+  paymentClaim: {
+    // 缴费认领
+    directives: [{ name: 'permission', value: 'PAYMENT_CLAIM' }],
+  },
+  cancelClaim: {
+    // 取消认领
+    directives: [{ name: 'permission', value: 'CANCEL_CLAIM' }],
+  },
+  retry: {
+    // 重试
+    directives: [{ name: 'permission', value: 'RETRY' }],
+  },
+  retryRecon: {
+    // 重试对账
+    directives: [{ name: 'permission', value: 'RETRY_RECON' }],
+  },
 };
