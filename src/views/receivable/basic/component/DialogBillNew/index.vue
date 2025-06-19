@@ -203,6 +203,7 @@
           ...this.updateRow,
           nonCodeFlag: true,
           showSettled: true,
+          masterOwnerId: undefined, // 1001374 不要传 masterOwnerId
         },
         'billnew'
       );
