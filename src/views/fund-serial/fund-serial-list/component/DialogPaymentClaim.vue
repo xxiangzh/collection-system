@@ -310,7 +310,7 @@
                   const params = {
                     ...this.form,
                     handlingFee: this.form.handlingFee || 0,
-                    claimDetailDTOList: this.selectedRows.map(({ id }) => ({ id })),
+                    claimDetailDTOList: this.selectedRows.map(({ id, amount }) => ({ id, amount })),
                   };
                   await api.baseApi(params, 'submit');
                   this.$message.success('操作成功');

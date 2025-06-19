@@ -47,6 +47,8 @@ Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
 Vue.prototype.$operationLog = operationLog;
 operationLog.setConfigs(approveConfigs);
 Vue.use(ElmUi);
+ElmUi.ElmDialog.props.closeOnClickModal.default = false;
+ElmUi.ElmDialog.props.closeOnPressEscape.default = false;
 Vue.component('ElDialog', ElmUi.ElmDialog);
 Vue.component('router-keep-alive', RouterkeepAlive);
 Vue.use(preventReClick);
