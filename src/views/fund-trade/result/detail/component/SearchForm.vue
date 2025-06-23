@@ -12,7 +12,7 @@
   import { mapActions } from 'vuex';
   import { FIELD_LIST } from '../constant/searchFields';
   import { formatTime } from '@/utils/util.js';
-  import { reconChannelList, reconResultList, reconStateList } from '../../index/constant/enums';
+  import { reconChannelList, reconResultList, reconStateList } from '../../result/constant/enums';
 
   export default {
     name: 'SearchForm',

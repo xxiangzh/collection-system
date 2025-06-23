@@ -105,7 +105,7 @@ const urls = Object.assign(
       'fund-serial-list': 'fund/serial/page',
       'fund-config-trades': 'trade-recon-config/page',
       'fund-trade-batch': 'recon/batch/init/batchPage',
-      'fund-trade-result-index': 'recon/batch/page',
+      'fund-trade-result-result': 'recon/batch/page',
       'fund-trade-result-detail': 'recon/detail/page',
     },
     finance

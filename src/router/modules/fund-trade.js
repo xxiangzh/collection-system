@@ -39,11 +39,11 @@ export default [
         },
         children: [
           {
-            path: '/fund-trade/result/index',
-            component: () => import('@/views/fund-trade/result/index/index.vue'),
+            path: '/fund-trade/result/result',
+            component: () => import('@/views/fund-trade/result/result/index.vue'),
             meta: {
               title: '对账结果',
-              typeName: 'fund-trade-result-index',
+              typeName: 'fund-trade-result-result',
               activeMenu: '/fund-trade/result',
               isHiddenTitle: true,
             },
