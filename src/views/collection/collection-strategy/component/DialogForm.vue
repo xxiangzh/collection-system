@@ -19,7 +19,13 @@
       :disabled="updateRow && updateRow.isDetail"
     >
       <template v-slot:form-acts>
-        <ActGroup ref="actGroupRef" :data="formData.data.acts" :disabled="updateRow && updateRow.isDetail"></ActGroup>
+        <ActGroup
+          v-if="isInit"
+          ref="actGroupRef"
+          :data="formData.data.acts"
+          :disabled="updateRow && updateRow.isDetail"
+          :isConditionV1="isConditionV1"
+        ></ActGroup>
       </template>
     </elm-form>
     <template v-slot:footer v-if="!updateRow || !updateRow.isDetail">
@@ -49,6 +55,18 @@
       dialogTitle() {
         return this.updateRow?.isEdit ? '修改催收策略' : this.updateRow?.isDetail ? '催收策略详情' : `新建催收策略`;
       },
+      isConditionV1() {
+        return this.formData.data.conditionVersion === 1;
+      },
+    },
+    watch: {
+      isConditionV1: {
+        handler(val) {
+          this.formData.fieldList.isAppVisible.show = !!val;
+          this.formData.fieldList.customerTags.show = !!val;
+        },
+        immediate: true,
+      },
     },
     data() {
       return {
@@ -63,12 +81,13 @@
         formData: {
           ref: null,
           data: {
-            isAppVisible: true,
+            isAppVisible: false,
             isSyncIoc: true,
             name: '',
             type: null,
             acts: [], // 催收行为组
             customerTags: [],
+            conditionVersion: 2,
           },
           rules: {},
           fieldList: {
@@ -92,6 +111,7 @@
               el: {
                 style: 'width: 240px',
               },
+              show: false,
             },
             isSyncIoc: {
               label: '是否同步工单',
@@ -139,6 +159,7 @@
                 style: 'width: 260px',
                 clearable: true,
               },
+              show: false,
             },
             acts: {
               label: '', // 催收行为组
@@ -148,12 +169,16 @@
             },
           },
         },
+        isInit: false,
       };
     },
     async created() {
       if (this.updateRow) {
-        this.getDetail();
+        await this.getDetail();
       }
+      this.$nextTick(() => {
+        this.isInit = true;
+      });
     },
     methods: {
       ...mapActions('saves', ['saveData']),
@@ -170,16 +195,17 @@
         const arr = acts.map((act) => ({
           ...act,
           time: act.startTime ? [act.startTime, act.endTime] : null,
-          conditions: act.conditions.map((item) => {
-            const obj = deepClone(item);
-            obj.compareList = [];
-            obj.valueList = [];
-            obj.conditionValue =
-              obj.condition === 'PTRSN' || obj.condition === 'OWRS' || obj.condition === 'RERS'
-                ? obj.conditionValue.split(',')
-                : obj.conditionValue;
-            return obj;
-          }),
+          conditions:
+            act.conditions?.map((item) => {
+              const obj = deepClone(item);
+              obj.compareList = [];
+              obj.valueList = [];
+              obj.conditionValue =
+                obj.condition === 'PTRSN' || obj.condition === 'OWRS' || obj.condition === 'RERS'
+                  ? obj.conditionValue.split(',')
+                  : obj.conditionValue;
+              return obj;
+            }) ?? [],
         }));
         data.acts = arr;
         this.formData.data = {
@@ -245,6 +271,7 @@
 <style lang="scss" scoped>
   .normal-dialog::v-deep .el-dialog {
     width: fit-content !important;
+    min-width: 835px;
   }
   .normal-dialog::v-deep .form-inline {
     display: inline-block;
