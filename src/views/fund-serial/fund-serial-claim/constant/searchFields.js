@@ -40,7 +40,7 @@ export const FIELD_LIST = [
     slotName: 'form-tranTime',
   },
   {
-    label: '收款银行账户',
+    label: '本方银行账户',
     value: 'accountNoArr',
     type: 'select',
     list: 'accountNoList',
@@ -57,7 +57,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '付款方户名',
+    label: '对方账户名称',
     value: 'oppAccountName',
     type: 'input',
     el: {

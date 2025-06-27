@@ -37,7 +37,7 @@ export const FIELD_LIST = [
     label: '组织机构',
     value: 'deptId',
     type: 'tree-select',
-    list: 'deptList',
+    list: 'deptListExcludeProject',
     className: 'select-organiza',
     el: {
       clearable: true,
@@ -56,7 +56,7 @@ export const FIELD_LIST = [
     slotName: 'form-tranTime',
   },
   {
-    label: '收款银行账户',
+    label: '本方银行账户',
     value: 'accountNoArr',
     type: 'select',
     list: 'accountNoList',
@@ -73,7 +73,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '付款方户名',
+    label: '对方账户名称',
     value: 'oppAccountName',
     type: 'input',
     el: {
@@ -135,19 +135,18 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '已平账项目',
+    label: '已平账组织',
     value: 'allocProjectId',
-    type: 'select',
-    list: 'projectList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    type: 'tree-select',
+    list: 'deptList',
+    className: 'select-organiza',
     el: {
-      filterable: true,
       clearable: true,
-      placeholder: '请选择物业项目',
+      filterable: true,
+    },
+    defaultProps: {
+      label: 'name',
+      value: 'id',
     },
   },
   {

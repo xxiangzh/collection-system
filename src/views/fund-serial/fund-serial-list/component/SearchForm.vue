@@ -47,7 +47,7 @@
     data() {
       return {
         listTypeInfo: {
-          accountNoList: [], // 收款银行账户
+          accountNoList: [], // 本方银行账户
           allocWayList: [
             { label: '手动平账', value: 'HAND' },
             { label: '自动平账', value: 'AUTO' },
@@ -61,6 +61,7 @@
             { label: '收入', value: 'IN' },
             { label: '支出', value: 'OUT' },
           ], // 交易类型
+          deptListExcludeProject: [],
           deptList: [],
         },
         formData: {
@@ -106,11 +107,14 @@
         },
       },
     },
+    async created() {
+      this.listTypeInfo.deptList = await getFundsTreeList();
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
       async getFundsTreeList() {
-        this.listTypeInfo.deptList = await getFundsTreeList({ isIncludeProject: false });
+        this.listTypeInfo.deptListExcludeProject = await getFundsTreeList({ isIncludeProject: false });
         const deptIdList = [];
         const flatId = (arr = []) => {
           arr.forEach((item) => {
@@ -118,7 +122,7 @@
             flatId(item.children);
           });
         };
-        flatId(this.listTypeInfo.deptList);
+        flatId(this.listTypeInfo.deptListExcludeProject);
         this.deptIdList = deptIdList;
       },
       async getAccountNoList() {

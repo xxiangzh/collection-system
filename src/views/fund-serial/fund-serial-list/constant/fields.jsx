@@ -24,7 +24,7 @@ export const FIELD_LIST_ALLOC = [
     },
   },
   {
-    label: '付款方账号',
+    label: '对方账号',
     value: 'oppAccountNo',
     type: 'input',
     el: {
@@ -32,7 +32,7 @@ export const FIELD_LIST_ALLOC = [
     },
   },
   {
-    label: '付款方户名',
+    label: '对方账户名称',
     value: 'oppAccountName',
     type: 'input',
     el: {
