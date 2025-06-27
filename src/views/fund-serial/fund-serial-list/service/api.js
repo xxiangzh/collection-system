@@ -1,18 +1,18 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { finance, config } = service;
+const { finance, config, core } = service;
 
 const urls = {
   handSync: `${finance}/fund/serial/init/handSync`,
   bankInfoList: `${config}/tools/bankInfo/list`,
-  getPaySerialList: `${finance}/claim/getPaySerialList`,
   projectAssign: `${config}/tools/bankInfo/projectAssign`,
-  getFeeList: `${finance}/claim/getFeeList`,
-  submit: `${finance}/claim/submit`,
-  getClaimDetailList: `${finance}/claim/getClaimDetailList`,
-  cancelClaim: `${finance}/claim/cancel`,
+  manual: `${finance}/claim/alloc/manual`,
+  serial: `${finance}/claim/alloc/serial`,
+  detail: `${finance}/claim/alloc/detail`,
+  cancelAlloc: `${finance}/claim/alloc/cancel`,
   statsCount: `${finance}/fund/serial/statsCount`,
+  getOrgList: `${core}/org/company/treePage`,
 };
 
 export default {

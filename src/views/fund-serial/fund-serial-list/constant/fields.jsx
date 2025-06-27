@@ -1,36 +1,25 @@
-export const FIELD_LIST_PAYMENT_CLAIM = [
+export const FIELD_LIST_ALLOC = [
   {
-    label: '可认领金额',
-    value: 'reclaimAmount',
+    label: '可平账金额',
+    value: 'reTranAmount',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '本次认领金额',
-    value: 'claimAmount',
+    label: '本次平账金额',
+    value: 'allocAmount',
     type: 'input',
     el: {
       disabled: true,
     },
   },
   {
-    label: '认领人',
-    value: 'claimBy',
+    label: '平账人',
+    value: 'allocBy',
     type: 'input',
     el: {
-      disabled: true,
-    },
-  },
-  {
-    label: '手续费',
-    value: 'handlingFee',
-    type: 'input',
-    event: 'handlingFee',
-    el: {
-      clearable: true,
-      'v-inputLimit': { limit: 2, type: '+', min: 0 },
       disabled: true,
     },
   },

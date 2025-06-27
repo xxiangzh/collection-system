@@ -5,12 +5,7 @@
       <page-operation :data="searchData" @action="handleEvent" @refreshTable="refreshTable" ref="pageOperation" />
       <page-table @action="handleEvent" />
     </div>
-    <dialog-payment-claim
-      v-if="dialogPaymentClaimShow"
-      v-model="dialogPaymentClaimShow"
-      :update-row="uData"
-      @refreshTable="refreshTable"
-    />
+    <dialog-alloc v-if="dialogAllocShow" v-model="dialogAllocShow" :update-row="uData" @refreshTable="refreshTable" />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
   </div>
 </template>
@@ -21,7 +16,7 @@
   import pageOperation from './component/Operation.vue';
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
-  import DialogPaymentClaim from './component/DialogPaymentClaim.vue';
+  import DialogAlloc from './component/DialogAlloc.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -33,15 +28,15 @@
       pageOperation,
       pageTable,
       DialogDetail,
-      DialogPaymentClaim,
+      DialogAlloc,
     },
     data() {
       const date = new Date();
       const tranTimeEnd = formatTime(date, '{y}-{m}-{d} 23:59:59');
-      // 提前30天
-      const tranTimeStart = formatTime(new Date(date.getTime() - 29 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
+      // 提前31天
+      const tranTimeStart = formatTime(new Date(date.getTime() - 30 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
-        dialogPaymentClaimShow: false,
+        dialogAllocShow: false,
         dialogDetailShow: false,
         uData: null,
         searchData: {
@@ -64,8 +59,8 @@
           case 'checked':
             this.selectedRows = row;
             break;
-          case 'paymentClaim':
-            this.dialogPaymentClaimShow = true;
+          case 'alloc':
+            this.dialogAllocShow = true;
             this.uData = { ...row, accountNoMap };
             break;
           case 'detail':
@@ -137,6 +132,7 @@
           this.$store.dispatch(`statistics/getStatisticData`);
         }
         this.getStatsCount();
+        this.$refs.searchForm.noInitParams.allocState = this.searchData.allocState;
       },
       getStatsCount() {
         this.$refs.pageOperation.getStatsCount();

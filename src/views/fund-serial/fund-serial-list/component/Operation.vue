@@ -8,10 +8,10 @@
       </el-tab-pane>
     </el-tabs>
     <!-- {
-          name: '自动认领',
+          name: '批量平账',
           type: 'primary',
-          permission: 'AUTO_CLAIM',
-          click: () => handleAction('autoClaim'),
+          permission: 'BATCH_ALLOC',
+          click: () => handleAction('batchAlloc'),
         }, -->
     <elm-buttons
       class="mt-15 mb-15"
@@ -23,6 +23,7 @@
           permission: 'HAND_SYNC',
           click: () => handleAction('handSync'),
         },
+
         {
           name: '批量删除',
           permission: 'BATCH_DELETE',
@@ -75,9 +76,9 @@
       tabList() {
         return [
           { label: '全部流水', value: null, key: 'totalCount' },
-          { label: '未认领', value: 'NOT', key: 'notClaimCount' },
-          { label: '部分认领', value: 'PART', key: 'partClaimCount' },
-          { label: '已认领', value: 'ALL', key: 'allClaimCount' },
+          { label: '未平账', value: 'NOT', key: 'notAllocCount' },
+          { label: '部分平账', value: 'PART', key: 'partAllocCount' },
+          { label: '已平账', value: 'ALL', key: 'allAllocCount' },
         ];
       },
       keywords: {
@@ -125,10 +126,10 @@
         this.$emit('refreshTable');
       },
       keywordsFun() {
-        const claimState = this.tabList.find((item) => item.label === this.curTab)?.value;
+        const allocState = this.tabList.find((item) => item.label === this.curTab)?.value;
         // eslint-disable-next-line vue/no-mutating-props
-        this.data.claimState = claimState;
-        this.$set(this.keywords, 'claimState', claimState);
+        this.data.allocState = allocState;
+        this.$set(this.keywords, 'allocState', allocState);
       },
       tabClick() {
         this.keywordsFun();
@@ -138,7 +139,7 @@
         });
       },
       async getStatsCount() {
-        const { data } = await api.baseApi({ ...this.keywords, claimState: undefined }, 'statsCount');
+        const { data } = await api.baseApi({ ...this.keywords, allocState: undefined }, 'statsCount');
         this.statistData = data;
       },
     },

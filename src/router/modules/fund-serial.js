@@ -14,6 +14,14 @@ export default [
           typeName: 'fund-serial-list',
         },
       },
+      {
+        path: '/fund-serial/fund-serial-claim',
+        component: () => import('@/views/fund-serial/fund-serial-claim/index.vue'),
+        meta: {
+          title: '资金认领',
+          typeName: 'fund-serial-claim',
+        },
+      },
     ],
   },
 ];
