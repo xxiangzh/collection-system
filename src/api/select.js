@@ -530,7 +530,7 @@ const sApi = {
   // 标签人群
   crowdList(data) {
     return request({
-      url: `${tag}/crowd/listForExternal`,
+      url: `${tag}/crowd/listForCharge`,
       method: 'post',
       data,
     });

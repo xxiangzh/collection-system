@@ -19,7 +19,9 @@
       >
         <el-option v-for="item in allListTypeInfo.crowdList" :key="item.id" :label="item.name" :value="item.id"> </el-option>
       </el-select>
-      <el-button icon="el-icon-plus" type="primary" plain>新建人群</el-button>
+      <el-button icon="el-icon-plus" type="primary" plain @click="goto({ code: 'TAGS', path: '/crowd-manage/list' })"
+        >新建人群</el-button
+      >
     </template>
     <template v-slot:form-conditions>
       <add-minus :value="formData.data.conditions" @add="handleAdd" @remove="handleRemove" :disabled="disabled">
@@ -268,6 +270,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { deepClone } from '@/utils/util';
   import { NewDATE, week, OR } from '@/enums/commonEnum';
+  import { goto } from '@/utils/goto';
 
   const monthDayList = [];
   for (let i = 1; i <= 12; i++) {
@@ -561,6 +564,7 @@
       }
     },
     methods: {
+      goto,
       ...mapActions('selects', ['getSelectData']),
       init() {},
       async handleEvent(evName, value, index, isInit) {
