@@ -22,7 +22,7 @@ export const COLUMNS = [
   },
   {
     label: '本方开户行',
-    minWidth: 80,
+    minWidth: 100,
     prop: 'bankName',
     showOverflowTooltip: true,
   },

@@ -127,7 +127,7 @@
             sums[index] = '分页总计';
             return;
           }
-          if (['tranAmount', 'claimAmount', 'notClaimAmount'].includes(column.property)) {
+          if (['allocAmount', 'claimAmount', 'notClaimAmount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {
