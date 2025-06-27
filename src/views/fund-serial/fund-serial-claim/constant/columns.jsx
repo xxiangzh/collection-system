@@ -2,12 +2,12 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 
 export const COLUMNS = [
-  {
-    type: 'selection',
-    width: '40px',
-    // reserveSelection: true,
-    selectable: (row) => row.claimState === 'NOT',
-  },
+  // {
+  //   type: 'selection',
+  //   width: '40px',
+  //   // reserveSelection: true,
+  //   selectable: (row) => row.claimState === 'NOT',
+  // },
   {
     label: '银行交易流水号',
     prop: 'bankTranNo',
@@ -53,7 +53,7 @@ export const COLUMNS = [
   {
     label: '交易金额',
     minWidth: 100,
-    prop: 'tranAmount',
+    prop: 'allocAmount',
     showOverflowTooltip: true,
   },
   {
