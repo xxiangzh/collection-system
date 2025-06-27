@@ -124,13 +124,16 @@
       async getAccountNoList() {
         console.log('getAccountNoList');
         const { deptId } = this.formData.data;
-        const { data } = await Api.baseApi(
-          {
-            // projectIds: this.formData.data.projectIdList,
-            deptIds: deptId ? deptId.split(',') : this.deptIdList,
-          },
-          'bankInfoList'
-        );
+        const deptIds = deptId ? deptId.split(',') : this.deptIdList;
+        const { data } = deptIds?.length
+          ? await Api.baseApi(
+              {
+                // projectIds: this.formData.data.projectIdList,
+                deptIds,
+              },
+              'bankInfoList'
+            )
+          : { data: [] };
         const accountNoList = [];
         data.forEach((i) => {
           this.accountNoMap[i.bankNo] = i;
