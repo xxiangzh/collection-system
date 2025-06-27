@@ -71,6 +71,7 @@
         noInitParams: {},
         accountNoMap: {},
         tranTimeEl: generateTimeEl(),
+        deptIdList: [],
       };
     },
     watch: {
@@ -82,6 +83,10 @@
           // eslint-disable-next-line no-param-reassign
           oldVal = oldVal ? oldVal.split(',') : [];
           // if (val?.length) {
+          if (!this.isInitFundsTreeList) {
+            this.isInitFundsTreeList = true;
+            await this.getFundsTreeList();
+          }
           await this.getAccountNoList();
           this.formData.data.accountNoArr = [];
           if (!oldVal?.length && !this.isInit) {
@@ -101,19 +106,28 @@
         },
       },
     },
-    async created() {
-      this.listTypeInfo.deptList = await getFundsTreeList({ isIncludeProject: false });
-    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
+      async getFundsTreeList() {
+        this.listTypeInfo.deptList = await getFundsTreeList({ isIncludeProject: false });
+        const deptIdList = [];
+        const flatId = (arr = []) => {
+          arr.forEach((item) => {
+            deptIdList.push(item.id);
+            flatId(item.children);
+          });
+        };
+        flatId(this.listTypeInfo.deptList);
+        this.deptIdList = deptIdList;
+      },
       async getAccountNoList() {
         console.log('getAccountNoList');
         const { deptId } = this.formData.data;
         const { data } = await Api.baseApi(
           {
             // projectIds: this.formData.data.projectIdList,
-            deptIds: deptId ? deptId.split(',') : [],
+            deptIds: deptId ? deptId.split(',') : this.deptIdList,
           },
           'bankInfoList'
         );
