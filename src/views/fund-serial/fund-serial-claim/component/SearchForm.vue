@@ -44,7 +44,7 @@
     data() {
       return {
         listTypeInfo: {
-          accountNoList: [], // 本方银行账户
+          accountNoList: [], // 本方开户行账户
           claimWayList: [
             { label: '手动认领', value: 'HAND' },
             { label: '自动认领', value: 'AUTO' },

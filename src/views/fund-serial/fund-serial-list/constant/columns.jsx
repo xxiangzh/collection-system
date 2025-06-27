@@ -21,7 +21,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '本方银行',
+    label: '本方开户行',
     minWidth: 80,
     prop: 'bankName',
     showOverflowTooltip: true,

@@ -47,7 +47,7 @@
     data() {
       return {
         listTypeInfo: {
-          accountNoList: [], // 本方银行账户
+          accountNoList: [], // 本方开户行账户
           allocWayList: [
             { label: '手动平账', value: 'HAND' },
             { label: '自动平账', value: 'AUTO' },

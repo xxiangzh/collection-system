@@ -76,7 +76,7 @@
               return this.$message.warning('交易时间不能超过10天');
             }
             if (!accountNoArr.length) {
-              return this.$message.warning('请选择本方银行账户');
+              return this.$message.warning('请选择本方开户行账户');
             }
             loading = this.$loading({
               lock: true,
