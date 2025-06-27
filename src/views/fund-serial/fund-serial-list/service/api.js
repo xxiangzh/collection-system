@@ -13,6 +13,7 @@ const urls = {
   cancelAlloc: `${finance}/claim/alloc/cancel`,
   statsCount: `${finance}/fund/serial/statsCount`,
   getOrgList: `${core}/org/company/treePage`,
+  getFundsTreeList: `${core}/org/employee/orgAuth/fundsTreeList`,
 };
 
 export default {

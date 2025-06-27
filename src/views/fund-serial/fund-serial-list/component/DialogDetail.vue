@@ -58,6 +58,7 @@
   import { SEARCH_FIELD_LIST_DETAIL } from '../constant/searchFields';
   import { COLUMNS, COLUMNS_DETAIL } from '../constant/columns';
   import api from '../service/api';
+  import { getFundsTreeList } from '../service/interactors';
 
   export default {
     name: 'DialogDetail',
@@ -110,10 +111,7 @@
     },
     async created() {
       this.getTableData();
-      const {
-        data: { records },
-      } = await api.baseApi({ pageNo: 1, pageSize: 500 }, 'getOrgList');
-      this.listTypeInfo.deptList = records ?? [];
+      this.listTypeInfo.deptList = await getFundsTreeList();
     },
     computed: {},
     watch: {},

@@ -34,6 +34,7 @@
   import { FIELD_LIST, generateTimeEl } from '../constant/searchFields';
   import { useSearch } from '@/hooks/event/useSearch';
   import Api from '../service/api';
+  import { getFundsTreeList } from '../service/interactors';
 
   export default {
     name: 'SearchForm',
@@ -101,10 +102,7 @@
       },
     },
     async created() {
-      const {
-        data: { records },
-      } = await Api.baseApi({ pageNo: 1, pageSize: 500 }, 'getOrgList');
-      this.listTypeInfo.deptList = records ?? [];
+      this.listTypeInfo.deptList = await getFundsTreeList({ isIncludeProject: false });
     },
     methods: {
       ...mapActions('table', ['getTableData']),

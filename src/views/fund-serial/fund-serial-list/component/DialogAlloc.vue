@@ -41,6 +41,7 @@
         </template>
       </elm-form>
       <elm-vxe-table
+        ref="table"
         border
         :columns="columns"
         :data="tableData"
@@ -77,6 +78,7 @@
   import { FIELD_LIST_ALLOC } from '../constant/fields';
   import { COLUMNS_ALLOC } from '../constant/columns';
   import api from '../service/api';
+  import { getFundsTreeList } from '../service/interactors';
 
   export default {
     name: 'DialogAlloc',
@@ -150,10 +152,7 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async getSelect() {
-        const {
-          data: { records },
-        } = await api.baseApi({ pageNo: 1, pageSize: 500 }, 'getOrgList');
-        this.listTypeInfo.deptList = records ?? [];
+        this.listTypeInfo.deptList = await getFundsTreeList();
       },
       async getTableData() {
         this.tableLoading = true;
@@ -164,7 +163,8 @@
                 try {
                   const nodes = this.$refs.treeSelect.$refs.selectTree.getCheckedNodes();
                   this.tableData = nodes.map((node) => ({ projectId: node.id, projectName: node.name, tranAmount: '' }));
-                  this.handleSelectionChange([]);
+                  this.$nextTick(() => this.$refs.table?.$refs?.elmTable.toggleAllCheckboxRow(true));
+                  this.handleSelectionChange(this.tableData);
                 } catch (error) {
                   console.log(error);
                 } finally {
