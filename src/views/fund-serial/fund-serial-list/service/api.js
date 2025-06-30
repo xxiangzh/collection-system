@@ -14,6 +14,7 @@ const urls = {
   statsCount: `${finance}/fund/serial/statsCount`,
   getOrgList: `${core}/org/company/treePage`,
   getFundsTreeList: `${core}/org/employee/orgAuth/fundsTreeList`,
+  autoAlloc: `${finance}/claim/alloc/autoAlloc`,
 };
 
 export default {

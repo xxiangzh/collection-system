@@ -99,6 +99,21 @@
             }
             loading.close();
             break;
+          case 'autoAlloc':
+            loading = this.$loading({
+              lock: true,
+              text: '正在处理，请稍后',
+              background: 'rgba(0, 0, 0, 0.5)',
+            });
+            try {
+              await Api.baseApi({}, 'autoAlloc');
+              this.refreshTable(true);
+              this.$message.success('操作成功');
+            } catch (error) {
+              console.log(error);
+            }
+            loading.close();
+            break;
           case 'batchDelete':
             if (!this.selectedRows?.length) {
               return this.$message.warning('请选择数据');

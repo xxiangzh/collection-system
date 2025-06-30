@@ -23,7 +23,12 @@
           permission: 'HAND_SYNC',
           click: () => handleAction('handSync'),
         },
-
+        {
+          name: '自动平账',
+          type: 'primary',
+          permission: 'AUTO_ALLOC',
+          click: () => handleAction('autoAlloc'),
+        },
         {
           name: '批量删除',
           permission: 'BATCH_DELETE',
