@@ -2,8 +2,8 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      交易金额: <span>{{ statistData.tranAmount }}</span> ，已认领金额: <span>{{ statistData.claimAmount }}</span> ，未认领金额:
-      <span>{{ statistData.notClaimAmount }}</span>
+      交易金额: <span>{{ statistData.tranAmount }}</span> ，已平账金额: <span>{{ statistData.allocAmount }}</span> ，未平账金额:
+      <span>{{ statistData.notAllocAmount }}</span>
     </div>
     <elm-vxe-table
       border
@@ -54,50 +54,34 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 150,
+            width: 120,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                paymentClaim: (
+                alloc: (
                   <el-button
                     type="text"
                     size="medium"
-                    on-click={() => this.$emit('action', 'paymentClaim', row)}
-                    disabled={!(row.claimState === 'NOT' || row.claimState === 'PART')}
+                    on-click={() => this.$emit('action', 'alloc', row)}
+                    disabled={!(row.allocState === 'NOT' || row.allocState === 'PART')}
                   >
-                    缴费认领
+                    平账
                   </el-button>
                 ),
-                // arrearageClaim: (
-                //   <el-button
-                //     type="text"
-                //     size="medium"
-                //     on-click={() => this.$emit('action', 'arrearageClaim', row)}
-                //     disabled={!(row.claimState === 'NOT' || row.claimState === 'PART')}
-                //   >
-                //     欠费认领
-                //   </el-button>
-                // ),
-                // advanceCollect: (
-                //   <el-button
-                //     type="text"
-                //     size="medium"
-                //     on-click={() => this.$emit('action', 'audit', row)}
-                //     disabled={!(row.claimState === 'NOT' || row.claimState === 'PART')}
-                //   >
-                //     预收
-                //   </el-button>
-                // ),
                 detail: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.$emit('action', 'detail', row)}
-                    // disabled={!(row.claimState === 'PART' || row.claimState === 'ALL')}
-                  >
-                    认领明细
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                    平账明细
                   </el-button>
                 ),
+                // electronicReceipt: (
+                //   <el-button
+                //     type="text"
+                //     size="medium"
+                //     on-click={() => this.$emit('action', 'electronicReceipt', row)}
+                //   >
+                //     电子回单
+                //   </el-button>
+                // ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
@@ -126,7 +110,7 @@
             sums[index] = '分页总计';
             return;
           }
-          if (['tranAmount', 'claimAmount', 'notClaimAmount'].includes(column.property)) {
+          if (['tranAmount', 'allocAmount', 'notAllocAmount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {

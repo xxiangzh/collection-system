@@ -52,6 +52,7 @@ const urls = Object.assign(
   prefixUrlsObj(
     {
       'fund-serial-list': 'fund/serial/statsAmount',
+      'fund-serial-claim': 'fund/alloc/statsAmount',
     },
     finance
   )

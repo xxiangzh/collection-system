@@ -15,7 +15,7 @@ export function generateTimeEl() {
       disabledDate,
     },
     setDisabledDate({ maxDate, minDate } = {}) {
-      const ts = 60 * 60 * 24 * 30 * 1000;
+      const ts = 60 * 60 * 24 * 31 * 1000;
       el['picker-options'] = {
         ...el['picker-options'],
         disabledDate:
@@ -34,13 +34,29 @@ export function generateTimeEl() {
 
 export const FIELD_LIST = [
   {
+    label: '组织机构',
+    value: 'deptId',
+    type: 'tree-select',
+    list: 'deptListExcludeProject',
+    className: 'select-organiza',
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+    defaultProps: {
+      label: 'name',
+      value: 'id',
+    },
+    showCheckbox: true,
+  },
+  {
     label: '交易时间',
     value: 'tranTime',
     type: 'slot',
     slotName: 'form-tranTime',
   },
   {
-    label: '收款银行账户',
+    label: '本方开户行账户',
     value: 'accountNoArr',
     type: 'select',
     list: 'accountNoList',
@@ -57,7 +73,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '付款方户名',
+    label: '对方账户名称',
     value: 'oppAccountName',
     type: 'input',
     el: {
@@ -89,21 +105,6 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '认领方式',
-    value: 'claimWay',
-    type: 'select',
-    list: 'claimWayList',
-    hidden: true,
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-      filterable: true,
-    },
-  },
-  {
     label: '类型',
     value: 'serialType',
     type: 'select',
@@ -119,105 +120,69 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '已认领项目',
-    value: 'claimProjectId',
+    label: '交易类型',
+    value: 'fundTranType',
     type: 'select',
-    list: 'projectList',
+    list: 'fundTranTypeList',
     hidden: true,
     defaultProps: {
       label: 'label',
       value: 'value',
     },
     el: {
-      filterable: true,
       clearable: true,
-      placeholder: '请选择物业项目',
+      filterable: true,
+    },
+  },
+  {
+    label: '已平账组织',
+    value: 'allocProjectId',
+    type: 'tree-select',
+    list: 'deptList',
+    className: 'select-organiza',
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+    defaultProps: {
+      label: 'name',
+      value: 'id',
+    },
+  },
+  {
+    label: '平账方式',
+    value: 'allocWay',
+    type: 'select',
+    list: 'allocWayList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
     },
   },
 ];
 
-export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
+export const SEARCH_FIELD_LIST_ALLOC = [
   {
-    label: '物业项目',
-    value: 'projectIdList',
-    type: 'select',
-    event: 'projectIdList',
-    list: 'projectList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      filterable: true,
-      clearable: true,
-      multiple: true,
-      'collapse-tags': true,
-      placeholder: '请选择物业项目',
-    },
-  },
-  {
-    label: '收款时间',
-    value: 'payTime',
+    label: '组织机构',
+    value: 'deptId',
+    // type: 'tree-select',
     type: 'slot',
-  },
-  {
-    label: '付款方式',
-    value: 'payWay',
-    type: 'select',
-    list: 'paywayList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '支付机构',
-    value: 'payChannel',
-    type: 'select',
-    list: 'payChannelList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
-    el: {
-      clearable: true,
-    },
-  },
-  {
-    label: '楼栋单元',
-    value: 'buildingIdList',
-    type: 'select',
-    list: 'buildingsList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    list: 'deptList',
+    className: 'select-organiza',
     el: {
       clearable: true,
       filterable: true,
-      multiple: true,
-      'collapse-tags': true,
-      disabled: true,
     },
-  },
-  {
-    label: '计费对象',
-    value: 'chargeObjectName',
-    type: 'input',
-    el: {
-      clearable: true,
+    defaultProps: {
+      label: 'name',
+      value: 'id',
     },
-  },
-  {
-    label: '客户名称',
-    value: 'userName',
-    type: 'input',
-    el: {
-      clearable: true,
-    },
+    showCheckbox: true,
   },
   {
     type: 'button',
@@ -227,46 +192,20 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM = [
 
 export const SEARCH_FIELD_LIST_DETAIL = [
   {
-    label: '物业项目',
-    value: 'projectIdList',
-    type: 'select',
-    list: 'projectList',
-    defaultProps: {
-      label: 'label',
-      value: 'value',
-    },
+    label: '组织机构',
+    value: 'deptId',
+    type: 'tree-select',
+    list: 'deptList',
+    className: 'select-organiza',
     el: {
+      clearable: true,
       filterable: true,
-      clearable: true,
-      multiple: true,
-      'collapse-tags': true,
-      placeholder: '请选择物业项目',
     },
-  },
-  {
-    label: '客户名称',
-    value: 'userName',
-    type: 'input',
-    el: {
-      clearable: true,
+    defaultProps: {
+      label: 'name',
+      value: 'id',
     },
-  },
-  // {
-  //   label: '车牌号',
-  //   value: 'chargeObjectName',
-  //   type: 'input',
-  //   el: {
-  //     clearable: true,
-  //   },
-  // },
-  {
-    label: '计费对象',
-    value: 'chargeObjectName',
-    type: 'input',
-    el: {
-      clearable: true,
-      placeholder: '请输入楼栋/房号/公区/车牌号',
-    },
+    showCheckbox: true,
   },
   {
     type: 'button',

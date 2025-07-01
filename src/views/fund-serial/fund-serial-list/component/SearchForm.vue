@@ -9,6 +9,7 @@
     :noInitParams="noInitParams"
     @handleResult="handleResult"
     projectMultiKey="projectIdList"
+    resetSearchFields
   >
     <template v-slot:form-tranAmount>
       <div class="input-range">
@@ -33,6 +34,7 @@
   import { FIELD_LIST, generateTimeEl } from '../constant/searchFields';
   import { useSearch } from '@/hooks/event/useSearch';
   import Api from '../service/api';
+  import { getFundsTreeList } from '../service/interactors';
 
   export default {
     name: 'SearchForm',
@@ -45,16 +47,22 @@
     data() {
       return {
         listTypeInfo: {
-          accountNoList: [], // 收款银行账户
-          claimWayList: [
-            { label: '手动认领', value: 'HAND' },
-            { label: '自动认领', value: 'AUTO' },
-            { label: '组合认领', value: 'MIX' },
-          ], // 认领方式
+          accountNoList: [], // 本方开户行账户
+          allocWayList: [
+            { label: '手动平账', value: 'HAND' },
+            { label: '自动平账', value: 'AUTO' },
+            { label: '组合平账', value: 'MIX' },
+          ], // 平账方式
           serialTypeList: [
             { label: '转账', value: 'TRA' },
             { label: '提现', value: 'WIT' },
           ], // 类型
+          fundTranTypeList: [
+            { label: '收入', value: 'IN' },
+            { label: '支出', value: 'OUT' },
+          ], // 交易类型
+          deptListExcludeProject: [],
+          deptList: [],
         },
         formData: {
           ref: null,
@@ -64,22 +72,32 @@
         noInitParams: {},
         accountNoMap: {},
         tranTimeEl: generateTimeEl(),
+        deptIdList: [],
       };
     },
     watch: {
-      'formData.data.projectIdList': {
+      // 'formData.data.projectIdList': {
+      'formData.data.deptId': {
         async handler(val, oldVal) {
-          if (val?.length) {
-            await this.getAccountNoList();
-            this.formData.data.accountNoArr = [];
-            if (!oldVal?.length && !this.isInit) {
-              this.isInit = true;
-              this.$nextTick(async () => {
-                await useSearch(this.formData.data);
-                this.handleResult();
-              });
-            }
+          // eslint-disable-next-line no-param-reassign
+          val = val ? val.split(',') : [];
+          // eslint-disable-next-line no-param-reassign
+          oldVal = oldVal ? oldVal.split(',') : [];
+          // if (val?.length) {
+          if (!this.isInitFundsTreeList) {
+            this.isInitFundsTreeList = true;
+            await this.getFundsTreeList();
           }
+          await this.getAccountNoList();
+          this.formData.data.accountNoArr = [];
+          if (!oldVal?.length && !this.isInit) {
+            this.isInit = true;
+            this.$nextTick(async () => {
+              await useSearch(this.formData.data);
+              this.handleResult();
+            });
+          }
+          // }
         },
       },
       'formData.data.accountNoArr': {
@@ -89,17 +107,37 @@
         },
       },
     },
+    async created() {
+      this.listTypeInfo.deptList = await getFundsTreeList();
+    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
+      async getFundsTreeList() {
+        this.listTypeInfo.deptListExcludeProject = await getFundsTreeList({ isIncludeProject: false });
+        const deptIdList = [];
+        const flatId = (arr = []) => {
+          arr.forEach((item) => {
+            deptIdList.push(item.id);
+            flatId(item.children);
+          });
+        };
+        flatId(this.listTypeInfo.deptListExcludeProject);
+        this.deptIdList = deptIdList;
+      },
       async getAccountNoList() {
         console.log('getAccountNoList');
-        const { data } = await Api.baseApi(
-          {
-            projectIds: this.formData.data.projectIdList,
-          },
-          'bankInfoList'
-        );
+        const { deptId } = this.formData.data;
+        const deptIds = deptId ? deptId.split(',') : this.deptIdList;
+        const { data } = deptIds?.length
+          ? await Api.baseApi(
+              {
+                // projectIds: this.formData.data.projectIdList,
+                deptIds,
+              },
+              'bankInfoList'
+            )
+          : { data: [] };
         const accountNoList = [];
         data.forEach((i) => {
           this.accountNoMap[i.bankNo] = i;
@@ -113,7 +151,9 @@
       handleResult() {
         this.noInitParams = {
           accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
-          projectIdList: [...this.formData.data.projectIdList],
+          // projectIdList: [...this.formData.data.projectIdList],
+          deptId: this.formData.data.deptId,
+          allocState: this.formData.data.allocState,
         };
         this.$emit('handleResult');
       },

@@ -438,4 +438,8 @@ export default {
     // 重试对账
     directives: [{ name: 'permission', value: 'RETRY_RECON' }],
   },
+  handle: {
+    // 人工处理
+    directives: [{ name: 'permission', value: 'HANDLE' }],
+  },
 };

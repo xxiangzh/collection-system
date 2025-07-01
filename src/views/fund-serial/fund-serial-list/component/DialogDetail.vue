@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      title="认领明细"
+      title="平账明细"
       @close="handleClick('cancel')"
       lock-scroll
       class="normal-dialog"
@@ -12,19 +12,29 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
     >
+      <div class="title-container pb-15">
+        <div class="title">流水详情</div>
+        <!-- v-permission="'EXPORT'" -->
+        <el-button @click="exportFile({ typeName: 'fund-serial-alloc-detail', fundId: updateRow.id, ...formData.data })"
+          >导出</el-button
+        >
+      </div>
+      <elm-vxe-table border :columns="columnsSummary" :data="tableDataSummary" :highlight-current-row="false" :max-height="500" />
+      <div class="title-container pb-20 pt-20">
+        <div class="title">平账详情</div>
+      </div>
       <elm-form
-        :ref-obj.sync="searchFormData.ref"
-        :data="searchFormData.data"
-        :rules="searchFormData.rules"
-        :field-list="searchFormData.fieldList"
-        :btnList="searchFormData.btnList"
+        :ref-obj.sync="formData.ref"
+        :data="formData.data"
+        :rules="formData.rules"
+        :field-list="formData.fieldList"
+        :btnList="formData.btnList"
         :list-type-info="listTypeInfo"
         @handleEvent="handleEvent"
         @handleClick="handleClick"
-        label-width="80px"
+        label-width="auto"
         inline
-      >
-      </elm-form>
+      />
       <elm-vxe-table
         border
         :columns="columns"
@@ -46,12 +56,12 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { SEARCH_FIELD_LIST_DETAIL } from '../constant/searchFields';
-  import { COLUMNS_DETAIL } from '../constant/columns';
+  import { COLUMNS, COLUMNS_DETAIL } from '../constant/columns';
   import api from '../service/api';
-  import { getProjectAssign } from '../service/interactors';
+  import { getFundsTreeList } from '../service/interactors';
 
   export default {
-    name: 'DialogPaymentClaim',
+    name: 'DialogDetail',
     props: {
       updateRow: {
         type: Object,
@@ -68,14 +78,9 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                cancelClaim: (
-                  <el-button
-                    type="text"
-                    size="medium"
-                    on-click={() => this.cancelClaim(row)}
-                    disabled={row.serialClaimState !== 0}
-                  >
-                    取消认领
+                cancelAlloc: (
+                  <el-button type="text" size="medium" on-click={() => this.cancelAlloc(row)} disabled={row.isCancel !== 0}>
+                    取消平账
                   </el-button>
                 ),
               };
@@ -85,9 +90,8 @@
           },
         ],
         tableData: [],
-        selectedRows: [],
-        form: {},
-        searchFormData: {
+        listTypeInfo: { deptList: [] },
+        formData: {
           data: {},
           ref: null,
           rules: {},
@@ -96,42 +100,52 @@
         },
         loading: false,
         dialogShow: true,
-        listTypeInfo: {},
         total: 0,
         params: {
           pageNo: 1,
           pageSize: 100,
         },
+        columnsSummary: COLUMNS.filter((column) => column.type !== 'selection'),
+        tableDataSummary: [this.updateRow],
       };
     },
-    created() {
-      this.init();
+    async created() {
+      this.getTableData();
+      this.listTypeInfo.deptList = await getFundsTreeList();
     },
     computed: {},
     watch: {},
     methods: {
+      ...mapActions('upload', ['exportFile']),
       ...mapActions('selects', ['getSelectData']),
-      async init() {
-        const projectList = await getProjectAssign(this.updateRow);
-        this.listTypeInfo = {
-          ...this.listTypeInfo,
-          projectList,
-        };
-        await this.getTableData();
-      },
       async getTableData() {
-        const { projectIdList } = this.searchFormData.data;
-        const { data } = await api.baseApi(
-          {
-            ...this.params,
-            ...this.searchFormData.data,
-            projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
-            fundId: this.updateRow.id,
-          },
-          'getClaimDetailList'
-        );
-        this.tableData = data?.records ?? [];
-        this.total = data?.total ?? 0;
+        try {
+          this.loading = true;
+          const { id } = this.updateRow;
+          const { deptId } = this.formData.data;
+          const [
+            {
+              data: { records, total },
+            },
+            { data: dataSummary },
+          ] = await Promise.all([
+            api.baseApi(
+              {
+                ...this.params,
+                ...this.formData.data,
+                fundId: id,
+                projectIds: deptId ? deptId.split(',') : [],
+              },
+              'detail'
+            ),
+            api.baseApi({ fundId: id }, 'serial'),
+          ]);
+          this.tableData = records;
+          this.total = total;
+          this.tableDataSummary = [dataSummary];
+        } finally {
+          this.loading = false;
+        }
       },
       getSummaries(param) {
         const { columns, data } = param;
@@ -141,7 +155,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['amount', 'fee', 'claimFee'].includes(column.property)) {
+          if (['tranAmount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {
@@ -173,17 +187,17 @@
             break;
         }
       },
-      async cancelClaim(row) {
-        this.$confirm('您确定要取消认领吗?', '确认', {
+      async cancelAlloc(row) {
+        this.$confirm('您确定要取消平账吗?', '确认', {
           dangerouslyUseHTMLString: true,
-          confirmButtonText: '取消认领',
+          confirmButtonText: '取消平账',
           cancelButtonText: '再想想',
           customClass: 'danger-msg small-btn',
         })
           .then(async () => {
             this.loading = true;
             try {
-              await api.baseApi({ ...row, fundId: this.updateRow.id }, 'cancelClaim');
+              await api.baseApi({ ...row }, 'cancelAlloc');
               this.$message.success('操作成功');
               this.getTableData();
             } catch (error) {
@@ -198,4 +212,23 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  ::v-deep {
+    .elm-form {
+      border-bottom: 1px solid #eee;
+    }
+  }
+  .title-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333333;
+      line-height: 22px;
+      padding-left: 10px;
+      border-left: 3px solid #2d73da;
+    }
+  }
+</style>

@@ -71,7 +71,8 @@
   import api from '../service/api';
   import { formatTime } from '@/utils/util.js';
   import { payChannelList } from '@/enums/commonEnum';
-  import { getProjectAssign } from '../service/interactors';
+  // import { getProjectAssign } from '../service/interactors';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -123,6 +124,7 @@
         oppAccountNo,
         reclaimAmount: this.updateRow.notClaimAmount,
         remark: '',
+        claimAllocId: this.updateRow.claimAllocId,
       };
       const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
       this.$findItem(this.formData.fieldList, 'handlingFee').el.disabled = !btnArr?.includes('PAYMENT_CLAIM_EDIT_FEE');
@@ -135,7 +137,7 @@
       ...mapActions('selects', ['getSelectData']),
       async init() {
         const { tranTime } = this.updateRow;
-        const projectList = await getProjectAssign(this.updateRow);
+        // const projectList = await getProjectAssign(this.updateRow);
         let payTime;
         if (tranTime) {
           let date = new Date(tranTime);
@@ -146,7 +148,7 @@
         this.handleEvent('payTime', payTime);
         this.listTypeInfo = {
           ...this.listTypeInfo,
-          projectList,
+          // projectList,
         };
         this.getBuildingsList();
         await this.getTableData();
@@ -164,7 +166,8 @@
         };
       },
       async getBuildingsList() {
-        const { projectIdList, buildingIdList } = this.searchFormData.data;
+        const { /* projectIdList, */ buildingIdList } = this.searchFormData.data;
+        const projectIdList = [useProject().projectId].filter(Boolean);
         if (buildingIdList?.length) {
           buildingIdList.splice(0, buildingIdList.length);
         }
@@ -190,7 +193,8 @@
         }
       },
       async getTableData() {
-        const { projectIdList, payTimeStart, payTimeEnd } = this.searchFormData.data;
+        const { /* projectIdList, */ payTimeStart, payTimeEnd } = this.searchFormData.data;
+        const { projectId } = useProject();
         if (!payTimeStart || !payTimeEnd) {
           this.$message.warning('收款时间不能为空');
           return;
@@ -198,7 +202,8 @@
         const { data } = await api.baseApi(
           {
             ...this.searchFormData.data,
-            projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
+            // projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
+            projectIdList: [projectId],
           },
           'getPaySerialList'
         );

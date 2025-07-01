@@ -6,7 +6,7 @@ export const COLUMNS = [
     type: 'selection',
     width: '40px',
     // reserveSelection: true,
-    selectable: (row) => row.claimState === 'NOT',
+    // selectable: (row) => row.allocState === 'NOT',
   },
   {
     label: '银行交易流水号',
@@ -15,31 +15,31 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '收款方户名',
+    label: '本方账户名称',
     minWidth: 150,
     prop: 'accountName',
     showOverflowTooltip: true,
   },
   {
-    label: '收款银行',
-    minWidth: 80,
+    label: '本方开户行',
+    minWidth: 100,
     prop: 'bankName',
     showOverflowTooltip: true,
   },
   {
-    label: '收款方账号',
+    label: '本方账号',
     minWidth: 180,
     prop: 'accountNo',
     showOverflowTooltip: true,
   },
   {
-    label: '付款方户名',
+    label: '对方账户名称',
     minWidth: 150,
     prop: 'oppAccountName',
     showOverflowTooltip: true,
   },
   {
-    label: '付款方账号',
+    label: '对方账号',
     minWidth: 180,
     prop: 'oppAccountNo',
     showOverflowTooltip: true,
@@ -57,17 +57,30 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '已认领金额',
+    label: '交易类型',
     minWidth: 100,
-    prop: 'claimAmount',
+    prop: 'fundTranTypeText',
     showOverflowTooltip: true,
   },
   {
-    label: '未认领金额',
+    label: '账户余额',
     minWidth: 100,
-    prop: 'notClaimAmount',
+    prop: 'balance',
     showOverflowTooltip: true,
   },
+  {
+    label: '已平账金额',
+    minWidth: 100,
+    prop: 'allocAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '未平账金额',
+    minWidth: 100,
+    prop: 'notAllocAmount',
+    showOverflowTooltip: true,
+  },
+
   {
     label: '摘要',
     minWidth: 80,
@@ -81,15 +94,15 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '认领方式',
+    label: '平账方式',
     minWidth: 80,
-    prop: 'claimWayText',
+    prop: 'allocWayText',
     showOverflowTooltip: true,
   },
   {
-    label: '已认领项目',
+    label: '已平账组织',
     minWidth: 120,
-    prop: 'claimProjectNames',
+    prop: 'allocProjectNames',
     showOverflowTooltip: true,
   },
 
@@ -110,174 +123,53 @@ export const COLUMNS = [
     minWidth: 100,
     showOverflowTooltip: true,
     render: (h, { row }) => (
-      <ElmBadge status={{ NOT: 'warning', PART: 'primary', ALL: 'success' }[row.claimState]} text={row.claimStateText} />
+      <ElmBadge status={{ NOT: 'warning', PART: 'primary', ALL: 'success' }[row.allocState]} text={row.allocStateText} />
     ),
   },
 ];
 
-export const COLUMNS_PAYMENT_CLAIM = [
+export const COLUMNS_ALLOC = [
   {
     type: 'selection',
     width: '40px',
-    // reserveSelection: true,
-    // selectable: (row) => row.state === 0 || row.state === 3,
   },
   {
-    label: '物业项目',
+    label: '组织机构',
     prop: 'projectName',
     minWidth: 80,
-    showOverflowTooltip: true,
-  },
-  {
-    label: '支付单号',
-    minWidth: 120,
-    prop: 'serialNo',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '计费对象',
-    minWidth: 80,
-    prop: 'chargeObjectName',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.chargeObjectType !== 'PARK' ? row.chargeObjectName : ''}</span>,
-  },
-  {
-    label: '车牌号',
-    minWidth: 80,
-    prop: 'chargeObjectName1',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.chargeObjectType === 'PARK' ? row.chargeObjectName : ''}</span>,
-  },
-  {
-    label: '客户名称',
-    minWidth: 80,
-    prop: 'userName',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '实收金额',
-    minWidth: 80,
-    prop: 'amount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '手续费',
-    minWidth: 80,
-    prop: 'fee',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '付款方式',
-    minWidth: 80,
-    prop: 'payWayText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '支付机构',
-    minWidth: 80,
-    prop: 'payChannelText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '缴费入口',
-    minWidth: 80,
-    prop: 'chargeChannelText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '收款时间',
-    minWidth: 150,
-    prop: 'payTime',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '认领金额',
-    minWidth: 80,
-    prop: 'claimFee',
     showOverflowTooltip: true,
   },
 ];
 
 export const COLUMNS_DETAIL = [
   {
-    label: '物业项目',
+    label: '流水号',
+    minWidth: 200,
+    prop: 'allocNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '组织机构',
+    minWidth: 100,
     prop: 'projectName',
-    minWidth: 80,
     showOverflowTooltip: true,
   },
   {
-    label: '支付单号',
-    minWidth: 120,
-    prop: 'serialNo',
+    label: '平账金额',
+    minWidth: 100,
+    prop: 'tranAmount',
     showOverflowTooltip: true,
   },
   {
-    label: '客户名称',
-    minWidth: 80,
-    prop: 'userName',
+    label: '平账人',
+    minWidth: 100,
+    prop: 'allocBy',
     showOverflowTooltip: true,
   },
   {
-    label: '计费对象',
-    minWidth: 80,
-    prop: 'chargeObjectName',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.chargeObjectType !== 'PARK' ? row.chargeObjectName : ''}</span>,
-  },
-  {
-    label: '车牌号',
-    minWidth: 80,
-    prop: 'chargeObjectName1',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{row.chargeObjectType === 'PARK' ? row.chargeObjectName : ''}</span>,
-  },
-  {
-    label: '付款方式',
-    minWidth: 80,
-    prop: 'payWayText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '缴费入口',
-    minWidth: 80,
-    prop: 'chargeChannelText',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '认领类型',
-    minWidth: 80,
-    prop: 'type',
-    showOverflowTooltip: true,
-    render: (h, { row }) => <span>{{ 1: '缴费', 2: '欠费', 3: '预收' }[row.type]}</span>,
-  },
-  {
-    label: '实收金额',
-    minWidth: 80,
-    prop: 'amount',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '手续费',
-    minWidth: 80,
-    prop: 'fee',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '认领金额',
-    minWidth: 80,
-    prop: 'claimFee',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '认领人',
-    minWidth: 80,
-    prop: 'claimBy',
-    showOverflowTooltip: true,
-  },
-  {
-    label: '认领时间',
+    label: '平账时间',
     minWidth: 150,
-    prop: 'claimTime',
+    prop: 'allocTime',
     showOverflowTooltip: true,
   },
   {
@@ -285,22 +177,25 @@ export const COLUMNS_DETAIL = [
     minWidth: 100,
     showOverflowTooltip: true,
     render: (h, { row }) => (
-      <ElmBadge
-        status={{ 0: 'success' }[row.serialClaimState] || 'warning'}
-        text={{ 0: '已认领' }[row.serialClaimState] || '取消认领'}
-      />
+      <ElmBadge status={{ 0: 'success' }[row.isCancel] || 'warning'} text={{ 0: '已平账' }[row.isCancel] || '取消平账'} />
     ),
   },
   {
-    label: '取消认领时间',
-    minWidth: 150,
-    prop: 'cancelClaimTime',
+    label: '备注',
+    minWidth: 100,
+    prop: 'remark',
     showOverflowTooltip: true,
   },
   {
-    label: '取消认领人',
+    label: '取消平账人',
     minWidth: 100,
-    prop: 'cancelClaimBy',
+    prop: 'cancelAllocBy',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '取消平账时间',
+    minWidth: 150,
+    prop: 'cancelAllocTime',
     showOverflowTooltip: true,
   },
 ];

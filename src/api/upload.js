@@ -116,7 +116,10 @@ const exportUrls = Object.assign(
   prefixUrlsObj(
     {
       'fund-serial-list': 'fund/serial/export',
+      'fund-serial-alloc-detail': 'claim/alloc/detail/export',
+      'fund-serial-claim': 'fund/alloc/export',
       'fund-trade-batch': 'recon/batch/init/batchExport',
+      'fund-trade-result-detail': 'recon/detail/export',
     },
     finance
   )

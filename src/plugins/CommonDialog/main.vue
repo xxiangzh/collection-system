@@ -12,10 +12,13 @@
     @closed="closed"
     append-to-body
   >
-    <component v-if="rendered && contentComponent" :is="contentComponent"></component>
+    <component v-if="rendered && contentComponent" :is="contentComponent" ref="contentComponent"></component>
     <CommonDialogFooter v-if="showFooter">
       <span class="flex-center">
-        <el-button @click="handleClose">关闭</el-button>
+        <el-button type="primary" @click="handleConfirm" :disabled="loading" v-if="showConfirmBtn">
+          {{ confirmBtnText }}
+        </el-button>
+        <el-button @click="handleClose" v-if="showCancelBtn">{{ cancelBtnText }}</el-button>
       </span>
     </CommonDialogFooter>
   </el-drawer>
@@ -31,10 +34,11 @@
     append-to-body
   >
     <div :style="{ minHeight: minHeight + 'px' }">
-      <component v-if="rendered && contentComponent" :is="contentComponent"></component>
+      <component v-if="rendered && contentComponent" :is="contentComponent" ref="contentComponent"></component>
     </div>
     <span v-if="showFooter" slot="footer" class="flex-center">
-      <el-button @click="handleClose">关闭</el-button>
+      <el-button type="primary" @click="handleConfirm" :disabled="loading" v-if="showConfirmBtn">{{ confirmBtnText }}</el-button>
+      <el-button @click="handleClose" v-if="showCancelBtn">{{ cancelBtnText }}</el-button>
     </span>
   </el-dialog>
 </template>
@@ -69,20 +73,41 @@
         type: String,
         default: 'dialog',
       },
+      confirmBtnText: {
+        type: String,
+        default: '确认',
+      },
+      cancelBtnText: {
+        type: String,
+        default: '关闭',
+      },
+      onConfirm: Function,
+      onConfirmLoading: Function,
+      showConfirmBtn: {
+        type: Boolean,
+        default: false,
+      },
+      showCancelBtn: {
+        type: Boolean,
+        default: true,
+      },
     },
 
     data() {
       return {
-        loading: true,
+        loading: false,
         rendered: false,
         visible: true,
         contentComponent: null,
       };
     },
     mounted() {
-      setTimeout(() => {
-        this.rendered = true;
-      }, 300);
+      setTimeout(
+        () => {
+          this.rendered = true;
+        },
+        this.dialogType === 'drawer' ? 300 : 0
+      );
     },
 
     methods: {
@@ -92,6 +117,17 @@
       closed() {
         this.$destroy();
         this.afterClose?.();
+      },
+      async handleConfirm() {
+        this.onConfirm?.();
+        if (this.onConfirmLoading) {
+          this.loading = true;
+          try {
+            await this.onConfirmLoading();
+          } finally {
+            this.loading = false;
+          }
+        }
       },
     },
     beforeDestroy() {},

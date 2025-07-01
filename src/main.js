@@ -47,6 +47,61 @@ Vue.$receiptDes = Vue.prototype.$receiptDes = receiptDes;
 Vue.prototype.$operationLog = operationLog;
 operationLog.setConfigs(approveConfigs);
 Vue.use(ElmUi);
+Vue.component(
+  'ElmTreeSelect',
+  ElmUi.ElmTreeSelect.extend({
+    methods: {
+      initData() {
+        const TreeSelectRef = this.$refs.selectTree;
+        if (this.value) {
+          this.defaultExpandedKey = this.value.toString().split(',');
+          if (!this.showCheckbox) {
+            // 设置默认选中
+            TreeSelectRef.setCurrentKey(this.value);
+            this.labelText = TreeSelectRef.getCurrentKey() && TreeSelectRef.getCurrentNode()[this.defaultProps.label];
+          } else {
+            // 设置默认选中
+            TreeSelectRef.setCheckedKeys(this.value.toString().split(','));
+            const textArr = [];
+            TreeSelectRef.getCheckedNodes().forEach((item) => {
+              return textArr.push(item[this.defaultProps.label]);
+            });
+            this.labelText = textArr.join(',');
+          }
+        } else {
+          this.labelText = '';
+          this.clearSelected();
+        }
+      },
+      async handleNodeClick(node) {
+        if (node.disabled || this.showCheckbox) return false;
+        const selectRef = this.$refs.select;
+        this.labelText = node[this.defaultProps.label];
+        const clickValue = node[this.defaultProps.value];
+        await this.$emit('input', clickValue).$emit('change', clickValue);
+        // 关闭select下拉框
+        if (this.autoColse) {
+          selectRef.toggleMenu();
+        }
+      },
+      handleFilter(val) {
+        const selectProps = this.$refs.select;
+        const treeProps = this.$refs.selectTree;
+        if (selectProps?.filterable) {
+          treeProps.filter(val || null);
+        }
+      },
+      clearSelected() {
+        const treeProps = this.$refs.selectTree;
+        if (this.showCheckbox) {
+          treeProps?.setCheckedKeys([]);
+        } else {
+          treeProps?.setCurrentKey(null);
+        }
+      },
+    },
+  })
+);
 ElmUi.ElmDialog.props.closeOnClickModal.default = false;
 ElmUi.ElmDialog.props.closeOnPressEscape.default = false;
 Vue.component('ElDialog', ElmUi.ElmDialog);
