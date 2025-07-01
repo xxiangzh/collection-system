@@ -120,6 +120,8 @@ const exportUrls = Object.assign(
       'fund-serial-claim': 'fund/alloc/export',
       'fund-trade-batch': 'recon/batch/init/batchExport',
       'fund-trade-result-detail': 'recon/detail/export',
+      'fund-trade-result-error-preview': 'recon/batch/errorCollectExport',
+      'fund-trade-result-error-detail': 'recon/batch/errorCollectExport',
     },
     finance
   )
