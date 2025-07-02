@@ -51,11 +51,10 @@
             :data="tableData"
             :highlight-current-row="false"
             :showPagination="false"
-            :max-height="500"
+            :height="488"
             show-summary
             :summary-method="getSummaries"
             @selection-change="handleSelectionChange"
-            class="mb-15"
             v-loading="tableLoading"
           />
         </div>
@@ -383,7 +382,7 @@
       .left-panel {
         width: 400px;
         .el-tree {
-          max-height: 386px;
+          height: 386px;
           overflow: auto;
         }
       }
