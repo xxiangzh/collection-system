@@ -27,7 +27,12 @@
       </elm-form>
       <div class="sub-descript">
         <svg-icon name="warning"></svg-icon>
-        交易金额: <span>{{ statistData.tranAmount }}</span> ，手续费: <span>{{ statistData.fee }}</span>
+        交易金额: <span>{{ statistData.tranAmount || 0 }}</span> ，手续费: <span>{{ statistData.fee || 0 }}</span> ，实际到账金额:
+        <span>{{
+          Big(statistData.tranAmount || 0)
+            .minus(statistData.fee || 0)
+            .toNumber()
+        }}</span>
       </div>
       <elm-vxe-table
         border
