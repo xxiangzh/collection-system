@@ -68,7 +68,7 @@ export const COLUMNS = [
   },
   {
     label: '渠道总手续费(元)',
-    render: (h, { row }) => <span>{row.batchDetailCollectVO?.totalAmount || 0}</span>,
+    render: (h, { row }) => <span>{row.batchDetailCollectVO?.totalFee || 0}</span>,
     minWidth: 150,
     showOverflow: false,
   },

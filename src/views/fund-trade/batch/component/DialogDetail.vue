@@ -25,6 +25,15 @@
         inline
       >
       </elm-form>
+      <div class="sub-descript">
+        <svg-icon name="warning"></svg-icon>
+        交易金额: <span>{{ statistData.tranAmount || 0 }}</span> ，手续费: <span>{{ statistData.fee || 0 }}</span> ，实际到账金额:
+        <span>{{
+          Big(statistData.tranAmount || 0)
+            .minus(statistData.fee || 0)
+            .toNumber()
+        }}</span>
+      </div>
       <elm-vxe-table
         border
         :columns="columns"
@@ -79,6 +88,7 @@
           pageNo: 1,
           pageSize: 100,
         },
+        statistData: {},
       };
     },
     created() {
@@ -95,15 +105,17 @@
         await this.getTableData();
       },
       async getTableData() {
-        const { data } = await api.baseApi(
-          {
-            ...this.params,
-            ...this.searchFormData.data,
-          },
-          'detailPage'
-        );
+        const params = {
+          ...this.params,
+          ...this.searchFormData.data,
+        };
+        const [{ data }, { data: statistData }] = await Promise.all([
+          api.baseApi(params, 'detailPage'),
+          api.baseApi(params, 'detailStatsAmount'),
+        ]);
         this.tableData = data?.records ?? [];
         this.total = data?.total ?? 0;
+        this.statistData = statistData;
       },
       async handleEvent(evName, val) {
         switch (evName) {

@@ -68,6 +68,12 @@
           case 'retryRecon':
             let disabled = true;
             let t;
+            let ins;
+            let confirmEl;
+            const cancel = () => {
+              clearInterval(t);
+              confirmEl?.classList.remove('is-disabled');
+            };
             this.$confirm('重新对账将撤销原对账结果（包括手动平账），确定重新对账？', '提示', {
               dangerouslyUseHTMLString: true,
               confirmButtonText: '确认',
@@ -85,25 +91,25 @@
                     done();
                   }
                 } else {
-                  clearInterval(t);
+                  cancel();
                   done();
                 }
               },
             });
             this.$nextTick(() => {
               let i = 5;
-              const confirmEl = document.querySelector('.__confirm');
+              confirmEl = document.querySelector('.__confirm');
+              ins = confirmEl.__vue__.$parent;
               confirmEl.classList.add('is-disabled');
-              confirmEl.innerHTML = `<span>确认(${i}s)</span>`;
+              ins.confirmButtonText = `确认(${i}s)`;
               t = setInterval(() => {
                 i--;
                 if (i === 0) {
-                  confirmEl.innerHTML = `<span>确认</span>`;
-                  confirmEl.classList.remove('is-disabled');
+                  ins.confirmButtonText = `确认`;
                   disabled = false;
-                  clearInterval(t);
+                  cancel();
                 } else {
-                  confirmEl.innerHTML = `<span>确认(${i}s)</span>`;
+                  ins.confirmButtonText = `确认(${i}s)`;
                 }
               }, 1000);
             });

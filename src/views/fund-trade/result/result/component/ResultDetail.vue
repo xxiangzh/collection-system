@@ -14,7 +14,7 @@
     />
     <div class="title-container pb-15">
       <div class="title">对账汇总</div>
-      <el-button v-permission="'EXPORT'" @click="$emit('action', 'downLoad')">导出</el-button>
+      <el-button v-permission="'EXPORT'" @click="exportFile(searchParams)">导出</el-button>
     </div>
     <elm-vxe-table
       border
@@ -44,6 +44,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { COLUMNS } from '../constant/columns';
   import { SEARCH_FIELD_LIST_RESULT_DETAIL } from '../constant/searchFields.js';
   import mixin from '../../detail/mixin';
@@ -88,24 +89,26 @@
       columns() {
         return [...COLUMNS_DETAIL, ...this.operationColumn];
       },
+      searchParams() {
+        const { id } = this.updateRow;
+        return {
+          ...this.formData.data,
+          id,
+          isError: this.isEdit,
+        };
+      },
     },
     async created() {
       this.getTableData();
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       async getTableData() {
         try {
           this.loading = true;
           const { id } = this.updateRow;
           const [{ data }, { data: dataSummary }] = await Promise.all([
-            Api.baseApi(
-              {
-                ...this.formData.data,
-                id,
-                isError: this.isEdit,
-              },
-              'batchDetail'
-            ),
+            Api.baseApi(this.searchParams, 'batchDetail'),
             Api.baseApi({ id, isError: this.isEdit }, 'errorCollect'),
           ]);
           this.tableData = data;

@@ -128,19 +128,6 @@ export const COLUMNS = [
   },
 ];
 
-export const COLUMNS_ALLOC = [
-  {
-    type: 'selection',
-    width: '40px',
-  },
-  {
-    label: '组织机构',
-    prop: 'projectName',
-    minWidth: 80,
-    showOverflowTooltip: true,
-  },
-];
-
 export const COLUMNS_DETAIL = [
   {
     label: '流水号',

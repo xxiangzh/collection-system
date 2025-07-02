@@ -83,6 +83,14 @@ export const SEARCH_FIELD_LIST_DETAIL = [
     },
   },
   {
+    label: '备注',
+    value: 'remark',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns',
   },
