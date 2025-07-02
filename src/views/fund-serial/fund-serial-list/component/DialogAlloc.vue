@@ -238,6 +238,10 @@
       },
       addToRight() {
         this.filterTreeData([...this.checkedKeys, ...this.tableData.map((row) => row[this.props.value])]);
+        if (this.tableData.length === 1) {
+          this.tableData[0].tranAmount = this.form.reTranAmount;
+          this.calcAmount('tranAmount');
+        }
       },
       addToLeft() {
         this.filterTreeData(this.tableData.filter((row) => !this.selectedRows.includes(row)).map((row) => row[this.props.value]));
