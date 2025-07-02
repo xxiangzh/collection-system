@@ -12,48 +12,54 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
     >
-      <elm-form
-        :ref-obj.sync="searchFormData.ref"
-        :data="searchFormData.data"
-        :rules="searchFormData.rules"
-        :field-list="searchFormData.fieldList"
-        :btnList="searchFormData.btnList"
-        :list-type-info="listTypeInfo"
-        @handleEvent="handleEvent"
-        @handleClick="handleClick"
-        label-width="80px"
-        inline
-      >
-        <template v-slot:form-deptId>
-          <elm-tree-select
-            ref="treeSelect"
-            :default-props="{
-              label: 'name',
-              value: 'id',
-            }"
-            :options="listTypeInfo.deptList"
-            :showCheckbox="true"
-            v-model="searchFormData.data.deptId"
-            :clearable="true"
-            :filterable="true"
-          >
-          </elm-tree-select>
-        </template>
-      </elm-form>
-      <elm-vxe-table
-        ref="table"
-        border
-        :columns="columns"
-        :data="tableData"
-        :highlight-current-row="false"
-        :showPagination="false"
-        :max-height="500"
-        show-summary
-        :summary-method="getSummaries"
-        @selection-change="handleSelectionChange"
-        class="mb-15"
-        v-loading="tableLoading"
-      />
+      <div class="el-transfer">
+        <div class="left-panel">
+          <div class="panel-label">未选组织机构：</div>
+          <div class="panel-content">
+            <div class="panel-content__header">组织机构</div>
+            <div class="panel-content__search">
+              <el-input placeholder="请输入内容" prefix-icon="el-icon-search" v-model="searchValue" @input="handleSearch">
+              </el-input>
+            </div>
+            <el-tree
+              ref="tree"
+              :props="props"
+              :data="treeData"
+              show-checkbox
+              :node-key="props.value"
+              default-expand-all
+              @check="handleCheck"
+              :filter-node-method="filterNode"
+            >
+            </el-tree>
+          </div>
+        </div>
+        <div class="el-transfer__buttons">
+          <el-button type="primary" @click="addToRight" :disabled="checkedKeys.length === 0">
+            <i class="el-icon-arrow-right"></i>
+          </el-button>
+          <el-button type="primary" @click="addToLeft" :disabled="selectedRows.length === 0">
+            <i class="el-icon-arrow-left"></i>
+          </el-button>
+        </div>
+        <div class="right-panel">
+          <div class="panel-label">已选组织机构：{{ tableData.length }}</div>
+          <elm-vxe-table
+            ref="table"
+            border
+            :columns="columns"
+            :data="tableData"
+            :highlight-current-row="false"
+            :showPagination="false"
+            :max-height="500"
+            show-summary
+            :summary-method="getSummaries"
+            @selection-change="handleSelectionChange"
+            class="mb-15"
+            v-loading="tableLoading"
+          />
+        </div>
+      </div>
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -74,11 +80,10 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { SEARCH_FIELD_LIST_ALLOC } from '../constant/searchFields';
   import { FIELD_LIST_ALLOC } from '../constant/fields';
-  import { COLUMNS_ALLOC } from '../constant/columns';
   import api from '../service/api';
   import { getFundsTreeList } from '../service/interactors';
+  import { deepClone } from '@/utils/util';
 
   export default {
     name: 'DialogAlloc',
@@ -89,9 +94,24 @@
       },
     },
     data() {
+      const props = {
+        label: 'name',
+        value: 'id',
+        children: 'children',
+      };
       return {
+        props,
         columns: [
-          ...COLUMNS_ALLOC,
+          {
+            type: 'selection',
+            width: '40px',
+          },
+          {
+            label: '组织机构',
+            prop: props.label,
+            minWidth: 80,
+            showOverflowTooltip: true,
+          },
           {
             label: '平账金额',
             minWidth: 80,
@@ -105,20 +125,23 @@
               ></el-input>
             ),
           },
+          {
+            label: '手续费',
+            minWidth: 80,
+            prop: 'orderFee',
+            showOverflowTooltip: true,
+            render: (h, { row }) => (
+              <el-input
+                v-model={row.orderFee}
+                v-inputLimit={{ limit: 2, type: '+', min: 0 }}
+                onChange={() => this.handleEvent('orderFee')}
+              ></el-input>
+            ),
+          },
         ],
         tableData: [],
         selectedRows: [],
         form: {},
-        searchFormData: {
-          data: {},
-          ref: null,
-          rules: {},
-          fieldList: SEARCH_FIELD_LIST_ALLOC,
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
-          ],
-        },
         formData: {
           ref: null,
           rules: {},
@@ -129,6 +152,9 @@
         listTypeInfo: { deptList: [] },
         calcLoading: false,
         tableLoading: false,
+        checkedKeys: [],
+        treeData: [],
+        searchValue: '',
       };
     },
     created() {
@@ -153,35 +179,74 @@
       ...mapActions('selects', ['getSelectData']),
       async getSelect() {
         this.listTypeInfo.deptList = await getFundsTreeList();
+        this.filterTreeData();
       },
-      async getTableData() {
-        this.tableLoading = true;
-        try {
-          await new Promise((resolve) => {
-            setTimeout(() => {
-              this.$nextTick(() => {
-                try {
-                  const nodes = this.$refs.treeSelect.$refs.selectTree.getCheckedNodes();
-                  this.tableData = nodes.map((node) => ({ projectId: node.id, projectName: node.name, tranAmount: '' }));
-                  this.$nextTick(() => this.$refs.table?.$refs?.elmTable.toggleAllCheckboxRow(true));
-                  this.handleSelectionChange(this.tableData);
-                } catch (error) {
-                  console.log(error);
-                } finally {
-                  resolve();
-                }
+      filterTreeData(checkedKeys = []) {
+        const data = deepClone(this.listTypeInfo.deptList);
+        const tableData = [];
+
+        const filterData = (list) => {
+          const res = [];
+          list.forEach((item) => {
+            if (checkedKeys.indexOf(item[this.props.value]) === -1) {
+              res.push(item);
+            } else {
+              const tableItem = this.tableData.find((row) => row[this.props.value] === item[this.props.value]);
+              tableData.push({
+                ...item,
+                orderFee: tableItem?.orderFee ?? '',
+                tranAmount: tableItem?.tranAmount ?? '',
               });
-            }, 600);
+            }
+
+            if (item[this.props.children] && item[this.props.children].length > 0) {
+              const result = filterData(item[this.props.children]);
+              if (result.length > 0) {
+                item[this.props.children] = result;
+                const find = res.find((i) => i[this.props.value] === item[this.props.value]);
+
+                // res 中没有找到 item，需将 item 加入 res。
+                // 避免当选中子元素，父元素未选中的时候出现问题
+                if (find === undefined) {
+                  res.push(item);
+                }
+              } else {
+                item[this.props.children] = [];
+              }
+            }
           });
-        } finally {
-          this.tableLoading = false;
-        }
+          return res;
+        };
+
+        const result = filterData(data);
+        this.treeData = result;
+        this.tableData = tableData;
+        this.checkedKeys = [];
+        this.selectedRows = [];
+        this.calcAmount('rows');
+      },
+      handleSearch(value) {
+        this.$refs.tree.filter(value);
+      },
+      filterNode(value, data) {
+        if (!value) return true;
+        return data[this.props.label].indexOf(value) !== -1;
+      },
+      handleCheck(cur, checkedInfo) {
+        const { checkedKeys /* , halfCheckedKeys */ } = checkedInfo;
+        this.checkedKeys = [...checkedKeys /* , ...halfCheckedKeys */];
+      },
+      addToRight() {
+        this.filterTreeData([...this.checkedKeys, ...this.tableData.map((row) => row[this.props.value])]);
+      },
+      addToLeft() {
+        this.filterTreeData(this.tableData.filter((row) => !this.selectedRows.includes(row)).map((row) => row[this.props.value]));
       },
       calcAmount() {
         this.calcLoading = true;
         try {
           let tranAmount = this.Big(0);
-          this.selectedRows.forEach((i) => {
+          this.tableData.forEach((i) => {
             tranAmount = tranAmount.plus(i.tranAmount || 0);
           });
           this.form.allocAmount = tranAmount.toNumber();
@@ -204,7 +269,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['tranAmount'].includes(column.property)) {
+          if (['tranAmount', 'orderFee'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {
@@ -222,31 +287,34 @@
           case 'tranAmount':
             this.calcAmount('tranAmount');
             break;
+          case 'orderFee':
+            this.calcAmount('orderFee');
+            break;
           default:
             break;
         }
       },
       async handleClick(evName) {
         switch (evName) {
-          case 'search':
-            await this.getTableData();
-            break;
-          case 'reset':
-            this.searchFormData.data.deptId = '';
-            this.handleSelectionChange([]);
-            this.getTableData();
-            break;
           case 'cancel':
             this.$emit('input', false);
             break;
           case 'save':
-            if (!this.selectedRows.length) {
-              this.$message.warning('请选择数据');
-              return;
+            let message = '';
+
+            for (let i = 0; i < this.tableData.length; i++) {
+              const row = this.tableData[i];
+              if (this.Big(row.tranAmount || 0).lte(0)) {
+                message = `${row[this.props.label]}平账金额必须大于0`;
+                break;
+              }
+              if (this.Big(row.tranAmount || 0).lt(row.orderFee || 0)) {
+                message = `${row[this.props.label]}手续费不能大于平账金额`;
+                break;
+              }
             }
-            const noTranAmountRow = this.selectedRows.find((row) => this.Big(row.tranAmount || 0).lte(0));
-            if (noTranAmountRow) {
-              this.$message.warning(`${noTranAmountRow.projectName}平账金额必须大于0`);
+            if (message) {
+              this.$message.warning(message);
               return;
             }
             if (this.Big(this.form.allocAmount || 0).lte(0)) {
@@ -265,7 +333,12 @@
                 try {
                   const params = {
                     ...this.form,
-                    allocProjects: this.selectedRows.map((item) => ({ ...item })),
+                    allocProjects: this.tableData.map((item) => ({
+                      orderFee: item.orderFee || 0,
+                      projectId: item[this.props.value],
+                      projectName: item[this.props.label],
+                      tranAmount: item.tranAmount || 0,
+                    })),
                   };
                   await api.baseApi(params, 'manual');
                   this.$message.success('操作成功');
@@ -296,6 +369,57 @@
         width: 100%;
         height: 1px;
         margin-bottom: 0px !important;
+      }
+    }
+    .el-transfer {
+      display: flex;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eeeeee;
+      .left-panel {
+        width: 400px;
+        .el-tree {
+          max-height: 386px;
+          overflow: auto;
+        }
+      }
+      .panel-label {
+        color: #666666;
+        line-height: 32px;
+      }
+      .panel-content {
+        border-radius: 4px;
+        border: 1px solid #eeeeee;
+        .panel-content__header {
+          background: #f4f4f4;
+          border-bottom: 1px solid #eeeeee;
+          font-weight: 500;
+          height: 48px;
+          line-height: 48px;
+          padding: 0 9px;
+          font-size: 14px;
+          color: #333333;
+        }
+        .panel-content__search {
+          padding: 10px;
+        }
+      }
+      .right-panel {
+        flex: 1;
+      }
+      .el-transfer__buttons {
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        row-gap: 18px;
+        .el-button {
+          width: 56px;
+          height: 40px;
+          line-height: 40px;
+          padding: 0;
+          margin-left: 0;
+        }
       }
     }
   }
