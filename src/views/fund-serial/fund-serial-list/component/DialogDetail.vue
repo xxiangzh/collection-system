@@ -155,7 +155,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['tranAmount'].includes(column.property)) {
+          if (['tranAmount', 'orderFee'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {
