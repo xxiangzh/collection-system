@@ -154,6 +154,12 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
+    label: '订单金额',
+    minWidth: 100,
+    prop: 'orderAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '平账人',
     minWidth: 100,
     prop: 'allocBy',

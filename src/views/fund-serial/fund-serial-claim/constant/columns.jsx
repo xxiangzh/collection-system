@@ -57,6 +57,18 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '手续费',
+    minWidth: 100,
+    prop: 'orderFee',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '订单金额',
+    minWidth: 100,
+    prop: 'orderAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '已认领金额',
     minWidth: 100,
     prop: 'claimAmount',
