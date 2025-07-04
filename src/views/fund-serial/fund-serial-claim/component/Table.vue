@@ -2,8 +2,8 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      交易金额: <span>{{ statistData.tranAmount }}</span> ，手续费: <span>{{ statistData.orderFee }}</span> ，订单金额:
-      <span>{{ statistData.orderAmount }}</span> ，已认领金额: <span>{{ statistData.claimAmount }}</span> ，未认领金额:
+      交易金额: <span>{{ statistData.tranAmount }}</span> ，手续费: <span>{{ statistData.orderFee }}</span> ，已认领金额:
+      <span>{{ statistData.claimAmount }}</span> ，未认领金额:
       <span>{{ statistData.notClaimAmount }}</span>
     </div>
     <elm-vxe-table
