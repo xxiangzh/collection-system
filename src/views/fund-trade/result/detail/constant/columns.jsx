@@ -46,7 +46,7 @@ export const COLUMNS = [
   },
   {
     label: '收费项',
-    prop: 'productName',
+    prop: 'productNames',
     showOverflow: false,
   },
   {
