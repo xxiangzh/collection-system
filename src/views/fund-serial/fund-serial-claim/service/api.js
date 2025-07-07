@@ -13,6 +13,7 @@ const urls = {
   getClaimDetailList: `${finance}/claim/getClaimDetailList`,
   cancelClaim: `${finance}/claim/cancel`,
   statsCount: `${finance}/fund/alloc/statsCount`,
+  autoClaim: `${finance}/claim/autoClaim`,
 };
 
 export default {

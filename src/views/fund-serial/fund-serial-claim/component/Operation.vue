@@ -7,12 +7,6 @@
         </div>
       </el-tab-pane>
     </el-tabs>
-    <!-- {
-          name: '自动认领',
-          type: 'primary',
-          permission: 'AUTO_CLAIM',
-          click: () => handleAction('autoClaim'),
-        }, -->
     <!--         {
           name: '同步',
           type: 'primary',
@@ -44,6 +38,12 @@
             exportFile();
           },
           group: 'export',
+        },
+        {
+          name: '自动认领',
+          type: 'primary',
+          permission: 'AUTO_CLAIM',
+          click: () => handleAction('autoClaim'),
         },
       ]"
     >
