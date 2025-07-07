@@ -125,6 +125,26 @@
             }
             loading.close();
             break;
+          case 'autoClaim':
+            loading = this.$loading({
+              lock: true,
+              text: '正在处理中...',
+              background: 'rgba(0, 0, 0, 0.5)',
+            });
+            try {
+              await Api.baseApi(
+                {
+                  projectId: this.searchData.projectId,
+                },
+                'autoClaim'
+              );
+              this.refreshTable(true);
+              this.$message.success('操作成功');
+            } catch (error) {
+              console.log(error);
+            }
+            loading.close();
+            break;
           default:
             break;
         }
