@@ -64,7 +64,7 @@
   </BatchBySpaceDialog>
 </template>
 
-<script>
+<script lang="jsx">
   import BatchBySpaceDialog from '@/components/BatchBySpaceDialog/index.vue';
   import Api from '../service/api';
   import { debounce } from '@/utils/util';
@@ -129,6 +129,20 @@
               title: '应收月份',
               field: 'receivableMonth',
               width: household ? 135 : 77,
+            },
+            {
+              title: '计费月份',
+              field: 'feeMonth',
+              width: 120,
+              render: (h, { row }) => {
+                return (
+                  <el-select v-model={row.feeMonth} style="width: 100%" disabled={row.feeMonthListForAdjust?.length === 1}>
+                    {row.feeMonthListForAdjust?.map((item) => (
+                      <el-option label={item} value={item} key={item}></el-option>
+                    ))}
+                  </el-select>
+                );
+              },
             },
             {
               title: '应收金额',
@@ -215,10 +229,19 @@
                 masterOwnerId,
                 receivableId,
               } = i;
+              let { feeMonth } = i;
+              if (!feeMonth) {
+                i.feeMonthListForAdjust?.forEach((m) => {
+                  if (!feeMonth || feeMonth > m) {
+                    feeMonth = m;
+                  }
+                });
+              }
               return {
                 ...i,
                 id: `${chargeObjectId}${chargeObjectType}${customerId}${customerType}${productId}${receivableMonth}${masterOwnerId}${receivableId}`,
                 adjustAmount: undefined,
+                feeMonth,
               };
             });
             this.adjustPercentInput(this.adjustPlan.adjustPercent);

@@ -5,7 +5,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="1210px"
+    width="1350px"
   >
     <template slot="title">
       <span class="el-dialog__title">{{ dialogTitle }}</span>
@@ -141,6 +141,21 @@
             field: 'receivableMonth',
             width: 130,
             showOverflowTooltip: true,
+          },
+          this.updateRow.feeType === 1 && {
+            title: '计费月份',
+            field: 'feeMonthList',
+            width: 120,
+            showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return (
+                <el-select v-model={row.feeMonth} style="width: 100%" disabled={row.feeMonthList?.length === 1}>
+                  {row.feeMonthList?.map((item) => (
+                    <el-option label={item} value={item} key={item}></el-option>
+                  ))}
+                </el-select>
+              );
+            },
           },
           {
             title: '收费项',
@@ -331,7 +346,7 @@
               );
             },
           },
-        ],
+        ].filter(Boolean),
         tableLoading: false,
         isAdjustAuthority: false,
       };
@@ -372,10 +387,21 @@
             masterOwnerId: undefined, // 1001374 不要传 masterOwnerId
           };
           const { data } = await Api.baseApi(obj, 'billforadjust');
-          this.tableData = (data.bills ?? []).map((item) => ({
-            ...item,
-            balance: item.balanceAmount,
-          }));
+          this.tableData = (data.bills ?? []).map((item) => {
+            let { feeMonth } = item;
+            if (!feeMonth) {
+              item.feeMonthList?.forEach((m) => {
+                if (!feeMonth || feeMonth > m) {
+                  feeMonth = m;
+                }
+              });
+            }
+            return {
+              ...item,
+              balance: item.balanceAmount,
+              feeMonth,
+            };
+          });
           console.log(data, this.tableData);
         } catch (error) {
           console.log(error);
@@ -469,6 +495,7 @@
                     ownerName,
                     isFromContract: false,
                     orderLineId: item.orderLineId,
+                    feeMonth: item.feeMonth,
                   })),
                   'adjustBatch'
                 );
