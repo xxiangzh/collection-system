@@ -51,6 +51,18 @@
           },
           group: 'export',
         },
+        {
+          name: '导出平账明细流水',
+          permission: 'EXPORT_BATCH',
+          click: () => handleAction('exportBatch'),
+          group: 'export',
+        },
+        {
+          name: '导出平账明细汇总',
+          permission: 'EXPORT_SUM',
+          click: () => handleAction('exportSum'),
+          group: 'export',
+        },
       ]"
     >
     </elm-buttons>
