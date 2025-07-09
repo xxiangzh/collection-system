@@ -54,25 +54,41 @@
             prop: 'name',
             fixed: 'right',
             render: (h, { row, $index }) => {
+              // 催收条件-催收条件
+              const isConditionV1 = row.conditionVersion === 1;
               return (
                 <div>
-                  <ElmPopover
-                    buttonType="text"
-                    message={row.isEnabled ? '确认禁用该策略？' : '确认启用该策略？'}
-                    buttonText={row.isEnabled ? '禁用' : '启用'}
-                    uniqueId={$index}
-                    {...this.directives.enable}
-                    disabled={!row.permission}
-                    on-confirm={() => this.$emit('action', 'enable', row)}
-                  />
-                  <el-button
-                    type="text"
-                    disabled={!row.permission || (row.permission && row.isEnabled)}
-                    {...this.directives.update}
-                    on-click={() => this.$emit('action', 'edit', row)}
-                  >
-                    修改
-                  </el-button>
+                  <el-tooltip effect="dark" placement="top" disabled={!(isConditionV1 && !row.isEnabled)}>
+                    <div slot="content">
+                      旧版本催收策略不可启用，
+                      <br />
+                      请重新创建催收策略
+                    </div>
+                    <ElmPopover
+                      buttonType="text"
+                      message={row.isEnabled ? '确认禁用该策略？' : '确认启用该策略？'}
+                      buttonText={row.isEnabled ? '禁用' : '启用'}
+                      uniqueId={$index}
+                      {...this.directives.enable}
+                      disabled={!row.permission || (isConditionV1 && !row.isEnabled)}
+                      on-confirm={() => this.$emit('action', 'enable', row)}
+                    />
+                  </el-tooltip>
+                  <el-tooltip effect="dark" placement="top" disabled={!isConditionV1}>
+                    <div slot="content">
+                      旧版本催收策略不可修改，
+                      <br />
+                      请禁用后重新创建催收策略
+                    </div>
+                    <el-button
+                      type="text"
+                      disabled={!row.permission || (row.permission && row.isEnabled) || isConditionV1}
+                      {...this.directives.update}
+                      on-click={() => this.$emit('action', 'edit', row)}
+                    >
+                      修改
+                    </el-button>
+                  </el-tooltip>
                   <el-button
                     type="text"
                     disabled={!row.permission || (row.permission && !row.isEnabled)}

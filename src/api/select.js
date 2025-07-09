@@ -9,7 +9,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import memoize from 'memoize';
 
-const { base, config, core, idc, finance } = service;
+const { base, config, core, idc, finance, tag } = service;
 
 const sApi = {
   // 数据字典api
@@ -540,6 +540,14 @@ const sApi = {
     return request({
       url: `${finance}/trade-recon-config/channels`,
       method: 'get',
+      data,
+    });
+  },
+  // 标签人群
+  crowdList(data) {
+    return request({
+      url: `${tag}/crowd/listForCharge`,
+      method: 'post',
       data,
     });
   },

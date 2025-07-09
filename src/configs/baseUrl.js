@@ -41,6 +41,7 @@ export const service = {
   phpApi: '/v13',
   review: '/bop-review',
   finance: '/bop-finance',
+  tag: '/bop-tag',
 };
 
 // 统一门户地址
