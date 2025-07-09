@@ -13,6 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      :row-key="rowKey"
       :max-height="tableHeight"
       @pageChange="getTableData"
       @selection-change="handleSelectionChange"
@@ -24,26 +25,16 @@
 
 <script lang="jsx">
   import { mapActions, mapState } from 'vuex';
-  import { SET_QUERY } from '@/store/mutation-types/common';
   import { COLUMNS } from '../constant/columns';
+  import tableSelectMixins from '@/mixins/tableSelectMixins';
 
   export default {
+    mixins: [tableSelectMixins],
     name: 'PageTable',
     computed: {
       ...mapState({
-        total: (state) => state.table.total,
-        tableData: (state) => state.table.tableData,
-        isLoading: (state) => state.common.isLoading,
         statistData: (state) => state.statistics.statistData,
       }),
-      params: {
-        get() {
-          return this.$store.state.common.tableQuery;
-        },
-        set(value) {
-          this.$store.commit(`common/${SET_QUERY}`, value);
-        },
-      },
       tableHeight() {
         return this.$store.state.table.isExpand ? '585px' : '633px';
       },
@@ -88,6 +79,7 @@
             },
           },
         ],
+        rowKey: 'id',
       };
     },
     watch: {

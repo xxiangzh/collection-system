@@ -3,7 +3,7 @@
     <search-form :data="searchData" ref="searchForm" @handleResult="getStatsCount" />
     <div class="table-content">
       <page-operation :data="searchData" @action="handleEvent" @refreshTable="refreshTable" ref="pageOperation" />
-      <page-table @action="handleEvent" />
+      <page-table @action="handleEvent" ref="table" />
     </div>
     <dialog-alloc v-if="dialogAllocShow" v-model="dialogAllocShow" :update-row="uData" @refreshTable="refreshTable" />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
@@ -51,10 +51,11 @@
     methods: {
       ...mapActions('deletes', ['deleteData']),
       ...mapActions('table', ['getTableData']),
+      ...mapActions('upload', ['exportFile']),
       async handleEvent(type, row) {
         let loading = null;
-        console.log(type, row);
         const { accountNoMap } = this.$refs.searchForm;
+        const { checkedAll, selectArr } = this.$refs.table;
         switch (type) {
           case 'checked':
             this.selectedRows = row;
@@ -115,7 +116,10 @@
             loading.close();
             break;
           case 'batchDelete':
-            if (!this.selectedRows?.length) {
+            if (checkedAll) {
+              return this.$message.warning('批量删除不能全选所有分页，请清空所有后重新选择数据');
+            }
+            if (!selectArr?.length) {
               return this.$message.warning('请选择数据');
             }
             loading = this.$loading({
@@ -126,7 +130,7 @@
             try {
               this.deleteData({
                 data: {
-                  ids: this.selectedRows.map((item) => item.id),
+                  ids: selectArr.map((item) => item.id),
                 },
                 text: '是否确定删除选中记录?',
               });
@@ -135,9 +139,38 @@
             }
             loading.close();
             break;
+          case 'exportBatch':
+          case 'exportSum':
+            this.export(type);
+            break;
           default:
             break;
         }
+      },
+      export(type) {
+        const { tranTimeStart, tranTimeEnd } = this.$store.state.common.keywords;
+        const { checkedAll, exceptArr, selectArr } = this.$refs.table;
+        if (!tranTimeStart || !tranTimeEnd) {
+          return this.$message.warning('请选择交易时间');
+        }
+        if (new Date(tranTimeEnd).getTime() - new Date(tranTimeStart).getTime() > 31 * 24 * 60 * 60 * 1000) {
+          return this.$message.warning('交易时间不能超过31天');
+        }
+        if (!checkedAll && selectArr.length === 0) {
+          this.$message.warning('请选择数据');
+          return;
+        }
+        const params = checkedAll
+          ? { selectAll: true, excludeFundIdList: exceptArr.map((item) => item.id) }
+          : { fundIdList: selectArr.map((item) => item.id) };
+        this.exportFile({
+          ...this.$store.state.common.keywords,
+          ...params,
+          typeName: {
+            exportBatch: 'fund-serial-alloc-detail-batch',
+            exportSum: 'fund-serial-alloc-detail-sum',
+          }[type],
+        });
       },
       async refreshTable(use) {
         if (use) {
