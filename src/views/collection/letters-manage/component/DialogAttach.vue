@@ -57,6 +57,25 @@
       </div>
     </div>
 
+    <!-- 运单号上传 -->
+    <div class="customer-info">
+      <div class="info-title">运单号上传</div>
+      <div class="info-content">
+        <el-form
+          :model="form"
+          ref="form"
+          :rules="{
+            waybillNo: [{ required: true, message: '请输入运单单号' }],
+          }"
+          inline
+        >
+          <el-form-item label="运单号" prop="waybillNo" required>
+            <el-input v-model="form.waybillNo" placeholder="请输入运单单号" clearable style="width: 240px"></el-input>
+          </el-form-item>
+        </el-form>
+      </div>
+    </div>
+
     <!-- 照片上传区域 -->
     <div class="upload-section">
       <div class="upload-title">
@@ -169,6 +188,7 @@
             value: 'TRACE_EVIDENCE',
           },
         ],
+        form: {},
       };
     },
     created() {
@@ -183,6 +203,9 @@
           isUploading: false,
         };
       });
+      this.form = {
+        waybillNo: this.updateRow.waybillNo,
+      };
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -190,6 +213,7 @@
       async handleClick(evName) {
         switch (evName) {
           case 'save':
+            await this.$refs.form.validate();
             const fileList = this.typeList
               .filter((item) => item.url && item.url !== item.oldUrl)
               .map((item) => ({
@@ -294,6 +318,13 @@
       font-size: 16px;
       color: #333333;
       line-height: 22px;
+    }
+
+    .info-content::v-deep {
+      .el-form {
+        padding-top: 15px;
+        border-bottom: 1px solid #eeeeee;
+      }
     }
 
     .info-grid {
