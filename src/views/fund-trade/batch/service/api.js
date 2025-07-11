@@ -8,6 +8,7 @@ const urls = {
   detailStatsAmount: `${finance}/recon/batch/init/detailStatsAmount`,
   handRetry: `${finance}/recon/serial/init/handRetry`,
   handRetryRecon: `${finance}/recon/serial/init/handRetryRecon`,
+  updateRemark: `${finance}/recon/batch/init/updateRemark`,
 };
 
 export default {

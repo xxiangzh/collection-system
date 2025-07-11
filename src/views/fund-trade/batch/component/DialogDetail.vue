@@ -53,8 +53,8 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { SEARCH_FIELD_LIST_DETAIL } from '../constant/searchFields';
-  import { COLUMNS_DETAIL } from '../constant/columns';
   import api from '../service/api';
+  import { useProjectList } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogDetail',
@@ -66,7 +66,138 @@
     },
     data() {
       return {
-        columns: [...COLUMNS_DETAIL],
+        columns: [
+          {
+            label: '渠道流水号1',
+            prop: 'no1',
+            showOverflow: false,
+            minWidth: 160,
+          },
+          {
+            label: '渠道流水号2',
+            prop: 'no2',
+            showOverflow: false,
+            minWidth: 160,
+          },
+          {
+            label: '渠道流水号3',
+            prop: 'no3',
+            showOverflow: false,
+            minWidth: 160,
+          },
+          {
+            label: '商户名称',
+            prop: 'merchantName',
+            showOverflow: false,
+            minWidth: 120,
+          },
+          {
+            label: '商户号',
+            prop: 'merchantNo',
+            showOverflow: false,
+            minWidth: 120,
+          },
+          {
+            label: '终端号',
+            prop: 'terminalId',
+            showOverflow: false,
+          },
+          {
+            label: '交易金额(元)',
+            prop: 'tranAmount',
+            showOverflow: false,
+            minWidth: 110,
+          },
+          {
+            label: '手续费(元)',
+            prop: 'fee',
+            showOverflow: false,
+          },
+          {
+            label: '备注',
+            prop: 'remark',
+            showOverflow: false,
+            minWidth: 160,
+            render: (h, { row }) => {
+              return !row.isEdit ? (
+                <span>{row.remark}</span>
+              ) : (
+                <el-select v-model={row.remark} style="width: 100%">
+                  {this.listTypeInfo.projectList.map((item) => {
+                    const label = `(${item.value})${item.label}`;
+                    return <el-option label={label} value={label}></el-option>;
+                  })}
+                </el-select>
+              );
+            },
+          },
+          {
+            label: '交易日期',
+            prop: 'tranTime',
+            showOverflow: false,
+            width: 100,
+          },
+          {
+            label: '交易类型',
+            prop: 'reconTranTypeText',
+            showOverflow: false,
+          },
+          {
+            label: '对账日期',
+            prop: 'reconTime',
+            showOverflow: false,
+            width: 100,
+          },
+
+          {
+            label: '操作',
+            width: 95,
+            fixed: 'right',
+            render: (h, { row }) => {
+              return !row.isEdit ? (
+                <div>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => {
+                      row._remark = row.remark;
+                      this.$set(row, 'isEdit', true);
+                    }}
+                    disabled={row.reconTranType !== 'OUT'}
+                    v-permission={'DETAIL_EDIT'}
+                  >
+                    编辑
+                  </el-button>
+                </div>
+              ) : (
+                <div>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={async () => {
+                      const { id, remark } = row;
+                      await api.baseApi({ id, remark }, 'updateRemark');
+                      this.$message.success('操作成功');
+                      row.isEdit = false;
+                    }}
+                  >
+                    保存
+                  </el-button>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => {
+                      row.remark = row._remark;
+                      row.isEdit = false;
+                    }}
+                  >
+                    取消
+                  </el-button>
+                </div>
+              );
+            },
+          },
+        ],
         tableData: [],
         selectedRows: [],
         form: {},
@@ -82,7 +213,13 @@
         },
         loading: false,
         dialogShow: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          reconTranTypeList: [
+            { label: '退款', value: 'OUT' },
+            { label: '收款', value: 'IN' },
+          ],
+          projectList: [],
+        },
         total: 0,
         params: {
           pageNo: 1,
@@ -91,8 +228,10 @@
         statistData: {},
       };
     },
-    created() {
+    async created() {
       this.init();
+      const { projectList } = await useProjectList();
+      this.listTypeInfo.projectList = Object.values(projectList);
     },
     computed: {},
     watch: {},
