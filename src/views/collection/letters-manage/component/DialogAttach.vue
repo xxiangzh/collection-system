@@ -226,6 +226,7 @@
                 {
                   fileList,
                   letterId: this.updateRow.id,
+                  waybillNo: this.form.waybillNo,
                 },
                 'uploadAttachDirect'
               );
