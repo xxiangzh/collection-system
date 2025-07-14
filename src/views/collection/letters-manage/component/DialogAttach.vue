@@ -221,17 +221,15 @@
                 fileName: item.fileName,
                 type: item.value,
               }));
-            if (fileList.length) {
-              await api.baseApi(
-                {
-                  fileList,
-                  letterId: this.updateRow.id,
-                  waybillNo: this.form.waybillNo,
-                },
-                'uploadAttachDirect'
-              );
-              this.getTableData();
-            }
+            await api.baseApi(
+              {
+                fileList,
+                letterId: this.updateRow.id,
+                waybillNo: this.form.waybillNo,
+              },
+              'uploadAttachDirect'
+            );
+            this.getTableData();
             this.$message.success('保存成功');
             this.handleClick('cancel');
             break;
