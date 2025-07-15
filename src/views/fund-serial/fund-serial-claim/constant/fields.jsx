@@ -30,7 +30,7 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
     event: 'handlingFee',
     el: {
       clearable: true,
-      'v-inputLimit': { limit: 2, type: '+', min: 0 },
+      'v-inputLimit': { limit: 2 },
       disabled: true,
     },
   },

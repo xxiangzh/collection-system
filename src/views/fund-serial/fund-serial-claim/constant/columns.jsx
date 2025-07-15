@@ -127,7 +127,7 @@ export const COLUMNS = [
   },
 ];
 
-export const COLUMNS_PAYMENT_CLAIM = [
+export const COLUMNS_PAYMENT_CLAIM_PAY = [
   {
     type: 'selection',
     width: '40px',
@@ -210,7 +210,13 @@ export const COLUMNS_PAYMENT_CLAIM = [
   },
 ];
 
-export const COLUMNS_DETAIL = [
+export const COLUMNS_PAYMENT_CLAIM_REFUND = [
+  {
+    type: 'selection',
+    width: '40px',
+    // reserveSelection: true,
+    // selectable: (row) => row.state === 0 || row.state === 3,
+  },
   {
     label: '物业项目',
     prop: 'projectName',
@@ -221,6 +227,95 @@ export const COLUMNS_DETAIL = [
     label: '支付单号',
     minWidth: 120,
     prop: 'serialNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '退款单据号',
+    minWidth: 120,
+    prop: 'refundSerialNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '计费对象',
+    minWidth: 80,
+    prop: 'chargeObjectName',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.chargeObjectType !== 'PARK' ? row.chargeObjectName : ''}</span>,
+  },
+  {
+    label: '车牌号',
+    minWidth: 80,
+    prop: 'chargeObjectName1',
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.chargeObjectType === 'PARK' ? row.chargeObjectName : ''}</span>,
+  },
+  {
+    label: '客户名称',
+    minWidth: 80,
+    prop: 'userName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '实收金额',
+    minWidth: 80,
+    prop: 'payAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '退款金额',
+    minWidth: 80,
+    prop: 'amount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '手续费',
+    minWidth: 80,
+    prop: 'fee',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '退款方式',
+    minWidth: 80,
+    prop: 'refundWayText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '退款时间',
+    minWidth: 150,
+    prop: 'refundTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '认领金额',
+    minWidth: 80,
+    prop: 'claimFee',
+    showOverflowTooltip: true,
+  },
+];
+
+export const COLUMNS_DETAIL = [
+  {
+    label: '物业项目',
+    prop: 'projectName',
+    minWidth: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '交易类型',
+    prop: 'reconTranTypeText',
+    minWidth: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '支付单号',
+    minWidth: 120,
+    prop: 'serialNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '退款单据号',
+    prop: 'refundSerialNo',
+    minWidth: 100,
     showOverflowTooltip: true,
   },
   {
@@ -244,7 +339,7 @@ export const COLUMNS_DETAIL = [
     render: (h, { row }) => <span>{row.chargeObjectType === 'PARK' ? row.chargeObjectName : ''}</span>,
   },
   {
-    label: '付款方式',
+    label: '付款/退款方式',
     minWidth: 80,
     prop: 'payWayText',
     showOverflowTooltip: true,
@@ -263,8 +358,8 @@ export const COLUMNS_DETAIL = [
     render: (h, { row }) => <span>{{ 1: '缴费', 2: '欠费', 3: '预收' }[row.type]}</span>,
   },
   {
-    label: '实收金额',
-    minWidth: 80,
+    label: '收退款金额',
+    minWidth: 100,
     prop: 'amount',
     showOverflowTooltip: true,
   },
