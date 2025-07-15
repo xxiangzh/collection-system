@@ -178,8 +178,8 @@
           payTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
         }
         const refundTime = [
-          formatTime(new Date().setMonth(new Date().getMonth() - 1), '{y}-{m}-{d} 23:59:59'),
-          formatTime(new Date(), '{y}-{m}-{d} 00:00:00'),
+          formatTime(new Date().setMonth(new Date().getMonth() - 1), '{y}-{m}-{d} 00:00:00'),
+          formatTime(new Date(), '{y}-{m}-{d} 23:59:59'),
         ];
         this.show = false;
         if (this.activeTab === 'pay') {
@@ -266,6 +266,10 @@
           params.amountStart = amountEnd != null && amountEnd !== '' ? -amountEnd : '';
           params.amountEnd = amountStart != null && amountStart !== '' ? -amountStart : '';
         }
+        if (params.payTimeStart) params.payTimeStart = formatTime(params.payTimeStart, '{y}-{m}-{d} 00:00:00');
+        if (params.payTimeEnd) params.payTimeEnd = formatTime(params.payTimeEnd, '{y}-{m}-{d} 23:59:59');
+        if (params.refundTimeStart) params.refundTimeStart = formatTime(params.refundTimeStart, '{y}-{m}-{d} 00:00:00');
+        if (params.refundTimeEnd) params.refundTimeEnd = formatTime(params.refundTimeEnd, '{y}-{m}-{d} 23:59:59');
         const { data } = await api.baseApi(params, { pay: 'getPaySerialList', refund: 'getRefundSerialList' }[this.activeTab]);
         this.tableData = (data ?? []).map((item) => {
           const { amount, fee, claimFee } = item;
