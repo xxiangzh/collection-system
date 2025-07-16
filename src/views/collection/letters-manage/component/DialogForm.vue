@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="修改收件人地址"
+    :title="dialogTitle"
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
@@ -125,6 +125,11 @@
           },
         },
       };
+    },
+    computed: {
+      dialogTitle() {
+        return this.updateRow.source === 'waybillNo' ? '修改运单号' : '修改收件人地址';
+      },
     },
     async created() {
       const keys = Object.keys(this.formData.fieldList);
