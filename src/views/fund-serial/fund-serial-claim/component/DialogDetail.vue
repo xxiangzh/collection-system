@@ -49,7 +49,7 @@
   import { COLUMNS_DETAIL } from '../constant/columns';
   import api from '../service/api';
   // import { getProjectAssign } from '../service/interactors';
-  import { useProject } from '@/hooks/event/useProject';
+  // import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -122,14 +122,15 @@
       },
       async getTableData() {
         // const { projectIdList } = this.searchFormData.data;
-        const { projectId } = useProject();
+        // const { projectId } = useProject();
         const { data } = await api.baseApi(
           {
             ...this.params,
             ...this.searchFormData.data,
             // projectIdList: projectIdList?.length > 0 ? projectIdList : this.listTypeInfo.projectList?.map((i) => i.value),
-            projectIdList: [projectId],
-            fundId: this.updateRow.id,
+            // projectIdList: [projectId],
+            // fundId: this.updateRow.id,
+            claimAllocId: this.updateRow.claimAllocId,
           },
           'getClaimDetailList'
         );
