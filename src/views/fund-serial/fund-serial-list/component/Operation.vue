@@ -7,12 +7,6 @@
         </div>
       </el-tab-pane>
     </el-tabs>
-    <!-- {
-          name: '批量平账',
-          type: 'primary',
-          permission: 'BATCH_ALLOC',
-          click: () => handleAction('batchAlloc'),
-        }, -->
     <elm-buttons
       class="mt-15 mb-15"
       :groupOptions="{}"
@@ -33,6 +27,12 @@
           name: '批量删除',
           permission: 'BATCH_DELETE',
           click: () => handleAction('batchDelete'),
+        },
+        {
+          name: '批量平账',
+          type: 'primary',
+          permission: 'BATCH_ALLOC',
+          click: () => handleAction('batchAlloc'),
         },
         {
           name: '下载导入模板',

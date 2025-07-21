@@ -7,6 +7,7 @@
     </div>
     <dialog-alloc v-if="dialogAllocShow" v-model="dialogAllocShow" :update-row="uData" @refreshTable="refreshTable" />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
+    <dialog-batch-alloc v-if="dialogBatchAllocShow" v-model="dialogBatchAllocShow" @refreshTable="refreshTable" />
   </div>
 </template>
 
@@ -17,6 +18,7 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogAlloc from './component/DialogAlloc.vue';
+  import DialogBatchAlloc from './component/DialogBatchAlloc.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -29,6 +31,7 @@
       pageTable,
       DialogDetail,
       DialogAlloc,
+      DialogBatchAlloc,
     },
     data() {
       const date = new Date();
@@ -36,6 +39,7 @@
       // 提前31天
       const tranTimeStart = formatTime(new Date(date.getTime() - 30 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
+        dialogBatchAllocShow: false,
         dialogAllocShow: false,
         dialogDetailShow: false,
         uData: null,
@@ -142,6 +146,9 @@
           case 'exportBatch':
           case 'exportSum':
             this.export(type);
+            break;
+          case 'batchAlloc':
+            this.dialogBatchAllocShow = true;
             break;
           default:
             break;

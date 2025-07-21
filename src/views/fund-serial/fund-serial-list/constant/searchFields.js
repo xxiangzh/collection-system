@@ -166,6 +166,98 @@ export const FIELD_LIST = [
   },
 ];
 
+export const SEARCH_FIELD_LIST_BATCH_ALLOC = [
+  {
+    label: '本方开户行账户',
+    value: 'accountNoArr',
+    type: 'select',
+    list: 'accountNoList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      multiple: true,
+      filterable: true,
+      'collapse-tags': true,
+      'popper-class': 'account-no-select-popper',
+    },
+  },
+  {
+    label: '交易时间',
+    value: 'tranTime',
+    type: 'slot',
+    slotName: 'form-tranTime',
+  },
+  {
+    label: '交易类型',
+    value: 'fundTranType',
+    type: 'select',
+    list: 'fundTranTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '交易金额',
+    value: 'tranAmount',
+    type: 'slot',
+    slotName: 'form-tranAmount',
+  },
+  {
+    label: '对方账户名称',
+    value: 'oppAccountName',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '银行流水号',
+    value: 'bankTranNo',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '类型',
+    value: 'serialType',
+    type: 'select',
+    list: 'serialTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
+    label: '摘要信息',
+    value: 'smy',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];
+
 export const SEARCH_FIELD_LIST_ALLOC = [
   {
     label: '组织机构',
