@@ -118,7 +118,7 @@
         this.noInitParams = {
           accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
           projectId: this.formData.data.projectId,
-          claimState: this.formData.data.claimState,
+          claimStateList: this.formData.data.claimStateList,
         };
         this.$emit('handleResult');
       },

@@ -125,10 +125,10 @@
         this.$emit('refreshTable');
       },
       keywordsFun() {
-        const claimState = this.tabList.find((item) => item.label === this.curTab)?.value;
+        const claimStateList = [this.tabList.find((item) => item.label === this.curTab)?.value].filter(Boolean);
         // eslint-disable-next-line vue/no-mutating-props
-        this.data.claimState = claimState;
-        this.$set(this.keywords, 'claimState', claimState);
+        this.data.claimStateList = claimStateList;
+        this.$set(this.keywords, 'claimStateList', claimStateList);
       },
       tabClick() {
         this.keywordsFun();
@@ -138,7 +138,7 @@
         });
       },
       async getStatsCount() {
-        const { data } = await api.baseApi({ ...this.keywords, claimState: undefined }, 'statsCount');
+        const { data } = await api.baseApi({ ...this.keywords, claimStateList: undefined }, 'statsCount');
         this.statistData = data;
       },
     },

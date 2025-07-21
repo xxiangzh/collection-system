@@ -157,7 +157,7 @@
           this.$store.dispatch(`statistics/getStatisticData`);
         }
         this.getStatsCount();
-        this.$refs.searchForm.noInitParams.claimState = this.searchData.claimState;
+        this.$refs.searchForm.noInitParams.claimStateList = this.searchData.claimStateList;
       },
       getStatsCount() {
         this.$refs.pageOperation.getStatsCount();

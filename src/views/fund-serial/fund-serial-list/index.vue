@@ -180,7 +180,7 @@
           this.$store.dispatch(`statistics/getStatisticData`);
         }
         this.getStatsCount();
-        this.$refs.searchForm.noInitParams.allocState = this.searchData.allocState;
+        this.$refs.searchForm.noInitParams.allocStateList = this.searchData.allocStateList;
       },
       getStatsCount() {
         this.$refs.pageOperation.getStatsCount();

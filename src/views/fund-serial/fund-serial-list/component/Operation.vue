@@ -143,10 +143,10 @@
         this.$emit('refreshTable');
       },
       keywordsFun() {
-        const allocState = this.tabList.find((item) => item.label === this.curTab)?.value;
+        const allocStateList = [this.tabList.find((item) => item.label === this.curTab)?.value].filter(Boolean);
         // eslint-disable-next-line vue/no-mutating-props
-        this.data.allocState = allocState;
-        this.$set(this.keywords, 'allocState', allocState);
+        this.data.allocStateList = allocStateList;
+        this.$set(this.keywords, 'allocStateList', allocStateList);
       },
       tabClick() {
         this.keywordsFun();
@@ -156,7 +156,7 @@
         });
       },
       async getStatsCount() {
-        const { data } = await api.baseApi({ ...this.keywords, allocState: undefined }, 'statsCount');
+        const { data } = await api.baseApi({ ...this.keywords, allocStateList: undefined }, 'statsCount');
         this.statistData = data;
       },
     },
