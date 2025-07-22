@@ -46,6 +46,7 @@ const urls = Object.assign(
       'config-charge-schedule': 'config/charge/bill/update',
       'debt-reward-reward-setting': 'clear/config/update',
       'energy-give-alarm': 'engy/reading/update',
+      'config-charge-withdraw-job': 'config/withdrawJobSaveOrUpdate',
     },
     base
   ),

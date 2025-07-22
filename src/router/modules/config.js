@@ -338,6 +338,16 @@ export default [
               isHiddenTitle: true,
             },
           },
+          {
+            path: '/config/charge/withdraw-job',
+            component: () => import('@/views/config/charge/withdraw-job/index.vue'),
+            meta: {
+              title: '自动提现配置',
+              typeName: 'config-charge-withdraw-job',
+              activeMenu: '/config/charge',
+              isHiddenTitle: true,
+            },
+          },
           // {
           //   path: '/config/charge/wx',
           //   component: () => import('@/views/config/charge/wx/index.vue'),
