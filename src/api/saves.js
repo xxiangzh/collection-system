@@ -36,6 +36,7 @@ const urls = Object.assign(
       'config-charge-schedule': 'config/charge/bill/save',
       'defendant-detail': 'clear-defendant-detail/add',
       'debt-reward-reward-setting': 'clear/config/save',
+      'config-charge-withdraw-job': 'config/withdrawJobSaveOrUpdate',
     },
     base
   ),

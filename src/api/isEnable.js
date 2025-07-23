@@ -24,6 +24,7 @@ const urls = Object.assign(
   prefixUrlsObj(
     {
       'config-charge-monthclose': 'config/charge/monthclose/enable',
+      'config-charge-withdraw-job': 'config/withdrawJobSaveOrUpdate',
     },
     base
   ),
