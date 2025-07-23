@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      title="缴费认领"
+      title="批量平账"
       @close="handleClick('cancel')"
       lock-scroll
       class="normal-dialog"
@@ -120,7 +120,7 @@
                 options={this.listTypeInfo.deptList}
                 v-model={row.projectId}
                 onChange={(val) => {
-                  row.projectName = this.listTypeInfo.deptList.find((i) => i.id === val)?.name;
+                  row.projectName = this.listTypeInfo.flatDeptList?.find((i) => i.id === val)?.name;
                 }}
               ></elm-tree-select>
             ),
@@ -215,7 +215,17 @@
       };
     },
     async created() {
-      [this.listTypeInfo.deptList] = await Promise.all([getFundsTreeList(), this.getFundsTreeList()]);
+      [this.listTypeInfo.deptList = []] = await Promise.all([getFundsTreeList(), this.getFundsTreeList()]);
+      const flatDeptList = [];
+      const flatItem = (arr = []) => {
+        arr.forEach((item) => {
+          flatDeptList.push(item);
+          flatItem(item.children);
+        });
+      };
+      flatItem(this.listTypeInfo.deptList);
+      this.listTypeInfo.flatDeptList = flatDeptList;
+
       await this.getAccountNoList();
       this.init();
     },
@@ -323,7 +333,7 @@
           case 'deptId':
             this.tableData.forEach((item) => {
               item.projectId = val;
-              item.projectName = this.listTypeInfo.deptList.find((i) => i.id === val)?.name;
+              item.projectName = this.listTypeInfo.flatDeptList?.find((i) => i.id === val)?.name;
             });
             break;
           case 'remark':
