@@ -353,9 +353,8 @@ export const COLUMNS_DETAIL = [
   {
     label: '认领类型',
     minWidth: 80,
-    prop: 'type',
+    prop: 'typeText',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{{ 1: '缴费', 2: '欠费', 3: '预收' }[row.type]}</span>,
   },
   {
     label: '收退款金额',

@@ -360,6 +360,21 @@ export const SEARCH_FIELD_LIST_DETAIL = [
     },
   },
   {
+    label: '交易类型',
+    value: 'reconTranType',
+    type: 'select',
+    list: 'reconTranTypeList',
+    hidden: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns',
   },
