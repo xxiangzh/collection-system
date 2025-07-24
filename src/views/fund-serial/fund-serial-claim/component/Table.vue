@@ -2,11 +2,16 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      交易金额: <span>{{ statistData.tranAmount }}</span> ，手续费: <span>{{ statistData.orderFee }}</span> ，已认领金额:
+      <!-- 交易金额: <span>{{ statistData.tranAmount }}</span> ，手续费: <span>{{ statistData.orderFee }}</span> ，已认领金额:
       <span>{{ statistData.claimAmount }}</span> ，未认领金额:
-      <span>{{ statistData.notClaimAmount }}</span>
+      <span>{{ statistData.notClaimAmount }}</span> -->
+      <div>
+        <span>订单金额</span> = 交易金额 + 手续费， <span>实收/付金额</span> = 已认领交易金额 + 已认领手续费，
+        <span>未认领交易金额</span> = 交易金额 - 已认领交易金额
+      </div>
     </div>
     <elm-vxe-table
+      ref="table"
       border
       :columns="columns"
       :data="tableData"
@@ -114,6 +119,14 @@
           this.handleSelectionChange([]);
         },
       },
+      statistData: {
+        handler() {
+          this.$refs.table?.$refs.elmTable?.updateFooter();
+        },
+      },
+    },
+    created() {
+      this.getSummaries = this.getSummaries.bind(this);
     },
     methods: {
       ...mapActions('table', ['getTableData']),
@@ -121,20 +134,19 @@
         this.$emit('action', 'checked', rows);
       },
       getSummaries(param) {
-        const { columns, data } = param;
+        const { columns } = param;
         const sums = [];
         columns.forEach((column, index) => {
           if (index === 1) {
-            sums[index] = '分页总计';
+            sums[index] = '所有页总计';
             return;
           }
-          if (['allocAmount', 'claimAmount', 'notClaimAmount', 'orderFee', 'orderAmount'].includes(column.property)) {
-            const values = data.map((item) => Number(item[column.property]));
-            sums[index] = values
-              .reduce((prev, curr) => {
-                return prev.plus(curr || 0);
-              }, this.Big(0))
-              .toNumber();
+          if (
+            ['orderAmount', 'allocAmount', 'orderFee', 'serialAmount', 'claimAmount', 'serialFee', 'notClaimAmount'].includes(
+              column.property
+            )
+          ) {
+            sums[index] = this.statistData[column.property];
           }
         });
 
@@ -143,4 +155,16 @@
     },
   };
 </script>
-<style lang="scss"></style>
+<style lang="scss" scoped>
+  .sub-descript {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    span {
+      font-weight: 600;
+    }
+  }
+  ::v-deep .highlight-header {
+    background: #2d73da26;
+  }
+</style>
