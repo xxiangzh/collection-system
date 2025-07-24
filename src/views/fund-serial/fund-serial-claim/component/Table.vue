@@ -95,7 +95,7 @@
                     size="medium"
                     on-click={() => this.$emit('action', 'detail', row)}
                     // disabled={!(row.claimState === 'PART' || row.claimState === 'ALL')}
-                    disabled={row.fundTranType !== 'IN'}
+                    // disabled={row.fundTranType !== 'IN'}
                   >
                     认领明细
                   </el-button>

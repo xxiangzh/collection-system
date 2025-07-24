@@ -7,26 +7,6 @@
         </div>
       </el-tab-pane>
     </el-tabs>
-    <!--         {
-          name: '同步',
-          type: 'primary',
-          permission: 'HAND_SYNC',
-          click: () => handleAction('handSync'),
-        },
-        {
-          name: '批量删除',
-          permission: 'BATCH_DELETE',
-          click: () => handleAction('batchDelete'),
-        },
-        {
-          name: '下载导入模板',
-          click: () => {
-            exportTemplate();
-          },
-          permission: 'DOWNLOAD',
-          group: 'download',
-        },
-        { name: '导入', permission: 'IMPORT', group: 'upload', click: ({ file }) => handleUpload({ file }) }, -->
     <elm-buttons
       class="mt-15 mb-15"
       :groupOptions="{}"
@@ -44,6 +24,12 @@
           type: 'primary',
           permission: 'AUTO_CLAIM',
           click: () => handleAction('autoClaim'),
+        },
+        {
+          name: '批量认领',
+          type: 'primary',
+          permission: 'BATCH_CLAIM',
+          click: () => handleAction('batchClaim'),
         },
       ]"
     >
