@@ -2,12 +2,12 @@
 import ElmBadge from '@/components/Elm-badge/index.vue';
 
 export const COLUMNS = [
-  // {
-  //   type: 'selection',
-  //   width: '40px',
-  //   // reserveSelection: true,
-  //   selectable: (row) => row.claimState === 'NOT',
-  // },
+  {
+    type: 'selection',
+    width: '40px',
+    // reserveSelection: true,
+    selectable: (row) => (row.claimState === 'NOT' || row.claimState === 'PART') && row.fundTranType === 'OUT',
+  },
   {
     label: '银行交易流水号',
     prop: 'bankTranNo',
@@ -51,6 +51,13 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '订单金额',
+    minWidth: 100,
+    prop: 'orderAmount',
+    showOverflowTooltip: true,
+    labelClassName: 'highlight-header',
+  },
+  {
     label: '交易金额',
     minWidth: 100,
     prop: 'allocAmount',
@@ -63,16 +70,30 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '已认领金额',
+    label: '实收/付金额',
     minWidth: 100,
+    prop: 'serialAmount',
+    showOverflowTooltip: true,
+    labelClassName: 'highlight-header',
+  },
+  {
+    label: '已认领交易金额',
+    minWidth: 120,
     prop: 'claimAmount',
     showOverflowTooltip: true,
   },
   {
-    label: '未认领金额',
-    minWidth: 100,
+    label: '已认领手续费',
+    minWidth: 110,
+    prop: 'serialFee',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '未认领交易金额',
+    minWidth: 120,
     prop: 'notClaimAmount',
     showOverflowTooltip: true,
+    labelClassName: 'highlight-header',
   },
   {
     label: '交易类型',
@@ -353,12 +374,11 @@ export const COLUMNS_DETAIL = [
   {
     label: '认领类型',
     minWidth: 80,
-    prop: 'type',
+    prop: 'typeText',
     showOverflowTooltip: true,
-    render: (h, { row }) => <span>{{ 1: '缴费', 2: '欠费', 3: '预收' }[row.type]}</span>,
   },
   {
-    label: '收退款金额',
+    label: '实收/付金额',
     minWidth: 100,
     prop: 'amount',
     showOverflowTooltip: true,

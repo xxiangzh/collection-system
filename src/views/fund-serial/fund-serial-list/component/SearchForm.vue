@@ -153,7 +153,7 @@
           accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
           // projectIdList: [...this.formData.data.projectIdList],
           deptId: this.formData.data.deptId,
-          allocState: this.formData.data.allocState,
+          allocStateList: this.formData.data.allocStateList,
         };
         this.$emit('handleResult');
       },

@@ -12,6 +12,12 @@
       @refreshTable="refreshTable"
     />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
+    <dialog-batch-claim
+      v-if="dialogBatchClaimShow"
+      v-model="dialogBatchClaimShow"
+      :selectedRows="selectedRows"
+      @refreshTable="refreshTable"
+    />
   </div>
 </template>
 
@@ -22,6 +28,7 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogPaymentClaim from './component/DialogPaymentClaim.vue';
+  import DialogBatchClaim from './component/DialogBatchClaim.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -34,6 +41,7 @@
       pageTable,
       DialogDetail,
       DialogPaymentClaim,
+      DialogBatchClaim,
     },
     data() {
       const date = new Date();
@@ -43,6 +51,7 @@
       return {
         dialogPaymentClaimShow: false,
         dialogDetailShow: false,
+        dialogBatchClaimShow: false,
         uData: null,
         searchData: {
           projectId: '',
@@ -51,6 +60,7 @@
           tranTimeStart,
           tranTimeEnd,
         },
+        selectedRows: [],
       };
     },
     methods: {
@@ -72,58 +82,11 @@
             this.dialogDetailShow = true;
             this.uData = { ...row, accountNoMap };
             break;
-          case 'handSync':
-            const { tranTimeStart, tranTimeEnd, accountNoArr } = this.searchData;
-            if (!tranTimeStart || !tranTimeEnd) {
-              return this.$message.warning('请选择交易时间');
-            }
-            if (new Date(tranTimeEnd).getTime() - new Date(tranTimeStart).getTime() > 10 * 24 * 60 * 60 * 1000) {
-              return this.$message.warning('交易时间不能超过10天');
-            }
-            if (!accountNoArr.length) {
-              return this.$message.warning('请选择本方开户行账户');
-            }
-            loading = this.$loading({
-              lock: true,
-              text: '同步中...',
-              background: 'rgba(0, 0, 0, 0.5)',
-            });
-            try {
-              await Api.baseApi(
-                {
-                  accountNoList: this.searchData.accountNoList,
-                  startDate: formatTime(tranTimeStart, '{y}{m}{d}'),
-                  endDate: formatTime(tranTimeEnd, '{y}{m}{d}'),
-                },
-                'handSync'
-              );
-              this.refreshTable(true);
-              this.$message.success('操作成功');
-            } catch (error) {
-              console.log(error);
-            }
-            loading.close();
-            break;
-          case 'batchDelete':
+          case 'batchClaim':
             if (!this.selectedRows?.length) {
               return this.$message.warning('请选择数据');
             }
-            loading = this.$loading({
-              lock: true,
-              text: '批量删除中...',
-              background: 'rgba(0, 0, 0, 0.5)',
-            });
-            try {
-              this.deleteData({
-                data: {
-                  ids: this.selectedRows.map((item) => item.id),
-                },
-                text: '是否确定删除选中记录?',
-              });
-            } catch (error) {
-              console.log(error);
-            }
-            loading.close();
+            this.dialogBatchClaimShow = true;
             break;
           case 'autoClaim':
             loading = this.$loading({
@@ -157,7 +120,7 @@
           this.$store.dispatch(`statistics/getStatisticData`);
         }
         this.getStatsCount();
-        this.$refs.searchForm.noInitParams.claimState = this.searchData.claimState;
+        this.$refs.searchForm.noInitParams.claimStateList = this.searchData.claimStateList;
       },
       getStatsCount() {
         this.$refs.pageOperation.getStatsCount();

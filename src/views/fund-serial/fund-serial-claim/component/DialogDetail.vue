@@ -97,7 +97,13 @@
         },
         loading: false,
         dialogShow: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          reconTranTypeList: [
+            { label: '退款', value: 'OUT' },
+            { label: '收款', value: 'IN' },
+            { label: '付款', value: 'PAY' },
+          ], // 交易类型
+        },
         total: 0,
         params: {
           pageNo: 1,

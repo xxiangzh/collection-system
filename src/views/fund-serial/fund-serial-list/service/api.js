@@ -15,6 +15,7 @@ const urls = {
   getOrgList: `${core}/org/company/treePage`,
   getFundsTreeList: `${core}/org/employee/orgAuth/fundsTreeList`,
   autoAlloc: `${finance}/claim/alloc/autoAlloc`,
+  manualBatch: `${finance}/claim/alloc/manualBatch`,
 };
 
 export default {

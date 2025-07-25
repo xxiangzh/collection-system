@@ -67,3 +67,31 @@ export const FIELD_LIST_ALLOC = [
     },
   },
 ];
+
+export const FIELD_LIST_BATCH_ALLOC = [
+  {
+    label: '平账组织',
+    value: 'deptId',
+    type: 'tree-select',
+    list: 'deptList',
+    event: 'deptId',
+    className: 'select-organiza',
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+    defaultProps: {
+      label: 'name',
+      value: 'id',
+    },
+  },
+  {
+    label: '备注',
+    value: 'remark',
+    type: 'input',
+    event: 'remark',
+    el: {
+      type: 'input',
+    },
+  },
+];
