@@ -103,13 +103,14 @@
           {
             type: 'selection',
             width: '40px',
+            fixed: 'left',
           },
           ...COLUMNS_BATCH_ALLOC,
           {
             label: '组织机构',
             prop: 'projectId',
             fixed: 'right',
-            width: 160,
+            width: 320,
             render: (h, { row }) => (
               <elm-tree-select
                 style="width: 100%"
@@ -122,6 +123,8 @@
                 onChange={(val) => {
                   row.projectName = this.listTypeInfo.flatDeptList?.find((i) => i.id === val)?.name;
                 }}
+                filterable
+                popper-class="tree-select-popper"
               ></elm-tree-select>
             ),
           },
@@ -445,5 +448,28 @@
   .input-form {
     padding-top: 15px;
     border-top: 1px solid #eeeeee;
+  }
+</style>
+<style lang="scss">
+  .tree-select-popper {
+    max-width: 700px !important;
+
+    .el-select-dropdown__list {
+      width: max-content;
+      min-width: 100%;
+
+      .el-select-dropdown__item {
+        overflow: hidden !important;
+        max-height: unset !important;
+      }
+    }
+
+    .el-tree-node__content {
+      padding-right: 8px;
+    }
+
+    .el-tree-node > .el-tree-node__children {
+      overflow: unset;
+    }
   }
 </style>
