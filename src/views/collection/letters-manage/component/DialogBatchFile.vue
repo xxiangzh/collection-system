@@ -236,6 +236,7 @@
               },
               el: {
                 clearable: true,
+                filterable: true,
               },
             },
             actionId: {

@@ -77,7 +77,12 @@
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap">
             <template v-if="household">
               <el-form-item v-if="withPublicArea" label="请选择客户群" label-width="110px" required class="mr-20">
-                <el-select v-model="formData.data.customerType" @change="householdCustomerTypeChange" style="width: 180px">
+                <el-select
+                  v-model="formData.data.customerType"
+                  @change="householdCustomerTypeChange"
+                  style="width: 180px"
+                  filterable
+                >
                   <el-option
                     v-for="item in [
                       { label: '房间', value: 'space' },
@@ -98,6 +103,7 @@
                     }
                   "
                   style="width: 220px"
+                  filterable
                 >
                   <el-option
                     v-for="item in listTypeInfo.publicAreaList"
@@ -114,7 +120,7 @@
                 required
                 class="mr-20"
               >
-                <el-select v-model="formData.data.buildingId" @change="buildingIdChange" style="width: 220px">
+                <el-select v-model="formData.data.buildingId" @change="buildingIdChange" style="width: 220px" filterable>
                   <el-option
                     v-for="item in listTypeInfo.buildingsList"
                     :label="item.label"
@@ -132,6 +138,7 @@
                     }
                   "
                   style="width: 220px"
+                  filterable
                 >
                   <el-option
                     v-for="item in listTypeInfo.roomNoList"
@@ -150,6 +157,7 @@
                 :props="productListProps"
                 collapse-tags
                 clearable
+                filterable
                 placeholder="请选择收费项"
               >
                 <template slot-scope="{ node, data }">
@@ -264,7 +272,7 @@
         productListProps: {
           multiple: true,
           children: 'products',
-          label: 'name',
+          label: 'codeName',
           value: 'id',
           emitPath: false,
         },
