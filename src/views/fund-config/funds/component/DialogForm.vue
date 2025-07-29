@@ -120,12 +120,7 @@
               render: (h, { $index, row, column }) => {
                 return (
                   <el-form-item prop={`data.${$index}.${column.property}`} rules={this.tableForm.rules[column.property]}>
-                    <el-input
-                      disabled={this.isDetail}
-                      type="text"
-                      v-model={row[column.property]}
-                      placeholder="请输入付款方户名"
-                    />
+                    <el-input type="text" v-model={row[column.property]} placeholder="请输入付款方户名" />
                   </el-form-item>
                 );
               },
@@ -144,13 +139,7 @@
               render: (h, { $index, row, column }) => {
                 return (
                   <el-form-item prop={`data.${$index}.${column.property}`} rules={this.tableForm.rules[column.property]}>
-                    <el-select
-                      style="width: 100%"
-                      v-model={row[column.property]}
-                      filterable
-                      disabled={this.isDetail}
-                      placeholder="请选择付款方式"
-                    >
+                    <el-select style="width: 100%" v-model={row[column.property]} filterable placeholder="请选择付款方式">
                       {Object.values(this.listTypeInfo.paywayList || []).map((item) => (
                         <el-option label={item.label} value={item.value} />
                       ))}
@@ -173,13 +162,7 @@
               render: (h, { $index, row, column }) => {
                 return (
                   <el-form-item prop={`data.${$index}.${column.property}`} rules={this.tableForm.rules[column.property]}>
-                    <el-select
-                      style="width: 100%"
-                      v-model={row[column.property]}
-                      filterable
-                      disabled={this.isDetail}
-                      placeholder="请选择支付渠道"
-                    >
+                    <el-select style="width: 100%" v-model={row[column.property]} filterable placeholder="请选择支付渠道">
                       {Object.values(this.listTypeInfo.payingChannelList || []).map((item) => (
                         <el-option label={item.label} value={item.value} />
                       ))}

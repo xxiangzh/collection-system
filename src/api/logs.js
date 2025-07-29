@@ -2,7 +2,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import { prefixUrlsObj } from '@/utils/util';
 
-const { base, idc } = service;
+const { base, idc, finance } = service;
 
 const urls = Object.assign(
   prefixUrlsObj(
@@ -34,6 +34,12 @@ const urls = Object.assign(
       'track-collection-letter': 'urge/collectionLetter/express/track',
     },
     idc
+  ),
+  prefixUrlsObj(
+    {
+      'fund-config-merchant': 'fund/merchant/config/log',
+    },
+    finance
   )
 );
 

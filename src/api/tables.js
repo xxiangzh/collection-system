@@ -108,6 +108,7 @@ const urls = Object.assign(
       'fund-trade-batch': 'recon/batch/init/batchPage',
       'fund-trade-result-result': 'recon/batch/page',
       'fund-trade-result-detail': 'recon/detail/page',
+      'fund-config-merchant': 'fund/merchant/config/page',
     },
     finance
   )

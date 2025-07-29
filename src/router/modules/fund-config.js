@@ -23,6 +23,14 @@ export default [
           typeName: 'fund-config-trades',
         },
       },
+      {
+        path: '/fund-config/merchant',
+        component: () => import('@/views/fund-config/merchant/index.vue'),
+        meta: {
+          title: '客商账户配置',
+          typeName: 'fund-config-merchant',
+        },
+      },
     ],
   },
 ];
