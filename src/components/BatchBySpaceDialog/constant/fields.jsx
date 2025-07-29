@@ -119,6 +119,7 @@ const COMMON_FIELD = [
     },
     el: {
       style: 'width: 200px',
+      filterable: true,
     },
   }
 ]
@@ -136,6 +137,7 @@ const SPACE_FIELD = [
     el: {
       clearable: true,
       style: 'width: 200px',
+      filterable: true,
     },
   },
   {
