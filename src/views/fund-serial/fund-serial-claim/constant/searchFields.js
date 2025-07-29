@@ -89,6 +89,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '附言信息',
+    value: 'lvmsg',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '认领方式',
     value: 'claimWay',
     type: 'select',

@@ -10,42 +10,7 @@
       top="40px"
       v-loading="loading"
     >
-      <elm-form
-        :ref-obj.sync="searchFormData.ref"
-        :data="searchFormData.data"
-        :rules="searchFormData.rules"
-        :field-list="searchFormData.fieldList"
-        :btnList="searchFormData.btnList"
-        :list-type-info="listTypeInfo"
-        @handleEvent="handleEvent"
-        @handleClick="handleClick"
-        label-width="110px"
-        inline
-      >
-        <template v-slot:form-tranAmount>
-          <div class="input-range">
-            <el-input
-              v-model="searchFormData.data.tranAmountStart"
-              v-inputLimit="{ limit: 2, type: '+', min: 0 }"
-              @blur="blur('min')"
-            />
-            <span>-</span>
-            <el-input
-              v-model="searchFormData.data.tranAmountEnd"
-              v-inputLimit="{ limit: 2, type: '+', min: 0 }"
-              @blur="blur('max')"
-            />
-          </div>
-        </template>
-        <template v-slot:form-tranTime>
-          <el-date-picker
-            v-model="searchFormData.data.tranTime"
-            v-bind="tranTimeEl"
-            @change="handleEvent('tranTime', searchFormData.data.tranTime)"
-            @blur="tranTimeEl.setDisabledDate()"
-          />
-        </template>
-      </elm-form>
+      <div style="margin-left: -20px">批量操作：</div>
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -62,12 +27,8 @@
         border
         :columns="columns"
         :data="tableData"
-        :total="total"
-        :listQuery.sync="params"
-        :queryParams="GLOBAL.queryField"
         :highlight-current-row="false"
         :max-height="500"
-        @pageChange="getTableData"
         show-summary
         :summary-method="getSummaries"
         @selection-change="handleSelectionChange"
@@ -82,22 +43,20 @@
 </template>
 
 <script lang="jsx">
-  import { generateTimeEl, SEARCH_FIELD_LIST_BATCH_ALLOC } from '../constant/searchFields';
   import { FIELD_LIST_BATCH_ALLOC } from '../constant/fields';
   import { COLUMNS_BATCH_ALLOC } from '../constant/columns';
   import Api from '../service/api';
-  import { formatTime, deepClone } from '@/utils/util.js';
-  import tableApi from '@/api/tables';
   import { getFundsTreeList } from '../service/interactors';
 
   export default {
     name: 'DialogPaymentClaim',
-    props: {},
+    props: {
+      dialogData: {
+        type: Object,
+        default: () => ({}),
+      },
+    },
     data() {
-      const date = new Date();
-      const tranTimeEnd = formatTime(date, '{y}-{m}-{d} 23:59:59');
-      // 提前31天
-      const tranTimeStart = formatTime(new Date(date.getTime() - 30 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
         columns: [
           {
@@ -125,6 +84,7 @@
                 }}
                 filterable
                 popper-class="tree-select-popper"
+                disabled={!this.selectedRows.find((i) => i.id === row.id)}
               ></elm-tree-select>
             ),
           },
@@ -137,6 +97,7 @@
               <el-input
                 v-model={row.inputAmount}
                 v-inputLimit={{ limit: 2, type: '+', min: 0, max: row.notAllocAmount }}
+                disabled={!this.selectedRows.find((i) => i.id === row.id)}
                 onChange={() => this.calcAmount()}
               />
             ),
@@ -150,6 +111,7 @@
               <el-input
                 v-model={row.inputFee}
                 v-inputLimit={{ limit: 2, type: '+', min: 0 }}
+                disabled={!this.selectedRows.find((i) => i.id === row.id)}
                 onChange={() => this.calcAmount()}
               />
             ),
@@ -163,30 +125,8 @@
           },
         ],
         tableData: [],
-        total: 0,
-        params: {
-          pageNo: 1,
-          pageSize: 100,
-        },
         selectedRows: [],
         form: {},
-        initSearchData: {
-          accountNoArr: [],
-          tranTime: [tranTimeStart, tranTimeEnd],
-          tranTimeStart,
-          tranTimeEnd,
-          allocStateList: ['NOT', 'PART'],
-        },
-        searchFormData: {
-          data: {},
-          ref: null,
-          rules: {},
-          fieldList: SEARCH_FIELD_LIST_BATCH_ALLOC,
-          btnList: [
-            { label: '查询', type: 'primary', event: 'search' },
-            { label: '重置', type: 'default', event: 'reset' },
-          ],
-        },
         formData: {
           ref: null,
           rules: {},
@@ -195,30 +135,13 @@
         loading: false,
         dialogShow: true,
         listTypeInfo: {
-          accountNoList: [], // 本方开户行账户
-          allocWayList: [
-            { label: '手动平账', value: 'HAND' },
-            { label: '自动平账', value: 'AUTO' },
-            { label: '组合平账', value: 'MIX' },
-          ], // 平账方式
-          serialTypeList: [
-            { label: '转账', value: 'TRA' },
-            { label: '提现', value: 'WIT' },
-          ], // 类型
-          fundTranTypeList: [
-            { label: '收入', value: 'IN' },
-            { label: '支出', value: 'OUT' },
-          ], // 交易类型
-          deptListExcludeProject: [],
           deptList: [],
         },
         calcLoading: false,
-        tranTimeEl: generateTimeEl(),
-        deptIdList: [],
       };
     },
     async created() {
-      [this.listTypeInfo.deptList = []] = await Promise.all([getFundsTreeList(), this.getFundsTreeList()]);
+      [this.listTypeInfo.deptList = []] = await Promise.all([getFundsTreeList()]);
       const flatDeptList = [];
       const flatItem = (arr = []) => {
         arr.forEach((item) => {
@@ -228,80 +151,56 @@
       };
       flatItem(this.listTypeInfo.deptList);
       this.listTypeInfo.flatDeptList = flatDeptList;
-
-      await this.getAccountNoList();
-      this.init();
+    },
+    mounted() {
+      this.$nextTick(() => {
+        this.tableData = this.dialogData.data.map(this.initRow);
+        this.$nextTick(() => {
+          this.$refs.table?.toggleAllSelection();
+        });
+      });
     },
     computed: {},
     watch: {},
     methods: {
-      async init() {
-        this.searchFormData.data = deepClone(this.initSearchData);
-        this.getTableData();
-      },
-      async getFundsTreeList() {
-        this.listTypeInfo.deptListExcludeProject = await getFundsTreeList({ isIncludeProject: false });
-        const deptIdList = [];
-        const flatId = (arr = []) => {
-          arr.forEach((item) => {
-            deptIdList.push(item.id);
-            flatId(item.children);
-          });
-        };
-        flatId(this.listTypeInfo.deptListExcludeProject);
-        this.deptIdList = deptIdList;
-      },
-      async getAccountNoList() {
-        console.log('getAccountNoList');
-        const { deptId } = this.searchFormData.data;
-        const deptIds = deptId ? deptId.split(',') : this.deptIdList;
-        const { data } = deptIds?.length
-          ? await Api.baseApi(
-              {
-                // projectIds: this.searchFormData.data.projectIdList,
-                deptIds,
-              },
-              'bankInfoList'
-            )
-          : { data: [] };
-        const accountNoList = [];
-        data.forEach((i) => {
-          accountNoList.push({
-            label: `${i.name} ${i.bankNo}`,
-            value: i.bankNo,
-          });
-        });
-        this.listTypeInfo.accountNoList = accountNoList;
-      },
-      async getTableData() {
-        const { accountNoArr } = this.searchFormData.data;
-        const accountNoList =
-          accountNoArr && accountNoArr.length > 0 ? accountNoArr : this.listTypeInfo.accountNoList.map((i) => i.value);
-        const params = {
-          ...this.searchFormData.data,
-          accountNoList,
-          ...this.params,
-        };
-        const {
-          data: { records, total },
-        } = await tableApi.pageList(params, this.$route.meta.typeName);
-        this.tableData = records.map((i) => ({
-          ...i,
-          remark: undefined,
-          inputAmount: i.notAllocAmount,
-          inputFee: 0,
-          projectId: undefined,
-          projectName: undefined,
-        }));
-        this.total = total;
-        this.handleSelectionChange([]);
-      },
       calcAmount() {
         this.$refs.table?.$refs.elmTable?.updateFooter();
       },
       handleSelectionChange(rows) {
+        const willSyncList = rows.filter((item) => !this.selectedRows.find((i) => i.id === item.id));
+        this.syncList(willSyncList, ['deptId', 'remark', 'inputAmount']);
+        this.tableData.forEach((item) => {
+          if (!rows.find((i) => i.id === item.id)) {
+            Object.assign(item, this.initRow(item));
+          }
+        });
         this.selectedRows = rows;
         this.calcAmount('rows');
+      },
+      initRow(row) {
+        return {
+          ...row,
+          remark: undefined,
+          inputAmount: 0,
+          inputFee: 0,
+          projectId: undefined,
+          projectName: undefined,
+        };
+      },
+      syncList(list, keys = []) {
+        const { deptId, remark } = this.form;
+        list.forEach((item) => {
+          if (keys.includes('deptId')) {
+            item.projectId = deptId;
+            item.projectName = this.listTypeInfo.flatDeptList?.find((i) => i.id === deptId)?.name;
+          }
+          if (keys.includes('remark')) {
+            item.remark = remark;
+          }
+          if (keys.includes('inputAmount')) {
+            item.inputAmount = item.notAllocAmount;
+          }
+        });
       },
       getSummaries(param) {
         const { columns } = param;
@@ -323,45 +222,13 @@
 
         return sums;
       },
-      async handleEvent(evName, val) {
+      async handleEvent(evName) {
         switch (evName) {
-          case 'tranTime':
-            this.searchFormData.data.tranTimeStart = val ? val[0] : '';
-            this.searchFormData.data.tranTimeEnd = val ? val[1] : '';
-            break;
-          case 'tranAmount':
-            this.searchFormData.data.tranAmountStart = val ? val[0] : '';
-            this.searchFormData.data.tranAmountEnd = val ? val[1] : '';
-            break;
           case 'deptId':
-            this.tableData.forEach((item) => {
-              item.projectId = val;
-              item.projectName = this.listTypeInfo.flatDeptList?.find((i) => i.id === val)?.name;
-            });
+            this.syncList(this.selectedRows, ['deptId']);
             break;
           case 'remark':
-            this.tableData.forEach((item) => {
-              item.remark = val;
-            });
-            break;
-          default:
-            break;
-        }
-      },
-      blur(type) {
-        const { tranAmountStart, tranAmountEnd } = this.searchFormData.data;
-        switch (type) {
-          case 'min':
-            const max = tranAmountEnd != null ? tranAmountEnd : 99999999999;
-            if (this.Big(tranAmountStart || 0).gt(max)) {
-              this.searchFormData.data.tranAmountStart = max;
-            }
-            break;
-          case 'max':
-            const min = tranAmountStart != null ? tranAmountStart : 0;
-            if (this.Big(tranAmountEnd || 0).lt(min)) {
-              this.searchFormData.data.tranAmountEnd = min;
-            }
+            this.syncList(this.selectedRows, ['remark']);
             break;
           default:
             break;
@@ -369,12 +236,6 @@
       },
       async handleClick(evName) {
         switch (evName) {
-          case 'search':
-            await this.getTableData();
-            break;
-          case 'reset':
-            this.init();
-            break;
           case 'cancel':
             this.$emit('input', false);
             break;
@@ -429,25 +290,8 @@
 </script>
 
 <style lang="scss" scoped>
-  .input-range {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 240px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    &::v-deep {
-      .el-input {
-        display: flex;
-      }
-      input {
-        border: none;
-      }
-    }
-  }
   .input-form {
     padding-top: 15px;
-    border-top: 1px solid #eeeeee;
   }
 </style>
 <style lang="scss">
