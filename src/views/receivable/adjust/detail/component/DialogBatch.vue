@@ -26,6 +26,23 @@
           end-placeholder="请选择结束月份"
         />
       </el-form-item>
+      <el-form-item v-if="dialogData.type === 'household'" label="客户" label-width="42px" style="width: calc(100% - 420px)">
+        <el-select
+          v-model="customerIdList"
+          style="width: 220px"
+          multiple
+          filterable
+          collapse-tags
+          @change="getRightTable($refs.batchDialog.query)"
+        >
+          <el-option
+            v-for="item in listTypeInfo.customerList"
+            :label="item.name"
+            :value="item.customerId"
+            :key="item.customerId"
+          ></el-option>
+        </el-select>
+      </el-form-item>
       <el-divider class="form-divider" />
       <el-form-item label="账单状态">
         <el-select v-model="payStatus" @change="(v) => $set($refs.batchDialog.query, 'payStatus', v)" style="width: 110px">
@@ -172,6 +189,12 @@
             },
           ],
         },
+
+        oldChargeObjectId: null,
+        customerIdList: [],
+        listTypeInfo: {
+          customerList: [],
+        },
       };
     },
     computed: {
@@ -201,10 +224,32 @@
       },
     },
     methods: {
+      async getCustomerByChargeObject() {
+        const { household, formData, query, listTypeInfo } = this.$refs.batchDialog;
+        if (household && formData.data.customerType === 'space' && query.spaceIdList?.length === 1) {
+          const { chargeObjectId, chargeObjectType } = listTypeInfo.roomNoList.find((i) => i.id === query.spaceIdList[0]) ?? {};
+          if (chargeObjectId !== this.oldChargeObjectId) {
+            this.oldChargeObjectId = chargeObjectId;
+            this.customerIdList = [];
+            const { data } = chargeObjectId
+              ? await Api.baseApi(
+                  {
+                    chargeObjectId,
+                    chargeObjectType,
+                    projectId: this.dialogData.data.projectId,
+                  },
+                  'getCustomerByChargeObject'
+                )
+              : { data: [] };
+            this.listTypeInfo.customerList = data;
+          }
+        }
+      },
       async getRightTable(value) {
         if (value) {
           try {
             this.rightTable.loading = true;
+            this.getCustomerByChargeObject();
             const store = this.$store.state.menu?.buttonData || {};
             const commonBtnCode = store[this.$router.currentRoute.meta.rootPath]?.button || [];
             const { data } = await Api.baseApi(
@@ -212,6 +257,12 @@
                 ...value,
                 projectId: this.dialogData.data.projectId,
                 isAdjustAuthority: commonBtnCode.includes('IS_ADJUST'),
+                chargeObjectInfoList: this.listTypeInfo.customerList
+                  .filter((i) => this.customerIdList.includes(i.customerId))
+                  .map((i) => ({
+                    customerId: i.customerId,
+                    customerType: i.customerType,
+                  })),
               },
               'batchAdjustList',
               {

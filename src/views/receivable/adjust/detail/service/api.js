@@ -14,6 +14,7 @@ const { base } = service;
 const urls = {
   batchSave: 'receivable/adjust/batch/list/save',
   batchAdjustList: 'receivable/adjust/batch/list',
+  getCustomerByChargeObject: 'receivable/adjust/getCustomerByChargeObject',
 };
 
 // 需要请求上次请求的接口集合
