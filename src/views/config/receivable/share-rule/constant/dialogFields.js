@@ -97,6 +97,7 @@ export const FIELD_LIST = [
     required: true,
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {

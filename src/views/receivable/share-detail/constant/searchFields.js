@@ -11,6 +11,7 @@ export const FIELD_LIST = [
     },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
   {
