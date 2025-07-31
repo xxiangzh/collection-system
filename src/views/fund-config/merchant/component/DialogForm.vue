@@ -217,7 +217,7 @@
           this.formData.data = { id, projectId, projectName, accountNo };
           this.tableForm.data = [{ fundTranType, oppAccountName, oppAccountNo }];
           this.listTypeInfo.deptList = [{ id: projectId, name: projectName }];
-          this.handleEvent('deptChange', projectId);
+          await this.handleEvent('deptChange', projectId);
         } else {
           this.listTypeInfo.deptList = await getFundsTreeList();
           const flatDeptList = [];
@@ -257,6 +257,14 @@
           };
           return acc;
         }, {});
+        if (this.updateRow && !(this.updateRow.accountNo in this.listTypeInfo.accountNoList)) {
+          const { accountNo, accountName } = this.updateRow;
+          this.listTypeInfo.accountNoList[accountNo] = {
+            label: `${accountName} ${accountNo}`,
+            value: accountNo,
+            name: accountName,
+          };
+        }
       },
       // 处理表单点击事件
       async handleClick(evName) {

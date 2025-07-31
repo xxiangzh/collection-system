@@ -43,7 +43,7 @@
         columns: [
           {
             label: '序号',
-            prop: 'index',
+            prop: 'no',
             width: 50,
             showOverflowTooltip: true,
           },

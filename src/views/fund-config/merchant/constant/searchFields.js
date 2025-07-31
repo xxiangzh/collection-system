@@ -5,6 +5,7 @@ export const FIELD_LIST = [
     type: 'tree-select',
     list: 'deptList',
     className: 'select-organiza',
+    event: 'deptIdChange',
     el: {
       clearable: true,
       filterable: true,
@@ -17,7 +18,7 @@ export const FIELD_LIST = [
   },
   {
     label: '本方开户行账户',
-    value: 'accountNoArr',
+    value: 'accountNoList',
     type: 'select',
     list: 'accountNoList',
     defaultProps: {
