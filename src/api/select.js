@@ -9,7 +9,7 @@ import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 import memoize from 'memoize';
 
-const { base, config, core, idc } = service;
+const { base, config, core, idc, tag } = service;
 
 const sApi = {
   // 数据字典api
@@ -523,6 +523,14 @@ const sApi = {
   companyTreeList(data) {
     return request({
       url: `${core}/org/company/tree`,
+      method: 'post',
+      data,
+    });
+  },
+  // 标签人群
+  crowdList(data) {
+    return request({
+      url: `${tag}/crowd/listForCharge`,
       method: 'post',
       data,
     });

@@ -8,7 +8,14 @@
         </div>
         <span style="margin-right: auto">催收行为组{{ index + 1 }}</span>
       </template>
-      <ActItem v-if="isInit" ref="actItemRef" :itemData="item" :initListTypeInfo="listTypeInfo" :disabled="disabled"></ActItem>
+      <ActItem
+        v-if="isInit"
+        ref="actItemRef"
+        :itemData="item"
+        :initListTypeInfo="listTypeInfo"
+        :disabled="disabled"
+        :isConditionV1="isConditionV1"
+      ></ActItem>
     </el-collapse-item>
   </el-collapse>
 </template>
@@ -36,6 +43,8 @@
     deadlineHour: '',
     taskEndTime: '', // 执行结束日期
     needConfirmFlag: '',
+    crowdId: '', // 催收人群ID（来源于标签平台-人群管理）
+    crowdName: '', // 催收人群名称
   });
 
   export default {
@@ -49,6 +58,7 @@
         type: Boolean,
         default: false,
       },
+      isConditionV1: Boolean,
     },
     data() {
       return {
@@ -69,6 +79,7 @@
           collectionActionList: [],
           cycleList: [],
           templateList: [],
+          crowdList: [],
         },
         activeNames: [],
         isInit: false,
@@ -95,6 +106,7 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
+        console.log('---------');
         this.listTypeInfo.conditionList = await useDictionary('CLTCD');
         this.listTypeInfo.compareList = await useDictionary('CDOPT');
         this.listTypeInfo.cycleList = await useDictionary('BHCCPD');
@@ -105,6 +117,11 @@
         });
         this.listTypeInfo.templateList = await this.getSelectData({
           apiName: 'templateList',
+          params: {},
+          format: false,
+        });
+        this.listTypeInfo.crowdList = await this.getSelectData({
+          apiName: 'crowdList',
           params: {},
           format: false,
         });

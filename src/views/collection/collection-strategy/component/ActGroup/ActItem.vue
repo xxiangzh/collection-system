@@ -9,6 +9,20 @@
     label-width="110px"
     :disabled="disabled"
   >
+    <template v-slot:form-crowdId>
+      <el-select
+        class="dialog-form__select"
+        v-model="formData.data.crowdId"
+        filterable
+        placeholder="请选择催收人群"
+        @change="(val) => handleEvent('crowdId', val)"
+      >
+        <el-option v-for="item in allListTypeInfo.crowdList" :key="item.id" :label="item.name" :value="item.id"> </el-option>
+      </el-select>
+      <el-button icon="el-icon-plus" type="primary" plain @click="goto({ code: 'TAGS', path: '/crowd-manage/list' })"
+        >新建人群</el-button
+      >
+    </template>
     <template v-slot:form-conditions>
       <add-minus :value="formData.data.conditions" @add="handleAdd" @remove="handleRemove" :disabled="disabled">
         <template v-slot="{ row, index }">
@@ -129,7 +143,7 @@
         </el-select>
       </el-form-item>
       <el-form-item
-        v-if="formData.data.collectionActionCode === 'EXPRESS_DELIVERY_LAWYER_LETTER'"
+        v-if="formData.data.collectionActionCode === 'EXPRESS_DELIVERY_LAWYER_LETTER' && isConditionV1"
         prop="notGenType"
         :rules="{}"
         class="mt-15"
@@ -256,6 +270,7 @@
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { deepClone } from '@/utils/util';
   import { NewDATE, week, OR } from '@/enums/commonEnum';
+  import { goto } from '@/utils/goto';
 
   const monthDayList = [];
   for (let i = 1; i <= 12; i++) {
@@ -349,6 +364,16 @@
         type: Object,
         default: () => ({}),
       },
+      isConditionV1: Boolean,
+    },
+    watch: {
+      isConditionV1: {
+        handler(val) {
+          this.formData.fieldList.conditions.show = !!val;
+          this.formData.fieldList.crowdId.show = !val;
+        },
+        immediate: true,
+      },
     },
     data() {
       const validator = (rule, value, callback) => {
@@ -380,6 +405,7 @@
           data: this.itemData,
           rules: {
             conditions: [{ required: true, validator, trigger: 'change' }],
+            crowdId: [{ required: true, message: '请选择催收人群', trigger: 'change' }],
             collectionActionId: [{ required: true, message: '请选择催收行为', trigger: 'change' }],
             executeTimeList: [
               {
@@ -431,6 +457,13 @@
               label: '催收条件',
               value: 'conditions',
               type: 'slot',
+              show: false,
+            },
+            crowdId: {
+              label: '催收人群',
+              value: 'crowdId',
+              type: 'slot',
+              show: true,
             },
             collectionActionId: {
               label: '催收行为',
@@ -511,7 +544,7 @@
     async created() {
       await this.init();
       const { data } = this.formData;
-      if (!data.conditions.length) {
+      if (!data.conditions.length && this.isConditionV1) {
         this.handleAdd();
       } else {
         data.conditions.forEach((item, index) => {
@@ -531,10 +564,14 @@
       }
     },
     methods: {
+      goto,
       ...mapActions('selects', ['getSelectData']),
       init() {},
       async handleEvent(evName, value, index, isInit) {
         switch (evName) {
+          case 'crowdId':
+            this.formData.data.crowdName = this.allListTypeInfo.crowdList.find((item) => item.id === value)?.name;
+            break;
           case 'conditionChange':
             this.formData.data.conditions[index].operator = '';
             this.formData.data.conditions[index].conditionValue = undefined;
