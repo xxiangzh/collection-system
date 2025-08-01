@@ -98,12 +98,15 @@ Vue.use(Autocomplete);
 Vue.use(Badge);
 
 let messageInstance = null;
+let timeout;
 ['error', 'success', 'info', 'warning'].forEach((type) => {
   const fn = Message[type];
   Message[type] = function (...rest) {
-    if (!messageInstance) {
+    const message = rest[0]?.message || rest[0];
+    if (!messageInstance || messageInstance.message !== message) {
+      timeout && clearTimeout(timeout);
       messageInstance = fn.apply(this, rest);
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         messageInstance = null;
       }, 3000);
     }

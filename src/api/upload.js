@@ -50,6 +50,7 @@ const uploadUrls = Object.assign(
   prefixUrlsObj(
     {
       'fund-serial-list': 'fund/serial/init/importTemplate',
+      'fund-config-merchant': 'fund/merchant/config/importTemplate',
     },
     finance
   )
@@ -124,6 +125,7 @@ const exportUrls = Object.assign(
       'fund-trade-result-detail': 'recon/detail/export',
       'fund-trade-result-error-preview': 'recon/batch/errorCollectExport',
       'fund-trade-result-error-detail': 'recon/batch/errorCollectExport',
+      'fund-config-merchant': 'fund/merchant/config/exportList',
     },
     finance
   )
@@ -166,6 +168,7 @@ const exportTemplateUrls = Object.assign(
   prefixUrlsObj(
     {
       'fund-serial-list': 'fund/serial/init/exportTemplate',
+      'fund-config-merchant': 'fund/merchant/config/exportTemplate',
     },
     finance
   )

@@ -7,7 +7,12 @@
     </div>
     <dialog-alloc v-if="dialogAllocShow" v-model="dialogAllocShow" :update-row="uData" @refreshTable="refreshTable" />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
-    <dialog-batch-alloc v-if="dialogBatchAllocShow" v-model="dialogBatchAllocShow" @refreshTable="refreshTable" />
+    <dialog-batch-alloc
+      v-if="dialogBatchAllocData.show"
+      v-model="dialogBatchAllocData.show"
+      :dialogData="dialogBatchAllocData"
+      @refreshTable="refreshTable"
+    />
   </div>
 </template>
 
@@ -39,7 +44,10 @@
       // 提前31天
       const tranTimeStart = formatTime(new Date(date.getTime() - 30 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
-        dialogBatchAllocShow: false,
+        dialogBatchAllocData: {
+          show: false,
+          data: [],
+        },
         dialogAllocShow: false,
         dialogDetailShow: false,
         uData: null,
@@ -148,7 +156,22 @@
             this.export(type);
             break;
           case 'batchAlloc':
-            this.dialogBatchAllocShow = true;
+            if (checkedAll) {
+              return this.$message.warning('批量平账不能全选所有分页，请清空所有后重新选择数据');
+            }
+            if (!selectArr?.length) {
+              return this.$message.warning('请选择数据');
+            }
+            const allocAllItem = selectArr.find((item) => item.allocState === 'ALL');
+            if (allocAllItem) {
+              return this.$message.warning(
+                `【银行交易流水：${allocAllItem.bankTranNo}】已平账，请重新选择未平账或部分平账的流水进行平账！`
+              );
+            }
+            this.dialogBatchAllocData = {
+              data: selectArr,
+              show: true,
+            };
             break;
           default:
             break;

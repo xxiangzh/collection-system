@@ -105,6 +105,15 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '附言信息',
+    value: 'lvmsg',
+    type: 'input',
+    hidden: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '类型',
     value: 'serialType',
     type: 'select',
