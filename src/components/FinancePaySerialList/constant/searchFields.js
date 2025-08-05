@@ -121,6 +121,14 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM_PAY = [
     type: 'slot',
   },
   {
+    label: '支付单号',
+    value: 'serialNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns',
   },

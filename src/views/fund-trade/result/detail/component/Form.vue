@@ -20,6 +20,7 @@
           :active.sync="activeTab"
           :update-row="updateRow"
           :filterColumns="['claimFee']"
+          :filterFields="['buildingIdList']"
           :checkType="'radio'"
           @radio-change="radioChange"
           :extra-params="extraParams"

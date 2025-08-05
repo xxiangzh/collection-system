@@ -8,7 +8,7 @@
       :ref-obj.sync="searchFormData.ref"
       :data="searchFormData.data"
       :rules="searchFormData.rules"
-      :field-list="searchFormData.fieldList"
+      :field-list="realFieldList"
       :btnList="searchFormData.btnList"
       :list-type-info="listTypeInfo"
       @handleEvent="handleEvent"
@@ -84,6 +84,10 @@
         type: Array,
         default: () => [],
       },
+      filterFields: {
+        type: Array,
+        default: () => [],
+      },
       checkType: {
         type: String,
         default: 'selection',
@@ -131,6 +135,9 @@
           },
           ...this.columns.filter((item) => !this.filterColumns.includes(item.prop)),
         ];
+      },
+      realFieldList() {
+        return this.searchFormData.fieldList.filter((item) => !this.filterFields.includes(item.value));
       },
     },
     watch: {
