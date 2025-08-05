@@ -4,6 +4,8 @@
     :list-type-info="listTypeInfo"
     :data="formData.data"
     @handleEvent="handleEvent"
+    resetSearchFields
+    :initProjectList="false"
   />
 </template>
 

@@ -15,6 +15,17 @@
       <div class="title-container pb-20">
         <div class="title">核销详情</div>
       </div>
+      <div v-if="showType === 'CHA'" style="padding: 10px 15px 3px">
+        <FinancePaySerialList
+          :active.sync="activeTab"
+          :update-row="updateRow"
+          :filterColumns="['claimFee']"
+          :filterFields="['buildingIdList']"
+          :checkType="'radio'"
+          @radio-change="radioChange"
+          :extra-params="extraParams"
+        />
+      </div>
       <elm-form
         :ref-obj.sync="formData.ref"
         :data="form"
@@ -52,17 +63,6 @@
             docx、xlsx、pptx、xml、png、wmv、asf、avi、fly、tmp、jpeg、cad、rpt、dwg、pdf、mpg
           </div>
         </template>
-        <template slot="form-table">
-          <elm-vxe-table
-            border
-            :columns="columnsSerial"
-            :data="tableData"
-            :highlight-current-row="false"
-            :max-height="500"
-            :row-config="{ height: 62 }"
-            @radio-change="radioChange"
-          />
-        </template>
       </elm-form>
     </template>
     <template v-if="!isEdit">
@@ -75,7 +75,7 @@
 </template>
 
 <script>
-  import { COLUMNS_DETAIL, COLUMNS_DETAIL_LOG, COLUMNS_SERIAL } from '../constant/columns';
+  import { COLUMNS_DETAIL, COLUMNS_DETAIL_LOG } from '../constant/columns';
   import api from '../service/api';
 
   export default {
@@ -103,42 +103,19 @@
         },
         logData: [],
         showType: '',
-        columnsSerial: COLUMNS_SERIAL,
-        tableData: [],
         selectedData: null,
+        activeTab: 'pay',
+        extraParams: {
+          isRecon: false,
+        },
       };
     },
     computed: {
       fieldList() {
         const biz = this.showType === 'BIZ';
         const cha = this.showType === 'CHA';
-        return [
-          cha && {
-            label: '支付订单号',
-            value: '_serialNo',
-            type: 'input',
-            el: {
-              clearable: true,
-            },
-          },
-          cha && {
-            label: '交易流水号',
-            value: '_externalSerialNo',
-            type: 'input',
-            el: {
-              clearable: true,
-            },
-          },
-          cha && {
-            type: 'button',
-            className: 'form-item--btns',
-          },
-          cha && {
-            type: 'slot',
-            value: 'table',
-            className: 'table-line',
-          },
-          biz && {
+        const bizFieldList = [
+          {
             label: '手续费',
             value: 'fee',
             type: 'input',
@@ -148,7 +125,7 @@
             },
             'v-inputLimit': { limit: 2, type: '+', min: 0 },
           },
-          biz && {
+          {
             label: '交易流水号',
             value: 'externalTradeNo',
             type: 'input',
@@ -157,11 +134,11 @@
               clearable: true,
             },
           },
-          {
-            type: 'slot',
-            value: 'line',
-            className: 'one-line',
-          },
+        ];
+        const chaFieldList = [];
+        return [
+          ...(cha ? chaFieldList : []),
+          ...(biz ? bizFieldList : []),
           {
             label: '核销原因',
             value: 'chargeOffReason',
@@ -207,18 +184,6 @@
       }
     },
     methods: {
-      async getTableData() {
-        const { _serialNo, _externalSerialNo } = this.form;
-        const { data } = await api.baseApi(
-          {
-            serialNo: _serialNo,
-            externalSerialNo: _externalSerialNo,
-          },
-          'getPaySerial'
-        );
-        this.selectedData = null;
-        this.tableData = [data];
-      },
       radioChange({ newValue }) {
         this.selectedData = newValue;
       },
@@ -231,9 +196,6 @@
       },
       async handleClick(evName) {
         switch (evName) {
-          case 'search':
-            this.getTableData();
-            break;
           case 'save':
             await Promise.all([this.formData.ref.validate()]);
             if (this.showType === 'CHA' && !this.selectedData) {
@@ -255,8 +217,8 @@
                 id,
               };
               if (this.showType === 'CHA') {
-                const { serialNo, externalSerialNo, fee } = this.selectedData;
-                params = { ...params, serialNo, externalTradeNo: externalSerialNo, fee };
+                const { serialNo, refundSerialNo, externalTradeNo, fee } = this.selectedData;
+                params = { ...params, serialNo: this.activeTab === 'pay' ? serialNo : refundSerialNo, externalTradeNo, fee };
               }
               await api.baseApi(params, 'handDispose');
               this.$message.success('操作成功');
