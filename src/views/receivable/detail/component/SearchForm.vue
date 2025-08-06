@@ -62,12 +62,13 @@
             },
             {
               label: '应收月份',
-              value: 'receivableMonth',
+              value: 'receivableMonthRange',
               type: 'date',
               hidden: true,
+              event: 'receivableMonthRange',
               el: {
                 clearable: true,
-                type: 'month',
+                type: 'monthrange',
                 'value-format': 'yyyy-MM',
               },
             },
@@ -161,6 +162,10 @@
         switch (ev) {
           case 'projectId':
             this.getSelect(val);
+            break;
+          case 'receivableMonthRange':
+            this.formData.data.receivableMonthBegin = val ? val[0] : '';
+            this.formData.data.receivableMonthEnd = val ? val[1] : '';
             break;
           default:
             break;
