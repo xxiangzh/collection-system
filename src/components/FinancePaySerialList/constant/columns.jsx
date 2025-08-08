@@ -151,3 +151,66 @@ export const COLUMNS_PAYMENT_CLAIM_REFUND = [
     showOverflowTooltip: true,
   },
 ];
+
+export const COLUMNS_PAYMENT_CLAIM__BXFK = [
+  {
+    label: '核算主体',
+    prop: 'accounting_dept_name',
+    minWidth: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '报销单号',
+    minWidth: 120,
+    prop: 'u_expense_sn',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '付款单号',
+    minWidth: 120,
+    prop: 'sn',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收款方户名',
+    prop: 'payee_name',
+    minWidth: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收款账号',
+    prop: 'payee_account',
+    minWidth: 160,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '付款金额',
+    prop: 'payment_amount',
+    minWidth: 80,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '单据类型',
+    minWidth: 80,
+    prop: 'expense_type_desc',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '付款状态',
+    minWidth: 80,
+    prop: 'payment_status',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '付款时间',
+    minWidth: 80,
+    prop: 'payment_time',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '认领金额',
+    minWidth: 80,
+    prop: 'claimFee',
+    showOverflowTooltip: true,
+  },
+];

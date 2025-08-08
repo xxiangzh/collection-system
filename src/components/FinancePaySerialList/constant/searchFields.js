@@ -204,3 +204,57 @@ export const SEARCH_FIELD_LIST_PAYMENT_CLAIM_REFUND = [
     className: 'form-item--btns',
   },
 ];
+
+export const SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK = [
+  {
+    label: '报销单号',
+    value: 'u_expense_sn',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '付款时间',
+    value: 'payment_time',
+    type: 'slot',
+  },
+  {
+    label: '收款方户名',
+    value: 'payee_name',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '付款状态',
+    value: 'payment_status',
+    type: 'select',
+    list: 'payment_status_list',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '付款单号',
+    value: 'sn',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '付款金额',
+    value: 'payment_amount',
+    type: 'slot',
+  },
+  {
+    type: 'button',
+    className: 'form-item--btns',
+  },
+];

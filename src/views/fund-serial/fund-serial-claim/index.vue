@@ -11,6 +11,12 @@
       :update-row="uData"
       @refreshTable="refreshTable"
     />
+    <dialog-bxfk-claim
+      v-if="dialogBxfkClaimShow"
+      v-model="dialogBxfkClaimShow"
+      :update-row="uData"
+      @refreshTable="refreshTable"
+    />
     <dialog-detail v-if="dialogDetailShow" v-model="dialogDetailShow" :update-row="uData" @refreshTable="refreshTable" />
     <dialog-batch-claim
       v-if="dialogBatchClaimShow"
@@ -28,6 +34,7 @@
   import pageTable from './component/Table.vue';
   import DialogDetail from './component/DialogDetail.vue';
   import DialogPaymentClaim from './component/DialogPaymentClaim.vue';
+  import DialogBxfkClaim from './component/DialogBxfkClaim.vue';
   import DialogBatchClaim from './component/DialogBatchClaim.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
@@ -41,6 +48,7 @@
       pageTable,
       DialogDetail,
       DialogPaymentClaim,
+      DialogBxfkClaim,
       DialogBatchClaim,
     },
     data() {
@@ -50,6 +58,7 @@
       const tranTimeStart = formatTime(new Date(date.getTime() - 29 * 24 * 60 * 60 * 1000), '{y}-{m}-{d} 00:00:00');
       return {
         dialogPaymentClaimShow: false,
+        dialogBxfkClaimShow: false,
         dialogDetailShow: false,
         dialogBatchClaimShow: false,
         uData: null,
@@ -76,6 +85,10 @@
             break;
           case 'paymentClaim':
             this.dialogPaymentClaimShow = true;
+            this.uData = { ...row, accountNoMap };
+            break;
+          case 'bxfkClaim':
+            this.dialogBxfkClaimShow = true;
             this.uData = { ...row, accountNoMap };
             break;
           case 'detail':
