@@ -64,14 +64,24 @@
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
-                paymentClaim: (
+                paymentClaim: row.fundTranType === 'IN' && (
                   <el-button
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', 'paymentClaim', row)}
-                    disabled={!(row.claimState === 'NOT' || row.claimState === 'PART') || row.fundTranType !== 'IN'}
+                    disabled={!(row.claimState === 'NOT' || row.claimState === 'PART')}
                   >
                     缴费认领
+                  </el-button>
+                ),
+                bxfkClaim: row.fundTranType === 'OUT' && (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'bxfkClaim', row)}
+                    disabled={!(row.claimState === 'NOT' || row.claimState === 'PART')}
+                  >
+                    付款认领
                   </el-button>
                 ),
                 // arrearageClaim: (

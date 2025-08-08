@@ -1,8 +1,9 @@
 <template>
   <div>
-    <el-tabs v-model="activeTab" class="tabs-line mb-20">
-      <el-tab-pane label="收款" name="pay"></el-tab-pane>
-      <el-tab-pane label="退款" name="refund"></el-tab-pane>
+    <el-tabs v-if="tabList.length > 1" v-model="activeTab" class="tabs-line mb-20">
+      <el-tab-pane v-if="tabList.includes('pay')" label="收款" name="pay"></el-tab-pane>
+      <el-tab-pane v-if="tabList.includes('refund')" label="退款" name="refund"></el-tab-pane>
+      <el-tab-pane v-if="tabList.includes('bxfk')" label="付款" name="bxfk"></el-tab-pane>
     </el-tabs>
     <elm-form
       :ref-obj.sync="searchFormData.ref"
@@ -13,7 +14,7 @@
       :list-type-info="listTypeInfo"
       @handleEvent="handleEvent"
       @handleClick="handleClick"
-      label-width="80px"
+      label-width="auto"
       inline
       v-if="show"
     >
@@ -35,9 +36,40 @@
       </template>
       <template v-slot:form-amount>
         <div class="input-range">
-          <el-input v-model="searchFormData.data.amountStart" v-inputLimit="{ limit: 2, min: 0 }" @blur="blur('min')" />
+          <el-input
+            v-model="searchFormData.data.amountStart"
+            v-inputLimit="{ limit: 2, min: 0 }"
+            @blur="blur('min', { startField: 'amountStart', endField: 'amountEnd' })"
+          />
           <span>-</span>
-          <el-input v-model="searchFormData.data.amountEnd" v-inputLimit="{ limit: 2, min: 0 }" @blur="blur('max')" />
+          <el-input
+            v-model="searchFormData.data.amountEnd"
+            v-inputLimit="{ limit: 2, min: 0 }"
+            @blur="blur('max', { startField: 'amountStart', endField: 'amountEnd' })"
+          />
+        </div>
+      </template>
+      <template v-slot:form-payment_time>
+        <el-date-picker
+          v-model="searchFormData.data.payment_time"
+          v-bind="payment_timeEl"
+          @change="handleEvent('payment_time', searchFormData.data.payment_time)"
+          @blur="payment_timeEl.setDisabledDate()"
+        />
+      </template>
+      <template v-slot:form-payment_amount>
+        <div class="input-range">
+          <el-input
+            v-model="searchFormData.data.payment_amount_min"
+            v-inputLimit="{ limit: 2, min: 0 }"
+            @blur="blur('min', { startField: 'payment_amount_min', endField: 'payment_amount_max' })"
+          />
+          <span>-</span>
+          <el-input
+            v-model="searchFormData.data.payment_amount_max"
+            v-inputLimit="{ limit: 2, min: 0 }"
+            @blur="blur('max', { startField: 'payment_amount_min', endField: 'payment_amount_max' })"
+          />
         </div>
       </template>
     </elm-form>
@@ -58,13 +90,14 @@
 </template>
 
 <script>
-  import { mapActions } from 'vuex';
+  import { mapActions, mapState } from 'vuex';
   import {
     SEARCH_FIELD_LIST_PAYMENT_CLAIM_PAY,
     SEARCH_FIELD_LIST_PAYMENT_CLAIM_REFUND,
+    SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK,
     generateTimeEl,
   } from './constant/searchFields';
-  import { COLUMNS_PAYMENT_CLAIM_PAY, COLUMNS_PAYMENT_CLAIM_REFUND } from './constant/columns';
+  import { COLUMNS_PAYMENT_CLAIM_PAY, COLUMNS_PAYMENT_CLAIM_REFUND, COLUMNS_PAYMENT_CLAIM__BXFK } from './constant/columns';
   import api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { payChannelList } from '@/enums/commonEnum';
@@ -96,6 +129,10 @@
         type: Object,
         default: () => ({}),
       },
+      tabList: {
+        type: Array,
+        default: () => ['pay', 'refund'],
+      },
     },
     data() {
       return {
@@ -112,13 +149,23 @@
             { label: '重置', type: 'default', event: 'reset' },
           ],
         },
-        listTypeInfo: { payChannelList },
+        listTypeInfo: {
+          payChannelList,
+          payment_status_list: [
+            { label: '待付款', value: 1 },
+            { label: '付款中', value: 2 },
+            { label: '付款成功', value: 3 },
+            { label: '付款失败', value: 4 },
+          ],
+        },
         payTimeEl: generateTimeEl(),
         refundTimeEl: generateTimeEl(9999),
+        payment_timeEl: generateTimeEl(9999),
         show: true,
       };
     },
     computed: {
+      ...mapState('user', ['userData']),
       activeTab: {
         get() {
           return this.active;
@@ -128,13 +175,14 @@
         },
       },
       realColumns() {
-        return [
-          {
-            type: this.checkType,
-            width: this.checkType === 'radio' ? '50px' : '40px',
-          },
-          ...this.columns.filter((item) => !this.filterColumns.includes(item.prop)),
-        ];
+        const checkColumn = {
+          type: this.checkType,
+          width: this.checkType === 'radio' ? '50px' : '40px',
+        };
+        if (this.activeTab === 'bxfk') {
+          checkColumn.selectable = (row) => row.payment_status === '付款成功' && row.is_hang === 1 && row.claim_flag === 0;
+        }
+        return [checkColumn, ...this.columns.filter((item) => !this.filterColumns.includes(item.prop))];
       },
       realFieldList() {
         return this.searchFormData.fieldList.filter((item) => !this.filterFields.includes(item.value));
@@ -146,6 +194,7 @@
       },
     },
     created() {
+      this.activeTab = this.tabList[0];
       this.init();
       this.getSelect();
     },
@@ -176,12 +225,18 @@
           this.searchFormData.data = { refundTime };
           this.handleEvent('refundTime', refundTime);
         }
+        if (this.activeTab === 'bxfk') {
+          this.searchFormData.fieldList = SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK;
+          this.columns = COLUMNS_PAYMENT_CLAIM__BXFK;
+          this.searchFormData.data = { payment_time: payTime };
+          this.handleEvent('payment_time', payTime);
+        }
         this.listTypeInfo = {
           ...this.listTypeInfo,
         };
         this.$nextTick(() => {
           this.show = true;
-          this.getBuildingsList();
+          this.activeTab !== 'bxfk' && this.getBuildingsList();
           this.getTableData();
         });
       },
@@ -245,13 +300,27 @@
           params.amountStart = amountEnd != null && amountEnd !== '' ? -amountEnd : '';
           params.amountEnd = amountStart != null && amountStart !== '' ? -amountStart : '';
         }
+        if (this.activeTab === 'bxfk') {
+          params.tenant_id = this.userData.tenantId;
+          params.claim_flag = 0;
+        }
         if (params.payTimeStart) params.payTimeStart = formatTime(params.payTimeStart, '{y}-{m}-{d} 00:00:00');
         if (params.payTimeEnd) params.payTimeEnd = formatTime(params.payTimeEnd, '{y}-{m}-{d} 23:59:59');
         if (params.refundTimeStart) params.refundTimeStart = formatTime(params.refundTimeStart, '{y}-{m}-{d} 00:00:00');
         if (params.refundTimeEnd) params.refundTimeEnd = formatTime(params.refundTimeEnd, '{y}-{m}-{d} 23:59:59');
-        const { data } = await api.baseApi(params, { pay: 'getPaySerialList', refund: 'getRefundSerialList' }[this.activeTab]);
+        if (params.payment_start_time) params.payment_start_time = formatTime(params.payment_start_time, '{y}-{m}-{d} 00:00:00');
+        if (params.payment_end_time) params.payment_end_time = formatTime(params.payment_end_time, '{y}-{m}-{d} 23:59:59');
+        const { data } = await api.baseApi(
+          params,
+          { pay: 'getPaySerialList', refund: 'getRefundSerialList', bxfk: 'bxfk' }[this.activeTab]
+        );
+        console.log(data);
         this.tableData = (data ?? []).map((item) => {
-          const { amount, fee, claimFee } = item;
+          const { amount, fee } = item;
+          let { claimFee } = item;
+          if (this.activeTab === 'bxfk') {
+            claimFee = item.payment_amount;
+          }
           return {
             ...item,
             claimFee: claimFee
@@ -262,6 +331,7 @@
           };
         });
         this.handleSelectionChange([]);
+        this.radioChange({ newValue: null });
       },
       handleSelectionChange(rows) {
         this.selectedRows = rows;
@@ -278,7 +348,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['payAmount', 'amount', 'fee', 'claimFee'].includes(column.property)) {
+          if (['payAmount', 'amount', 'fee', 'claimFee', 'payment_amount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {
@@ -300,6 +370,10 @@
             this.searchFormData.data.refundTimeStart = val ? val[0] : '';
             this.searchFormData.data.refundTimeEnd = val ? val[1] : '';
             break;
+          case 'payment_time':
+            this.searchFormData.data.payment_start_time = val ? val[0] : '';
+            this.searchFormData.data.payment_end_time = val ? val[1] : '';
+            break;
           case 'projectIdList':
             this.getBuildingsList();
             break;
@@ -307,19 +381,19 @@
             break;
         }
       },
-      blur(type) {
-        const { amountStart, amountEnd } = this.searchFormData.data;
+      blur(type, { startField, endField }) {
+        const { [startField]: amountStart, [endField]: amountEnd } = this.searchFormData.data;
         switch (type) {
           case 'min':
             const max = amountEnd != null ? amountEnd : 99999999999;
             if (this.Big(amountStart || 0).gt(max)) {
-              this.searchFormData.data.amountStart = max;
+              this.searchFormData.data[startField] = max;
             }
             break;
           case 'max':
             const min = amountStart != null ? amountStart : 0;
             if (this.Big(amountEnd || 0).lt(min)) {
-              this.searchFormData.data.amountEnd = min;
+              this.searchFormData.data[endField] = min;
             }
             break;
           default:

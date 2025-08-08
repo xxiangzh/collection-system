@@ -13,6 +13,7 @@ const urls = {
   statsCount: `${finance}/fund/alloc/statsCount`,
   autoClaim: `${finance}/claim/autoClaim`,
   outClaimBatch: `${finance}/claim/outClaimBatch`,
+  bxfkSubmit: `${finance}/claim/bxfkClaim`,
 };
 
 export default {

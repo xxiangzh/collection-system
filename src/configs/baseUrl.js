@@ -119,3 +119,22 @@ export const baseUrlPHPApi = () => {
 };
 
 export default baseUrl();
+
+export const fcsUrl = () => {
+  switch (import.meta.env.VITE_MODE_API_KEY) {
+    case 'production':
+      return 'https://bop-fcs-prod.itianding.com';
+    case 'uat':
+      return 'https://bop-fcs-uat.itianding.com';
+    case 'test':
+      return 'https://bx3-fcs-test.itianding.com';
+    case 'integration':
+      return 'https://bx3-fcs-test.itianding.com';
+    case 'development':
+      return 'https://bx3-fcs-test.itianding.com';
+    case 'stage':
+      return 'https://bop-fcs-stage.itianding.com';
+    default:
+      return 'https://bx3-fcs-test.itianding.com';
+  }
+};
