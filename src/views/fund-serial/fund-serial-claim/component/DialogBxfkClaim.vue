@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      title="缴费认领"
+      title="付款认领"
       @close="handleClick('cancel')"
       lock-scroll
       class="normal-dialog"
@@ -39,6 +39,7 @@
 
 <script lang="jsx">
   import api from '../service/api';
+  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogBxfkClaim',
@@ -148,6 +149,10 @@
         claimAllocId,
         lvmsg,
       };
+      const { projectId } = useProject();
+      if (projectId) {
+        this.extraParams.accounting_dept_id = projectId;
+      }
     },
     computed: {},
 
