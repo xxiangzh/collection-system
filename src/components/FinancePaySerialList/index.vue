@@ -203,8 +203,10 @@
       async init() {
         const { tranTime } = this.updateRow;
         let payTime;
+        let paymenTime;
         if (tranTime) {
           let date = new Date(tranTime);
+          paymenTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
           date = new Date(date.setDate(date.getDate() - 1));
           payTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
         }
@@ -228,8 +230,8 @@
         if (this.activeTab === 'bxfk') {
           this.searchFormData.fieldList = SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK;
           this.columns = COLUMNS_PAYMENT_CLAIM__BXFK;
-          this.searchFormData.data = { payment_time: payTime };
-          this.handleEvent('payment_time', payTime);
+          this.searchFormData.data = { payment_time: paymenTime };
+          this.handleEvent('payment_time', paymenTime);
         }
         this.listTypeInfo = {
           ...this.listTypeInfo,
