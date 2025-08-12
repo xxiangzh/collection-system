@@ -156,6 +156,7 @@
             { label: '付款中', value: 2 },
             { label: '付款成功', value: 3 },
             { label: '付款失败', value: 4 },
+            { label: '关闭', value: 5 },
           ],
         },
         payTimeEl: generateTimeEl(),
