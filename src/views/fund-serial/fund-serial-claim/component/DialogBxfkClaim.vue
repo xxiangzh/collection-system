@@ -136,7 +136,7 @@
     },
     created() {
       const { userName } = this.$store.state.user.userData;
-      const { id, bankTranNo, accountName, accountNo, claimAllocId, lvmsg } = this.updateRow;
+      const { id, bankTranNo, accountName, accountNo, claimAllocId, lvmsg, oppAccountNo } = this.updateRow;
       this.form = {
         bankTranNo,
         claimAmount: 0,
@@ -151,7 +151,9 @@
       };
       const { projectId } = useProject();
       if (projectId) {
-        this.extraParams.accounting_dept_id = projectId;
+        // this.extraParams.accounting_dept_id = projectId;
+        this.extraParams.payment_account = accountNo;
+        this.extraParams.payee_account = oppAccountNo;
       }
     },
     computed: {},
