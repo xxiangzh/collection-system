@@ -4,6 +4,9 @@
       <div v-loading="loading">
         <print-template isPreview :htmlData="htmlContent"></print-template>
       </div>
+      <span v-if="realShowPrint" slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="handleClick('print')">打印</el-button>
+      </span>
     </el-dialog>
   </div>
 </template>
@@ -22,6 +25,10 @@
         type: Object,
         default: () => ({}),
       },
+      showPrint: {
+        type: Boolean,
+        default: true,
+      },
     },
     data() {
       return {
@@ -29,6 +36,11 @@
         htmlContent: '',
         loading: false,
       };
+    },
+    computed: {
+      realShowPrint() {
+        return !this.loading && this.showPrint;
+      },
     },
     created() {
       this.init();
@@ -41,6 +53,26 @@
         } = await receiptRefundPreview({ ...this.dialogData.data });
         this.htmlContent = contentHtml;
         this.loading = false;
+      },
+      async handleClick(evName) {
+        switch (evName) {
+          case 'print':
+            const url = this.$router.resolve({
+              name: 'template',
+              query: {
+                autoPrint: true,
+                no: this.dialogData.data.no,
+                type: 'RECEIPT',
+                api: 'receiptRefundPreview',
+                title: '',
+              },
+            });
+            window.open(url.href, '_blank');
+            break;
+
+          default:
+            break;
+        }
       },
     },
   };

@@ -15,6 +15,7 @@
     receiptBatchPreview,
     normalNoticeBatchPrint,
     contractNoticeBatchPrint,
+    receiptRefundPreview,
   } from '@/api/common';
 
   export default {
@@ -38,6 +39,7 @@
           receiptBatchPreview,
           normalNoticeBatchPrint,
           contractNoticeBatchPrint,
+          receiptRefundPreview,
         },
         loading: false,
       };
