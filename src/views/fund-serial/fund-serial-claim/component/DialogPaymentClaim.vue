@@ -71,7 +71,7 @@
     },
     created() {
       const { userName } = this.$store.state.user.userData;
-      const { id, bankTranNo, smy, oppAccountName, oppAccountNo } = this.updateRow;
+      const { id, bankTranNo, smy, oppAccountName, oppAccountNo, lvmsg } = this.updateRow;
       this.form = {
         bankTranNo,
         claimAmount: 0,
@@ -84,6 +84,7 @@
         reclaimAmount: this.updateRow.notClaimAmount,
         remark: '',
         claimAllocId: this.updateRow.claimAllocId,
+        lvmsg,
       };
       const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
       this.$findItem(this.formData.fieldList, 'handlingFee').el.disabled = !btnArr?.includes('PAYMENT_CLAIM_EDIT_FEE');

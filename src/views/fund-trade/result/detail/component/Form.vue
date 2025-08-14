@@ -15,7 +15,7 @@
       <div class="title-container pb-20">
         <div class="title">核销详情</div>
       </div>
-      <div v-if="showType === 'CHA'" style="padding: 10px 15px 3px">
+      <div v-if="showType === 'CHA' && isEdit" style="padding: 10px 15px 3px">
         <FinancePaySerialList
           :active.sync="activeTab"
           :update-row="updateRow"
@@ -134,8 +134,30 @@
               clearable: true,
             },
           },
+          {
+            type: 'slot',
+            value: 'line',
+            className: 'one-line',
+          },
         ];
-        const chaFieldList = [];
+        const chaFieldList = this.isEdit
+          ? []
+          : [
+              {
+                label: '支付单号',
+                value: 'serialNo',
+                type: 'input',
+                required: true,
+                el: {
+                  clearable: true,
+                },
+              },
+              {
+                type: 'slot',
+                value: 'line',
+                className: 'one-line',
+              },
+            ];
         return [
           ...(cha ? chaFieldList : []),
           ...(biz ? bizFieldList : []),

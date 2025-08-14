@@ -202,14 +202,18 @@
     methods: {
       ...mapActions('selects', ['getSelectData']),
       async init() {
-        const { tranTime } = this.updateRow;
+        const { tranTime, notClaimAmount } = this.updateRow;
         let payTime;
         let paymenTime;
+        let paymentAmount;
         if (tranTime) {
           let date = new Date(tranTime);
           paymenTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
           date = new Date(date.setDate(date.getDate() - 1));
           payTime = [formatTime(date, '{y}-{m}-{d} 00:00:00'), formatTime(date, '{y}-{m}-{d} 23:59:59')];
+        }
+        if (notClaimAmount) {
+          paymentAmount = notClaimAmount;
         }
         const refundTime = [
           formatTime(new Date().setMonth(new Date().getMonth() - 1), '{y}-{m}-{d} 00:00:00'),
@@ -231,7 +235,11 @@
         if (this.activeTab === 'bxfk') {
           this.searchFormData.fieldList = SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK;
           this.columns = COLUMNS_PAYMENT_CLAIM__BXFK;
-          this.searchFormData.data = { payment_time: paymenTime };
+          this.searchFormData.data = {
+            payment_time: paymenTime,
+            payment_amount_min: paymentAmount,
+            payment_amount_max: paymentAmount,
+          };
           this.handleEvent('payment_time', paymenTime);
         }
         this.listTypeInfo = {
