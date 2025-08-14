@@ -51,13 +51,21 @@ export const FIELD_LIST_PAYMENT_CLAIM = [
     },
   },
   {
-    label: '摘要',
-    value: 'digest',
+    label: '附言',
+    value: 'lvmsg',
     type: 'input',
     el: {
       disabled: true,
     },
   },
+  // {
+  //   label: '摘要',
+  //   value: 'digest',
+  //   type: 'input',
+  //   el: {
+  //     disabled: true,
+  //   },
+  // },
   {
     type: 'slot',
     value: 'line',
