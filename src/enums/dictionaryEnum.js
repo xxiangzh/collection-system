@@ -49,6 +49,7 @@
  * UPLOAD 附件类型
  * IDCDTN 减免方式
  * CHRGCG 收费分类
+ * BACTTP 证件类型
  */
 export default {
   CHRGTP: {
@@ -376,6 +377,11 @@ export default {
   PRJST: {
     commit: 'SET_PROJECT_STATE_TYPE',
     state: 'projectStateType',
+    option: {},
+  },
+  BACTTP: {
+    commit: 'SET_CERT_TYPE',
+    state: 'certType',
     option: {},
   },
 };

@@ -29,6 +29,7 @@
 <script lang="jsx">
   import { mapActions } from 'vuex';
   import { OR } from '@/enums/commonEnum';
+  import { useDictionary } from '@/hooks/data/useDictsData.js';
   import { RULES, FIELD_LIST } from '../constant/fields.jsx';
   import Api from '../service/api';
 
@@ -50,6 +51,7 @@
           collectionProductList: [],
           customerNameList: [],
           collectionOrgList: [],
+          certTypeList: [],
         },
         form: {
           projectName: '',
@@ -57,6 +59,7 @@
           productNames: '',
           customerName: '',
           certNo: '',
+          certType: '',
           collectionOrg: '',
           collectionOrgText: '',
           bankCode: '',
@@ -124,7 +127,7 @@
       }
 
       // 修改时，禁用表单一些栏目
-      const disabledArr = ['spaceId' /* , 'customerName' */];
+      const disabledArr = ['spaceId' /* , 'customerName' */, 'certType', 'certNo'];
       for (const item of this.formData.fieldList) {
         if (disabledArr.includes(item.value)) {
           item.el = {
@@ -134,6 +137,9 @@
         }
       }
       this.formData.fieldList.find((i) => i.value === 'spaceId').el['remote-method'] = (name) => this.getSpaceList(name);
+
+      // 获取证件类型
+      this.listTypeInfo.certTypeList = await useDictionary('BACTTP');
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -145,6 +151,7 @@
           case 'spaceId':
             if (!fromInit) {
               this.form.customerName = '';
+              this.form.certType = '';
               this.form.certNo = '';
             }
             this.listTypeInfo.customerNameList = this.listTypeInfo.spaceList[value].customers;
@@ -163,11 +170,14 @@
             break;
           case 'customerName':
             const {
+              certTypeText,
               certNo,
               id: customerId,
               type: customerType,
               mobile: customerMobile,
             } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
+            this.form.certType =
+              certTypeText && Object.values(this.listTypeInfo.certTypeList).find((i) => i.label === certTypeText)?.value;
             this.form.certNo = certNo;
             this.form.customerId = customerId;
             this.form.customerType = customerType;
@@ -205,6 +215,7 @@
             this.$findItem(this.formData.fieldList, 'bankName').show = this.form.collectionOrg === 'OFFLINE_BANK';
             // 线下银行签约协议号和身份证号为非必填
             this.$findItem(this.formData.fieldList, 'signCode').required = this.form.collectionOrg !== 'OFFLINE_BANK';
+            this.$findItem(this.formData.fieldList, 'certType').required = this.form.collectionOrg !== 'OFFLINE_BANK';
             this.$findItem(this.formData.fieldList, 'certNo').required = this.form.collectionOrg !== 'OFFLINE_BANK';
             if (fromInit !== true) {
               this.form.collectionOrgText = this.listTypeInfo.collectionOrgList.find(
@@ -249,8 +260,8 @@
                   const params = {
                     ...this.form,
                     requestSerialNo,
-                    // 证件类型默认0，账户类型默认00，验证码随便传
-                    certType: '0',
+                    // // 证件类型默认0，账户类型默认00，验证码随便传
+                    // certType: '0',
                     bankAccountType: '00',
                     isNeedVerify: false,
                     verifyCode: '123456',
