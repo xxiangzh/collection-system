@@ -51,7 +51,7 @@
           collectionProductList: [],
           customerNameList: [],
           collectionOrgList: [],
-          certTypeList: [],
+          idTypeList: {},
         },
         form: {
           projectName: '',
@@ -138,8 +138,9 @@
       }
       this.formData.fieldList.find((i) => i.value === 'spaceId').el['remote-method'] = (name) => this.getSpaceList(name);
 
+      const [idTypeList, certTypeList] = await Promise.all([useDictionary('IDCTTP'), useDictionary('BACTTP')]);
       // 获取证件类型
-      this.listTypeInfo.certTypeList = await useDictionary('BACTTP');
+      this.listTypeInfo.idTypeList = this.form.isEdit ? { ...idTypeList, ...certTypeList } : idTypeList;
     },
     methods: {
       ...mapActions('selects', ['getSelectData']),
@@ -177,7 +178,7 @@
               mobile: customerMobile,
             } = this.listTypeInfo.customerNameList.find((i) => i.name === value);
             this.form.certType =
-              certTypeText && Object.values(this.listTypeInfo.certTypeList).find((i) => i.label === certTypeText)?.value;
+              certTypeText && Object.values(this.listTypeInfo.idTypeList).find((i) => i.label === certTypeText)?.value;
             this.form.certNo = certNo;
             this.form.customerId = customerId;
             this.form.customerType = customerType;

@@ -47,7 +47,7 @@ export const FIELD_LIST = [
     value: 'certType',
     type: 'select',
     event: 'certType',
-    list: 'certTypeList',
+    list: 'idTypeList',
     required: true,
     defaultProps: {
       label: 'label',
