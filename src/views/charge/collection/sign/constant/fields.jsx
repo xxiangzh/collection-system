@@ -43,12 +43,29 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '身份证号',
+    label: '证件类型',
+    value: 'certType',
+    type: 'select',
+    event: 'certType',
+    list: 'idTypeList',
+    required: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      filterable: true,
+      disabled: false,
+    },
+  },
+  {
+    label: '证件号码',
     value: 'certNo',
     type: 'input',
     required: true,
     el: {
-      disabled: true,
+      clearable: true,
+      disabled: false,
     },
   },
   {
