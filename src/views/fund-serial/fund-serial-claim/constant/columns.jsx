@@ -9,6 +9,12 @@ export const COLUMNS = [
     selectable: (row) => (row.claimState === 'NOT' || row.claimState === 'PART') && row.fundTranType === 'OUT',
   },
   {
+    label: '物业项目',
+    minWidth: 160,
+    prop: 'projectName',
+    showOverflowTooltip: true,
+  },
+  {
     label: '银行交易流水号',
     prop: 'bankTranNo',
     minWidth: 200,

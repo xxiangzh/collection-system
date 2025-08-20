@@ -8,6 +8,7 @@
     :initSearch="false"
     :noInitParams="noInitParams"
     @handleResult="handleResult"
+    projectMultiKey="projectIdList"
   >
     <template v-slot:form-tranAmount>
       <div class="input-range">
@@ -70,12 +71,12 @@
       };
     },
     watch: {
-      'formData.data.projectId': {
+      'formData.data.projectIdList': {
         async handler(val, oldVal) {
-          if (val) {
+          if (val?.length) {
             await this.getAccountNoList();
             this.formData.data.accountNoArr = [];
-            if (!oldVal && !this.isInit) {
+            if (!oldVal?.length && !this.isInit) {
               this.isInit = true;
               this.$nextTick(async () => {
                 await useSearch(this.formData.data);
@@ -117,14 +118,14 @@
       handleResult() {
         this.noInitParams = {
           accountNoList: this.listTypeInfo.accountNoList.map((i) => i.value),
-          projectId: this.formData.data.projectId,
+          projectIdList: this.formData.data.projectIdList,
           claimStateList: this.formData.data.claimStateList,
         };
         this.$emit('handleResult');
       },
       async handleEvent(ev, val) {
         switch (ev) {
-          // case 'projectId':
+          // case 'projectIdList':
           //   this.formData.data.accountNoList = [];
           //   this.getAccountNoList();
           //   break;

@@ -63,7 +63,7 @@
         dialogBatchClaimShow: false,
         uData: null,
         searchData: {
-          projectId: '',
+          projectIdList: [],
           accountNoArr: [],
           tranTime: [tranTimeStart, tranTimeEnd],
           tranTimeStart,
@@ -110,7 +110,7 @@
             try {
               await Api.baseApi(
                 {
-                  projectId: this.searchData.projectId,
+                  projectIdList: this.searchData.projectIdList,
                 },
                 'autoClaim'
               );
