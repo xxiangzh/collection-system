@@ -73,12 +73,21 @@ Vue.component(
           this.clearSelected();
         }
       },
+      handleNodeChecked(node, keys) {
+        const checkValue = keys.checkedKeys.join(',');
+        this.$emit('input', checkValue).$emit('change', checkValue, node);
+        const labelArr = [];
+        keys.checkedNodes.forEach((item) => {
+          return labelArr.push(item[this.defaultProps.label]);
+        });
+        this.labelText = labelArr.join(',');
+      },
       async handleNodeClick(node) {
         if (node.disabled || this.showCheckbox) return false;
         const selectRef = this.$refs.select;
         this.labelText = node[this.defaultProps.label];
         const clickValue = node[this.defaultProps.value];
-        await this.$emit('input', clickValue).$emit('change', clickValue);
+        await this.$emit('input', clickValue).$emit('change', clickValue, node);
         // 关闭select下拉框
         if (this.autoColse) {
           selectRef.toggleMenu();
