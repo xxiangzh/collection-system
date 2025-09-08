@@ -88,7 +88,7 @@
       };
       const btnArr = this.$store.state.menu?.buttonData?.[this.$router.currentRoute.path]?.button || [];
       this.$findItem(this.formData.fieldList, 'handlingFee').el.disabled = !btnArr?.includes('PAYMENT_CLAIM_EDIT_FEE');
-      const { projectId } = useProject();
+      const { projectId } = this.updateRow;
       if (projectId) {
         this.extraParams.projectIdList = [projectId];
       }

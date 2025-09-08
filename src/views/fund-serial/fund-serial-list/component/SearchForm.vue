@@ -26,6 +26,27 @@
         @blur="tranTimeEl.setDisabledDate()"
       />
     </template>
+    <template v-slot:form-deptId>
+      <elm-tree-select
+        ref="treeSelect"
+        :check-strictly="true"
+        :default-props="{
+          label: 'name',
+          value: 'id',
+          disabled(data) {
+            return !data.isAssigned;
+          },
+        }"
+        :options="listTypeInfo.deptList"
+        :disabled="false"
+        :showCheckbox="true"
+        v-model="formData.data.deptId"
+        clearable
+        filterable
+        @change="(val, node) => handleCheck(node, val, 'treeSelect')"
+      >
+      </elm-tree-select>
+    </template>
   </search-form-prefix>
 </template>
 
@@ -61,7 +82,6 @@
             { label: '收入', value: 'IN' },
             { label: '支出', value: 'OUT' },
           ], // 交易类型
-          deptListExcludeProject: [],
           deptList: [],
         },
         formData: {
@@ -107,22 +127,19 @@
         },
       },
     },
-    async created() {
-      this.listTypeInfo.deptList = await getFundsTreeList();
-    },
     methods: {
       ...mapActions('table', ['getTableData']),
       ...mapActions('selects', ['getSelectData']),
       async getFundsTreeList() {
-        this.listTypeInfo.deptListExcludeProject = await getFundsTreeList({ isIncludeProject: false });
+        this.listTypeInfo.deptList = await getFundsTreeList();
         const deptIdList = [];
         const flatId = (arr = []) => {
           arr.forEach((item) => {
-            deptIdList.push(item.id);
+            item.isAssigned && deptIdList.push(item.id);
             flatId(item.children);
           });
         };
-        flatId(this.listTypeInfo.deptListExcludeProject);
+        flatId(this.listTypeInfo.deptList);
         this.deptIdList = deptIdList;
       },
       async getAccountNoList() {
@@ -132,8 +149,8 @@
         const { data } = deptIds?.length
           ? await Api.baseApi(
               {
-                // projectIds: this.formData.data.projectIdList,
-                deptIds,
+                projectIds: deptIds,
+                // deptIds,
               },
               'bankInfoList'
             )
@@ -193,6 +210,19 @@
           default:
             break;
         }
+      },
+      handleCheck(node, val, treeName) {
+        const setChildrenChecked = (childNode, isCheck, tn) => {
+          childNode.forEach((item) => {
+            if (item.isAssigned) {
+              this.$refs[tn].$refs.selectTree.setChecked(item.id, isCheck);
+            }
+            childNode.children && childNode.children.length > 0 && setChildrenChecked(childNode.children, isCheck, tn);
+          });
+        };
+        const isChecked = val.split(',').includes(`${node.id}`);
+        setChildrenChecked(node.children, isChecked, treeName);
+        this.formData.data.deptId = this.$refs[treeName].$refs.selectTree.getCheckedKeys().join(',');
       },
     },
   };

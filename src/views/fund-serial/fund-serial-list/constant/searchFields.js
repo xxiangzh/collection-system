@@ -36,18 +36,9 @@ export const FIELD_LIST = [
   {
     label: '组织机构',
     value: 'deptId',
-    type: 'tree-select',
-    list: 'deptListExcludeProject',
+    type: 'slot',
     className: 'select-organiza',
-    el: {
-      clearable: true,
-      filterable: true,
-    },
-    defaultProps: {
-      label: 'name',
-      value: 'id',
-    },
-    showCheckbox: true,
+    slotName: 'form-deptId',
   },
   {
     label: '交易时间',
