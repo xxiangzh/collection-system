@@ -217,7 +217,7 @@
             if (item.isAssigned) {
               this.$refs[tn].$refs.selectTree.setChecked(item.id, isCheck);
             }
-            childNode.children && childNode.children.length > 0 && setChildrenChecked(childNode.children, isCheck, tn);
+            item.children && item.children.length > 0 && setChildrenChecked(item.children, isCheck, tn);
           });
         };
         const isChecked = val.split(',').includes(`${node.id}`);
