@@ -53,6 +53,7 @@
       };
     },
     methods: {
+      ...mapActions('isEnable', ['enableData']),
       ...mapActions('deletes', ['deleteData']),
 
       async handleEvent(type, value) {
@@ -94,13 +95,16 @@
             };
             break;
           case 'enable':
-            this.dialogEnableData = {
-              ...this.dialogEnableData,
-              type: value.isEnabled ? 'disable' : 'enable',
-              show: true,
-              title: value.isEnabled ? '禁用' : '启用',
-              data: value,
-            };
+            this.enableData({
+              params: { ...value },
+            });
+            // this.dialogEnableData = {
+            //   ...this.dialogEnableData,
+            //   type: value.isEnabled ? 'disable' : 'enable',
+            //   show: true,
+            //   title: value.isEnabled ? '禁用' : '启用',
+            //   data: value,
+            // };
             break;
           case 'delete':
             this.deleteData({ data: { id: value.id } });

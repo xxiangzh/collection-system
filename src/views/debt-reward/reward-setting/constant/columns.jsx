@@ -42,6 +42,18 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{row.bizType === 'CLEAR' && row.withdrawRate != null ? `${row.withdrawRate}%` : '-'}</span>,
   },
   {
+    label: '启用时间',
+    prop: 'enabledTime',
+    showOverflowTooltip: true,
+    width: 100,
+  },
+  {
+    label: '结束时间',
+    prop: 'disabledTime',
+    showOverflowTooltip: true,
+    width: 100,
+  },
+  {
     label: '奖励类别',
     prop: 'clearType',
     showOverflowTooltip: true,
@@ -56,18 +68,6 @@ export const COLUMNS = [
     render: (h, { row }) => (
       <span>{{ month: '计费月份', fee: '收费类别', orderDate: '订单日期', orderAmount: '订单金额' }[row.conditionType]}</span>
     ),
-  },
-  {
-    label: '启用时间',
-    prop: 'enabledTime',
-    showOverflowTooltip: true,
-    width: 100,
-  },
-  {
-    label: '结束时间',
-    prop: 'disabledTime',
-    showOverflowTooltip: true,
-    width: 100,
   },
   {
     label: '条件关系',
@@ -155,13 +155,18 @@ export const COLUMNS = [
           </el-button>
         ),
         allocation: (
-          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'allocation', row)} disabled={row.billType === '2'}>
+          <el-button
+            type="text"
+            size="medium"
+            on-click={() => vm.$emit('action', 'allocation', row)}
+            disabled={row.billType === '2'}
+          >
             分配
           </el-button>
         ),
         enable: (
           <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'enable', row)}>
-            { row.isEnabled ? '禁用' : '启用' }
+            {row.isEnabled ? '禁用' : '启用'}
           </el-button>
         ),
         rewardObject: (
@@ -179,13 +184,13 @@ export const COLUMNS = [
             日志
           </el-button>
         ),
-        delete: (
-          <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'delete', row)} disabled={row.isEnabled}>
-            删除
-          </el-button>
-        )
-      }
-      const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        // delete: (
+        //   <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'delete', row)} disabled={row.isEnabled}>
+        //     删除
+        //   </el-button>
+        // ),
+      };
+      const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
       return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
     },
   },

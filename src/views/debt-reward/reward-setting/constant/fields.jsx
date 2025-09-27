@@ -54,6 +54,7 @@ export const FIELD_LIST = [
     },
     el: {
       style: 'width: 380px',
+      disabled: false,
     },
   },
   {
@@ -70,6 +71,7 @@ export const FIELD_LIST = [
     },
     el: {
       style: 'width: 380px',
+      disabled: false,
     },
   },
   {
@@ -100,6 +102,40 @@ export const FIELD_LIST = [
         },
       },
     ],
+  },
+  {
+    label: '分润计算方式',
+    value: 'calculateType',
+    event: 'calculateType',
+    type: 'select',
+    list: 'calculateTypeList',
+    required: true,
+    show: true,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      style: 'width: 380px',
+      disabled: false,
+    },
+  },
+  {
+    label: '生效期限',
+    value: 'timeListArr',
+    event: 'timeListArr',
+    type: 'date',
+    required: true,
+    show: true,
+    el: {
+      clearable: true,
+      type: 'datetimerange',
+      valueFormat: 'yyyy-MM-dd HH:mm:ss',
+      'default-time': ['00:00:00', '23:59:59'],
+      'start-placeholder': '开始时间',
+      'end-placeholder': '结束时间',
+      style: 'width: 380px',
+    },
   },
   {
     label: '', // 计提组

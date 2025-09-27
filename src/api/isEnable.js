@@ -25,6 +25,7 @@ const urls = Object.assign(
     {
       'config-charge-monthclose': 'config/charge/monthclose/enable',
       'config-charge-withdraw-job': 'config/withdrawJobSaveOrUpdate',
+      'debt-reward-reward-setting': 'clear/config/updateStatus',
     },
     base
   ),

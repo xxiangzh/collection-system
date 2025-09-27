@@ -2,7 +2,7 @@
   <el-collapse v-model="activeNames">
     <el-collapse-item :name="getUniqueId(item)" v-for="(item, index) in list" :key="getUniqueId(item)">
       <template slot="title">
-        <div v-if="!disabled">
+        <div v-if="!disabled && !disabledAddDelete">
           <el-button @click.stop="handleRemove(index)" v-if="list.length > 1">删除</el-button>
           <el-button @click.stop="handleAdd" v-if="list.length - 1 === index">添加</el-button>
         </div>
@@ -33,6 +33,10 @@
         default: () => [],
       },
       disabled: {
+        type: Boolean,
+        default: false,
+      },
+      disabledAddDelete: {
         type: Boolean,
         default: false,
       },
@@ -160,6 +164,7 @@
               penalInput: '违约金', // 违约金
               checkCode: _id,
               _id,
+              cumulativeIntervalList: this.dataForm.calculateType === '2' ? [{}] : [],
             }
           : {
               clearType: '3', // 奖励类别名称

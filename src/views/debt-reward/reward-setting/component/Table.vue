@@ -79,7 +79,7 @@
       ...mapActions('updates', ['updateData']),
 
       objectSpanMethod({ row, column }) {
-        if (['conditionType', 'enabledTime', 'disabledTime', 'billMonthRange', 'billMonth'].includes(column.property)) {
+        if (['conditionType', 'billMonthRange', 'billMonth'].includes(column.property)) {
           return;
         }
         if (['clearType', 'clearRate', 'rewardRate', 'projectName'].includes(column.property)) {
@@ -88,7 +88,18 @@
             colspan: 1,
           };
         }
-        if (['bizTypeText', 'clearCode', 'billType', 'clearName', 'operation', 'withdrawRate'].includes(column.property)) {
+        if (
+          [
+            'bizTypeText',
+            'clearCode',
+            'billType',
+            'clearName',
+            'operation',
+            'withdrawRate',
+            'enabledTime',
+            'disabledTime',
+          ].includes(column.property)
+        ) {
           return {
             rowspan: row.rowRowspan,
             colspan: 1,

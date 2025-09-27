@@ -13,6 +13,69 @@
     <template v-slot:form-conditionLine>
       <div class="conditionLine">条件字段</div>
     </template>
+    <template v-slot:form-cumulativeIntervalList>
+      <add-minus
+        :value="formData.data.cumulativeIntervalList"
+        class-name="cumulative-interval-area"
+        :btnStyleObj="btnStyleObj"
+        @add="handleAdd"
+        @remove="handleRemove"
+        :alignItems="'flex-end'"
+      >
+        <template v-slot="{ row, index }">
+          <div>
+            <el-form-item
+              class="el-form-item el-form-item--small"
+              label="回款累计金额区间"
+              :prop="`cumulativeIntervalList.${index}`"
+              :rules="formData.rules.cumulativeInterval"
+              label-width="154px"
+            >
+              <div style="display: flex; column-gap: 10px">
+                <el-input
+                  type="text"
+                  v-inputLimit="{ limit: 2, type: '+', min: 0 }"
+                  clearable
+                  v-model="row.start"
+                  placeholder=""
+                  style="width: 110px"
+                >
+                </el-input>
+                <span>至</span>
+                <el-input
+                  type="text"
+                  v-inputLimit="{ limit: 2, type: '+', min: 0 }"
+                  clearable
+                  v-model="row.end"
+                  placeholder=""
+                  style="width: 164px"
+                >
+                  <template slot="append">元</template>
+                </el-input>
+              </div>
+            </el-form-item>
+            <el-form-item
+              class="el-form-item el-form-item--small"
+              label="计提点"
+              :prop="`cumulativeIntervalList.${index}.rewardRate`"
+              :rules="formData.rules.rewardRate"
+              label-width="154px"
+            >
+              <el-input
+                type="text"
+                v-inputLimit="{ limit: 2, type: '+', max: 100, min: 0 }"
+                clearable
+                v-model="row.rewardRate"
+                placeholder="请输入计提点"
+                style="width: 308px"
+              >
+                <template slot="append">%</template>
+              </el-input>
+            </el-form-item>
+          </div>
+        </template>
+      </add-minus>
+    </template>
   </elm-form>
 </template>
 
@@ -38,11 +101,31 @@
     },
     data() {
       return {
+        btnStyleObj: {
+          'margin-left': '5px',
+          'margin-bottom': '5px',
+        },
         listTypeInfo: {},
         formData: {
           ref: null,
           data: this.itemData,
-          rules: {},
+          rules: {
+            rewardRate: { required: true, message: '请输入计提点', trigger: 'change' },
+            cumulativeInterval: {
+              required: true,
+              trigger: 'change',
+              validator: (rule, value, callback) => {
+                const { start, end } = value;
+                if (!start || !end) {
+                  callback('请输入回款累计金额区间');
+                } else if (this.Big(start).gt(end)) {
+                  callback('区间起始金额不能大于结束金额');
+                } else {
+                  callback();
+                }
+              },
+            },
+          },
           fieldList: [
             {
               label: '奖励类别名称',
@@ -66,6 +149,7 @@
               slot: 'append',
               slotName: '%',
               required: true,
+              show: true,
               'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
               el: {
                 clearable: true,
@@ -80,11 +164,19 @@
               slot: 'append',
               slotName: '%',
               required: true,
+              show: true,
               'v-inputLimit': { limit: 2, type: '+', min: 0, max: 100 },
               el: {
                 clearable: true,
                 style: 'width: 380px',
               },
+            },
+            {
+              label: '',
+              value: 'cumulativeIntervalList',
+              type: 'slot',
+              className: 'no_label',
+              show: false,
             },
             {
               label: '',
@@ -207,6 +299,12 @@
       this.handleFields();
     },
     methods: {
+      handleAdd() {
+        this.formData.data.cumulativeIntervalList.push({});
+      },
+      handleRemove(index) {
+        this.formData.data.cumulativeIntervalList.splice(index, 1);
+      },
       // 表单显示联动
       handleFields() {
         const item = this.formData.data;
@@ -222,6 +320,11 @@
         // 计费月份显示月份还是月份范围
         this.$findItem(this.formData.fieldList, 'billMonthRange').appendItems[0].show = item.billMonthRange !== 2;
         this.$findItem(this.formData.fieldList, 'billMonthRange').appendItems[1].show = item.billMonthRange === 2;
+        // 按欠款回收比例计算 显示
+        this.$findItem(this.formData.fieldList, 'clearRate').show = this.dataForm.calculateType !== '2';
+        this.$findItem(this.formData.fieldList, 'rewardRate').show = this.dataForm.calculateType !== '2';
+        // 按回款累计阶梯计算 显示
+        this.$findItem(this.formData.fieldList, 'cumulativeIntervalList').show = this.dataForm.calculateType === '2';
       },
       async handleEvent(ev, val) {
         switch (ev) {
@@ -266,6 +369,18 @@
   }
   ::v-deep .el-input-group .el-input__inner {
     padding-right: 20px;
+  }
+
+  ::v-deep {
+    .no_label > .el-form-item__content {
+      margin-left: 0 !important;
+    }
+    .add-minus--item .el-form-item {
+      margin-bottom: 18px;
+    }
+    .el-form-item--small.el-form-item:last-child {
+      margin-bottom: 0;
+    }
   }
 </style>
 

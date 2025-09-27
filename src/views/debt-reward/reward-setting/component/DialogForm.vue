@@ -17,6 +17,9 @@
           :data="formData.data.configDetailList"
           :initListTypeInfo="listTypeInfo"
           :dataForm="formData.data"
+          :disabledAddDelete="
+            dialogData.type === 'update' && formData.data.bizType === 'CLEAR' && formData.data.calculateType === '2'
+          "
         ></AccrualGroup>
       </template>
     </elm-form>
@@ -55,6 +58,10 @@
             { label: '下单后', value: 'AFTER_ORDER' },
             { label: '收货后', value: 'AFTER_RECEIVE' },
           ],
+          calculateTypeList: [
+            { label: '按欠款回收比例计算', value: '1' },
+            { label: '按回款累计阶梯计算', value: '2' },
+          ],
         },
         formData: {
           ref: null,
@@ -66,8 +73,21 @@
             debtsTimeType: '',
             debtsTimeDays: '',
             configDetailList: [],
+            calculateType: '1',
           },
-          rules: {},
+          rules: {
+            timeListArr: [
+              {
+                validator: (rule, value, callback) => {
+                  if (value?.length === 2 && new Date(value[1]).getTime() <= Date.now()) {
+                    callback('生效期限结束时间不能早于系统当前时间');
+                  } else {
+                    callback();
+                  }
+                },
+              },
+            ],
+          },
           btnList: [],
           fieldList: FIELD_LIST,
         },
@@ -78,6 +98,8 @@
       // 赋值
       if (this.dialogData.type === 'update') {
         this.formData.data = { ...this.formData.data, ...this.dialogData.data };
+        const { enabledTime, disabledTime } = this.formData.data;
+        this.formData.data = { ...this.formData.data, timeListArr: [enabledTime, disabledTime] };
         if (this.formData.data?.projectDTOList.length > 0) {
           const [{ projectId, projectName }] = this.formData.data.projectDTOList;
           this.formData.data.projectId = projectId;
@@ -145,6 +167,15 @@
         this.$findItem(this.formData.fieldList, 'bizType').el.disabled = getSystemId() === '8' ? true : false;
         // 清欠分润时显示 实时提现比例
         this.$findItem(this.formData.fieldList, 'withdrawRate').show = item.bizType === 'CLEAR';
+        // 清欠分润时显示 分润计算方式
+        this.$findItem(this.formData.fieldList, 'calculateType').show = item.bizType === 'CLEAR';
+        // // 清欠分润时显示 生效期限
+        // this.$findItem(this.formData.fieldList, 'timeListArr').show = item.bizType === 'CLEAR';
+        // 只有新增时才能修改 分润业务 方案级别 物业项目 分润计算方式
+        this.$findItem(this.formData.fieldList, 'bizType').el.disabled = this.dialogData.type !== 'create';
+        this.$findItem(this.formData.fieldList, 'billType').el.disabled = this.dialogData.type !== 'create';
+        this.$findItem(this.formData.fieldList, 'projectId').el.disabled = this.dialogData.type !== 'create';
+        this.$findItem(this.formData.fieldList, 'calculateType').el.disabled = this.dialogData.type !== 'create';
       },
 
       async handleEvent(ev, val) {
@@ -152,6 +183,8 @@
           case 'bizType':
             this.$findItem(this.formData.fieldList, 'debtsTimeType').show = val === 'GROUP';
             this.$findItem(this.formData.fieldList, 'withdrawRate').show = val === 'CLEAR';
+            this.$findItem(this.formData.fieldList, 'calculateType').show = val === 'CLEAR';
+            // this.$findItem(this.formData.fieldList, 'timeListArr').show = val === 'CLEAR';
             this.formData.data.debtsTimeType = val === 'GROUP' ? 'AFTER_ORDER' : '';
             this.formData.data.debtsTimeDays = '';
             this.formData.data.configDetailList = [];
@@ -166,6 +199,9 @@
             // 项目级时显示 物业项目
             this.$findItem(this.formData.fieldList, 'projectId').show = val === '2';
             break;
+          case 'calculateType':
+            this.formData.data.configDetailList = [];
+            break;
           case 'projectId':
             this.formData.data.configDetailList.forEach((item) => {
               item.billTypeIdArr = [];
@@ -173,6 +209,11 @@
             this.formData.data.projectName = this.listTypeInfo.projectList[val].label;
             // 请求对应收费项
             await this.getProductSelectList(val);
+            break;
+          case 'timeListArr':
+            const [enabledTime, disabledTime] = val || [];
+            this.formData.data.enabledTime = enabledTime;
+            this.formData.data.disabledTime = disabledTime;
             break;
           default:
             break;

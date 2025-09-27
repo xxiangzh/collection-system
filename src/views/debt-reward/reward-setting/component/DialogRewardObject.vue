@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show">
+  <el-dialog :title="dialogData.title" lock-scroll class="normal-dialog" :visible.sync="dialogData.show" width="460px">
     <elm-form
       :ref-obj.sync="formData.ref"
       :data="formData.data"
@@ -13,7 +13,7 @@
       <template v-slot:form-bonusList>
         <add-minus
           :value="formData.data.bonusList"
-          class-name="increase-area"
+          :class-name="`increase-area ${disabledAdd ? 'disabledAdd' : ''}`"
           :max-length="listTypeInfo.ratioList.length"
           :btnStyleObj="btnStyleObj"
           @add="handleAdd"
@@ -36,6 +36,7 @@
                     :key="item.code"
                     :label="item.name"
                     :value="item.code"
+                    :disabled="isDisabled(item)"
                   />
                 </el-select>
               </el-form-item>
@@ -119,6 +120,20 @@
         loading: false,
       };
     },
+    computed: {
+      isAllPayee() {
+        return this.formData.data.bonusList.find((it) => it.bonusType === 'ALL_PAYEE');
+      },
+      hasAllPayee() {
+        return this.listTypeInfo.ratioList.find((it) => it.code === 'ALL_PAYEE');
+      },
+      disabledAdd() {
+        return (
+          this.formData.data.bonusList.length >=
+          (this.isAllPayee ? 1 : this.listTypeInfo.ratioList.length - (this.hasAllPayee ? 1 : 0))
+        );
+      },
+    },
     async created() {
       const [{ data: ratioList }, { data: rewardObj }] = await Promise.all([
         Api.baseApi({}, 'getRewardType'),
@@ -133,6 +148,10 @@
       this.formData.data.bonusList = rewardObj.ratioList?.length === 0 ? [deepClone(bonusObj)] : rewardObj.ratioList;
     },
     methods: {
+      isDisabled(item) {
+        if (item.code !== 'ALL_PAYEE') return false;
+        return this.formData.data.bonusList.length > 1;
+      },
       handleAdd() {
         this.formData.data.bonusList.push(deepClone(bonusObj));
       },
@@ -167,9 +186,6 @@
   };
 </script>
 <style lang="scss" scoped>
-  .normal-dialog::v-deep .el-dialog {
-    width: fit-content;
-  }
   .normal-dialog::v-deep {
     .add-minus--item .el-form-item {
       margin-bottom: 18px;
@@ -182,6 +198,9 @@
     }
     .add-minus--item .el-input {
       width: 240px;
+    }
+    .increase-area.disabledAdd .el-icon-circle-plus {
+      display: none;
     }
   }
 </style>

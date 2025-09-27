@@ -85,6 +85,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '回款累计金额',
+    minWidth: '120px',
+    prop: 'accumulatedAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '分润基数',
     minWidth: '80px',
     prop: 'rewardBaseAmount',
