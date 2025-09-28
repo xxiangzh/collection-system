@@ -116,7 +116,7 @@
               trigger: 'change',
               validator: (rule, value, callback) => {
                 const { start, end } = value;
-                if (!start || !end) {
+                if (start == null || start === '' || end == null || end === '') {
                   callback('请输入回款累计金额区间');
                 } else if (this.Big(start).gt(end)) {
                   callback('区间起始金额不能大于结束金额');
