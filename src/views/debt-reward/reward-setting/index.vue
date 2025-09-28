@@ -60,11 +60,12 @@
         switch (type) {
           case 'create':
           case 'update':
+          case 'view':
             this.dialogFormData = {
               ...this.dialogFormData,
               type,
               show: true,
-              title: type === 'create' ? '新建' : type === 'update' ? '修改' : '',
+              title: type === 'create' ? '新建' : type === 'update' ? '修改' : '详情',
               data: value,
             };
             break;

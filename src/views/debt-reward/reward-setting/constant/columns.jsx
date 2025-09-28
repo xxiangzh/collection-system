@@ -17,6 +17,11 @@ export const COLUMNS = [
     showOverflowTooltip: true,
     fixed: 'left',
     width: 150,
+    render: (h, { row }) => (
+      <el-button type="text" onClick={() => vm.$emit('action', 'view', row)}>
+        {row.clearCode}
+      </el-button>
+    ),
   },
   {
     label: '方案级别',

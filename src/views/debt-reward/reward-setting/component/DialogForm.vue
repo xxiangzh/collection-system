@@ -10,6 +10,7 @@
       label-width="125px"
       @handleClick="handleClick"
       @handleEvent="handleEvent"
+      :disabled="dialogData.type === 'view'"
     >
       <template v-slot:form-configDetailList>
         <AccrualGroup
@@ -17,13 +18,14 @@
           :data="formData.data.configDetailList"
           :initListTypeInfo="listTypeInfo"
           :dataForm="formData.data"
+          :disabled="dialogData.type === 'view'"
           :disabledAddDelete="
             dialogData.type === 'update' && formData.data.bizType === 'CLEAR' && formData.data.calculateType === '2'
           "
         ></AccrualGroup>
       </template>
     </elm-form>
-    <span slot="footer" class="dialog-footer">
+    <span slot="footer" class="dialog-footer" v-if="!(dialogData.type === 'view')">
       <el-button type="primary" @click="handleClick('save')" :loading="loading">提交</el-button>
       <el-button @click="handleClick('cancel')">取消</el-button>
     </span>
@@ -96,7 +98,7 @@
     },
     async created() {
       // 赋值
-      if (this.dialogData.type === 'update') {
+      if (this.dialogData.type === 'update' || this.dialogData.type === 'view') {
         this.formData.data = { ...this.formData.data, ...this.dialogData.data };
         const { enabledTime, disabledTime } = this.formData.data;
         this.formData.data = { ...this.formData.data, timeListArr: [enabledTime, disabledTime] };
