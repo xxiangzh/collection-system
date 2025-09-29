@@ -16,7 +16,7 @@
     <template v-slot:form-cumulativeIntervalList>
       <add-minus
         :value="formData.data.cumulativeIntervalList"
-        class-name="cumulative-interval-area"
+        :class-name="`cumulative-interval-area ${disabled ? 'disabled' : ''}`"
         :btnStyleObj="btnStyleObj"
         @add="handleAdd"
         @remove="handleRemove"
@@ -380,6 +380,9 @@
     }
     .el-form-item--small.el-form-item:last-child {
       margin-bottom: 0;
+    }
+    .cumulative-interval-area.disabled .icons {
+      display: none;
     }
   }
 </style>
