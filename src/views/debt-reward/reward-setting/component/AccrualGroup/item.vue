@@ -312,11 +312,11 @@
         this.$findItem(this.formData.fieldList, 'billTypeIdRange').show =
           this.dataForm.billType === '1' || item.clearType === '2' || (this.dataForm.billType === '2' && this.dataForm.projectId);
         // 奖励类别是本金，显示 计费月份
-        this.$findItem(this.formData.fieldList, 'billMonthRange').show = item.clearType === '1';
+        this.$findItem(this.formData.fieldList, 'billMonthRange').show = item.clearType === '1' || item.clearType === '12';
         // 收费类别，根据奖励类别对应显示
         const _appendItems = this.$findItem(this.formData.fieldList, 'billTypeIdRange').appendItems;
         this.$findItem(_appendItems, 'penalInput').show = item.clearType === '2';
-        this.$findItem(_appendItems, 'billTypeIdArr').show = item.clearType === '1';
+        this.$findItem(_appendItems, 'billTypeIdArr').show = item.clearType === '1' || item.clearType === '12';
         // 计费月份显示月份还是月份范围
         this.$findItem(this.formData.fieldList, 'billMonthRange').appendItems[0].show = item.billMonthRange !== 2;
         this.$findItem(this.formData.fieldList, 'billMonthRange').appendItems[1].show = item.billMonthRange === 2;

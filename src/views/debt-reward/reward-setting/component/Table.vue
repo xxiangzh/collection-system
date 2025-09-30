@@ -52,7 +52,7 @@
             let span = 0;
 
             configDetailList.forEach((i) => {
-              if (i.clearType === '1') {
+              if (i.clearType === '1' || i.clearType === '12') {
                 span += 2;
                 this.tableData.push({ conditionType: 'month', rowspan: 2, rowRowspan: 0, ...i, ...detail });
                 this.tableData.push({ conditionType: 'fee', rowspan: 0, rowRowspan: 0, ...i, ...detail });

@@ -114,7 +114,7 @@ export const COLUMNS = [
     minWidth: 200,
     render: (h, { row }) => (
       <span>
-        {row.clearType === '1'
+        {row.clearType === '1' || row.clearType === '12'
           ? row.conditionType === 'month'
             ? row.billMonth
             : row.conditionType === 'fee'
