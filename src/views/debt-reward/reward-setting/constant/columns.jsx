@@ -63,7 +63,7 @@ export const COLUMNS = [
     prop: 'clearType',
     showOverflowTooltip: true,
     width: 80,
-    render: (h, { row }) => <span>{{ 1: '本金', 2: '违约金', 3: '订单金额' }[row.clearType]}</span>,
+    render: (h, { row }) => <span>{{ 1: '本金', 2: '违约金', 3: '订单金额', 12: '本金+违约金' }[row.clearType]}</span>,
   },
   {
     label: '条件字段',

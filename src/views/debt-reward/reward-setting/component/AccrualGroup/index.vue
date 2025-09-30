@@ -56,6 +56,7 @@
           clearTypeList: [
             { label: '本金', value: '1' },
             { label: '违约金', value: '2' },
+            { label: '本金+违约金', value: '12' },
           ],
           rangeList: [
             { label: '早于', value: -1 },
