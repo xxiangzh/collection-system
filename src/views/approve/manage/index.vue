@@ -3,7 +3,7 @@
     <search-form />
     <div class="table-content">
       <page-operation @action="handleEvent" />
-      <page-table @action="handleEvent" @select="selectedRows = $event" />
+      <page-table ref="table" @action="handleEvent" @select="selectedRows = $event" />
     </div>
     <DialogDetail
       v-if="dialogDetailData.show"
@@ -70,6 +70,25 @@
               },
               success: () => {
                 this.dialogDetailData.show = false;
+              },
+            };
+            break;
+          case 'examineBatch':
+            if (!this.selectedRows.length) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            this.dialogCheckData = {
+              show: true,
+              isBatchApprove: true,
+              data: {
+                selectedRows: this.selectedRows,
+              },
+              success: () => {
+                setTimeout(() => {
+                  this.$refs.table.$refs.table.clearSelection();
+                  this.getTableData();
+                }, 1000);
               },
             };
             break;
