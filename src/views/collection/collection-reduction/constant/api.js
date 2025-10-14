@@ -9,6 +9,9 @@ const urls = {
   modifyLogs: 'urge/reduceRule/log/modify',
   switchLogs: 'urge/reduceRule/log/enable',
   assignLogs: 'urge/reduceRule/log/assign',
+  getAssignedHouses: 'urge/reduceRule/getAssignedHouses',
+  getNoAssignHouses: 'urge/reduceRule/getNoAssignHouses',
+  assignHouse: 'urge/reduceRule/assignHouse',
 };
 
 export default {

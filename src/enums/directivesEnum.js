@@ -314,6 +314,10 @@ export default {
     // 分配
     directives: [{ name: 'permission', value: 'ASSIGN' }],
   },
+  assignHouse: {
+    // 分配房屋
+    directives: [{ name: 'permission', value: 'ASSIGN_HOUSE' }],
+  },
   cancelAssign: {
     // 取消分配
     directives: [{ name: 'permission', value: 'CANCEL_ASSIGN' }],
