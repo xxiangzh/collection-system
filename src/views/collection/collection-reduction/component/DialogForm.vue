@@ -445,7 +445,40 @@
                 value: 'value',
               },
               el: {
-                style: 'width: 240px',
+                style: 'width: 140px',
+              },
+              className: 'form-inline',
+            },
+            {
+              label: '是否需要审批',
+              value: 'reviewFlag',
+              type: 'radio',
+              list: 'orList',
+              required: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                style: 'width: 140px',
+              },
+              className: 'form-inline',
+            },
+            {
+              label: '生效期限',
+              value: 'timeListArr',
+              event: 'timeListArr',
+              type: 'date',
+              required: true,
+              show: true,
+              el: {
+                clearable: true,
+                type: 'datetimerange',
+                valueFormat: 'yyyy-MM-dd HH:mm:ss',
+                'default-time': ['00:00:00', '23:59:59'],
+                'start-placeholder': '开始时间',
+                'end-placeholder': '结束时间',
+                style: 'width: 370px',
               },
             },
             {
@@ -492,7 +525,11 @@
             id: this.updateRow?.id,
           },
         });
-        this.formData.data = { ...res, reduceRuleInfoDTOList: res.reduceRuleInfoVOList };
+        this.formData.data = {
+          ...res,
+          reduceRuleInfoDTOList: res.reduceRuleInfoVOList,
+          timeListArr: res.enabledTime ? [res.enabledTime, res.disabledTime] : [],
+        };
       },
       handleEvent(ev, val, isInit) {
         switch (ev) {
@@ -503,12 +540,20 @@
               this.$set(this.formData.data, 'projectId', null);
             }
             this.handleEvent('projectId', this.formData.data.projectId, isInit);
+            this.$nextTick(() => {
+              this.formData.ref?.clearValidate();
+            });
             break;
           case 'projectId':
             // this.formData.data.reduceRuleInfoDTOList.forEach((row) => {
             //   this.getProductList(row, isInit);
             // });
             this.getProductSelectList(isInit);
+            break;
+          case 'timeListArr':
+            const [enabledTime, disabledTime] = val || [];
+            this.formData.data.enabledTime = enabledTime;
+            this.formData.data.disabledTime = disabledTime;
             break;
 
           default:
@@ -521,13 +566,25 @@
           case 'save':
             this.formData.ref.validate(async (valid) => {
               if (valid) {
-                const { name, strategyLevel, projectId, appDeductFlag, reduceRuleInfoDTOList } = this.formData.data;
+                const {
+                  name,
+                  strategyLevel,
+                  projectId,
+                  appDeductFlag,
+                  reduceRuleInfoDTOList,
+                  reviewFlag,
+                  enabledTime,
+                  disabledTime,
+                } = this.formData.data;
                 const params = {
                   name,
                   strategyLevel,
                   projectId,
                   appDeductFlag,
                   reduceRuleInfoDTOList,
+                  reviewFlag,
+                  enabledTime,
+                  disabledTime,
                 };
                 if (reduceRuleInfoDTOList.length > 1) {
                   const chargeTypes = reduceRuleInfoDTOList.map((item) => item.chargeType);
@@ -658,6 +715,9 @@
     }
     .el-form-item--small.el-form-item:last-child {
       margin-bottom: 0;
+    }
+    .form-inline {
+      display: inline-block;
     }
   }
   .increase-area {
