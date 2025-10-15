@@ -58,6 +58,12 @@
       v-model="receiptPreviewData.show"
       :dialogData="receiptPreviewData"
     ></dialog-receipt-preview>
+    <dialog-cancel-batch
+      v-if="dialogCancelBatchData.show"
+      v-model="dialogCancelBatchData.show"
+      :dialogData="dialogCancelBatchData"
+      @action="handleEvent"
+    />
   </div>
 </template>
 
@@ -79,6 +85,7 @@
   import { fetch } from './service/interactors';
   import DialogReceiptPreviewAll from './component/DialogReceiptPreview.vue';
   import DialogReceiptPreview from '@/views/charge/receipt/list/component/DialogPreview.vue';
+  import DialogCancelBatch from './component/DialogCancelBatch.vue';
 
   export default {
     name: 'chargeDetail',
@@ -112,6 +119,7 @@
       DialogMark,
       DialogReceiptPreviewAll,
       DialogReceiptPreview,
+      DialogCancelBatch,
     },
     data() {
       return {
@@ -169,6 +177,10 @@
           data: {},
         },
         receiptPreviewData: {
+          show: false,
+          data: {},
+        },
+        dialogCancelBatchData: {
           show: false,
           data: {},
         },
@@ -253,6 +265,36 @@
               } catch (error) {
                 console.log(error);
               }
+            }
+            break;
+          case 'cancelBatch':
+            if (checkedAll) {
+              this.$message.warning('批量作废不能全选所有分页，请清空所有后重新选择数据');
+              return;
+            } else if (selectArr.length === 0) {
+              this.$message.warning('请选择需要操作的数据');
+              return;
+            }
+            const { invalidCheckList = [] } = await fetch(
+              selectArr.map((item) => ({
+                remark: item.remark,
+                serialNo: item.no,
+              })),
+              'invalidCheckPageBatch'
+            );
+            if (invalidCheckList.length === 0) {
+              this.dialogCancelBatchData = {
+                data: selectArr,
+                show: true,
+                title: '批量作废',
+              };
+            } else {
+              this.dialogCancelBeforeData = {
+                data: { invalidCheckList },
+                show: true,
+                title: '提示',
+                tip: '请先处理以下单据后再批量作废所选收款。',
+              };
             }
             break;
           case 'cancelRed':
