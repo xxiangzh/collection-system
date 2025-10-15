@@ -220,7 +220,7 @@
   }
   ::v-deep {
     .el-form-item__label {
-      display: none;
+      display: none !important;
     }
   }
 </style>
