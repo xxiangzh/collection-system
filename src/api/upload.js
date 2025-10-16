@@ -71,6 +71,7 @@ const exportUrls = Object.assign(
       'charge-detail': 'chr/charge/export/excel',
       'charge-collection-manage': 'chr/charge/exportCollection',
       'reward-detail': 'clear-debts-detail/detailexport',
+      'reward-detail-all-project': 'clear-debts-detail/detailexport',
       'reward-detail-pm': 'clear-debts-detail/pmexport',
       'reward-detail-waitEntry': 'clear-debts-detail/waitEntryExport',
       'deduct-export': 'penal/deductexport',
