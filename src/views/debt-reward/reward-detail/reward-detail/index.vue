@@ -12,6 +12,7 @@
       :dialogData="selectedRows"
     ></DialogDepositManually>
     <DialogCostDeduct v-if="dialogCostDeductShow" v-model="dialogCostDeductShow" :dialogData="selectedRows"></DialogCostDeduct>
+    <DialogSettlement v-if="dialogSettlementShow" v-model="dialogSettlementShow" :dialogData="selectedRows"></DialogSettlement>
   </div>
 </template>
 
@@ -25,6 +26,7 @@
   import Api from './service/api';
   import DialogDepositManually from './component/DialogDepositManually.vue';
   import DialogCostDeduct from './component/DialogCostDeduct.vue';
+  import DialogSettlement from './component/DialogSettlement.vue';
 
   export default {
     name: 'chargeDetail',
@@ -35,6 +37,7 @@
       NoEditTable,
       DialogDepositManually,
       DialogCostDeduct,
+      DialogSettlement,
     },
     data() {
       return {
@@ -45,6 +48,7 @@
         selectedRows: [],
         dialogDepositManuallyShow: false,
         dialogCostDeductShow: false,
+        dialogSettlementShow: false,
       };
     },
     methods: {
@@ -84,6 +88,9 @@
             //   return this.$message.warning('请选择数据！');
             // }
             this.dialogCostDeductShow = true;
+            break;
+          case 'settlement':
+            this.dialogSettlementShow = true;
             break;
           default:
             break;

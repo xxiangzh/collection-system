@@ -36,6 +36,14 @@
           permission: 'COST_DEDUCT',
         },
         {
+          name: '提现结算',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'settlement');
+          },
+          permission: 'SETTLEMENT',
+        },
+        {
           name: '成本扣款下载模板',
           click: () => {
             exportTemplate({
