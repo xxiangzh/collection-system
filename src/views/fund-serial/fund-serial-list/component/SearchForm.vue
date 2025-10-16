@@ -83,6 +83,10 @@
             { label: '支出', value: 'OUT' },
           ], // 交易类型
           deptList: [],
+          dataSourceList: [
+            { label: '手工导入', value: 'HAND' },
+            { label: '天元司库', value: 'TYSK' },
+          ], // 数据来源
         },
         formData: {
           ref: null,
