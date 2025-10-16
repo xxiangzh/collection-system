@@ -120,6 +120,12 @@ export const COLUMNS = [
       <ElmBadge status={{ NOT: 'warning', PART: 'primary', ALL: 'success' }[row.allocState]} text={row.allocStateText} />
     ),
   },
+  {
+    label: '数据来源',
+    minWidth: 100,
+    prop: 'dataSourceText',
+    showOverflowTooltip: true,
+  },
 ];
 
 export const COLUMNS_BATCH_ALLOC = [

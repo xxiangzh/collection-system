@@ -164,6 +164,20 @@ export const FIELD_LIST = [
       filterable: true,
     },
   },
+  {
+    label: '数据来源',
+    value: 'dataSource',
+    type: 'select',
+    list: 'dataSourceList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      filterable: true,
+    },
+  },
 ];
 
 export const SEARCH_FIELD_LIST_BATCH_ALLOC = [
