@@ -7,6 +7,8 @@ const urls = {
   getCostDeductPreview: 'clear-debts-detail/getCostDeductPreview',
   costDeduct: 'clear-debts-detail/costDeduct',
   employeeList: 'org/employee/list',
+  withdrawSettleList: 'clear-debts-detail/withdrawSettleList',
+  withdrawSettleExe: 'clear-debts-detail/withdrawSettleExe',
 };
 
 export default {

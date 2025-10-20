@@ -57,7 +57,7 @@
           data: {
             projectId: '',
             projectName: '',
-            employeeId: '',
+            employeeIds: [],
             transferTimeArr: [],
           },
           rules: {},
@@ -72,18 +72,19 @@
             },
             {
               label: '员工',
-              value: 'employeeId',
+              value: 'employeeIds',
               type: 'select',
-              event: 'employeeId',
+              event: 'employeeIds',
               list: 'employeeList',
-              required: true,
               defaultProps: {
-                label: 'name',
-                value: 'id',
+                label: 'employeeName',
+                value: 'employeeId',
               },
               el: {
-                clearable: false,
+                clearable: true,
                 filterable: true,
+                multiple: true,
+                'collapse-tags': true,
               },
             },
             {
@@ -91,10 +92,9 @@
               value: 'transferTimeArr',
               type: 'date',
               event: 'transferTimeArr',
-              required: true,
               el: {
                 type: 'daterange',
-                clearable: false,
+                clearable: true,
                 'value-format': 'yyyy-MM-dd',
                 startPlaceholder: '开始年月日',
                 endPlaceholder: '结束年月日',
@@ -111,37 +111,20 @@
           {
             title: '员工名称',
             field: 'employeeName',
-            // width: 200,
             showOverflowTooltip: true,
           },
           {
             title: '划拨时间',
-            field: 'transferTime',
-            // width: 200,
+            field: 'dateStart',
             showOverflowTooltip: true,
+            render: (h, { row }) => {
+              return <span>{row.dateStart ? `${row.dateStart}至${row.dateEnd}` : '-'}</span>;
+            },
           },
           {
             title: '待提现金额',
-            field: 'amount1',
-            // width: 200,
+            field: 'amount',
             showOverflowTooltip: true,
-          },
-          {
-            title: '本次结算金额',
-            field: 'amount2',
-            // width: 200,
-            showOverflowTooltip: true,
-            render: (h, { row, seq }) => {
-              return (
-                <el-form-item
-                  prop={`tableData.${seq - 1}.amount2`}
-                  rules={[{ required: true, message: '请输入本次结算金额' }]}
-                  style="margin-bottom: 3px;"
-                >
-                  <el-input v-model={row.amount2} v-inputLimit={{ limit: 2, type: '+', min: 0 }} placeholder="请输入"></el-input>
-                </el-form-item>
-              );
-            },
           },
         ],
         tableLoading: false,
@@ -150,27 +133,22 @@
         selectionArr: [],
       };
     },
-    mounted() {
+    async mounted() {
       this.$nextTick(async () => {
         const { projectId, projectName } = useProject();
         this.formData.data.projectId = projectId;
         this.formData.data.projectName = projectName;
-        this.tableData = [];
-        const { data: employeeList } = await Api.coreApi({ projectId }, 'employeeList');
-        this.listTypeInfo.employeeList = employeeList;
+        await this.getTableData();
+        this.listTypeInfo.employeeList = [...this.tableData];
       });
     },
     methods: {
       async getTableData() {
         this.selectionArr = [];
         const params = { ...this.formData.data };
-        if (!params.employeeId || !params.transferTimeStart || !params.transferTimeStart) {
-          this.tableData = [];
-          return;
-        }
         try {
           this.tableLoading = true;
-          const { data } = await Api.baseApi(params, '');
+          const { data } = await Api.baseApi(params, 'withdrawSettleList');
           this.tableData = data;
           this.tableLoading = false;
         } catch (error) {
@@ -184,14 +162,13 @@
       // eslint-disable-next-line no-unused-vars
       handleEvent(ev, val) {
         switch (ev) {
-          case 'employeeId':
-            this.formData.data.employeeName = this.listTypeInfo.employeeList.find((item) => item.id === val)?.name;
+          case 'employeeIds':
             this.getTableData();
             break;
           case 'transferTimeArr':
-            const [transferTimeStart, transferTimeEnd] = val ?? [];
-            this.formData.data.transferTimeStart = transferTimeStart;
-            this.formData.data.transferTimeEnd = transferTimeEnd;
+            const [dateStart, dateEnd] = val ?? [];
+            this.formData.data.dateStart = dateStart;
+            this.formData.data.dateEnd = dateEnd;
             this.getTableData();
             break;
           default:
@@ -207,19 +184,20 @@
                   this.loading = true;
                   await Api.baseApi(
                     {
-                      employeeId: this.formData.data.employeeId,
                       projectId: this.formData.data.projectId,
+                      dateStart: this.formData.data.dateStart,
+                      dateEnd: this.formData.data.dateEnd,
+                      clearDebtsSettleVOS: this.selectionArr,
                     },
-                    ''
+                    'withdrawSettleExe'
                   );
                   this.loading = false;
+                  this.$message.success('操作成功');
                   this.$store.dispatch(`table/getTableData`);
                   this.handleClick('cancel');
                 } catch (error) {
                   this.loading = false;
                 }
-              } else {
-                this.$message.warning('请输入本次结算金额');
               }
             });
             break;
