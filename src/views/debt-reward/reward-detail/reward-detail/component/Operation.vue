@@ -12,6 +12,14 @@
           group: 'export',
         },
         {
+          name: '全项目导出',
+          click: () => {
+            exportFile({ typeName: 'reward-detail-all-project', ...$store.state.common.keywords });
+          },
+          permission: 'ALL_PROJECT_EXPORT',
+          group: 'export',
+        },
+        {
           name: '手动划拨',
           type: 'primary',
           click: () => {
@@ -26,6 +34,14 @@
             $emit('action', 'costDeduct');
           },
           permission: 'COST_DEDUCT',
+        },
+        {
+          name: '提现结算',
+          type: 'primary',
+          click: () => {
+            $emit('action', 'settlement');
+          },
+          permission: 'SETTLEMENT',
         },
         {
           name: '成本扣款下载模板',
