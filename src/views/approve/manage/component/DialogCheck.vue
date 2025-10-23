@@ -130,8 +130,15 @@
       };
     },
     computed: {
+      isBatchApprove() {
+        return !!this.dialogData.isBatchApprove;
+      },
       disabled() {
-        return this.dialogData.data.approvalResultStatus !== 0 && this.dialogData.data.approvalResultStatus !== 3;
+        return (
+          this.dialogData.data.approvalResultStatus !== 0 &&
+          this.dialogData.data.approvalResultStatus !== 3 &&
+          !this.isBatchApprove
+        );
       },
     },
     created() {
@@ -172,21 +179,36 @@
             try {
               await this.formData.ref.validate();
               const { approveComent, approveFilePath, approvalResultFileName, isApproveAggree } = this.form;
-              await Api.reviewApi(
-                {
-                  approveComent,
-                  approveFilePath,
-                  approvalResultFileName,
-                  approveItemId: this.dialogData.data.id,
-                  isApproveAggree,
-                  isBatchApprove: false,
-                  targetServerType: 'bop-charge',
-                },
-                'approveItem'
-              );
+              if (this.isBatchApprove) {
+                await Api.reviewApi(
+                  {
+                    approveComent,
+                    approveFilePath,
+                    approvalResultFileName,
+                    approveItemId: this.dialogData.data.selectedRows.map((row) => row.id),
+                    isApproveAggree,
+                    isBatchApprove: true,
+                    targetServerType: 'bop-charge',
+                  },
+                  'approveBathItem'
+                );
+              } else {
+                await Api.reviewApi(
+                  {
+                    approveComent,
+                    approveFilePath,
+                    approvalResultFileName,
+                    approveItemId: this.dialogData.data.id,
+                    isApproveAggree,
+                    isBatchApprove: false,
+                    targetServerType: 'bop-charge',
+                  },
+                  'approveItem'
+                );
+              }
               this.$message.success('操作成功');
               this.$emit('input', false);
-              this.getTableData();
+              if (!this.isBatchApprove) this.getTableData();
               this.dialogData.success?.();
               this.disableSubmit = false;
             } catch (error) {

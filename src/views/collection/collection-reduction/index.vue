@@ -12,6 +12,7 @@
       :update-row="uData"
       @input="distributeChange"
     ></dialog-distribute>
+    <dialog-assign-house v-if="dialogAssignHouseShow" v-model="dialogAssignHouseShow" :update-row="uData"></dialog-assign-house>
     <dialog-table v-if="dialogTableShow" v-model="dialogTableShow" :update-row="uData"></dialog-table>
   </div>
 </template>
@@ -23,6 +24,7 @@
   import pageOperation from './component/Operation.vue';
   import DialogForm from './component/DialogForm.vue';
   import DialogDistribute from './component/DialogDistribute.vue';
+  import DialogAssignHouse from './component/DialogAssignHouse.vue';
   import DialogTable from './component/DialogTable.vue';
 
   export default {
@@ -32,12 +34,14 @@
       SearchForm,
       DialogForm,
       DialogDistribute,
+      DialogAssignHouse,
       DialogTable,
     },
     data() {
       return {
         dialogShow: false,
         dialogDistributeShow: false,
+        dialogAssignHouseShow: false,
         dialogTableShow: false,
         uData: null,
       };
@@ -60,6 +64,10 @@
           case 'distribute':
             this.uData = { id: row.id };
             this.dialogDistributeShow = true;
+            break;
+          case 'assignHouse':
+            this.uData = { ...row };
+            this.dialogAssignHouseShow = true;
             break;
           case 'detail':
             this.uData = { ...row, isDetail: true };
