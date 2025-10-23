@@ -24,6 +24,8 @@ const urls = {
   invalidReceipt: 'chr/receipt/invalid',
   createReceipt: 'chr/receipt/createbysn',
   updateReceiptRemark: 'chr/receipt/updateReceiptRemark',
+  invalidCheckPageBatch: 'chr/invalidCheckPageBatch',
+  invalidConfirmBatch: 'chr/invalidConfirmBatch',
 };
 
 export default {

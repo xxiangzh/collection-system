@@ -19,6 +19,13 @@
           },
         },
         {
+          name: '批量作废',
+          permission: 'BATCH_CANCEL',
+          click: () => {
+            $emit('action', 'cancelBatch');
+          },
+        },
+        {
           name: '导出',
           permission: 'EXPORT',
           click: () => {

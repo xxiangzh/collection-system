@@ -1,6 +1,7 @@
 <template>
   <div class="table" v-loading="isLoading">
     <elm-vxe-table
+      ref="table"
       border
       :columns="columns"
       :data="tableData"
@@ -8,6 +9,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
+      row-key="id"
       :max-height="tableHeight"
       @pageChange="getTableData"
       @selection-change="handleSelect"

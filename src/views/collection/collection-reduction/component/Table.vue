@@ -95,6 +95,14 @@
                       <i class="el-icon-arrow-down el-icon--right" />
                     </span>
                     <el-dropdown-menu slot="dropdown">
+                      <el-dropdown-item
+                        command="assignHouse"
+                        style={!row.permission || row.strategyLevel !== 'PROJECT' ? '' : 'color: #2D73DA'}
+                        {...this.directives.assignHouse}
+                        disabled={!row.permission || row.strategyLevel !== 'PROJECT'}
+                      >
+                        减免对象
+                      </el-dropdown-item>
                       <el-dropdown-item command="detail" style="color: #2D73DA" {...this.directives.detail}>
                         策略详情
                       </el-dropdown-item>

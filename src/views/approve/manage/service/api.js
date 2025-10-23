@@ -7,6 +7,7 @@ const urls = {
   getConfigMapping: 'item/getConfigMapping',
   detail: 'item/detail',
   approveItem: 'item/approveItem',
+  approveBathItem: 'item/approveBathItem',
 };
 
 export default {
