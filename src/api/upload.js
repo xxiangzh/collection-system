@@ -38,6 +38,7 @@ const uploadUrls = Object.assign(
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/importProjectAssign',
       'config-basic-link': 'fee/product/relation/import',
       'receivable-meter-share-reading': 'meter/share/reading/importShareMeter',
+      'approve-reduction': 'flw/reduceSerial/export',
     },
     base
   ),

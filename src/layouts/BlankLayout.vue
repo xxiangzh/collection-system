@@ -21,6 +21,13 @@
         }
         this.include = arr;
       });
+      this.$mainBus?.$on('tags', (msg) => {
+        const arr = [];
+        for (let i = 0, len = msg.length; i < len; i++) {
+          msg[i].hash && arr.push(msg[i].hash.slice('1').split('?')[0]);
+        }
+        this.include = arr;
+      });
     },
   };
 </script>

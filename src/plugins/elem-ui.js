@@ -46,6 +46,8 @@ import {
   Transfer,
   Autocomplete,
   Badge,
+  Steps,
+  Step,
 } from 'element-ui';
 import ElmButtons from './ElmButtons/main.vue';
 
@@ -96,6 +98,8 @@ Vue.use(CheckboxGroup);
 Vue.use(Transfer);
 Vue.use(Autocomplete);
 Vue.use(Badge);
+Vue.use(Steps);
+Vue.use(Step);
 
 let messageInstance = null;
 let timeout;

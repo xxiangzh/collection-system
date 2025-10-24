@@ -186,6 +186,7 @@ async function render(props) {
 renderWithQiankun({
   mount(props) {
     console.log('mount');
+    Vue.prototype.$mainBus = props.bus;
     render(props);
     props.setTheme({ color: '#2D73DA', bgColor: 'rgba(45,115,218,0.1)' });
   },
