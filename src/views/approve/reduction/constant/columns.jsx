@@ -102,6 +102,13 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '是否欠费',
+    prop: 'arrearsFlag',
+    minWidth: 120,
+    showOverflowTooltip: true,
+    render: (h, { row }) => <span>{row.arrearsFlag ? '是' : '否'}</span>,
+  },
+  {
     label: '更新时间',
     minWidth: 160,
     prop: 'updateTime',

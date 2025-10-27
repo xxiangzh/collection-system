@@ -49,7 +49,7 @@
             type: 'selection',
             width: 60,
             reserveSelection: true,
-            selectable: (row) => row.approvalStatus !== 'WAIT',
+            selectable: (row) => row.approvalStatus === 'WAIT',
           },
           {
             label: '申请编号',
