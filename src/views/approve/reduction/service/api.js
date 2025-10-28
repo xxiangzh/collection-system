@@ -7,6 +7,7 @@ const urls = {
   detail: 'flw/reduceSerial/details',
   isCanApproval: 'flw/reduceSerial/isCanApproval',
   flowApproval: 'flw/reduceSerial/flowApproval',
+  oppApproval: 'flw/reduceSerial/oppApproval',
 };
 
 export default {

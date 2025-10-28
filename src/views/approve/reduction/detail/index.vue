@@ -59,9 +59,15 @@
     },
     methods: {
       async getDetail() {
-        const [{ data: detailsInfo }] = await Promise.all([Api.baseApi({ id: this.id }, 'detail')]);
-        this.detailsInfo = detailsInfo;
-        this.showSubmitBtn = detailsInfo.details.isCanApproval;
+        try {
+          const [{ data: detailsInfo }] = await Promise.all([Api.baseApi({ id: this.id }, 'detail')]);
+          const { isCanApproval, approvalStatus } = detailsInfo.details;
+
+          this.detailsInfo = detailsInfo;
+          this.showSubmitBtn = isCanApproval && (approvalStatus === 'WAIT' || approvalStatus === 'ING');
+        } catch (error) {
+          console.error('获取详情失败:', error);
+        }
       },
       async handleClick(evName) {
         switch (evName) {

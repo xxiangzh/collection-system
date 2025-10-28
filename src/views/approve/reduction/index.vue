@@ -92,12 +92,12 @@
                     instance.confirmButtonLoading = true;
                     await Api.baseApi(
                       {
-                        id: value.id,
-                        isManual: 1,
+                        idList: this.selectedRows.map((row) => row.id),
                       },
-                      'reExamineBatch'
+                      'oppApproval'
                     );
                     this.$message.success('操作成功');
+                    this.$refs.table.$refs.table.clearSelection();
                     this.getTableData();
                     done();
                   } else {
