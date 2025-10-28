@@ -59,12 +59,9 @@
     },
     methods: {
       async getDetail() {
-        const [{ data: details }, { data: showSubmitBtn }] = await Promise.all([
-          Api.baseApi({ id: this.id }, 'detail'),
-          Api.baseApi({ id: this.id }, 'isCanApproval'),
-        ]);
-        this.detailsInfo = details;
-        this.showSubmitBtn = showSubmitBtn;
+        const [{ data: detailsInfo }] = await Promise.all([Api.baseApi({ id: this.id }, 'detail')]);
+        this.detailsInfo = detailsInfo;
+        this.showSubmitBtn = detailsInfo.details.isCanApproval;
       },
       async handleClick(evName) {
         switch (evName) {

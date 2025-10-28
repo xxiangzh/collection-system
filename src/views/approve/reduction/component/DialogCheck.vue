@@ -113,7 +113,6 @@
                   idList: this.isBatchApprove
                     ? this.dialogData.data.selectedRows.map((row) => row.id)
                     : [this.dialogData.data.id],
-                  isBatchApprove: true,
                 },
                 'flowApproval'
               );
