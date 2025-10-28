@@ -19,6 +19,13 @@
           },
         },
         {
+          name: '查询欠费状态',
+          permission: 'QUERY_ARREARS',
+          click: () => {
+            $emit('action', 'queryArrears');
+          },
+        },
+        {
           name: '导出',
           click: () => {
             exportFile();

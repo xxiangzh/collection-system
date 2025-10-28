@@ -3,7 +3,7 @@ import ElmBadge from '@/components/Elm-badge/index.vue';
 export const COLUMNS = [
   {
     label: '支付单号',
-    minWidth: 120,
+    minWidth: 180,
     prop: 'reduceSerialNo',
     showOverflowTooltip: true,
   },
@@ -104,7 +104,7 @@ export const COLUMNS = [
   {
     label: '是否欠费',
     prop: 'arrearsFlag',
-    minWidth: 120,
+    minWidth: 80,
     showOverflowTooltip: true,
     render: (h, { row }) => <span>{row.arrearsFlag ? '是' : '否'}</span>,
   },

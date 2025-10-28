@@ -73,6 +73,11 @@
                 clearable: true,
                 placeholder: '请输入审批意见',
                 type: 'textarea',
+                maxlength: 120,
+                showWordLimit: true,
+                autosize: {
+                  minRows: 4,
+                },
                 style: {
                   width: '100%',
                 },

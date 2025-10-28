@@ -47,14 +47,14 @@
         columns: [
           {
             type: 'selection',
-            width: 60,
+            width: 40,
             reserveSelection: true,
-            selectable: (row) => !!row.isCanApproval,
+            selectable: (row) => !!row.isCanApproval || row.approvalStatus === 'PASS',
           },
           {
             label: '申请编号',
             prop: 'no',
-            minWidth: 140,
+            minWidth: 170,
             showOverflowTooltip: true,
             render: (h, { row }) => {
               return (

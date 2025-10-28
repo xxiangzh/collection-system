@@ -210,6 +210,9 @@
             break;
         }
       },
+      getFormData() {
+        return this.formData.data;
+      },
     },
   };
 </script>
