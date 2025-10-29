@@ -168,18 +168,23 @@
       },
       // 获取下拉框数据
       async getSelect(projectId) {
-        const [buildingsList] = await Promise.all([
-          this.getSelectData({
-            apiName: 'buildingsList',
-            params: { projectId },
-          }),
-        ]);
-        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
         // 重置参数
         this.formData.data = {
           ...this.formData.data,
           buildingIdList: [],
         };
+        this.listTypeInfo.buildingsList = [];
+
+        const actualProjectId = Array.isArray(projectId) ? projectId[0] : projectId;
+        if (!actualProjectId || projectId[1]) return;
+
+        const [buildingsList] = await Promise.all([
+          this.getSelectData({
+            apiName: 'buildingsList',
+            params: { projectId: actualProjectId },
+          }),
+        ]);
+        this.listTypeInfo = { ...this.listTypeInfo, buildingsList };
       },
       init() {
         this.getSelect(useProject().projectId);
