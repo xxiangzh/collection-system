@@ -38,7 +38,6 @@ const uploadUrls = Object.assign(
       'config-sporadic-valuation-assign': 'cal/fee/odd/rule/importProjectAssign',
       'config-basic-link': 'fee/product/relation/import',
       'receivable-meter-share-reading': 'meter/share/reading/importShareMeter',
-      'approve-reduction': 'flw/reduceSerial/export',
     },
     base
   ),
@@ -96,6 +95,7 @@ const exportUrls = Object.assign(
       'charge-annual-payment-record': 'actRecord/export',
       'energy-give-alarm': 'engy/reading/export',
       'charge-serial-sharing-detail-records': 'serial/sharingWithdrawExport',
+      'approve-reduction': 'flw/reduceSerial/export',
     },
     base
   ),

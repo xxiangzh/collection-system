@@ -3,6 +3,7 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    :projectMultiKey="'projectIdList'"
     @init="init"
     @reset="handleEvent('reset')"
     @handleEvent="handleEvent"
