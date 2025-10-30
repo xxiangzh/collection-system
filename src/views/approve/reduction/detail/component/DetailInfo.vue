@@ -19,7 +19,14 @@
         <span class="info-value">
           <span v-if="item.prop === 'applyAtt'" class="image-box">
             <template v-if="details[item.prop]">
-              <el-image v-for="(item, index) in details[item.prop].split(',')" :key="index" :src="item" class="image"> </el-image>
+              <el-image
+                v-for="(item, index) in applyAttList"
+                :key="index"
+                :src="item"
+                class="image"
+                :preview-src-list="applyAttList"
+              >
+              </el-image>
             </template>
           </span>
           <span v-else>{{ details[item.prop] }}</span>
@@ -79,6 +86,10 @@
           CANCELED: '',
         };
         return statusMap[status] || 'warning';
+      },
+      applyAttList() {
+        if (!this.details?.applyAtt) return [];
+        return this.details.applyAtt.split(',');
       },
     },
     data() {
