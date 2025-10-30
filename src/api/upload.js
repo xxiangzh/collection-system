@@ -95,6 +95,7 @@ const exportUrls = Object.assign(
       'charge-annual-payment-record': 'actRecord/export',
       'energy-give-alarm': 'engy/reading/export',
       'charge-serial-sharing-detail-records': 'serial/sharingWithdrawExport',
+      'approve-reduction': 'flw/reduceSerial/export',
     },
     base
   ),
