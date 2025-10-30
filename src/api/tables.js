@@ -80,6 +80,7 @@ const urls = Object.assign(
       'charge-annual-payment-record': 'actRecord/page',
       'charge-serial-sharing-detail-records': 'serial/sharingWithdrawPage',
       'config-charge-withdraw-job': 'config/withdrawJobList',
+      'approve-reduction': 'flw/reduceSerial/page',
     },
     base
   ),

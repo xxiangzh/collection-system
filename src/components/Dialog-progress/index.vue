@@ -9,7 +9,7 @@
     custom-class="dialog-progress"
   >
     <el-progress :percentage="curPercentage" class="dialog-progress-progress" />
-    <div style="text-align: center">正在处理，请稍后</div>
+    <div style="text-align: center">正在处理，请稍候</div>
   </el-dialog>
 </template>
 

@@ -42,7 +42,7 @@
         const loadingFn = async (fn) => {
           const loading = this.$loading({
             lock: true,
-            text: '正在处理，请稍后',
+            text: '正在处理，请稍候',
             background: 'rgba(0, 0, 0, 0.5)',
           });
           try {
