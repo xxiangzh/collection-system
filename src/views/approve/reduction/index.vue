@@ -57,7 +57,7 @@
             });
             break;
           case 'examineBatch':
-            if (params.approvalStatus !== 'WAIT' || params.approvalStatus !== 'ING') {
+            if (params.approvalStatus !== 'WAIT' && params.approvalStatus !== 'ING') {
               this.$message.warning('请先选择审批状态为待审批或审批中');
               return;
             }
