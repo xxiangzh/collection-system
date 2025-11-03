@@ -14,7 +14,10 @@
     >
       <div class="el-transfer">
         <div class="left-panel">
-          <div class="panel-label">未选组织机构：</div>
+          <div class="panel-label">
+            未选组织机构：
+            <el-checkbox v-model="checkIncludeAllChildren">勾选父节点包含所有子节点</el-checkbox>
+          </div>
           <div class="panel-content">
             <div class="panel-content__header">组织机构</div>
             <div class="panel-content__search">
@@ -30,6 +33,7 @@
               default-expand-all
               @check="handleCheck"
               :filter-node-method="filterNode"
+              :checkStrictly="!checkIncludeAllChildren"
             >
             </el-tree>
           </div>
@@ -154,6 +158,7 @@
         checkedKeys: [],
         treeData: [],
         searchValue: '',
+        checkIncludeAllChildren: false,
       };
     },
     created() {
@@ -389,6 +394,14 @@
       .panel-label {
         color: #666666;
         line-height: 32px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .el-checkbox {
+          font-weight: 400;
+        }
       }
       .panel-content {
         border-radius: 4px;
