@@ -16,6 +16,16 @@
       label-width="110px"
     >
       <!-- class="form-col-2" -->
+      <template v-slot:form-isInvoice>
+        <el-radio
+          v-for="(i, index) in listTypeInfo.orList"
+          :key="index"
+          v-model="formData.data.isInvoice"
+          :label="i.value"
+          @change="handleChange"
+          >{{ i.label }}</el-radio
+        >
+      </template>
     </elm-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleClick('save')" v-preventReClick>提 交</el-button>
@@ -26,7 +36,9 @@
 
 <script>
   import { mapActions } from 'vuex';
+  import { OR } from '@/enums/commonEnum';
   import { RULES, FIELD_NEW_TYPE } from '../constant/dialogFields.js';
+  import { useDictionary } from '@/hooks/data/useDictsData';
 
   export default {
     name: 'DialogForm',
@@ -39,7 +51,11 @@
     data() {
       return {
         dialogVisible: true,
-        listTypeInfo: {},
+        listTypeInfo: {
+          orList: OR,
+          taxRateList: [],
+          taxCodeList: [],
+        },
         formData: {
           ref: 'form',
           rules: RULES,
@@ -48,6 +64,9 @@
             description: '',
             name: '',
             id: null,
+            isInvoice: false,
+            taxCode: '',
+            taxRate: '',
           },
           fieldList: FIELD_NEW_TYPE,
         },
@@ -58,11 +77,21 @@
         return this.updateRow?.isEdit ? '修改收费类别' : '新建收费类别';
       },
     },
+    async created() {
+      const [taxRateList, taxCodeList] = await Promise.all([useDictionary('TAXPOINT'), useDictionary('TAXCODE')]);
+      this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
+      this.listTypeInfo = { ...this.listTypeInfo, taxRateList };
+    },
     mounted() {
       this.formData.data = {
         ...this.formData.data,
         ...this.updateRow,
+        taxRate: this.updateRow.taxRate && Number(this.updateRow.taxRate).toFixed(2),
       };
+      if (!this.formData.data.isInvoice) {
+        this.formData.data.taxRate = '';
+      }
+      this.invoiceToggleStatus(this.formData.data.isInvoice);
     },
     watch: {},
     methods: {
@@ -72,6 +101,27 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      // 切换是否开具发票
+      handleChange(val) {
+        if (!val) {
+          this.formData.data.taxCode = '';
+          this.formData.data.taxRate = '';
+          this.formData.data.unit = '';
+        }
+        this.invoiceToggleStatus(val);
+      },
+      async invoiceToggleStatus(val) {
+        const arr = ['taxCode', 'taxRate'];
+        this.formData.fieldList.forEach((i) => {
+          if (arr.includes(i.value)) {
+            i.el.disabled = !val;
+            i.required = val;
+          }
+        });
+        this.$nextTick(() => {
+          this.formData.ref.clearValidate();
+        });
+      },
       /**
        * @handleEvent 处理表单change事件
        * @handleClick 处理表单点击事件
@@ -83,7 +133,7 @@
               if (valid) {
                 // 修改
                 if (this.updateRow?.isEdit) {
-                  const { id, code, description, name } = this.formData.data;
+                  const { id, code, description, name, isInvoice, taxCode, taxRate } = this.formData.data;
                   await this.handleUpdate({
                     params: {
                       id,
@@ -91,6 +141,9 @@
                       description,
                       name,
                       orderBuzCode: '03',
+                      isInvoice,
+                      taxCode,
+                      taxRate,
                     },
                   });
                 } else {

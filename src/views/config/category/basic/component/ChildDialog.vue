@@ -22,14 +22,9 @@
       :disabled="disabled"
     >
       <template v-slot:form-isInvoice>
-        <el-radio
-          v-for="(i, index) in listTypeInfo.orList"
-          :key="index"
-          v-model="form.isInvoice"
-          :label="i.value"
-          @change="handleChange"
-          >{{ i.label }}</el-radio
-        >
+        <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isInvoice" :label="i.value" disabled>{{
+          i.label
+        }}</el-radio>
       </template>
       <template
         v-for="{ key, slotName } in ['isCollection', 'isAdjust', 'isLadderPrice', 'isShowSettledBill', 'priceAutoAdjust'].map(
@@ -311,15 +306,6 @@
         }
       },
 
-      // 切换是否开具发票
-      handleChange(val) {
-        if (!val) {
-          this.form.taxCode = '';
-          this.form.taxRate = '';
-          this.form.unit = '';
-        }
-        this.invoiceToggleStatus(val);
-      },
       /**
        * @feeToggleStatus 按走表计费方式切换状态
        * @invoiceToggleStatus 是否开具发票切换状态
@@ -356,11 +342,18 @@
         return this.formData.fieldList.find((item) => item.value === value);
       },
       async invoiceToggleStatus(val) {
-        const arr = ['taxCode', 'taxRate', 'unit'];
+        const arr = ['isInvoice', 'taxCode', 'taxRate', 'unit'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
-            i.el.disabled = !val;
-            i.required = val;
+            if (i.value === 'unit') {
+              // 用量单位不必填不传值
+              i.el.disabled = !val;
+              i.required = false;
+            } else {
+              // isInvoice taxCode taxRate 直接显示不可编辑
+              i.el.disabled = true;
+              i.required = false;
+            }
           }
         });
         this.$nextTick(() => {

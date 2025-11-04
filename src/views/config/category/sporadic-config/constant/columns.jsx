@@ -50,6 +50,11 @@ export const COLUMNS = [
     render: (h, { row }) => <span>{OR[row.isMobile]?.label ?? '-'}</span>,
   },
   {
+    label: '是否开具发票',
+    minWidth: 180,
+    render: (h, { row }) => <span>{OR[row.isInvoice]?.label ?? '-'}</span>,
+  },
+  {
     label: '是否启用',
     minWidth: 180,
     render: (h, { row }) => <span>{OR[row.isEnabled]?.label ?? '-'}</span>,

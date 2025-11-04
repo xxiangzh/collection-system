@@ -140,6 +140,45 @@ export const FIELD_NEW_TYPE = [
   //   },
   // },
   {
+    label: '是否开具发票',
+    value: 'isInvoice',
+    type: 'slot',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '税收分类编码',
+    value: 'taxCode',
+    type: 'select',
+    list: 'taxCodeList',
+    required: false,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
+    label: '发票税点',
+    value: 'taxRate',
+    type: 'select',
+    list: 'taxRateList',
+    required: false,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
     label: '备注',
     value: 'description',
     type: 'textarea',
