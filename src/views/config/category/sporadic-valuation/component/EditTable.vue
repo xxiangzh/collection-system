@@ -10,7 +10,12 @@
             {{ scope.row.isFloat ? '是' : '否' }}
           </span>
           <span v-if="scope.row.isSave">
-            <el-select v-model="scope.row.isFloat" placeholder="请选择" @change="(e) => changeFloat(e, scope.row)">
+            <el-select
+              v-model="scope.row.isFloat"
+              placeholder="请选择"
+              @change="(e) => changeFloat(e, scope.row)"
+              style="width: auto"
+            >
               <el-option label="是" :value="true"> </el-option>
               <el-option label="否" :value="false"> </el-option>
             </el-select>
@@ -90,7 +95,12 @@
             {{ scope.row.isOpenInvoice ? '是' : '否' }}
           </span>
           <span v-if="scope.row.isSave">
-            <el-select v-model="scope.row.isOpenInvoice" placeholder="请选择" @change="(e) => changeOpenInvoice(e, scope.row)">
+            <el-select
+              v-model="scope.row.isOpenInvoice"
+              placeholder="请选择"
+              @change="(e) => changeOpenInvoice(e, scope.row)"
+              style="width: auto"
+            >
               <el-option label="是" :value="true"> </el-option>
               <el-option label="否" :value="false"> </el-option>
             </el-select>

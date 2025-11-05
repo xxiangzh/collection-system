@@ -185,9 +185,9 @@ export default {
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'log', row)}>
               日志
             </el-button>
-          )
+          ),
         };
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
@@ -361,10 +361,17 @@ export const COLUMNS_SPORADIC_LIST = [
     },
   },
   {
-    label: '税率',
+    label: '一般纳税人税率',
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <span>{row.taxRate || '-'}</span>;
+    },
+  },
+  {
+    label: '小规模税率',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.smallTaxRate || '-'}</span>;
     },
   },
   {

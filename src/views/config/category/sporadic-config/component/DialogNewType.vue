@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog form-dialog"
     :visible.sync="dialogVisible"
-    width="430px"
+    width="445px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -13,7 +13,7 @@
       :field-list="formData.fieldList"
       :rules="formData.rules"
       :list-type-info="listTypeInfo"
-      label-width="110px"
+      label-width="125px"
     >
       <!-- class="form-col-2" -->
       <template v-slot:form-isInvoice>
@@ -67,6 +67,7 @@
             isInvoice: false,
             taxCode: '',
             taxRate: '',
+            smallTaxRate: '',
           },
           fieldList: FIELD_NEW_TYPE,
         },
@@ -87,9 +88,11 @@
         ...this.formData.data,
         ...this.updateRow,
         taxRate: this.updateRow.taxRate && Number(this.updateRow.taxRate).toFixed(2),
+        smallTaxRate: this.updateRow.smallTaxRate && Number(this.updateRow.smallTaxRate).toFixed(2),
       };
       if (!this.formData.data.isInvoice) {
         this.formData.data.taxRate = '';
+        this.formData.data.smallTaxRate = '';
       }
       this.invoiceToggleStatus(this.formData.data.isInvoice);
     },
@@ -106,12 +109,13 @@
         if (!val) {
           this.formData.data.taxCode = '';
           this.formData.data.taxRate = '';
+          this.formData.data.smallTaxRate = '';
           this.formData.data.unit = '';
         }
         this.invoiceToggleStatus(val);
       },
       async invoiceToggleStatus(val) {
-        const arr = ['taxCode', 'taxRate'];
+        const arr = ['taxCode', 'taxRate', 'smallTaxRate'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
             i.el.disabled = !val;
@@ -133,7 +137,7 @@
               if (valid) {
                 // 修改
                 if (this.updateRow?.isEdit) {
-                  const { id, code, description, name, isInvoice, taxCode, taxRate } = this.formData.data;
+                  const { id, code, description, name, isInvoice, taxCode, taxRate, smallTaxRate } = this.formData.data;
                   await this.handleUpdate({
                     params: {
                       id,
@@ -144,6 +148,7 @@
                       isInvoice,
                       taxCode,
                       taxRate,
+                      smallTaxRate,
                     },
                   });
                 } else {

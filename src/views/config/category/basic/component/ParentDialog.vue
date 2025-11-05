@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="430px"
+    width="445px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -15,7 +15,7 @@
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
       @handleClick="handleClick"
-      label-width="110px"
+      label-width="125px"
       :disabled="disabled"
     >
       <template v-slot:form-isEnergy>
@@ -77,6 +77,7 @@
           isInvoice: false,
           taxCode: '',
           taxRate: '',
+          smallTaxRate: '',
         },
         formData: {
           ref: null,
@@ -105,9 +106,11 @@
         this.form = {
           ...this.updateRow,
           taxRate: this.updateRow.taxRate && Number(this.updateRow.taxRate).toFixed(2),
+          smallTaxRate: this.updateRow.smallTaxRate && Number(this.updateRow.smallTaxRate).toFixed(2),
         };
         if (!this.form.isInvoice) {
           this.form.taxRate = '';
+          this.form.smallTaxRate = '';
         }
       }
       this.invoiceToggleStatus(this.form.isInvoice);
@@ -124,12 +127,13 @@
         if (!val) {
           this.form.taxCode = '';
           this.form.taxRate = '';
+          this.form.smallTaxRate = '';
           this.form.unit = '';
         }
         this.invoiceToggleStatus(val);
       },
       async invoiceToggleStatus(val) {
-        const arr = ['taxCode', 'taxRate'];
+        const arr = ['taxCode', 'taxRate', 'smallTaxRate'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
             i.el.disabled = !val;

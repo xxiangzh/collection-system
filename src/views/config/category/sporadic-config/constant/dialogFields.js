@@ -164,8 +164,23 @@ export const FIELD_NEW_TYPE = [
     },
   },
   {
-    label: '发票税点',
+    label: '一般纳税人税率',
     value: 'taxRate',
+    type: 'select',
+    list: 'taxRateList',
+    required: false,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
+    label: '小规模税率',
+    value: 'smallTaxRate',
     type: 'select',
     list: 'taxRateList',
     required: false,

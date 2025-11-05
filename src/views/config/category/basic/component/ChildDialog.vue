@@ -175,6 +175,7 @@
           projectName: '',
           taxCode: '',
           taxRate: '',
+          smallTaxRate: '',
           unit: '',
           isEnabled: true,
           isEnergy: true,
@@ -202,7 +203,8 @@
       this.form = deepClone({
         ...this.form,
         ...this.updateRow,
-        taxRate: `${this.updateRow.taxRate}`,
+        taxRate: this.updateRow.taxRate && Number(this.updateRow.taxRate).toFixed(2),
+        smallTaxRate: this.updateRow.smallTaxRate && Number(this.updateRow.smallTaxRate).toFixed(2),
         feeRuleId: this.updateRow.feeRuleId / 1 ? this.updateRow.feeRuleId : '',
         ladderPrice: this.updateRow.isLadderPrice ? this.updateRow.ladderPrice : [],
         ladderPriceNum: this.updateRow.isLadderPrice ? this.updateRow.ladderPriceNum : '',
@@ -212,6 +214,7 @@
       this.form.penaltyRatio = `${this.form.penaltyRatio}` ? multipliedByHundred(this.form.penaltyRatio) : undefined;
       if (!this.form.isInvoice) {
         this.form.taxRate = '';
+        this.form.smallTaxRate = '';
       }
       this.form = { ...this.form, projectId, projectName };
       this.getFeeRulesList();
@@ -342,7 +345,7 @@
         return this.formData.fieldList.find((item) => item.value === value);
       },
       async invoiceToggleStatus(val) {
-        const arr = ['isInvoice', 'taxCode', 'taxRate', 'unit'];
+        const arr = ['isInvoice', 'taxCode', 'taxRate', 'smallTaxRate', 'unit'];
         this.formData.fieldList.forEach((i) => {
           if (arr.includes(i.value)) {
             if (i.value === 'unit') {
@@ -350,7 +353,7 @@
               i.el.disabled = !val;
               i.required = false;
             } else {
-              // isInvoice taxCode taxRate 直接显示不可编辑
+              // isInvoice taxCode taxRate smallTaxRate 直接显示不可编辑
               i.el.disabled = true;
               i.required = false;
             }

@@ -170,7 +170,7 @@ export default {
       render: (h, { row }) => {
         const store = vm.$store.state.menu?.buttonData || [];
         const btnCode = store[vm.$router.currentRoute.path]?.button || [];
-        const BTN_ARR = {         
+        const BTN_ARR = {
           detail: (
             <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'detail', row)}>
               详情
@@ -191,11 +191,7 @@ export default {
             </el-button>
           ),
           invoicing: (
-            <el-button
-              type="text"
-              size="medium"
-              on-click={() => vm.$emit('action', 'invoicing', row)}
-            >
+            <el-button type="text" size="medium" on-click={() => vm.$emit('action', 'invoicing', row)}>
               查看收据
             </el-button>
           ),
@@ -238,8 +234,8 @@ export default {
               作废
             </el-button>
           ),
-        }
-        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter(i => BTN_ARR[i]));
+        };
+        const SHOW_BTN_ARR = vm.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
         return vm.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);
       },
     },
@@ -427,10 +423,17 @@ export const COLUMNS_SPORADIC_LIST = [
     },
   },
   {
-    label: '税率',
+    label: '一般纳税人税率',
     showOverflowTooltip: true,
     render: (h, { row }) => {
       return <span>{row.taxRate || '-'}</span>;
+    },
+  },
+  {
+    label: '小规模税率',
+    showOverflowTooltip: true,
+    render: (h, { row }) => {
+      return <span>{row.smallTaxRate || '-'}</span>;
     },
   },
   {

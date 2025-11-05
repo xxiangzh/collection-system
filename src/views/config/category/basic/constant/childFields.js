@@ -77,7 +77,7 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '发票税点',
+    label: '一般纳税人税率',
     value: 'taxRate',
     type: 'select',
     list: 'taxRateList',
@@ -101,10 +101,10 @@ export const FIELD_LIST = [
     },
   },
   {
-    label: '用量单位',
-    value: 'unit',
+    label: '小规模税率',
+    value: 'smallTaxRate',
     type: 'select',
-    list: 'unitList',
+    list: 'taxRateList',
     required: false,
     defaultProps: {
       label: 'label',
@@ -130,6 +130,31 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '用量单位',
+    value: 'unit',
+    type: 'select',
+    list: 'unitList',
+    required: false,
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
+    el: {
+      clearable: true,
+      disabled: true,
+    },
+  },
+  {
+    label: '是否允许托收',
+    value: 'isCollection',
+    type: 'slot',
+    className: 'form-col-start-1',
+    required: true,
+    el: {
+      clearable: true,
+    },
+  },
+  {
     label: '备注说明',
     value: 'description',
     type: 'textarea',
@@ -143,16 +168,6 @@ export const FIELD_LIST = [
       autosize: {
         minRows: 10,
       },
-    },
-  },
-  {
-    label: '是否允许托收',
-    value: 'isCollection',
-    type: 'slot',
-    className: 'form-col-start-1',
-    required: true,
-    el: {
-      clearable: true,
     },
   },
   {

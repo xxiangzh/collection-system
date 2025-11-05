@@ -109,6 +109,7 @@
               isInvoice: row.isInvoice,
               taxCode: row.taxCode,
               taxRate: row.taxRate,
+              smallTaxRate: row.smallTaxRate,
             };
             this.childDialogShow = true;
             break;
