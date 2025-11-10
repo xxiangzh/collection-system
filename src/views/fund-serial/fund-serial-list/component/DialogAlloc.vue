@@ -86,7 +86,7 @@
   import { FIELD_LIST_ALLOC } from '../constant/fields';
   import api from '../service/api';
   import { getFundsTreeList } from '../service/interactors';
-  import { deepClone } from '@/utils/util';
+  import { deepClone, arrayToTree } from '@/utils/util';
 
   export default {
     name: 'DialogAlloc',
@@ -152,7 +152,7 @@
         },
         loading: false,
         dialogShow: true,
-        listTypeInfo: { deptList: [] },
+        listTypeInfo: { deptList: [], subjectList: [] },
         calcLoading: false,
         tableLoading: false,
         checkedKeys: [],
@@ -161,7 +161,7 @@
         checkIncludeAllChildren: false,
       };
     },
-    created() {
+    async created() {
       const { userName } = this.$store.state.user.userData;
       const { id, bankTranNo, smy, oppAccountName, oppAccountNo } = this.updateRow;
       this.form = {
@@ -176,6 +176,43 @@
         remark: '',
       };
       this.getSelect();
+      if (this.updateRow.fundTranType === 'OUT') {
+        this.columns.push({
+          label: '费用类别',
+          prop: 'subjcode',
+          minWidth: 80,
+          fixed: 'right',
+          render: (h, { row, column }) => {
+            return (
+              <el-cascader
+                style="width: 100%"
+                v-model={row[column.property]}
+                filterable
+                placeholder="请选择费用类别"
+                options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode')}
+                attrs={{
+                  props: {
+                    emitPath: false,
+                    value: 'subjcode',
+                    label: 'subjname',
+                    children: 'children',
+                  },
+                }}
+                show-all-levels={false}
+                onChange={() => {
+                  row.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === row.subjcode)?.subjname;
+                }}
+              ></el-cascader>
+            );
+          },
+        });
+        this.listTypeInfo.subjectList = await this.getSelectData({
+          apiName: 'subjectList',
+          params: {},
+          keepRest: true,
+          format: false,
+        });
+      }
     },
     computed: {},
     watch: {},
@@ -320,6 +357,10 @@
                 message = `${row[this.props.label]}手续费不能大于平账金额`;
                 break;
               }
+              if (this.updateRow.fundTranType === 'OUT' && !row.subjcode) {
+                message = '请选择费用类别';
+                break;
+              }
             }
             if (message) {
               this.$message.warning(message);
@@ -346,6 +387,8 @@
                       projectId: item[this.props.value],
                       projectName: item[this.props.label],
                       tranAmount: item.tranAmount || 0,
+                      subjcode: item.subjcode,
+                      subjname: item.subjname,
                     })),
                   };
                   await api.baseApi(params, 'manual');

@@ -86,6 +86,11 @@ export const FIELD_LIST_BATCH_ALLOC = [
     },
   },
   {
+    label: '费用类别',
+    value: 'subjcode',
+    type: 'slot',
+  },
+  {
     label: '备注',
     value: 'remark',
     type: 'input',

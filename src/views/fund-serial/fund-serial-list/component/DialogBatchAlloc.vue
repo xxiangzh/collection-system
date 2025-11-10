@@ -21,7 +21,25 @@
         inline
         @handleEvent="handleEvent"
         class="input-form"
-      />
+      >
+        <template slot="form-subjcode">
+          <el-cascader
+            style="width: 100%"
+            v-model="form.subjcode"
+            filterable
+            placeholder="请选择费用类别"
+            :options="arrayToTree(listTypeInfo.subjectList, 'subjcode', 'psubjcode')"
+            :props="{
+              emitPath: false,
+              value: 'subjcode',
+              label: 'subjname',
+              children: 'children',
+            }"
+            :show-all-levels="false"
+            @change="handleEvent('subjcode')"
+          ></el-cascader>
+        </template>
+      </elm-form>
       <elm-vxe-table
         ref="table"
         border
@@ -43,10 +61,12 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { FIELD_LIST_BATCH_ALLOC } from '../constant/fields';
   import { COLUMNS_BATCH_ALLOC } from '../constant/columns';
   import Api from '../service/api';
   import { getFundsTreeList } from '../service/interactors';
+  import { arrayToTree } from '@/utils/util.js';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -117,6 +137,38 @@
             ),
           },
           {
+            label: '费用类别',
+            prop: 'subjcode',
+            width: 160,
+            fixed: 'right',
+            render: (h, { row, column }) => {
+              return row.fundTranType === 'OUT' ? (
+                <el-cascader
+                  style="width: 100%"
+                  v-model={row[column.property]}
+                  filterable
+                  placeholder="请选择费用类别"
+                  options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode')}
+                  attrs={{
+                    props: {
+                      emitPath: false,
+                      value: 'subjcode',
+                      label: 'subjname',
+                      children: 'children',
+                    },
+                  }}
+                  show-all-levels={false}
+                  onChange={() => {
+                    row.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === row.subjcode)?.subjname;
+                  }}
+                  disabled={!this.selectedRows.find((i) => i.id === row.id)}
+                ></el-cascader>
+              ) : (
+                <span></span>
+              );
+            },
+          },
+          {
             label: '备注',
             prop: 'remark',
             width: 160,
@@ -136,12 +188,22 @@
         dialogShow: true,
         listTypeInfo: {
           deptList: [],
+          subjectList: [],
         },
         calcLoading: false,
+        arrayToTree,
       };
     },
     async created() {
-      [this.listTypeInfo.deptList = []] = await Promise.all([getFundsTreeList()]);
+      [this.listTypeInfo.deptList = [], this.listTypeInfo.subjectList = []] = await Promise.all([
+        getFundsTreeList(),
+        this.getSelectData({
+          apiName: 'subjectList',
+          params: {},
+          keepRest: true,
+          format: false,
+        }),
+      ]);
       const flatDeptList = [];
       const flatItem = (arr = []) => {
         arr.forEach((item) => {
@@ -163,12 +225,13 @@
     computed: {},
     watch: {},
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       calcAmount() {
         this.$refs.table?.$refs.elmTable?.updateFooter();
       },
       handleSelectionChange(rows) {
         const willSyncList = rows.filter((item) => !this.selectedRows.find((i) => i.id === item.id));
-        this.syncList(willSyncList, ['deptId', 'remark', 'inputAmount']);
+        this.syncList(willSyncList, ['deptId', 'remark', 'inputAmount', 'subjcode']);
         this.tableData.forEach((item) => {
           if (!rows.find((i) => i.id === item.id)) {
             Object.assign(item, this.initRow(item));
@@ -185,10 +248,12 @@
           inputFee: 0,
           projectId: undefined,
           projectName: undefined,
+          subjcode: '',
+          subjname: '',
         };
       },
       syncList(list, keys = []) {
-        const { deptId, remark } = this.form;
+        const { deptId, remark, subjcode, subjname } = this.form;
         list.forEach((item) => {
           if (keys.includes('deptId')) {
             item.projectId = deptId;
@@ -199,6 +264,10 @@
           }
           if (keys.includes('inputAmount')) {
             item.inputAmount = item.notAllocAmount;
+          }
+          if (keys.includes('subjcode') && item.fundTranType === 'OUT') {
+            item.subjcode = subjcode;
+            item.subjname = subjname;
           }
         });
       },
@@ -230,6 +299,10 @@
           case 'remark':
             this.syncList(this.selectedRows, ['remark']);
             break;
+          case 'subjcode':
+            this.form.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === this.form.subjcode)?.subjname;
+            this.syncList(this.selectedRows, ['subjcode']);
+            break;
           default:
             break;
         }
@@ -258,6 +331,10 @@
                 this.$message.warning('手续费不能大于平账金额');
                 return;
               }
+              if (item.fundTranType === 'OUT' && !item.subjcode) {
+                this.$message.warning('请选择费用类别');
+                return;
+              }
             }
             this.loading = true;
             try {
@@ -270,6 +347,8 @@
                   reTranAmount: i.notAllocAmount,
                   remark: i.remark,
                   tranAmount: i.inputAmount,
+                  subjcode: i.subjcode,
+                  subjname: i.subjname,
                 })),
               };
               await Api.baseApi(params, 'manualBatch');

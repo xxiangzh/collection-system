@@ -261,6 +261,12 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
+    label: '费用类别',
+    minWidth: 120,
+    prop: 'subjname',
+    showOverflowTooltip: true,
+  },
+  {
     label: '平账人',
     minWidth: 100,
     prop: 'allocBy',
