@@ -70,6 +70,12 @@
             showOverflowTooltip: true,
           },
           {
+            label: '费用类别',
+            minWidth: 120,
+            prop: 'subjname',
+            showOverflowTooltip: true,
+          },
+          {
             label: '交易类型',
             minWidth: 100,
             prop: 'fundTranTypeText',

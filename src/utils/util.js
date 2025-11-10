@@ -587,3 +587,21 @@ export function prefixUrlsObj(target, prefix) {
   }
   return target;
 }
+
+export function arrayToTree(items, idKey = 'id', parentIdKey = 'parentId') {
+  const lookup = {};
+  const roots = [];
+  items.forEach((item) => {
+    lookup[item[idKey]] = { ...item };
+  });
+  items.forEach((item) => {
+    const parentId = item[parentIdKey];
+    if (parentId in lookup) {
+      lookup[parentId].children = lookup[parentId].children || [];
+      lookup[parentId].children.push(lookup[item[idKey]]);
+    } else {
+      roots.push(lookup[item[idKey]]);
+    }
+  });
+  return roots;
+}

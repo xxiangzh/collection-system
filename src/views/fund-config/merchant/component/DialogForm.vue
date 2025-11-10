@@ -4,7 +4,7 @@
     class="normal-dialog"
     lock-scroll
     :visible.sync="dialogVisible"
-    width="820px"
+    width="1000px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -34,6 +34,7 @@
   import { mapActions } from 'vuex';
   import Api from '@/views/fund-serial/fund-serial-list/service/api';
   import { getFundsTreeList } from '@/views/fund-serial/fund-serial-list/service/interactors';
+  import { arrayToTree } from '@/utils/util.js';
 
   export default {
     name: 'DialogForm',
@@ -61,6 +62,7 @@
             { label: '收入', value: 'IN' },
             { label: '支出', value: 'OUT' },
           ],
+          subjectList: [],
         },
         formData: {
           ref: null,
@@ -114,6 +116,7 @@
           rules: {
             fundTranType: [{ required: true, message: '请选择交易类型' }],
             oppAccountName: [{ required: true, message: '请输入对方账户名称' }],
+            subjcode: [{ required: true, message: '请选择费用类别' }],
           },
           columns: [
             {
@@ -122,7 +125,16 @@
               render: (h, { $index, row, column }) => {
                 return (
                   <el-form-item prop={`data.${$index}.${column.property}`} rules={this.tableForm.rules[column.property]}>
-                    <el-select style="width: 100%" v-model={row[column.property]} filterable placeholder="请选择交易类型">
+                    <el-select
+                      style="width: 100%"
+                      v-model={row[column.property]}
+                      filterable
+                      placeholder="请选择交易类型"
+                      onChange={() => {
+                        this.$set(row, 'subjcode', '');
+                        this.$set(row, 'subjname', '');
+                      }}
+                    >
                       {this.listTypeInfo.fundTranTypeList.map((item) => (
                         <el-option label={item.label} value={item.value} />
                       ))}
@@ -170,6 +182,45 @@
               },
             },
             {
+              label: '费用类别',
+              prop: 'subjcode',
+              render: (h, { $index, row, column }) => {
+                return row.fundTranType === 'OUT' ? (
+                  <el-form-item prop={`data.${$index}.${column.property}`} rules={this.tableForm.rules[column.property]}>
+                    <el-cascader
+                      style="width: 100%"
+                      v-model={row[column.property]}
+                      filterable
+                      placeholder="请选择费用类别"
+                      options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode')}
+                      attrs={{
+                        props: {
+                          emitPath: false,
+                          value: 'subjcode',
+                          label: 'subjname',
+                          children: 'children',
+                        },
+                      }}
+                      show-all-levels={false}
+                      onChange={() => {
+                        row.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === row.subjcode)?.subjname;
+                      }}
+                    ></el-cascader>
+                  </el-form-item>
+                ) : (
+                  <span></span>
+                );
+              },
+              renderHeader: () => {
+                return (
+                  <div>
+                    <span style="color: red">* </span>
+                    <span>费用类别</span>
+                  </div>
+                );
+              },
+            },
+            {
               label: '操作',
               prop: 'handle',
               width: 80,
@@ -200,10 +251,19 @@
         },
       };
     },
+    async created() {
+      this.listTypeInfo.subjectList = await this.getSelectData({
+        apiName: 'subjectList',
+        params: {},
+        keepRest: true,
+        format: false,
+      });
+    },
     async mounted() {
       this.init();
     },
     methods: {
+      ...mapActions('selects', ['getSelectData']),
       ...mapActions('saves', {
         handleSave: 'saveData',
       }),
@@ -213,9 +273,10 @@
       async init() {
         this.formData.fieldList.projectId.el.disabled = !!this.updateRow;
         if (this.updateRow) {
-          const { id, projectId, projectName, accountNo, fundTranType, oppAccountName, oppAccountNo } = this.updateRow;
+          const { id, projectId, projectName, accountNo, fundTranType, oppAccountName, oppAccountNo, subjcode, subjname } =
+            this.updateRow;
           this.formData.data = { id, projectId, projectName, accountNo };
-          this.tableForm.data = [{ fundTranType, oppAccountName, oppAccountNo }];
+          this.tableForm.data = [{ fundTranType, oppAccountName, oppAccountNo, subjcode, subjname }];
           this.listTypeInfo.deptList = [{ id: projectId, name: projectName }];
           await this.handleEvent('deptChange', projectId);
         } else {

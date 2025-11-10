@@ -551,6 +551,14 @@ const sApi = {
       data,
     });
   },
+  // 费用类别列表（科目列表）
+  subjectList(data) {
+    return request({
+      url: `${base}/api/open/subjectList`,
+      method: 'post',
+      data,
+    });
+  },
 };
 
 // 不管请求参数强制缓存
