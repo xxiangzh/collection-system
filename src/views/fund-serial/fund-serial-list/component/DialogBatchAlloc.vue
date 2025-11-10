@@ -28,7 +28,7 @@
             v-model="form.subjcode"
             filterable
             placeholder="请选择费用类别"
-            :options="arrayToTree(listTypeInfo.subjectList, 'subjcode', 'psubjcode')"
+            :options="arrayToTree(listTypeInfo.subjectList, 'subjcode', 'psubjcode').filter((item) => item.subjcode === '2')"
             :props="{
               emitPath: false,
               value: 'subjcode',
@@ -148,7 +148,9 @@
                   v-model={row[column.property]}
                   filterable
                   placeholder="请选择费用类别"
-                  options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode')}
+                  options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').filter(
+                    (item) => item.subjcode === '2'
+                  )}
                   attrs={{
                     props: {
                       emitPath: false,
