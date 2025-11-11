@@ -2,7 +2,9 @@
   <div class="table" v-loading="isLoading">
     <div class="sub-descript">
       <svg-icon name="warning"></svg-icon>
-      交易金额: <span>{{ statistData.tranAmount }}</span> ，已平账金额: <span>{{ statistData.allocAmount }}</span> ，未平账金额:
+      交易合计金额: <span>{{ statistData.tranAmount }}</span> ，收入交易金额:
+      <span>{{ statistData.inTranAmount }}</span> ，支出交易金额: <span>{{ statistData.outTranAmount }}</span> ，已平账金额:
+      <span>{{ statistData.allocAmount }}</span> ，未平账金额:
       <span>{{ statistData.notAllocAmount }}</span>
     </div>
     <elm-vxe-table
