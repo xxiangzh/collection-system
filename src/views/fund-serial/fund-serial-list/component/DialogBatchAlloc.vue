@@ -28,11 +28,11 @@
             v-model="form.subjcode"
             filterable
             placeholder="请选择费用类别"
-            :options="arrayToTree(listTypeInfo.subjectList, 'subjcode', 'psubjcode').filter((item) => item.subjcode === '2')"
+            :options="subjectList"
             :props="{
               emitPath: false,
               value: 'subjcode',
-              label: 'subjname',
+              label: 'label',
               children: 'children',
             }"
             :show-all-levels="false"
@@ -148,14 +148,12 @@
                   v-model={row[column.property]}
                   filterable
                   placeholder="请选择费用类别"
-                  options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').filter(
-                    (item) => item.subjcode === '2'
-                  )}
+                  options={this.subjectList}
                   attrs={{
                     props: {
                       emitPath: false,
                       value: 'subjcode',
-                      label: 'subjname',
+                      label: 'label',
                       children: 'children',
                     },
                   }}
@@ -193,7 +191,6 @@
           subjectList: [],
         },
         calcLoading: false,
-        arrayToTree,
       };
     },
     async created() {
@@ -224,7 +221,14 @@
         });
       });
     },
-    computed: {},
+    computed: {
+      subjectList() {
+        return (
+          arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find((item) => item.subjcode === '2')?.children ??
+          []
+        );
+      },
+    },
     watch: {},
     methods: {
       ...mapActions('selects', ['getSelectData']),

@@ -552,12 +552,16 @@ const sApi = {
     });
   },
   // 费用类别列表（科目列表）
-  subjectList(data) {
-    return request({
+  async subjectList(data) {
+    const res = await request({
       url: `${base}/api/open/subjectList`,
       method: 'post',
       data,
     });
+    res?.data?.forEach((item) => {
+      item.label = `${item.subjname}(${item.subjcode})`;
+    });
+    return res;
   },
 };
 

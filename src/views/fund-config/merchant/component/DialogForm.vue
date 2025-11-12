@@ -192,14 +192,15 @@
                       v-model={row[column.property]}
                       filterable
                       placeholder="请选择费用类别"
-                      options={arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').filter(
-                        (item) => item.subjcode === '2'
-                      )}
+                      options={
+                        arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find((item) => item.subjcode === '2')
+                          ?.children ?? []
+                      }
                       attrs={{
                         props: {
                           emitPath: false,
                           value: 'subjcode',
-                          label: 'subjname',
+                          label: 'label',
                           children: 'children',
                         },
                       }}
