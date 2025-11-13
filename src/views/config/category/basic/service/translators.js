@@ -20,6 +20,7 @@ export function formTranslators(form) {
     delete newForm.price;
   }
   newForm.taxRate = newForm.taxRate || 0;
+  newForm.smallTaxRate = newForm.smallTaxRate || 0;
   return newForm;
 }
 
@@ -35,8 +36,8 @@ export function childTableTranslators(data, parentData, resolve) {
     ladderPrice: i.ladderPrice ? JSON.parse(i.ladderPrice) : [],
     ladderPriceNum: i.ladderPrice
       ? JSON.parse(i.ladderPrice)
-          .map((j) => j.price)
-          .join(',')
+        .map((j) => j.price)
+        .join(',')
       : '',
     resolve,
     ...parentData,

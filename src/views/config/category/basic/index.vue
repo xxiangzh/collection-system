@@ -101,7 +101,16 @@
             this.deleteData({ id: row.id, text: '您确定是否删除该收费类别?' });
             break;
           case 'createChild':
-            this.childRow = { categoryId: row.id, categoryName: row.name, resolve: row.resolve, orderBuzCode: row.orderBuzCode };
+            this.childRow = {
+              categoryId: row.id,
+              categoryName: row.name,
+              resolve: row.resolve,
+              orderBuzCode: row.orderBuzCode,
+              isInvoice: row.isInvoice,
+              taxCode: row.taxCode,
+              taxRate: row.taxRate,
+              smallTaxRate: row.smallTaxRate,
+            };
             this.childDialogShow = true;
             break;
           case 'childEdit':

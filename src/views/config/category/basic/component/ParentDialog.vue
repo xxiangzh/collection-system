@@ -4,7 +4,7 @@
     lock-scroll
     class="normal-dialog"
     :visible.sync="dialogVisible"
-    width="430px"
+    width="445px"
     @close="handleClick('cancel')"
   >
     <elm-form
@@ -15,13 +15,23 @@
       :list-type-info="listTypeInfo"
       :btnList="formData.btnList"
       @handleClick="handleClick"
-      label-width="110px"
+      label-width="125px"
       :disabled="disabled"
     >
       <template v-slot:form-isEnergy>
         <el-radio v-for="(i, index) in listTypeInfo.orList" :key="index" v-model="form.isEnergy" :label="i.value">{{
           i.label
         }}</el-radio>
+      </template>
+      <template v-slot:form-isInvoice>
+        <el-radio
+          v-for="(i, index) in listTypeInfo.orList"
+          :key="index"
+          v-model="form.isInvoice"
+          :label="i.value"
+          @change="handleChange"
+          >{{ i.label }}</el-radio
+        >
       </template>
     </elm-form>
   </el-dialog>
@@ -57,11 +67,17 @@
           feesRulesList: [],
           orList: OR,
           feeCategoriesTypeList: [],
+          taxRateList: [],
+          taxCodeList: [],
         },
         form: {
           isEnergy: false,
           name: '',
           orderBuzCode: '01',
+          isInvoice: false,
+          taxCode: '',
+          taxRate: '',
+          smallTaxRate: '',
         },
         formData: {
           ref: null,
@@ -77,14 +93,27 @@
       } else {
         this.formData.btnList = BTN_LIST;
       }
-      this.listTypeInfo.feeCategoriesTypeList = await useDictionary('CHBZTP');
+      const [taxRateList, taxCodeList, feeCategoriesTypeList] = await Promise.all([
+        useDictionary('TAXPOINT'),
+        useDictionary('TAXCODE'),
+        useDictionary('CHBZTP'),
+      ]);
+      this.listTypeInfo.taxCodeList = Object.values(taxCodeList).map((i) => ({ ...i, label: `${i.label}(${i.value})` }));
+      this.listTypeInfo = { ...this.listTypeInfo, taxRateList, feeCategoriesTypeList };
     },
     mounted() {
       if (this.updateRow?.isEdit) {
         this.form = {
           ...this.updateRow,
+          taxRate: this.updateRow.taxRate && Number(this.updateRow.taxRate).toFixed(2),
+          smallTaxRate: this.updateRow.smallTaxRate && Number(this.updateRow.smallTaxRate).toFixed(2),
         };
+        if (!this.form.isInvoice) {
+          this.form.taxRate = '';
+          this.form.smallTaxRate = '';
+        }
       }
+      this.invoiceToggleStatus(this.form.isInvoice);
     },
     methods: {
       ...mapActions('saves', {
@@ -93,6 +122,28 @@
       ...mapActions('updates', {
         handleUpdate: 'updateData',
       }),
+      // 切换是否开具发票
+      handleChange(val) {
+        if (!val) {
+          this.form.taxCode = '';
+          this.form.taxRate = '';
+          this.form.smallTaxRate = '';
+          this.form.unit = '';
+        }
+        this.invoiceToggleStatus(val);
+      },
+      async invoiceToggleStatus(val) {
+        const arr = ['taxCode', 'taxRate', 'smallTaxRate'];
+        this.formData.fieldList.forEach((i) => {
+          if (arr.includes(i.value)) {
+            i.el.disabled = !val;
+            i.required = val;
+          }
+        });
+        this.$nextTick(() => {
+          this.formData.ref.clearValidate();
+        });
+      },
       // 处理表单点击事件
       handleClick(evName) {
         switch (evName) {
