@@ -22,13 +22,13 @@
         @handleEvent="handleEvent"
         class="input-form"
       >
-        <template slot="form-subjcode">
+        <template slot="form-outSubjcode">
           <el-cascader
             style="width: 100%"
-            v-model="form.subjcode"
+            v-model="form.outSubjcode"
             filterable
-            placeholder="请选择费用类别"
-            :options="subjectList"
+            placeholder="请选择支出费用类别"
+            :options="outSubjectList"
             :props="{
               emitPath: false,
               value: 'subjcode',
@@ -36,7 +36,24 @@
               children: 'children',
             }"
             :show-all-levels="false"
-            @change="handleEvent('subjcode')"
+            @change="handleEvent('outSubjcode')"
+          ></el-cascader>
+        </template>
+        <template slot="form-inSubjcode">
+          <el-cascader
+            style="width: 100%"
+            v-model="form.inSubjcode"
+            filterable
+            placeholder="请选择收入费用类别"
+            :options="inSubjectList"
+            :props="{
+              emitPath: false,
+              value: 'subjcode',
+              label: 'label',
+              children: 'children',
+            }"
+            :show-all-levels="false"
+            @change="handleEvent('inSubjcode')"
           ></el-cascader>
         </template>
       </elm-form>
@@ -142,13 +159,13 @@
             width: 160,
             fixed: 'right',
             render: (h, { row, column }) => {
-              return row.fundTranType === 'OUT' ? (
+              return (
                 <el-cascader
                   style="width: 100%"
                   v-model={row[column.property]}
                   filterable
                   placeholder="请选择费用类别"
-                  options={this.subjectList}
+                  options={row.fundTranType === 'OUT' ? this.outSubjectList : this.inSubjectList}
                   attrs={{
                     props: {
                       emitPath: false,
@@ -163,8 +180,6 @@
                   }}
                   disabled={!this.selectedRows.find((i) => i.id === row.id)}
                 ></el-cascader>
-              ) : (
-                <span></span>
               );
             },
           },
@@ -222,9 +237,15 @@
       });
     },
     computed: {
-      subjectList() {
+      outSubjectList() {
         return (
           arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find((item) => item.subjcode === '2')?.children ??
+          []
+        );
+      },
+      inSubjectList() {
+        return (
+          arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find((item) => item.subjcode === '1')?.children ??
           []
         );
       },
@@ -237,7 +258,7 @@
       },
       handleSelectionChange(rows) {
         const willSyncList = rows.filter((item) => !this.selectedRows.find((i) => i.id === item.id));
-        this.syncList(willSyncList, ['deptId', 'remark', 'inputAmount', 'subjcode']);
+        this.syncList(willSyncList, ['deptId', 'remark', 'inputAmount', 'outSubjcode', 'inSubjcode']);
         this.tableData.forEach((item) => {
           if (!rows.find((i) => i.id === item.id)) {
             Object.assign(item, this.initRow(item));
@@ -259,7 +280,7 @@
         };
       },
       syncList(list, keys = []) {
-        const { deptId, remark, subjcode, subjname } = this.form;
+        const { deptId, remark, outSubjcode, outSubjname, inSubjcode, inSubjname } = this.form;
         list.forEach((item) => {
           if (keys.includes('deptId')) {
             item.projectId = deptId;
@@ -271,9 +292,13 @@
           if (keys.includes('inputAmount')) {
             item.inputAmount = item.notAllocAmount;
           }
-          if (keys.includes('subjcode') && item.fundTranType === 'OUT') {
-            item.subjcode = subjcode;
-            item.subjname = subjname;
+          if (keys.includes('outSubjcode') && item.fundTranType === 'OUT') {
+            item.subjcode = outSubjcode;
+            item.subjname = outSubjname;
+          }
+          if (keys.includes('inSubjcode') && item.fundTranType === 'IN') {
+            item.subjcode = inSubjcode;
+            item.subjname = inSubjname;
           }
         });
       },
@@ -305,9 +330,15 @@
           case 'remark':
             this.syncList(this.selectedRows, ['remark']);
             break;
-          case 'subjcode':
-            this.form.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === this.form.subjcode)?.subjname;
-            this.syncList(this.selectedRows, ['subjcode']);
+          case 'outSubjcode':
+            this.form.outSubjname = this.listTypeInfo.subjectList.find(
+              (item) => item.subjcode === this.form.outSubjcode
+            )?.subjname;
+            this.syncList(this.selectedRows, ['outSubjcode']);
+            break;
+          case 'inSubjcode':
+            this.form.inSubjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === this.form.inSubjcode)?.subjname;
+            this.syncList(this.selectedRows, ['inSubjcode']);
             break;
           default:
             break;
@@ -338,7 +369,7 @@
                 return;
               }
               if (item.fundTranType === 'OUT' && !item.subjcode) {
-                this.$message.warning('请选择费用类别');
+                this.$message.warning('支出类型请选择费用类别');
                 return;
               }
             }
