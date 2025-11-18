@@ -308,7 +308,7 @@
         const { data } = deptId
           ? await Api.baseApi(
               {
-                deptIds: [deptId],
+                projectIds: [deptId],
               },
               'bankInfoList'
             )
