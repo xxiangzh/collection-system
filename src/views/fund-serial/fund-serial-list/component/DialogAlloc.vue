@@ -141,6 +141,39 @@
               ></el-input>
             ),
           },
+          {
+            label: '费用类别',
+            prop: 'subjcode',
+            minWidth: 80,
+            fixed: 'right',
+            render: (h, { row, column }) => {
+              return (
+                <el-cascader
+                  style="width: 100%"
+                  v-model={row[column.property]}
+                  filterable
+                  placeholder="请选择费用类别"
+                  options={
+                    arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find(
+                      (item) => item.subjcode === (this.updateRow.fundTranType === 'OUT' ? '2' : '1')
+                    )?.children ?? []
+                  }
+                  attrs={{
+                    props: {
+                      emitPath: false,
+                      value: 'subjcode',
+                      label: 'label',
+                      children: 'children',
+                    },
+                  }}
+                  show-all-levels={false}
+                  onChange={() => {
+                    row.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === row.subjcode)?.subjname;
+                  }}
+                ></el-cascader>
+              );
+            },
+          },
         ],
         tableData: [],
         selectedRows: [],
@@ -176,46 +209,12 @@
         remark: '',
       };
       this.getSelect();
-      if (this.updateRow.fundTranType === 'OUT') {
-        this.columns.push({
-          label: '费用类别',
-          prop: 'subjcode',
-          minWidth: 80,
-          fixed: 'right',
-          render: (h, { row, column }) => {
-            return (
-              <el-cascader
-                style="width: 100%"
-                v-model={row[column.property]}
-                filterable
-                placeholder="请选择费用类别"
-                options={
-                  arrayToTree(this.listTypeInfo.subjectList, 'subjcode', 'psubjcode').find((item) => item.subjcode === '2')
-                    ?.children ?? []
-                }
-                attrs={{
-                  props: {
-                    emitPath: false,
-                    value: 'subjcode',
-                    label: 'label',
-                    children: 'children',
-                  },
-                }}
-                show-all-levels={false}
-                onChange={() => {
-                  row.subjname = this.listTypeInfo.subjectList.find((item) => item.subjcode === row.subjcode)?.subjname;
-                }}
-              ></el-cascader>
-            );
-          },
-        });
-        this.listTypeInfo.subjectList = await this.getSelectData({
-          apiName: 'subjectList',
-          params: {},
-          keepRest: true,
-          format: false,
-        });
-      }
+      this.listTypeInfo.subjectList = await this.getSelectData({
+        apiName: 'subjectList',
+        params: {},
+        keepRest: true,
+        format: false,
+      });
     },
     computed: {},
     watch: {},
