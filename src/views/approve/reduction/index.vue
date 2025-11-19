@@ -61,11 +61,18 @@
               this.$message.warning('请选择需要操作的数据');
               return;
             }
+            const idList = this.selectedRows.map((row) => row.id);
+            await Api.baseApi(
+              {
+                idList,
+              },
+              'flowApprovalVerify'
+            );
             this.dialogCheckData = {
               show: true,
               isBatchApprove: true,
               data: {
-                selectedRows: this.selectedRows,
+                idList,
               },
               success: () => {
                 setTimeout(() => {

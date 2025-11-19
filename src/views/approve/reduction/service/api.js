@@ -9,6 +9,7 @@ const urls = {
   flowApproval: 'flw/reduceSerial/flowApproval',
   oppApproval: 'flw/reduceSerial/oppApproval',
   refreshArrearsFlag: 'flw/reduceSerial/refreshArrearsFlag',
+  flowApprovalVerify: 'flw/reduceSerial/flowApprovalVerify',
 };
 
 export default {
