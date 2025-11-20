@@ -57,19 +57,22 @@
             });
             break;
           case 'examineBatch':
-            if (params.approvalStatus !== 'WAIT' && params.approvalStatus !== 'ING') {
-              this.$message.warning('请先选择审批状态为待审批或审批中');
-              return;
-            }
             if (!this.selectedRows.length) {
               this.$message.warning('请选择需要操作的数据');
               return;
             }
+            const idList = this.selectedRows.map((row) => row.id);
+            await Api.baseApi(
+              {
+                idList,
+              },
+              'flowApprovalVerify'
+            );
             this.dialogCheckData = {
               show: true,
               isBatchApprove: true,
               data: {
-                selectedRows: this.selectedRows,
+                idList,
               },
               success: () => {
                 setTimeout(() => {
@@ -80,14 +83,10 @@
             };
             break;
           case 'reExamineBatch':
-            if (!params.updateTime) {
-              this.$message.warning('请先选择审批更新时间');
-              return;
-            }
-            if (params.approvalStatus !== 'PASS') {
-              this.$message.warning('请先选择审批状态为审批通过');
-              return;
-            }
+            // if (!params.updateTime) {
+            //   this.$message.warning('请先选择审批更新时间');
+            //   return;
+            // }
             if (!this.selectedRows.length) {
               this.$message.warning('请选择需要操作的数据');
               return;

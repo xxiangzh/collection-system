@@ -48,8 +48,8 @@
           {
             type: 'selection',
             width: 40,
+            fixed: 'left',
             reserveSelection: true,
-            selectable: (row) => !!row.isCanApproval || row.approvalStatus === 'PASS',
           },
           {
             label: '申请编号',

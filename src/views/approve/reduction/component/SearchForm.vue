@@ -45,7 +45,8 @@
 <script>
   import { mapActions } from 'vuex';
   import { useProject } from '@/hooks/event/useProject';
-  import { approveStatusList } from '../constant/enums.js';
+  import { approveStatusList, myStatusList } from '../constant/enums.js';
+  import { OR } from '@/enums/commonEnum';
 
   export default {
     name: 'SearchForm',
@@ -53,7 +54,9 @@
       return {
         listTypeInfo: {
           approveList: approveStatusList,
+          myStatusList,
           buildingsList: [],
+          orList: OR,
         },
         formData: {
           ref: null,
@@ -81,7 +84,6 @@
               label: '计费对象',
               value: 'chargeObjectName',
               type: 'input',
-              hidden: true,
               el: {
                 clearable: true,
                 placeholder: '请输入楼栋/房号/公区',
@@ -102,16 +104,55 @@
               },
             },
             {
+              label: '单据状态',
+              value: 'myStatus',
+              type: 'select',
+              list: 'myStatusList',
+              hidden: true,
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+            },
+            {
               label: '基本费减免比例(%)',
               value: 'reduceBaseRatio',
               type: 'slot',
               slotName: 'form-reduceBaseRatio',
+              hidden: true,
             },
             {
               label: '违约金减免比例(%)',
               value: 'reducePenalRatio',
               type: 'slot',
               slotName: 'form-reducePenalRatio',
+              hidden: true,
+            },
+            {
+              label: '是否欠费',
+              value: 'arrearsFlag',
+              type: 'select',
+              list: 'orList',
+              defaultProps: {
+                label: 'label',
+                value: 'value',
+              },
+              el: {
+                clearable: true,
+              },
+              hidden: true,
+            },
+            {
+              label: '申请人',
+              value: 'createBy',
+              type: 'input',
+              el: {
+                clearable: true,
+              },
+              hidden: true,
             },
             {
               label: '申请时间',
@@ -124,6 +165,7 @@
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
                 'default-time': ['00:00:00', '23:59:59'],
               },
+              hidden: true,
             },
             {
               label: '审批更新时间',
@@ -136,6 +178,7 @@
                 valueFormat: 'yyyy-MM-dd HH:mm:ss',
                 'default-time': ['00:00:00', '23:59:59'],
               },
+              hidden: true,
             },
           ],
         },
@@ -199,18 +242,26 @@
 
         switch (type) {
           case 'min':
-            const max = endValue != null ? endValue : 100;
-            if (this.Big(startValue || 0).gt(max)) {
-              this.reduceRatioObj[startProp] = max;
+            if (startValue) {
+              const max = endValue ? endValue : 100;
+              if (this.Big(startValue).gt(max)) {
+                this.reduceRatioObj[startProp] = max;
+              }
+              this.formData.data[startProp] = (this.reduceRatioObj[startProp] * 0.01).toFixed(4);
+            } else {
+              this.formData.data[startProp] = undefined;
             }
-            this.formData.data[startProp] = (this.reduceRatioObj[startProp] * 0.01).toFixed(4);
             break;
           case 'max':
-            const min = startValue != null ? startValue : 0;
-            if (this.Big(endValue || 0).lt(min)) {
-              this.reduceRatioObj[endProp] = min;
+            if (endValue) {
+              const min = startValue ? startValue : 0;
+              if (this.Big(endValue).lt(min)) {
+                this.reduceRatioObj[endProp] = min;
+              }
+              this.formData.data[endProp] = (this.reduceRatioObj[endProp] * 0.01).toFixed(4);
+            } else {
+              this.formData.data[endProp] = undefined;
             }
-            this.formData.data[endProp] = (this.reduceRatioObj[endProp] * 0.01).toFixed(4);
             break;
           default:
             break;
