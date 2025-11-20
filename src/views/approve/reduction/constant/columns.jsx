@@ -38,6 +38,12 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
+    label: '待预收金额',
+    prop: 'advanceAmount',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
     label: '基本费欠费金额',
     prop: 'feeBaseAmount',
     minWidth: 120,
