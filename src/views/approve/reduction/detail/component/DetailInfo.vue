@@ -100,6 +100,7 @@
           { label: '计费对象', prop: 'chargeObjectName' },
           { label: '审批状态', prop: 'approvalStatus' },
           { label: '欠费合计金额', prop: 'feeTotalAmount' },
+          { label: '待预收金额', prop: 'advanceAmount' },
           { label: '本金欠费金额', prop: 'feeBaseAmount' },
           { label: '违约金欠费金额', prop: 'feePenalAmount' },
           { label: '减免合计金额', prop: 'reduceTotalAmount' },
