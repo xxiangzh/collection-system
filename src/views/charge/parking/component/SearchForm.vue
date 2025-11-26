@@ -125,6 +125,15 @@
                 clearable: true,
               },
             },
+            {
+              label: '支付单号',
+              value: 'serialNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
             // {
             //   label: '客户状态',
             //   value: 'customerStatus',
