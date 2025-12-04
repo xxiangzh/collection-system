@@ -127,6 +127,37 @@
             this.$message.success('查询完成');
             this.getTableData();
             break;
+          case 'cancel':
+            await this.$confirm('请确认是否驳回审批？', '提示', {
+              confirmButtonText: '确认',
+              cancelButtonText: '取消',
+              customClass: 'danger-msg small-btn',
+              center: true,
+            });
+            const loading = this.$loading({
+              lock: true,
+              text: '处理中，请稍等',
+              background: 'rgba(0, 0, 0, 0.5)',
+              fullscreen: true,
+            });
+            try {
+              await Api.baseApi(
+                {
+                  approvalIdeas: '',
+                  approvalStatus: 'REJECTED',
+                  idList: [value.id],
+                },
+                'flowApproval'
+              );
+              setTimeout(() => {
+                this.$message.success('操作成功');
+                this.getTableData();
+                loading.close();
+              }, 1000);
+            } catch (error) {
+              loading.close();
+            }
+            break;
           default:
             break;
         }

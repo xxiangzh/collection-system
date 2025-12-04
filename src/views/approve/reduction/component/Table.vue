@@ -67,13 +67,22 @@
           ...COLUMNS,
           {
             label: '操作',
-            minWidth: '80px',
+            minWidth: '150px',
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
                 detail: (
                   <el-button type="text" on-click={() => this.$emit('action', 'detail', row)}>
                     查看详情
+                  </el-button>
+                ),
+                cancel: (
+                  <el-button
+                    type="text"
+                    on-click={() => this.$emit('action', 'cancel', row)}
+                    disabled={row.approvalStatus !== 'ING'}
+                  >
+                    驳回审批
                   </el-button>
                 ),
               };
