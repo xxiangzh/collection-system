@@ -22,6 +22,7 @@ const urls = {
   relationManage: 'fee/product/relation/manage/withIndependentTime',
   multiCancel: 'fee/product/relation/mapper/cancel',
   errorUpdateStatus: 'receivable/error/update/status',
+  moveProductCateBatch: 'fee/product/moveProductCateBatch',
 };
 
 export default {

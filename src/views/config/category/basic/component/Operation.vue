@@ -13,6 +13,14 @@
           },
         },
         {
+          name: '收费类别管理',
+          type: 'primary',
+          permission: 'MANAGE',
+          click: () => {
+            handleAction('manage');
+          },
+        },
+        {
           name: '导出当前项目',
           permission: 'EXPORT',
           group: 'export',

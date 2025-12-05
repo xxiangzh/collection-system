@@ -89,7 +89,7 @@
             (acc, cur) => acc.plus({ detail: 30, link: 30, editStartTime: 90, linkMeter: 60 }[cur] || 0),
             this.Big((SHOW_BTN_ARR.length + 1) * 10)
           ).toNumber();
-          console.log(optColumn.width, 'optColumn.width', SHOW_BTN_ARR);
+          // console.log(optColumn.width, 'optColumn.width', SHOW_BTN_ARR);
           return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR, 3);
         },
       };

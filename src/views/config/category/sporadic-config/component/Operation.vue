@@ -12,6 +12,14 @@
             handleAction('create-category');
           },
         },
+        {
+          name: '收费类别管理',
+          type: 'primary',
+          permission: 'MANAGE',
+          click: () => {
+            handleAction('manage');
+          },
+        },
       ]"
     >
     </elm-buttons>

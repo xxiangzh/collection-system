@@ -20,6 +20,7 @@
       @save="updateFeesCategoriesList"
     ></dialog-modify>
     <dialog-new-type v-if="newDialogShow" v-model="newDialogShow" :update-row="rowData"></dialog-new-type>
+    <DialogManage v-if="dialogManageShow" v-model="dialogManageShow" isOdd />
   </div>
 </template>
 
@@ -32,6 +33,7 @@
   import DialogModify from './component/DialogModify.vue';
   import DialogNewType from './component/DialogNewType.vue';
   import { deleteChildRow } from './service/interactors.js';
+  import DialogManage from '../basic/component/DialogManage.vue';
 
   export default {
     components: {
@@ -40,12 +42,14 @@
       DialogModify,
       DialogNewType,
       pageOperation,
+      DialogManage,
     },
     data() {
       return {
         modifyDialogShow: false,
         newDialogShow: false,
         rowData: null,
+        dialogManageShow: false,
       };
     },
     methods: {
@@ -91,6 +95,9 @@
           case 'childDelete':
             await deleteChildRow(row);
             // await this.$store.dispatch(`table/getTableData`);
+            break;
+          case 'manage':
+            this.dialogManageShow = true;
             break;
           default:
             break;

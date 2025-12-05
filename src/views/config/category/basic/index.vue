@@ -15,6 +15,7 @@
     <link-dialog v-if="linkDialogShow" v-model="linkDialogShow" :update-row="childRow"></link-dialog>
     <DialogPrice v-if="dialogPriceShow" v-model="dialogPriceShow" :update-row="dialogPriceData" />
     <DialogLinkData v-if="dialogLinkData.show" v-model="dialogLinkData.show" :dialogData="dialogLinkData" />
+    <DialogManage v-if="dialogManageShow" v-model="dialogManageShow" />
   </div>
 </template>
 
@@ -30,6 +31,7 @@
   import DialogLinkData from './component/DialogLinkData.vue';
   import { deleteChildRow } from './service/interactors.js';
   import { childTableTranslators } from './service/translators.js';
+  import DialogManage from './component/DialogManage.vue';
 
   export default {
     components: {
@@ -41,6 +43,7 @@
       pageOperation,
       DialogPrice,
       DialogLinkData,
+      DialogManage,
     },
     data() {
       const dialogOBJ = {};
@@ -60,6 +63,7 @@
         parentRow: null,
         childRow: null,
         dialogPriceData: null,
+        dialogManageShow: false,
       };
     },
     async mounted() {
@@ -143,6 +147,9 @@
             break;
           case 'updateFeesCategoriesList':
             this.updateFeesCategoriesList();
+            break;
+          case 'manage':
+            this.dialogManageShow = true;
             break;
           default:
             break;
