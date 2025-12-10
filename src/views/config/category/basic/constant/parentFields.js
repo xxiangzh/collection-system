@@ -109,6 +109,18 @@ export const FIELD_LIST = [
     },
   },
   {
+    label: '备注',
+    value: 'description',
+    type: 'textarea',
+    el: {
+      type: 'textarea',
+      rows: 4,
+      clearable: true,
+      // maxlength: 50,
+      // showWordLimit: true,
+    },
+  },
+  {
     type: 'button',
     className: 'form-item--btns dialog-form-save-cancel',
   },
