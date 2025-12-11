@@ -275,44 +275,42 @@
       }),
       async init() {
         this.formData.fieldList.projectId.el.disabled = !!this.updateRow;
+
+        this.listTypeInfo.deptList = await getFundsTreeList();
+        const flatDeptList = [];
+        const flatItem = (arr = []) => {
+          arr.forEach((item) => {
+            flatDeptList.push(item);
+            flatItem(item.children);
+          });
+        };
+        flatItem(this.listTypeInfo.deptList);
+        this.listTypeInfo.flatDeptList = flatDeptList;
+
         if (this.updateRow) {
           const { id, projectId, projectName, accountNo, fundTranType, oppAccountName, oppAccountNo, subjcode, subjname } =
             this.updateRow;
           this.formData.data = { id, projectId, projectName, accountNo };
           this.tableForm.data = [{ fundTranType, oppAccountName, oppAccountNo, subjcode, subjname }];
           this.listTypeInfo.deptList = [{ id: projectId, name: projectName }];
-          await this.handleEvent('deptChange', projectId);
-        } else {
-          this.listTypeInfo.deptList = await getFundsTreeList();
-          const flatDeptList = [];
-          const flatItem = (arr = []) => {
-            arr.forEach((item) => {
-              flatDeptList.push(item);
-              flatItem(item.children);
-            });
-          };
-          flatItem(this.listTypeInfo.deptList);
-          this.listTypeInfo.flatDeptList = flatDeptList;
         }
+
+        this.getAccountNoList();
       },
+      // eslint-disable-next-line no-unused-vars
       async handleEvent(ev, val) {
         switch (ev) {
-          case 'deptChange':
-            this.getAccountNoList(val);
-            break;
           default:
             break;
         }
       },
-      async getAccountNoList(deptId) {
-        const { data } = deptId
-          ? await Api.baseApi(
-              {
-                projectIds: [deptId],
-              },
-              'bankInfoList'
-            )
-          : { data: [] };
+      async getAccountNoList() {
+        const { data } = await Api.baseApi(
+          {
+            projectIds: this.listTypeInfo.flatDeptList.map((item) => item.id),
+          },
+          'bankInfoList'
+        );
         this.listTypeInfo.accountNoList = data.reduce((acc, i) => {
           acc[i.bankNo] = {
             label: `${i.name} ${i.bankNo}`,
