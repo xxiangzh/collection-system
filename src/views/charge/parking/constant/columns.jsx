@@ -133,6 +133,10 @@ export default {
       render: (h, { row }) => <span>{row.externalTradeNo || '-'}</span>,
     },
     {
+      label: '银行流水号',
+      render: (h, { row }) => <span>{row.bankTranNo || '-'}</span>,
+    },
+    {
       label: '作废状态',
       render: (h, { row }) => {
         return <span>{validStatusList[row.isValid]?.label ?? '-'}</span>;

@@ -230,6 +230,15 @@
               },
             },
             {
+              label: '银行流水号',
+              value: 'bankTranNo',
+              type: 'input',
+              hidden: true,
+              el: {
+                clearable: true,
+              },
+            },
+            {
               label: '缴费入口',
               value: 'chargeChannelList',
               type: 'select',
