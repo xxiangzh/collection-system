@@ -47,7 +47,7 @@
           ...COLUMNS,
           {
             label: '操作',
-            width: 120,
+            width: 190,
             fixed: 'right',
             render: (h, { row }) => {
               const BTN_ARR = {
@@ -64,6 +64,16 @@
                 detail: (
                   <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
                     平账明细
+                  </el-button>
+                ),
+                bxfkClaim: (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'bxfkClaim', row)}
+                    disabled={!(row.allocState === 'NOT' || row.allocState === 'PART')}
+                  >
+                    付款认领
                   </el-button>
                 ),
                 // electronicReceipt: (

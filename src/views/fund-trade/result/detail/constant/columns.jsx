@@ -16,7 +16,7 @@ export const COLUMNS = [
     label: '支付单号',
     render: (h, { row }) => (
       <div class="compact-box">
-        <div>渠道：{row.no1}</div>
+        <div>渠道：{row.reconTranType === 'OUT' ? row.no3 : row.no1}</div>
         <div>业务：{row.serialNo}</div>
       </div>
     ),
@@ -117,7 +117,7 @@ export const COLUMNS_DETAIL = [
     label: '支付单号',
     render: (h, { row }) => (
       <div class="compact-box">
-        <div>渠道：{row.no1}</div>
+        <div>渠道：{row.reconTranType === 'OUT' ? row.no3 : row.no1}</div>
         <div>业务：{row.serialNo}</div>
       </div>
     ),

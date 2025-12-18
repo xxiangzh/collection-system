@@ -13,6 +13,12 @@
       :dialogData="dialogBatchAllocData"
       @refreshTable="refreshTable"
     />
+    <dialog-bxfk-alloc-and-claim
+      v-if="dialogBxfkAllocAndClaimShow"
+      v-model="dialogBxfkAllocAndClaimShow"
+      :update-row="uData"
+      @refreshTable="refreshTable"
+    />
   </div>
 </template>
 
@@ -24,6 +30,7 @@
   import DialogDetail from './component/DialogDetail.vue';
   import DialogAlloc from './component/DialogAlloc.vue';
   import DialogBatchAlloc from './component/DialogBatchAlloc.vue';
+  import DialogBxfkAllocAndClaim from './component/DialogBxfkAllocAndClaim.vue';
   import Api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { useSearch } from '@/hooks/event/useSearch';
@@ -37,6 +44,7 @@
       DialogDetail,
       DialogAlloc,
       DialogBatchAlloc,
+      DialogBxfkAllocAndClaim,
     },
     data() {
       const date = new Date();
@@ -50,6 +58,7 @@
         },
         dialogAllocShow: false,
         dialogDetailShow: false,
+        dialogBxfkAllocAndClaimShow: false,
         uData: null,
         searchData: {
           projectId: '',
@@ -172,6 +181,10 @@
               data: selectArr,
               show: true,
             };
+            break;
+          case 'bxfkClaim':
+            this.dialogBxfkAllocAndClaimShow = true;
+            this.uData = { ...row, accountNoMap };
             break;
           default:
             break;
