@@ -70,7 +70,10 @@
                   popper-class="cascader-popper"
                   placeholder="请选择一个或者多个收费类别"
                   :options="listTypeInfo.categoryTypeList"
-                  @change="categoryIdsChange()"
+                  @change="
+                    categoryIdsChange();
+                    mergeCategoryIdsAndProductIdsToIdDTOList(row);
+                  "
                 ></ElCascaderWithSelectAll>
               </el-form-item>
               <el-form-item
@@ -95,7 +98,10 @@
                   popper-class="cascader-popper"
                   placeholder="请选择一个或者多个收费类别"
                   :options="listTypeInfo.productSelectList"
-                  @change="productIdsRowChange(row)"
+                  @change="
+                    productIdsRowChange(row);
+                    mergeCategoryIdsAndProductIdsToIdDTOList(row);
+                  "
                 ></ElCascaderWithSelectAll>
               </el-form-item>
               <!-- <el-form-item
@@ -310,6 +316,7 @@
     chargeType: '',
     categoryIds: [],
     productIds: [],
+    idDTOList: [],
   };
 
   export default {
@@ -527,7 +534,7 @@
         });
         this.formData.data = {
           ...res,
-          reduceRuleInfoDTOList: res.reduceRuleInfoVOList,
+          reduceRuleInfoDTOList: res.reduceRuleInfoVOList?.map((item) => ({ ...item, idDTOList: item.idDTOList ?? [] })),
           timeListArr: res.enabledTime ? [res.enabledTime, res.disabledTime] : [],
         };
       },
@@ -687,6 +694,17 @@
         );
         this.categoryIdsChange();
         // console.log(this.listTypeInfo.productSelectList, row);
+      },
+      mergeCategoryIdsAndProductIdsToIdDTOList(row) {
+        if (this.formData.data.strategyLevel !== 'PROJECT') {
+          row.idDTOList = row.categoryIds.map((cateId) => ({ cateId, productIds: [] }));
+        }
+        if (this.formData.data.strategyLevel === 'PROJECT') {
+          row.idDTOList = row.categoryIds.map((cateId) => {
+            const item = this.listTypeInfo.productSelectList.find((_) => _.id === cateId);
+            return { cateId, productIds: item?.products?.filter((_) => row.productIds.includes(_.id)).map((_) => _.id) };
+          });
+        }
       },
     },
   };
