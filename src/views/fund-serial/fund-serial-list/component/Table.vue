@@ -66,7 +66,7 @@
                     平账明细
                   </el-button>
                 ),
-                bxfkClaim: (
+                bxfkClaim: row.fundTranType === 'OUT' && (
                   <el-button
                     type="text"
                     size="medium"

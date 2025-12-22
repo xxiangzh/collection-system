@@ -14,7 +14,7 @@
     >
       <FinancePaySerialList
         :active.sync="activeTab"
-        :update-row="updateRow"
+        :update-row="{ notClaimAmount: updateRow.notAllocAmount }"
         :extra-params="extraParams"
         :tab-list="['bxfk']"
         @selection-change="handleSelectionChange"
@@ -39,7 +39,7 @@
 
 <script lang="jsx">
   import api from '../service/api';
-  import { useProject } from '@/hooks/event/useProject';
+  // import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogBxfkAllocAndClaim',
@@ -149,12 +149,12 @@
         claimAllocId,
         lvmsg,
       };
-      const { projectId } = useProject();
-      if (projectId) {
-        // this.extraParams.accounting_dept_id = projectId;
-        this.extraParams.payment_account = accountNo;
-        this.extraParams.payee_account = oppAccountNo;
-      }
+      // const { projectId } = useProject();
+      // if (projectId) {
+      // this.extraParams.accounting_dept_id = projectId;
+      this.extraParams.payment_account = accountNo;
+      this.extraParams.payee_account = oppAccountNo;
+      // }
     },
     computed: {},
 
