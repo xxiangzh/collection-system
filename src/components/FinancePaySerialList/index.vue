@@ -302,9 +302,8 @@
           this.$message.warning('退款时间不能为空');
           return;
         }
-        const params = {
+        let params = {
           ...this.searchFormData.data,
-          ...this.extraParams,
         };
         if (this.activeTab === 'refund') {
           const { amountStart, amountEnd } = this.searchFormData.data;
@@ -321,6 +320,10 @@
         if (params.refundTimeEnd) params.refundTimeEnd = formatTime(params.refundTimeEnd, '{y}-{m}-{d} 23:59:59');
         if (params.payment_start_time) params.payment_start_time = formatTime(params.payment_start_time, '{y}-{m}-{d} 00:00:00');
         if (params.payment_end_time) params.payment_end_time = formatTime(params.payment_end_time, '{y}-{m}-{d} 23:59:59');
+        params = {
+          ...params,
+          ...this.extraParams,
+        };
         const { data } = await api.baseApi(
           params,
           { pay: 'getPaySerialList', refund: 'getRefundSerialList', bxfk: 'bxfk' }[this.activeTab]

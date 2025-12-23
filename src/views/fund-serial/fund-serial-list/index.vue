@@ -183,6 +183,7 @@
             };
             break;
           case 'bxfkClaim':
+          case 'paymentClaim':
             this.dialogBxfkAllocAndClaimShow = true;
             this.uData = { ...row, accountNoMap };
             break;

@@ -76,6 +76,16 @@
                     付款认领
                   </el-button>
                 ),
+                paymentClaim: row.fundTranType === 'IN' && (
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'paymentClaim', row)}
+                    disabled={!(row.allocState === 'NOT' || row.allocState === 'PART')}
+                  >
+                    退汇认领
+                  </el-button>
+                ),
                 // electronicReceipt: (
                 //   <el-button
                 //     type="text"
