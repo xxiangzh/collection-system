@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog
-      title="付款认领"
+      :title="dialogTitle"
       @close="handleClick('cancel')"
       lock-scroll
       class="normal-dialog"
@@ -136,7 +136,7 @@
     },
     created() {
       const { userName } = this.$store.state.user.userData;
-      const { id, bankTranNo, accountName, accountNo, claimAllocId, lvmsg, oppAccountNo } = this.updateRow;
+      const { id, bankTranNo, accountName, accountNo, claimAllocId, lvmsg, oppAccountNo, fundTranType } = this.updateRow;
       this.form = {
         bankTranNo,
         claimAmount: 0,
@@ -148,6 +148,7 @@
         remark: '',
         claimAllocId,
         lvmsg,
+        fundTranType,
       };
       // const { projectId } = useProject();
       // if (projectId) {
@@ -155,9 +156,15 @@
       this.extraParams.payment_account = accountNo;
       this.extraParams.payee_account = oppAccountNo;
       // }
+      if (this.updateRow.fundTranType === 'IN') {
+        this.extraParams.claim_flag = undefined;
+      }
     },
-    computed: {},
-
+    computed: {
+      dialogTitle() {
+        return this.updateRow.fundTranType === 'OUT' ? '付款认领' : '退汇认领';
+      },
+    },
     methods: {
       calcAmount() {
         this.calcLoading = true;
