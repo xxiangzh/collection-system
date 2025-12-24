@@ -18,6 +18,7 @@
         :extra-params="extraParams"
         :tab-list="['bxfk']"
         @selection-change="handleSelectionChange"
+        :bxfkSelectable="bxfkSelectable"
       />
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -163,6 +164,9 @@
     computed: {
       dialogTitle() {
         return this.updateRow.fundTranType === 'OUT' ? '付款认领' : '退汇认领';
+      },
+      bxfkSelectable() {
+        return (row) => (row.payment_status === '付款成功' || row.payment_status === '关闭') && row.is_hang === 1;
       },
     },
     methods: {

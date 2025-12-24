@@ -133,6 +133,10 @@
         type: Array,
         default: () => ['pay', 'refund'],
       },
+      bxfkSelectable: {
+        type: Function,
+        default: (row) => row.payment_status === '付款成功' && row.is_hang === 1 && row.claim_flag === 0,
+      },
     },
     data() {
       return {
@@ -181,7 +185,7 @@
           width: this.checkType === 'radio' ? '50px' : '40px',
         };
         if (this.activeTab === 'bxfk') {
-          checkColumn.selectable = (row) => row.payment_status === '付款成功' && row.is_hang === 1 && row.claim_flag === 0;
+          checkColumn.selectable = this.bxfkSelectable;
         }
         return [checkColumn, ...this.columns.filter((item) => !this.filterColumns.includes(item.prop))];
       },
