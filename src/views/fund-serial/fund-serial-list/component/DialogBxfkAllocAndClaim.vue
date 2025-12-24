@@ -19,6 +19,7 @@
         :tab-list="['bxfk']"
         @selection-change="handleSelectionChange"
         :bxfkSelectable="bxfkSelectable"
+        :filterFields="filterFields"
       />
       <elm-form
         :ref-obj.sync="formData.ref"
@@ -159,6 +160,7 @@
       // }
       if (this.updateRow.fundTranType === 'IN') {
         this.extraParams.claim_flag = undefined;
+        this.extraParams.payment_status = 5;
       }
     },
     computed: {
@@ -167,6 +169,9 @@
       },
       bxfkSelectable() {
         return (row) => (row.payment_status === '付款成功' || row.payment_status === '关闭') && row.is_hang === 1;
+      },
+      filterFields() {
+        return this.updateRow.fundTranType === 'IN' ? ['payment_status'] : [];
       },
     },
     methods: {
