@@ -135,7 +135,8 @@
       },
       bxfkSelectable: {
         type: Function,
-        default: (row) => row.payment_status === '付款成功' && row.is_hang === 1 && row.claim_flag === 0,
+        default: (row) =>
+          (row.payment_status === '付款成功' || row.payment_status === '关闭') && row.is_hang === 1 && row.claim_flag === 0,
       },
     },
     data() {
