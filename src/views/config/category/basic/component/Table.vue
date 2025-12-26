@@ -79,7 +79,7 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
-                    disabled={row.isFixed || (row.categoryId && row.state === 0)}
+                    disabled={row.isFixed || row.state === 0}
                   >
                     修改
                   </el-button>

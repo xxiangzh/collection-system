@@ -359,12 +359,22 @@
     created() {},
     methods: {
       isRowUneditable(row) {
-        return this.active3 !== 'cancel' && row?.canEdit === false;
+        return this.isRowUneditable1(row) || this.isRowUneditable2(row);
+      },
+      isRowUneditable1(row) {
+        return /* this.active3 !== 'cancel' &&  */ row?.canEdit === false;
+      },
+      isRowUneditable2(row) {
+        return row.state === 0;
       },
       rowUneditableContent(row) {
         if (this.isRowUneditable(row)) {
           const name = `${row.buildingName}${row.roomNo} ${row.customerName} `;
-          return row.relationType === 'CTR' ? `${name}收费项是多经应收，不可选中` : `${name}收费项已生成应收，不可选中`;
+          return this.isRowUneditable2(row)
+            ? `${row.productName}${row.productCode ? `(${row.productCode})` : ''}收费项已封存，不可选中`
+            : row.relationType === 'CTR'
+            ? `${name}收费项是多经应收，不可选中`
+            : `${name}收费项已生成应收，不可选中`;
         }
         return '';
       },

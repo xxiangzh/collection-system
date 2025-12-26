@@ -113,6 +113,7 @@
                         key={item.id}
                         label={`${item.code ? `(${item.code}) ` : ''}${item.name}`}
                         value={item.id}
+                        disabled={item.state === 0}
                       ></el-option>
                     );
                   })}
