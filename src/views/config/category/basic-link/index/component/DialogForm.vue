@@ -389,11 +389,17 @@
                             );
                             this.$set(row, 'editMagnificationStatus', true);
                           }}
+                          disabled={this.selectFeeList.find((item) => item.id === row.productId)?.state === 0}
                         >
                           修改
                         </el-button>
                         {!this.isLinkMeter && (
-                          <ElmPopover uniqueId={$index} on-confirm={() => this.delRow(row)} {...this.directives.delete} />
+                          <ElmPopover
+                            uniqueId={$index}
+                            on-confirm={() => this.delRow(row)}
+                            {...this.directives.delete}
+                            disabled={this.selectFeeList.find((item) => item.id === row.productId)?.state === 0}
+                          />
                         )}
                       </div>
                     ))}
