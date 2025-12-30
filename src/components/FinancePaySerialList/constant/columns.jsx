@@ -1,3 +1,8 @@
+let vm = null;
+export const sendThis = (_this) => {
+  vm = _this;
+};
+
 export const COLUMNS_PAYMENT_CLAIM_PAY = [
   {
     label: '物业项目',
@@ -38,6 +43,12 @@ export const COLUMNS_PAYMENT_CLAIM_PAY = [
     showOverflowTooltip: true,
   },
   {
+    label: '已认领金额',
+    minWidth: 80,
+    prop: 'claimedAmount',
+    showOverflowTooltip: true,
+  },
+  {
     label: '手续费',
     minWidth: 80,
     prop: 'fee',
@@ -68,10 +79,26 @@ export const COLUMNS_PAYMENT_CLAIM_PAY = [
     showOverflowTooltip: true,
   },
   {
-    label: '认领金额',
+    label: '可认领金额',
     minWidth: 80,
-    prop: 'claimFee',
+    prop: 'unclaimedAmount',
     showOverflowTooltip: true,
+  },
+  {
+    label: '认领金额',
+    minWidth: 120,
+    prop: 'claimAmount',
+    showOverflowTooltip: true,
+    render: (h, { row }) => (
+      <el-input
+        value={row.claimAmount}
+        v-inputLimit={{ limit: 2, type: '+', min: 0, max: row.unclaimedAmount }}
+        onInput={(val) => {
+          vm.$set(row, 'claimAmount', val);
+        }}
+        onChange={() => vm.handleSelectionChange()}
+      ></el-input>
+    ),
   },
 ];
 
