@@ -36,6 +36,7 @@
       <div class="operate-button">
         <el-button type="primary" @click="meterAddVisible = true">添加</el-button>
         <el-button type="default" @click="handleBatchDelete">删除</el-button>
+        <el-button type="default" @click="handleExport">导出</el-button>
       </div>
       <div class="table" v-loading="isLoading">
         <elm-table
@@ -63,6 +64,7 @@
 </template>
 
 <script lang="jsx">
+  import { mapActions } from 'vuex';
   import { useDictionary } from '@/hooks/data/useDictsData.js';
   import ElmPopover from '@/components/Elm-popover/index.vue';
   import { getTableData, delRelateItem, saveAddRelation } from '../../service/interactors';
@@ -147,6 +149,7 @@
       this.init();
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       async init() {
         this.formData.data = {
           ...this.formData.data,
@@ -217,6 +220,14 @@
             return !isRelevantIds.includes(i.id);
           });
         }
+      },
+
+      async handleExport() {
+        const params = {
+          ...this.params,
+          ...this.formData.data,
+        };
+        await this.exportFile({ ...params, typeName: 'share-rule-export-related-meter' });
       },
 
       async handleClick(evName) {

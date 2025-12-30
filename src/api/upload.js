@@ -96,6 +96,9 @@ const exportUrls = Object.assign(
       'energy-give-alarm': 'engy/reading/export',
       'charge-serial-sharing-detail-records': 'serial/sharingWithdrawExport',
       'approve-reduction': 'flw/reduceSerial/export',
+      'share-rule-export-related-meter': 'shareRule/exportRelatedMeter',
+      'share-rule-export-related-obj': 'shareRule/exportRelatedObj',
+      'receivable-share-detail-export-obj': 'shareMonth/export/objExcel',
     },
     base
   ),
