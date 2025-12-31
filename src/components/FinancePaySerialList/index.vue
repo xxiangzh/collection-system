@@ -377,7 +377,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['payAmount', 'amount', 'fee', 'claimFee', 'payment_amount'].includes(column.property)) {
+          if (['payAmount', 'amount', 'fee', 'claimFee', 'payment_amount', 'claimedAmount', 'unclaimedAmount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {

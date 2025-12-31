@@ -39,7 +39,6 @@
 <script lang="jsx">
   import { FIELD_LIST_PAYMENT_CLAIM } from '../constant/fields';
   import api from '../service/api';
-  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogPaymentClaim',
