@@ -23,7 +23,7 @@
         :isShowPager="false"
         row-key="id"
         :row-config="{ useKey: true, keyField: 'id' }"
-        :checkbox-config="{ checkField: '_isCheck' }"
+        :checkbox-config="{ checkField: '_isCheck', checkMethod: ({ row }) => dialogData.data.state !== 0 }"
         @selectionChange="(rows) => (selectRows = rows)"
       />
       <span slot="footer" class="dialog-footer">
@@ -103,6 +103,7 @@
             type: 'date',
             el: {
               valueFormat: 'yyyy-MM-dd',
+              disabled: this.dialogData.data.state === 0,
             },
           },
           {
@@ -111,6 +112,7 @@
             type: 'date',
             el: {
               valueFormat: 'yyyy-MM-dd',
+              disabled: this.dialogData.data.state === 0,
             },
           },
         ],

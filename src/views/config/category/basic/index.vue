@@ -32,6 +32,7 @@
   import { deleteChildRow } from './service/interactors.js';
   import { childTableTranslators } from './service/translators.js';
   import DialogManage from './component/DialogManage.vue';
+  import Api from './service/api';
 
   export default {
     components: {
@@ -150,6 +151,12 @@
             break;
           case 'manage':
             this.dialogManageShow = true;
+            break;
+          case 'enable':
+            const apiName = row.categoryId ? 'productFrozenSwitch' : 'categoryFrozenSwitch';
+            await Api.baseApi({ id: row.id, enabled: row.state === 0 }, apiName);
+            this.$message.success('操作成功');
+            this.$store.dispatch(`table/getTableData`);
             break;
           default:
             break;

@@ -39,7 +39,6 @@
 <script lang="jsx">
   import { FIELD_LIST_PAYMENT_CLAIM } from '../constant/fields';
   import api from '../service/api';
-  import { useProject } from '@/hooks/event/useProject';
 
   export default {
     name: 'DialogPaymentClaim',
@@ -102,7 +101,7 @@
           let claimAmount = this.Big(0);
           let fee = this.Big(0);
           this.selectedRows.forEach((i) => {
-            claimAmount = claimAmount.plus(i.amount);
+            claimAmount = claimAmount.plus(i.claimAmount > i.unclaimedAmount ? i.unclaimedAmount : i.claimAmount);
             fee = fee.plus(i.fee);
           });
           if (changeType === 'fee') {
@@ -164,7 +163,7 @@
                   const params = {
                     ...this.form,
                     handlingFee: this.form.handlingFee || 0,
-                    claimDetailDTOList: this.selectedRows.map(({ id, amount }) => ({ id, amount })),
+                    claimDetailDTOList: this.selectedRows.map(({ id, claimAmount }) => ({ id, amount: claimAmount })),
                     reconTranType: { pay: 'IN', refund: 'OUT' }[this.activeTab],
                   };
                   await api.baseApi(params, 'submit');

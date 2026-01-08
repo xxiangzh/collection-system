@@ -79,13 +79,18 @@
                     type="text"
                     size="medium"
                     on-click={() => this.$emit('action', !row.categoryId ? 'edit' : 'childEdit', row)}
-                    disabled={row.isFixed}
+                    disabled={row.isFixed || row.state === 0}
                   >
                     修改
                   </el-button>
                 ),
                 createProduct: !row.categoryId ? (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'createChild', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'createChild', row)}
+                    disabled={row.state === 0}
+                  >
                     新建收费项
                   </el-button>
                 ) : null,
@@ -100,10 +105,20 @@
                   </el-button>
                 ) : null,
                 delete: row.categoryId ? (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'childDelete', row)}>
+                  <el-button
+                    type="text"
+                    size="medium"
+                    on-click={() => this.$emit('action', 'childDelete', row)}
+                    disabled={row.state === 0}
+                  >
                     删除
                   </el-button>
                 ) : null,
+                enable: (
+                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'enable', row)}>
+                    {row.state === 0 ? '取消封存' : '封存'}
+                  </el-button>
+                ),
               };
               const SHOW_BTN_ARR = this.getPermissionBtn(Object.keys(BTN_ARR).filter((i) => BTN_ARR[i]));
               return this.TableHandleMore(h, BTN_ARR, SHOW_BTN_ARR);

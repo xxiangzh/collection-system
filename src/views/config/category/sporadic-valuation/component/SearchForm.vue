@@ -1,28 +1,20 @@
 <template>
-  <search-layout :data="formData.fieldList" @getFormFields="(data) => (formData.fieldList = data)" @handleClick="handleClick">
-    <elm-form
-      :ref-obj.sync="formData.ref"
-      :data="formData.data"
-      :field-list="formData.fieldList"
-      :rules="formData.rules"
-      :list-type-info="listTypeInfo"
-      inline
-      label-width="initial"
-    >
-    </elm-form>
-  </search-layout>
+  <search-form-prefix
+    :field-list="formData.fieldList"
+    :list-type-info="realListTypeInfo"
+    :data="formData.data"
+    initProjectId
+    @handleEvent="handleEvent"
+  >
+  </search-form-prefix>
 </template>
 
 <script>
-  import SearchLayout from '@/components/SearchLayout/index.vue';
-  import { useSearch } from '@/hooks/event/useSearch';
   import { FIELD_LIST } from '../constant/searchFields';
+  import { getProductList } from '../service/interactors';
 
   export default {
     name: 'SearchForm',
-    components: {
-      SearchLayout,
-    },
     props: {
       listTypeInfo: {
         type: Object,
@@ -31,39 +23,36 @@
     },
     data() {
       return {
-        curProjectName: '', // 当前物业项目
         formData: {
-          ref: null,
           data: {
             categoryId: undefined,
             isEnabled: undefined,
             name: '',
           },
-          rules: {},
-          // btnList: [
-          //   { label: '查询', type: 'primary', event: 'search' },
-          //   { label: '重置', type: 'default', event: 'reset' },
-          // ],
           fieldList: FIELD_LIST,
         },
+        productList: [],
       };
     },
     created() {
-      this.init();
+      this.getProductList();
     },
-    computed: {},
-    methods: {
-      init() {
-        useSearch(this.formData.data);
+    computed: {
+      realListTypeInfo() {
+        return { ...this.listTypeInfo, productList: this.productList };
       },
-      async handleClick(evName) {
-        switch (evName) {
-          case 'search':
-            useSearch(this.formData.data);
-            break;
-          case 'reset':
-            await this.formData.ref.resetFields();
-            useSearch(this.formData.data);
+    },
+    methods: {
+      async getProductList() {
+        this.productList = await getProductList({
+          categoryId: this.formData.data.categoryId,
+          isIncludeDisabled: false,
+        });
+      },
+      handleEvent(ev) {
+        switch (ev) {
+          case 'categoryId':
+            this.getProductList();
             break;
           default:
             break;

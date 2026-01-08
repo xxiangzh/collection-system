@@ -43,6 +43,14 @@ export const FIELD_LIST = [
       clearable: true,
     },
   },
+  {
+    label: '房间号',
+    value: 'roomNo',
+    type: 'input',
+    el: {
+      clearable: true,
+    },
+  },
   // {
   //   type: 'button',
   //   className: 'form-item--btns',

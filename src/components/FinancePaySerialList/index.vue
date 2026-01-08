@@ -97,7 +97,7 @@
     SEARCH_FIELD_LIST_PAYMENT_CLAIM_BXFK,
     generateTimeEl,
   } from './constant/searchFields';
-  import { COLUMNS_PAYMENT_CLAIM_PAY, COLUMNS_PAYMENT_CLAIM_REFUND, COLUMNS_PAYMENT_CLAIM__BXFK } from './constant/columns';
+  import { COLUMNS_PAYMENT_CLAIM_PAY, COLUMNS_PAYMENT_CLAIM_REFUND, COLUMNS_PAYMENT_CLAIM__BXFK, sendThis } from './constant/columns';
   import api from './service/api';
   import { formatTime } from '@/utils/util.js';
   import { payChannelList } from '@/enums/commonEnum';
@@ -255,6 +255,7 @@
           this.activeTab !== 'bxfk' && this.getBuildingsList();
           this.getTableData();
         });
+        sendThis(this);
       },
       async getSelect() {
         const [paywayList, refundWayList] = await Promise.all([
@@ -335,13 +336,20 @@
         );
         console.log(data);
         this.tableData = (data ?? []).map((item) => {
-          const { amount, fee } = item;
+          const { amount, fee, claimedAmount } = item;
           let { claimFee } = item;
           if (this.activeTab === 'bxfk') {
             claimFee = item.payment_amount;
           }
+          const unclaimedAmount = claimedAmount
+            ? this.Big(amount || 0)
+                .minus(claimedAmount || 0)
+                .toNumber()
+            : amount;
           return {
             ...item,
+            unclaimedAmount,
+            claimAmount: unclaimedAmount,
             claimFee: claimFee
               ? claimFee
               : this.Big(amount || 0)
@@ -353,8 +361,10 @@
         this.radioChange({ newValue: null });
       },
       handleSelectionChange(rows) {
-        this.selectedRows = rows;
-        this.$emit('selection-change', rows);
+        if (rows) {
+          this.selectedRows = rows;
+        }
+        this.$emit('selection-change', this.selectedRows);
       },
       radioChange(val) {
         this.$emit('radio-change', val);
@@ -367,7 +377,7 @@
             sums[index] = '总计';
             return;
           }
-          if (['payAmount', 'amount', 'fee', 'claimFee', 'payment_amount'].includes(column.property)) {
+          if (['payAmount', 'amount', 'fee', 'claimFee', 'payment_amount', 'claimedAmount', 'unclaimedAmount'].includes(column.property)) {
             const values = data.map((item) => Number(item[column.property]));
             sums[index] = values
               .reduce((prev, curr) => {

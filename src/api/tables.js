@@ -151,7 +151,7 @@ const needProjectIdTypeList = [
   'contract-rent',
   'config-basic-config',
   'config-basic-link',
-  'config-sporadic-config-category',
+  // 'config-sporadic-config-category',
   'config-receivable-date',
   'share-rule',
   'config-penalty',

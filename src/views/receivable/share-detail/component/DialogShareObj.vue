@@ -1,5 +1,6 @@
 <template>
   <el-dialog :title="title" lock-scroll class="normal-dialog" :visible.sync="shareNumVisible" @close="$emit('input', false)">
+    <el-button class="mb-20" @click="handleExport">导出</el-button>
     <div class="dialog-header">
       <span class="dialog-header-title"> {{ updateRow.projectName }} </span>
       <!-- 分摊总额：<span class="dialog-header-num">{{ shareAmount }}</span> 元 |  -->
@@ -36,6 +37,7 @@
 </template>
 
 <script>
+  import { mapActions } from 'vuex';
   import { Loading } from 'element-ui';
   import { useProject } from '@/hooks/event/useProject';
   // import { QUERY_DATA } from '@/store/Enums';
@@ -100,6 +102,7 @@
       };
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       async getTableList() {
         const params = {
           ...this.params,
@@ -113,6 +116,14 @@
         this.shareAmount = shareAmount;
         this.shareCount = shareCount;
         this.total = total;
+      },
+      async handleExport() {
+        const params = {
+          ...this.params,
+          shareMonthId: this.updateRow?.shareMonthId,
+          projectId: useProject().projectId,
+        };
+        await this.exportFile({ ...params, typeName: 'receivable-share-detail-export-obj' });
       },
       async handleClick(evName) {
         switch (evName) {

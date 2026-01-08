@@ -19,7 +19,7 @@
         <FinancePaySerialList
           :active.sync="activeTab"
           :update-row="updateRow"
-          :filterColumns="['claimFee']"
+          :filterColumns="['claimAmount', 'claimedAmount', 'unclaimedAmount']"
           :filterFields="['buildingIdList']"
           :checkType="'radio'"
           @radio-change="radioChange"
