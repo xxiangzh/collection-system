@@ -29,10 +29,12 @@ export const COLUMNS = [
   },
   {
     label: '计费单价',
-    render: (h, { row }) => 
-      (row.isLadderPrice ? row.priceString : row.price)
-        ? <span>{row.isLadderPrice ? row.priceString : row.price}</span>
-        : <span>-</span>
+    render: (h, { row }) =>
+      (row.isLadderPrice ? row.priceString : row.price) ? (
+        <span>{row.isLadderPrice ? row.priceString : row.price}</span>
+      ) : (
+        <span>-</span>
+      ),
   },
   {
     label: '是否允许托收',
@@ -46,5 +48,9 @@ export const COLUMNS = [
   {
     label: '是否启用',
     render: (h, { row }) => <span>{OR[row.isEnabled]?.label ?? '-'}</span>,
+  },
+  {
+    label: '是否封存',
+    render: (h, { row }) => <span>{row.state === 0 ? '是' : '否'}</span>,
   },
 ];

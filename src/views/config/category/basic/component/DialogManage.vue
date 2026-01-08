@@ -42,7 +42,13 @@
       </el-form-item>
       <el-form-item label="修改类别">
         <el-select v-model="newId" placeholder="请选择收费类别">
-          <el-option v-for="item in treeData" :key="item.id" :value="item.id" :label="item.name"></el-option>
+          <el-option
+            v-for="item in treeData"
+            :key="item.id"
+            :value="item.id"
+            :label="item.name"
+            :disabled="item.state === 0"
+          ></el-option>
         </el-select>
       </el-form-item>
     </el-form>

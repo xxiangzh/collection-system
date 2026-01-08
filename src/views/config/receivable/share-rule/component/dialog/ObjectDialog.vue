@@ -59,6 +59,7 @@
           </el-button>
         </template>
         <el-button type="primary" @click="setRadio" v-if="updateRow.shareRuleType === 'WEIGHT'">设置自动系数</el-button>
+        <el-button type="default" @click="handleExport">导出</el-button>
       </div>
       <div>
         空置房参与分摊：
@@ -247,6 +248,7 @@
       this.init();
     },
     methods: {
+      ...mapActions('upload', ['exportFile']),
       ...mapActions('selects', ['getSelectData']),
       columnsFilter() {
         this.columns = columnsObj.COLUMNS.filter((i) => !['分摊系数', '自动系数', '手动系数', '复合系数'].includes(i.label));
@@ -339,6 +341,13 @@
           default:
             break;
         }
+      },
+
+      async handleExport() {
+        const params = {
+          ...this.formData.data,
+        };
+        await this.exportFile({ ...params, typeName: 'share-rule-export-related-obj' });
       },
 
       // 统一事件

@@ -4,9 +4,23 @@ export const FIELD_LIST = [
     value: 'categoryId',
     type: 'select',
     list: 'categoryList',
+    event: 'categoryId',
     defaultProps: {
       label: 'label',
       value: 'value',
+    },
+    el: {
+      clearable: true,
+    },
+  },
+  {
+    label: '收费项',
+    value: 'productId',
+    type: 'select',
+    list: 'productList',
+    defaultProps: {
+      label: 'name',
+      value: 'id',
     },
     el: {
       clearable: true,

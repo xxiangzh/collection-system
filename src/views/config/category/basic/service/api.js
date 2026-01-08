@@ -23,6 +23,8 @@ const urls = {
   multiCancel: 'fee/product/relation/mapper/cancel',
   errorUpdateStatus: 'receivable/error/update/status',
   moveProductCateBatch: 'fee/product/moveProductCateBatch',
+  categoryFrozenSwitch: 'fee/category/frozenSwitch',
+  productFrozenSwitch: 'fee/product/frozenSwitch',
 };
 
 export default {

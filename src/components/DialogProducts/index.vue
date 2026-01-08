@@ -91,6 +91,7 @@
           return {
             children: 'products',
             label: 'name',
+            disabled: (data) => data.state === 0,
           };
         },
       },
