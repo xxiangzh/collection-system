@@ -206,6 +206,10 @@ export default {
     // 批量审核
     directives: [{ name: 'permission', value: 'BATCH_AUDIT' }],
   },
+  batchSkipForceAudit: {
+    // 批量跳月强制复核
+    directives: [{ name: 'permission', value: 'BATCH_SKIP_FORCE_AUDIT' }],
+  },
   reBatchAudit: {
     // 批量反审核
     directives: [{ name: 'permission', value: 'RE_BATCH_AUDIT' }],
