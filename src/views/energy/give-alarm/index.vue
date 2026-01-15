@@ -148,6 +148,26 @@
               this.$message.success('操作成功');
             }
             break;
+          case 'batchSkipForceAudit': {
+            if (!this.selectedRows?.length) {
+              return this.$message.warning('请选择数据');
+            }
+            const loading = this.$loading({
+              lock: true,
+              text: '跳月强制复核中...',
+              background: 'rgba(0, 0, 0, 0.5)',
+            });
+            try {
+              await Api.baseApi(this.selectedRows, 'forceBatch');
+              this.refreshTable();
+              this.$message.success('操作成功');
+            } catch (error) {
+              console.log(error);
+            } finally {
+              loading.close();
+            }
+            break;
+          }
           case 'batchAudit':
             if (!this.selectedRows?.length) {
               return this.$message.warning('请选择数据');

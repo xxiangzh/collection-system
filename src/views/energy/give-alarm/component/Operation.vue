@@ -17,6 +17,13 @@
           click: () => handleAction('batchAudit'),
         },
         {
+          name: '跳月强制复核',
+          type: 'primary',
+          permission: 'BATCH_SKIP_FORCE_AUDIT',
+          disabled: data.meterType !== 1,
+          click: () => handleAction('batchSkipForceAudit'),
+        },
+        {
           name: '导出',
           permission: 'EXPORT',
           click: () => {

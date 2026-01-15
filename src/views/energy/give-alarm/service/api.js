@@ -12,6 +12,7 @@ const urls = {
   checkMulti: 'engy/reading/checkMulti',
   editReading: 'engy/reading/updateReadingForRec',
   buzTypeStateStatistics: 'engy/reading/buzTypeStateStatistics',
+  forceBatch: 'engy/reading/recheck/forceBatch',
 };
 
 export default {
