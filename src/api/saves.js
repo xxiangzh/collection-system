@@ -55,6 +55,7 @@ const urls = Object.assign(
       'fund-config-funds': 'fund-verify-config/save',
       'fund-config-trades': 'trade-recon-config/save',
       'fund-config-merchant': 'fund/merchant/config/save',
+      'fund-trade-cash': 'cashDep/save',
     },
     finance
   )
