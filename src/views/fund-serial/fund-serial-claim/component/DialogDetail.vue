@@ -12,20 +12,41 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
     >
-      <elm-form
-        :ref-obj.sync="searchFormData.ref"
-        :data="searchFormData.data"
-        :rules="searchFormData.rules"
-        :field-list="searchFormData.fieldList"
-        :btnList="searchFormData.btnList"
-        :list-type-info="listTypeInfo"
-        @handleEvent="handleEvent"
-        @handleClick="handleClick"
-        label-width="80px"
-        inline
-      >
-      </elm-form>
+      <div style="display: flex; justify-content: space-between">
+        <elm-form
+          :ref-obj.sync="searchFormData.ref"
+          :data="searchFormData.data"
+          :rules="searchFormData.rules"
+          :field-list="searchFormData.fieldList"
+          :btnList="searchFormData.btnList"
+          :list-type-info="listTypeInfo"
+          @handleEvent="handleEvent"
+          @handleClick="handleClick"
+          label-width="80px"
+          inline
+        >
+        </elm-form>
+
+        <div class="operate-button">
+          <elm-buttons
+            :groupOptions="{}"
+            :buttons="[
+              {
+                name: '批量取消',
+                type: 'primary',
+                permission: 'BATCH_CANCEL',
+                click: () => {
+                  batchCancelClaim();
+                },
+              },
+            ]"
+          >
+          </elm-buttons>
+        </div>
+      </div>
+
       <elm-vxe-table
+        ref="tableRef"
         border
         :columns="columns"
         :data="tableData"
@@ -37,6 +58,7 @@
         @pageChange="getTableData"
         show-summary
         :summary-method="getSummaries"
+        @selection-change="(val) => (selectedRows = val)"
         class="mb-15"
       />
     </el-dialog>
@@ -62,6 +84,11 @@
     data() {
       return {
         columns: [
+          {
+            type: 'selection',
+            width: '40px',
+            selectable: (row) => row.serialClaimState === 0,
+          },
           ...COLUMNS_DETAIL,
           {
             label: '操作',
@@ -142,12 +169,13 @@
         );
         this.tableData = data?.records ?? [];
         this.total = data?.total ?? 0;
+        this.$refs.tableRef.clearSelection();
       },
       getSummaries(param) {
         const { columns, data } = param;
         const sums = [];
         columns.forEach((column, index) => {
-          if (index === 0) {
+          if (index === 1) {
             sums[index] = '总计';
             return;
           }
@@ -194,6 +222,31 @@
             this.loading = true;
             try {
               await api.baseApi({ ...row, fundId: this.updateRow.id, claimAllocId: this.updateRow.claimAllocId }, 'cancelClaim');
+              this.$message.success('操作成功');
+              this.getTableData();
+            } catch (error) {
+              console.log(error);
+            } finally {
+              this.loading = false;
+            }
+          })
+          .catch(() => {});
+      },
+      batchCancelClaim() {
+        if (!this.selectedRows.length) {
+          this.$message.warning('请选择需要操作的数据');
+          return;
+        }
+        this.$confirm('您确定要批量取消认领吗?', '确认', {
+          dangerouslyUseHTMLString: true,
+          confirmButtonText: '取消认领',
+          cancelButtonText: '再想想',
+          customClass: 'danger-msg small-btn',
+        })
+          .then(async () => {
+            this.loading = true;
+            try {
+              await api.baseApi({ idList: this.selectedRows.map((item) => item.id) }, 'batchCancelClaim');
               this.$message.success('操作成功');
               this.getTableData();
             } catch (error) {

@@ -53,17 +53,17 @@
             render: (h, { row }) => {
               const BTN_ARR = {
                 confirm: (
-                  <el-button type="text" size="medium" disabled={row.isDep} on-click={() => this.$emit('action', 'confirm', row)}>
+                  <el-button type="text" disabled={row.isDep} on-click={() => this.$emit('action', 'confirm', row)}>
                     确认存现
                   </el-button>
                 ),
                 update: (
-                  <el-button type="text" size="medium" disabled={row.isDep} on-click={() => this.$emit('action', 'update', row)}>
+                  <el-button type="text" disabled={row.isDep} on-click={() => this.$emit('action', 'update', row)}>
                     修改
                   </el-button>
                 ),
                 detail: (
-                  <el-button type="text" size="medium" on-click={() => this.$emit('action', 'detail', row)}>
+                  <el-button type="text" on-click={() => this.$emit('action', 'detail', row)}>
                     存现明细
                   </el-button>
                 ),

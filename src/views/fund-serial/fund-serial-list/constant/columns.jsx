@@ -249,7 +249,7 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '手续费',
+    label: '手续费/抹零',
     minWidth: 100,
     prop: 'orderFee',
     showOverflowTooltip: true,

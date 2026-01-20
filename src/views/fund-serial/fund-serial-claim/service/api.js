@@ -14,6 +14,7 @@ const urls = {
   autoClaim: `${finance}/claim/autoClaim`,
   outClaimBatch: `${finance}/claim/outClaimBatch`,
   bxfkSubmit: `${finance}/claim/bxfkClaim`,
+  batchCancelClaim: `${finance}/claim/cancelBatch`,
 };
 
 export default {
