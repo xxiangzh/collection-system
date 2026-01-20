@@ -53,6 +53,7 @@ const urls = Object.assign(
     {
       'fund-serial-list': 'fund/serial/statsAmount',
       'fund-serial-claim': 'fund/alloc/statsAmount',
+      'fund-trade-cash': 'cashDep/amountSum',
     },
     finance
   )

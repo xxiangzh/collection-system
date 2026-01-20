@@ -129,8 +129,8 @@
             ),
           },
           {
-            label: '手续费',
-            minWidth: 80,
+            label: '手续费/抹零',
+            minWidth: 100,
             prop: 'orderFee',
             showOverflowTooltip: true,
             render: (h, { row }) => (

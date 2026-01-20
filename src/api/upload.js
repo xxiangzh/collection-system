@@ -131,6 +131,7 @@ const exportUrls = Object.assign(
       'fund-trade-result-error-preview': 'recon/batch/errorCollectExport',
       'fund-trade-result-error-detail': 'recon/batch/errorCollectExport',
       'fund-config-merchant': 'fund/merchant/config/exportList',
+      'fund-trade-cash': 'cashDep/export',
     },
     finance
   )

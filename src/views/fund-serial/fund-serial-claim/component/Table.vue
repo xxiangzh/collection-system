@@ -6,7 +6,7 @@
       <span>{{ statistData.claimAmount }}</span> ，未认领金额:
       <span>{{ statistData.notClaimAmount }}</span> -->
       <div>
-        <span>订单金额</span> = 交易金额 + 手续费， <span>实收/付金额</span> = 已认领交易金额 + 已认领手续费，
+        <span>订单金额</span> = 交易金额 + 手续费/抹零， <span>实收/付金额</span> = 已认领交易金额 + 已认领手续费/抹零，
         <span>未认领交易金额</span> = 交易金额 - 已认领交易金额
       </div>
     </div>

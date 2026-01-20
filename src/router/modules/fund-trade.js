@@ -60,6 +60,14 @@ export default [
           },
         ],
       },
+      {
+        path: '/fund-trade/cash',
+        component: () => import('@/views/fund-trade/cash/index.vue'),
+        meta: {
+          title: '现金存现单',
+          typeName: 'fund-trade-cash',
+        },
+      },
     ],
   },
 ];
