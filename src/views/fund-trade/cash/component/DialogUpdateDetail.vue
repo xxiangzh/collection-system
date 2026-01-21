@@ -183,7 +183,7 @@
           fixed: 'right',
           render: (h, { row }) => {
             return (
-              row.state === 0 && (
+              row.stateText === '已确认' && (
                 <div>
                   <el-button type="text" on-click={() => this.handleClick('cancelConfirm', row)}>
                     取消确认
@@ -315,6 +315,7 @@
                 await api.baseApi(params, 'cancelConfirm');
                 this.$message.success('取消成功');
                 this.$set(row, 'stateText', '已取消');
+                this.calcAmount();
               })
               .catch(() => {});
             break;
