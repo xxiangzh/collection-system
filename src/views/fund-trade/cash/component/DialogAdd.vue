@@ -81,10 +81,10 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
-  import { useProjectList } from '@/hooks/event/useProject';
-  import { formatTime } from '@/utils/util.js';
+  import { formatTime, formatObj } from '@/utils/util.js';
   import { SEARCH_FIELD_LIST_DIALOG, FIELD_LIST_DIALOG, generateTimeEl } from '../constant/fields';
   import { COLUMNS_DIALOG } from '../constant/columns';
+  import sApi from '@/api/select';
   import Api from '@/views/fund-serial/fund-serial-list/service/api';
   import api from '../service/api';
 
@@ -148,8 +148,8 @@
         },
         ...COLUMNS_DIALOG,
       ];
-      const { projectList } = await useProjectList();
-      this.listTypeInfo.projectList = projectList;
+      const { data } = await sApi.projectList({});
+      this.listTypeInfo.projectList = formatObj(data, { label: 'name', value: 'id' }, true);
       this.init();
     },
     methods: {
@@ -189,7 +189,7 @@
       async getAccountNoList(projectId) {
         const { data } = await Api.baseApi(
           {
-            projectIds: [projectId],
+            projectIds: [projectId, this.listTypeInfo.projectList[projectId].legalOrganizationId],
           },
           'bankInfoList'
         );

@@ -68,7 +68,7 @@
             :src="form.fileUrl"
             :preview-src-list="[form.fileUrl]"
             fit="contain"
-            style="width: 500px; height: 200px"
+            style="width: 450px; height: 200px"
           >
           </el-image>
           <span v-else>暂无</span>
@@ -85,8 +85,10 @@
 
 <script lang="jsx">
   import { mapActions } from 'vuex';
+  import { formatObj } from '@/utils/util.js';
   import { FIELD_LIST_DIALOG } from '../constant/fields';
   import { COLUMNS_DIALOG, MORE_COLUMNS_DIALOG } from '../constant/columns';
+  import sApi from '@/api/select';
   import Api from '@/views/fund-serial/fund-serial-list/service/api';
   import api from '../service/api';
   import DialogAdd from './DialogAdd.vue';
@@ -225,9 +227,11 @@
         this.getAccountNoList(this.form.projectId);
       },
       async getAccountNoList(projectId) {
+        const { data: list } = await sApi.projectList({});
+        const projectList = formatObj(list, { label: 'name', value: 'id' }, true);
         const { data } = await Api.baseApi(
           {
-            projectIds: [projectId],
+            projectIds: [projectId, projectList[projectId].legalOrganizationId],
           },
           'bankInfoList'
         );
