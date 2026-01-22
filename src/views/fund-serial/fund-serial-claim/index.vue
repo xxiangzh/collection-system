@@ -102,6 +102,10 @@
             this.dialogBatchClaimShow = true;
             break;
           case 'autoClaim':
+            const { tranTimeStart, tranTimeEnd } = this.searchData;
+            if (!tranTimeStart || !tranTimeEnd) {
+              return this.$message.warning('请选择交易时间');
+            }
             loading = this.$loading({
               lock: true,
               text: '正在处理中...',
@@ -111,6 +115,8 @@
               await Api.baseApi(
                 {
                   projectIdList: this.searchData.projectIdList,
+                  tranTimeStart,
+                  tranTimeEnd,
                 },
                 'autoClaim'
               );

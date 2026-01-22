@@ -70,7 +70,7 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '手续费',
+    label: '手续费/抹零',
     minWidth: 100,
     prop: 'orderFee',
     showOverflowTooltip: true,
@@ -89,8 +89,8 @@ export const COLUMNS = [
     showOverflowTooltip: true,
   },
   {
-    label: '已认领手续费',
-    minWidth: 110,
+    label: '已认领手续费/抹零',
+    minWidth: 140,
     prop: 'serialFee',
     showOverflowTooltip: true,
   },
@@ -224,8 +224,8 @@ export const COLUMNS_DETAIL = [
     showOverflowTooltip: true,
   },
   {
-    label: '手续费',
-    minWidth: 80,
+    label: '手续费/抹零',
+    minWidth: 100,
     prop: 'fee',
     showOverflowTooltip: true,
   },

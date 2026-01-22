@@ -77,6 +77,7 @@
         let loading = null;
         const { accountNoMap } = this.$refs.searchForm;
         const { checkedAll, selectArr } = this.$refs.table;
+        const { tranTimeStart, tranTimeEnd, accountNoArr } = this.searchData;
         switch (type) {
           case 'checked':
             this.selectedRows = row;
@@ -90,7 +91,6 @@
             this.uData = { ...row, accountNoMap };
             break;
           case 'handSync':
-            const { tranTimeStart, tranTimeEnd, accountNoArr } = this.searchData;
             if (!tranTimeStart || !tranTimeEnd) {
               return this.$message.warning('请选择交易时间');
             }
@@ -122,13 +122,16 @@
             loading.close();
             break;
           case 'autoAlloc':
+            if (!tranTimeStart || !tranTimeEnd) {
+              return this.$message.warning('请选择交易时间');
+            }
             loading = this.$loading({
               lock: true,
               text: '正在处理，请稍候',
               background: 'rgba(0, 0, 0, 0.5)',
             });
             try {
-              await Api.baseApi({}, 'autoAlloc');
+              await Api.baseApi({ tranTimeStart, tranTimeEnd }, 'autoAlloc');
               this.refreshTable(true);
               this.$message.success('操作成功');
             } catch (error) {
