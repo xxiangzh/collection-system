@@ -25,7 +25,6 @@ export const FIELD_LIST = [
       multiple: true,
       filterable: true,
       'collapse-tags': true,
-      'popper-class': 'account-no-select-popper',
     },
   },
   {
@@ -116,6 +115,9 @@ export const FIELD_LIST_DIALOG = [
     el: {
       clearable: true,
       filterable: true,
+      style: {
+        width: '450px',
+      },
     },
   },
   {
@@ -144,7 +146,7 @@ export const FIELD_LIST_DIALOG = [
       maxlength: 300,
       showWordLimit: true,
       style: {
-        width: '598px',
+        width: '810px',
       },
     },
   },

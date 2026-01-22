@@ -33,11 +33,11 @@ export const COLUMNS = [
   {
     label: '存现日期',
     prop: 'depDate',
-    minWidth: 150,
+    minWidth: 100,
   },
   {
     label: '存现账户名称',
-    minWidth: 150,
+    minWidth: 120,
     prop: 'accountName',
     showOverflowTooltip: true,
   },
@@ -75,13 +75,13 @@ export const COLUMNS = [
     label: '创建人',
     prop: 'createBy',
     showOverflowTooltip: true,
-    minWidth: '150',
+    minWidth: 100,
   },
   {
     label: '创建时间',
     prop: 'createTime',
     showOverflowTooltip: true,
-    minWidth: '180',
+    minWidth: 160,
   },
 ];
 

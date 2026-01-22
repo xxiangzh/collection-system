@@ -3,7 +3,9 @@
     :field-list="formData.fieldList"
     :list-type-info="listTypeInfo"
     :data="formData.data"
+    :noInitParams="noInitParams"
     @handleEvent="handleEvent"
+    @handleResult="handleResult"
     projectMultiKey="projectIdList"
   />
 </template>
@@ -29,9 +31,12 @@
         },
         formData: {
           ref: null,
-          data: {},
+          data: {
+            accountNoList: [],
+          },
           fieldList: FIELD_LIST,
         },
+        noInitParams: {},
       };
     },
     watch: {
@@ -43,9 +48,6 @@
           }
         },
       },
-    },
-    mounted() {
-      // this.getAccountNoList();
     },
     methods: {
       async getAccountNoList() {
@@ -68,6 +70,11 @@
           default:
             break;
         }
+      },
+      async handleResult() {
+        this.noInitParams = {
+          projectIdList: this.formData.data.projectIdList,
+        };
       },
     },
   };
