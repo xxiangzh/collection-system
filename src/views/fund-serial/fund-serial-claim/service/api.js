@@ -1,7 +1,7 @@
 import request from 'configs/fetch';
 import { service } from 'configs/baseUrl';
 
-const { finance, config } = service;
+const { finance, config, aep } = service;
 
 const urls = {
   bankInfoList: `${config}/tools/bankInfo/list`,
@@ -15,6 +15,7 @@ const urls = {
   outClaimBatch: `${finance}/claim/outClaimBatch`,
   bxfkSubmit: `${finance}/claim/bxfkClaim`,
   batchCancelClaim: `${finance}/claim/cancelBatch`,
+  existAccounting: `${aep}/paySerial/existAccounting`,
 };
 
 export default {

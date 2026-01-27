@@ -221,6 +221,7 @@
           .then(async () => {
             this.loading = true;
             try {
+              await this.existAccounting([row.serialNo]);
               await api.baseApi({ ...row, fundId: this.updateRow.id, claimAllocId: this.updateRow.claimAllocId }, 'cancelClaim');
               this.$message.success('操作成功');
               this.getTableData();
@@ -246,6 +247,7 @@
           .then(async () => {
             this.loading = true;
             try {
+              await this.existAccounting(this.selectedRows.map((item) => item.serialNo));
               await api.baseApi({ idList: this.selectedRows.map((item) => item.id) }, 'batchCancelClaim');
               this.$message.success('操作成功');
               this.getTableData();
@@ -256,6 +258,23 @@
             }
           })
           .catch(() => {});
+      },
+      async existAccounting(serialNoList) {
+        const { data } = await api.baseApi({ serialNoList }, 'existAccounting');
+        if (data?.length > 0) {
+          await new Promise((resolve, reject) => {
+            this.$alert(
+              `该收款（支付单号${serialNoList.join(',')}）已经生成凭证，不能取消，如需取消请联系会计作废/删除凭证方可取消认领！`,
+              '提示',
+              {
+                confirmButtonText: '知道了',
+                callback: () => {
+                  reject(new Error('操作终止'));
+                },
+              }
+            );
+          });
+        }
       },
     },
   };
