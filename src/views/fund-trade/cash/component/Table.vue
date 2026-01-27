@@ -13,7 +13,7 @@
       :listQuery.sync="params"
       :queryParams="GLOBAL.queryField"
       :highlight-current-row="false"
-      max-height="633px"
+      max-height="540px"
       @pageChange="getTableData"
     />
   </div>
