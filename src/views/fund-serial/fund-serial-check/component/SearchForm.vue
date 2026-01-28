@@ -63,6 +63,12 @@
         listTypeInfo: {
           accountNoList: [], // 本方开户行账户
           deptList: [],
+          checkDescriptionList: [
+            { label: '当日余额=上日余额+交易金额合计', value: '当日余额=上日余额+交易金额合计' },
+            { label: '上日余额不存在', value: '上日余额不存在' },
+            { label: '当日余额不存在', value: '当日余额不存在' },
+            { label: '校验余额不平', value: '校验余额不平' },
+          ],
         },
         formData: {
           ref: null,

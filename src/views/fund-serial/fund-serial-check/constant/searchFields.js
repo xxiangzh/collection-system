@@ -1,6 +1,10 @@
 export function generateTimeEl() {
-  function disabledDate() {
-    return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  function disabledDate(time) {
+    // 禁用今日及之后的日期
+    return time.getTime() >= today.getTime();
   }
 
   const el = {
@@ -22,7 +26,11 @@ export function generateTimeEl() {
           (maxDate && !minDate) || (minDate && !maxDate)
             ? function (time) {
                 const date = maxDate || minDate;
-                return time.getTime() >= date.getTime() + ts || time.getTime() <= date.getTime() - ts;
+                return (
+                  time.getTime() >= today.getTime() ||
+                  time.getTime() >= date.getTime() + ts ||
+                  time.getTime() <= date.getTime() - ts
+                );
               }
             : disabledDate,
       };
@@ -66,9 +74,15 @@ export const FIELD_LIST = [
   {
     label: '校验结果说明',
     value: 'checkDescription',
-    type: 'input',
+    type: 'select',
+    list: 'checkDescriptionList',
+    defaultProps: {
+      label: 'label',
+      value: 'value',
+    },
     el: {
       clearable: true,
+      filterable: true,
     },
   },
 ];
