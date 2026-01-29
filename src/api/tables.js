@@ -112,6 +112,7 @@ const urls = Object.assign(
       'fund-trade-result-detail': 'recon/detail/page',
       'fund-config-merchant': 'fund/merchant/config/page',
       'fund-trade-cash': 'cashDep/page',
+      'fund-serial-check': 'serialCheck/page',
     },
     finance
   )

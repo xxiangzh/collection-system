@@ -42,6 +42,7 @@ export const service = {
   review: '/bop-review',
   finance: '/bop-finance',
   tag: '/bop-tag',
+  aep: '/bop-aep',
 };
 
 // 统一门户地址

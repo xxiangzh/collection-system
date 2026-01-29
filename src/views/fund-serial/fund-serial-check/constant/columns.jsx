@@ -1,0 +1,98 @@
+export const COLUMNS = [
+  {
+    label: '校验编码',
+    prop: 'id',
+    minWidth: 120,
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本方账户名称',
+    minWidth: 150,
+    prop: 'accountName',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '本方账号',
+    minWidth: 180,
+    prop: 'accountNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '交易时间',
+    minWidth: 100,
+    prop: 'tranTime',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '交易笔数',
+    minWidth: 80,
+    prop: 'tranCount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '收入金额合计',
+    minWidth: 120,
+    prop: 'totalInAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '支出金额合计',
+    minWidth: 120,
+    prop: 'totalOutAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '交易金额合计',
+    minWidth: 120,
+    prop: 'totalTranAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '上日余额',
+    minWidth: 100,
+    prop: 'lastBalance',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '当日余额',
+    minWidth: 100,
+    prop: 'currentBalance',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '校验差额',
+    minWidth: 100,
+    prop: 'diffAmount',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '交易明细最后更新流水号',
+    minWidth: 180,
+    prop: 'tranBankTranNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '余额最后更新流水号',
+    minWidth: 180,
+    prop: 'balanceBankTranNo',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '校验结果',
+    minWidth: 80,
+    prop: 'checkResultText',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '校验结果说明',
+    minWidth: 120,
+    prop: 'checkDescription',
+    showOverflowTooltip: true,
+  },
+  {
+    label: '更新时间',
+    minWidth: 150,
+    prop: 'updateTime',
+    showOverflowTooltip: true,
+  },
+];

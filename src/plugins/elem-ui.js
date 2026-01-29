@@ -120,6 +120,7 @@ let timeout;
 
 Vue.prototype.$message = Message;
 Vue.prototype.$confirm = MessageBox.confirm;
+Vue.prototype.$alert = MessageBox.alert;
 
 Dialog.props.closeOnClickModal.default = false;
 Select.props.filterable.default = true;
