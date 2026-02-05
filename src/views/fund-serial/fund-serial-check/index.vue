@@ -36,6 +36,7 @@
           tranTime: [tranTimeStart, tranTimeEnd],
           tranTimeStart,
           tranTimeEnd,
+          checkDescription: '校验余额不平',
         },
       };
     },
